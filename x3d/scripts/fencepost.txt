@@ -1,0 +1,18 @@
+scene: fencepost
+voice: speko:inworld:inworld-tts-2:Edward
+speed: 1
+---
+Why do so many *fence posts* lean after just one winter?
+The ground *freezes,* swells, and shoves *shallow posts* right out of line.
+Fix one: bury at least *one third* of the post.
+In cold areas, go *below the frost line.* Your local building office knows how deep.
+Fix two: dig the hole *three times* as wide as the post.
+Fix three: put {*6 inches of gravel*|six inches of gravel} in the bottom.
+Rain *drains away,* instead of sitting under the wood.
+Fix four: make sure it's *plumb,* straight up and down, on *two sides.*
+Then *brace it,* so it can't drift while the concrete sets.
+Fix five: *slope the top* of the concrete away from the post.
+A flat top holds water against the wood. A slope *sheds it.*
+Deep. Wide. Gravel. Plumb. Sloped.
+And now you know how to set a *fence post* that stays straight.
+Follow for a new *trade tip* every day.

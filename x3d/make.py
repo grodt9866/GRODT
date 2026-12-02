@@ -93,7 +93,7 @@ def main():
             lead = next((k for k, v in enumerate(np.abs(l['audio']) > .02) if v), 0) / SR
             start = t - lead if i == 0 else t
             words, s, e = time_words(l, start); T.append({'t0': round(s, 3), 't1': round(e, 3), 'words': words, 'at': start})
-            t = start + len(l['audio']) / SR - .12 + (.42 if l['say'].endswith('?') else .26)
+            t = start + len(l['audio']) / SR - .12 + (.34 if l['say'].endswith('?') else .18)
         total = T[-1]['t1'] + 1.6
         port = serve(HERE); b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         pg = b.new_page(viewport={'width': 540, 'height': 960}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))

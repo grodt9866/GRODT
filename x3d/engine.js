@@ -169,7 +169,7 @@ function captions(t) {
   const px = HORIZ ? 62 : 78; ctx.font = font(px); const maxW = W * (HORIZ ? .72 : .84); const rows = [[]]; let rw = 0; const sp = ctx.measureText(' ').width * 1.35;
   for (const w of ch) { const ww = ctx.measureText(w.d.replace(/\*/g, '')).width; if (rw + ww > maxW && rows[rows.length - 1].length) { rows.push([]); rw = 0 } rows[rows.length - 1].push(w); rw += ww + sp }
   const y0 = HORIZ ? H * .84 - (rows.length - 1) * px * 1.18 : H * .115; rows.forEach((r, ri) => { const tw = r.reduce((a, w) => a + ctx.measureText(w.d.replace(/\*/g, '')).width, 0) + sp * (r.length - 1); let x = W / 2 - tw / 2;
-    for (const w of r) { const ww = ctx.measureText(w.d.replace(/\*/g, '')).width; if (vis.includes(w)) { const k = all ? (t >= w.t - .04 && t < w.t + .25 ? 1.08 : 1) : 1 + .18 * (1 - easeOut(prog(t, w.t - .04, .14)));
+    for (const w of r) { const ww = ctx.measureText(w.d.replace(/\*/g, '')).width; if (vis.includes(w)) { const k = all ? 1 : 1 + .1 * (1 - easeOut(prog(t, w.t - .04, .14)));
         ctx.save(); ctx.translate(x + ww / 2, y0 + ri * px * 1.18); ctx.scale(k, k); drawRich(w.d, 0, 0, px, { sw: .2, base: PAPER, hi: w.hi ? YEL : YEL }); ctx.restore() } x += ww + sp } }) }
 
 let SCENE = null, T = null;
