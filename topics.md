@@ -8,3 +8,4 @@ One line per posted Reel: date | topic | Instagram link. The daily video task re
 2026-12-03 | day | Find a stud without a stud finder (5 tricks) | IG/YT Short/TT scheduled 10:12 AM via Metricool
 2026-12-04 | day | Why concrete cracks: control joints (5 tips) | IG/YT Short/TT scheduled 10:12 AM via Metricool
 2026-12-05 | day | 5 secrets your tape measure is hiding | IG/YT Short/TT scheduled 10:12 AM via Metricool
+2026-12-02 | long | how it's built | Hoover Dam | They Had to Refrigerate Concrete to Build the Hoover Dam | YT: https://www.youtube.com/watch?v=tD5OinspgVg (public 9:04 PM via Metricool)
