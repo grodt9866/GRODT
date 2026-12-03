@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hard Hat Facts — How many bundles of shingles</title>
+<style>
+  html,body{margin:0;padding:0;background:#111;overflow:hidden}
+  #stage{position:relative;overflow:hidden;background:#e9e2d3;font-family:"DM Sans",sans-serif}
+  #bg{position:absolute;inset:0;background:linear-gradient(180deg,#c9dbe4 0%,#e4e3da 46%,#efe3cc 100%)}
+  .blob{position:absolute;border-radius:50%}
+  #grain{position:absolute;inset:0;width:100%;height:100%;opacity:.06;mix-blend-mode:multiply;pointer-events:none}
+  #cam{position:absolute;left:0;top:0;transform-origin:0 0}
+  #scene{position:absolute;left:0;top:0;perspective:2600px}
+  #plane{position:absolute;width:1600px;height:1200px;transform-style:preserve-3d;transform-origin:800px 600px}
+  #plane > *{position:absolute}
+  #pshadow{left:-60px;top:-40px;width:1760px;height:1360px;background:radial-gradient(closest-side,rgba(40,30,20,.5),rgba(40,30,20,0));transform:translateZ(-160px)}
+  #fascia{left:0;top:1200px;width:1600px;height:46px;background:linear-gradient(#efe9df,#b9b2a6);transform-origin:0 0;transform:rotateX(-90deg)}
+  #rake{left:1600px;top:0;width:46px;height:1200px;background:linear-gradient(90deg,#d8d1c5,#9d968b);transform-origin:0 0;transform:rotateY(90deg)}
+  #drip{left:-6px;top:1190px;width:1612px;height:12px;background:#d9d6cf}
+  #ridge{left:0;top:-30px;width:1600px;height:48px;background:repeating-linear-gradient(90deg,#3b3e43 0 118px,#2c2e32 118px 122px);transform:translateZ(14px)}
+  .tally,.chalk,.dust,.edge{position:absolute}
+  .tally{font-family:"Archivo Black";font-size:70px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.6);white-space:nowrap}
+  .chalk{height:10px;background:#ff6b1a;transform-origin:0 50%;border-radius:5px}
+  .chalkV{width:10px;transform-origin:50% 0}
+  .dust{width:22px;height:22px;border-radius:50%;background:rgba(255,150,90,.65)}
+  .edge{background:#ff6b1a;border-radius:8px;box-shadow:0 0 0 4px rgba(255,107,26,.25)}
+  #starter{left:0;top:1150px;width:1600px;height:42px;background:repeating-linear-gradient(90deg,#24262a 0 396px,#111 396px 400px);transform-origin:0 50%}
+  #cellShadow{left:380px;top:390px;width:460px;height:460px;background:radial-gradient(closest-side,rgba(20,15,10,.65),rgba(20,15,10,0))}
+  #cell{left:400px;top:400px;width:400px;height:400px;transform-style:preserve-3d}
+  #cell > *{position:absolute}
+  .strip{left:0;width:400px;height:133.4px;overflow:hidden}
+  .strip canvas{position:absolute;left:0;top:0}
+  #cellLine{left:-8px;top:-8px;width:400px;height:400px;border:8px solid #ff6b1a;border-radius:6px;transform:translateZ(1px)}
+  #cellEdgeB{left:0;top:400px;width:400px;height:60px;background:linear-gradient(#2a2c30,#18191b);transform-origin:0 0;transform:rotateX(-90deg)}
+  #cellEdgeR{left:400px;top:0;width:60px;height:400px;background:linear-gradient(90deg,#33363b,#1d1e21);transform-origin:0 0;transform:rotateY(90deg)}
+  .dl{background:#fff;border-radius:3px;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+  .bundle{left:0;width:380px;height:118px;transform-style:preserve-3d}
+  .bundle > div{position:absolute;backface-visibility:hidden}
+  .bTop{left:0;top:0;width:380px;height:118px;background:linear-gradient(135deg,#e8dcc4,#c9b48f);border-radius:4px}
+  .bTop:after{content:"";position:absolute;left:140px;top:0;width:58px;height:118px;background:#ff6b1a}
+  .bNum{position:absolute;left:250px;top:6px;font-family:Anton;font-size:96px;line-height:1;color:#2a2522}
+  .bFront{left:0;top:118px;width:380px;height:90px;background:#9c8664;transform-origin:0 0;transform:rotateX(-90deg)}
+  .bFront:after{content:"";position:absolute;left:140px;top:0;width:58px;height:90px;background:#d4520c}
+  .bSide{left:380px;top:0;width:90px;height:118px;background:#b39d78;transform-origin:0 0;transform:rotateY(90deg)}
+  .bShadow{left:-10px;width:420px;height:150px;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+  #dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(30,26,22,.35),rgba(30,26,22,.62));opacity:0;pointer-events:none}
+  /* overlay */
+  #ov{position:absolute;inset:0;pointer-events:none}
+  .lab{position:absolute;font-family:"Archivo Black";font-size:56px;color:#1d1f22;background:#fff;padding:6px 18px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.22);white-space:nowrap;opacity:0}
+  .big{position:absolute;font-family:Anton;line-height:1;color:#fff;white-space:nowrap;-webkit-text-stroke:16px #111;paint-order:stroke fill;opacity:0}
+  .board{position:absolute;opacity:0;transform-style:preserve-3d}
+  .board svg{width:100%;height:100%;overflow:visible}
+  .card{fill:#fbf7ef;stroke:#1d1f22;stroke-width:4}
+  .ink{font-family:"Archivo Black";fill:#1d1f22}
+  .anton{font-family:Anton;fill:#1d1f22}
+  .org{fill:#ff6b1a}.red{fill:#e5361b}.white{fill:#fff}
+  #cap{position:absolute;left:0;text-align:center;width:100%}
+  .cw{display:inline-block;font-family:"Archivo Black";color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}
+  .cw.key{color:#ff7a26}
+  #ctitle{position:absolute;left:0;width:100%;text-align:center;opacity:0}
+  #ctitle .n{display:inline-block;font-family:Anton;color:#ff6b1a;-webkit-text-stroke:14px #111;paint-order:stroke fill}
+  #ctitle .t{display:block;font-family:Anton;color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill}
+  #hook{position:absolute;left:0;width:100%;text-align:center}
+  #cnt{display:inline-block;font-family:Anton;line-height:1;color:#fff;-webkit-text-stroke:18px #111;paint-order:stroke fill;font-variant-numeric:tabular-nums}
+  #slash{position:absolute;height:46px;background:#ff3b1f;border-radius:23px;transform-origin:0 50%;box-shadow:0 6px 0 #7a1a0b}
+  #clipBanner{position:absolute;left:40px;right:40px;top:268px;text-align:center;font-family:Anton;font-size:78px;line-height:1.05;color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;display:none}
+  #endcard{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2b2e33,#121315);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+  #endcard .e1{font-family:Anton;font-size:120px;color:#ff6b1a}
+  #endcard .e2{font-family:Anton;font-size:84px;color:#fff;max-width:900px;margin-top:30px;line-height:1.1}
+  #endcard .e3{font-family:'Archivo Black';font-size:54px;color:#d8d2c6;margin-top:60px}
+  #brand{position:absolute;font-family:Anton;color:#1d1f22;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="cam"><div id="scene"><div id="plane">
+    <div id="pshadow"></div>
+    <canvas id="shingles" width="1600" height="1200"></canvas>
+    <div id="starter"></div>
+    <div id="drip"></div><div id="fascia"></div><div id="rake"></div><div id="ridge"></div>
+    <div id="edges" style="transform:translateZ(18px);transform-style:preserve-3d"></div>
+    <div id="tallies" style="transform:translateZ(3px);transform-style:preserve-3d"></div>
+    <div id="chalks" style="transform:translateZ(4px);transform-style:preserve-3d"></div>
+    <div id="cellShadow" style="transform:translateZ(2px)"></div>
+    <div id="cell">
+      <div id="cellEdgeB"></div><div id="cellEdgeR"></div>
+      <canvas id="cellTex" width="400" height="400"></canvas>
+      <div class="strip" id="s0" style="top:0"><canvas width="400" height="400"></canvas></div>
+      <div class="strip" id="s1" style="top:133.3px"><canvas width="400" height="400" style="top:-133.3px"></canvas></div>
+      <div class="strip" id="s2" style="top:266.6px"><canvas width="400" height="400" style="top:-266.6px"></canvas></div>
+      <div id="cellLine"></div>
+      <div class="dl" id="dlB" style="left:0;top:440px;width:400px;height:6px"></div>
+      <div class="dl" id="dlR" style="left:440px;top:0;width:6px;height:400px"></div>
+    </div>
+  </div></div></div>
+  <div id="dim"></div>
+  <canvas id="grain" width="480" height="480"></canvas>
+  <div id="ov">
+    <div id="hook"><span id="cnt">1</span><div id="slash"></div></div>
+    <div id="boards"></div>
+    <div id="labels"></div>
+    <div id="ctitle"><span class="n"></span><span class="t"></span></div>
+    <div id="cap"></div>
+    <div id="brand">HARD HAT FACTS</div>
+    <div id="clipBanner"></div>
+    <div id="endcard"><div class="e1">Full video on YouTube</div><div class="e2">How many bundles of shingles does your roof need?</div><div class="e3">@hardhat9956</div></div>
+  </div>
+</div>
+<script src="../opener/node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+(function(){
+const VERT = location.search.includes("v=1");
+const W = VERT?1080:1920, H = VERT?1920:1080;
+const TIMING = __TIMING__;
+const WORDS = TIMING.words, CH = TIMING.chapters;
+const RANGE = (location.search.match(/range=([\d.]+)-([\d.]+)/)||[]);
+const DURATION = TIMING.dur + 2.6;
+const st=document.getElementById("stage");st.style.width=W+"px";st.style.height=H+"px";
+for(const id of ["cam","scene"]){const e=document.getElementById(id);e.style.width=W+"px";e.style.height=H+"px"}
+document.getElementById("scene").style.perspectiveOrigin=`${W/2}px ${H*0.45}px`;
+const plane=document.getElementById("plane");
+plane.style.left=(W/2-800)+"px"; plane.style.top=(VERT?260:(H/2-560))+"px";
+const SFX=[]; const sfx=(type,t,g)=>SFX.push([type,+t.toFixed(3),g||1]);
+
+// ---------- helpers ----------
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+const MISS=[];
+function T(k,phrase,off){ // time of a phrase's first word in chapter k
+  const toks=phrase.split(/\s+/).map(norm).filter(Boolean);
+  const ws=WORDS.filter(w=>w[3]===k);
+  for(let i=0;i<ws.length;i++){let ok=true;for(let j=0;j<toks.length;j++){if(!ws[i+j]||norm(ws[i+j][0])!==toks[j]){ok=false;break}}if(ok)return ws[i][1]+(off||0)}
+  MISS.push(k+":"+phrase); return CH[k][1]+(off||0);
+}
+const C0=k=>CH[k][1], C1=k=>CH[k][2];
+
+// ---------- textures ----------
+function paintShingles(ctx,w,h,seed,pal){
+  const r=rng(seed); const row=36;
+  ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);
+  for(let y=-row;y<h;y+=row){let x=-(r()*90);
+    while(x<w){const tw=60+r()*80;const c=pal[1+Math.floor(r()*(pal.length-1))];
+      ctx.fillStyle=c;ctx.fillRect(x,y,tw-4,row+12);
+      ctx.fillStyle="rgba(255,255,255,.07)";ctx.fillRect(x,y,tw-4,3);
+      ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(x+tw-4,y,4,row+12);
+      if(r()<.45){ctx.fillStyle="rgba(0,0,0,.22)";ctx.fillRect(x,y+row*.45,tw-4,row*.55+12);}
+      x+=tw;}
+    ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,y+row+8,w,4);}
+  const img=ctx.getImageData(0,0,w,h),d=img.data;
+  for(let p=0;p<d.length;p+=4){const n=(r()-.5)*34;d[p]+=n;d[p+1]+=n;d[p+2]+=n;}
+  ctx.putImageData(img,0,0);
+}
+const OLD=["#3c3f44","#474a50","#3f4247","#52565c","#34373b","#4b4e54"];
+const NEW=["#5a4636","#6e5844","#4a3a2e","#7a6450","#3f342b","#665240"];
+paintShingles(document.getElementById("shingles").getContext("2d"),1600,1200,7,OLD);
+paintShingles(document.getElementById("cellTex").getContext("2d"),400,400,11,OLD);
+document.querySelectorAll(".strip canvas").forEach(c=>paintShingles(c.getContext("2d"),400,400,23,NEW));
+// background blobs as cheap radial gradients
+const bg=document.getElementById("bg");const BL=[];
+[["#fff6e2",900],["#a9c9d8",800],["#ffd2a8",700]].forEach(([c,s])=>{const b=document.createElement("div");b.className="blob";b.style.width=b.style.height=s+"px";b.style.background=`radial-gradient(closest-side,${c},${c}00)`;b.style.opacity=.7;bg.appendChild(b);BL.push(b)});
+const G=document.getElementById("grain"),gctx=G.getContext("2d");const grainFrames=[];
+for(let k=0;k<6;k++){const r=rng(100+k);const im=gctx.createImageData(480,480);for(let p=0;p<im.data.length;p+=4){const v=r()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}grainFrames.push(im)}
+
+// ---------- roof props ----------
+const tallyBox=document.getElementById("tallies");const TALLY=[];
+{const r=rng(5);for(let i=0;i<16;i++){const e=document.createElement("div");e.className="tally";
+  const col=i%4,row=Math.floor(i/4);e.style.left=(400+col*115+(row%2)*45+r()*14)+"px";e.style.top=(420+row*100+r()*14)+"px";
+  e.textContent=String(i+1);tallyBox.appendChild(e);TALLY.push(e)}}
+const chalkBox=document.getElementById("chalks");const CHK=[];
+[[0,400,"h"],[0,800,"h"],[400,0,"v"],[800,0,"v"],[1200,0,"v"]].forEach(([x,y,o])=>{
+  const e=document.createElement("div");e.className="chalk"+(o=="v"?" chalkV":"");
+  if(o=="h"){e.style.left="0px";e.style.top=(y-5)+"px";e.style.width="1600px"}else{e.style.left=(x-5)+"px";e.style.top="0px";e.style.height="1200px"}
+  chalkBox.appendChild(e);const dust=[];for(let k=0;k<8;k++){const d=document.createElement("div");d.className="dust";chalkBox.appendChild(d);dust.push(d)}
+  CHK.push({e,o,x,y,dust})});
+// highlightable edges: eave (bottom), rakes (left/right), ridge (top)
+const edgeBox=document.getElementById("edges");const EDGE={};
+[["eave",0,1188,1600,24],["rakeL",-12,0,24,1200],["rakeR",1588,0,24,1200],["ridge",0,-34,1600,24]].forEach(([n,x,y,w,h])=>{const e=document.createElement("div");e.className="edge";Object.assign(e.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px",transformOrigin:w>h?"0 50%":"50% 0"});edgeBox.appendChild(e);EDGE[n]=e});
+// 12 grid cells for counting squares
+const cellMarks=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++){const e=document.createElement("div");Object.assign(e.style,{position:"absolute",left:(c*400+16)+"px",top:(r*400+16)+"px",width:"368px",height:"368px",background:"rgba(255,107,26,.32)",border:"6px solid #ff6b1a",borderRadius:"10px",opacity:0,boxSizing:"border-box"});chalkBox.appendChild(e);cellMarks.push(e)}
+const cell=document.getElementById("cell");const B=[];
+for(let i=0;i<3;i++){const sh=document.createElement("div");sh.className="bShadow";sh.style.top=(i*133.3-8)+"px";cell.insertBefore(sh,document.getElementById("cellLine"));
+  const b=document.createElement("div");b.className="bundle";b.style.left="10px";b.style.top=(i*133.3+8)+"px";
+  b.innerHTML='<div class="bTop"><span class="bNum">'+(i+1)+'</span></div><div class="bFront"></div><div class="bSide"></div>';cell.appendChild(b);B.push({b,sh})}
+
+// ---------- state ----------
+const S={rotX:56,rotZ:-27,cx:0,cy:0,cs:1,dim:0,cnt:1,slash:0,hookOut:1,tallyOut:0,lift:0,cellA:0,dimA:0,dimB:0,
+  chalk:[0,0,0,0,0],snap:[0,0,0,0,0],drop:[1,1,1],land:[0,0,0],fill:[0,0,0],bOut:[0,0,0],
+  edge:{eave:0,rakeL:0,rakeR:0,ridge:0},starter:0,cells:Array(12).fill(0)};
+for(let i=0;i<16;i++)S["t"+i]=0;
+const camEl=document.getElementById("cam");
+const planeT=()=>`rotateX(${S.rotX}deg) rotateZ(${S.rotZ}deg)`;
+function measure(px,py){const m=document.createElement("div");m.style.cssText=`position:absolute;left:${px}px;top:${py}px;width:1px;height:1px`;plane.appendChild(m);const r=m.getBoundingClientRect();m.remove();return{x:r.left,y:r.top}}
+plane.style.transform=planeT();camEl.style.transform="none";
+const corners=[measure(0,0),measure(1600,0),measure(0,1200),measure(1600,1200)];
+const xs=corners.map(c=>c.x),ys=corners.map(c=>c.y);
+const P_BOX={x:(Math.max(...xs)+Math.min(...xs))/2,y:(Math.max(...ys)+Math.min(...ys))/2};
+const SC_ALL=Math.min((W*(VERT?.92:.78))/(Math.max(...xs)-Math.min(...xs)),(H*.7)/(Math.max(...ys)-Math.min(...ys)));
+const P_TALLY=measure(560,560),P_CELL=measure(640,600);
+const CX=W/2,CY=H*(VERT?.47:.5);
+const camTo=(p,s,dy)=>({cx:CX-s*p.x,cy:CY+(dy||0)-s*p.y,cs:s});
+const WIDE=s=>camTo(P_BOX,SC_ALL*(s||1));
+
+const tl=gsap.timeline({paused:true,onUpdate:render});
+const A=(v,d,t,e)=>tl.to(S,Object.assign({duration:d,ease:e||"power2.inOut"},v),t);
+const AE=(o,v,d,t,e)=>tl.to(o,Object.assign({duration:d,ease:e||"power2.inOut"},v),t);
+
+// ---------- DOM overlay helpers ----------
+const labBox=document.getElementById("labels");
+function lab(text,cls){const e=document.createElement("div");e.className=cls||"lab";e.innerHTML=text;labBox.appendChild(e);return e}
+// world-anchored label: follows a plane point
+const ANCH=[];function anchor(el,px,py,inCell){const a=document.createElement("div");a.style.cssText=`position:absolute;left:${px}px;top:${py}px;width:1px;height:1px`;(inCell?cell:plane).appendChild(a);ANCH.push([el,a]);return el}
+function popIn(el,t,sc){tl.fromTo(el,{opacity:0,scale:.4,filter:"blur(8px)"},{opacity:1,scale:sc||1,filter:"blur(0px)",duration:.32,ease:"back.out(2)"},t);sfx("pop",t)}
+function popOut(el,t){tl.to(el,{opacity:0,scale:.7,filter:"blur(6px)",duration:.22,ease:"power2.in"},t)}
+
+// boards: SVG pop-up diagrams
+const boardBox=document.getElementById("boards");
+const BW=VERT?1060:1450, BH=VERT?1060:885;
+function board(svg,vb){const d=document.createElement("div");d.className="board";
+  Object.assign(d.style,{left:(W-BW)/2+"px",top:(VERT?(H*.43-BH/2):28)+"px",width:BW+"px",height:BH+"px"});
+  d.innerHTML=`<svg viewBox="${vb||"0 0 1180 720"}" preserveAspectRatio="xMidYMid meet">${svg}</svg>`;boardBox.appendChild(d);return d}
+const q=(b,sel)=>b.querySelector(sel);const qa=(b,sel)=>[...b.querySelectorAll(sel)];
+const ENTER=["depth","rise","swing"];let entN=0;
+function boardIn(b,t,kind){kind=kind||ENTER[entN++%3];
+  const from={depth:{opacity:0,scale:.55,rotationX:0,rotationY:0,y:0,filter:"blur(14px)"},rise:{opacity:0,y:260,rotationX:38,scale:.9,filter:"blur(8px)"},swing:{opacity:0,rotationY:-55,x:-180,scale:.9,filter:"blur(8px)"}}[kind];
+  tl.fromTo(b,from,{opacity:1,scale:1,y:0,x:0,rotationX:0,rotationY:0,filter:"blur(0px)",duration:.55,ease:"power3.out",transformPerspective:1600},t);
+  A({dim:1},.5,t,"power2.out");sfx("whoosh",t-.05,.8)}
+const BOUT=[];function boardOut(b,t,keepDim){BOUT.push([b,t]);tl.to(b,{opacity:0,scale:1.12,filter:"blur(12px)",duration:.35,ease:"power2.in"},t);if(!keepDim)A({dim:0},.5,t+.1);sfx("whooshOut",t,.6)}
+function show(el,t,d){tl.fromTo(el,{opacity:0,y:18},{opacity:1,y:0,duration:d||.3,ease:"power3.out"},t)}
+function draw(el,t,d){const L=el.getTotalLength?el.getTotalLength():400;el.style.strokeDasharray=L;tl.fromTo(el,{strokeDashoffset:L},{strokeDashoffset:0,duration:d||.6,ease:"power2.inOut"},t)}
+function stamp(el,t){tl.fromTo(el,{opacity:0,scale:2.4,rotation:-14,svgOrigin:"0 0"},{opacity:1,scale:1,rotation:-8,duration:.25,ease:"power4.in",svgOrigin:"0 0"},t);sfx("stamp",t+.22)}
+function countUp(el,from,to,t,d,fmt){const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>{el.textContent=fmt?fmt(o.v):Math.round(o.v)}},t);tl.call(()=>{},null,t)}
+// isometric bundle (svg)
+function bundleSVG(x,y,s,label){s=s||1;const w=120*s,d=46*s,h=34*s;
+  return `<g transform="translate(${x},${y})"><polygon points="0,0 ${w},${-w*.32} ${w+d},${-w*.32+d*.55} ${d},${d*.55}" fill="#e8dcc4" stroke="#1d1f22" stroke-width="3"/>
+  <polygon points="${w*.38},${-w*.12} ${w*.5},${-w*.16} ${w*.5+d},${-w*.16+d*.55} ${w*.38+d},${-w*.12+d*.55}" fill="#ff6b1a"/>
+  <polygon points="${d},${d*.55} ${w+d},${-w*.32+d*.55} ${w+d},${-w*.32+d*.55+h} ${d},${d*.55+h}" fill="#b39d78" stroke="#1d1f22" stroke-width="3"/>
+  <polygon points="0,0 ${d},${d*.55} ${d},${d*.55+h} 0,${h}" fill="#9c8664" stroke="#1d1f22" stroke-width="3"/>${label?`<text x="${w*.7}" y="${-w*.1}" class="anton" font-size="${34*s}">${label}</text>`:""}</g>`}
+
+// =====================================================================
+// CHAPTER 0 — hook
+// =====================================================================
+const hook=document.getElementById("hook"),cntEl=document.getElementById("cnt"),slash=document.getElementById("slash");
+Object.assign(hook.style,{top:(VERT?300:170)+"px"});cntEl.style.fontSize=(VERT?300:240)+"px";
+Object.assign(slash.style,{left:(W/2-290)+"px",top:(VERT?130:110)+"px",width:"580px"});
+Object.assign(S,camTo(P_TALLY,VERT?2.35:1.9));S.hookOut=0;
+{const a0=C0(0);
+  for(let i=0;i<16;i++){const t=a0+.04+Math.pow(i/15,.8)*.98;tl.to(S,{["t"+i]:1,duration:.12,ease:"back.out(3)"},t);sfx("tick",t+.02,.55)}
+  A({cnt:63},1.0,a0+.04,"power1.in");A({slash:1},.16,a0+.92,"power4.out");sfx("slash",a0+.92);
+  A({hookOut:1},.28,a0+1.22,"power2.in");A({tallyOut:1},.22,a0+1.12,"power2.in");
+  A(WIDE(),.7,a0+1.18,"power3.inOut");sfx("whoosh",a0+1.1);
+  const sq=T(0,"roofers count squares");
+  [0,1,2,3,4].forEach(i=>{const t=sq+.05+i*.12;tl.to(S.chalk,{[i]:1,duration:.09,ease:"power3.out"},t);tl.fromTo(S.snap,{[i]:0},{[i]:1,duration:.5,ease:"power2.out"},t+.05);sfx("snap",t+.04,.5)});
+  // run out halfway: cells fill until 6 then stop, red "?" bare
+  const ro=T(0,"run out halfway");
+  for(let i=0;i<6;i++){tl.to(S.cells,{[i]:1,duration:.15,ease:"power2.out"},ro+i*.11);sfx("tick",ro+i*.11,.4)}
+  const bare=lab("Ran out","big");bare.style.fontSize=(VERT?110:96)+"px";bare.style.color="#ff5533";anchor(bare,1200,620);popIn(bare,ro+.75);
+  const pile=T(0,"pile of bundles");popOut(bare,pile-.1);
+  tl.to(S.cells,{0:0,1:0,2:0,3:0,4:0,5:0,duration:.3},pile-.1);
+  // pile board
+  const pb=board(`${[0,1,2,3,4,5,6,7,8].map(i=>bundleSVG(330+(i%3)*150+(Math.floor(i/3)%2)*40,420-Math.floor(i/3)*60-(i%3)*10,1.2)).join("")}
+     <g class="pl"><text x="590" y="660" text-anchor="middle" class="anton" font-size="80" style="fill:#fff" stroke="#1d1f22" stroke-width="10" paint-order="stroke">Leftover bundles</text></g>`);
+  pb.querySelector("svg").style.filter="drop-shadow(0 14px 18px rgba(0,0,0,.35))";
+  boardIn(pb,pile-.05,"rise");boardOut(pb,T(0,"both come from")+1.0);
+  // promise + answer
+  A(WIDE(1.25),4.5,T(0,"by the end")-.4,"sine.inOut");A({rotZ:-21},4.5,T(0,"by the end")-.4,"sine.inOut");A({rotZ:-27},1,T(0,"forty five bundles"),"sine.inOut");
+  const prom=lab('Exact bundle count<br><span style="color:#ff7a26">No ladder needed</span>',"big");prom.style.fontSize=(VERT?96:104)+"px";prom.style.lineHeight="1.05";
+  Object.assign(prom.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?470:60)+"px"});
+  show(prom,T(0,"by the end"));tl.fromTo(prom.querySelector("span"),{opacity:0},{opacity:1,duration:.3},T(0,"without ever climbing"));sfx("pop",T(0,"without ever climbing"));
+  tl.to(prom,{opacity:0,y:-30,duration:.3},T(0,"here's the answer")-.1);
+  const ans=T(0,"forty five bundles");
+  const ab=board(`<rect class="card" x="40" y="40" width="1100" height="640" rx="28"/>
+    <text x="590" y="130" text-anchor="middle" class="ink" font-size="50">Typical house</text>
+    ${[["45","shingles",210],["2","starter",590],["2","ridge cap",970]].map(([n,l,x],i)=>`<g class="col${i}">${bundleSVG(x-110,370,1.6)}<text x="${x}" y="520" text-anchor="middle" class="anton org" font-size="150" stroke="#1d1f22" stroke-width="6" paint-order="stroke">${n}</text><text x="${x}" y="600" text-anchor="middle" class="ink" font-size="48">${l}</text></g>`).join("")}`);
+  boardIn(ab,ans-.35,"depth");
+  qa(ab,"[class^=col]").forEach((g,i)=>show(g,[ans,T(0,"two bundles of starter"),T(0,"two bundles of ridge")][i]));
+  [ans,T(0,"two bundles of starter"),T(0,"two bundles of ridge")].forEach(t=>sfx("thunk",t+.05,.6));
+  boardOut(ab,T(0,"now let's see")+.6);
+}
+// =====================================================================
+// CHAPTER 1 — what a square is
+// =====================================================================
+const ctitle=document.getElementById("ctitle");
+const CHN=["","What a square is","Measure from the ground","Pitch changes everything","Read the label","The waste factor","Myth or fact","Starter and ridge cap","The whole house","The method"];
+Object.assign(ctitle.style,{top:(VERT?560:330)+"px"});
+ctitle.querySelector(".n").style.fontSize=(VERT?150:130)+"px";ctitle.querySelector(".t").style.fontSize=(VERT?120:110)+"px";
+const titleAt=[];
+for(let k=1;k<10;k++){const t=C1(k-1)+.25;titleAt.push([t,k]);tl.set(ctitle.querySelector('.n'),{textContent:String(k)},t-.01);tl.set(ctitle.querySelector('.t'),{textContent:CHN[k]},t-.01);
+  tl.fromTo(ctitle,{opacity:0,y:40,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},t);
+  tl.to(ctitle,{opacity:0,y:-30,filter:"blur(10px)",duration:.3,ease:"power2.in"},C0(k)-.25);
+  A({dim:.8},.4,t-.05);A({dim:0},.4,C0(k)-.2);sfx("chapter",t)}
+{const k=1;
+  A(camTo(P_CELL,VERT?1.45:1.25),.8,T(k,"a square is")-.4,"power3.inOut");sfx("whoosh",T(k,"a square is")-.45);
+  A({lift:46,cellA:1},.42,T(k,"a square is"),"back.out(1.6)");sfx("pop",T(k,"a square is"));
+  A({dimA:1},.3,T(k,"picture a box"),"power3.out");A({dimB:1},.3,T(k,"picture a box")+.5,"power3.out");
+  const dA=anchor(lab("10 ft"),200,443,true),dB=anchor(lab("10 ft"),443,200,true);
+  popIn(dA,T(k,"ten feet by"));popIn(dB,T(k,"by ten feet")+.15);
+  const tag=lab('100<span style="font-size:.6em;color:#ff7a26;margin-left:14px">sq ft</span>',"big");tag.style.fontSize=(VERT?150:130)+"px";anchor(tag,200,-110,true);
+  popIn(tag,T(k,"that's one square")-.6);
+  // jobs priced / paid / sold by the square: chips
+  const chips=["Price","Pay","Sell"].map((s,i)=>{const e=lab(s+" by the square");return e});
+  const ct=[T(k,"price jobs"),T(k,"crews get paid"),T(k,"supply yards sell")];
+  chips.forEach((e,i)=>{Object.assign(e.style,{left:(VERT?140:110)+"px",top:((VERT?1060:640)+i*95)+"px",background:"#1d1f22",color:"#fff"});popIn(e,ct[i])});
+  popOut(dA,T(k,"so when someone"));popOut(dB,T(k,"so when someone"));popOut(tag,T(k,"so when someone"));
+  chips.forEach(e=>popOut(e,T(k,"so when someone")+.1));
+  // twenty-square roof: pull back, count cells
+  A(WIDE(.95),.8,T(k,"so when someone"),"power3.inOut");A({lift:0,cellA:0,dimA:0,dimB:0},.4,T(k,"so when someone"));
+  const tw=T(k,"twenty square roof");
+  for(let i=0;i<12;i++){tl.to(S.cells,{[i]:1,duration:.12},tw+i*.08);sfx("tick",tw+i*.08,.35)}
+  const big20=lab('20 squares = 2,000 sq ft',"big");big20.style.fontSize=(VERT?92:100)+"px";
+  Object.assign(big20.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?470:90)+"px"});
+  show(big20,T(k,"two thousand square feet"));tl.to(big20,{opacity:0,duration:.3},T(k,"and here's the part"));
+  tl.to(S.cells,{0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0,11:0,duration:.3},T(k,"and here's the part"));
+  // three bundles per square
+  A(camTo(P_CELL,VERT?1.36:1.15),.7,T(k,"and here's the part"),"power3.inOut");
+  A({lift:46,cellA:1},.4,T(k,"most standard shingles"),"back.out(1.6)");
+  const dropT=[T(k,"three bundles to"),T(k,"each bundle covers"),T(k,"three of them")];
+  dropT.forEach((t,i)=>{tl.to(S.drop,{[i]:0,duration:.3,ease:"power2.in"},t-.3);tl.to(S.land,{[i]:1,duration:.22,ease:"power1.out"},t);sfx("thunk",t+.01)});
+  const t33=lab('33 sq ft each',"big");t33.style.fontSize=(VERT?96:84)+"px";anchor(t33,200,-150,true);popIn(t33,T(k,"thirty three square"));popOut(t33,T(k,"three of them")+.2);
+  dropT.forEach((t,i)=>{tl.to(S.bOut,{[i]:1,duration:.24,ease:"power2.in"},dropT[2]+.5+i*.12);tl.to(S.fill,{[i]:1,duration:.42,ease:"power2.out"},dropT[2]+.62+i*.12)});
+  const qm=lab('How many squares?',"big");qm.style.fontSize=(VERT?110:110)+"px";Object.assign(qm.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?470:80)+"px"});
+  A(WIDE(.95),.8,T(k,"comes down to")-.2,"power3.inOut");A({lift:0,cellA:0},.4,T(k,"comes down to"));
+  show(qm,T(k,"how many squares"));
+  for(let i=0;i<12;i++)tl.to(S.cells,{[i]:.6,duration:.12},T(k,"how many squares")+i*.05);
+  tl.to(qm,{opacity:0,duration:.3},C1(k)+.1);tl.to(S.cells,{0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0,11:0,duration:.3},C1(k)+.1);
+  tl.to(S.fill,{0:0,1:0,2:0,duration:.01},C1(k)+.2);tl.to(S.drop,{0:1,1:1,2:1,duration:.01},C1(k)+.2);tl.to(S.land,{0:0,1:0,2:0,duration:.01},C1(k)+.2);tl.to(S.bOut,{0:0,1:0,2:0,duration:.01},C1(k)+.2);
+}
+// =====================================================================
+// CHAPTER 2 — measure from the ground (footprint plan)
+// =====================================================================
+{const k=2;
+  const b=board(`<rect class="card" x="20" y="20" width="1140" height="680" rx="28"/>
+   <g transform="translate(590,330)">
+     <rect class="ovh" x="-330" y="-245" width="660" height="490" fill="none" stroke="#ff6b1a" stroke-width="8" stroke-dasharray="26 16" rx="6"/>
+     <rect class="walls" x="-300" y="-215" width="600" height="430" fill="#d9d3c6" stroke="#1d1f22" stroke-width="10"/>
+     <text class="lbl0 ink" x="0" y="20" text-anchor="middle" font-size="44" fill-opacity=".55">house walls</text>
+     <line class="tapeL" x1="-300" y1="250" x2="300" y2="250" stroke="#f2c230" stroke-width="22" stroke-linecap="round"/>
+     <rect class="tapeBody" x="-350" y="226" width="54" height="48" rx="8" fill="#f2c230" stroke="#1d1f22" stroke-width="4"/>
+     <text class="len ink" x="0" y="320" text-anchor="middle" font-size="52">38 ft</text>
+     <text class="len2 anton org" x="0" y="325" text-anchor="middle" font-size="70" stroke="#1d1f22" stroke-width="5" paint-order="stroke">40 ft</text>
+     <text class="wid anton org" x="400" y="15" text-anchor="middle" font-size="70" stroke="#1d1f22" stroke-width="5" paint-order="stroke">30 ft</text>
+     <text class="ovl ink" x="-330" y="-262" font-size="40" fill="#c84f0c">overhang ~1 ft</text>
+   </g>
+   <g class="eq"><rect x="250" y="560" width="680" height="110" rx="20" fill="#1d1f22"/><text x="590" y="637" text-anchor="middle" class="anton white" font-size="76">40 × 30 = 1,200 sq ft</text></g>`);
+  boardIn(b,T(k,"walk around"),"depth");
+  draw(q(b,".tapeL"),T(k,"tape measure"),1.0);sfx("tape",T(k,"tape measure"));tl.fromTo(q(b,".tapeBody"),{x:0},{x:0},T(k,"tape measure"));
+  tl.set(q(b,".ovh"),{opacity:0},0);tl.set([q(b,".len2"),q(b,".wid"),q(b,".ovl"),q(b,".eq")],{opacity:0},0);
+  show(q(b,".len"),T(k,"length times width"));
+  show(q(b,".ovh"),T(k,"add the overhang"));tl.fromTo(q(b,".ovh"),{scale:.9,transformOrigin:"50% 50%"},{scale:1,duration:.5,ease:"back.out(2)"},T(k,"add the overhang"));sfx("pop",T(k,"add the overhang"));
+  show(q(b,".ovl"),T(k,"sticks out past"));
+  tl.to(q(b,".len"),{opacity:0,duration:.2},T(k,"forty feet long")-.1);show(q(b,".len2"),T(k,"forty feet long"));sfx("pop",T(k,"forty feet long"));
+  show(q(b,".wid"),T(k,"thirty feet wide"));sfx("pop",T(k,"thirty feet wide"));
+  show(q(b,".eq"),T(k,"forty times thirty"));sfx("pop",T(k,"forty times thirty"));
+  boardOut(b,T(k,"now here's the trap")-.2,true);
+  const b2=board(`<rect class="card" x="20" y="60" width="1140" height="600" rx="28"/>
+    <text class="s1 anton" x="200" y="330" text-anchor="middle" font-size="96">1,200</text><text class="s1 ink" x="200" y="400" text-anchor="middle" font-size="40">sq ft</text>
+    <text class="a1 anton org" x="390" y="330" text-anchor="middle" font-size="96">→</text>
+    <text class="s2 anton" x="590" y="330" text-anchor="middle" font-size="96">12</text><text class="s2 ink" x="590" y="400" text-anchor="middle" font-size="40">squares</text>
+    <text class="a2 anton org" x="790" y="330" text-anchor="middle" font-size="96">→</text>
+    <text class="s3 anton" x="980" y="330" text-anchor="middle" font-size="96">36</text><text class="s3 ink" x="980" y="400" text-anchor="middle" font-size="40">bundles</text>
+    <g transform="translate(800,520)"><g class="stp"><rect x="-190" y="-62" width="380" height="124" rx="14" fill="none" stroke="#e5361b" stroke-width="12"/><text x="0" y="36" text-anchor="middle" class="anton red" font-size="104">SHORT</text></g></g>`);
+  boardIn(b2,T(k,"now here's the trap")+.1,"swing");
+  qa(b2,".s1,.a1,.s2,.a2,.s3,.stp").forEach(e=>tl.set(e,{opacity:0},0));
+  qa(b2,".s1").forEach(e=>show(e,T(k,"now here's the trap")+.45));qa(b2,".a1").forEach(e=>show(e,T(k,"to twelve squares")-.2));qa(b2,".s2").forEach(e=>show(e,T(k,"to twelve squares")));
+  qa(b2,".a2").forEach(e=>show(e,T(k,"and order")));qa(b2,".s3").forEach(e=>show(e,T(k,"thirty six bundles")));
+  stamp(q(b2,".stp"),T(k,"that's short"));
+  boardOut(b2,C1(k)+.2);
+}
+// =====================================================================
+// CHAPTER 3 — pitch
+// =====================================================================
+{const k=3;
+  // side profile triangle; rafter angle animates by pitch
+  const b=board(`<rect class="card" x="20" y="20" width="1140" height="680" rx="28"/>
+   <g transform="translate(150,560)">
+     <polygon class="tri" points="0,0 760,0 760,-380" fill="#3f4247" stroke="#1d1f22" stroke-width="6"/>
+     <line x1="0" y1="0" x2="760" y2="0" stroke="#1d1f22" stroke-width="10"/>
+     <text class="fp ink" x="380" y="70" text-anchor="middle" font-size="44">footprint</text>
+     <text class="rs ink org" x="330" y="-250" text-anchor="middle" font-size="44" transform="rotate(-26.6 330 -250)">real roof surface</text>
+     <g class="lvl"><rect x="170" y="-120" width="300" height="34" rx="8" fill="#f2c230" stroke="#1d1f22" stroke-width="4"/><rect x="300" y="-114" width="44" height="22" rx="8" fill="#9be07a" stroke="#1d1f22" stroke-width="3"/></g>
+     <g class="mk12"><line x1="170" y1="-150" x2="470" y2="-150" stroke="#1d1f22" stroke-width="5"/><text x="320" y="-165" text-anchor="middle" class="ink" font-size="42">12 in</text></g>
+     <g class="mk6"><line class="rise" x1="470" y1="-86" x2="470" y2="-236" stroke="#ff6b1a" stroke-width="10"/><text x="490" y="-150" class="anton org" font-size="64" stroke="#1d1f22" stroke-width="4" paint-order="stroke">6 in</text></g>
+   </g>
+   <text class="pt anton" x="1080" y="150" text-anchor="end" font-size="130" stroke="#fff" stroke-width="10" paint-order="stroke">6/12</text>`);
+  boardIn(b,T(k,"the roof is tilted"),"rise");
+  const tri=q(b,".tri");
+  [".lvl",".mk12",".mk6",".pt",".rs"].forEach(s=>tl.set(q(b,s),{opacity:0},0));
+  show(q(b,".rs"),T(k,"bigger than the footprint"));
+  show(q(b,".pt"),T(k,"rises six inches"));sfx("pop",T(k,"rises six inches"));
+  show(q(b,".lvl"),T(k,"hold a level"));sfx("pop",T(k,"hold a level"));
+  show(q(b,".mk12"),T(k,"mark twelve inches"));sfx("tick",T(k,"mark twelve inches"));
+  show(q(b,".mk6"),T(k,"measure straight up"));draw(q(b,".rise"),T(k,"measure straight up"),.6);sfx("tape",T(k,"measure straight up"));
+  boardOut(b,T(k,"now each pitch")-.2,true);
+  // multiplier table with live triangle
+  const rows=[["4/12","× 1.054","",4],["6/12","× 1.118","most common",6],["8/12","× 1.202","",8],["12/12","× 1.414","+41%",12]];
+  const b2=board(`<rect class="card" x="20" y="20" width="1140" height="680" rx="28"/>
+    <g transform="translate(110,560)"><polygon class="tri2" points="0,0 380,0 380,-127" fill="#3f4247" stroke="#1d1f22" stroke-width="6"/></g>
+    <text class="ptl anton" x="300" y="200" text-anchor="middle" font-size="110">4/12</text><text class="p41 anton org" x="300" y="660" text-anchor="middle" font-size="64" stroke="#1d1f22" stroke-width="4" paint-order="stroke">+41% more roof</text>
+    ${rows.map((r,i)=>`<g class="row${i}"><rect class="rbg" x="560" y="${90+i*140}" width="560" height="116" rx="18" fill="#efe7d8"/><text x="590" y="${172+i*140}" class="anton" font-size="78">${r[0]}</text><text x="790" y="${172+i*140}" class="anton org" font-size="78" stroke="#1d1f22" stroke-width="4" paint-order="stroke">${r[1]}</text></g>`).join("")}`);
+  boardIn(b2,T(k,"now each pitch"),"depth");
+  const tri2=q(b2,".tri2"),ptl=q(b2,".ptl");
+  const rt=[T(k,"four twelve roof"),T(k,"a six twelve the"),T(k,"an eight twelve"),T(k,"and a twelve twelve")];
+  rows.forEach((r,i)=>{tl.set(q(b2,".row"+i),{opacity:0},0);show(q(b2,".row"+i),rt[i]);sfx("pop",rt[i],.7);
+    const o={};tl.to(tri2,{attr:{points:`0,0 380,0 380,${-380*r[3]/12}`},duration:.5,ease:"power2.inOut"},rt[i]);
+    tl.call(()=>{},null,rt[i]);tl.set(ptl,{textContent:r[0]},rt[i]);
+    tl.to(q(b2,".row"+i+" .rbg"),{attr:{fill:"#ffd9bf"},duration:.2},rt[i]);if(i>0)tl.to(q(b2,".row"+(i-1)+" .rbg"),{attr:{fill:"#efe7d8"},duration:.2},rt[i])});
+  tl.set(q(b2,".p41"),{opacity:0},0);show(q(b2,".p41"),T(k,"forty one percent"));sfx("pop",T(k,"forty one percent"));
+  boardOut(b2,T(k,"so our twelve hundred")-.2,true);
+  const b3=board(`<rect class="card" x="20" y="60" width="1140" height="600" rx="28"/>
+    <text class="l1 anton" x="590" y="220" text-anchor="middle" font-size="92">1,200 × 1.118 = <tspan class="org" stroke="#1d1f22" stroke-width="4" paint-order="stroke">1,342</tspan> sq ft</text>
+    <text class="l2 anton" x="590" y="420" text-anchor="middle" font-size="150">13.4 squares</text>
+    <g class="l3"><text x="590" y="580" text-anchor="middle" class="anton" font-size="84" fill="#8a8a8a">not 12</text><line x1="460" y1="555" x2="720" y2="545" stroke="#e5361b" stroke-width="14" stroke-linecap="round"/></g>`);
+  boardIn(b3,T(k,"so our twelve hundred"),"swing");
+  [".l1",".l2",".l3"].forEach(s=>tl.set(q(b3,s),{opacity:0},0));
+  show(q(b3,".l1"),T(k,"so our twelve hundred")+.35);show(q(b3,".l2"),T(k,"that's thirteen point"));sfx("pop",T(k,"that's thirteen point"));
+  show(q(b3,".l3"),T(k,"not twelve"));sfx("slash",T(k,"not twelve"));
+  boardOut(b3,C1(k)+.2);
+}
+// =====================================================================
+// CHAPTER 4 — read the label
+// =====================================================================
+{const k=4;
+  const b=board(`<rect class="card" x="20" y="20" width="1140" height="680" rx="28"/>
+   <g transform="translate(60,120)">${bundleSVG(0,300,2.6)}</g>
+   <g class="lbl" transform="translate(640,120)"><rect width="460" height="300" rx="16" fill="#fff" stroke="#1d1f22" stroke-width="6"/>
+     <text x="30" y="70" class="ink" font-size="44">COVERAGE</text>
+     <text class="cov anton" x="30" y="190" font-size="120">33.3</text><text x="300" y="190" class="ink" font-size="40">sq ft</text>
+     <text x="30" y="260" class="ink" font-size="40" fill-opacity=".6">per bundle</text></g>
+   <g class="res"><text x="880" y="545" text-anchor="middle" class="anton org" font-size="100" stroke="#1d1f22" stroke-width="6" paint-order="stroke"><tspan class="bps">3</tspan> per square</text></g>
+   <g class="frm"><rect x="200" y="604" width="780" height="92" rx="20" fill="#1d1f22"/><text x="590" y="670" text-anchor="middle" class="anton white" font-size="64">100 ÷ coverage = bundles per square</text></g>`);
+  A(camTo(P_CELL,VERT?1.36:1.15),.8,C0(k)-.1,"power3.inOut");A({lift:46,cellA:1},.4,C0(k)+.4,"back.out(1.6)");
+  {const t3=T(k,"squares times three");[0,1,2].forEach(i=>{const t=t3+i*.28;tl.to(S.drop,{[i]:0,duration:.3,ease:"power2.in"},t-.3);tl.to(S.land,{[i]:1,duration:.22},t);sfx("thunk",t+.01,.8)});
+   [0,1,2].forEach(i=>{tl.to(S.bOut,{[i]:1,duration:.24,ease:"power2.in"},t3+.9+i*.1);tl.to(S.fill,{[i]:1,duration:.42},t3+1.0+i*.1)});
+   const rs=C1(k)+.5;tl.to(S.fill,{0:0,1:0,2:0,duration:.01},rs);tl.to(S.drop,{0:1,1:1,2:1,duration:.01},rs);tl.to(S.land,{0:0,1:0,2:0,duration:.01},rs);tl.to(S.bOut,{0:0,1:0,2:0,duration:.01},rs);A({lift:0,cellA:0},.01,rs)}
+  boardIn(b,T(k,"read the wrapper")-.3,"rise");
+  [".lbl",".res",".frm"].forEach(s=>tl.set(q(b,s),{opacity:0},0));
+  show(q(b,".lbl"),T(k,"coverage is printed"));sfx("pop",T(k,"coverage is printed"));
+  show(q(b,".res"),T(k,"three bundles to a square"));
+  const cov=q(b,".cov"),bps=q(b,".bps");
+  tl.set(cov,{textContent:"33.3"},0);tl.set(bps,{textContent:"3"},0);
+  const t25=T(k,"twenty five square feet"),t20=T(k,"twenty square feet");
+  tl.set(cov,{textContent:"25"},t25);tl.set(bps,{textContent:"4"},T(k,"that's four"));sfx("pop",t25);sfx("thunk",T(k,"that's four"),.5);
+  tl.set(cov,{textContent:"20"},t20);tl.set(bps,{textContent:"5"},T(k,"that's five"));sfx("pop",t20);sfx("thunk",T(k,"that's five"),.5);
+  tl.fromTo(q(b,".res"),{scale:1.25,transformOrigin:"870px 520px"},{scale:1,duration:.3,ease:"back.out(3)"},T(k,"that's four"));
+  tl.fromTo(q(b,".res"),{scale:1.25,transformOrigin:"870px 520px"},{scale:1,duration:.3,ease:"back.out(3)"},T(k,"that's five"));
+  show(q(b,".frm"),T(k,"divide a hundred"));sfx("pop",T(k,"divide a hundred"));
+  boardOut(b,C1(k)+.2);
+  // designer shingles: heavier, more bundles — camera moves on roof behind
+  A(WIDE(1.0),.01,C1(k)+.45);
+}
+// =====================================================================
+// CHAPTER 5 — waste factor
+// =====================================================================
+{const k=5;
+  const roofIcon=(x,type)=>{ // simple isometric roofs
+    if(type==="gable")return `<g transform="translate(${x},330)"><polygon points="-150,40 0,-40 0,-150 -150,-70" fill="#4b4e54" stroke="#1d1f22" stroke-width="5"/><polygon points="0,-40 150,40 150,-70 0,-150" fill="#2f3236" stroke="#1d1f22" stroke-width="5"/></g>`;
+    if(type==="hip")return `<g transform="translate(${x},330)"><polygon points="-160,40 160,40 70,-90 -70,-90" fill="#4b4e54" stroke="#1d1f22" stroke-width="5"/><polygon points="-160,40 -70,-90 -110,-20" fill="#2f3236" stroke="#1d1f22" stroke-width="5"/><line class="hipln" x1="-160" y1="40" x2="-70" y2="-90" stroke="#ff6b1a" stroke-width="12" stroke-linecap="round"/></g>`;
+    return `<g transform="translate(${x},330)"><polygon points="-160,40 40,40 -20,-80 -100,-80" fill="#4b4e54" stroke="#1d1f22" stroke-width="5"/><polygon points="0,40 160,40 120,-40 40,-40" fill="#3f4247" stroke="#1d1f22" stroke-width="5"/><polygon points="-40,-20 30,-20 0,-120" fill="#55595f" stroke="#1d1f22" stroke-width="5"/><line class="valln" x1="40" y1="40" x2="20" y2="-20" stroke="#4fb3ff" stroke-width="12" stroke-linecap="round"/></g>`};
+  const b=board(`<rect class="card" x="20" y="20" width="1140" height="680" rx="28"/>
+    <g class="r0">${roofIcon(220,"gable")}<text x="220" y="470" text-anchor="middle" class="ink" font-size="52">Gable</text><text class="p0 anton org" x="220" y="610" text-anchor="middle" font-size="120" stroke="#1d1f22" stroke-width="6" paint-order="stroke">+10%</text></g>
+    <g class="r1">${roofIcon(590,"hip")}<text x="590" y="470" text-anchor="middle" class="ink" font-size="52">Hip</text><text class="p1 anton org" x="590" y="610" text-anchor="middle" font-size="120" stroke="#1d1f22" stroke-width="6" paint-order="stroke">+15%</text></g>
+    <g class="r2">${roofIcon(960,"cut")}<text x="960" y="470" text-anchor="middle" class="ink" font-size="52">Cut-up</text><text class="p2 anton org" x="960" y="610" text-anchor="middle" font-size="104" stroke="#1d1f22" stroke-width="6" paint-order="stroke">+15–20%</text></g>
+    <g class="hl"><text x="430" y="150" class="ink" font-size="44" fill="#c84f0c">hip</text></g>
+    <g class="vl"><text x="990" y="150" class="ink" font-size="44" fill="#2a7fc1">valley</text></g>`);
+  boardIn(b,C0(k)+.1,"depth");
+  [".r0",".r1",".r2",".p0",".p1",".p2",".hl",".vl"].forEach(s=>tl.set(q(b,s),{opacity:0},0));
+  show(q(b,".r0"),C0(k)+.4);show(q(b,".r1"),C0(k)+.6);show(q(b,".r2"),C0(k)+.8);show(q(b,".hl"),T(k,"a hip is"));draw(q(b,".hipln"),T(k,"a hip is"),.5);sfx("pop",T(k,"a hip is"));
+  show(q(b,".vl"),T(k,"a valley is"));draw(q(b,".valln"),T(k,"a valley is"),.5);sfx("pop",T(k,"a valley is"));
+  tl.fromTo(q(b,".r0"),{scale:1.12,transformOrigin:"220px 330px"},{scale:1,duration:.35,ease:"back.out(2)"},T(k,"simple gable roof"));sfx("pop",T(k,"simple gable roof"));
+  [[".p0","add about ten"],[".p1","add about fifteen"],[".p2","fifteen to twenty"]].forEach(([s,p])=>{const t=T(k,p);tl.fromTo(q(b,s),{opacity:0,scale:1.8,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.25,ease:"power4.in"},t);sfx("stamp",t+.22,.7)});
+  boardOut(b,T(k,"our house is")-.2,true);
+  const b2=board(`<rect class="card" x="20" y="20" width="1140" height="680" rx="28"/>
+    <text class="e1 anton" x="590" y="170" text-anchor="middle" font-size="96">13.4 + 10% = 14.8</text>
+    <text class="e2 anton" x="590" y="330" text-anchor="middle" font-size="96">round up → <tspan class="org" stroke="#1d1f22" stroke-width="5" paint-order="stroke">15 squares</tspan></text>
+    <text class="e3 anton" x="590" y="520" text-anchor="middle" font-size="160">× 3 = <tspan class="org" stroke="#1d1f22" stroke-width="6" paint-order="stroke">45</tspan></text>
+    <text class="e4 ink" x="590" y="620" text-anchor="middle" font-size="52">bundles</text>`);
+  boardIn(b2,T(k,"our house is"),"swing");
+  [".e1",".e2",".e3",".e4"].forEach(s=>tl.set(q(b2,s),{opacity:0},0));
+  show(q(b2,".e1"),T(k,"our house is")+.3);show(q(b2,".e2"),T(k,"you always round up"));sfx("pop",T(k,"round up to"));
+  show(q(b2,".e3"),T(k,"times three"));show(q(b2,".e4"),T(k,"forty five bundles"));sfx("thunk",T(k,"forty five bundles"));
+  boardOut(b2,C1(k)+.2);
+}
+// =====================================================================
+// CHAPTER 6 — myth or fact
+// =====================================================================
+{const k=6;
+  const items=[["A bundle always covers 33 sq ft","a bundle of shingles","myth that's the","MYTH"],
+               ["A steep roof needs the same bundles as a flat one","a steep roof","myth a twelve","MYTH"],
+               ["You can fold architectural shingles over the ridge","you can fold","myth they're thick","MYTH"],
+               ["Leftover bundles are wasted money","leftover bundles","mostly myth","MOSTLY MYTH"]];
+  const wrapLines=(s,n)=>{const w=s.split(" ");const L=[];let cur="";w.forEach(x=>{if((cur+" "+x).trim().length>n){L.push(cur.trim());cur=x}else cur+=" "+x});L.push(cur.trim());return L};
+  items.forEach((it,i)=>{
+    const lines=wrapLines(it[0],22);
+    const b=board(`<rect class="card" x="60" y="40" width="1060" height="640" rx="28"/>
+      <text x="590" y="140" text-anchor="middle" class="ink" font-size="48" fill="#c84f0c">MYTH OR FACT? ${i+1}/4</text>
+      ${lines.map((l,j)=>`<text x="590" y="${270+j*96}" text-anchor="middle" class="anton" font-size="84">${l}</text>`).join("")}
+      <g transform="translate(590,560)"><g class="st"><rect x="${-50-it[3].length*(it[3].length>5?24:30)}" y="-70" width="${100+it[3].length*(it[3].length>5?48:60)}" height="132" rx="16" fill="none" stroke="#e5361b" stroke-width="14"/><text x="0" y="36" text-anchor="middle" class="anton red" font-size="${it[3].length>5?84:120}">${it[3]}</text></g></g>`);
+    const tin=T(k,it[1])-.35;
+    boardIn(b,tin,i%2?"swing":"rise");tl.set(q(b,".st"),{opacity:0},0);
+    stamp(q(b,".st"),T(k,it[2])-.15);
+    const nxt=i<3?T(k,items[i+1][1])-.55:T(k,"keep one bundle")-.25;boardOut(b,nxt,true);
+  });
+  // a keep-one tip pop
+  const keep=lab("Keep 1 bundle for repairs","big");
+  keep.style.fontSize=(VERT?96:130)+"px";Object.assign(keep.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?700:380)+"px"});
+  show(keep,T(k,"keep one bundle"));tl.to(keep,{opacity:0,duration:.3},C1(k)+.1);A({dim:0},.4,C1(k)+.1);
+}
+// =====================================================================
+// CHAPTER 7 — starter and ridge cap (back on the roof)
+// =====================================================================
+{const k=7;
+  A(WIDE(.92),.8,C0(k)-.2,"power3.inOut");
+  const P_EAVE=measure(800,1120),P_RIDGE=measure(800,60);
+  A(camTo(P_EAVE,(VERT?1.6:1.3)*SC_ALL/SC_ALL*1.0,VERT?0:-60),1.0,T(k,"first row along")-.3,"power3.inOut");
+  A(WIDE(.92),.9,T(k,"up the rakes")-.2,"power3.inOut");
+  A(WIDE(1.08),4,T(k,"those are the slanted"),"sine.inOut");
+  A(WIDE(.9),.8,T(k,"our house has")-.3,"power3.inOut");
+  A(camTo(P_RIDGE,VERT?1.5:1.25,VERT?120:120),1.0,T(k,"ridge cap goes")-.2,"power3.inOut");
+  A(WIDE(.95),.9,T(k,"forty divided by")-.3,"power3.inOut");
+  const te=T(k,"along the eaves"),tr=T(k,"up the rakes"),tri=T(k,"ridge cap goes");
+  AE(S.edge,{eave:1},.6,te,"power2.inOut");sfx("tape",te);
+  A({starter:1},1.2,T(k,"first row along"),"power2.inOut");
+  AE(S.edge,{rakeL:1,rakeR:1},.6,tr,"power2.inOut");sfx("tape",tr);
+  const le=anchor(lab("eave 40 ft"),800,1110),ll=anchor(lab("rake ~17 ft"),130,600),lr=anchor(lab("rake ~17 ft"),1470,600);
+  popIn(le,T(k,"two forty foot")-.2);popIn(ll,T(k,"four rake edges"));popIn(lr,T(k,"four rake edges")+.15);
+  const x2a=anchor(lab("× 2 sides"),800,900);x2a.style.background="#1d1f22";x2a.style.color="#fff";popIn(x2a,T(k,"that's eighty"));
+  const sum=lab('80 + 67 ≈ 147 ft → <span style="color:#ff7a26">2 bundles of starter</span>',"big");sum.style.fontSize=(VERT?60:76)+"px";
+  Object.assign(sum.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?470:70)+"px"});
+  show(sum,T(k,"a hundred forty seven"));tl.to(sum,{opacity:0,duration:.3},tri-.2);
+  [le,ll,lr,x2a].forEach(e=>popOut(e,tri-.3));
+  AE(S.edge,{eave:0,rakeL:0,rakeR:0},.4,tri-.3);
+  AE(S.edge,{ridge:1},.7,tri,"power2.inOut");sfx("tape",tri);
+  const lrdg=anchor(lab("ridge 40 ft"),800,40);popIn(lrdg,T(k,"our ridge is"));
+  const r2=lab('40 ÷ 25 = 1.6 → <span style="color:#ff7a26">2 bundles of ridge cap</span>',"big");r2.style.fontSize=(VERT?60:76)+"px";
+  Object.assign(r2.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?470:70)+"px"});
+  show(r2,T(k,"forty divided by"));popOut(lrdg,C1(k));tl.to(r2,{opacity:0,duration:.3},C1(k)+.1);AE(S.edge,{ridge:0},.4,C1(k));
+  A({starter:0},.3,C1(k)+.1);
+}
+// =====================================================================
+// CHAPTER 8 — the whole house (order ticket)
+// =====================================================================
+{const k=8;
+  const steps=[["Footprint","40 × 30 = 1,200 sq ft","footprint with overhangs"],["Pitch 6/12","× 1.118 ≈ 1,342 sq ft","six twelve pitch"],["Squares","÷ 100 = 13.4","divide by a hundred"],["Waste +10%","14.8 → 15 squares","simple gable so"],["Shingles","15 × 3 = 45 bundles","check the label"],["Starter + ridge","2 + 2 bundles","then by length"]];
+  const b=board(`<rect class="card" x="20" y="10" width="1140" height="700" rx="28"/>
+    <text x="70" y="80" class="ink" font-size="44" fill="#c84f0c">ORDER TICKET</text>
+    ${steps.map((s,i)=>`<g class="st${i}"><text x="70" y="${170+i*92}" class="ink" font-size="50">${s[0]}</text><text x="1110" y="${170+i*92}" text-anchor="end" class="anton" font-size="66">${s[1]}</text><line x1="70" y1="${192+i*92}" x2="1110" y2="${192+i*92}" stroke="#1d1f22" stroke-opacity=".15" stroke-width="3"/></g>`).join("")}`);
+  boardIn(b,T(k,"let's run")-.1,"rise");
+  steps.forEach((s,i)=>{tl.set(q(b,".st"+i),{opacity:0},0);show(q(b,".st"+i),i?T(k,s[2]):T(k,"let's run")+.4);sfx("tick",T(k,s[2]),.7)});
+  boardOut(b,T(k,"compare that")-.2,true);
+  const b2=board(`<rect class="card" x="20" y="60" width="1140" height="600" rx="28"/>
+    <text x="80" y="200" class="ink" font-size="46">Did the math</text><rect class="bar1" x="420" y="140" width="675" height="90" rx="14" fill="#ff6b1a" stroke="#1d1f22" stroke-width="5"/><text class="v1 anton" x="440" y="212" font-size="72">45</text>
+    <text x="80" y="380" class="ink" font-size="46">Skipped pitch + waste</text><rect class="bar2" x="420" y="320" width="540" height="90" rx="14" fill="#8a8d93" stroke="#1d1f22" stroke-width="5"/><text class="v2 anton white" x="440" y="392" font-size="72">36</text>
+    <rect class="gap" x="960" y="320" width="135" height="90" rx="10" fill="none" stroke="#e5361b" stroke-width="8" stroke-dasharray="16 10"/>
+    <g transform="translate(590,560)"><text class="gt anton red" x="0" y="0" text-anchor="middle" font-size="96">9 bundles short</text></g>`);
+  boardIn(b2,T(k,"compare that"),"depth");
+  tl.set([q(b2,".gap"),q(b2,".gt")],{opacity:0},0);
+  tl.fromTo(q(b2,".bar1"),{attr:{width:0}},{attr:{width:675},duration:.7,ease:"power2.out"},T(k,"compare that")+.3);
+  tl.fromTo(q(b2,".bar2"),{attr:{width:0}},{attr:{width:540},duration:.7,ease:"power2.out"},T(k,"thirty six bundles"));
+  show(q(b2,".gap"),T(k,"nine bundles short"));stamp(q(b2,".gt"),T(k,"nine bundles short")+.1);
+  boardOut(b2,C1(k)+.2);
+}
+// =====================================================================
+// CHAPTER 9 — recap checklist + end card
+// =====================================================================
+{const k=9;
+  const items=[["Measure the footprint + overhangs","measure the footprint"],["× pitch multiplier","multiply by the pitch"],["÷ 100 = squares","divide by a hundred"],["+ waste, round up","add ten percent"],["× bundles per square (label)","multiply by the bundles"],["Starter + ridge cap by the foot","and order starter"]];
+  const b=board(`<rect class="card" x="20" y="10" width="1140" height="700" rx="28"/>
+    ${items.map((s,i)=>`<g class="it${i}"><rect x="70" y="${58+i*106}" width="70" height="70" rx="12" fill="#fff" stroke="#1d1f22" stroke-width="6"/><path class="ck${i}" d="M84 ${96+i*106} l18 18 l32 -40" fill="none" stroke="#ff6b1a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><text x="175" y="${112+i*106}" class="anton" font-size="62">${s[0]}</text></g>`).join("")}`);
+  boardIn(b,T(k,"so here's the")-.1,"rise");
+  items.forEach((s,i)=>{tl.set(q(b,".it"+i),{opacity:.25},0);const t=T(k,s[1]);tl.to(q(b,".it"+i),{opacity:1,duration:.2},t);tl.set(q(b,".ck"+i),{opacity:0},0);tl.set(q(b,".ck"+i),{opacity:1},t);draw(q(b,".ck"+i),t,.3);sfx("check",t+.05)});
+  boardOut(b,T(k,"now you know")-.3);
+  A(camTo(P_CELL,VERT?1.3:1.1),1.6,T(k,"now you know")-.4,"power2.inOut");
+  A({lift:46,cellA:1},.4,T(k,"now you know"),"back.out(1.6)");
+  tl.to(S.fill,{0:1,1:1,2:1,duration:.6,ease:"power2.out"},T(k,"now you know")+.3);
+  const nyk=lab("Now you know","big");nyk.style.fontSize=(VERT?150:150)+"px";Object.assign(nyk.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?470:70)+"px"});
+  show(nyk,T(k,"now you know"),.4);sfx("hit",T(k,"now you know"));
+  const brand=document.getElementById("brand");Object.assign(brand.style,{left:"0px",width:W+"px",textAlign:"center",top:(VERT?1560:940)+"px",fontSize:(VERT?64:56)+"px",letterSpacing:"6px"});
+  show(brand,T(k,"any roof needs"),.5);
+}
+tl.to({},{duration:Math.max(0,DURATION-tl.duration())},tl.duration());
+
+// ---------- captions ----------
+const KEYW=new Set(["square","squares","bundle","bundles","pitch","waste","starter","ridge","myth","fact","footprint","overhang","overhangs","label","wrapper","hip","valley","gable","eaves","rakes","multiplier","short"]);
+const toks=TIMING.cap.map(w=>({s:w[0].replace(/[",]$/,'').replace(/[.?!:;]+$/,''),raw:w[0],b:w[1],e:w[2],k:w[3]}));
+const groups=[];let g=[];
+toks.forEach((t,i)=>{g.push(t);const raw=[t.raw];const nxt=toks[i+1];const brk=!nxt||g.length>=3||(nxt.b-t.e>.3)||/[.,?!:;]$/.test(raw?raw[0]:"")||nxt.k!==t.k;if(brk){groups.push(g);g=[]}});
+const cap=document.getElementById("cap");Object.assign(cap.style,{top:(VERT?1380:H-140)+"px"});
+const CFS=VERT?88:58;
+function render(){
+  const t=tl.time();
+  BL.forEach((b,k)=>{const f=[.21,.17,.13][k];const base=[[-120,-100],[W*.5,H*.35],[W*.15,H*.65]][k];b.style.transform=`translate(${base[0]+Math.sin(t*f*3+k)*140}px,${base[1]+Math.cos(t*f*2.5+k*2)*100}px)`});
+  gctx.putImageData(grainFrames[Math.floor(t*12)%6],0,0);
+  const br=1+Math.sin(t*1.3)*.006;
+  camEl.style.transform=`translate(${S.cx+Math.sin(t*.8)*5}px,${S.cy+Math.cos(t*.7)*4}px) scale(${S.cs*br})`;
+  plane.style.transform=planeT();
+  document.getElementById("dim").style.opacity=S.dim;
+  hook.style.opacity=1-S.hookOut;hook.style.transform=`translateY(${-S.hookOut*120}px)`;hook.style.filter=S.hookOut>0?`blur(${S.hookOut*14}px)`:"none";
+  cntEl.textContent=Math.floor(S.cnt);slash.style.transform=`rotate(-14deg) scaleX(${S.slash})`;slash.style.opacity=S.slash>0?1:0;
+  TALLY.forEach((e,i)=>{const v=S["t"+i]*(1-S.tallyOut);e.style.opacity=v>0.01?1:0;e.style.transform=`scale(${v})`});
+  CHK.forEach((c,i)=>{const p=S.chalk[i],s=S.snap[i];
+    c.e.style.transform=(c.o=="h"?`scaleX(${p})`:`scaleY(${p})`)+` ${c.o=="h"?"scaleY":"scaleX"}(${1+Math.sin(s*Math.PI*5)*(1-s)*1.6})`;c.e.style.opacity=p>0?1:0;
+    c.dust.forEach((d,k)=>{const r=rng(i*31+k)();const along=(k+.5)/8;const px=c.o=="h"?along*1600:c.x,py=c.o=="h"?c.y:along*1200;const off=(r-.5)*140*s,off2=((k%2)?1:-1)*(20+60*r)*s;
+      d.style.left=(px+(c.o=="h"?off:off2)-11)+"px";d.style.top=(py+(c.o=="h"?off2:off)-11)+"px";d.style.opacity=s>0&&s<1?(1-s)*.9:0;d.style.transform=`scale(${.6+s*1.8})`})});
+  cellMarks.forEach((e,i)=>{e.style.opacity=S.cells[i]>0.01?Math.min(1,S.cells[i]):0;e.style.transform=`scale(${.85+.15*Math.min(1,S.cells[i])})`});
+  for(const n in EDGE){const v=S.edge[n];const e=EDGE[n];e.style.opacity=v>0?1:0;e.style.transform=(n==="eave"||n==="ridge")?`scaleX(${v})`:`scaleY(${v})`}
+  document.getElementById("starter").style.transform=`translateZ(2px) scaleX(${S.starter})`;document.getElementById("starter").style.opacity=S.starter>0?1:0;
+  cell.style.transform=`translateZ(${S.lift}px)`;document.getElementById("cellShadow").style.opacity=S.lift/46*.9;document.getElementById("cellLine").style.opacity=S.cellA;
+  const dB=document.getElementById("dlB"),dR=document.getElementById("dlR");dB.style.transform=`translateZ(2px) scaleX(${S.dimA})`;dR.style.transform=`translateZ(2px) scaleY(${S.dimB})`;dB.style.opacity=S.dimA>0?1:0;dR.style.opacity=S.dimB>0?1:0;
+  B.forEach((o,i)=>{const z=90+S.drop[i]*760;const squash=1-Math.sin(S.land[i]*Math.PI)*.12;const out=S.bOut[i];
+    o.b.style.opacity=(S.drop[i]<1&&out<1)?1:0;o.b.style.transform=`translateZ(${z*(1-out)}px) scale(${1+out*.06},${squash*(1-out*.92)})`;
+    o.sh.style.opacity=(S.drop[i]<1&&out<1)?(1-S.drop[i])*(1-out):0;document.getElementById("s"+i).style.clipPath=`inset(0 ${100-S.fill[i]*100}% 0 0)`});
+  if(window.CLIPSTART!==undefined)BOUT.forEach(([b,to])=>{if(to<=window.CLIPSTART+.5)b.style.visibility="hidden"});
+  ANCH.forEach(([el,a])=>{if(+getComputedStyle(el).opacity<=0.001&&el.style.opacity!=="")return;const r=a.getBoundingClientRect();el.style.left=r.left+"px";el.style.top=r.top+"px";el.style.translate="-50% -50%"});
+  // captions (hidden while a chapter title is up)
+  let html="";const inTitle=titleAt.some(([a,k])=>t>=a-.1&&t<C0(k)-.1);
+  if(!inTitle)for(const gr of groups){const s0=gr[0].b-.06,e0=gr[gr.length-1].e+.25;if(t>=s0&&t<e0){const pop=Math.min(1,(t-s0)/.12);
+    html=`<div style="transform:translateY(${(1-pop)*20}px) scale(${.92+.08*pop})">`+gr.map(w=>`<span class="cw${KEYW.has(norm(w.s))||/\d/.test(w.s)?" key":""}" style="font-size:${CFS}px;margin:0 ${CFS*.14}px;opacity:${t>=w.b-.03?1:.45}">${w.s}</span>`).join("")+`</div>`;break}}
+  if(location.search.includes("nocap=1"))html="";
+  if(cap._h!==html){cap.innerHTML=html;cap._h=html}
+}
+const chapters=CH.map((c,i)=>({k:i,start:i?C1(i-1)+.25:0,title:CHN[i]||"Intro"}));
+const cb=document.getElementById('clipBanner'),ec=document.getElementById('endcard');
+window.OPENER={setClip:txt=>{cb.textContent=txt;cb.style.display=txt?'block':'none'},endcard:p=>{ec.style.opacity=p;ec.querySelector('.e1').style.transform=`translateY(${(1-p)*40}px)`},S,W,H,DURATION,tl,SFX,MISS,chapters,ready:false,seek:t=>{tl.time(t);render()}};
+document.fonts.ready.then(()=>{tl.time(0);render();window.OPENER.ready=true;
+  if(!location.search.includes("clean=1")){tl.eventCallback("onComplete",()=>tl.play(0));tl.play(0)}});
+})();
+</script>
+</body>
+</html>
