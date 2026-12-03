@@ -1,0 +1,14 @@
+scene: tape
+voice: speko:inworld:inworld-tts-2:Edward
+speed: 1
+---
+Your *tape measure* has secrets most people never notice.
+Secret one: the hook is *loose* on purpose.
+It slides the thickness of the hook, so pushing *and* pulling both read *true.*
+Secret two: the *red numbers* every {16 inches.|sixteen inches.} That's where *studs* go.
+Secret three: the little *black diamonds.* They space *five joists* across an {8-foot|eight-foot} sheet.
+Secret four: the hook has a *slot.* Catch it on a *nail or screw head* and measure alone.
+Secret five: the *case size* is printed on the back. Add it when you measure *inside* a window or door.
+Loose hook. Red sixteens. Black diamonds. Nail slot. Case size.
+And now you know your *tape measure* better than most.
+Follow for a new *trade tip* every day.

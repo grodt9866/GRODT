@@ -1,0 +1,17 @@
+scene: studs
+voice: speko:inworld:inworld-tts-2:Edward
+speed: 1
+---
+You don't need a *stud finder* to find a stud.
+Tip one: look at the *outlets.* The box is almost always nailed to a stud.
+So the stud is right beside it, on the *left* or the *right.*
+Tip two: studs are usually {*16 inches*|sixteen inches} apart, measured from the *corner.*
+Find one, and you can measure to the *next one.*
+Tip three: check the *baseboard.* Those little nail holes go into studs.
+Tip four: slide a *magnet* along the wall. It sticks to the *drywall screws.*
+A line of screws, straight up and down? That's a *stud.*
+Tip five: knock. Hollow means *empty space.* A dull thud means *solid wood.*
+Before you drill, test with a *small nail* first.
+Outlets. Sixteen inches. Baseboard. Magnet. Knock.
+And now you know how to find a *stud* without a stud finder.
+Follow for a new *trade tip* every day.
