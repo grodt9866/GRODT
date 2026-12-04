@@ -1,0 +1,5 @@
+data/
+vault/
+dashboard/state.json
+dashboard/state.json.tmp
+__pycache__/
