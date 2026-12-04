@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Hard Hat research",
+  "behavior": "create",
+  "noteContentFormat": "## Why it matters for Hard Hat\n\n\n## Highlights\n{{highlights|map: item => item.text|join:\"\\n\\n\"}}\n\n## Page\n{{content}}",
+  "properties": [
+    {"name": "title", "value": "{{title}}", "type": "text"},
+    {"name": "source", "value": "{{url}}", "type": "text"},
+    {"name": "author", "value": "{{author|split:\\\", \\\"|wikilink|join}}", "type": "multitext"},
+    {"name": "clipped", "value": "{{date}}", "type": "date"},
+    {"name": "tags", "value": "clipping, hardhat", "type": "multitext"},
+    {"name": "related", "value": "[[Hard Hat Facts]]", "type": "multitext"}
+  ],
+  "triggers": [],
+  "noteNameFormat": "{{title}}",
+  "path": "Clippings"
+}
