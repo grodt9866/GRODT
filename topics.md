@@ -15,3 +15,4 @@ One line per posted Reel: date | topic | Instagram link. The daily video task re
 2026-12-05 | eve | Clip: shingle myth or fact | IG/TT scheduled 6:12 PM via Metricool
 2026-12-03 | long | jobsite know-how | Day 1 skills | Your Tape Measure Isn't Broken + 6 More Day 1 Skills | YT: https://www.youtube.com/watch?v=COYyB-fcOZE (public 9:00 AM)
 2026-12-03 | noon | How to shim a door so it stays shut (3 tips) | IG: media 17979299379183668 | FB: no page (only Holiday Lights connected) | YT: https://www.youtube.com/watch?v=WFHcdHhDwhA | TT: yes
+2026-12-03 | evening | How to stop a squeaky floor (3 tips) | IG: media 18142758793727210 | FB: no page (only Holiday Lights connected) | YT: failed (rate-limited x2) | TT: no
