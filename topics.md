@@ -21,3 +21,5 @@ One line per posted Reel: date | topic | Instagram link. The daily video task re
 2026-12-04 | evening | How to set up a ladder safely (3 tips) | IG: buffer post 6b136228a9e9f3efc0eadc2f (sent 6:02 PM) | FB: 1415448944988090_122103789153565947 | YT: buffer 6b136234eaa13026b6270fb0 rescheduled 11:30 PM (6 PM hit Buffer daily limit; Windsor YT quota used up) | TT: skipped (user: no more TikToks today)
 2026-12-05 | noon | How to cut a straight paint line (3 tips) | IG: buffer https://www.instagram.com/reel/Dgk-yblhsWe/ | FB: 1415448944988090_122104527477565947 | YT: buffer https://www.youtube.com/shorts/Awr2CMk8tNM | TT: buffer https://tiktok.com/@hardhat258/video/7715897325729762573
 2026-12-05 | eve | How a nail gun works (cutaway, Exploded View style, 99 s) | IG/YT Short/TT scheduled 3:03 PM via Buffer | FB: not posted
+
+- 2026-12-06 15:03 MT — How an Impact Driver Works (cutaway, 92 s) — IG Reel / TikTok / YT Short via Buffer; FB not posted. Critic R1 6.1/5.3/5.8/6.3, R2 6.6/5.8/5.9/6.7, R3 6.8/6.0/6.8/7.1 (bar 8 not reached)
