@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 15m Recorder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trader's night-desk terminal, exact and quiet; the explainer reads like a calm field note.
+   IDEA: the recorder's own screen: the monitor from the video, running live in the page.
+   PICTURE: the dashboard itself (chart, torus, clock, results grid, terminal log) fills the first screen.
+   COLOUR and TYPE: near-black slate, teal price line, green up, red down, gold for target and misses; Plex Mono figures, Inter text.
+   LAYOUT: status bar, dashboard in two columns (one below 900px), then what the video shows, load your data, run it yourself. */
+:root{color-scheme:dark;--bg:#121419;--panel:#1a1d23;--panel2:#16181d;--line:#2a2e36;--ink:#dde1e8;--dim:#8a919d;
+ --up:#4cd964;--down:#ef5350;--teal:#5fe3c6;--gold:#f5c542;--violet:#b48cff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.mono,.v,.cell,.log,header .val{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--teal)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}
+header{border-bottom:1px solid var(--line);background:var(--panel2)}
+.bar{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:flex-end;padding:14px 0}
+.brand{margin-right:auto}
+.brand h1{font:800 clamp(22px,3vw,30px)/1.05 Inter,sans-serif;margin:0;text-wrap:balance}
+.brand p{margin:4px 0 0;color:var(--dim);font-size:13px}
+header .k{font-size:13px;color:var(--dim)}
+header .val{font-size:clamp(18px,2.2vw,24px);font-weight:700;white-space:nowrap}
+header .s{font-size:13px;color:var(--dim);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--up);border-radius:20px;color:var(--up);font-size:13px;white-space:nowrap}
+.pill.mine{border-color:var(--violet);color:var(--violet)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.tape{padding:7px 0;color:var(--dim);white-space:nowrap;overflow:hidden;font-size:13px;border-top:1px solid var(--line)}
+.u{color:var(--up)}.d{color:var(--down)}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:12px;padding:14px 0 28px}
+.col{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin-bottom:8px}
+.title b{color:var(--teal);font-weight:600}
+.fig{position:relative;min-height:240px}.fig.tall{min-height:330px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.box{border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+.box .k{font-size:13px;color:var(--dim)}
+.v{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.2}
+.box .s{font-size:13px;color:var(--dim)}
+.prog{grid-column:1/3}
+.meter{height:5px;background:var(--line);border-radius:3px;margin:8px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cell{border-radius:5px;padding:5px 2px;text-align:center;font-size:13px;border:1px solid;line-height:1.25}
+.cell.Up{background:#1d3622;border-color:#2f6b39}.cell.Down{background:#3a1d20;border-color:#74302f}
+.cell .p{font-size:16px;font-weight:700}.cell.Up .p{color:var(--up)}.cell.Down .p{color:var(--down)}
+.cell .t{color:var(--dim)}.miss{color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end;font-size:13px;color:var(--dim);margin-top:6px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.log{background:#0b0c0f;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5;height:260px;overflow:hidden;white-space:pre;color:#c9ced6}
+.log .sv{color:var(--teal)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#232730;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--teal)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);color:#0b1a16;border-color:var(--teal)}
+.band{padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+.band h2{font:800 clamp(26px,3.4vw,40px)/1.05 Inter,sans-serif;margin:0 0 14px;text-wrap:balance;max-width:24ch}
+.band p,.band li{max-width:68ch;color:#c3c8d1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;font-size:15px}
+.callout{border-left:3px solid var(--gold);padding:10px 14px;background:#1f1c12;border-radius:0 8px 8px 0;max-width:72ch;margin-top:18px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--dim);margin-top:14px}
+.drop.over{border-color:var(--teal);color:var(--ink)}
+.status{margin-top:10px;font-size:15px;min-height:1.5em}
+textarea{width:100%;min-height:140px;background:#0b0c0f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:15px "IBM Plex Mono",monospace}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+pre{overflow-x:auto;background:#0b0c0f;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 "IBM Plex Mono",monospace;max-height:420px}
+code{overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace;font-size:.92em;color:var(--teal)}
+ol.steps li{margin-bottom:8px}
+.files{display:grid;gap:10px;margin-top:16px}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px 10px}
+.file .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.file .row span{color:var(--dim);font-size:14px}
+footer{padding:26px 0 40px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{gap:10px 20px}.grid{gap:4px}.cell .p{font-size:14px}.log{height:200px}}
+@media(prefers-reduced-motion:reduce){.pill i{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="bar">
+   <div class="brand"><h1>BTC 15-minute recorder</h1><p>Kalshi “Up or down in 15 minutes” markets, recorded window by window</p></div>
+   <div><div class="k">BTC stand-in</div><div class="val" id="btc">—</div><div class="s mono" id="btcd">&nbsp;</div></div>
+   <div><div class="k">Window closes in</div><div class="val" id="left">—</div><div class="s mono" id="tick">&nbsp;</div></div>
+   <div><div class="k">Yes (up) costs</div><div class="val" id="yes">—</div><div class="s">≈ market’s chance of up</div></div>
+   <div><div class="k">Eastern time</div><div class="val" id="et">—</div><div class="s"><span class="pill" id="mode"><i></i>demo data</span></div></div>
+  </div>
+  <div class="tape mono" id="tape">&nbsp;</div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="dash" aria-label="Dashboard">
+  <div class="col">
+   <div class="panel"><div class="title"><span>BTC vs window target</span><b id="feeds">—</b></div><div class="fig"><canvas id="chart"></canvas></div></div>
+   <div class="panel"><div class="title"><span>Torus: around the ring is time of day, around the tube is the day</span><b id="nwin">—</b></div><div class="fig tall"><canvas id="torus"></canvas></div></div>
+   <div class="panel"><div class="title"><span>Clock: one ring per day, out from the center</span><b>gold line = now</b></div><div class="fig tall"><canvas id="radial"></canvas></div>
+    <div class="legend"><span><i style="background:var(--up)"></i>settled up</span><span><i style="background:var(--down)"></i>settled down</span><span><i style="background:var(--gold)"></i>stand-in disagreed</span></div></div>
+  </div>
+  <div class="col">
+   <div class="panel"><div class="title"><span>Scoreboard</span><b>all recorded windows</b></div>
+    <div class="score">
+     <div class="box"><div class="k">Windows</div><div class="v" id="sw">0</div><div class="s" id="swd">&nbsp;</div></div>
+     <div class="box"><div class="k">Settled up</div><div class="v" id="su">—</div><div class="s">coin flip = 50%</div></div>
+     <div class="box"><div class="k">Stand-in agrees</div><div class="v" id="sa">—</div><div class="s" id="sad">&nbsp;</div></div>
+     <div class="box"><div class="k">Stand-in gap</div><div class="v" id="sg">—</div><div class="s">avg vs Kalshi settle</div></div>
+     <div class="box prog"><div class="k">Recording progress (goal: 7 days)</div><div class="v" id="sp">Day 0.0 of 7</div>
+      <div class="meter"><i id="spb" style="width:0"></i></div><div class="s" id="spd">&nbsp;</div></div>
+    </div>
+   </div>
+   <div class="panel"><div class="title"><span>Results, latest 35</span><b>yes cost at open</b></div><div class="grid" id="grid"></div></div>
+   <div class="panel"><div class="title"><span>Recorder log</span><b class="mono">recorder.py</b></div><div class="log" id="log" aria-live="off"></div>
+    <div class="controls" id="speed" role="group" aria-label="Demo speed">
+     <button data-s="1" aria-pressed="false">Real time</button><button data-s="60" aria-pressed="true">60× speed</button><button id="reseed">New demo week</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="video">
+  <h2>What the video actually shows</h2>
+  <p>The “thx claude” clip pans across a monitor running a homemade tool. It records Kalshi’s Bitcoin markets that ask one question every 15 minutes: will BTC close at or above a target price? The tool does not trade. It watches, writes everything down, and draws it.</p>
+  <div class="cards">
+   <div class="card"><h3>The terminal</h3><p>A Python script logs BTC from three exchanges (“3/3 feeds”), the open <code>KXBTC15M</code> market, the YES price, the target and the time left, every ~30 seconds.</p></div>
+   <div class="card"><h3>The scoreboard</h3><p>818 windows, 47.1% settled up, and “Day 7.0 of 7: ready for Phase 3, model + backtest.” A week of data, no model yet.</p></div>
+   <div class="card"><h3>The 99.6%</h3><p>That’s “stand-in agrees”: how often their own 3-exchange price called the window the same way Kalshi settled it. It checks data quality. It isn’t a win rate.</p></div>
+   <div class="card"><h3>The torus and the clock</h3><p>Every window plotted by time of day and by day, green for up and red for down, so patterns by hour would stand out.</p></div>
+   <div class="card"><h3>The Coinbase screens</h3><p>A list of USDC deposits. Nothing in the clip ties that money to this tool, so treat it as a flex, not proof.</p></div>
+  </div>
+  <p class="callout">Kalshi settles these markets on the CF Benchmarks BTC index averaged over the last minute, so a simple spot average will sometimes disagree on very close windows. That’s why the agreement figure matters before building any model on it.</p>
+ </section>
+
+ <section class="band" id="load">
+  <h2>Put your own week on the dashboard</h2>
+  <p>Run the recorder on your computer, then drop its <code>data/windows.jsonl</code> or <code>dashboard/state.json</code> here. The file is read in your browser only; nothing is uploaded.</p>
+  <div class="drop" id="drop"><p style="margin:0 0 10px">Drop a file here, or</p><label class="btn" style="display:inline-flex;align-items:center" for="file">Choose file</label><input id="file" type="file" accept=".jsonl,.json,.txt" hidden></div>
+  <div class="status" id="status" role="status"></div>
+  <details><summary>Or paste the file’s contents</summary>
+   <textarea id="paste" spellcheck="false" placeholder='{"ticker": "KXBTC15M-26DEC051815", "open": "...", "close": "...", "target": 64770.45, "result": "Up", ...}'></textarea>
+   <div class="controls"><button id="usePaste">Load pasted data</button><button id="backDemo">Back to demo data</button></div>
+  </details>
+ </section>
+
+ <section class="band" id="run">
+  <h2>Run the recorder yourself</h2>
+  <p>It needs Python 3.9 or newer and nothing else. It only reads public prices; it never places an order and needs no Kalshi account or keys.</p>
+  <ol class="steps">
+   <li>Make a folder, copy the three files below into it as <code>recorder.py</code>, <code>serve.py</code> and <code>seed_demo.py</code>, and create a <code>dashboard</code> folder next to them.</li>
+   <li>Start recording: <code>python recorder.py</code>. Leave it running for seven days. Each closed window is added to <code>data/windows.jsonl</code> and written as a note in <code>vault/windows/</code>, which opens as an Obsidian vault.</li>
+   <li>Come back to this page and load <code>data/windows.jsonl</code> above to see your week.</li>
+   <li>To try it without internet first: <code>python recorder.py --demo</code> runs a fake market at 60× speed.</li>
+  </ol>
+  <div class="files" id="files"></div>
+ </section>
+</main>
+<footer><div class="wrap">Demo figures above are simulated: a random-walk BTC price and a made-up market, regenerated on every visit. Phase 3 (a model and a backtest) isn’t built here; prediction markets can lose money, so backtest on your own recorded data first.</div></footer>
+
+<script type="text/plain" id="src-recorder.py">
+#!/usr/bin/env python3
+"""Kalshi BTC 15-minute recorder.
+
+Read-only: it never places orders. Every few seconds it:
+  * reads BTC/USD from 3 public feeds (Coinbase, Kraken, Bitstamp) and averages
+    them into a "stand-in" price,
+  * reads the open Kalshi KXBTC15M market (target price, YES cost, time left),
+  * prints one log line,
+  * when a window closes, waits for Kalshi's result, then saves the window to
+    data/windows.jsonl and writes an Obsidian note to vault/windows/.
+It also writes dashboard/state.json for the dashboard.
+
+  python recorder.py          # live (needs internet)
+  python recorder.py --demo   # simulated data, fast clock, no internet
+"""
+import argparse, json, math, os, random, sys, time, urllib.request
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, "data")
+VAULT = os.path.join(ROOT, "vault", "windows")
+STATE = os.path.join(ROOT, "dashboard", "state.json")
+WINDOWS = os.path.join(DATA, "windows.jsonl")
+ET = ZoneInfo("America/New_York")
+KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
+SERIES = "KXBTC15M"
+GOAL_DAYS = 7
+UA = {"User-Agent": "btc-window-recorder/1.0"}
+
+
+def get_json(url, timeout=6):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+# ---------- price feeds ----------
+def coinbase():
+    return float(get_json("https://api.coinbase.com/v2/prices/BTC-USD/spot")["data"]["amount"])
+
+def kraken():
+    d = get_json("https://api.kraken.com/0/public/Ticker?pair=XBTUSD")["result"]
+    return float(next(iter(d.values()))["c"][0])
+
+def bitstamp():
+    return float(get_json("https://www.bitstamp.net/api/v2/ticker/btcusd/")["last"])
+
+FEEDS = [coinbase, kraken, bitstamp]
+
+
+def cents(m, key):
+    """Kalshi returns prices as integer cents or, newer, as *_dollars strings."""
+    if m.get(key + "_dollars") not in (None, ""):
+        return float(m[key + "_dollars"]) * 100
+    v = m.get(key)
+    return float(v) if v is not None else None
+
+
+def parse_time(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+class LiveSource:
+    def now(self):
+        return datetime.now(timezone.utc)
+
+    def price(self):
+        vals = []
+        for f in FEEDS:
+            try:
+                vals.append(f())
+            except Exception:
+                pass
+        return (sum(vals) / len(vals) if vals else None), len(vals)
+
+    def market(self):
+        d = get_json(f"{KALSHI}/markets?series_ticker={SERIES}&status=open&limit=20")
+        ms = sorted(d.get("markets", []), key=lambda m: m["close_time"])
+        if not ms:
+            return None
+        m = ms[0]
+        return {
+            "ticker": m["ticker"],
+            "target": m.get("floor_strike") or m.get("cap_strike"),
+            "yes_bid": cents(m, "yes_bid"),
+            "yes_ask": cents(m, "yes_ask"),
+            "open": parse_time(m["open_time"]),
+            "close": parse_time(m["close_time"]),
+        }
+
+    def result(self, ticker):
+        m = get_json(f"{KALSHI}/markets/{ticker}")["market"]
+        if m.get("result") in ("yes", "no"):
+            ev = m.get("expiration_value")
+            return {"result": "Up" if m["result"] == "yes" else "Down",
+                    "settle": float(ev) if ev not in (None, "") else None}
+        return None
+
+
+class DemoSource:
+    """Random-walk BTC and a fake 15-minute market. 1 real second = 60 demo seconds."""
+    SPEED = 60
+
+    def __init__(self):
+        self.t0 = time.time()
+        self.start = datetime.now(timezone.utc)
+        self.btc = 64800.0
+        self.cur = None
+        self.done = {}
+
+    def now(self):
+        return self.start + timedelta(seconds=(time.time() - self.t0) * self.SPEED)
+
+    def price(self):
+        self.btc += random.gauss(0, 18)
+        return self.btc + random.gauss(0, 2), 3
+
+    def market(self):
+        now = self.now()
+        op = now.replace(minute=now.minute - now.minute % 15, second=0, microsecond=0)
+        cl = op + timedelta(minutes=15)
+        if not self.cur or self.cur["close"] != cl:
+            self.cur = {"open": op, "close": cl, "target": round(self.btc, 2),
+                        "ticker": f"{SERIES}-{cl.astimezone(ET):%y%b%d%H%M}".upper()}
+        left = (cl - now).total_seconds()
+        z = (self.btc - self.cur["target"]) / (20 * math.sqrt(max(left, 1) / 60) * 2.2)
+        p = 100 / (1 + math.exp(-1.7 * z))
+        self.cur["yes_bid"] = max(0, round(p - 0.5, 1))
+        self.cur["yes_ask"] = min(100, round(p + 0.5, 1))
+        return dict(self.cur)
+
+    def result(self, ticker):
+        return None  # demo settles in finish() from its own price
+
+
+def fmt_left(sec):
+    sec = max(0, int(sec))
+    return f"{sec // 60:02d}:{sec % 60:02d}"
+
+
+def load_windows():
+    if not os.path.exists(WINDOWS):
+        return []
+    with open(WINDOWS) as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+def write_note(w):
+    os.makedirs(VAULT, exist_ok=True)
+    close_et = datetime.fromisoformat(w["close"]).astimezone(ET)
+    path = os.path.join(VAULT, f"{close_et:%Y-%m-%d %H%M}.md")
+    agree = "yes" if w["standin_agrees"] else "NO"
+    lines = [
+        "---", f"ticker: {w['ticker']}", f"result: {w['result']}",
+        f"target: {w['target']}", f"standin_close: {w['standin_close']}",
+        f"settle: {w['settle']}", f"yes_at_open: {w['yes_at_open']}",
+        f"standin_agrees: {agree}", "tags: [kalshi, btc15m]", "---", "",
+        f"# {w['ticker']} → {w['result']}", "",
+        f"- Window: {datetime.fromisoformat(w['open']).astimezone(ET):%H:%M}–{close_et:%H:%M} ET",
+        f"- Target: ${w['target']:,.2f}",
+        f"- Stand-in at open / close: ${w['standin_open']:,.2f} / ${w['standin_close']:,.2f}",
+        f"- YES cost at open: {w['yes_at_open']}¢",
+        f"- Stand-in agrees with Kalshi: {agree}", "",
+        "## Path (stand-in, every sample)", "",
+        ", ".join(f"{p:.0f}" for p in w["path"][::max(1, len(w["path"]) // 30)]), "",
+    ]
+    with open(path, "w") as f:
+        f.write("\n".join(lines))
+    return path
+
+
+def write_state(windows, cur, ticks, live):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    days = 0.0
+    if windows:
+        span = datetime.fromisoformat(windows[-1]["close"]) - datetime.fromisoformat(windows[0]["open"])
+        days = span.total_seconds() / 86400
+    notes = len(os.listdir(VAULT)) if os.path.isdir(VAULT) else 0
+    state = {"updated": datetime.now(timezone.utc).isoformat(), "live": live,
+             "goal_days": GOAL_DAYS, "days_recorded": round(days, 2),
+             "notes": notes, "current": cur, "ticks": ticks[-600:],
+             "windows": [{k: v for k, v in w.items() if k != "path"} for w in windows]}
+    tmp = STATE + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(state, f)
+    os.replace(tmp, STATE)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--demo", action="store_true", help="simulated data, no internet")
+    ap.add_argument("--interval", type=float, default=None, help="seconds between samples")
+    a = ap.parse_args()
+    src = DemoSource() if a.demo else LiveSource()
+    interval = a.interval or (0.5 if a.demo else 30)
+    os.makedirs(DATA, exist_ok=True)
+    windows = load_windows()
+    ticks, cur, pending = [], None, []
+    print(f"Kalshi recorder ({'DEMO' if a.demo else 'live'}) - Ctrl+C to stop. {len(windows)} windows on file.")
+
+    def finish(w, res):
+        w.update(res)
+        w["standin_agrees"] = (w["standin_close"] >= w["target"]) == (w["result"] == "Up")
+        windows.append(w)
+        with open(WINDOWS, "a") as f:
+            f.write(json.dumps(w) + "\n")
+        p = write_note(w)
+        print(f"   Saved note: {os.path.basename(p)}  (result: {w['result']})")
+
+    while True:
+        try:
+            now = src.now()
+            btc, n = src.price()
+            m = src.market()
+            # close the previous window when the market rolls over
+            if cur and (not m or m["ticker"] != cur["ticker"]):
+                if a.demo:
+                    finish(cur, {"result": "Up" if btc >= cur["target"] else "Down", "settle": round(btc, 2)})
+                else:
+                    pending.append(cur)
+                cur = None
+            for w in list(pending):
+                try:
+                    r = src.result(w["ticker"])
+                except Exception:
+                    r = None
+                if r:
+                    pending.remove(w)
+                    finish(w, r)
+            if m and btc:
+                if not cur:
+                    cur = {"ticker": m["ticker"], "open": m["open"].isoformat(),
+                           "close": m["close"].isoformat(), "target": m["target"],
+                           "standin_open": round(btc, 2), "yes_at_open": m["yes_ask"], "path": []}
+                cur["standin_close"] = round(btc, 2)
+                cur["path"].append(round(btc, 2))
+                left = (m["close"] - now).total_seconds()
+                ticks.append({"t": now.isoformat(), "btc": round(btc, 2), "target": m["target"]})
+                et = now.astimezone(ET)
+                print(f"{et:%H:%M:%S}  BTC ${btc:,.2f} ({n}/3 feeds) | {m['ticker']}  "
+                      f"Yes {m['yes_bid']}c/{m['yes_ask']}c  target ${m['target']:,.2f}  {fmt_left(left)} left")
+                state_cur = {"ticker": m["ticker"], "btc": round(btc, 2), "feeds": n,
+                             "target": m["target"], "yes_bid": m["yes_bid"], "yes_ask": m["yes_ask"],
+                             "close": m["close"].isoformat(), "now": now.isoformat(),
+                             "seconds_left": left}
+            else:
+                state_cur = None
+                print(f"{now.astimezone(ET):%H:%M:%S}  waiting (btc={btc}, market={'ok' if m else 'none'})")
+            write_state(windows, state_cur, ticks, True)
+        except KeyboardInterrupt:
+            raise
+        except Exception as e:
+            print("error:", e, file=sys.stderr)
+        time.sleep(interval)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nstopped")
+</script>
+<script type="text/plain" id="src-serve.py">
+#!/usr/bin/env python3
+"""Serve the dashboard at http://localhost:8765"""
+import functools, http.server, os
+d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard")
+h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=d)
+print("Dashboard: http://localhost:8765")
+http.server.ThreadingHTTPServer(("127.0.0.1", 8765), h).serve_forever()
+</script>
+<script type="text/plain" id="src-seed_demo.py">
+#!/usr/bin/env python3
+"""Fill data/ and vault/ with 7 days of simulated windows so the dashboard has history."""
+import json, math, os, random, sys
+from datetime import datetime, timedelta, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import recorder as R
+
+random.seed(7)
+os.makedirs(R.DATA, exist_ok=True)
+end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+end -= timedelta(minutes=end.minute % 15)
+t = end - timedelta(days=7)
+btc = 64800.0
+with open(R.WINDOWS, "w") as f:
+    while t < end:
+        target = round(btc, 2); path = []
+        for _ in range(30):
+            btc += random.gauss(0, 22); path.append(round(btc, 2))
+        settle = round(btc + random.gauss(0, 6), 2)
+        standin = path[-1]
+        w = {"ticker": f"KXBTC15M-{(t + timedelta(minutes=15)).astimezone(R.ET):%y%b%d%H%M}".upper(),
+             "open": t.isoformat(), "close": (t + timedelta(minutes=15)).isoformat(),
+             "target": target, "standin_open": path[0], "standin_close": standin,
+             "yes_at_open": round(random.uniform(35, 65), 1), "path": path,
+             "result": "Up" if settle >= target else "Down", "settle": settle}
+        w["standin_agrees"] = (standin >= target) == (w["result"] == "Up")
+        f.write(json.dumps(w) + "\n")
+        R.write_note(w)
+        t += timedelta(minutes=15)
+ws = R.load_windows()
+R.write_state(ws, None, [], False)
+print(len(ws), "demo windows written")
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const C = {up:'#4cd964', down:'#ef5350', teal:'#5fe3c6', gold:'#f5c542', line:'#2a2e36', dim:'#8a919d'};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => v == null || isNaN(v) ? '—' : '$' + Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ETP = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const et = d => { const o = {}; for (const p of ETP.formatToParts(d)) o[p.type] = p.value; if (o.hour === '24') o.hour = '00'; return o; };
+const ticker = d => { const t = et(d); return `KXBTC15M-${t.year}${t.month.toUpperCase()}${t.day}${t.hour}${t.minute}`; };
+const Q = 9e5; // 15 minutes in ms
+
+// ---------- demo simulation ----------
+let rnd;
+function seedRng(s){ rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const gauss = () => Math.sqrt(-2*Math.log(1 - rnd())) * Math.cos(2*Math.PI*rnd());
+let sim, S, mode = 'demo', speed = 60, logLines = [];
+
+function newDemo(){
+  seedRng(Date.now() % 1e9);
+  const end = Math.floor(Date.now()/Q)*Q; let btc = 64000 + rnd()*2000; const windows = [];
+  for (let t = end - 7*864e5; t < end; t += Q){
+    const target = +btc.toFixed(2), open = btc;
+    for (let i = 0; i < 30; i++) btc += gauss()*22;
+    const settle = +(btc + gauss()*6).toFixed(2), standin = +btc.toFixed(2);
+    const result = settle >= target ? 'Up' : 'Down';
+    windows.push({ticker: ticker(new Date(t+Q)), open: new Date(t).toISOString(), close: new Date(t+Q).toISOString(), target,
+      standin_open: +open.toFixed(2), standin_close: standin, settle, result, yes_at_open: +(35 + rnd()*30).toFixed(1),
+      standin_agrees: (standin >= target) === (result === 'Up')});
+  }
+  sim = {real0: performance.now(), t0: end + 60e3, btc, cur: null, lastLog: 0};
+  S = {windows, ticks: [], current: null, goal_days: 7};
+  logLines = []; log(`Kalshi recorder (DEMO) - ${windows.length} windows on file.`);
+  simStep(); render();
+}
+const simNow = () => sim.t0 + (performance.now() - sim.real0) * speed;
+function setSpeed(s){ const n = simNow(); speed = s; sim.t0 = n; sim.real0 = performance.now();
+  for (const b of $('speed').querySelectorAll('[data-s]')) b.setAttribute('aria-pressed', +b.dataset.s === s); }
+
+function simStep(){
+  const now = simNow(), dt = Math.max(0.5, (now - (sim.last || now - 1000))/1000); sim.last = now;
+  sim.btc += gauss() * 3.3 * Math.sqrt(dt);
+  const open = Math.floor(now/Q)*Q, close = open + Q;
+  if (sim.cur && sim.cur.close !== close){
+    const c = sim.cur, settle = +(sim.btc + gauss()*4).toFixed(2), result = settle >= c.target ? 'Up' : 'Down';
+    const w = {ticker: c.ticker, open: new Date(c.open).toISOString(), close: new Date(c.close).toISOString(), target: c.target,
+      standin_open: c.standin_open, standin_close: +sim.btc.toFixed(2), settle, result, yes_at_open: c.yes_at_open};
+    w.standin_agrees = (w.standin_close >= w.target) === (result === 'Up');
+    S.windows.push(w); S.ticks = [];
+    const t = et(new Date(c.close));
+    log(`   Saved note: windows/20${t.year}-${t.month} ${t.day} ${t.hour}${t.minute}.md  (result: ${result})`, true);
+    sim.cur = null;
+  }
+  const left = (close - now)/1000;
+  if (!sim.cur) sim.cur = {open, close, target: +sim.btc.toFixed(2), ticker: ticker(new Date(close)), standin_open: +sim.btc.toFixed(2)};
+  const z = (sim.btc - sim.cur.target) / (20 * Math.sqrt(Math.max(left,1)/60) * 2.2), p = 100/(1 + Math.exp(-1.7*z));
+  const bid = Math.max(0, +(p - .5).toFixed(1)), ask = Math.min(100, +(p + .5).toFixed(1));
+  if (sim.cur.yes_at_open == null) sim.cur.yes_at_open = ask;
+  S.current = {ticker: sim.cur.ticker, btc: +sim.btc.toFixed(2), feeds: 3, target: sim.cur.target, yes_bid: bid, yes_ask: ask,
+    close: new Date(close).toISOString(), now: new Date(now).toISOString(), seconds_left: left};
+  S.ticks.push({t: new Date(now).toISOString(), btc: S.current.btc, target: sim.cur.target});
+  if (S.ticks.length > 600) S.ticks.shift();
+  if (now - sim.lastLog >= 30e3){ sim.lastLog = now; const t = et(new Date(now)), s = Math.max(0, Math.floor(left));
+    log(`${t.hour}:${t.minute}:${t.second}  BTC ${money(S.current.btc)} (3/3 feeds) | ${sim.cur.ticker}  Yes ${bid}c/${ask}c  target ${money(sim.cur.target)}  ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')} left`); }
+}
+function log(line, saved){ logLines.push({line, saved}); if (logLines.length > 40) logLines.shift();
+  $('log').innerHTML = logLines.slice(-16).map(l => `<span class="${l.saved ? 'sv' : ''}">${esc(l.line)}</span>`).join('\n'); }
+
+// ---------- rendering ----------
+function render(){
+  const ws = S.windows, cur = S.current;
+  if (cur){
+    $('btc').textContent = money(cur.btc);
+    const d = cur.btc - cur.target;
+    $('btcd').innerHTML = `<span class="${d >= 0 ? 'u' : 'd'}">${d >= 0 ? '▲' : '▼'} ${money(Math.abs(d))}</span> vs ${money(cur.target)}`;
+    $('yes').textContent = cur.yes_ask == null ? '—' : cur.yes_ask + '¢';
+    $('tick').textContent = cur.ticker; $('feeds').textContent = (cur.feeds ?? '—') + '/3 feeds';
+  } else { for (const k of ['btc','yes','left']) $(k).textContent = '—'; $('btcd').textContent = 'no open window in file'; $('tick').textContent = ''; $('feeds').textContent = 'recorded closes'; }
+  $('tape').innerHTML = ws.slice(-8).reverse().map(w => { const t = et(new Date(w.close)), u = w.result === 'Up';
+    return `${t.hour}:${t.minute} <span class="${u ? 'u' : 'd'}">${u ? '▲' : '▼'}</span> ${money(w.target)} → ${money(w.settle)}`; }).join(' &nbsp;&nbsp; ') || 'no windows yet';
+  const n = ws.length, up = ws.filter(w => w.result === 'Up').length, ag = ws.filter(w => w.standin_agrees).length;
+  const gaps = ws.filter(w => w.settle != null && w.standin_close != null).map(w => w.standin_close - w.settle);
+  $('sw').textContent = n; $('swd').textContent = `${up} up · ${n - up} down`;
+  $('su').textContent = n ? (100*up/n).toFixed(1) + '%' : '—';
+  $('sa').textContent = n ? (100*ag/n).toFixed(1) + '%' : '—'; $('sad').textContent = `${ag} of ${n} windows`;
+  const g = gaps.length ? gaps.reduce((a, b) => a + b, 0)/gaps.length : null;
+  $('sg').textContent = g == null ? '—' : (g >= 0 ? '+' : '−') + money(Math.abs(g));
+  const goal = S.goal_days || 7, span = n ? (new Date(ws[n-1].close) - new Date(ws[0].open))/864e5 : 0, days = Math.min(span, goal);
+  $('sp').textContent = `Day ${days.toFixed(1)} of ${goal}`; $('spb').style.width = (100*days/goal) + '%';
+  $('spd').textContent = days >= goal - 0.01 ? 'A full week recorded. Ready for phase 3: model and backtest.' : 'Keep the recorder running.';
+  $('grid').innerHTML = ws.slice(-35).reverse().map(w => { const t = et(new Date(w.open)), mv = w.settle != null ? w.settle - w.target : 0;
+    return `<div class="cell ${w.result === 'Up' ? 'Up' : 'Down'}" title="${esc(w.ticker)}"><div class="t">${t.hour}:${t.minute}${w.standin_agrees ? '' : ' <span class="miss">●</span>'}</div>
+      <div class="p">${Math.round(+w.yes_at_open || 0)}¢</div><div>${mv >= 0 ? '+' : '−'}$${Math.abs(mv).toFixed(0)}</div></div>`; }).join('');
+  $('nwin').textContent = n + ' windows';
+  G = geo(); drawChart();
+}
+
+function ctx(c){ const r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w*r) || c.height !== Math.round(h*r)){ c.width = Math.round(w*r); c.height = Math.round(h*r); }
+  const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h]; }
+
+function drawChart(){
+  const [x, w, h] = ctx($('chart'));
+  let pts = S.ticks.map(t => [Date.parse(t.t), t.btc, t.target]);
+  if (pts.length < 8) pts = S.windows.slice(-96).map(w => [Date.parse(w.close), w.standin_close ?? w.settle, w.target]);
+  if (pts.length < 2) return;
+  const vs = pts.flatMap(p => [p[1], p[2]]), lo = Math.min(...vs) - 12, hi = Math.max(...vs) + 12;
+  const t0 = pts[0][0], t1 = pts[pts.length-1][0], pad = w < 520 ? 48 : 60;
+  const X = t => (t - t0)/(t1 - t0 || 1)*(w - pad - 6), Y = v => 8 + (hi - v)/(hi - lo)*(h - 20);
+  x.font = '12px "IBM Plex Mono",monospace'; x.lineWidth = 1;
+  for (let i = 0; i <= 4; i++){ const v = lo + (hi - lo)*i/4; x.strokeStyle = C.line; x.beginPath(); x.moveTo(0, Y(v)); x.lineTo(w - pad, Y(v)); x.stroke();
+    if (w >= 520 || i % 2 === 0){ x.fillStyle = C.dim; x.fillText(Math.round(v).toLocaleString('en-US'), w - pad + 4, Y(v) + 4); } }
+  const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(95,227,198,.32)'); gr.addColorStop(1, 'rgba(95,227,198,0)');
+  x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(X(p[0]), Y(p[1])) : x.moveTo(X(p[0]), Y(p[1])));
+  x.strokeStyle = C.teal; x.lineWidth = 1.8; x.stroke(); x.lineTo(X(t1), h); x.lineTo(0, h); x.fillStyle = gr; x.fill();
+  const tg = pts[pts.length-1][2], last = pts[pts.length-1][1];
+  x.setLineDash([5, 4]); x.strokeStyle = C.gold; x.lineWidth = 1.2; x.beginPath(); x.moveTo(0, Y(tg)); x.lineTo(w - pad, Y(tg)); x.stroke(); x.setLineDash([]);
+  let ya = Y(last), yb = Y(tg); if (Math.abs(ya - yb) < 18){ const m = (ya + yb)/2, s = ya <= yb ? -1 : 1; ya = m + s*9; yb = m - s*9; }
+  [[ya, last, last >= tg ? C.up : C.down], [yb, tg, C.gold]].forEach(([y, v, bg]) => { x.fillStyle = bg; x.fillRect(w - pad, y - 8, pad, 16);
+    x.fillStyle = '#0b0c0f'; x.fillText(Math.round(v).toLocaleString('en-US'), w - pad + 4, y + 4); });
+}
+
+let G = [];
+function geo(){ const ws = S.windows; if (!ws.length) return [];
+  const d0 = Date.parse(ws[0].open);
+  return ws.map(w => { const t = et(new Date(w.open)), mv = w.settle != null ? Math.abs(w.settle - w.target) : 20;
+    return {frac: (+t.hour*60 + +t.minute)/1440, day: Math.floor((Date.parse(w.open) - d0)/864e5),
+      col: !w.standin_agrees ? C.gold : (w.result === 'Up' ? C.up : C.down), mag: Math.min(1, mv/120)}; }); }
+
+function drawTorus(time){
+  const [x, w, h] = ctx($('torus')); if (!G.length) return;
+  const days = Math.max(7, ...G.map(g => g.day + 1)), R = Math.min(w*0.23, h*0.3), r = R*0.34, cx = w/2, cy = h/2;
+  const rot = time*0.00012, tilt = 1.05;
+  const P = (u, v, k = 1) => { const X = (R + r*k*Math.cos(v))*Math.cos(u), Z = (R + r*k*Math.cos(v))*Math.sin(u), Yy = r*k*Math.sin(v);
+    const x1 = X*Math.cos(rot) - Z*Math.sin(rot), z1 = X*Math.sin(rot) + Z*Math.cos(rot);
+    const y2 = Yy*Math.cos(tilt) - z1*Math.sin(tilt), z2 = Yy*Math.sin(tilt) + z1*Math.cos(tilt), s = 600/(600 + z2); return [cx + x1*s, cy + y2*s, z2]; };
+  x.lineWidth = .6; x.strokeStyle = 'rgba(200,210,225,.12)';
+  for (let d = 0; d < days; d++){ const v = 2*Math.PI*d/days; x.beginPath();
+    for (let i = 0; i <= 96; i++){ const p = P(2*Math.PI*i/96, v); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } x.stroke(); }
+  const sp = G.map(g => { const u = 2*Math.PI*g.frac, v = 2*Math.PI*g.day/days, a = P(u, v); return {a, b: P(u, v, 1.15 + g.mag*0.9), col: g.col, z: a[2]}; }).sort((p, q) => q.z - p.z);
+  for (const s of sp){ x.globalAlpha = .3 + .7*(1 - (s.z + R + r)/(2*(R + r))); x.strokeStyle = x.fillStyle = s.col; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(s.a[0], s.a[1]); x.lineTo(s.b[0], s.b[1]); x.stroke(); x.beginPath(); x.arc(s.b[0], s.b[1], 1.4, 0, 7); x.fill(); }
+  x.globalAlpha = 1;
+}
+
+function drawRadial(time){
+  const [x, w, h] = ctx($('radial')); if (!G.length) return;
+  const days = Math.max(7, ...G.map(g => g.day + 1)), cx = w/2, cy = h/2, R0 = 22, R1 = Math.min(w, h)/2 - 30, ang = f => f*2*Math.PI - Math.PI/2;
+  x.fillStyle = 'rgba(255,255,255,.7)';
+  for (let i = 0; i < 12; i++){ const a = ang(i/12); x.beginPath(); x.arc(cx + Math.cos(a)*(R1 + 16), cy + Math.sin(a)*(R1 + 16), 2, 0, 7); x.fill(); }
+  const gl = x.createRadialGradient(cx, cy, 0, cx, cy, R1); gl.addColorStop(0, 'rgba(255,220,120,.16)'); gl.addColorStop(1, 'rgba(255,220,120,0)');
+  x.fillStyle = gl; x.beginPath(); x.arc(cx, cy, R1, 0, 7); x.fill();
+  for (const g of G){ const rr = R0 + (R1 - R0)*(g.day + .5)/days, a = ang(g.frac); x.fillStyle = g.col; x.beginPath(); x.arc(cx + Math.cos(a)*rr, cy + Math.sin(a)*rr, 1.8, 0, 7); x.fill(); }
+  const nd = S.current ? new Date(S.current.now) : new Date(S.windows[S.windows.length-1].close), t = et(nd), a = ang((+t.hour*60 + +t.minute)/1440);
+  const lg = x.createLinearGradient(cx, cy, cx + Math.cos(a)*R1, cy + Math.sin(a)*R1); lg.addColorStop(0, 'rgba(255,240,180,0)'); lg.addColorStop(1, `rgba(245,197,66,${.6 + .4*Math.sin(time/300)})`);
+  x.strokeStyle = lg; x.lineWidth = 4; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a)*R1, cy + Math.sin(a)*R1); x.stroke();
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + Math.cos(a)*R1, cy + Math.sin(a)*R1, 3.5, 0, 7); x.fill();
+}
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(time){
+  const t = et(mode === 'demo' ? new Date(simNow()) : new Date()); $('et').textContent = `${t.hour}:${t.minute}:${t.second}`;
+  if (mode === 'demo' && S.current){ const s = Math.max(0, Math.round((Date.parse(S.current.close) - simNow())/1000));
+    $('left').textContent = String(Math.floor(s/60)).padStart(2, '0') + ':' + String(s%60).padStart(2, '0'); }
+  drawTorus(still ? 0 : time); drawRadial(still ? 0 : time); requestAnimationFrame(frame);
+}
+
+// ---------- loading your own data ----------
+function parseData(text){
+  text = text.trim(); let windows, extra = {};
+  if (text.startsWith('{') && !text.includes('\n{')){
+    const o = JSON.parse(text);
+    if (Array.isArray(o.windows)){ windows = o.windows; extra = {ticks: Array.isArray(o.ticks) ? o.ticks : [], current: o.current || null, goal_days: o.goal_days}; }
+    else windows = [o];
+  } else if (text.startsWith('[')) windows = JSON.parse(text);
+  else windows = text.split(/\r?\n/).filter(l => l.trim()).map(l => JSON.parse(l));
+  windows = windows.filter(w => w && w.open && w.close && w.target != null).map(w => ({...w, target: +w.target,
+    settle: w.settle == null ? null : +w.settle, standin_close: w.standin_close == null ? null : +w.standin_close,
+    standin_agrees: w.standin_agrees ?? ((+w.standin_close >= +w.target) === (w.result === 'Up'))}))
+    .sort((a, b) => Date.parse(a.open) - Date.parse(b.open));
+  if (!windows.length) throw new Error('no windows with open, close and target fields found');
+  return {windows, ticks: extra.ticks || [], current: extra.current || null, goal_days: extra.goal_days || 7};
+}
+function useData(text, name){
+  try { const d = parseData(text); mode = 'mine'; S = d; logLines = [];
+    log(`Loaded ${d.windows.length} windows from ${name}.`, true);
+    $('mode').className = 'pill mine'; $('mode').innerHTML = '<i></i>your data';
+    $('speed').hidden = true; render();
+    if (d.current){ const s = Math.max(0, Math.round(d.current.seconds_left || 0)); $('left').textContent = String(Math.floor(s/60)).padStart(2, '0') + ':' + String(s%60).padStart(2, '0'); }
+    $('status').textContent = `Showing ${d.windows.length} windows from ${name}.`; scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'});
+  } catch (e){ $('status').textContent = `Couldn’t read that file: ${e.message}.`; }
+}
+function readFile(f){ if (!f) return; const r = new FileReader(); r.onload = () => useData(r.result, f.name); r.readAsText(f); }
+$('file').addEventListener('change', e => readFile(e.target.files[0]));
+const dz = $('drop');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
+$('usePaste').addEventListener('click', () => useData($('paste').value, 'pasted text'));
+$('backDemo').addEventListener('click', () => { mode = 'demo'; $('mode').className = 'pill'; $('mode').innerHTML = '<i></i>demo data'; $('speed').hidden = false; $('status').textContent = 'Back to demo data.'; newDemo(); });
+$('speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'reseed') newDemo(); else setSpeed(+b.dataset.s); });
+
+// ---------- code files ----------
+const FILES = [['recorder.py', 'Records prices, markets and results; writes notes and state.json'], ['serve.py', 'Serves the local dashboard at localhost:8765'], ['seed_demo.py', 'Fills a fake week so you can try the dashboard offline']];
+$('files').innerHTML = FILES.map(([f, d]) => `<div class="file"><div class="row"><div><strong class="mono">${f}</strong> <span>${d}</span></div><button data-copy="${f}">Copy</button></div>
+  <details><summary>Show code</summary><pre id="pre-${f}"></pre></details></div>`).join('');
+for (const [f] of FILES) $('pre-' + f).textContent = $('src-' + f).textContent.replace(/^\n/, '');
+$('files').addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return;
+  const f = b.dataset.copy, text = $('pre-' + f).textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+  catch { const p = $('pre-' + f); p.closest('details').open = true; getSelection().selectAllChildren(p); b.textContent = 'Selected, press Ctrl+C'; }
+  setTimeout(() => b.textContent = 'Copy', 2200); });
+
+const ro = new ResizeObserver(() => { if (S) drawChart(); }); ro.observe($('chart'));
+newDemo();
+setInterval(() => { if (mode === 'demo'){ simStep(); render(); } }, 500);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
