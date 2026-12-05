@@ -25,11 +25,20 @@ const localDay = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.
 
 // ---------- reading the vault ----------
 function topFolder(path) { const i = path.indexOf('/'); return i < 0 ? null : path.slice(0, i); }
-function projectOf(path, s) {
-  let p = path; const pf = (s.projectsFolder || '').replace(/^\/|\/$/g, '');
+const norm = x => String(x || '').toLowerCase().replace(/^[\d\s._-]+/, '').trim();
+// Find the folder the user meant, forgiving "Projects" vs "01 Projects" and letter case.
+function resolveFolder(paths, want) {
+  want = String(want || '').trim().replace(/^\/|\/$/g, ''); if (!want) return '';
+  if (paths.some(p => p.startsWith(want + '/'))) return want;
+  const tops = [...new Set(paths.map(topFolder).filter(Boolean))];
+  return tops.find(t => t.toLowerCase() === want.toLowerCase()) || tops.find(t => norm(t) === norm(want)) || null;
+}
+function projectOf(path, s, pf) {
+  let p = path;
   if (pf) { if (!p.startsWith(pf + '/')) return null; p = p.slice(pf.length + 1); }
   const top = topFolder(p);
-  if (!top || top === s.peopleFolder || top === s.ideasFolder) return null;
+  if (!top || top.startsWith('_') || top.startsWith('.')) return null;
+  if (norm(top) === norm(s.peopleFolder) || norm(top) === norm(s.ideasFolder)) return null;
   return top;
 }
 const TASK_RE = /^\s*(?:[-*+]|\d+[.)])\s+\[(.)\]\s*(.*)$/;
@@ -41,12 +50,17 @@ async function readVault(app, s, withTasks) {
   const ignore = (s.ignore || '').split(',').map(x => x.trim().replace(/\/$/, '')).filter(Boolean);
   const files = app.vault.getMarkdownFiles().filter(f => !ignore.some(i => f.path === i || f.path.startsWith(i + '/')));
   const rl = app.metadataCache.resolvedLinks || {};
+  const paths = files.map(f => f.path);
+  let pf = resolveFolder(paths, s.projectsFolder), warn = null;
+  if (pf === null) { warn = `No folder called "${s.projectsFolder}" was found, so every top folder is a branch. Clear "Projects folder" in the plugin settings.`; pf = ''; }
+  else if (pf && !paths.some(p => projectOf(p, s, pf))) { warn = `"${pf}" has no subfolders, so every top folder is a branch instead.`; pf = ''; }
+  const people = resolveFolder(paths, s.peopleFolder) || s.peopleFolder;
   const notes = [];
   for (const f of files) {
     const cache = app.metadataCache.getFileCache(f) || {};
     const fm = cache.frontmatter || {};
     const tags = (obsidian.getAllTags ? obsidian.getAllTags(cache) : []) || [];
-    const n = { path: f.path, name: f.basename, file: f, project: projectOf(f.path, s), top: topFolder(f.path),
+    const n = { path: f.path, name: f.basename, file: f, project: projectOf(f.path, s, pf), top: topFolder(f.path),
       ctime: f.stat.ctime, mtime: f.stat.mtime, out: Object.keys(rl[f.path] || {}), inCount: 0, tags, fm, tasks: [] };
     if (withTasks && cache.listItems && cache.listItems.some(li => li.task !== undefined)) {
       const lines = (await app.vault.cachedRead(f)).split('\n');
@@ -58,7 +72,9 @@ async function readVault(app, s, withTasks) {
     }
     notes.push(n);
   }
-  return finish(notes, s, app.vault.getName());
+  const model = finish(notes, Object.assign({}, s, { peopleFolder: people }), app.vault.getName());
+  model.warn = warn;
+  return model;
 }
 
 function finish(notes, s, vaultName) {
@@ -75,9 +91,9 @@ function finish(notes, s, vaultName) {
   }).sort((a, b) => b.count - a.count);
   projects.forEach((p, i) => { p.color = PALETTE[i % PALETTE.length]; });
   const links = notes.reduce((a, n) => a + n.out.length, 0);
-  const isPerson = n => n.top === s.peopleFolder || n.tags.includes('#person');
+  const isPerson = n => norm(n.top) === norm(s.peopleFolder) || n.tags.includes('#person');
   const people = notes.filter(isPerson).sort((a, b) => b.mtime - a.mtime);
-  const ideas = notes.filter(n => n.top === s.ideasFolder || n.tags.includes('#idea'));
+  const ideas = notes.filter(n => norm(n.top) === norm(s.ideasFolder) || n.tags.includes('#idea'));
   const stats = {
     notes: notes.length, links, perNote: notes.length ? links / notes.length : 0,
     touched: notes.filter(n => n.mtime >= week).length,
@@ -297,6 +313,7 @@ class TreeView extends CanvasView {
   renderUI() {
     const m = this.model, P = this.panel; P.innerHTML = '';
     el('div', 'vg-h', P, m.vaultName); el('div', 'vg-sub', P, `${m.stats.notes} notes, ${m.stats.links} links`);
+    if (m.warn) el('p', 'vg-warn', P, m.warn);
     el('div', 'vg-label', P, 'Projects');
     const list = el('div', 'vg-list', P); let all = false;
     const fill = () => {
@@ -307,7 +324,7 @@ class TreeView extends CanvasView {
         row.onclick = () => { this.focus = this.focus === p.name ? null : p.name; fill(); };
       }
       if (m.projects.length > 6) { const more = el('button', 'vg-more', list, all ? 'Fewer' : `All ${m.projects.length} projects`); more.onclick = () => { all = !all; fill(); }; }
-      if (!m.projects.length) el('div', 'vg-sub', list, 'Put notes in folders: each top folder becomes a branch.');
+      if (!m.projects.length) el('div', 'vg-sub', list, 'Put notes in folders: each top folder becomes a branch. Folders starting with _ are skipped.');
     };
     fill();
     el('div', 'vg-label', P, 'Tree scan');

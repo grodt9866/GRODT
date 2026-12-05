@@ -70,3 +70,4 @@
 .vg-person em { font-style: normal; font-size: 11px; padding: 1px 8px; border: 1px solid rgba(160, 170, 255, .4); border-radius: 10px; color: #b9c2ff; flex: none; }
 @media (max-width: 600px) { .vg-panel { bottom: 70px; width: calc(100% - 24px); max-height: 45%; } .vg-legend { display: none; } }
 .vg-ui [hidden] { display: none !important; }
+.vg-warn { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: rgba(255, 179, 107, .12); color: #ffd2a8; font-size: 12px; line-height: 1.4; }
