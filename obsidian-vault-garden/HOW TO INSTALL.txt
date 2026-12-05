@@ -3,7 +3,7 @@ AURORA VAULT - make your Obsidian vault look like the video
 
 What you get
   - Vault tree: your vault as a glowing tree. Each top folder is a branch,
-    each note is a twig, links make notes glow bigger, and projects you
+    each folder inside it is a side branch, each note is a twig, links make notes glow bigger, and projects you
     haven't touched in 3 weeks sink into the roots. Drag to spin, scroll to
     zoom, drag the time slider to watch it grow, click a twig to open the note.
   - Flower field: each folder is a patch of flowers. Recently edited notes

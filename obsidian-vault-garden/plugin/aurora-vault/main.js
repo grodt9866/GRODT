@@ -33,6 +33,10 @@ function resolveFolder(paths, want) {
   const tops = [...new Set(paths.map(topFolder).filter(Boolean))];
   return tops.find(t => t.toLowerCase() === want.toLowerCase()) || tops.find(t => norm(t) === norm(want)) || null;
 }
+function subOf(path, pf) {
+  const parts = (pf ? path.slice(pf.length + 1) : path).split('/');
+  return parts.length > 2 ? parts[1] : null;
+}
 function projectOf(path, s, pf) {
   let p = path;
   if (pf) { if (!p.startsWith(pf + '/')) return null; p = p.slice(pf.length + 1); }
@@ -60,7 +64,7 @@ async function readVault(app, s, withTasks) {
     const cache = app.metadataCache.getFileCache(f) || {};
     const fm = cache.frontmatter || {};
     const tags = (obsidian.getAllTags ? obsidian.getAllTags(cache) : []) || [];
-    const n = { path: f.path, name: f.basename, file: f, project: projectOf(f.path, s, pf), top: topFolder(f.path),
+    const n = { path: f.path, name: f.basename, file: f, project: projectOf(f.path, s, pf), sub: subOf(f.path, pf), top: topFolder(f.path),
       ctime: f.stat.ctime, mtime: f.stat.mtime, out: Object.keys(rl[f.path] || {}), inCount: 0, tags, fm, tasks: [] };
     if (withTasks && cache.listItems && cache.listItems.some(li => li.task !== undefined)) {
       const lines = (await app.vault.cachedRead(f)).split('\n');
@@ -86,7 +90,9 @@ function finish(notes, s, vaultName) {
   const projects = [...groups.entries()].map(([name, ns]) => {
     ns.sort((a, b) => a.ctime - b.ctime);
     const last = Math.max(...ns.map(n => n.mtime)), tasks = ns.flatMap(n => n.tasks.map(t => Object.assign({ note: n }, t)));
-    return { name, notes: ns, count: ns.length, last, touched: ns.filter(n => n.mtime >= week).length,
+    const sm = new Map(); for (const n of ns) if (n.sub) { if (!sm.has(n.sub)) sm.set(n.sub, []); sm.get(n.sub).push(n); }
+    const subs = [...sm.entries()].map(([name, notes]) => ({ name, notes })).sort((a, b) => b.notes.length - a.notes.length);
+    return { name, notes: ns, subs, count: ns.length, last, touched: ns.filter(n => n.mtime >= week).length,
       resting: now - last > (s.restingDays || 21) * DAY, tasks, open: tasks.filter(t => !t.done), done: tasks.filter(t => t.done).length };
   }).sort((a, b) => b.count - a.count);
   projects.forEach((p, i) => { p.color = PALETTE[i % PALETTE.length]; });
@@ -97,7 +103,7 @@ function finish(notes, s, vaultName) {
   const stats = {
     notes: notes.length, links, perNote: notes.length ? links / notes.length : 0,
     touched: notes.filter(n => n.mtime >= week).length,
-    unlinked: notes.filter(n => !n.out.length && !n.inCount).length, projects: projects.length,
+    unlinked: notes.filter(n => !n.out.length && !n.inCount).length, projects: projects.length, branches: projects.reduce((a, p) => a + 1 + p.subs.length, 0),
     people: people.length, ideas: ideas.length
   };
   const connected = [...notes].sort((a, b) => (b.inCount + b.out.length) - (a.inCount + a.out.length)).slice(0, 5);
@@ -147,7 +153,8 @@ function demoModel() {
       const ctime = now - age * DAY;
       const mtime = i === 1 ? last : Math.min(last, ctime + r() * (now - ctime) * (r() < .35 ? 1 : .4));
       const nm = i === 0 ? 'Project Summary' : `${words[Math.floor(r() * words.length)]} ${i}`;
-      ns.push({ path: `${name}/${nm}.md`, name: i === 0 ? `${name} / Project Summary` : `${name} / ${nm}`, project: name, top: name,
+      const sub = count >= 20 && i > 1 && r() < .6 ? ['Drafts', 'Research', 'Meetings', 'Archive'][Math.floor(r() * (count >= 40 ? 4 : 2))] : null;
+      ns.push({ sub, path: `${name}/${nm}.md`, name: i === 0 ? `${name} / Project Summary` : `${name} / ${nm}`, project: name, top: name,
         ctime, mtime: Math.max(ctime, mtime), out: [], inCount: 0, tags: [], fm: {}, tasks: [] });
     }
     ns[1].tasks = tasks.map((t, k) => ({ text: t, done: false, line: k, due: t in due ? today + due[t] * DAY : null }));
@@ -292,14 +299,23 @@ class TreeView extends CanvasView {
       const az = i * 2.39996 + .4, L = .7 + 1.1 * Math.sqrt(p.count / maxC), hx = Math.cos(az), hz = Math.sin(az);
       const C = [0, TOP, 0], B1 = [hx * L * .6, TOP + .08 + .1 * r(), hz * L * .6], B2 = [hx * L * 1.1, TOP + L * (.55 + .45 * r()), hz * L * 1.1];
       const pts = Array.from({ length: 25 }, (_, k) => bez(C, B1, B2, k / 24));
-      const twigs = p.notes.map((n, k) => {
-        const t = .12 + .86 * (k + .5) / p.notes.length, a = bez(C, B1, B2, t), conn = n.inCount + n.out.length;
-        const len = (.08 + .14 * r()) * (1 + Math.min(conn, 30) * .03) * (1.2 - t * .4), ang = r() * Math.PI * 2;
+      const twigAt = (n, a, t, hx, hz, scale) => {
+        const conn = n.inCount + n.out.length, len = (.08 + .14 * r()) * (1 + Math.min(conn, 30) * .03) * scale, ang = r() * Math.PI * 2;
         const dir = [hx * .5 + Math.cos(ang) * .6, .55 + r() * .5, hz * .5 + Math.sin(ang) * .6];
         const b = [a[0] + dir[0] * len, a[1] + dir[1] * len, a[2] + dir[2] * len], mid = [(a[0] + b[0]) / 2 + (r() - .5) * .03, (a[1] + b[1]) / 2 + .02, (a[2] + b[2]) / 2 + (r() - .5) * .03];
         return { pts: [a, mid, b], note: n, t, conn };
+      };
+      const direct = p.notes.filter(n => !n.sub);
+      const twigs = direct.map((n, k) => { const t = .12 + .86 * (k + .5) / Math.max(1, direct.length); return twigAt(n, bez(C, B1, B2, t), t, hx, hz, 1.2 - t * .4); });
+      const subs = p.subs.map((sb, k) => {
+        const at = .3 + .6 * (k + .5) / p.subs.length, A = bez(C, B1, B2, at), side = (k % 2 ? 1 : -1) * (.55 + .35 * r()), sa = az + side;
+        const sx = Math.cos(sa), sz = Math.sin(sa), Ls = .3 + .55 * Math.sqrt(sb.notes.length / maxC);
+        const S1 = [A[0] + sx * Ls * .5, A[1] + Ls * .15, A[2] + sz * Ls * .5], S2 = [A[0] + sx * Ls, A[1] + Ls * (.5 + .4 * r()), A[2] + sz * Ls];
+        const spts = Array.from({ length: 15 }, (_, j) => bez(A, S1, S2, j / 14));
+        const stw = sb.notes.map((n, j) => { const t = .15 + .85 * (j + .5) / sb.notes.length; return twigAt(n, bez(A, S1, S2, t), t, sx, sz, .8); });
+        return { name: sb.name, at, pts: spts, twigs: stw, tip: S2 };
       });
-      return { p, pts, twigs, tip: B2 };
+      return { p, pts, twigs, subs, tip: B2 };
     });
     // roots for resting projects
     this.roots = rest.map((p, i) => {
@@ -320,7 +336,7 @@ class TreeView extends CanvasView {
       list.innerHTML = '';
       for (const p of (all ? m.projects : m.projects.slice(0, 6))) {
         const row = el('button', 'vg-row' + (this.focus === p.name ? ' on' : ''), list); const d = el('i', 'vg-dot', row); d.style.background = p.color;
-        el('span', '', row, p.name + (p.resting ? ' · resting' : '')); el('b', '', row, String(p.count));
+        el('span', '', row, p.name + (p.subs.length ? ` · ${p.subs.length} sub` : '') + (p.resting ? ' · resting' : '')); el('b', '', row, String(p.count));
         row.onclick = () => { this.focus = this.focus === p.name ? null : p.name; fill(); };
       }
       if (m.projects.length > 6) { const more = el('button', 'vg-more', list, all ? 'Fewer' : `All ${m.projects.length} projects`); more.onclick = () => { all = !all; fill(); }; }
@@ -329,7 +345,7 @@ class TreeView extends CanvasView {
     fill();
     el('div', 'vg-label', P, 'Tree scan');
     const g = el('div', 'vg-stats', P), s = m.stats;
-    for (const [v, k] of [[s.notes, 'notes'], [s.links, 'links'], [s.perNote.toFixed(1), 'links a note'], [s.touched, 'touched this week'], [s.unlinked, 'unlinked'], [s.projects, 'projects']]) { const c = el('div', '', g); el('b', '', c, String(v)); el('span', '', c, k); }
+    for (const [v, k] of [[s.notes, 'notes'], [s.links, 'links'], [s.perNote.toFixed(1), 'links a note'], [s.touched, 'touched this week'], [s.unlinked, 'unlinked'], [s.branches, 'branches']]) { const c = el('div', '', g); el('b', '', c, String(v)); el('span', '', c, k); }
     el('div', 'vg-label', P, 'Most connected');
     const mc = el('div', 'vg-list', P);
     for (const n of m.connected) { const row = el('button', 'vg-row', mc); const p = m.projects.find(p => p.name === n.project); const d = el('i', 'vg-dot', row); d.style.background = p ? p.color : '#fff'; el('span', '', row, n.name); el('b', '', row, String(n.inCount + n.out.length)); row.onclick = () => this.plugin.openNote(n); }
@@ -363,16 +379,26 @@ class TreeView extends CanvasView {
     this.hits = [];
     const bg = clamp((ease - .3) / .5, 0, 1);
     for (const b of [...this.branches, ...this.roots]) {
-      const vis = b.twigs.filter(w => w.note.ctime <= cutT); if (!vis.length && cutT !== Infinity) continue;
-      const frac = bg * (cutT === Infinity ? 1 : Math.max(.15, vis.length / b.twigs.length)), a = dim(b.p.name) * (b.p.resting ? .55 : 1);
+      const all = b.twigs.concat(...(b.subs || []).map(x => x.twigs)), vis = all.filter(w => w.note.ctime <= cutT); if (!vis.length && cutT !== Infinity) continue;
+      const frac = bg * (cutT === Infinity ? 1 : Math.max(.15, vis.length / Math.max(1, all.length))), a = dim(b.p.name) * (b.p.resting ? .55 : 1);
       glow(() => line(b.pts, frac), b.p.color, 1.6, a);
-      const shown = vis.filter(w => w.t <= frac + .02);
-      glow(() => { for (const w of shown) line(w.pts, 1); }, b.p.color, .6, a * .8);
-      for (const w of shown) {
-        const q = P(w.pts[w.pts.length - 1]); if (!q) continue;
-        const rad = clamp(q[3] * .012 * (1 + Math.sqrt(w.conn || 0) * .35), 1.5, 9), tw = .75 + .25 * Math.sin(t * 2 + w.t * 40);
-        ctx.globalAlpha = a * tw; const sp = glowSprite(b.p.color); ctx.drawImage(sp, q[0] - rad * 2, q[1] - rad * 2, rad * 4, rad * 4);
-        this.hits.push([q[0], q[1], w.note]);
+      const drawTwigs = (list, upto, alpha) => {
+        const shown = list.filter(w => w.note.ctime <= cutT && w.t <= upto + .02);
+        glow(() => { for (const w of shown) line(w.pts, 1); }, b.p.color, .6, alpha * .8);
+        for (const w of shown) {
+          const q = P(w.pts[w.pts.length - 1]); if (!q) continue;
+          const rad = clamp(q[3] * .012 * (1 + Math.sqrt(w.conn || 0) * .35), 1.5, 9), tw = .75 + .25 * Math.sin(t * 2 + w.t * 40);
+          ctx.globalAlpha = alpha * tw; ctx.drawImage(glowSprite(b.p.color), q[0] - rad * 2, q[1] - rad * 2, rad * 4, rad * 4); ctx.globalAlpha = 1;
+          this.hits.push([q[0], q[1], w.note]);
+        }
+      };
+      drawTwigs(b.twigs, frac, a);
+      for (const sb of b.subs || []) {
+        if (cutT !== Infinity && !sb.twigs.some(w => w.note.ctime <= cutT)) continue;
+        const sf = clamp((frac - sb.at) / .3, 0, 1); if (sf <= 0) continue;
+        glow(() => line(sb.pts, sf), b.p.color, 1.05, a);
+        drawTwigs(sb.twigs, sf, a);
+        if (sf > .9) { const q = P(sb.tip); if (q) { ctx.globalCompositeOperation = 'source-over'; ctx.font = '11px var(--font-interface, sans-serif)'; ctx.fillStyle = `rgba(225,230,255,${.55 * a})`; ctx.fillText(sb.name, q[0] + 6, q[1] - 4); ctx.globalCompositeOperation = 'lighter'; } }
       }
       ctx.globalAlpha = 1;
       if (frac > .9 && this.showPanel !== null) { const q = P(b.tip); if (q) { ctx.globalCompositeOperation = 'source-over'; ctx.font = '12px var(--font-interface, sans-serif)'; ctx.fillStyle = `rgba(235,238,255,${.75 * a})`; ctx.fillText(b.p.name, q[0] + 8, q[1] - 6); ctx.globalCompositeOperation = 'lighter'; } }
