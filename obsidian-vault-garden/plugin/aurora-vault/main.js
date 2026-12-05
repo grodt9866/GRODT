@@ -8,7 +8,7 @@ const VIEW_TREE = 'aurora-vault-tree', VIEW_FIELD = 'aurora-vault-field', VIEW_H
 const DAY = 864e5;
 const DEFAULTS = {
   name: '', projectsFolder: '', peopleFolder: 'People', ideasFolder: 'Ideas',
-  ignore: 'Templates, Attachments', restingDays: 21, demo: false, openHomeOnStart: false
+  ignore: 'Templates, Attachments', restingDays: 21, spread: 35, demo: false, openHomeOnStart: false
 };
 const PALETTE = ['#7fe6cf', '#ff9f7a', '#c6a2ff', '#8fd3ff', '#ffd36e', '#9ff08a', '#ff8fc4', '#7fa8ff', '#f3ee9c', '#ffb36b', '#a3fff0', '#e5a3ff'];
 
@@ -297,11 +297,11 @@ class TreeView extends CanvasView {
     const bez = (a, b, c, t) => a.map((v, i) => (1 - t) * (1 - t) * v + 2 * (1 - t) * t * b[i] + t * t * c[i]);
     this.branches = live.map((p, i) => {
       const az = i * 2.39996 + .4, L = .7 + 1.1 * Math.sqrt(p.count / maxC), hx = Math.cos(az), hz = Math.sin(az);
-      const C = [0, TOP, 0], B1 = [hx * L * .6, TOP + .08 + .1 * r(), hz * L * .6], B2 = [hx * L * 1.1, TOP + L * (.55 + .45 * r()), hz * L * 1.1];
+      const reach = .2 + .0115 * (this.plugin.settings.spread ?? 35) + .3 * r(), C = [0, TOP, 0], B1 = [hx * L * reach * .65, TOP + L * .4, hz * L * reach * .65], B2 = [hx * L * reach, TOP + L * (.85 + .3 * r()), hz * L * reach];
       const pts = Array.from({ length: 25 }, (_, k) => bez(C, B1, B2, k / 24));
       const twigAt = (n, a, t, hx, hz, scale) => {
         const conn = n.inCount + n.out.length, len = (.08 + .14 * r()) * (1 + Math.min(conn, 30) * .03) * scale, ang = r() * Math.PI * 2;
-        const dir = [hx * .5 + Math.cos(ang) * .6, .55 + r() * .5, hz * .5 + Math.sin(ang) * .6];
+        const dir = [hx * .25 + Math.cos(ang) * .45, .7 + r() * .5, hz * .25 + Math.sin(ang) * .45];
         const b = [a[0] + dir[0] * len, a[1] + dir[1] * len, a[2] + dir[2] * len], mid = [(a[0] + b[0]) / 2 + (r() - .5) * .03, (a[1] + b[1]) / 2 + .02, (a[2] + b[2]) / 2 + (r() - .5) * .03];
         return { pts: [a, mid, b], note: n, t, conn };
       };
@@ -309,8 +309,8 @@ class TreeView extends CanvasView {
       const twigs = direct.map((n, k) => { const t = .12 + .86 * (k + .5) / Math.max(1, direct.length); return twigAt(n, bez(C, B1, B2, t), t, hx, hz, 1.2 - t * .4); });
       const subs = p.subs.map((sb, k) => {
         const at = .3 + .6 * (k + .5) / p.subs.length, A = bez(C, B1, B2, at), side = (k % 2 ? 1 : -1) * (.55 + .35 * r()), sa = az + side;
-        const sx = Math.cos(sa), sz = Math.sin(sa), Ls = .3 + .55 * Math.sqrt(sb.notes.length / maxC);
-        const S1 = [A[0] + sx * Ls * .5, A[1] + Ls * .15, A[2] + sz * Ls * .5], S2 = [A[0] + sx * Ls, A[1] + Ls * (.5 + .4 * r()), A[2] + sz * Ls];
+        const sx = Math.cos(sa), sz = Math.sin(sa), Ls = .3 + .5 * Math.sqrt(sb.notes.length / maxC);
+        const S1 = [A[0] + sx * Ls * .35, A[1] + Ls * .35, A[2] + sz * Ls * .35], S2 = [A[0] + sx * Ls * .6, A[1] + Ls * (.75 + .3 * r()), A[2] + sz * Ls * .6];
         const spts = Array.from({ length: 15 }, (_, j) => bez(A, S1, S2, j / 14));
         const stw = sb.notes.map((n, j) => { const t = .15 + .85 * (j + .5) / sb.notes.length; return twigAt(n, bez(A, S1, S2, t), t, sx, sz, .8); });
         return { name: sb.name, at, pts: spts, twigs: stw, tip: S2 };
@@ -357,7 +357,7 @@ class TreeView extends CanvasView {
     const { ctx, W, H } = this; if (!this.model) return;
     this.cam.focal = Math.min(H * .95, W * 1.25) * (this.zoom || 1);
     if (this.spin) this.cam.yaw += .0012;
-    orbit(this.cam, 0, 1.25, 0, 4.8);
+    orbit(this.cam, 0, 1.6, 0, 5.2);
     this.sky.draw(ctx, W, H, t, { aurora: .9, top: '#050816', mid: '#0d0b22', bottom: '#030308' });
     const P = (p) => project(this.cam, W, H, p[0], p[1], p[2]);
     const g = clamp(t / 6, 0, 1), ease = 1 - Math.pow(1 - g, 3), cutT = this.cut >= .999 ? Infinity : this.cutTime;
@@ -575,6 +575,7 @@ class GardenSettings extends PluginSettingTab {
     txt('Ideas folder', 'Notes here (or tagged #idea) are counted as ideas.', 'ideasFolder');
     txt('Ignore folders', 'Comma-separated folders to leave out.', 'ignore');
     new Setting(c).setName('Resting after (days)').setDesc('A project untouched this long moves into the roots.').addText(t => t.setValue(String(p.settings.restingDays)).onChange(async v => { p.settings.restingDays = Math.max(1, parseInt(v) || 21); await p.save(); }));
+    new Setting(c).setName('Branch spread').setDesc('Low = tall and narrow, high = wide and open.').addSlider(sl => sl.setLimits(0, 100, 5).setValue(p.settings.spread ?? 35).setDynamicTooltip().onChange(async v => { p.settings.spread = v; await p.save(); }));
     new Setting(c).setName('Demo vault').setDesc('Show a made-up vault instead of yours.').addToggle(t => t.setValue(p.settings.demo).onChange(async v => { p.settings.demo = v; await p.save(); }));
     new Setting(c).setName('Open home on startup').addToggle(t => t.setValue(p.settings.openHomeOnStart).onChange(async v => { p.settings.openHomeOnStart = v; await p.save(); }));
   }
