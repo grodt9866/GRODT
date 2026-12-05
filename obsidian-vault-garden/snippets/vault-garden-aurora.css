@@ -1,0 +1,41 @@
+/* Vault Garden aurora theme snippet.
+   Dark night sky with aurora light and glass panels, to match the Vault Garden views.
+   Works with the default theme in dark mode. Turn it on in Settings > Appearance > CSS snippets. */
+.theme-dark {
+  --vg-night: #070914;
+  --background-primary: rgba(10, 12, 26, .72);
+  --background-primary-alt: rgba(14, 16, 32, .72);
+  --background-secondary: rgba(8, 10, 22, .62);
+  --background-secondary-alt: rgba(12, 14, 28, .7);
+  --background-modifier-border: rgba(255, 255, 255, .08);
+  --background-modifier-hover: rgba(255, 255, 255, .06);
+  --text-normal: #e6e8f6;
+  --text-muted: #a3a8c8;
+  --text-faint: #6e7396;
+  --interactive-accent: #7fe6cf;
+  --interactive-accent-hover: #a3fff0;
+  --text-accent: #8fd3ff;
+  --text-accent-hover: #b6e4ff;
+  --link-color: #8fd3ff;
+  --tag-color: #ffb36b;
+  --tag-background: rgba(255, 179, 107, .1);
+  --checkbox-color: #7fe6cf;
+  --h1-color: #ffffff; --h2-color: #d7dcff; --h3-color: #c6a2ff; --h4-color: #8fd3ff;
+  --graph-node: #9fb4ff; --graph-node-focused: #ffb36b; --graph-line: rgba(160, 170, 255, .18);
+  --titlebar-background: transparent; --titlebar-background-focused: transparent;
+  --tab-container-background: transparent;
+}
+.theme-dark body, body.theme-dark {
+  background:
+    radial-gradient(ellipse 70% 35% at 25% 0%, rgba(61, 255, 160, .16), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 70% 5%, rgba(138, 92, 255, .18), transparent 70%),
+    radial-gradient(ellipse 50% 25% at 90% 12%, rgba(255, 95, 168, .10), transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 110%, rgba(255, 179, 107, .08), transparent 70%),
+    var(--vg-night) !important;
+}
+.theme-dark .app-container, .theme-dark .workspace, .theme-dark .workspace-split, .theme-dark .workspace-tabs, .theme-dark .workspace-tab-header-container, .theme-dark .titlebar, .theme-dark .workspace-ribbon { background: transparent !important; }
+.theme-dark .workspace-leaf-content, .theme-dark .workspace-split.mod-left-split, .theme-dark .workspace-split.mod-right-split { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.theme-dark .workspace-tab-header.is-active { background: rgba(255, 255, 255, .06) !important; border-radius: 8px; }
+.theme-dark .markdown-rendered h1, .theme-dark .cm-header-1 { text-shadow: 0 0 22px rgba(160, 180, 255, .35); }
+.theme-dark .modal, .theme-dark .menu, .theme-dark .suggestion-container, .theme-dark .prompt { background: rgba(14, 16, 32, .82) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .08); }
+.theme-dark .nav-file-title.is-active, .theme-dark .tree-item-self.is-active { background: rgba(127, 230, 207, .12) !important; color: #fff; }

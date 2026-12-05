@@ -1,0 +1,9 @@
+{
+  "id": "vault-garden",
+  "name": "Vault Garden",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "See your vault as a glowing tree, a flower field and a home dashboard of next actions.",
+  "author": "You",
+  "isDesktopOnly": false
+}

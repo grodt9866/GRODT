@@ -1,0 +1,54 @@
+VAULT GARDEN - make your Obsidian vault look like the video
+===========================================================
+
+What you get
+  - Vault tree: your vault as a glowing tree. Each top folder is a branch,
+    each note is a twig, links make notes glow bigger, and projects you
+    haven't touched in 3 weeks sink into the roots. Drag to spin, scroll to
+    zoom, drag the time slider to watch it grow, click a twig to open the note.
+  - Flower field: each folder is a patch of flowers. Recently edited notes
+    bloom bright. Walk / Overview, Moonlight / Dusk / Dawn, wind, bloom.
+  - Vault home: greeting, stats, today's brief, next actions from your tasks
+    (tick them right there), people, recently edited.
+  - Aurora theme snippet: makes the rest of Obsidian dark and glassy to match.
+
+EASY INSTALL (Windows)
+  1. Unzip this folder.
+  2. Right-click install-windows.ps1 > Run with PowerShell.
+  3. Paste the path of your vault folder when asked (the folder that has
+     the hidden .obsidian folder inside it), press Enter.
+
+EASY INSTALL (Mac / Linux)
+  1. Unzip, open Terminal in this folder.
+  2. Run:  bash install-mac-linux.sh "/path/to/your/vault"
+
+MANUAL INSTALL (any computer)
+  1. Open your vault folder. Show hidden files (Windows: View > Show >
+     Hidden items. Mac: Cmd+Shift+. ). Open the .obsidian folder.
+  2. Copy the "vault-garden" folder from "plugins" here into
+     .obsidian/plugins/   (make the plugins folder if it isn't there).
+  3. Copy "vault-garden-aurora.css" from "snippets" here into
+     .obsidian/snippets/  (make the snippets folder if it isn't there).
+
+THEN, IN OBSIDIAN
+  1. Settings > Community plugins > Turn on community plugins (if asked),
+     then switch on "Vault Garden". (Click the reload icon if you don't see it.)
+  2. Settings > Appearance > Base color scheme: Dark.
+     Scroll to CSS snippets, click reload, switch on "vault-garden-aurora".
+  3. Use the new tree, flower and home icons on the left ribbon, or the
+     command palette (Ctrl/Cmd+P): "Vault Garden: Open vault tree".
+  4. Settings > Vault Garden:
+       - Your name (for "Good evening, ___")
+       - Projects folder: leave empty if each top folder is a project, or
+         type e.g. "Projects" if your projects live inside one folder.
+       - People folder (default "People"): add  role: Advisor  and
+         next: Send draft Friday  in a person note's properties.
+       - Demo vault: switch on to see the made-up vault from the video.
+
+TASKS
+  Write tasks in any note:  - [ ] Book the ryokan 📅 2026-12-08
+  A due date of today or earlier puts it under "Today", within 7 days under
+  "This week". Ticking a box on the home page ticks it in the note.
+
+Everything runs inside Obsidian on your computer. Nothing is uploaded.
+To remove it: switch it off and delete .obsidian/plugins/vault-garden.
