@@ -1,4 +1,4 @@
-VAULT GARDEN - make your Obsidian vault look like the video
+AURORA VAULT - make your Obsidian vault look like the video
 ===========================================================
 
 What you get
@@ -25,19 +25,24 @@ EASY INSTALL (Mac / Linux)
 MANUAL INSTALL (any computer)
   1. Open your vault folder. Show hidden files (Windows: View > Show >
      Hidden items. Mac: Cmd+Shift+. ). Open the .obsidian folder.
-  2. Copy the "vault-garden" folder from "plugins" here into
+  2. Copy the "aurora-vault" folder from "plugins" here into
      .obsidian/plugins/   (make the plugins folder if it isn't there).
-  3. Copy "vault-garden-aurora.css" from "snippets" here into
+  3. Copy "aurora-vault.css" from "snippets" here into
      .obsidian/snippets/  (make the snippets folder if it isn't there).
+
+BEFORE YOU START
+  If you installed the community plugin called "Vault Garden" (by Declan
+  Holmes-Carr), that's a different plugin. Uninstall it in Settings >
+  Community plugins so it doesn't get confused with this one.
 
 THEN, IN OBSIDIAN
   1. Settings > Community plugins > Turn on community plugins (if asked),
-     then switch on "Vault Garden". (Click the reload icon if you don't see it.)
+     then switch on "Aurora Vault". (Click the reload icon if you don't see it.)
   2. Settings > Appearance > Base color scheme: Dark.
-     Scroll to CSS snippets, click reload, switch on "vault-garden-aurora".
+     Scroll to CSS snippets, click reload, switch on "aurora-vault".
   3. Use the new tree, flower and home icons on the left ribbon, or the
-     command palette (Ctrl/Cmd+P): "Vault Garden: Open vault tree".
-  4. Settings > Vault Garden:
+     command palette (Ctrl/Cmd+P): "Aurora Vault: Open vault tree".
+  4. Settings > Aurora Vault:
        - Your name (for "Good evening, ___")
        - Projects folder: leave empty if each top folder is a project, or
          type e.g. "Projects" if your projects live inside one folder.
@@ -51,4 +56,4 @@ TASKS
   "This week". Ticking a box on the home page ticks it in the note.
 
 Everything runs inside Obsidian on your computer. Nothing is uploaded.
-To remove it: switch it off and delete .obsidian/plugins/vault-garden.
+To remove it: switch it off and delete .obsidian/plugins/aurora-vault.

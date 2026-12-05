@@ -1,0 +1,9 @@
+{
+  "id": "aurora-vault",
+  "name": "Aurora Vault",
+  "version": "1.0.1",
+  "minAppVersion": "1.4.0",
+  "description": "Your vault as a glowing aurora tree, a flower field and a home dashboard of next actions.",
+  "author": "You",
+  "isDesktopOnly": false
+}

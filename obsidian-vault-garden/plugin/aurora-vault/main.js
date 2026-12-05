@@ -1,10 +1,10 @@
 'use strict';
-/* Vault Garden: your Obsidian vault as a glowing tree, a flower field and a home dashboard.
+/* Aurora Vault: your Obsidian vault as a glowing tree, a flower field and a home dashboard.
    Plain JavaScript, no build step. Everything is read from your vault on your machine. */
 const obsidian = require('obsidian');
 const { Plugin, ItemView, PluginSettingTab, Setting, Notice } = obsidian;
 
-const VIEW_TREE = 'vault-garden-tree', VIEW_FIELD = 'vault-garden-field', VIEW_HOME = 'vault-garden-home';
+const VIEW_TREE = 'aurora-vault-tree', VIEW_FIELD = 'aurora-vault-field', VIEW_HOME = 'aurora-vault-home';
 const DAY = 864e5;
 const DEFAULTS = {
   name: '', projectsFolder: '', peopleFolder: 'People', ideasFolder: 'Ideas',
@@ -538,7 +538,7 @@ class GardenSettings extends PluginSettingTab {
 }
 
 // ---------- plugin ----------
-module.exports = class VaultGarden extends Plugin {
+module.exports = class AuroraVault extends Plugin {
   async onload() {
     this.settings = Object.assign({}, DEFAULTS, await this.loadData());
     this.registerView(VIEW_TREE, leaf => new TreeView(leaf, this));
