@@ -1,0 +1,7 @@
+[
+  {"platform": "Instagram", "followers_now": 436, "followers_gained": 422, "views": 79957, "engagement": 4273, "shares": 483, "saves": 1619, "posts": 22},
+  {"platform": "TikTok", "followers_now": 582, "followers_gained": 582, "views": 63795, "engagement": 3937, "shares": 445, "saves": 1132, "posts": 11},
+  {"platform": "YouTube", "followers_now": 6, "followers_gained": 3, "views": 8920, "engagement": 137, "shares": 1, "saves": 0, "posts": 16},
+  {"platform": "Facebook", "followers_now": 2, "followers_gained": 2, "views": 2773, "engagement": 0, "shares": 0, "saves": 0, "posts": 11},
+  {"platform": "All platforms", "followers_now": 1026, "followers_gained": 1009, "views": 155445, "engagement": 8347, "shares": 929, "saves": 2751, "posts": 60}
+]
