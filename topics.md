@@ -23,3 +23,4 @@ One line per posted Reel: date | topic | Instagram link. The daily video task re
 2026-12-05 | eve | How a nail gun works (cutaway, Exploded View style, 99 s) | IG/YT Short/TT scheduled 3:03 PM via Buffer | FB: not posted
 
 - 2026-12-06 15:03 MT — How an Impact Driver Works (cutaway, 92 s) — IG Reel / TikTok / YT Short via Buffer; FB not posted. Critic R1 6.1/5.3/5.8/6.3, R2 6.6/5.8/5.9/6.7, R3 6.8/6.0/6.8/7.1 (bar 8 not reached)
+2026-12-05 | evening | Ice dams: why they form and how pros stop them (3 tips) | IG: buffer https://www.instagram.com/reel/Dgln-02uHer/ | FB: 1415448944988090_122104818255565947 (raw URL; jsDelivr 403) | YT: buffer 6b14b3b91835e1e9e9018092 rescheduled 11:30 PM (6 PM hit Buffer daily limit; Windsor YT quota used up) | TT: skipped, daily cap (2/day)
