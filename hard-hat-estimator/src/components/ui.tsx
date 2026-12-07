@@ -1,130 +1,202 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { Briefcase, Check, ChevronDown, ChevronLeft, ChevronRight, Close, Grid, Info, Minus, Plus, Tag } from "./icons";
 
-export function TopBar({ title, back = "/" }: { title: string; back?: string | null }) {
+/* ---------- Layout ---------- */
+
+export function TopBar({ title, back = "/", action }: { title: string; back?: string | null; action?: ReactNode }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-ink/95 backdrop-blur pt-[env(safe-area-inset-top)] no-print">
-      <div className="hazard h-1.5" />
-      <div className="flex items-center gap-2 px-3 py-2">
-        {back !== null && (
-          <Link href={back} aria-label="Back" className="flex h-12 w-12 items-center justify-center rounded-xl text-3xl text-hat active:bg-panel">
-            ‹
+    <header className="sticky top-0 z-20 border-b border-line/80 bg-ink/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="flex h-14 items-center gap-1 px-2">
+        {back !== null ? (
+          <Link href={back} aria-label="Back" className="flex h-11 w-11 items-center justify-center rounded-full text-white active:bg-surface-2">
+            <ChevronLeft className="h-6 w-6" />
           </Link>
-        )}
-        <h1 className="truncate text-3xl leading-none text-white">{title}</h1>
+        ) : <span className="w-2" />}
+        <h1 className="flex-1 truncate text-[22px] leading-none">{title}</h1>
+        {action}
       </div>
     </header>
   );
 }
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-2xl border border-line bg-panel p-4 ${className}`}>{children}</section>;
-}
-
-export function SectionTitle({ children }: { children: ReactNode }) {
-  return <h2 className="mb-3 text-xl text-hat">{children}</h2>;
-}
-
-export function Button({
-  children, onClick, variant = "primary", className = "", type = "button", disabled,
-}: {
-  children: ReactNode; onClick?: () => void; variant?: "primary" | "ghost" | "danger"; className?: string;
-  type?: "button" | "submit"; disabled?: boolean;
-}) {
-  const styles = {
-    primary: "bg-hat text-black active:bg-hat-dark",
-    ghost: "border-2 border-line text-white active:bg-line",
-    danger: "border-2 border-red-700 text-red-400 active:bg-red-950",
-  }[variant];
+export function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
   return (
-    <button type={type} onClick={onClick} disabled={disabled}
-      className={`display min-h-14 rounded-xl px-5 text-xl tracking-wide disabled:opacity-40 ${styles} ${className}`}>
+    <button type="button" aria-label={label} title={label} onClick={onClick}
+      className="flex h-11 w-11 items-center justify-center rounded-full text-mute active:bg-surface-2 active:text-white">
       {children}
     </button>
   );
 }
 
-/** Numeric field that keeps what the user types (so "1." or "" work) and reports numbers. */
-export function NumberField({
-  label, value, onChange, unit, step = 1, stepper = false, placeholder,
-}: {
-  label: string; value: string; onChange: (v: string) => void; unit?: string; step?: number; stepper?: boolean; placeholder?: string;
-}) {
-  const bump = (d: number) => {
-    const cur = parseFloat(value) || 0;
-    const next = Math.max(0, Math.round((cur + d) * 1000) / 1000);
-    onChange(String(next));
-  };
+export function Page({ children, bottom = "tabs" }: { children: ReactNode; bottom?: "tabs" | "bar" | "none" }) {
+  const pad = bottom === "none" ? "pb-6" : "pb-[calc(7rem+env(safe-area-inset-bottom))]";
+  return <main className={`flex flex-col gap-4 px-4 pt-4 ${pad}`}>{children}</main>;
+}
+
+export function Card({ children, className = "", flush = false }: { children: ReactNode; className?: string; flush?: boolean }) {
+  return <section className={`rounded-2xl border border-line bg-surface ${flush ? "" : "p-4"} ${className}`}>{children}</section>;
+}
+
+export function Label({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
-    <label className="block">
-      <span className="mb-1 block text-sm font-medium text-mute">{label}</span>
-      <div className="flex items-stretch overflow-hidden rounded-xl border-2 border-line bg-ink focus-within:border-hat">
-        {stepper && (
-          <button type="button" aria-label={`Less ${label}`} onClick={() => bump(-step)} className="w-12 shrink-0 text-2xl font-bold text-hat active:bg-line">−</button>
-        )}
-        <input
-          type="number" inputMode="decimal" min={0} step="any" value={value} placeholder={placeholder ?? "0"}
-          onChange={(e) => onChange(e.target.value)} onFocus={(e) => e.target.select()}
-          className={`h-14 w-full min-w-0 bg-transparent px-3 text-xl font-semibold text-white outline-none ${stepper ? "text-center" : ""}`}
-        />
-        {unit && !stepper && <span className="flex items-center whitespace-nowrap pr-3 text-sm text-mute">{unit}</span>}
-        {stepper && (
-          <button type="button" aria-label={`More ${label}`} onClick={() => bump(step)} className="w-12 shrink-0 text-2xl font-bold text-hat active:bg-line">+</button>
-        )}
-      </div>
-    </label>
+    <div className="mb-3 flex items-center justify-between">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">{children}</h2>
+      {right}
+    </div>
   );
 }
 
-export function TextField({ label, value, onChange, placeholder, multiline }: {
-  label: string; value: string; onChange: (v: string) => void; placeholder?: string; multiline?: boolean;
+/** Kept for older imports. */
+export const SectionTitle = Label;
+
+const TABS = [
+  { href: "/", label: "Estimate", icon: Grid },
+  { href: "/jobs", label: "Jobs", icon: Briefcase },
+  { href: "/prices", label: "Prices", icon: Tag },
+];
+
+export function TabBar() {
+  const path = usePathname().replace(/\/$/, "") || "/";
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+      <div className="mx-auto grid h-16 max-w-xl grid-cols-3">
+        {TABS.map(({ href, label, icon: Icon }) => {
+          const active = href === "/" ? path === "/" : path.startsWith(href);
+          return (
+            <Link key={href} href={href} aria-current={active ? "page" : undefined}
+              className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-hat" : "text-subtle active:text-white"}`}>
+              <Icon className="h-6 w-6" />
+              {label}
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+/** Sticky action bar at the bottom of a working screen (total + main action). */
+export function BottomBar({ label, value, children }: { label: string; value: string; children: ReactNode }) {
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
+        <div className="min-w-0 flex-1">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{label}</div>
+          <div className="display tnum truncate text-[28px] leading-tight text-hat">{value}</div>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Controls ---------- */
+
+export function Button({
+  children, onClick, variant = "primary", className = "", type = "button", disabled, size = "lg",
+}: {
+  children: ReactNode; onClick?: () => void; variant?: "primary" | "secondary" | "ghost" | "danger"; className?: string;
+  type?: "button" | "submit"; disabled?: boolean; size?: "md" | "lg";
 }) {
-  const cls = "w-full rounded-xl border-2 border-line bg-ink px-3 text-lg text-white outline-none focus:border-hat";
+  const styles = {
+    primary: "bg-hat text-black active:bg-hat-dark",
+    secondary: "border border-line bg-surface-2 text-white active:bg-line",
+    ghost: "text-mute active:bg-surface-2",
+    danger: "text-red-400 active:bg-red-950/40",
+  }[variant];
+  const h = size === "lg" ? "h-14 px-5 text-base" : "h-11 px-4 text-[15px]";
+  return (
+    <button type={type} onClick={onClick} disabled={disabled}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-40 ${h} ${styles} ${className}`}>
+      {children}
+    </button>
+  );
+}
+
+const fieldBox = "flex items-stretch overflow-hidden rounded-xl border border-line bg-ink transition focus-within:border-hat focus-within:ring-2 focus-within:ring-hat/20";
+
+function FieldLabel({ children }: { children: ReactNode }) {
+  return <span className="mb-1.5 block text-[13px] font-medium text-mute">{children}</span>;
+}
+
+/** Numeric field that keeps what the user types (so "1." or "" work). */
+export function NumberField({
+  label, value, onChange, unit, prefix, step = 1, stepper = false, placeholder, compact = false, hideLabel = false,
+}: {
+  label: string; value: string; onChange: (v: string) => void; unit?: string; prefix?: string; step?: number;
+  stepper?: boolean; placeholder?: string; compact?: boolean; hideLabel?: boolean;
+}) {
+  const bump = (d: number) => onChange(String(Math.max(0, Math.round(((parseFloat(value) || 0) + d) * 1000) / 1000)));
+  const input = (
+    <div className={`${fieldBox} ${compact ? "h-11" : "h-14"}`}>
+      {stepper && (
+        <button type="button" aria-label={`Decrease ${label}`} onClick={() => bump(-step)}
+          className="flex w-12 shrink-0 items-center justify-center border-r border-line text-mute active:bg-surface-2 active:text-white">
+          <Minus className="h-5 w-5" />
+        </button>
+      )}
+      {prefix && <span className="flex items-center pl-3 text-subtle">{prefix}</span>}
+      <input
+        type="number" inputMode="decimal" min={0} step="any" value={value} placeholder={placeholder ?? "0"}
+        aria-label={label} onChange={(e) => onChange(e.target.value)} onFocus={(e) => e.target.select()}
+        className={`tnum w-full min-w-0 bg-transparent font-semibold text-white outline-none placeholder:font-normal placeholder:text-subtle
+          ${compact ? "px-2 text-base" : "px-3 text-lg"} ${stepper ? "text-center" : ""} ${prefix ? "pl-1" : ""}`}
+      />
+      {unit && !stepper && <span className="flex items-center whitespace-nowrap pr-3 text-[13px] text-subtle">{unit}</span>}
+      {stepper && (
+        <button type="button" aria-label={`Increase ${label}`} onClick={() => bump(step)}
+          className="flex w-12 shrink-0 items-center justify-center border-l border-line text-mute active:bg-surface-2 active:text-white">
+          <Plus className="h-5 w-5" />
+        </button>
+      )}
+    </div>
+  );
+  if (hideLabel) return input;
+  return <label className="block"><FieldLabel>{label}</FieldLabel>{input}</label>;
+}
+
+export function TextField({ label, value, onChange, placeholder, multiline, type = "text" }: {
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string; multiline?: boolean; type?: string;
+}) {
+  const cls = "w-full rounded-xl border border-line bg-ink px-3 text-base text-white outline-none transition placeholder:text-subtle focus:border-hat focus:ring-2 focus:ring-hat/20";
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-mute">{label}</span>
+      <FieldLabel>{label}</FieldLabel>
       {multiline ? (
-        <textarea value={value} placeholder={placeholder} rows={4} onChange={(e) => onChange(e.target.value)} className={`${cls} py-3`} />
+        <textarea value={value} placeholder={placeholder} rows={5} onChange={(e) => onChange(e.target.value)} className={`${cls} py-3 leading-relaxed`} />
       ) : (
-        <input value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={`${cls} h-14`} />
+        <input type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={`${cls} h-12`} />
       )}
     </label>
   );
 }
 
-export function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+export function Segmented<T extends string | number | boolean>({ label, value, options, onChange }: {
+  label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void;
+}) {
   return (
-    <div className="block">
-      <span className="mb-1 block text-sm font-medium text-mute">{label}</span>
-      <div className="grid h-14 grid-cols-2 overflow-hidden rounded-xl border-2 border-line">
-        {[true, false].map((v) => (
-          <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
-            className={`text-lg font-bold ${value === v ? "bg-hat text-black" : "bg-ink text-mute"}`}>
-            {v ? "Yes" : "No"}
-          </button>
-        ))}
+    <div role="radiogroup" aria-label={label}>
+      <FieldLabel>{label}</FieldLabel>
+      <div className="flex h-14 gap-1 rounded-xl border border-line bg-ink p-1">
+        {options.map((o) => {
+          const on = value === o.value;
+          return (
+            <button key={String(o.value)} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)}
+              className={`flex-1 rounded-lg text-[15px] font-semibold transition-colors ${on ? "bg-hat text-black" : "text-mute active:bg-surface-2"}`}>
+              {o.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
 }
 
-export function Segmented<T extends string | number>({ label, value, options, onChange }: {
-  label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void;
-}) {
-  return (
-    <div className="block">
-      <span className="mb-1 block text-sm font-medium text-mute">{label}</span>
-      <div className="flex h-14 overflow-hidden rounded-xl border-2 border-line">
-        {options.map((o) => (
-          <button key={String(o.value)} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-            className={`flex-1 text-base font-bold ${value === o.value ? "bg-hat text-black" : "bg-ink text-mute"}`}>
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+export function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+  return <Segmented label={label} value={value} onChange={onChange} options={[{ value: true, label: "Yes" }, { value: false, label: "No" }]} />;
 }
 
 export function SelectField<T extends string | number>({ label, value, options, onChange }: {
@@ -132,42 +204,56 @@ export function SelectField<T extends string | number>({ label, value, options, 
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-mute">{label}</span>
-      <select value={String(value)}
-        onChange={(e) => onChange(options.find((o) => String(o.value) === e.target.value)!.value)}
-        className="h-14 w-full rounded-xl border-2 border-line bg-ink px-3 text-xl font-semibold text-white outline-none focus:border-hat">
-        {options.map((o) => <option key={String(o.value)} value={String(o.value)}>{o.label}</option>)}
-      </select>
+      <FieldLabel>{label}</FieldLabel>
+      <div className={`${fieldBox} relative h-14`}>
+        <select value={String(value)}
+          onChange={(e) => onChange(options.find((o) => String(o.value) === e.target.value)!.value)}
+          className="w-full appearance-none bg-transparent px-3 text-lg font-semibold text-white outline-none">
+          {options.map((o) => <option key={String(o.value)} value={String(o.value)}>{o.label}</option>)}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-subtle" />
+      </div>
     </label>
   );
 }
 
+/* ---------- Feedback ---------- */
+
 export function Disclaimer() {
   return (
-    <p className="rounded-xl border border-line px-3 py-3 text-sm text-mute">
-      <strong className="text-white">Estimates for planning only.</strong> Check plans, local code and manufacturer
-      instructions before ordering or building.
+    <p className="flex gap-2.5 px-1 text-xs leading-relaxed text-subtle">
+      <Info className="mt-px h-4 w-4 shrink-0" />
+      <span><span className="font-semibold text-mute">Estimates for planning only.</span> Check plans, local code and manufacturer
+        instructions before ordering or building.</span>
     </p>
   );
 }
 
 export function ExampleBanner() {
   return (
-    <Link href="/prices" className="block rounded-xl bg-hat px-3 py-2 text-sm font-bold text-black">
-      Example prices — enter your supplier&apos;s. ›
+    <Link href="/prices" className="flex items-center gap-3 rounded-xl border border-hat/30 bg-hat/10 px-3 py-2.5 text-sm active:bg-hat/20">
+      <Info className="h-5 w-5 shrink-0 text-hat" />
+      <span className="flex-1 font-medium text-white">Example prices — enter your supplier&apos;s.</span>
+      <span className="flex items-center font-semibold text-hat">Set<ChevronRight className="h-4 w-4" /></span>
     </Link>
   );
+}
+
+export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "hat" | "good" }) {
+  const t = { neutral: "bg-surface-2 text-mute", hat: "bg-hat/15 text-hat", good: "bg-emerald-500/15 text-emerald-400" }[tone];
+  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${t}`}>{children}</span>;
 }
 
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center" onClick={onClose}>
-      <div className="max-h-[85dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border-t-4 border-hat bg-panel p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:rounded-3xl"
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center" onClick={onClose}>
+      <div className="animate-sheet max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-line bg-surface px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-2 sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-2xl text-hat">{title}</h2>
-          <button onClick={onClose} aria-label="Close" className="h-12 w-12 text-3xl text-mute">×</button>
+        <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line sm:hidden" />
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-semibold">{title}</h2>
+          <IconButton label="Close" onClick={onClose}><Close className="h-5 w-5" /></IconButton>
         </div>
         {children}
       </div>
@@ -182,8 +268,8 @@ export function useToast(): [ReactNode, (msg: string) => void] {
     setTimeout(() => setMsg(""), 2500);
   };
   const node = msg ? (
-    <div className="fixed inset-x-0 bottom-6 z-[60] mx-auto w-fit max-w-[90vw] rounded-full bg-hat px-5 py-3 font-bold text-black shadow-lg" role="status">
-      {msg}
+    <div role="status" className="animate-sheet fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[60] mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-2xl">
+      <Check className="h-4 w-4 text-emerald-600" />{msg}
     </div>
   ) : null;
   return [node, show];
@@ -194,8 +280,8 @@ export const money = (x: number) =>
 
 export function Footer() {
   return (
-    <footer className="mt-auto px-4 pb-6 pt-8 text-center text-sm text-mute no-print">
-      Made by <span className="font-bold text-white">Hard Hat Facts</span> · <span className="text-hat">@hardhat9956</span>
+    <footer className="py-6 text-center text-xs text-subtle">
+      Made by <span className="font-semibold text-mute">Hard Hat Facts</span> · @hardhat9956
     </footer>
   );
 }

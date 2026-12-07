@@ -1,10 +1,16 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { jobsRepo, useJobs } from "@/lib/jobs";
+import { jobsRepo, useJobs, JOB_STATUSES } from "@/lib/jobs";
+import { exportBackup, importBackup } from "@/lib/backup";
+import { downloadBlob } from "@/lib/pdf";
 import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
-import { Button, Card, Footer, SectionTitle, TextField, TopBar } from "@/components/ui";
+import { usePrices } from "@/lib/usePrices";
+import { jobTotals } from "@/lib/quote";
+import { Button, Footer, Modal, Page, Pill, TabBar, TextField, TopBar, money, useToast } from "@/components/ui";
+import { Briefcase, Building, ChevronDown, ChevronRight, Plus } from "@/components/icons";
 import ProGate from "@/components/ProGate";
 
 /** Shrink an uploaded logo so it fits comfortably in browser storage. */
@@ -26,80 +32,133 @@ function resizeImage(file: File, max = 400): Promise<string> {
 }
 
 export default function JobsPage() {
+  const router = useRouter();
   const { jobs, loaded } = useJobs();
+  const { prices } = usePrices();
   const { can } = usePlan();
   const [biz, setBiz] = useBusiness();
+  const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", client: "", address: "" });
   const fileRef = useRef<HTMLInputElement>(null);
+  const backupRef = useRef<HTMLInputElement>(null);
+  const [toast, showToast] = useToast();
 
-  if (!can("saveJobs")) {
-    return (<><TopBar title="My Jobs" /><main className="p-3"><ProGate feature="Saved jobs" /></main><Footer /></>);
-  }
+  const newBtn = (
+    <Button size="md" className="mr-1" onClick={() => setOpen(true)}><Plus className="h-5 w-5" />New</Button>
+  );
 
   return (
     <>
-      <TopBar title="My Jobs" />
-      <main className="flex flex-col gap-4 p-3">
-        <Card>
-          <SectionTitle>New job</SectionTitle>
-          <form className="flex flex-col gap-3" onSubmit={(e) => {
-            e.preventDefault();
-            if (!form.name.trim()) return;
-            jobsRepo.create({ name: form.name.trim(), client: form.client.trim(), address: form.address.trim() });
-            setForm({ name: "", client: "", address: "" });
-          }}>
-            <TextField label="Job name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="Smith basement" />
-            <TextField label="Client" value={form.client} onChange={(v) => setForm({ ...form, client: v })} placeholder="Jane Smith" />
-            <TextField label="Address" value={form.address} onChange={(v) => setForm({ ...form, address: v })} placeholder="123 Main St" />
-            <Button type="submit" disabled={!form.name.trim()}>Create job</Button>
-          </form>
-        </Card>
-
-        <section className="flex flex-col gap-3">
-          {loaded && jobs.length === 0 && <p className="px-1 text-mute">No jobs yet. Create one above, or tap “Save to job” on any calculator.</p>}
-          {jobs.map((j) => (
-            <Link key={j.id} href={`/jobs/view?id=${j.id}`}
-              className="flex min-h-20 items-center justify-between rounded-2xl border-2 border-line bg-panel p-4 active:border-hat">
-              <div>
-                <div className="display text-2xl leading-tight">{j.name}</div>
-                <div className="text-sm text-mute">{[j.client, j.address].filter(Boolean).join(" · ") || "No client yet"}</div>
+      <TopBar title="My Jobs" back={null} action={can("saveJobs") ? newBtn : undefined} />
+      <Page>
+        {!can("saveJobs") ? <ProGate feature="Saved jobs" /> : (
+          <>
+            {loaded && jobs.length === 0 && (
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-line px-6 py-10 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-hat/10 text-hat"><Briefcase className="h-6 w-6" /></div>
+                <p className="mt-4 font-semibold">No jobs yet</p>
+                <p className="mt-1 text-sm text-mute">Create a job, then add estimates from any calculator to build a bid and send a quote.</p>
+                <Button className="mt-5" onClick={() => setOpen(true)}><Plus className="h-5 w-5" />Create a job</Button>
               </div>
-              <div className="text-right text-sm text-mute">{j.items.length} items<div className="text-2xl text-hat">›</div></div>
-            </Link>
-          ))}
-        </section>
+            )}
+            {jobs.length > 0 && (
+              <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+                {jobs.map((j) => {
+                  const { bid } = jobTotals(j, prices);
+                  return (
+                    <li key={j.id}>
+                      <Link href={`/jobs/view?id=${j.id}`} className="flex items-center gap-3 px-4 py-3.5 active:bg-surface-2">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2">
+                            <span className="truncate font-semibold">{j.name}</span>
+                            <Pill tone={j.status === "won" ? "good" : j.status === "sent" ? "hat" : "neutral"}>
+                              {JOB_STATUSES.find((s) => s.value === (j.status ?? "draft"))!.label}
+                            </Pill>
+                          </div>
+                          <div className="truncate text-sm text-mute">{[j.client, j.address].filter(Boolean).join(" · ") || "No client yet"}</div>
+                        </div>
+                        <div className="text-right">
+                          <div className="tnum font-semibold">{money(bid.bid)}</div>
+                          <div className="text-xs text-subtle">{j.items.length} {j.items.length === 1 ? "item" : "items"}</div>
+                        </div>
+                        <ChevronRight className="h-4 w-4 text-subtle" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
 
-        <details className="group rounded-2xl border border-line bg-panel">
-          <summary className="flex min-h-14 cursor-pointer items-center justify-between px-4">
-            <span className="display text-xl text-hat">My business (for quotes)</span>
-            <span className="text-2xl text-mute transition group-open:rotate-90">›</span>
-          </summary>
-          <div className="flex flex-col gap-3 px-4 pb-4">
-            <TextField label="Business name" value={biz.name} onChange={(v) => setBiz({ ...biz, name: v })} />
-            <TextField label="Phone" value={biz.phone} onChange={(v) => setBiz({ ...biz, phone: v })} />
-            <TextField label="Email" value={biz.email} onChange={(v) => setBiz({ ...biz, email: v })} />
-            <TextField label="License #" value={biz.license} onChange={(v) => setBiz({ ...biz, license: v })} />
-            <div>
-              <span className="mb-1 block text-sm font-medium text-mute">Logo (optional)</span>
-              <div className="flex items-center gap-3">
-                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-line text-xs text-mute">
+            <details className="group rounded-2xl border border-line bg-surface">
+              <summary className="flex min-h-16 cursor-pointer items-center gap-3 px-4">
+                <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-subtle">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {biz.logo ? <img src={biz.logo} alt="Your logo" className="max-h-full max-w-full" /> : "YOUR LOGO"}
+                  {biz.logo ? <img src={biz.logo} alt="" className="max-h-full max-w-full" /> : <Building className="h-5 w-5" />}
                 </div>
-                <input ref={fileRef} type="file" accept="image/png,image/jpeg" className="hidden"
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0];
-                    if (f) setBiz({ ...biz, logo: await resizeImage(f) });
-                  }} />
-                <Button variant="ghost" onClick={() => fileRef.current?.click()}>Upload</Button>
-                {biz.logo && <button className="text-sm text-mute underline" onClick={() => setBiz({ ...biz, logo: "" })}>Remove</button>}
+                <div className="flex-1">
+                  <div className="font-semibold">{biz.name || "Business profile"}</div>
+                  <div className="text-xs text-subtle">Name, contact and logo shown on your quotes</div>
+                </div>
+                <ChevronDown className="h-5 w-5 text-subtle transition group-open:rotate-180" />
+              </summary>
+              <div className="flex flex-col gap-3 border-t border-line p-4">
+                <TextField label="Business name" value={biz.name} onChange={(v) => setBiz({ ...biz, name: v })} />
+                <div className="grid grid-cols-2 gap-3">
+                  <TextField label="Phone" type="tel" value={biz.phone} onChange={(v) => setBiz({ ...biz, phone: v })} />
+                  <TextField label="License #" value={biz.license} onChange={(v) => setBiz({ ...biz, license: v })} />
+                </div>
+                <TextField label="Email" type="email" value={biz.email} onChange={(v) => setBiz({ ...biz, email: v })} />
+                <div>
+                  <span className="mb-1.5 block text-[13px] font-medium text-mute">Logo</span>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-dashed border-line bg-ink text-[10px] text-subtle">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {biz.logo ? <img src={biz.logo} alt="Your logo" className="max-h-full max-w-full" /> : "LOGO"}
+                    </div>
+                    <input ref={fileRef} type="file" accept="image/png,image/jpeg" className="hidden"
+                      onChange={async (e) => { const f = e.target.files?.[0]; if (f) setBiz({ ...biz, logo: await resizeImage(f) }); }} />
+                    <Button size="md" variant="secondary" onClick={() => fileRef.current?.click()}>{biz.logo ? "Replace" : "Upload"}</Button>
+                    {biz.logo && <Button size="md" variant="ghost" onClick={() => setBiz({ ...biz, logo: "" })}>Remove</Button>}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </details>
-        <p className="px-1 text-xs text-mute">Jobs are saved on this device only. Clearing your browser data will delete them.</p>
-      </main>
-      <Footer />
+            </details>
+            <section className="rounded-2xl border border-line bg-surface p-4">
+              <div className="font-semibold">Backup &amp; restore</div>
+              <p className="mt-1 text-xs leading-relaxed text-subtle">Jobs are saved on this device only. Download a backup now and then — clearing your browser data deletes them.</p>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <Button size="md" variant="secondary" onClick={() => downloadBlob(exportBackup(), `hard-hat-backup-${new Date().toISOString().slice(0, 10)}.json`)}>Download backup</Button>
+                <Button size="md" variant="secondary" onClick={() => backupRef.current?.click()}>Restore</Button>
+              </div>
+              <input ref={backupRef} type="file" accept="application/json,.json" className="hidden" onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (!f || !confirm("Restoring replaces the jobs, prices and settings on this device. Continue?")) return;
+                try { await importBackup(f); showToast("Backup restored"); } catch (err) { alert((err as Error).message); }
+              }} />
+            </section>
+          </>
+        )}
+        <Footer />
+      </Page>
+      <TabBar />
+      {toast}
+
+      <Modal open={open} onClose={() => setOpen(false)} title="New job">
+        <form className="flex flex-col gap-3" onSubmit={(e) => {
+          e.preventDefault();
+          if (!form.name.trim()) return;
+          const job = jobsRepo.create({ name: form.name.trim(), client: form.client.trim(), address: form.address.trim() });
+          setForm({ name: "", client: "", address: "" });
+          setOpen(false);
+          router.push(`/jobs/view?id=${job.id}`);
+        }}>
+          <TextField label="Job name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="Smith basement" />
+          <TextField label="Client" value={form.client} onChange={(v) => setForm({ ...form, client: v })} placeholder="Jane Smith" />
+          <TextField label="Address" value={form.address} onChange={(v) => setForm({ ...form, address: v })} placeholder="123 Main St" />
+          <Button type="submit" disabled={!form.name.trim()}>Create job</Button>
+        </form>
+      </Modal>
     </>
   );
 }

@@ -32,7 +32,9 @@ needs HTTPS, i.e. a real deployment (any static host can serve `out/`).
 | `src/lib/prices.ts` | Price list + EXAMPLE prices |
 | `src/lib/storage.ts`, `jobs.ts`, `business.ts` | Browser storage — the only code that knows data lives in localStorage |
 | `src/lib/pro.ts` | Pro plan flag (`ENFORCE_PRO`) gating saved jobs and PDF quotes |
-| `src/lib/quote.ts`, `pdf.ts` | Job totals + one-page PDF quote / share sheet |
+| `src/lib/quote.ts`, `pdf.ts` | Job totals + one-page PDF quote (quote #, deposit, signature lines) / share sheet |
+| `src/lib/backup.ts` | Download / restore a JSON backup of everything stored on the device |
+| `src/components/ui.tsx`, `icons.tsx` | Design system: top bar, tab bar, sticky action bar, fields, sheets, icons |
 | `scripts/build-sw.mjs` | Generates the offline service worker after each build |
 | `scripts/make-icons.mjs` | Regenerates app icons (uses Playwright) |
 

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { jobsRepo, useJobs, type JobItem } from "@/lib/jobs";
 import { usePlan } from "@/lib/pro";
 import { Button, Modal, TextField } from "./ui";
+import { Briefcase, ChevronRight } from "./icons";
 import ProGate from "./ProGate";
 
 export default function SaveToJob({ open, onClose, onSaved, item }: {
@@ -21,30 +22,34 @@ export default function SaveToJob({ open, onClose, onSaved, item }: {
 
   return (
     <Modal open={open} onClose={onClose} title="Save to job">
-      {!can("saveJobs") ? (
-        <ProGate feature="Saved jobs" />
-      ) : (
-        <div className="flex flex-col gap-3">
-          <p className="text-sm text-mute">{item.title}</p>
-          {jobs.map((j) => (
-            <button key={j.id} onClick={() => save(j.id, j.name)}
-              className="flex min-h-14 items-center justify-between rounded-xl border-2 border-line px-4 text-left active:border-hat">
-              <span className="font-semibold">{j.name}</span>
-              <span className="text-sm text-mute">{j.items.length} items</span>
-            </button>
-          ))}
-          <form className="mt-2 flex flex-col gap-3 border-t border-line pt-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!name.trim()) return;
-              const job = jobsRepo.create({ name: name.trim(), client: "", address: "" });
-              save(job.id, job.name);
-              setName("");
-            }}>
-            <TextField label="Or start a new job" value={name} onChange={setName} placeholder="e.g. Smith basement" />
+      {!can("saveJobs") ? <ProGate feature="Saved jobs" /> : (
+        <div className="flex flex-col gap-4">
+          <p className="rounded-xl bg-ink px-3 py-2.5 text-sm text-mute">{item.title}</p>
+          {jobs.length > 0 && (
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
+              {jobs.map((j) => (
+                <li key={j.id}>
+                  <button onClick={() => save(j.id, j.name)} className="flex min-h-14 w-full items-center gap-3 px-4 text-left active:bg-surface-2">
+                    <Briefcase className="h-5 w-5 text-subtle" />
+                    <span className="flex-1 truncate font-medium">{j.name}</span>
+                    <span className="text-xs text-subtle">{j.items.length} {j.items.length === 1 ? "item" : "items"}</span>
+                    <ChevronRight className="h-4 w-4 text-subtle" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <form className="flex flex-col gap-3" onSubmit={(e) => {
+            e.preventDefault();
+            if (!name.trim()) return;
+            const job = jobsRepo.create({ name: name.trim(), client: "", address: "" });
+            save(job.id, job.name);
+            setName("");
+          }}>
+            <TextField label={jobs.length ? "Or start a new job" : "New job name"} value={name} onChange={setName} placeholder="e.g. Smith basement" />
             <Button type="submit" disabled={!name.trim()}>Create job &amp; save</Button>
           </form>
-          <Link href="/jobs" className="py-2 text-center text-sm text-hat underline">Go to My Jobs</Link>
+          <Link href="/jobs" className="text-center text-sm text-mute">Go to My Jobs</Link>
         </div>
       )}
     </Modal>

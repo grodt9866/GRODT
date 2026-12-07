@@ -52,3 +52,9 @@ export function markupToMargin(markupPct: number): number {
   const m = n(markupPct) / 100;
   return m / (1 + m);
 }
+
+/** Deposit due on acceptance and the balance left, rounded to cents. */
+export function depositSplit(bid: number, depositPct: number): { deposit: number; balance: number } {
+  const deposit = Math.round(n(bid) * (n(depositPct) / 100) * 100) / 100;
+  return { deposit, balance: Math.round((n(bid) - deposit) * 100) / 100 };
+}

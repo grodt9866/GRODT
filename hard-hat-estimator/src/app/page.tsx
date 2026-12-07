@@ -1,48 +1,92 @@
+"use client";
 import Link from "next/link";
-import { Footer } from "@/components/ui";
-import { Icons } from "@/components/icons";
+import { Footer, Pill, TabBar, money } from "@/components/ui";
+import { Briefcase, CALC_ICONS, ChevronRight, HatMark, Tag } from "@/components/icons";
 import { SPECS } from "@/calculators/specs";
+import { useJobs } from "@/lib/jobs";
+import { usePrices } from "@/lib/usePrices";
+import { jobTotals } from "@/lib/quote";
 
 const calcs = ["drywall", "paint", "concrete", "framing", "roofing"] as const;
 
 export default function Home() {
+  const { jobs, loaded } = useJobs();
+  const { prices, usingExamples, loaded: pricesLoaded } = usePrices();
+  const recent = jobs.slice(0, 3);
+
   return (
     <>
-      <div className="hazard h-2 pt-[env(safe-area-inset-top)]" />
-      <header className="flex items-center gap-3 px-4 pb-2 pt-6">
-        <div className="h-14 w-14 text-hat">{Icons.hat}</div>
+      <header className="flex items-center gap-3 px-5 pb-1 pt-[calc(env(safe-area-inset-top)+1.25rem)]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-hat text-black"><HatMark className="h-7 w-7" /></div>
         <div>
-          <h1 className="text-4xl leading-none">Hard Hat <span className="text-hat">Estimator</span></h1>
-          <p className="text-sm text-mute">Materials, costs and bids — on the jobsite.</p>
+          <div className="display text-xl leading-none">Hard Hat <span className="text-hat">Estimator</span></div>
+          <div className="mt-0.5 text-xs text-subtle">by Hard Hat Facts</div>
         </div>
       </header>
-      <main className="grid grid-cols-2 gap-3 p-3">
-        {calcs.map((id, i) => (
-          <Link key={id} href={`/${id}`}
-            className={`flex min-h-36 flex-col justify-between rounded-2xl border-2 border-line bg-panel p-4 active:border-hat active:bg-line ${i === 0 ? "col-span-2" : ""}`}>
-            <div className="h-12 w-12 text-hat">{Icons[id]}</div>
+
+      <main className="flex flex-col gap-6 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5">
+        <h2 className="display px-1 text-[32px] leading-[1.05]">What are we<br />estimating today?</h2>
+
+        <div className="grid grid-cols-2 gap-3">
+          {calcs.map((id) => {
+            const Icon = CALC_ICONS[id];
+            return (
+              <Link key={id} href={`/${id}`}
+                className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-colors active:border-hat/60 active:bg-surface-2">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat"><Icon className="h-6 w-6" /></div>
+                <div>
+                  <div className="display text-[22px] leading-none">{SPECS[id].title}</div>
+                  <div className="mt-1.5 text-xs leading-snug text-mute">{SPECS[id].blurb}</div>
+                </div>
+              </Link>
+            );
+          })}
+          <Link href="/jobs" className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl bg-hat p-4 text-black active:bg-hat-dark">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-black/10"><Briefcase className="h-6 w-6" /></div>
             <div>
-              <div className="display text-3xl leading-none">{SPECS[id].title}</div>
-              <div className="mt-1 text-sm text-mute">{SPECS[id].blurb}</div>
+              <div className="display text-[22px] leading-none">My Jobs</div>
+              <div className="mt-1.5 text-xs font-medium leading-snug text-black/70">
+                {loaded && jobs.length ? `${jobs.length} saved ${jobs.length === 1 ? "job" : "jobs"}` : "Estimates & bids"}
+              </div>
             </div>
           </Link>
-        ))}
-        <Link href="/jobs" className="col-span-2 flex min-h-28 flex-col justify-between rounded-2xl bg-hat p-4 text-black active:bg-hat-dark">
-          <div className="h-12 w-12">{Icons.jobs}</div>
-          <div>
-            <div className="display text-3xl leading-none">My Jobs</div>
-            <div className="mt-1 text-sm font-medium">Saved estimates &amp; bids</div>
+        </div>
+
+        <Link href="/prices" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat"><Tag className="h-6 w-6" /></div>
+          <div className="flex-1">
+            <div className="display text-[22px] leading-none">Prices</div>
+            <div className="mt-1 text-xs text-mute">Your supplier&apos;s price for every material</div>
           </div>
+          {pricesLoaded && (usingExamples ? <Pill tone="hat">Examples</Pill> : <Pill tone="good">Set</Pill>)}
+          <ChevronRight className="h-5 w-5 text-subtle" />
         </Link>
-        <Link href="/prices" className="col-span-2 flex min-h-20 items-center gap-4 rounded-2xl border-2 border-hat p-4 active:bg-line">
-          <div className="h-10 w-10 text-hat">{Icons.prices}</div>
-          <div>
-            <div className="display text-3xl leading-none">Prices</div>
-            <div className="text-sm text-mute">Your supplier&apos;s price for every material</div>
-          </div>
-        </Link>
+
+        {recent.length > 0 && (
+          <section>
+            <div className="mb-2 flex items-center justify-between px-1">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">Recent jobs</h3>
+              <Link href="/jobs" className="text-sm font-medium text-hat">See all</Link>
+            </div>
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+              {recent.map((j) => (
+                <li key={j.id}>
+                  <Link href={`/jobs/view?id=${j.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-surface-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-medium">{j.name}</div>
+                      <div className="truncate text-xs text-subtle">{j.client || "No client"} · {j.items.length} {j.items.length === 1 ? "item" : "items"}</div>
+                    </div>
+                    <span className="tnum text-sm font-semibold">{money(jobTotals(j, prices).bid.bid)}</span>
+                    <ChevronRight className="h-4 w-4 text-subtle" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <Footer />
       </main>
-      <Footer />
+      <TabBar />
     </>
   );
 }

@@ -1,29 +1,41 @@
-/** Simple original line icons (no brand marks). */
-const base = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+/** Original line icons (24px grid, no brand marks). */
+import type { SVGProps } from "react";
 
-export const Icons = {
-  drywall: (
-    <svg viewBox="0 0 48 48" {...base}><rect x="6" y="8" width="16" height="32" /><rect x="26" y="8" width="16" height="32" /><path d="M10 14h1M10 34h1M37 14h1M37 34h1" /></svg>
-  ),
-  paint: (
-    <svg viewBox="0 0 48 48" {...base}><rect x="8" y="6" width="28" height="12" rx="2" /><path d="M36 12h4v10H22v6" /><rect x="19" y="28" width="6" height="14" rx="1" /></svg>
-  ),
-  concrete: (
-    <svg viewBox="0 0 48 48" {...base}><path d="M10 18h28l-3 22H13z" /><path d="M14 18c0-6 4-10 10-10s10 4 10 10" /><path d="M18 26h12M17 32h14" /></svg>
-  ),
-  framing: (
-    <svg viewBox="0 0 48 48" {...base}><path d="M6 8h36M6 40h36M6 12h36" /><path d="M10 12v28M20 12v28M30 12v28M40 12v28" /></svg>
-  ),
-  roofing: (
-    <svg viewBox="0 0 48 48" {...base}><path d="M4 26 24 8l20 18" /><path d="M10 21v19h28V21" /><path d="M14 30h20M14 35h20" /></svg>
-  ),
-  jobs: (
-    <svg viewBox="0 0 48 48" {...base}><rect x="8" y="10" width="32" height="32" rx="3" /><path d="M18 10V6h12v4M15 22h18M15 30h12" /></svg>
-  ),
-  prices: (
-    <svg viewBox="0 0 48 48" {...base}><path d="M6 24 24 6h16v16L22 40z" /><circle cx="32" cy="14" r="3" /></svg>
-  ),
-  hat: (
-    <svg viewBox="0 0 64 64" fill="currentColor"><path d="M8 44c0-14 10-26 24-26s24 12 24 26z" /><rect x="4" y="44" width="56" height="7" rx="3" /><rect x="28" y="14" width="8" height="12" rx="2" fill="#0B0B0B" /></svg>
-  ),
-};
+type P = SVGProps<SVGSVGElement>;
+const s = (p: P) => ({
+  viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8,
+  strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true, ...p,
+});
+
+export const ChevronLeft = (p: P) => <svg {...s(p)}><path d="m15 18-6-6 6-6" /></svg>;
+export const ChevronRight = (p: P) => <svg {...s(p)}><path d="m9 18 6-6-6-6" /></svg>;
+export const ChevronDown = (p: P) => <svg {...s(p)}><path d="m6 9 6 6 6-6" /></svg>;
+export const Plus = (p: P) => <svg {...s(p)}><path d="M12 5v14M5 12h14" /></svg>;
+export const Minus = (p: P) => <svg {...s(p)}><path d="M5 12h14" /></svg>;
+export const Close = (p: P) => <svg {...s(p)}><path d="M18 6 6 18M6 6l12 12" /></svg>;
+export const Info = (p: P) => <svg {...s(p)}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>;
+export const Check = (p: P) => <svg {...s(p)}><path d="M20 6 9 17l-5-5" /></svg>;
+export const Share = (p: P) => <svg {...s(p)}><path d="M12 3v12M8 7l4-4 4 4" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>;
+export const Download = (p: P) => <svg {...s(p)}><path d="M12 3v12M8 11l4 4 4-4" /><path d="M5 19h14" /></svg>;
+export const Reset = (p: P) => <svg {...s(p)}><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>;
+export const Trash = (p: P) => <svg {...s(p)}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>;
+export const Grid = (p: P) => <svg {...s(p)}><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>;
+export const Briefcase = (p: P) => <svg {...s(p)}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></svg>;
+export const Tag = (p: P) => <svg {...s(p)}><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" /><circle cx="8" cy="8" r="1.5" /></svg>;
+export const Building = (p: P) => <svg {...s(p)}><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3" /></svg>;
+
+export const Drywall = (p: P) => <svg {...s(p)}><rect x="3" y="4" width="8" height="16" rx="1" /><rect x="13" y="4" width="8" height="16" rx="1" /><path d="M5.5 7h.01M5.5 17h.01M18.5 7h.01M18.5 17h.01" /></svg>;
+export const Paint = (p: P) => <svg {...s(p)}><rect x="4" y="3" width="13" height="6" rx="1.5" /><path d="M17 6h3v5h-8v3" /><rect x="10.5" y="14" width="3" height="7" rx="1" /></svg>;
+export const Concrete = (p: P) => <svg {...s(p)}><path d="M5 9h14l-1.5 11h-11z" /><path d="M7 9a5 5 0 0 1 10 0" /><path d="M9 13h6M8.5 16.5h7" /></svg>;
+export const Framing = (p: P) => <svg {...s(p)}><path d="M3 4h18M3 20h18M3 6h18" /><path d="M5 6v14M10 6v14M14 6v14M19 6v14" /></svg>;
+export const Roofing = (p: P) => <svg {...s(p)}><path d="m2 12 10-8 10 8" /><path d="M5 10v10h14V10" /><path d="M8 14h8M8 17h8" /></svg>;
+
+export const HatMark = (p: P) => (
+  <svg viewBox="0 0 64 64" aria-hidden {...p}>
+    <path d="M9 43c0-14 10.3-25 23-25s23 11 23 25z" fill="currentColor" />
+    <path d="M32 18v25M22 22c-2.5 5-3.5 12-3.5 21M42 22c2.5 5 3.5 12 3.5 21" stroke="#F5B700" strokeOpacity="0.35" strokeWidth="2.5" fill="none" />
+    <rect x="4" y="42" width="56" height="8" rx="4" fill="currentColor" />
+  </svg>
+);
+
+export const CALC_ICONS = { drywall: Drywall, paint: Paint, concrete: Concrete, framing: Framing, roofing: Roofing };

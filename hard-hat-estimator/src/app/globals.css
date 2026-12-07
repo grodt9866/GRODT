@@ -4,11 +4,13 @@
 
 @theme {
   --color-hat: #F5B700;
-  --color-hat-dark: #C99600;
-  --color-ink: #0B0B0B;
-  --color-panel: #161616;
-  --color-line: #2B2B2B;
+  --color-hat-dark: #D9A200;
+  --color-ink: #0A0A0A;
+  --color-surface: #141414;
+  --color-surface-2: #1E1E1E;
+  --color-line: #262626;
   --color-mute: #A3A3A3;
+  --color-subtle: #737373;
   --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
 }
@@ -16,18 +18,17 @@
 html { background: var(--color-ink); color-scheme: dark; }
 body {
   background: var(--color-ink);
-  color: #fff;
+  color: #FAFAFA;
   font-family: var(--font-sans);
+  font-size: 15px;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+  font-feature-settings: "cv11", "ss01";
 }
-h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; font-weight: 400; }
+h1, .display { font-family: var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; font-weight: 400; }
+.tnum { font-variant-numeric: tabular-nums; }
 
-.hazard {
-  background: repeating-linear-gradient(-45deg, var(--color-hat) 0 14px, #0B0B0B 14px 28px);
-}
-
-/* Hide number spinners; we use big +/- buttons instead. */
+/* Hide number spinners; we use our own steppers. */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { -moz-appearance: textfield; }
@@ -35,6 +36,5 @@ input[type="number"] { -moz-appearance: textfield; }
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 
-@media print {
-  .no-print { display: none !important; }
-}
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-sheet { animation: sheet-up 0.18s ease-out; }

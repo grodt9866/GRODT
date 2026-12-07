@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  calcBid, calcConcrete, calcDrywall, calcFraming, calcPaint, calcRoofing, ceilToStep, ceilUp,
+  calcBid, calcConcrete, depositSplit, calcDrywall, calcFraming, calcPaint, calcRoofing, ceilToStep, ceilUp,
   markupToMargin, priceLines, roundTo,
 } from "./index";
 
@@ -91,6 +91,10 @@ describe("bid", () => {
     expect(r.profit).toBeCloseTo(391.6, 6);
     expect(r.bid).toBeCloseTo(2349.6, 6);
     expect(r.margin).toBeCloseTo(0.16667, 4);
+  });
+  it("splits deposit and balance", () => {
+    expect(depositSplit(2349.6, 30)).toEqual({ deposit: 704.88, balance: 1644.72 });
+    expect(depositSplit(1000, 0)).toEqual({ deposit: 0, balance: 1000 });
   });
   it("20% markup ≈ 16.7% margin", () => {
     expect(roundTo(markupToMargin(20) * 100, 1)).toBe(16.7);

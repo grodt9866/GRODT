@@ -16,7 +16,12 @@ export interface JobItem {
   addedAt: string;
 }
 
-export type BidSettings = Omit<BidInput, "materialsSubtotal">;
+export type BidSettings = Omit<BidInput, "materialsSubtotal"> & { depositPct: number };
+
+export type JobStatus = "draft" | "sent" | "won" | "lost";
+export const JOB_STATUSES: { value: JobStatus; label: string }[] = [
+  { value: "draft", label: "Draft" }, { value: "sent", label: "Sent" }, { value: "won", label: "Won" }, { value: "lost", label: "Lost" },
+];
 
 export interface Job {
   id: string;
@@ -24,6 +29,7 @@ export interface Job {
   client: string;
   address: string;
   scope: string;
+  status?: JobStatus;
   createdAt: string;
   updatedAt: string;
   items: JobItem[];
@@ -31,7 +37,7 @@ export interface Job {
 }
 
 export const DEFAULT_BID: BidSettings = {
-  taxPct: 8, laborHours: 0, laborRate: 65, equipment: 0, dumpster: 0, permits: 0, misc: 0, overheadPct: 10, markupPct: 20,
+  taxPct: 8, laborHours: 0, laborRate: 65, equipment: 0, dumpster: 0, permits: 0, misc: 0, overheadPct: 10, markupPct: 20, depositPct: 30,
 };
 
 export function newId(): string {
@@ -60,7 +66,7 @@ export const jobsRepo = {
   },
   create(fields: Pick<Job, "name" | "client" | "address">): Job {
     const now = new Date().toISOString();
-    return jobsRepo.save({ id: newId(), ...fields, scope: "", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } });
+    return jobsRepo.save({ id: newId(), ...fields, scope: "", status: "draft", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } });
   },
   addItem(jobId: string, item: Omit<JobItem, "id" | "addedAt">) {
     const job = jobsRepo.get(jobId);

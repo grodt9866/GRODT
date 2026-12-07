@@ -8,44 +8,54 @@ import { usePrices } from "@/lib/usePrices";
 import { SPECS, toInput, ROOFING_TABLE_SOURCE, type RawInputs } from "@/calculators/specs";
 import type { CalculatorId } from "@/lib/jobs";
 import {
-  Button, Card, Disclaimer, ExampleBanner, Footer, NumberField, Segmented, SectionTitle, SelectField, Toggle, TopBar, money, useToast,
+  BottomBar, Button, Card, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented,
+  SelectField, Toggle, TopBar, money, useToast,
 } from "./ui";
+import { CALC_ICONS, ChevronDown, Plus, Reset } from "./icons";
 import SaveToJob from "./SaveToJob";
 
-function stringify(defaults: Record<string, string | number | boolean>): RawInputs {
-  // Numbers become strings so the user can type freely; segmented/select values stay as-is.
-  return defaults;
-}
+const plural = (unit: string, qty: number) => (qty === 1 ? unit : `${unit}s`);
 
 export default function Calculator({ id }: { id: CalculatorId }) {
   const spec = SPECS[id];
+  const Icon = CALC_ICONS[id];
   const defaultRules = useMemo(() => ruleDefaults(spec.rules), [spec]);
-  const [raw, setRaw] = useStored<RawInputs>(`inputs:${id}`, stringify(spec.defaults));
+  const [raw, setRaw] = useStored<RawInputs>(`inputs:${id}`, spec.defaults);
   const [ruleOverrides, setRuleOverrides] = useStored<Record<string, string>>(`rules:${id}`, {});
   const { prices, usingExamples } = usePrices();
   const [saveOpen, setSaveOpen] = useState(false);
   const [toast, showToast] = useToast();
 
   const rules: Rules = { ...defaultRules };
+  const changed = new Set<string>();
   for (const [k, v] of Object.entries(ruleOverrides)) {
     const num = parseFloat(v);
-    if (v !== "" && Number.isFinite(num)) rules[k] = num;
+    if (v !== "" && Number.isFinite(num)) {
+      rules[k] = num;
+      if (num !== defaultRules[k]) changed.add(k);
+    }
   }
 
   const input = toInput(spec, raw);
   const result = spec.compute(input as never, rules);
   const priced = priceLines(result.lines, prices);
-
   const set = (key: string, v: string | number | boolean) => setRaw((r) => ({ ...r, [key]: v }));
   const val = (key: string) => raw[key] ?? spec.defaults[key];
 
   return (
     <>
-      <TopBar title={spec.title} />
-      <main className="flex flex-col gap-4 p-3">
+      <TopBar title={spec.title} action={
+        <IconButton label="Reset to example" onClick={() => setRaw(spec.defaults)}><Reset className="h-5 w-5" /></IconButton>
+      } />
+      <Page bottom="bar">
+        <div className="flex items-center gap-3 px-1">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-hat/10 text-hat"><Icon className="h-6 w-6" /></div>
+          <p className="text-sm text-mute">{spec.blurb}. Results update as you type.</p>
+        </div>
+
         <Card>
-          <SectionTitle>Measurements</SectionTitle>
-          <div className="grid grid-cols-2 gap-3">
+          <Label>Measurements</Label>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4">
             {spec.fields.map((f) => {
               if (f.showIf && !f.showIf(raw)) return null;
               const full = f.type === "segmented" || f.type === "select" || f.label.length > 22;
@@ -62,87 +72,100 @@ export default function Calculator({ id }: { id: CalculatorId }) {
               }
             })}
           </div>
-          <button type="button" onClick={() => setRaw(stringify(spec.defaults))} className="mt-3 min-h-12 text-sm font-semibold text-mute underline">
-            Reset to example
-          </button>
         </Card>
 
-        <Card className="border-hat">
-          <SectionTitle>What to buy</SectionTitle>
-          <ul className="divide-y divide-line">
+        <Card flush>
+          <div className="px-4 pt-4"><Label right={<span className="text-xs text-subtle">Rounded up to whole units</span>}>What to buy</Label></div>
+          <ul className="divide-y divide-line border-y border-line">
             {priced.lines.map((l) => (
-              <li key={l.priceKey} className="flex items-center gap-3 py-3">
-                <div className="min-w-14 text-center">
-                  <div className="display text-4xl leading-none text-hat">{l.qty}</div>
-                  <div className="text-xs text-mute">{l.unit}{l.qty === 1 ? "" : "s"}</div>
+              <li key={l.priceKey} className="grid grid-cols-[3.75rem_1fr_auto] items-center gap-3 px-4 py-3">
+                <div className="text-center">
+                  <div className="tnum text-2xl font-bold leading-none text-white">{l.qty}</div>
+                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-subtle">{plural(l.unit, l.qty)}</div>
                 </div>
-                <div className="flex-1">
-                  <div className="font-semibold">{l.name}</div>
-                  <div className="text-sm text-mute">{money(l.unitPrice)} / {l.unit}</div>
+                <div className="min-w-0">
+                  <div className="truncate font-medium">{l.name}</div>
+                  <div className="tnum text-xs text-subtle">{money(l.unitPrice)} / {l.unit}</div>
                 </div>
-                <div className="text-right text-lg font-bold">{money(l.cost)}</div>
+                <div className="tnum text-right font-semibold">{money(l.cost)}</div>
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex items-center justify-between border-t-2 border-hat pt-3">
-            <span className="display text-xl">Materials total</span>
-            <span className="display text-3xl text-hat">{money(priced.total)}</span>
+          <div className="flex items-center justify-between px-4 py-3">
+            <span className="text-sm font-semibold text-mute">Materials total</span>
+            <span className="tnum text-lg font-bold">{money(priced.total)}</span>
           </div>
-          {usingExamples && <div className="mt-3"><ExampleBanner /></div>}
+          {usingExamples && <div className="px-4 pb-4"><ExampleBanner /></div>}
         </Card>
 
         <Card>
-          <SectionTitle>The numbers</SectionTitle>
-          <dl className="grid grid-cols-2 gap-x-3 gap-y-2">
+          <Label>Breakdown</Label>
+          <dl className="divide-y divide-line">
             {result.stats.map((s) => (
-              <div key={s.label} className="contents">
-                <dt className="text-sm text-mute">{s.label}</dt>
-                <dd className="text-right font-semibold">{s.value}</dd>
+              <div key={s.label} className="flex items-center justify-between py-2.5 text-sm">
+                <dt className="text-mute">{s.label}</dt>
+                <dd className="tnum font-semibold">{s.value}</dd>
               </div>
             ))}
           </dl>
         </Card>
 
-        <Button onClick={() => setSaveOpen(true)} className="w-full">+ Save to job</Button>
-
-        <details className="group rounded-2xl border border-line bg-panel">
-          <summary className="flex min-h-14 cursor-pointer items-center justify-between px-4">
-            <span className="display text-xl text-hat">Rules of thumb</span>
-            <span className="text-2xl text-mute transition group-open:rotate-90">›</span>
+        <details className="group rounded-2xl border border-line bg-surface">
+          <summary className="flex min-h-16 cursor-pointer items-center gap-3 px-4">
+            <div className="flex-1">
+              <div className="font-semibold">Rules of thumb</div>
+              <div className="text-xs text-subtle">Defaults behind the math, with sources</div>
+            </div>
+            {changed.size > 0 && <Pill tone="hat">{changed.size} changed</Pill>}
+            <ChevronDown className="h-5 w-5 text-subtle transition group-open:rotate-180" />
           </summary>
-          <div className="flex flex-col gap-4 px-4 pb-4">
-            <p className="text-sm text-mute">These defaults drive the math. Change any of them to match your materials or crew.</p>
+          <ul className="divide-y divide-line border-t border-line">
             {spec.rules.map((r) => (
-              <div key={r.key}>
-                <NumberField label={`${r.label} (${r.unit})`} value={ruleOverrides[r.key] ?? String(r.value)}
-                  onChange={(v) => setRuleOverrides((o) => ({ ...o, [r.key]: v }))} />
-                <div className="mt-1 flex justify-between text-xs text-mute">
-                  <span>Source: {r.source}</span>
-                  <span>Default {r.value}</span>
+              <li key={r.key} className="flex items-center gap-3 px-4 py-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 text-sm font-medium">
+                    {changed.has(r.key) && <span className="h-1.5 w-1.5 rounded-full bg-hat" aria-label="changed" />}
+                    {r.label}
+                  </div>
+                  <div className="text-xs text-subtle">{r.source} · default {r.value} {r.unit}</div>
                 </div>
-              </div>
+                <div className="w-32 shrink-0">
+                  <NumberField compact hideLabel label={`${r.label} (${r.unit})`} unit={r.unit} value={ruleOverrides[r.key] ?? String(r.value)}
+                    onChange={(v) => setRuleOverrides((o) => ({ ...o, [r.key]: v }))} />
+                </div>
+              </li>
             ))}
-            {id === "roofing" && (
-              <div className="text-sm text-mute">
-                <p className="mb-2 font-semibold text-white">{ROOFING_TABLE_SOURCE}</p>
-                <table className="w-full text-center">
-                  <thead><tr><th className="text-left">Pitch</th>{PITCHES.map((p) => <th key={p}>{p}</th>)}</tr></thead>
+          </ul>
+          {id === "roofing" && (
+            <div className="border-t border-line px-4 py-3 text-xs text-subtle">
+              <p className="mb-2 font-medium text-mute">{ROOFING_TABLE_SOURCE}</p>
+              <div className="overflow-x-auto">
+                <table className="tnum w-full text-center">
+                  <thead><tr className="text-mute"><th className="py-1 pr-2 text-left font-medium">Pitch</th>{PITCHES.map((p) => <th key={p} className="font-medium">{p}/12</th>)}</tr></thead>
                   <tbody>
-                    <tr><td className="text-left">Rake</td>{PITCHES.map((p) => <td key={p}>{PITCH_FACTORS[p].toFixed(3).slice(1)}</td>)}</tr>
-                    <tr><td className="text-left">Hip</td>{PITCHES.map((p) => <td key={p}>{HIP_FACTORS[p].toFixed(3).slice(1)}</td>)}</tr>
+                    <tr><td className="py-1 pr-2 text-left">Area</td>{PITCHES.map((p) => <td key={p}>{PITCH_FACTORS[p].toFixed(3)}</td>)}</tr>
+                    <tr><td className="py-1 pr-2 text-left">Hip</td>{PITCHES.map((p) => <td key={p}>{HIP_FACTORS[p].toFixed(3)}</td>)}</tr>
                   </tbody>
                 </table>
-                <p className="mt-1 text-xs">Factors start with 1 (e.g. .118 = 1.118).</p>
               </div>
-            )}
-            <Button variant="ghost" onClick={() => setRuleOverrides({})}>Reset rules to defaults</Button>
-          </div>
+            </div>
+          )}
+          {changed.size > 0 && (
+            <div className="border-t border-line p-2">
+              <Button variant="ghost" size="md" className="w-full" onClick={() => setRuleOverrides({})}>Reset rules to defaults</Button>
+            </div>
+          )}
         </details>
 
         <Disclaimer />
-        <Link href="/prices" className="text-center text-sm font-semibold text-hat underline">Edit my prices</Link>
-      </main>
-      <Footer />
+        <Link href="/prices" className="text-center text-sm font-medium text-mute underline-offset-4 active:underline">Edit my prices</Link>
+        <Footer />
+      </Page>
+
+      <BottomBar label="Materials total" value={money(priced.total)}>
+        <Button onClick={() => setSaveOpen(true)}><Plus className="h-5 w-5" />Save to job</Button>
+      </BottomBar>
+
       <SaveToJob
         open={saveOpen}
         onClose={() => setSaveOpen(false)}
