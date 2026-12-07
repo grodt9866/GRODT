@@ -78,6 +78,10 @@ export default function JobsPage() {
                             </Pill>
                           </div>
                           <div className="truncate text-sm text-mute">{[j.client, j.address].filter(Boolean).join(" · ") || "No client yet"}</div>
+                          {j.status === "sent" && j.priceLock?.at && (() => {
+                            const days = Math.floor((Date.now() - Date.parse(j.priceLock.at)) / 86400000);
+                            return days >= 3 ? <div className="text-xs font-semibold text-hat-ink">Sent {days} days ago · time to follow up</div> : null;
+                          })()}
                         </div>
                         <div className="text-right">
                           <div className="tnum font-semibold">{money(bid.bid)}</div>

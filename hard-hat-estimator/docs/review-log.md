@@ -344,3 +344,21 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 **Fixes shipped:** "Copy shopping list" button on every calculator (checklist with prices and total); home line for do-it-yourselfers; a clear "I'm doing it myself / Bidding for a client" switch at the top of a job's Materials (DIY hides the price-the-job step); drywall-only jobs show hung-and-finished price per sq ft and per sheet on the Price tab.
 
 **Not done (needs owner or backend):** plan/photo takeoff, local supplier prices, Pro waitlist capture, specific affiliate product links.
+
+## Round 17 (15 of 20 reviewers; 5 stopped at the usage limit)
+
+| Factor | R16 | R17 (15 of 20) |
+|---|---|---|
+| visual_polish | 8.0 | 8.0 |
+| ease_of_use | 7.6 | 7.6 |
+| trust_professionalism | 7.5 | 7.7 |
+| accuracy | 7.5 | 7.4 |
+| speed | 8.1 | 8.0 |
+| accessibility | 7.2 | 7.2 |
+| mobile_feel | 8.0 | 7.9 |
+| brand_fit | 8.9 | 8.9 |
+| money_potential | 6.3 | 6.4 |
+| bugs | 7.8 | 7.9 |
+**Fixes shipped:** drywall "Big openings to subtract" moved out of More options onto the main form; My Jobs shows "Sent N days ago · time to follow up" on quotes sent 3+ days ago.
+
+**Not done:** quote start date/duration/exclusions fields, drywall setting compound/primer/trim lines and finish levels (need a sourced figure), and the backend items listed in morning-report.md.
