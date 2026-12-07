@@ -218,3 +218,20 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 | bugs | 7.9 | 7.9 |
 
 **Fixes shipped:** change orders on sent jobs (numbered, add or credit, running contract total, one-page signable PDF; checked on restore); optional roofing ridge vent (4 ft pieces) and valley metal (10 ft pieces with laps) lines, off by default with new price keys.
+
+## Round 10
+
+| Factor | R9 | R10 |
+|---|---|---|
+| visual_polish | 7.9 | 7.9 |
+| ease_of_use | 7.6 | 7.5 |
+| trust_professionalism | 7.5 | 7.5 |
+| accuracy | 7.5 | 7.4 |
+| speed | 8.0 | 8.1 |
+| accessibility | 7.3 | 7.4 |
+| mobile_feel | 8.0 | 8.0 |
+| brand_fit | 8.8 | 8.8 |
+| money_potential | 6.3 | 6.2 |
+| bugs | 7.9 | 7.8 |
+
+**Fixes shipped:** payment milestones (progress payments between deposit and final, on the Price tab, quote preview and PDF; rows sum to the bid to the cent); Copy as a new job (fresh draft, no lock, change orders or received bids); Shop this list Amazon search links built from the calculator's materials; fixed a bug where Raise/Lower sample prices turned samples into "your" prices and hid the sample warnings (now a separate sample multiplier, with Reset, included in backups); roofing takes up to 6 sections, each with its own pitch.

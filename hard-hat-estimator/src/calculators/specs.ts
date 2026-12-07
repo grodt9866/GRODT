@@ -136,13 +136,22 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
   },
   roofing: {
     id: "roofing", title: "Roofing", blurb: "Shingles, starter, ridge, underlayment",
-    defaults: { ...ROOFING_DEFAULT_INPUT },
+    defaults: { ...ROOFING_DEFAULT_INPUT, ...Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`s${i}l`, ""], [`s${i}w`, ""], [`s${i}p`, 0]])) },
     rules: ROOFING_RULES,
     compute: calcRoofing as CalcSpec["compute"],
     fields: [
+      { type: "number", key: "sections", label: "Roof sections", stepper: true, full: true, hint: "Add sections for an L-shaped house, a garage or a porch roof. Enter the eaves, rakes, ridges and hips for the whole roof below." },
       { type: "number", key: "length", label: "Footprint length (incl. overhang)", unit: "ft" },
       { type: "number", key: "width", label: "Footprint width (incl. overhang)", unit: "ft" },
       { type: "select", key: "pitch", label: "Roof pitch", options: PITCHES.map((p) => ({ value: p, label: `${p}/12` })) },
+      ...[2, 3, 4, 5, 6].flatMap((i): Field[] => {
+        const showIf = (r: RawInputs) => (parseFloat(String(r.sections)) || 1) >= i;
+        return [
+          { type: "number", key: `s${i}l`, label: `Section ${i} length`, unit: "ft", showIf },
+          { type: "number", key: `s${i}w`, label: `Section ${i} width`, unit: "ft", showIf },
+          { type: "select", key: `s${i}p`, label: `Section ${i} pitch`, showIf, options: [{ value: 0, label: "Same as main roof" }, ...PITCHES.map((p) => ({ value: p, label: `${p}/12` }))] },
+        ];
+      }),
       { type: "number", key: "eaves", label: "Eaves (flat)", unit: "ft", hint: "Bottom edges where the gutters go, measured flat from the ground plan." },
       { type: "number", key: "rakes", label: "Rakes (flat)", unit: "ft", hint: "Sloped gable edges, measured flat. A simple gable has 4." },
       { type: "number", key: "ridges", label: "Ridges", unit: "ft" },
@@ -161,7 +170,8 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
     ],
     describe: (i) => {
       const d = i as unknown as RoofingInput;
-      return `Roofing ${d.length}×${d.width} ft footprint, ${d.pitch}/12 pitch`;
+      const extra = Math.min(6, Math.max(1, Math.round(Number(d.sections) || 1))) - 1;
+      return `Roofing ${d.length}×${d.width} ft footprint, ${d.pitch}/12 pitch${extra > 0 ? ` + ${extra} more section${extra === 1 ? "" : "s"}` : ""}`;
     },
   },
 };

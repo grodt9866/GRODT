@@ -67,3 +67,14 @@ describe("roofing ridge vent and valley metal", () => {
     expect(r.lines.find((l) => l.priceKey === "roof_valley_metal")?.qty).toBe(4);
   });
 });
+
+describe("roof sections", () => {
+  it("adds each section at its own pitch", () => {
+    const r = calcRoofing({ ...DEFAULT_ROOFING, sections: 3, s2l: 20, s2w: 10, s2p: 0, s3l: 10, s3w: 10, s3p: 4 });
+    // 44×30×1.118 + 20×10×1.118 (same as main) + 10×10×1.054
+    expect(r.roofArea).toBeCloseTo(1475.76 + 223.6 + 105.4, 5);
+  });
+  it("ignores section sizes when sections is 1", () => {
+    expect(calcRoofing({ ...DEFAULT_ROOFING, sections: 1, s2l: 20, s2w: 10 }).roofArea).toBeCloseTo(1475.76, 5);
+  });
+});

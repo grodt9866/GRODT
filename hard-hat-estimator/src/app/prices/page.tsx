@@ -8,7 +8,8 @@ import { Info } from "@/components/icons";
 const groups = [...new Set(PRICE_ITEMS.map((p) => p.group))];
 
 export default function PricesPage() {
-  const { custom, setCustom, usingExamples } = usePrices();
+  const { custom, setCustom, usingExamples, samples, sampleFactor, setSampleFactor } = usePrices();
+  const shift = Math.round((sampleFactor - 1) * 1000) / 10;
   const [adj, setAdj] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const setCount = PRICE_ITEMS.filter((p) => custom[p.key] !== undefined).length;
@@ -31,17 +32,20 @@ export default function PricesPage() {
           <div className="mt-3 grid grid-cols-2 gap-3">
             {([["Raise", 1], ["Lower", -1]] as const).map(([label, sign]) => (
               <Button key={label} size="md" variant="secondary" disabled={!(parseFloat(adj) > 0 && parseFloat(adj) < 100)} onClick={() => {
+                // Scales the samples only: they stay marked as samples, so quotes still warn until real prices are in.
                 const f = 1 + (sign * parseFloat(adj)) / 100;
-                setCustom((c) => {
-                  const next = { ...c };
-                  for (const it of PRICE_ITEMS) if (next[it.key] === undefined) next[it.key] = Math.round(it.example * f * 100) / 100;
-                  return next;
-                });
+                setSampleFactor((s) => Math.min(10, Math.max(0.1, Math.round((s || 1) * f * 10000) / 10000)));
                 setAdj("");
               }}>{label} {parseFloat(adj) > 0 ? `${parseFloat(adj)}%` : ""}</Button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-subtle">{parseFloat(adj) > 0 && parseFloat(adj) < 100 ? "Prices you've set yourself stay as they are." : "Type a percentage (1–99) to turn these on."}</p>
+          <p className="mt-2 text-xs text-subtle">{parseFloat(adj) > 0 && parseFloat(adj) < 100 ? "Only sample prices move. Prices you've set yourself stay as they are, and samples still count as samples on quotes." : "Type a percentage (1–99) to turn these on."}</p>
+          {shift !== 0 && (
+            <div className="mt-2 flex items-center justify-between gap-3 text-sm">
+              <span className="text-mute">Sample prices are {Math.abs(shift)}% {shift > 0 ? "above" : "below"} the defaults.</span>
+              <button type="button" className="min-h-11 font-semibold text-hat-ink underline underline-offset-2" onClick={() => setSampleFactor(1)}>Reset</button>
+            </div>
+          )}
         </section>
         {groups.map((g) => (
           <section key={g}>
@@ -59,7 +63,7 @@ export default function PricesPage() {
                     </div>
                     <div className="w-32 shrink-0">
                       <NumberField compact hideLabel prefix="$" label={`${p.name} price per ${p.unit}`}
-                        value={drafts[p.key] ?? (mine ? String(custom[p.key]) : "")} placeholder={p.example.toFixed(2)}
+                        value={drafts[p.key] ?? (mine ? String(custom[p.key]) : "")} placeholder={(samples[p.key] ?? p.example).toFixed(2)}
                         onBlur={() => {
                           if (drafts[p.key] === "") setCustom((c) => { const next = { ...c }; delete next[p.key]; return next; });
                           setDrafts((d) => { const n = { ...d }; delete n[p.key]; return n; });

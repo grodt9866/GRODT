@@ -41,10 +41,25 @@ export interface RoofingInput {
   ridgeVentFt?: number;
   /** Optional: open-valley metal along the valleys, 10 ft pieces. */
   valleyMetal?: boolean;
+  /** Optional: roof sections (1–6). Sections 2+ add area; 0 pitch means same as the main roof. Edges stay as entered. */
+  sections?: number;
+  s2l?: number; s2w?: number; s2p?: number; s3l?: number; s3w?: number; s3p?: number; s4l?: number; s4w?: number; s4p?: number;
+  s5l?: number; s5w?: number; s5p?: number; s6l?: number; s6w?: number; s6p?: number;
+}
+
+const clampPitch = (p: number, fallback: number) => (n(p) ? Math.min(12, Math.max(2, Math.round(n(p)))) : fallback);
+
+/** Footprint sections as [length, width, pitch], main roof first. */
+export function roofSections(input: RoofingInput, mainPitch: number): [number, number, number][] {
+  const count = Math.min(6, Math.max(1, Math.round(n(input.sections) || 1)));
+  const rec = input as unknown as Record<string, number>;
+  const out: [number, number, number][] = [[n(input.length), n(input.width), mainPitch]];
+  for (let i = 2; i <= count; i++) out.push([n(rec[`s${i}l`]), n(rec[`s${i}w`]), clampPitch(rec[`s${i}p`], mainPitch)]);
+  return out;
 }
 
 export const ROOFING_DEFAULT_INPUT: RoofingInput = {
-  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0, tearOffLayers: 0, deckingSheets: 0, ridgeVentFt: 0, valleyMetal: false,
+  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0, tearOffLayers: 0, deckingSheets: 0, ridgeVentFt: 0, valleyMetal: false, sections: 1,
 };
 
 export const ROOFING_RULES: RuleDef[] = [
@@ -81,7 +96,8 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
   const pitchFactor = PITCH_FACTORS[pitch];
   const hipFactor = HIP_FACTORS[pitch];
 
-  const roofArea = n(input.length) * n(input.width) * pitchFactor;
+  const sections = roofSections(input, pitch);
+  const roofArea = sections.reduce((s, [l, w, p]) => s + l * w * PITCH_FACTORS[p], 0);
   const squares = roofArea / 100;
   const squaresWithWaste = squares * (1 + n(input.wastePct) / 100);
   const bundles = ceilUp(squaresWithWaste * n(rules.bundlesPerSquare));
@@ -106,6 +122,7 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
       // Say so when the pitch entered isn't the one the math used (tables cover 2/12 to 12/12 in whole steps).
       ...(n(input.pitch) !== pitch ? [{ label: "Pitch used", value: !n(input.pitch) ? `${pitch}/12 (no pitch entered)` : n(input.pitch) < 2 ? `${pitch}/12 (below 2/12 needs a membrane roof, not shingles)` : `${pitch}/12 (rounded from ${fmt(n(input.pitch), 1)}/12)` }] : []),
       { label: `Pitch factor (${pitch}/12)`, value: `${pitchFactor}` },
+      ...(sections.length > 1 ? [{ label: "Roof sections", value: `${sections.length}` }] : []),
       { label: "Roof area", value: `${fmt(roofArea)} sq ft` },
       { label: "Squares", value: `${fmt(roundTo(squares, 1), 1)}` },
       { label: "Squares with waste", value: `${fmt(squaresWithWaste, 2)}` },
