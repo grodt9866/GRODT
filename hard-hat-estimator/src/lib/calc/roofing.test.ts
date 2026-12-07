@@ -99,3 +99,17 @@ describe("drywall finishing waste", () => {
     expect(calcDrywall(DRYWALL_DEFAULT_INPUT).mudLb).toBe(off.mudLb);
   });
 });
+
+import { calcPaint, PAINT_DEFAULT_INPUT } from "./paint";
+describe("rooms with their own wall height", () => {
+  it("drywall uses each room's height", () => {
+    const r = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, ceiling: false, rooms: 2, r2l: 10, r2w: 10, r2h: 10 });
+    expect(r.wallArea).toBe(2 * 26 * 8 + 2 * 20 * 10);
+  });
+  it("paint sums rooms, then takes doors and windows off once", () => {
+    const one = calcPaint({ ...PAINT_DEFAULT_INPUT, doors: 0, windows: 0 });
+    const two = calcPaint({ ...PAINT_DEFAULT_INPUT, doors: 0, windows: 0, rooms: 2, r2l: 10, r2w: 10 });
+    expect(two.wallArea).toBe(one.wallArea + 2 * 20 * 8);
+    expect(two.ceilingArea).toBe(one.ceilingArea + 100);
+  });
+});

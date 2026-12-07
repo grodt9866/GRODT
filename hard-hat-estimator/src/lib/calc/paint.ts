@@ -1,8 +1,9 @@
 import { ceilUp, fmt, n } from "./util";
+import { roomList, type RoomsInput } from "./rooms";
 import type { CalcResult, RuleDef, Rules } from "./types";
 import { ruleDefaults } from "./types";
 
-export interface PaintInput {
+export interface PaintInput extends RoomsInput {
   length: number;
   width: number;
   height: number;
@@ -14,7 +15,7 @@ export interface PaintInput {
 }
 
 export const PAINT_DEFAULT_INPUT: PaintInput = {
-  length: 14, width: 12, height: 8, doors: 1, windows: 2, ceiling: true, coats: 2, prime: false,
+  length: 14, width: 12, height: 8, doors: 1, windows: 2, ceiling: true, coats: 2, prime: false, rooms: 1,
 };
 
 export const PAINT_RULES: RuleDef[] = [
@@ -33,12 +34,12 @@ export interface PaintResult extends CalcResult {
 }
 
 export function calcPaint(input: PaintInput, rules: Rules = ruleDefaults(PAINT_RULES)): PaintResult {
-  const L = n(input.length), W = n(input.width), H = n(input.height);
+  const rooms = roomList(input);
   const coats = n(input.coats);
   const cov = n(rules.coverage);
 
-  const wallArea = Math.max(0, 2 * (L + W) * H - n(input.doors) * n(rules.doorSqft) - n(input.windows) * n(rules.windowSqft));
-  const ceilingArea = input.ceiling ? L * W : 0;
+  const wallArea = Math.max(0, rooms.reduce((s, [l, w, h]) => s + 2 * (l + w) * h, 0) - n(input.doors) * n(rules.doorSqft) - n(input.windows) * n(rules.windowSqft));
+  const ceilingArea = input.ceiling ? rooms.reduce((s, [l, w]) => s + l * w, 0) : 0;
   const wallGallons = cov ? ceilUp((wallArea * coats) / cov) : 0;
   const ceilingGallons = cov ? ceilUp((ceilingArea * coats) / cov) : 0;
   const primerGallons = input.prime && n(rules.primerCoverage) ? ceilUp((wallArea + ceilingArea) / rules.primerCoverage) : 0;
@@ -52,6 +53,7 @@ export function calcPaint(input: PaintInput, rules: Rules = ruleDefaults(PAINT_R
   return {
     wallArea, ceilingArea, wallGallons, ceilingGallons, primerGallons,
     stats: [
+      ...(rooms.length > 1 ? [{ label: "Rooms", value: `${rooms.length}` }] : []),
       { label: "Wall area to paint", value: `${fmt(wallArea)} sq ft` },
       { label: "Ceiling area", value: `${fmt(ceilingArea)} sq ft` },
       { label: "Coats", value: `${fmt(coats)}` },

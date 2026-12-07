@@ -1,5 +1,5 @@
 import {
-  calcConcrete, calcDrywall, drywallRooms, calcFraming, calcPaint, calcRoofing,
+  calcConcrete, calcDrywall, drywallRooms, roomList, describeRooms, calcFraming, calcPaint, calcRoofing,
   CONCRETE_DEFAULT_INPUT, CONCRETE_RULES, DRYWALL_DEFAULT_INPUT, DRYWALL_RULES, FRAMING_DEFAULT_INPUT, FRAMING_RULES,
   PAINT_DEFAULT_INPUT, PAINT_RULES, PITCHES, ROOFING_DEFAULT_INPUT, ROOFING_RULES,
   type CalcResult, type ConcreteInput, type DrywallInput, type FramingInput, type PaintInput, type RoofingInput,
@@ -38,22 +38,32 @@ export function toInput(spec: CalcSpec, raw: RawInputs): Record<string, never> {
   return out as Record<string, never>;
 }
 
+/** Rooms 2–6 for drywall and paint: length, width and an optional wall height. */
+const roomFields = (hint: string): Field[] => [
+  { type: "number", key: "rooms", label: "Rooms", stepper: true, full: true, hint },
+  { type: "number", key: "length", label: "Room length", unit: "ft" },
+  { type: "number", key: "width", label: "Room width", unit: "ft" },
+  ...[2, 3, 4, 5, 6].flatMap((i): Field[] => {
+    const showIf = (r: RawInputs) => (parseFloat(String(r.rooms)) || 1) >= i;
+    return [
+      { type: "number", key: `r${i}l`, label: `Room ${i} length`, unit: "ft", showIf },
+      { type: "number", key: `r${i}w`, label: `Room ${i} width`, unit: "ft", showIf },
+      { type: "number", key: `r${i}h`, label: `Room ${i} wall height (if different)`, unit: "ft", showIf },
+    ];
+  }),
+];
+const roomDefaults = Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`r${i}l`, ""], [`r${i}w`, ""], [`r${i}h`, ""]]));
+
 const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%", hint: "Extra for cuts and mistakes. 10% suits simple rooms; add more for lots of angles." };
 
 export const SPECS: Record<CalculatorId, CalcSpec> = {
   drywall: {
     id: "drywall", title: "Drywall", blurb: "Sheets, mud, tape, screws",
-    defaults: { ...DRYWALL_DEFAULT_INPUT, ...Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`r${i}l`, ""], [`r${i}w`, ""]])) },
+    defaults: { ...DRYWALL_DEFAULT_INPUT, ...roomDefaults },
     rules: DRYWALL_RULES,
     compute: calcDrywall as CalcSpec["compute"],
     fields: [
-      { type: "number", key: "rooms", label: "Rooms", stepper: true, full: true, hint: "Add rooms to get one board count for the whole job. All rooms use the same wall height and ceiling choice." },
-      { type: "number", key: "length", label: "Room length", unit: "ft" },
-      { type: "number", key: "width", label: "Room width", unit: "ft" },
-      ...[2, 3, 4, 5, 6].flatMap((i): Field[] => [
-        { type: "number", key: `r${i}l`, label: `Room ${i} length`, unit: "ft", showIf: (r) => (parseFloat(String(r.rooms)) || 1) >= i },
-        { type: "number", key: `r${i}w`, label: `Room ${i} width`, unit: "ft", showIf: (r) => (parseFloat(String(r.rooms)) || 1) >= i },
-      ]),
+      ...roomFields("Add rooms to get one board count for the whole job. Leave a room's height blank to use the wall height below."),
       { type: "number", key: "height", label: "Wall height", unit: "ft" },
       { type: "toggle", key: "ceiling", label: "Include ceiling?" },
       { type: "segmented", key: "sheet", label: "Sheet size", options: [{ value: "4x8", label: "4×8" }, { value: "4x10", label: "4×10" }, { value: "4x12", label: "4×12" }] },
@@ -67,28 +77,29 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
     describe: (i) => {
       const d = i as unknown as DrywallInput;
       const rooms = drywallRooms(d);
-      const size = rooms.length > 1 ? `${rooms.length} rooms (${rooms.map(([l, w]) => `${l}×${w}`).join(", ")}), ${d.height} ft walls` : `${d.length}×${d.width}×${d.height} ft`;
+      const size = rooms.length > 1 ? `${rooms.length} rooms (${describeRooms(rooms)}), ${d.height} ft walls` : `${d.length}×${d.width}×${d.height} ft`;
       return `Drywall ${size}${d.ceiling ? " + ceiling" : ""}, ${d.sheet} sheets`;
     },
   },
   paint: {
     id: "paint", title: "Paint", blurb: "Gallons for walls, ceiling, primer",
-    defaults: { ...PAINT_DEFAULT_INPUT },
+    defaults: { ...PAINT_DEFAULT_INPUT, ...roomDefaults },
     rules: PAINT_RULES,
     compute: calcPaint as CalcSpec["compute"],
     fields: [
-      { type: "number", key: "length", label: "Room length", unit: "ft" },
-      { type: "number", key: "width", label: "Room width", unit: "ft" },
+      ...roomFields("Add rooms to get one paint order for the whole job. Leave a room's height blank to use the wall height below."),
       { type: "number", key: "height", label: "Wall height", unit: "ft" },
-      { type: "number", key: "doors", label: "Doors", stepper: true },
-      { type: "number", key: "windows", label: "Windows", stepper: true },
+      { type: "number", key: "doors", label: "Doors (all rooms)", stepper: true },
+      { type: "number", key: "windows", label: "Windows (all rooms)", stepper: true },
       { type: "number", key: "coats", label: "Coats", stepper: true },
       { type: "toggle", key: "ceiling", label: "Paint ceiling?" },
       { type: "toggle", key: "prime", label: "Prime first?" },
     ],
     describe: (i) => {
       const d = i as unknown as PaintInput;
-      return `Paint ${d.length}×${d.width}×${d.height} ft, ${d.coats} coats${d.ceiling ? " + ceiling" : ""}${d.prime ? " + primer" : ""}`;
+      const rooms = roomList(d);
+      const size = rooms.length > 1 ? `${rooms.length} rooms (${describeRooms(rooms)}), ${d.height} ft walls` : `${d.length}×${d.width}×${d.height} ft`;
+      return `Paint ${size}, ${d.coats} coats${d.ceiling ? " + ceiling" : ""}${d.prime ? " + primer" : ""}`;
     },
   },
   concrete: {

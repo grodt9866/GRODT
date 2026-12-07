@@ -1,4 +1,5 @@
 import { ceilUp, fmt, n } from "./util";
+import { roomList, type RoomsInput } from "./rooms";
 import type { CalcResult, RuleDef, Rules } from "./types";
 import { ruleDefaults } from "./types";
 
@@ -9,7 +10,7 @@ export const SHEET_SQFT: Record<SheetSize, number> = { "4x8": 32, "4x10": 40, "4
 export type BoardType = "half" | "typeX" | "mr";
 export const BOARD_LABEL: Record<BoardType, string> = { half: "", typeX: ' 5/8" Type X', mr: " moisture-resistant" };
 
-export interface DrywallInput {
+export interface DrywallInput extends RoomsInput {
   length: number;
   width: number;
   height: number;
@@ -25,21 +26,10 @@ export interface DrywallInput {
   finishWaste?: boolean;
   /** Optional: a different sheet size for the ceiling ("same" or unset = the wall size). */
   ceilingSheet?: SheetSize | "same";
-  /** Optional: how many rooms (1–6). Rooms 2+ share the wall height and ceiling choice. */
-  rooms?: number;
-  r2l?: number; r2w?: number; r3l?: number; r3w?: number; r4l?: number; r4w?: number;
-  r5l?: number; r5w?: number; r6l?: number; r6w?: number;
 }
 
-export const MAX_ROOMS = 6;
-/** Room sizes as [length, width], room 1 first. */
-export function drywallRooms(input: DrywallInput): [number, number][] {
-  const count = Math.min(MAX_ROOMS, Math.max(1, Math.round(n(input.rooms) || 1)));
-  const rooms: [number, number][] = [[n(input.length), n(input.width)]];
-  const rec = input as unknown as Record<string, unknown>;
-  for (let i = 2; i <= count; i++) rooms.push([n(rec[`r${i}l`] as number), n(rec[`r${i}w`] as number)]);
-  return rooms;
-}
+/** Room sizes as [length, width, wall height], room 1 first. */
+export const drywallRooms = (input: DrywallInput) => roomList(input);
 
 export const DRYWALL_DEFAULT_INPUT: DrywallInput = {
   length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0, board: "half", rooms: 1, ceilingSheet: "same", finishWaste: false,
@@ -75,7 +65,7 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
   const board: BoardType = input.board && input.board in BOARD_LABEL ? input.board : "half";
 
   const rooms = drywallRooms(input);
-  const wallArea = rooms.reduce((s, [l, w]) => s + 2 * (l + w) * H, 0);
+  const wallArea = rooms.reduce((s, [l, w, h]) => s + 2 * (l + w) * h, 0);
   const ceilingArea = input.ceiling ? rooms.reduce((s, [l, w]) => s + l * w, 0) : 0;
   const area = Math.max(0, wallArea + ceilingArea - n(input.openings));
 
