@@ -17,7 +17,8 @@ export function jobTotals(job: Job, prices: PriceBook) {
   const lines = job.bid?.lines ?? [];
   const subs = lines.filter((l) => l.kind !== "labor").reduce((t, l) => t + ok(l.amount), 0);
   const extraLabor = lines.filter((l) => l.kind === "labor").reduce((t, l) => t + Math.round(ok(l.hours ?? 0) * ok(l.rate ?? 0) * 100) / 100, 0);
-  const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs, extraLabor });
+  const subsAtCost = lines.filter((l) => l.kind !== "labor" && l.atCost).reduce((t, l) => t + ok(l.amount), 0);
+  const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs, subsAtCost, extraLabor });
 
   // Combine the same material across items for the client's list.
   const merged = new Map<string, QuoteMaterial>();

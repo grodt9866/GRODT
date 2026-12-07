@@ -21,6 +21,8 @@ export interface BidInput {
   extraLabor?: number;
   /** Subcontractors, allowances and other custom lines, summed. */
   subs?: number;
+  /** The part of `subs` passed to the client at cost: in job cost, but no overhead or markup on it. */
+  subsAtCost?: number;
 }
 
 export interface BidResult {
@@ -55,8 +57,10 @@ export function calcBid(i: BidInput): BidResult {
   const other = cents(n(i.equipment) + n(i.dumpster) + n(i.permits) + n(i.misc));
   const subs = cents(n(i.subs));
   const jobCost = cents(materialsWithTax + labor + other + subs);
-  const overhead = cents(jobCost * (n(i.overheadPct) / 100));
-  let profit = cents((jobCost + overhead) * (n(i.markupPct) / 100));
+  // Lines passed through at cost carry no overhead or markup.
+  const marked = cents(jobCost - Math.min(subs, n(i.subsAtCost)));
+  const overhead = cents(marked * (n(i.overheadPct) / 100));
+  let profit = cents((marked + overhead) * (n(i.markupPct) / 100));
   let bid = cents(jobCost + overhead + profit);
   const step = n(i.roundTo);
   if (step > 0 && bid > 0) {

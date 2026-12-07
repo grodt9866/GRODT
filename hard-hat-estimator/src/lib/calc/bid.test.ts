@@ -20,3 +20,15 @@ describe("payment schedule", () => {
     expect(paymentSchedule(500, 0)).toEqual([]);
   });
 });
+
+import { calcBid } from "./bid";
+describe("lines passed through at cost", () => {
+  const base = { materialsSubtotal: 0, taxPct: 0, laborHours: 0, laborRate: 0, equipment: 0, dumpster: 0, permits: 0, misc: 0, overheadPct: 10, markupPct: 20 };
+  it("adds the line to the bid without overhead or markup", () => {
+    const marked = calcBid({ ...base, subs: 1000 });
+    const atCost = calcBid({ ...base, subs: 1000, subsAtCost: 1000 });
+    expect(marked.bid).toBe(1320);
+    expect(atCost.bid).toBe(1000);
+    expect(atCost.profit).toBe(0);
+  });
+});

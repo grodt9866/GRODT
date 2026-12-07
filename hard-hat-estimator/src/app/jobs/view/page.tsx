@@ -262,7 +262,11 @@ function JobDetail({ job }: { job: Job }) {
             </div>
             {usingExamples && job.items.length > 0 && <div className="mt-3"><ExampleBanner /></div>}
             {job.items.length > 0 && (
-              <p className="mt-3 text-xs leading-relaxed text-subtle">The bid price ({money(bid.bid)}) is materials plus tax, labor, other costs, overhead and profit; set those on the <button type="button" className="font-semibold text-hat-ink underline underline-offset-2" onClick={() => pickTab("bid")}>Price</button> tab. Doing it yourself? Your cost is the materials total.</p>
+              job.diy ? (
+                <p className="mt-3 text-xs leading-relaxed text-subtle">Doing it yourself: the bar at the bottom shows your materials plus sales tax. <button type="button" className="font-semibold text-hat-ink underline underline-offset-2" onClick={() => update({ diy: false })}>Show the bid price instead</button></p>
+              ) : (
+                <p className="mt-3 text-xs leading-relaxed text-subtle">The bid price ({money(bid.bid)}) is materials plus tax, labor, other costs, overhead and profit; set those on the <button type="button" className="font-semibold text-hat-ink underline underline-offset-2" onClick={() => pickTab("bid")}>Price</button> tab. Doing it yourself? <button type="button" className="font-semibold text-hat-ink underline underline-offset-2" onClick={() => update({ diy: true })}>Show just my materials cost</button></p>
+              )
             )}
           </div>
         </Card>
@@ -329,7 +333,8 @@ function JobDetail({ job }: { job: Job }) {
               {(bidSettings.lines ?? []).some((l) => l.kind !== "labor") && (
                 <ul className="mb-3 flex flex-col gap-2">
                   {(bidSettings.lines ?? []).filter((l) => l.kind !== "labor").map((l) => (
-                    <li key={l.id} className="grid grid-cols-[1fr_8.5rem_auto] items-end gap-2">
+                    <li key={l.id} className="flex flex-col gap-1">
+                      <div className="grid grid-cols-[1fr_8.5rem_auto] items-end gap-2">
                       <TextField label={l.kind === "sub" ? "Subcontractor" : l.kind === "allowance" ? "Allowance" : "Item"} value={l.name}
                         onChange={(v) => setLine(l.id, { name: v })} placeholder={l.kind === "sub" ? "e.g. Electrician" : "e.g. Light fixtures"} />
                       <NumberField label="Amount" prefix="$" compact value={lineDraft[l.id] ?? (l.amount ? String(l.amount) : "")}
@@ -337,6 +342,11 @@ function JobDetail({ job }: { job: Job }) {
                       <IconButton label={`Remove ${l.name || "line"}`} onClick={() => update({ bid: { ...bidSettings, lines: (bidSettings.lines ?? []).filter((x) => x.id !== l.id) } })}>
                         <Close className="h-4 w-4" />
                       </IconButton>
+                      </div>
+                      <label className="flex min-h-11 items-center gap-2.5 text-sm text-mute">
+                        <input type="checkbox" className="h-5 w-5 accent-hat" checked={Boolean(l.atCost)} onChange={(e) => setLine(l.id, { atCost: e.target.checked })} />
+                        Pass through at cost (no overhead or markup)
+                      </label>
                     </li>
                   ))}
                 </ul>
@@ -471,9 +481,15 @@ function JobDetail({ job }: { job: Job }) {
           <Button size="md" onClick={() => { setPreview(false); onShare(); }} disabled={busy}><Share className="h-5 w-5" />Send</Button>
         </div>
       </Modal>
-      <BottomBar label="Bid price" value={money(bid.bid)} sub={`${usingExamples ? "Sample prices · " : ""}Materials ${money(materialsSubtotal)} + labor`}>
-        {can("pdfQuotes") && <Button onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Send quote</Button>}
-      </BottomBar>
+      {job.diy ? (
+        <BottomBar label="Your materials + tax" value={money(bid.materialsWithTax)} sub={`${usingExamples ? "Sample prices · " : ""}Materials ${money(materialsSubtotal)} + ${money(bid.tax)} tax`}>
+          <Button variant="secondary" onClick={() => update({ diy: false })}>Bid price</Button>
+        </BottomBar>
+      ) : (
+        <BottomBar label="Bid price" value={money(bid.bid)} sub={`${usingExamples ? "Sample prices · " : ""}Materials ${money(materialsSubtotal)} + labor`}>
+          {can("pdfQuotes") && <Button onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Send quote</Button>}
+        </BottomBar>
+      )}
       {toast}
     </>
   );

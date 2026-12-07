@@ -21,6 +21,8 @@ export interface CustomLine {
   id: string; name: string; amount: number; kind: "sub" | "allowance" | "other" | "labor";
   /** Labor lines only: hours × rate (amount is kept in step). */
   hours?: number; rate?: number;
+  /** Subs and allowances only: pass to the client at cost (no overhead or markup). */
+  atCost?: boolean;
 }
 
 export type BidSettings = Omit<BidInput, "materialsSubtotal" | "subs"> & {
@@ -57,6 +59,8 @@ export interface Job {
   bidsIn?: ReceivedBid[];
   /** Hand-entered materials, taxed and listed like calculator materials. */
   extras?: ExtraMaterial[];
+  /** Doing the work yourself: the job shows your materials cost instead of a bid price. */
+  diy?: boolean;
   /** Optional progress payments between the deposit and the final payment. */
   payments?: PaymentStep[];
   /** Scope changes agreed after the quote went out, numbered in order. */

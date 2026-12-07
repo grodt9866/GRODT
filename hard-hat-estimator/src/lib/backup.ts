@@ -40,12 +40,13 @@ function isJob(j: unknown): boolean {
   if (!isObj(j.bid)) return false;
   if (isObj(j.bid) && Object.entries(j.bid).some(([k, x]) => k !== "lines" && k !== "laborMode" && k !== "laborUnit" && k !== "showBreakdown" && !isNum(x))) return false;
   if (isObj(j.bid) && j.bid.lines !== undefined && !(Array.isArray(j.bid.lines) && j.bid.lines.every((l) => isObj(l) && isStr(l.id, 100) && isStr(l.name, 300) && isNum(l.amount)
-    && (l.hours === undefined || isNum(l.hours)) && (l.rate === undefined || isNum(l.rate))))) return false;
+    && (l.hours === undefined || isNum(l.hours)) && (l.rate === undefined || isNum(l.rate)) && optBool(l.atCost)))) return false;
   if (j.priceLock !== undefined && !(isObj(j.priceLock) && isObj(j.priceLock.prices) && Object.values(j.priceLock.prices).every(isNum))) return false;
   if (!optStr(j.createdAt, 40) || !optStr(j.updatedAt, 40)) return false;
   if (j.extras !== undefined && !(Array.isArray(j.extras) && j.extras.length <= 200 && j.extras.every((e) => isObj(e) && isStr(e.id, 100)
     && isStr(e.name, 300) && isNum(e.qty) && isStr(e.unit, 30) && isNum(e.price)))) return false;
   if (isObj(j.priceLock) && !isStr(j.priceLock.at, 40)) return false;
+  if (!optBool(j.diy)) return false;
   if (j.payments !== undefined && !(Array.isArray(j.payments) && j.payments.length <= 20 && j.payments.every((s) => isObj(s)
     && isStr(s.id, 100) && isStr(s.name, 300) && isNum(s.pct)))) return false;
   if (j.changeOrders !== undefined && !(Array.isArray(j.changeOrders) && j.changeOrders.length <= 200 && j.changeOrders.every((c) => isObj(c)
