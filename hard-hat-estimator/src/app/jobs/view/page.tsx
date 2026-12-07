@@ -70,7 +70,10 @@ function JobDetail({ job }: { job: Job }) {
   const prices = job.priceLock ? { ...livePrices, ...lockedPrices(job) } : livePrices;
   const usingExamples = job.priceLock ? Boolean(job.priceLock.fromSamples) : liveExamples;
   const { can } = usePlan();
-  const [biz] = useBusiness();
+  const [biz, setBiz, bizLoaded] = useBusiness();
+  // Once the inline business fields show, keep them while the name is typed.
+  const [bizInline, setBizInline] = useState(false);
+  useEffect(() => { if (bizLoaded && !biz.name) setBizInline(true); }, [bizLoaded, biz.name]);
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(false);
   const [tab, setTab] = useState<Tab>("materials");
@@ -126,7 +129,11 @@ function JobDetail({ job }: { job: Job }) {
     // Keys locked at $0 (unpriced when sent) count as new, so a price set since then gets locked in.
     const locked = lockedPrices(job);
     const newKeys = [...jobKeys].filter((k) => !(k in locked));
-    if (job.priceLock && newKeys.length === 0 && unpriced === 0) return true;
+    if (job.priceLock && newKeys.length === 0 && unpriced === 0) {
+      // Same prices, but the bid may have changed (labor, markup…): remember what this quote says.
+      if (job.priceLock.total !== bid.bid) update({ priceLock: { ...job.priceLock, total: bid.bid } });
+      return true;
+    }
     const samples = job.priceLock ? samplesFor(newKeys) : liveExamples;
     if ((samples || unpriced > 0) && !confirm(unpriced > 0
       ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
@@ -135,8 +142,8 @@ function JobDetail({ job }: { job: Job }) {
     update({
       ...((job.status ?? "draft") === "draft" ? { status: "sent" as JobStatus } : {}),
       priceLock: job.priceLock
-        ? { ...job.priceLock, fromSamples: Boolean(job.priceLock.fromSamples || samples), prices: { ...job.priceLock.prices, ...added } }
-        : { at: new Date().toISOString(), fromSamples: samples, prices: added },
+        ? { ...job.priceLock, fromSamples: Boolean(job.priceLock.fromSamples || samples), prices: { ...job.priceLock.prices, ...added }, total: bid.bid }
+        : { at: new Date().toISOString(), fromSamples: samples, prices: added, total: bid.bid },
     });
     return true;
   };
@@ -414,10 +421,14 @@ function JobDetail({ job }: { job: Job }) {
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
               <Toggle label="Show the client a materials / labor split" value={Boolean(bidSettings.showBreakdown)} onChange={(v) => update({ bid: { ...bidSettings, showBreakdown: v } })} />
               {bidSettings.showBreakdown && <p className="-mt-1 text-xs leading-relaxed text-subtle">Overhead and profit are spread across both parts, so the client&apos;s materials figure is higher than your supplier cost.</p>}
-              {!biz.name && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-hat/50 bg-hat/10 p-3 text-sm">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-hat-ink" />
-                  <span>Your quote has no business name yet. <Link href="/jobs#business" className="font-semibold text-hat-ink underline underline-offset-2">Add your name and logo</Link> so clients know who it&apos;s from.</span>
+              {bizLoaded && (bizInline || !biz.name) && (
+                <div className="flex flex-col gap-3 rounded-xl border border-hat/50 bg-hat/10 p-3">
+                  <p className="flex items-start gap-2.5 text-sm">
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-hat-ink" />
+                    <span>Put your name on the quote so the client knows who it&apos;s from. It&apos;s saved for every job. <Link href="/jobs#business" className="font-semibold text-hat-ink underline underline-offset-2">Add a logo and license</Link></span>
+                  </p>
+                  <TextField label="Business name" value={biz.name} onChange={(v) => setBiz({ ...biz, name: v.slice(0, 120) })} />
+                  <TextField label="Phone" type="tel" value={biz.phone} onChange={(v) => setBiz({ ...biz, phone: v.slice(0, 40) })} />
                 </div>
               )}
               <p className="text-xs leading-relaxed text-subtle">The quote shows your business details, scope, materials and total, never your costs or markup.</p>
@@ -431,7 +442,7 @@ function JobDetail({ job }: { job: Job }) {
         </Section>
 
         {(job.priceLock || (job.changeOrders?.length ?? 0) > 0) && (
-          <ChangeOrders job={job} business={biz} original={bid.bid} onChange={(changeOrders) => update({ changeOrders })} onToast={showToast} />
+          <ChangeOrders job={job} business={biz} original={job.priceLock?.total ?? bid.bid} current={bid.bid} onChange={(changeOrders) => update({ changeOrders })} onToast={showToast} />
         )}
 
         </div>}

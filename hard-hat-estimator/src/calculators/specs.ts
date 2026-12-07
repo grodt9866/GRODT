@@ -153,6 +153,7 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
     rules: ROOFING_RULES,
     compute: calcRoofing as CalcSpec["compute"],
     fields: [
+      { type: "number", key: "measuredSquares", label: "Measured squares (optional)", step: 0.1, full: true, hint: "Have a measurement report? Enter its total squares (sloped area ÷ 100) and the footprint is ignored for area. Edges below still count." },
       { type: "number", key: "sections", label: "Roof sections", stepper: true, full: true, hint: "Add sections for an L-shaped house, a garage or a porch roof. Enter the eaves, rakes, ridges and hips for the whole roof below." },
       { type: "number", key: "length", label: "Footprint length (incl. overhang)", unit: "ft" },
       { type: "number", key: "width", label: "Footprint width (incl. overhang)", unit: "ft" },

@@ -66,7 +66,7 @@ export interface Job {
   /** Scope changes agreed after the quote went out, numbered in order. */
   changeOrders?: ChangeOrder[];
   /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
-  priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean };
+  priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean; /** Bid price on the last quote sent. */ total?: number };
 }
 
 /** A progress payment: % of the bid due at a named stage (e.g. "Drywall hung"). */

@@ -41,6 +41,8 @@ export interface RoofingInput {
   ridgeVentFt?: number;
   /** Optional: open-valley metal along the valleys, 10 ft pieces. */
   valleyMetal?: boolean;
+  /** Optional: roof area in squares from a measurement report; replaces the footprint × pitch area when > 0. */
+  measuredSquares?: number;
   /** Optional: tubes of roof sealant to buy (flashing, nail heads, ridge ends). */
   sealantTubes?: number;
   /** Optional: roof sections (1–6). Sections 2+ add area; 0 pitch means same as the main roof. Edges stay as entered. */
@@ -61,7 +63,7 @@ export function roofSections(input: RoofingInput, mainPitch: number): [number, n
 }
 
 export const ROOFING_DEFAULT_INPUT: RoofingInput = {
-  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0, tearOffLayers: 0, deckingSheets: 0, ridgeVentFt: 0, valleyMetal: false, sections: 1, sealantTubes: 0,
+  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0, tearOffLayers: 0, deckingSheets: 0, ridgeVentFt: 0, valleyMetal: false, sections: 1, sealantTubes: 0, measuredSquares: 0,
 };
 
 export const ROOFING_RULES: RuleDef[] = [
@@ -99,7 +101,8 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
   const hipFactor = HIP_FACTORS[pitch];
 
   const sections = roofSections(input, pitch);
-  const roofArea = sections.reduce((s, [l, w, p]) => s + l * w * PITCH_FACTORS[p], 0);
+  const measured = n(input.measuredSquares) > 0 ? n(input.measuredSquares) * 100 : 0;
+  const roofArea = measured || sections.reduce((s, [l, w, p]) => s + l * w * PITCH_FACTORS[p], 0);
   const squares = roofArea / 100;
   const squaresWithWaste = squares * (1 + n(input.wastePct) / 100);
   const bundles = ceilUp(squaresWithWaste * n(rules.bundlesPerSquare));
@@ -125,7 +128,7 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
       ...(n(input.pitch) !== pitch ? [{ label: "Pitch used", value: !n(input.pitch) ? `${pitch}/12 (no pitch entered)` : n(input.pitch) < 2 ? `${pitch}/12 (below 2/12 needs a membrane roof, not shingles)` : `${pitch}/12 (rounded from ${fmt(n(input.pitch), 1)}/12)` }] : []),
       { label: `Pitch factor (${pitch}/12)`, value: `${pitchFactor}` },
       ...(sections.length > 1 ? [{ label: "Roof sections", value: `${sections.length}` }] : []),
-      { label: "Roof area", value: `${fmt(roofArea)} sq ft` },
+      { label: measured ? "Roof area (measured)" : "Roof area", value: `${fmt(roofArea)} sq ft` },
       { label: "Squares", value: `${fmt(roundTo(squares, 1), 1)}` },
       { label: "Squares with waste", value: `${fmt(squaresWithWaste, 2)}` },
       { label: "Starter / drip edge length", value: `${fmt(starterLength, 1)} ft` },

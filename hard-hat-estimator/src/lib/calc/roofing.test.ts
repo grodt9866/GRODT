@@ -113,3 +113,10 @@ describe("rooms with their own wall height", () => {
     expect(two.ceilingArea).toBe(one.ceilingArea + 100);
   });
 });
+
+describe("measured squares", () => {
+  it("replaces the footprint area when entered", () => {
+    expect(calcRoofing({ ...DEFAULT_ROOFING, measuredSquares: 25.5 }).roofArea).toBe(2550);
+    expect(calcRoofing({ ...DEFAULT_ROOFING, measuredSquares: 0 }).roofArea).toBeCloseTo(1475.76, 5);
+  });
+});

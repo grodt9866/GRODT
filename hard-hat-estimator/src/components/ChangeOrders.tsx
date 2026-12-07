@@ -8,8 +8,8 @@ import { Button, Card, IconButton, Label, NumberField, Segmented, TextField, mon
 import { Plus, Share, Trash } from "./icons";
 
 /** Priced scope changes after the quote went out, each with its own signable PDF. */
-export default function ChangeOrders({ job, business, original, onChange, onToast }: {
-  job: Job; business: BusinessInfo; original: number;
+export default function ChangeOrders({ job, business, original, current, onChange, onToast }: {
+  job: Job; business: BusinessInfo; original: number; /** Today's bid price, to flag edits made after sending. */ current?: number;
   onChange: (next: ChangeOrder[]) => void; onToast: (msg: string) => void;
 }) {
   const list = job.changeOrders ?? [];
@@ -43,6 +43,11 @@ export default function ChangeOrders({ job, business, original, onChange, onToas
   return (
     <Card id="change-orders">
       <Label right={list.length > 0 ? <span className="tnum text-sm font-semibold">{money(total)}</span> : undefined}>Change orders</Label>
+      {current !== undefined && Math.abs(current - original) >= 0.01 && (
+        <p className="mb-3 rounded-xl border border-hat/50 bg-hat/10 p-3 text-sm">
+          The bid is now {money(current)}, but the quote you sent said {money(original)}. Send the quote again, or price the difference as a change order.
+        </p>
+      )}
       <p className="-mt-1 mb-3 text-xs leading-relaxed text-subtle">Scope changed after the quote went out? Price the change here and send it for a signature. The original quote stays as it was.</p>
       {list.length > 0 && (
         <ul className="mb-3 divide-y divide-line rounded-xl border border-line">

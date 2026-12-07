@@ -292,3 +292,20 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 **Fixes shipped:** subcontractor and allowance lines can pass through at cost (no overhead or markup); a job can switch to a DIY view that shows materials + tax instead of a bid price; fixed a price-lock bug where a material sent with no price stayed at $0 after you priced it (now $0 lock entries never override a real price); drywall notes the third strip needed on walls over 8 ft.
 
 **Held back:** a tile/flooring calculator needs sources beyond the four the owner approved for credit (USG, Quikrete, IKO, GAF).
+
+## Round 14
+
+| Factor | R13 | R14 |
+|---|---|---|
+| visual_polish | 7.8 | 7.8 |
+| ease_of_use | 7.5 | 7.5 |
+| trust_professionalism | 7.4 | 7.5 |
+| accuracy | 7.4 | 7.2 |
+| speed | 8.1 | 8.0 |
+| accessibility | 7.3 | 7.2 |
+| mobile_feel | 8.0 | 8.0 |
+| brand_fit | 8.7 | 8.7 |
+| money_potential | 6.2 | 6.2 |
+| bugs | 7.8 | 7.8 |
+
+**Fixes shipped:** prices download and import as CSV (matches by id or item name; blank prices keep the sample); fixed change orders using the live bid as the "original quote" (the bid on the last quote sent is now stored, and a note shows when today's bid differs); business name and phone can be typed right on the Quote tab; roofing takes measured squares from a report; optional roof sealant line.
