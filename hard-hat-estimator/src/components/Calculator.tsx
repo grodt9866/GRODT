@@ -86,6 +86,14 @@ export default function Calculator({ id }: { id: CalculatorId }) {
     else { await navigator.clipboard?.writeText(url); showToast("Link copied"); }
   };
 
+  // A plain checklist to text to yourself or paste into notes at the store.
+  const copyList = async () => {
+    const rows = priced.lines.filter((l) => l.qty > 0).map((l) => `☐ ${l.qty} ${plural(l.unit, l.qty)} · ${l.name}${l.unitPrice > 0 ? ` (${money(l.cost)})` : ""}`);
+    const text = [`${spec.describe(input)}`, ...rows, `Total about ${money(priced.total)}${usingExamples ? " at sample prices" : ""}`].join("\n");
+    try { await navigator.clipboard.writeText(text); showToast("Shopping list copied"); }
+    catch { if (navigator.share) await navigator.share({ title: "Shopping list", text }).catch(() => undefined); }
+  };
+
   const advanced = new Set(spec.advanced ?? []);
   const advancedFields = spec.fields.filter((f) => advanced.has(f.key));
   // Open "More options" when one of them is set to something other than its default.
@@ -178,6 +186,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
         <div className="grid grid-cols-2 gap-3">
           <Button variant="secondary" size="md" onClick={shareImage} disabled={sharing}><Share className="h-5 w-5" />Share image</Button>
           <Button variant="secondary" size="md" onClick={shareLink}>Send link</Button>
+          <Button variant="secondary" size="md" className="col-span-2" onClick={copyList}>Copy shopping list</Button>
         </div>
 
         <Link href={`/pros/?trade=${encodeURIComponent(CALC_TRADE[id])}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">

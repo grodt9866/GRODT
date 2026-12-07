@@ -57,7 +57,10 @@ export default function Home() {
             </ul>
           </section>
         )}
-        <h2 className="display px-1 text-[26px] leading-[1.05]">What are we estimating?</h2>
+        <div className="px-1">
+          <h2 className="display text-[26px] leading-[1.05]">What are we estimating?</h2>
+          <p className="mt-1 text-sm text-mute">Doing it yourself? Pick a project, type in your room and get a shopping list with prices. No sign-up, nothing to install.</p>
+        </div>
 
         <div className="grid grid-cols-2 gap-3">
           {calcs.map((id) => {
