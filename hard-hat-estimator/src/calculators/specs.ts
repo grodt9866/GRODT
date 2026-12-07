@@ -57,6 +57,7 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "height", label: "Wall height", unit: "ft" },
       { type: "toggle", key: "ceiling", label: "Include ceiling?" },
       { type: "segmented", key: "sheet", label: "Sheet size", options: [{ value: "4x8", label: "4×8" }, { value: "4x10", label: "4×10" }, { value: "4x12", label: "4×12" }] },
+      { type: "segmented", key: "ceilingSheet", label: "Ceiling sheet size", showIf: (r) => Boolean(r.ceiling), options: [{ value: "same", label: "Same" }, { value: "4x8", label: "4×8" }, { value: "4x10", label: "4×10" }, { value: "4x12", label: "4×12" }] },
       { type: "select", key: "board", label: "Board", options: [{ value: "half", label: 'Regular 1/2"' }, { value: "typeX", label: '5/8" Type X (fire-rated)' }, { value: "mr", label: "Moisture-resistant (baths)" }] },
       { type: "number", key: "openings", label: "Big openings to subtract", unit: "sq ft", hint: "Only large openings like a garage door or slider. Leave small doors and windows in: their cutoffs are rarely reusable." },
       { type: "number", key: "outsideCorners", label: "Outside corners (optional)", stepper: true, hint: "Adds corner bead, one stick per corner per 8 ft of wall height. Leave at 0 to skip." },

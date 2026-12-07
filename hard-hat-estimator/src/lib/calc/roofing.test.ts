@@ -78,3 +78,15 @@ describe("roof sections", () => {
     expect(calcRoofing({ ...DEFAULT_ROOFING, sections: 1, s2l: 20, s2w: 10 }).roofArea).toBeCloseTo(1475.76, 5);
   });
 });
+
+describe("drywall ceiling sheet size", () => {
+  it("splits wall and ceiling sheets when sizes differ", () => {
+    const r = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, sheet: "4x12", ceilingSheet: "4x8", wastePct: 0 });
+    // walls 416 sq ft / 48 → 9; ceiling 168 / 32 → 6
+    expect(r.lines.map((l) => [l.priceKey, l.qty]).slice(0, 2)).toEqual([["drywall_sheet_4x12", 9], ["drywall_sheet_4x8", 6]]);
+  });
+  it("keeps one line when the ceiling is the same size", () => {
+    const r = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, ceilingSheet: "same" });
+    expect(r.lines.filter((l) => l.priceKey.startsWith("drywall_sheet")).length).toBe(1);
+  });
+});

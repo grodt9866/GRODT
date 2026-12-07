@@ -21,6 +21,8 @@ export interface DrywallInput {
   outsideCorners?: number;
   /** Optional; regular 1/2" board when not set. */
   board?: BoardType;
+  /** Optional: a different sheet size for the ceiling ("same" or unset = the wall size). */
+  ceilingSheet?: SheetSize | "same";
   /** Optional: how many rooms (1–6). Rooms 2+ share the wall height and ceiling choice. */
   rooms?: number;
   r2l?: number; r2w?: number; r3l?: number; r3w?: number; r4l?: number; r4w?: number;
@@ -38,7 +40,7 @@ export function drywallRooms(input: DrywallInput): [number, number][] {
 }
 
 export const DRYWALL_DEFAULT_INPUT: DrywallInput = {
-  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0, board: "half", rooms: 1,
+  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0, board: "half", rooms: 1, ceilingSheet: "same",
 };
 
 const USG = "USG drywall finishing guide";
@@ -75,7 +77,11 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
   const ceilingArea = input.ceiling ? rooms.reduce((s, [l, w]) => s + l * w, 0) : 0;
   const area = Math.max(0, wallArea + ceilingArea - n(input.openings));
 
-  const sheets = ceilUp((area * (1 + waste)) / sheetSqft);
+  // A separate ceiling size splits the board count: openings come off the walls.
+  const ceilSize = input.ceiling && input.ceilingSheet && input.ceilingSheet !== "same" && input.ceilingSheet !== input.sheet && input.ceilingSheet in SHEET_SQFT ? input.ceilingSheet : null;
+  const wallBoardArea = ceilSize ? Math.max(0, wallArea - n(input.openings)) : area;
+  const sheets = ceilUp((wallBoardArea * (1 + waste)) / sheetSqft);
+  const ceilingSheets = ceilSize ? ceilUp((ceilingArea * (1 + waste)) / SHEET_SQFT[ceilSize]) : 0;
   const tapeFt = (area / 1000) * n(rules.tapeFtPer1000);
   const tapeRolls = n(rules.rollFt) ? ceilUp(tapeFt / rules.rollFt) : 0;
   const mudLb = (area / 1000) * n(rules.mudLbPer1000);
@@ -86,7 +92,7 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
   const beadSticks = corners && n(rules.beadStickFt ?? 8) ? corners * ceilUp(H / n(rules.beadStickFt ?? 8)) : 0;
 
   return {
-    wallArea, ceilingArea, area, sheets, tapeFt, tapeRolls, mudLb, buckets, screwsLb, beadSticks,
+    wallArea, ceilingArea, area, sheets: sheets + ceilingSheets, tapeFt, tapeRolls, mudLb, buckets, screwsLb, beadSticks,
     stats: [
       ...(rooms.length > 1 ? [{ label: "Rooms", value: `${rooms.length}` }] : []),
       { label: "Wall area", value: `${fmt(wallArea)} sq ft` },
@@ -96,7 +102,8 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
       { label: "Mud needed", value: `${fmt(mudLb)} lb` },
     ],
     lines: [
-      { priceKey: `drywall_sheet_${input.sheet}${board === "half" ? "" : "_" + board}`, name: `Drywall sheets ${input.sheet}${BOARD_LABEL[board]}`, qty: sheets, unit: "sheet" },
+      { priceKey: `drywall_sheet_${input.sheet}${board === "half" ? "" : "_" + board}`, name: `Drywall sheets ${input.sheet}${BOARD_LABEL[board]}${ceilSize ? " (walls)" : ""}`, qty: sheets, unit: "sheet" },
+      ...(ceilSize ? [{ priceKey: `drywall_sheet_${ceilSize}${board === "half" ? "" : "_" + board}`, name: `Drywall sheets ${ceilSize}${BOARD_LABEL[board]} (ceiling)`, qty: ceilingSheets, unit: "sheet" }] : []),
       { priceKey: "drywall_mud_bucket", name: "Joint compound", qty: buckets, unit: "bucket" },
       { priceKey: "drywall_tape_roll", name: "Joint tape", qty: tapeRolls, unit: "roll" },
       { priceKey: "drywall_screws_lb", name: "Drywall screws", qty: screwsLb, unit: "lb" },

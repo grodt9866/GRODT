@@ -5,6 +5,7 @@ import { useJobs } from "@/lib/jobs";
 import { useStored } from "@/lib/storage";
 import { localBidSearchUrl, stateFromArea } from "@/lib/bids";
 import { FEDERAL, STATE_BOARDS, boardFor } from "@/lib/stateBoards";
+import { stateSlug } from "@/lib/stateSlug";
 import { Card, Disclaimer, Footer, Label, Page, Pill, SelectField, TabBar, TopBar } from "@/components/ui";
 import { Briefcase, Building, ChevronRight, External, Info, Plus, Search, Shield } from "@/components/icons";
 
@@ -96,6 +97,14 @@ export default function BidsPage() {
           <Info className="mt-px h-4 w-4 shrink-0" />
           <span>Links go to official government sites. Hard Hat Facts isn&apos;t affiliated with them. Most portals need a free vendor registration before you can download plans or submit a bid — read each solicitation&apos;s bonding, insurance and licensing requirements.</span>
         </p>
+        <nav aria-labelledby="by-state" className="rounded-2xl border border-line bg-surface p-4">
+          <h2 id="by-state" className="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-mute">Bid boards by state</h2>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+            {STATE_BOARDS.map((s) => (
+              <li key={s.code}><Link href={`/bids/${stateSlug(s)}/`} className="inline-flex min-h-9 items-center text-hat-ink underline-offset-2 active:underline">{s.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
         <Disclaimer />
         <Footer />
       </Page>
