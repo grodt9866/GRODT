@@ -1,9 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { csvToPrices, pricesToCsv } from "@/lib/priceCsv";
+import { downloadBlob } from "@/lib/pdf";
 import { PRICE_ITEMS } from "@/lib/prices";
 import { usePrices } from "@/lib/usePrices";
 import { Button, Footer, NumberField, Page, Pill, TabBar, TopBar } from "@/components/ui";
-import { Info } from "@/components/icons";
+import { Download, Info } from "@/components/icons";
 
 const groups = [...new Set(PRICE_ITEMS.map((p) => p.group))];
 
@@ -12,6 +14,8 @@ export default function PricesPage() {
   const shift = Math.round((sampleFactor - 1) * 1000) / 10;
   const [adj, setAdj] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState("");
   const setCount = PRICE_ITEMS.filter((p) => custom[p.key] !== undefined).length;
 
   return (
@@ -81,6 +85,28 @@ export default function PricesPage() {
             </ul>
           </section>
         ))}
+        <section className="rounded-2xl border border-line bg-surface p-4">
+          <div className="font-semibold">Work on your prices in a spreadsheet</div>
+          <p className="mt-1 text-[13px] leading-relaxed text-mute">Download the list, fill in the &ldquo;Your price&rdquo; column (or paste your supplier&apos;s list with item names and prices), then import it. Blank prices stay as samples.</p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <Button size="md" variant="secondary" onClick={() => downloadBlob(new Blob([pricesToCsv(custom, samples)], { type: "text/csv" }), "Hard Hat Estimator prices.csv")}>
+              <Download className="h-5 w-5" />Download
+            </Button>
+            <Button size="md" variant="secondary" onClick={() => fileRef.current?.click()}>Import</Button>
+          </div>
+          <input ref={fileRef} type="file" accept=".csv,text/csv,text/plain" className="hidden" aria-label="Import a price list" onChange={async (e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (!f) return;
+            if (f.size > 500_000) { setMsg("That file is too big for a price list."); return; }
+            const { prices, matched, skipped } = csvToPrices(await f.text());
+            if (!matched) { setMsg("No prices matched. Use the downloaded list, or a list with item names and prices."); return; }
+            if (!confirm(`Update ${matched} price${matched === 1 ? "" : "s"}${skipped ? ` (${skipped} row${skipped === 1 ? "" : "s"} skipped)` : ""}?`)) return;
+            setCustom((c) => ({ ...c, ...prices }));
+            setMsg(`Updated ${matched} price${matched === 1 ? "" : "s"}.`);
+          }} />
+          <p role="status" className="mt-2 text-sm text-mute empty:hidden">{msg}</p>
+        </section>
         {setCount > 0 && (
           <Button variant="secondary" onClick={() => confirm("Clear all your prices and go back to sample prices?") && setCustom({})}>
             Reset to sample prices
