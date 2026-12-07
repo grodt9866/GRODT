@@ -18,6 +18,7 @@ def parse(path):
         if ':' in l: k, v = l.split(':', 1); meta[k.strip()] = v.strip()
     lines = []
     for raw in [l.strip() for l in body.splitlines() if l.strip() and not l.strip().startswith('//')]:
+        gm = re.search(r'\s*~([\d.]+)$', raw); gap = float(gm.group(1)) if gm else 0; raw = raw[:gm.start()] if gm else raw
         toks, spoken, hi = [], [], False                 # toks: (display word, n spoken words)
         for m in re.finditer(r'\{([^|{}]*)\|([^{}]*)\}|(\S+)', raw):
             if m.group(3) is not None: shown, say = m.group(3), m.group(3).replace('*', '')
@@ -29,7 +30,7 @@ def parse(path):
                 if ends: hi = False
             spoken += sw
         say = ' '.join(spoken)
-        lines.append({'toks': toks, 'say': say, 'spoken': spoken})
+        lines.append({'toks': toks, 'say': say, 'spoken': spoken, 'gap': gap})
     return meta, lines
 
 
@@ -93,7 +94,7 @@ def main():
             lead = next((k for k, v in enumerate(np.abs(l['audio']) > .02) if v), 0) / SR
             start = t - lead if i == 0 else t
             words, s, e = time_words(l, start); T.append({'t0': round(s, 3), 't1': round(e, 3), 'words': words, 'at': start})
-            t = start + len(l['audio']) / SR - .12 + (.34 if l['say'].endswith('?') else .18)
+            t = start + len(l['audio']) / SR - .12 + (.34 if l['say'].endswith('?') else .18) + l['gap']
         total = T[-1]['t1'] + 1.6
         port = serve(HERE); b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         pg = b.new_page(viewport={'width': 540, 'height': 960}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))

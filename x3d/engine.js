@@ -14,7 +14,7 @@ export const lerp = (a, b, u) => a + (b - a) * u;
 
 const gl = document.createElement('canvas'); gl.width = W; gl.height = H;
 export const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
 export const scene = new THREE.Scene();
 export const camera = new THREE.PerspectiveCamera(32, W / H, .1, 400);
@@ -32,7 +32,7 @@ export const ground = new THREE.Mesh(new THREE.CircleGeometry(220, 64), new THRE
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 scene.add(new THREE.HemisphereLight('#ffffff', '#efe6d4', 1.9));
 export const sun = new THREE.DirectionalLight('#fff3df', 2.4); sun.position.set(14, 26, 18); sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 }); sun.shadow.bias = -.0005; sun.shadow.radius = 3;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; sun.shadow.radius = 3; sun.shadow.intensity = .8;
 scene.add(sun);
 
 const mats = {};
@@ -164,7 +164,7 @@ function captions(t) {
   const L = CAP.find(l => t >= l.t0 - .05 && t <= l.t1 + .35); if (!L) return;
   const all = L === CAP[0]; const shown = all ? L.words : L.words.filter(w => t >= w.t - .04); if (!shown.length) return;
   // chunk: keep lines short; start a new chunk every ~6 words (on phrase ends when possible)
-  const chunks = []; let cur = []; for (const w of L.words) { cur.push(w); if (cur.length >= 6 || (/[,.?!:]$/.test(w.d) && cur.length >= 3)) { chunks.push(cur); cur = [] } } if (cur.length) chunks.push(cur);
+  const chunks = []; let cur = []; for (const w of L.words) { cur.push(w); if (cur.length >= 6 || (/[,.?!:]$/.test(w.d) && cur.length >= 3)) { chunks.push(cur); cur = [] } } if (cur.length) { if (cur.length <= 2 && chunks.length) { const pv = chunks[chunks.length - 1]; if (pv.length + cur.length <= 7) pv.push(...cur); else { const all2 = pv.concat(cur), h = Math.ceil(all2.length / 2); chunks[chunks.length - 1] = all2.slice(0, h); chunks.push(all2.slice(h)) } } else chunks.push(cur) }
   const last = all ? L.words[0] : shown[shown.length - 1]; const ch = all ? L.words : chunks.find(c => c.includes(last)); const vis = all ? ch : ch.filter(w => t >= w.t - .04);
   const px = HORIZ ? 62 : 78; ctx.font = font(px); const maxW = W * (HORIZ ? .72 : .84); const rows = [[]]; let rw = 0; const sp = ctx.measureText(' ').width * 1.35;
   for (const w of ch) { const ww = ctx.measureText(w.d.replace(/\*/g, '')).width; if (rw + ww > maxW && rows[rows.length - 1].length) { rows.push([]); rw = 0 } rows[rows.length - 1].push(w); rw += ww + sp }
@@ -172,12 +172,18 @@ function captions(t) {
     for (const w of r) { const ww = ctx.measureText(w.d.replace(/\*/g, '')).width; if (vis.includes(w)) { const k = all ? 1 : 1 + .1 * (1 - easeOut(prog(t, w.t - .04, .14)));
         ctx.save(); ctx.translate(x + ww / 2, y0 + ri * px * 1.18); ctx.scale(k, k); drawRich(w.d, 0, 0, px, { sw: .2, base: PAPER, hi: w.hi ? YEL : YEL }); ctx.restore() } x += ww + sp } }) }
 
+// shadow box follows the shot: close-ups get sharp shadows, wide shots keep the full 40-ft box
+let sunDir = null;
+function fitShadow(c) { if (!sunDir) sunDir = sun.position.clone();
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), h = clamp(d * .9, 5, 20), s = sun.shadow.camera;
+  if (h >= 20) { sun.position.copy(sunDir); sun.target.position.set(0, 0, 0) } else { sun.target.position.set(...c.look); sun.position.copy(sunDir).add(sun.target.position) }
+  sun.target.updateMatrixWorld(); if (s.right !== h) { s.left = s.bottom = -h; s.right = s.top = h; s.updateProjectionMatrix() } }
 let SCENE = null, T = null;
 export function use(sceneMod, timing) { SCENE = sceneMod; T = timing; SCENE.build(T) }
 export function frame(t) {
   SCENE.update(t); const c = camAt(t); camera.position.set(...c.pos); camera.fov = c.fov; camera.updateProjectionMatrix();
   const lk = new THREE.Vector3(...c.look); camera.lookAt(lk);
-  renderer.render(scene, camera); ctx.clearRect(0, 0, W, H); ctx.drawImage(gl, 0, 0);
+  fitShadow(c); renderer.render(scene, camera); ctx.clearRect(0, 0, W, H); ctx.drawImage(gl, 0, 0);
   // gentle vignette for depth
   const vg = ctx.createRadialGradient(W / 2, H * .48, H * .35, W / 2, H * .5, H * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.16)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   SCENE.overlay && SCENE.overlay(t, ctx); captions(t);
