@@ -37,10 +37,14 @@ export interface RoofingInput {
   tearOffLayers?: number;
   /** Optional: sheets of roof decking to replace. */
   deckingSheets?: number;
+  /** Optional: feet of ridge vent (shingle-over), sold in 4 ft pieces. */
+  ridgeVentFt?: number;
+  /** Optional: open-valley metal along the valleys, 10 ft pieces. */
+  valleyMetal?: boolean;
 }
 
 export const ROOFING_DEFAULT_INPUT: RoofingInput = {
-  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0, tearOffLayers: 0, deckingSheets: 0,
+  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0, tearOffLayers: 0, deckingSheets: 0, ridgeVentFt: 0, valleyMetal: false,
 };
 
 export const ROOFING_RULES: RuleDef[] = [
@@ -123,6 +127,8 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
       ...(n(input.pipeBoots) > 0 ? [{ priceKey: "roof_pipe_boot", name: "Pipe boots", qty: Math.ceil(n(input.pipeBoots)), unit: "ea" }] : []),
       ...(n(input.vents) > 0 ? [{ priceKey: "roof_vent", name: "Roof vents", qty: Math.ceil(n(input.vents)), unit: "ea" }] : []),
       // Step flashing: 8 in pieces laid one per shingle course (5 in exposure), measured along the slope.
+      ...(n(input.ridgeVentFt) > 0 ? [{ priceKey: "roof_ridge_vent", name: "Ridge vent (4 ft pieces)", qty: ceilUp(n(input.ridgeVentFt) / 4), unit: "piece" }] : []),
+      ...(input.valleyMetal && valleyLength > 0 ? [{ priceKey: "roof_valley_metal", name: "Valley metal (10 ft pieces)", qty: ceilUp((valleyLength * 1.1) / 10), unit: "piece", note: "Includes laps between pieces." }] : []),
       // Tear-off is priced per square per layer (disposal / dumpster); measured on the real roof area, no waste.
       ...(n(input.tearOffLayers) > 0 ? [{ priceKey: "roof_tearoff_square", name: `Tear-off and disposal (${Math.ceil(n(input.tearOffLayers))} layer${Math.ceil(n(input.tearOffLayers)) === 1 ? "" : "s"})`, qty: ceilUp(squares * Math.ceil(n(input.tearOffLayers))), unit: "square" }] : []),
       ...(n(input.deckingSheets) > 0 ? [{ priceKey: "roof_decking_sheet", name: "Roof decking (4×8 sheets)", qty: Math.ceil(n(input.deckingSheets)), unit: "sheet" }] : []),

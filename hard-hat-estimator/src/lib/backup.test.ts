@@ -15,6 +15,11 @@ describe("backup restore checks", () => {
   it("accepts a real job", () => {
     expect(RESTORABLE.jobs([job])).toBe(true);
   });
+  it("checks change orders", () => {
+    const co = { id: "c1", number: 1, title: "Add closet", description: "", amount: -50, createdAt: "2026-02-01" };
+    expect(RESTORABLE.jobs([{ ...job, changeOrders: [co] }])).toBe(true);
+    expect(RESTORABLE.jobs([{ ...job, changeOrders: [{ ...co, amount: "50" }] }])).toBe(false);
+  });
   it("rejects jobs that would break the job screen", () => {
     expect(RESTORABLE.jobs([{ ...job, items: [{ ...job.items[0], lines: [{ priceKey: "x", name: "x", qty: "lots", unit: "ea" }] }] }])).toBe(false);
     expect(RESTORABLE.jobs([{ ...job, bid: { ...job.bid, taxPct: "8" } }])).toBe(false);

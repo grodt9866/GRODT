@@ -201,3 +201,20 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 | bugs | 7.8 | 7.9 |
 
 **Fixes shipped:** drywall takes up to 6 rooms (shared wall height and ceiling choice) for one board count; backup reminder on the home screen when you have jobs and no backup in 14 days (snooze for a week); the bid bar says "Sample prices" while sample prices are in use; Send quote asks once to add a business name when none is set.
+
+## Round 9
+
+| Factor | R8 | R9 |
+|---|---|---|
+| visual_polish | 7.9 | 7.9 |
+| ease_of_use | 7.7 | 7.6 |
+| trust_professionalism | 7.5 | 7.5 |
+| accuracy | 7.3 | 7.5 |
+| speed | 8.0 | 8.0 |
+| accessibility | 7.2 | 7.3 |
+| mobile_feel | 8.1 | 8.0 |
+| brand_fit | 8.8 | 8.8 |
+| money_potential | 6.3 | 6.3 |
+| bugs | 7.9 | 7.9 |
+
+**Fixes shipped:** change orders on sent jobs (numbered, add or credit, running contract total, one-page signable PDF; checked on restore); optional roofing ridge vent (4 ft pieces) and valley metal (10 ft pieces with laps) lines, off by default with new price keys.

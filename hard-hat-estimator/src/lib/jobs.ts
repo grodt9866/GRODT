@@ -53,8 +53,20 @@ export interface Job {
   bidsIn?: ReceivedBid[];
   /** Hand-entered materials, taxed and listed like calculator materials. */
   extras?: ExtraMaterial[];
+  /** Scope changes agreed after the quote went out, numbered in order. */
+  changeOrders?: ChangeOrder[];
   /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
   priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean };
+}
+
+/** A priced scope change after the quote was sent. amount is the client price; negative for a credit. */
+export interface ChangeOrder {
+  id: string;
+  number: number;
+  title: string;
+  description: string;
+  amount: number;
+  createdAt: string;
 }
 
 export const DEFAULT_BID: BidSettings = {

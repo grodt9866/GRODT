@@ -45,6 +45,8 @@ function isJob(j: unknown): boolean {
   if (j.extras !== undefined && !(Array.isArray(j.extras) && j.extras.length <= 200 && j.extras.every((e) => isObj(e) && isStr(e.id, 100)
     && isStr(e.name, 300) && isNum(e.qty) && isStr(e.unit, 30) && isNum(e.price)))) return false;
   if (isObj(j.priceLock) && !isStr(j.priceLock.at, 40)) return false;
+  if (j.changeOrders !== undefined && !(Array.isArray(j.changeOrders) && j.changeOrders.length <= 200 && j.changeOrders.every((c) => isObj(c)
+    && isStr(c.id, 100) && isNum(c.number) && isStr(c.title, 300) && isStr(c.description, 20000) && isNum(c.amount) && isStr(c.createdAt, 40)))) return false;
   if (j.bidRequest !== undefined && !isBidRequest(j.bidRequest)) return false;
   if (j.bidsIn !== undefined && !(Array.isArray(j.bidsIn) && j.bidsIn.length <= 200 && j.bidsIn.every(isReceivedBid))) return false;
   return j.items.every((i) => isObj(i) && isStr(i.id, 100) && isStr(i.calculator, 30) && isStr(i.title, 300) && Array.isArray(i.lines) && Array.isArray(i.stats)

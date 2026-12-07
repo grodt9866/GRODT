@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { makeBidRequestPdf, makeQuotePdf, type QuoteData } from "./pdf";
+import { makeBidRequestPdf, makeChangeOrderPdf, makeQuotePdf, type QuoteData } from "./pdf";
 import type { Job } from "./jobs";
 
 const job = { id: "j1", name: "Basement", client: "Pat", address: "", items: [], createdAt: "2026-01-01", updatedAt: "2026-01-01" } as unknown as Job;
@@ -29,5 +29,16 @@ describe("bid request PDF", () => {
     const long = await (await makeBidRequestPdf({ ...pkg, notes, materials: Array.from({ length: 25 }, (_, i) => ({ name: `Item ${i + 1}`, qty: 1, unit: "ea" })) })).text();
     expect(long).toContain("Note 30");
     expect(long).toContain("Item 25");
+  });
+});
+
+describe("change order PDF", () => {
+  it("shows the change and the new contract total on one page", async () => {
+    const co = { id: "c1", number: 2, title: "Add closet", description: "Frame and hang a 4 ft closet.", amount: 450, createdAt: "2026-02-01" };
+    const text = await (await makeChangeOrderPdf({ job, business: base.business, co, original: 1000, prior: -100 })).text();
+    expect(text).toContain("Change Order #2");
+    expect(text).toContain("Add closet");
+    expect(text).toContain("$1,350.00");
+    expect((text.match(/\/Type \/Page\b/g) ?? []).length).toBe(1);
   });
 });

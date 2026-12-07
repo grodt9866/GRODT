@@ -1,6 +1,6 @@
 "use client";
 import type { BusinessInfo } from "./business";
-import type { Job } from "./jobs";
+import type { ChangeOrder, Job } from "./jobs";
 import type { QuoteMaterial } from "./quote";
 import { pluralUnit } from "./units";
 import { BRAND } from "./brand";
@@ -320,4 +320,84 @@ export async function sharePdf(blob: Blob, name: string, title: string, text: st
   }
   downloadBlob(blob, name);
   return "downloaded";
+}
+
+export interface ChangeOrderData {
+  job: Job;
+  business: BusinessInfo;
+  co: ChangeOrder;
+  /** The original quote total. */
+  original: number;
+  /** Sum of change orders numbered before this one. */
+  prior: number;
+}
+
+export function changeOrderFileName(job: Job, co: ChangeOrder) {
+  return `Change Order ${co.number} - ${quoteNumber(job)} - ${job.name.replace(/[^\w\- ]+/g, "").trim() || "Project"}.pdf`;
+}
+
+/** One-page change order: what changes, the price change, and the new contract total, with a signature line. */
+export async function makeChangeOrderPdf(c: ChangeOrderData): Promise<Blob> {
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
+  const W = 612, M = 50, R = W - M, CW = W - 2 * M;
+  const grey = (v: number) => doc.setTextColor(v, v, v);
+  const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
+  let y = drawHeader(doc, c.business);
+  const need = (h: number) => { if (y + h > 715) { doc.addPage(); y = 60; } };
+
+  grey(15); font("bold", 26); doc.text(`Change Order #${c.co.number}`, M, y);
+  const meta: [string, string][] = [["For quote #", quoteNumber(c.job)], ["Date", new Date(c.co.createdAt).toLocaleDateString("en-US")]];
+  meta.forEach(([k, v], i) => {
+    font("normal", 9); grey(120); doc.text(k, R - 90, y - 16 + i * 13, { align: "right" });
+    grey(20); doc.text(v, R, y - 16 + i * 13, { align: "right" });
+  });
+  y += 14; doc.setDrawColor(225); doc.setLineWidth(0.75); doc.line(M, y, R, y); y += 22;
+
+  const col2 = M + CW / 2;
+  font("bold", 8); grey(130); doc.text("CLIENT", M, y); doc.text("PROJECT", col2, y);
+  font("normal", 10.5); grey(20);
+  const forLines: string[] = [c.job.client || "—", ...(c.job.address ? doc.splitTextToSize(c.job.address, CW / 2 - 12) : [])];
+  forLines.forEach((t, i) => doc.text(t, M, y + 15 + i * 13));
+  const projLines: string[] = doc.splitTextToSize(c.job.name, CW / 2);
+  projLines.forEach((t, i) => doc.text(t, col2, y + 15 + i * 13));
+  y += 22 + Math.max(forLines.length, projLines.length) * 13 + 8;
+
+  font("bold", 8); grey(130); doc.text("CHANGE", M, y); y += 15;
+  font("bold", 11); grey(20);
+  (doc.splitTextToSize(c.co.title || "Change to scope", CW) as string[]).forEach((t) => { need(15); doc.text(t, M, y); y += 15; });
+  font("normal", 10); grey(30);
+  (doc.splitTextToSize(c.co.description || "", CW) as string[]).forEach((t) => { need(14); doc.text(t, M, y); y += 13.5; });
+  y += 18;
+
+  need(240);
+  const row = (k: string, v: string, bold = false) => {
+    font(bold ? "bold" : "normal", 10); grey(bold ? 15 : 40);
+    doc.text(k, M + 2, y); doc.text(v, R - 2, y, { align: "right" }); y += 18;
+  };
+  row("Original quote", money(c.original));
+  if (c.prior !== 0) row("Earlier change orders", money(c.prior));
+  row(`This change order${c.co.amount < 0 ? " (credit)" : ""}`, money(c.co.amount), true);
+  y += 2;
+  doc.setFillColor(12, 12, 12); doc.roundedRect(M, y, CW, 52, 6, 6, "F");
+  font("bold", 10); doc.setTextColor(255, 255, 255); doc.text("NEW CONTRACT TOTAL", M + 18, y + 31);
+  font("bold", 22); doc.setTextColor(245, 183, 0); doc.text(money(c.original + c.prior + c.co.amount), R - 18, y + 33, { align: "right" });
+  y += 74;
+
+  font("normal", 8.5); grey(110);
+  const terms = doc.splitTextToSize("By signing, both parties agree to this change to the scope and price. All other terms of the original quote stay the same. Work on this change starts once it is signed.", CW);
+  doc.text(terms, M, y); y += terms.length * 11 + 44;
+
+  doc.setDrawColor(60); doc.setLineWidth(0.6);
+  doc.line(M, y, M + 230, y); doc.line(M + 260, y, M + 400, y); doc.line(M + 420, y, R, y);
+  font("normal", 8); grey(110);
+  doc.text("Client signature", M, y + 11); doc.text("Printed name", M + 260, y + 11); doc.text("Date", M + 420, y + 11);
+
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    if (pages > 1) { font("normal", 7.5); grey(150); doc.text(`Page ${p} of ${pages}`, R, 30, { align: "right" }); }
+    madeWith(doc, W);
+  }
+  return doc.output("blob");
 }

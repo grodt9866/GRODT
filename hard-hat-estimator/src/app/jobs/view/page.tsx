@@ -15,6 +15,7 @@ import {
 } from "@/components/ui";
 import { CALC_ICONS, Close, Download, Eye, Info, Plus, Share, Trash } from "@/components/icons";
 import ProGate from "@/components/ProGate";
+import ChangeOrders from "@/components/ChangeOrders";
 import { pluralUnit } from "@/lib/units";
 import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
@@ -390,6 +391,10 @@ function JobDetail({ job }: { job: Job }) {
             </div>
           )}
         </Section>
+
+        {(job.priceLock || (job.changeOrders?.length ?? 0) > 0) && (
+          <ChangeOrders job={job} business={biz} original={bid.bid} onChange={(changeOrders) => update({ changeOrders })} onToast={showToast} />
+        )}
 
         </div>}
 

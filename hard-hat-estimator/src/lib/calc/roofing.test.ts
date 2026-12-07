@@ -57,3 +57,13 @@ describe("drywall rooms", () => {
     expect(r.wallArea).toBe(2 * (14 + 12) * 8);
   });
 });
+
+describe("roofing ridge vent and valley metal", () => {
+  it("adds them only when asked", () => {
+    expect(calcRoofing(DEFAULT_ROOFING).lines.some((l) => l.priceKey === "roof_ridge_vent" || l.priceKey === "roof_valley_metal")).toBe(false);
+    const r = calcRoofing({ ...DEFAULT_ROOFING, ridgeVentFt: 40, valleys: 20, valleyMetal: true });
+    expect(r.lines.find((l) => l.priceKey === "roof_ridge_vent")?.qty).toBe(10);
+    // 20 ft × 1.5 hip factor (6/12) × 1.1 laps = 33 ft → 4 pieces
+    expect(r.lines.find((l) => l.priceKey === "roof_valley_metal")?.qty).toBe(4);
+  });
+});
