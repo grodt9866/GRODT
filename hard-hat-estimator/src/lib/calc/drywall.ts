@@ -65,7 +65,7 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
   const board: BoardType = input.board && input.board in BOARD_LABEL ? input.board : "half";
 
   const rooms = drywallRooms(input);
-  const wallArea = rooms.reduce((s, [l, w, h]) => s + 2 * (l + w) * h, 0);
+  const wallArea = rooms.reduce((s, [l, w, h]) => s + 2 * (l + w) * h, 0) + Math.max(0, n(input.extraArea));
   const ceilingArea = input.ceiling ? rooms.reduce((s, [l, w]) => s + l * w, 0) : 0;
   const area = Math.max(0, wallArea + ceilingArea - n(input.openings));
 

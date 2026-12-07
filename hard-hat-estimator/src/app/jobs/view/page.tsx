@@ -218,9 +218,22 @@ function JobDetail({ job }: { job: Job }) {
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold">{item.title}</div>
                       <ul className="mt-1.5 space-y-0.5 text-[13px]">
-                        {p.lines.filter((l) => l.qty > 0).map((l) => (
-                          <li key={l.priceKey} className="flex justify-between gap-3 text-mute">
-                            <span className="min-w-0"><span className="tnum font-semibold text-fg">{l.qty}</span> {pluralUnit(l.unit, l.qty)} · {l.name}</span>
+                        {p.lines.map((l, li) => (l.qty > 0 || l.calcQty !== undefined) && (
+                          <li key={l.priceKey} className="flex items-center justify-between gap-3 text-mute">
+                            <span className="min-w-0">
+                              <button type="button" className="tnum -my-1 min-h-9 rounded-md px-1 font-semibold text-fg underline decoration-dotted underline-offset-4 active:bg-surface-2"
+                                aria-label={`Change quantity of ${l.name} (${l.qty})`}
+                                onClick={() => {
+                                  const orig = item.lines[li]?.calcQty ?? l.qty;
+                                  const v = prompt(`How many ${pluralUnit(l.unit, 2)} of ${l.name.toLowerCase()}? The calculator says ${orig}. Leave blank to go back to that.`, String(l.qty));
+                                  if (v === null) return;
+                                  const q = v.trim() === "" ? orig : parseFloat(v);
+                                  if (!Number.isFinite(q) || q < 0 || q > 1e6) { alert("Enter a number, 0 or more."); return; }
+                                  update({ items: job.items.map((it) => it.id !== item.id ? it : { ...it, lines: it.lines.map((x, xi) => xi !== li ? x : (q === orig ? { ...x, qty: orig, calcQty: undefined } : { ...x, qty: q, calcQty: orig })) }) });
+                                }}>{l.qty}</button>
+                              {" "}{pluralUnit(l.unit, l.qty)} · {l.name}
+                              {l.calcQty !== undefined && <span className="ml-1.5 rounded bg-hat/15 px-1.5 py-0.5 text-[11px] font-semibold text-hat-ink">edited</span>}
+                            </span>
                             {l.unitPrice > 0
                               ? <span className="tnum shrink-0">{money(l.cost)}</span>
                               : <Link href="/prices" className="shrink-0 font-semibold text-bad underline underline-offset-2">No price</Link>}

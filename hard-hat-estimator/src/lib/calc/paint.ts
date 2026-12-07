@@ -38,7 +38,7 @@ export function calcPaint(input: PaintInput, rules: Rules = ruleDefaults(PAINT_R
   const coats = n(input.coats);
   const cov = n(rules.coverage);
 
-  const wallArea = Math.max(0, rooms.reduce((s, [l, w, h]) => s + 2 * (l + w) * h, 0) - n(input.doors) * n(rules.doorSqft) - n(input.windows) * n(rules.windowSqft));
+  const wallArea = Math.max(0, rooms.reduce((s, [l, w, h]) => s + 2 * (l + w) * h, 0) + Math.max(0, n(input.extraArea)) - n(input.doors) * n(rules.doorSqft) - n(input.windows) * n(rules.windowSqft));
   const ceilingArea = input.ceiling ? rooms.reduce((s, [l, w]) => s + l * w, 0) : 0;
   const wallGallons = cov ? ceilUp((wallArea * coats) / cov) : 0;
   const ceilingGallons = cov ? ceilUp((ceilingArea * coats) / cov) : 0;

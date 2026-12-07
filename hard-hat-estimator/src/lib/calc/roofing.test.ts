@@ -120,3 +120,10 @@ describe("measured squares", () => {
     expect(calcRoofing({ ...DEFAULT_ROOFING, measuredSquares: 0 }).roofArea).toBeCloseTo(1475.76, 5);
   });
 });
+
+describe("extra wall area", () => {
+  it("adds to drywall and paint wall area", () => {
+    expect(calcDrywall({ ...DRYWALL_DEFAULT_INPUT, extraArea: 40 }).wallArea).toBe(2 * 26 * 8 + 40);
+    expect(calcPaint({ ...PAINT_DEFAULT_INPUT, doors: 0, windows: 0, extraArea: 40 }).wallArea).toBe(2 * 26 * 8 + 40);
+  });
+});

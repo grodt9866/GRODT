@@ -51,8 +51,9 @@ const roomFields = (hint: string): Field[] => [
       { type: "number", key: `r${i}h`, label: `Room ${i} wall height (if different)`, unit: "ft", showIf },
     ];
   }),
+  { type: "number", key: "extraArea", label: "Extra wall area (optional)", unit: "sq ft", full: true, hint: "Closets, soffits, bulkheads or a short wall the rooms above don't cover. Measure it and add it here." },
 ];
-const roomDefaults = Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`r${i}l`, ""], [`r${i}w`, ""], [`r${i}h`, ""]]));
+const roomDefaults = { extraArea: 0, ...Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`r${i}l`, ""], [`r${i}w`, ""], [`r${i}h`, ""]])) };
 
 const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%", hint: "Extra for cuts and mistakes. 10% suits simple rooms; add more for lots of angles." };
 

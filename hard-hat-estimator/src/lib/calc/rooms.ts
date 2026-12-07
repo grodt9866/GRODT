@@ -7,6 +7,8 @@ export interface RoomsInput {
   length: number; width: number; height: number;
   /** How many rooms (1–6). */
   rooms?: number;
+  /** Optional extra wall area (sq ft) for closets, soffits, bulkheads and other odd surfaces. */
+  extraArea?: number;
   r2l?: number; r2w?: number; r2h?: number; r3l?: number; r3w?: number; r3h?: number; r4l?: number; r4w?: number; r4h?: number;
   r5l?: number; r5w?: number; r5h?: number; r6l?: number; r6w?: number; r6h?: number;
 }

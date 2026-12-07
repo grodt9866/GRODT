@@ -18,6 +18,8 @@ export interface MaterialLine {
   qty: number;
   unit: string;
   note?: string;
+  /** Set when the quantity was changed by hand on a job: what the calculator worked out. */
+  calcQty?: number;
 }
 
 export interface Stat {
