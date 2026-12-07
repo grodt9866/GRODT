@@ -9,7 +9,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F5B700",
+  "background_color": "#0E0E0E",
   "theme_color": "#F5B700",
   "categories": [
     "business",
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "name": "Concrete",
-      "url": "concrete/",
+      "name": "Roofing",
+      "url": "roofing/",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -83,5 +83,32 @@
       ]
     }
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/home.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Pick a calculator"
+    },
+    {
+      "src": "screenshots/drywall.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Material list and cost as you type"
+    },
+    {
+      "src": "screenshots/job.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Bid builder and client quote"
+    }
+  ]
 }

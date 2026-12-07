@@ -56,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-dvh antialiased">
         <a href="#main" className="sr-only z-[100] rounded-lg bg-hat px-4 py-3 font-semibold text-black focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
-        <div className="mx-auto flex min-h-dvh max-w-xl flex-col pb-[env(safe-area-inset-bottom)]">{children}</div>
+        <div id="app" className="mx-auto flex min-h-dvh max-w-xl flex-col pb-[env(safe-area-inset-bottom)]">{children}</div>
         <ServiceWorker />
       </body>
     </html>

@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Briefcase, Check, Clipboard, ChevronDown, ChevronLeft, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
 
 /* ---------- Layout ---------- */
@@ -36,8 +37,8 @@ export function Page({ children, bottom = "tabs" }: { children: ReactNode; botto
   return <main id="main" tabIndex={-1} className={`flex flex-col gap-4 px-4 pt-4 outline-none ${pad}`}>{children}</main>;
 }
 
-export function Card({ children, className = "", flush = false }: { children: ReactNode; className?: string; flush?: boolean }) {
-  return <section className={`rounded-2xl border border-line bg-surface ${flush ? "" : "p-4"} ${className}`}>{children}</section>;
+export function Card({ children, className = "", flush = false, id }: { children: ReactNode; className?: string; flush?: boolean; id?: string }) {
+  return <section id={id} className={`scroll-mt-20 rounded-2xl border border-line bg-surface ${flush ? "" : "p-4"} ${className}`}>{children}</section>;
 }
 
 export function Label({ children, right }: { children: ReactNode; right?: ReactNode }) {
@@ -53,8 +54,11 @@ export function Label({ children, right }: { children: ReactNode; right?: ReactN
 export function Section({ title, summary, defaultOpen = false, id, children }: {
   title: string; summary?: ReactNode; defaultOpen?: boolean; id?: string; children: ReactNode;
 }) {
+  // Track open state so React never snaps a section shut that the user (or a jump link) opened.
+  const [open, setOpen] = useState(defaultOpen);
+  useEffect(() => { if (defaultOpen) setOpen(true); }, [defaultOpen]);
   return (
-    <details id={id} open={defaultOpen} className="group scroll-mt-20 rounded-2xl border border-line bg-surface">
+    <details id={id} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="group scroll-mt-20 rounded-2xl border border-line bg-surface">
       <summary className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3">
         <h2 className="flex-1 text-xs font-semibold uppercase tracking-[0.08em] text-mute">{title}</h2>
         {summary !== undefined && <span className="tnum text-sm font-semibold text-fg">{summary}</span>}
@@ -85,7 +89,7 @@ export function TabBar() {
           const active = href === "/" ? path === "/" : path.startsWith(href);
           return (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-hat-ink" : "text-subtle active:text-fg"}`}>
+              className={`flex flex-col items-center justify-center gap-1 text-xs font-semibold ${active ? "text-hat-ink" : "text-subtle active:text-fg"}`}>
               <Icon className="h-6 w-6" />
               {label}
             </Link>
@@ -102,7 +106,7 @@ export function BottomBar({ label, value, children }: { label: string; value: st
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
       <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{label}</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-subtle">{label}</div>
           <div className="display tnum truncate text-[28px] leading-tight text-hat-ink" aria-live="polite" aria-atomic="true">{value}</div>
         </div>
         {children}
@@ -277,6 +281,7 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
 
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const titleId = useId();
   // Callers pass a new onClose each render; keep the effect tied to `open` only so typing never loses focus.
   const closeRef = useRef(onClose);
   useEffect(() => { closeRef.current = onClose; });
@@ -288,7 +293,7 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
       if (e.key === "Escape") closeRef.current();
       if (e.key === "Tab" && ref.current) {
         // Keep keyboard focus inside the dialog.
-        const f = ref.current.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const f = ref.current.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
         if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -298,21 +303,28 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prevOverflow; before?.focus?.(); };
+    // Hide the page behind from screen readers and taps while the dialog is open.
+    const app = document.getElementById("app");
+    app?.setAttribute("inert", "");
+    return () => {
+      document.removeEventListener("keydown", onKey); document.body.style.overflow = prevOverflow;
+      app?.removeAttribute("inert"); before?.focus?.();
+    };
   }, [open]);
   if (!open) return null;
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center" onClick={onClose}>
       <div ref={ref} tabIndex={-1} className="animate-sheet max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-line bg-surface px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-2 outline-none sm:rounded-3xl"
-        onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
+        onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line sm:hidden" />
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{title}</h2>
+          <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
           <IconButton label="Close" onClick={onClose}><Close className="h-5 w-5" /></IconButton>
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

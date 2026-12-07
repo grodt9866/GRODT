@@ -78,6 +78,14 @@ describe("roofing", () => {
     const r = calcRoofing({ length: 40, width: 30, pitch: 12, eaves: 0, rakes: 0, ridges: 10, hips: 10, wastePct: 0 });
     expect(r.ridgeLength).toBeCloseTo(10 + 10 * 1.732, 6);
   });
+  it("adds optional ice & water and nails only when asked", () => {
+    const base = { length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 20 };
+    expect(calcRoofing(base).lines.map((l) => l.priceKey)).not.toContain("roof_ice_water_roll");
+    const r = calcRoofing({ ...base, iceWater: true, nails: true });
+    expect(r.iceWaterRolls).toBe(2); // (88 + 20 × 1.5) × 3 ft = 354 sq ft → 2 rolls
+    expect(r.nailsLb).toBe(41); // 16.23 squares × 2.5 lb
+    expect(r.bundles).toBe(calcRoofing(base).bundles); // owner rules unchanged
+  });
   it("supports low slope with double underlayment", () => {
     const r = calcRoofing({ length: 50, width: 40, pitch: 2, eaves: 0, rakes: 0, ridges: 0, hips: 0, wastePct: 0 });
     expect(r.pitchFactor).toBe(1.014);
@@ -88,6 +96,15 @@ describe("roofing", () => {
 });
 
 describe("bid", () => {
+  it("rounds the bid up and keeps the rows adding up", () => {
+    const base = { materialsSubtotal: 1000, taxPct: 8, laborHours: 10, laborRate: 50, equipment: 100, dumpster: 50, permits: 25, misc: 25, overheadPct: 10, markupPct: 20 };
+    const r = calcBid({ ...base, roundTo: 10 });
+    expect(r.bid).toBe(2350); // 2349.60 → 2350
+    expect(r.jobCost + r.overhead + r.profit).toBeCloseTo(r.bid, 6);
+    expect(calcBid({ ...base, roundTo: 100 }).bid).toBe(2400);
+    expect(calcBid({ ...base, roundTo: 0 }).bid).toBe(2349.6);
+    expect(calcBid({ ...base, materialsSubtotal: 0, laborHours: 0, equipment: 0, dumpster: 0, permits: 0, misc: 0, roundTo: 10 }).bid).toBe(0);
+  });
   it("follows job cost → overhead → profit → bid", () => {
     const r = calcBid({ materialsSubtotal: 1000, taxPct: 8, laborHours: 10, laborRate: 50, equipment: 100, dumpster: 50, permits: 25, misc: 25, overheadPct: 10, markupPct: 20 });
     expect(r.materialsWithTax).toBeCloseTo(1080, 6);

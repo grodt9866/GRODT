@@ -138,7 +138,10 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "rakes", label: "Rakes (flat)", unit: "ft" },
       { type: "number", key: "ridges", label: "Ridges", unit: "ft" },
       { type: "number", key: "hips", label: "Hips (flat)", unit: "ft" },
+      { type: "number", key: "valleys", label: "Valleys (flat)", unit: "ft" },
       waste,
+      { type: "toggle", key: "iceWater", label: "Add ice & water shield?" },
+      { type: "toggle", key: "nails", label: "Add roofing nails?" },
     ],
     describe: (i) => {
       const d = i as unknown as RoofingInput;

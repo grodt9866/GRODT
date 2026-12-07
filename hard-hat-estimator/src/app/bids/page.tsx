@@ -45,7 +45,7 @@ export default function BidsPage() {
         </section>
 
         <Card flush>
-          <div className="px-4 pt-4"><Label>Get bids on your job</Label></div>
+          <div className="px-4 pt-4"><Label right={<Pill>Homeowners &amp; GCs</Pill>}>Get bids on your job</Label></div>
           <p className="-mt-1 px-4 pb-3 text-sm text-mute">Open a job, then tap <span className="font-semibold text-fg">Send bid request</span>. Text listed pros in one tap, or send it to anyone with a scope PDF.</p>
           {loaded && recent.length > 0 ? (
             <ul className="divide-y divide-line border-t border-line">
@@ -73,7 +73,7 @@ export default function BidsPage() {
         </Card>
 
         <Card flush>
-          <div className="px-4 pt-4"><Label>Public work to bid on</Label></div>
+          <div className="px-4 pt-4"><Label right={<Pill>Contractors</Pill>}>Public work to bid on</Label></div>
           <div className="px-4 pb-4">
             <SelectField label="Your state" value={state} onChange={setState}
               options={[{ value: "", label: "Choose your state" }, ...STATE_BOARDS.map((s) => ({ value: s.code, label: s.name }))]} />

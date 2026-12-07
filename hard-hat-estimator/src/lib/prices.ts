@@ -29,6 +29,8 @@ export const PRICE_ITEMS: PriceItem[] = [
   { key: "roof_ridge_bundle", group: "Roofing", name: "Ridge cap", unit: "bundle", example: 65 },
   { key: "roof_underlayment_roll", group: "Roofing", name: "Underlayment", unit: "roll", example: 95 },
   { key: "roof_drip_edge_piece", group: "Roofing", name: "Drip edge 10 ft", unit: "piece", example: 9 },
+  { key: "roof_ice_water_roll", group: "Roofing", name: "Ice & water shield", unit: "roll", example: 120 },
+  { key: "roof_nails_lb", group: "Roofing", name: "Roofing nails", unit: "lb", example: 3 },
 ];
 
 export const EXAMPLE_PRICES: PriceBook = Object.fromEntries(PRICE_ITEMS.map((p) => [p.key, p.example]));

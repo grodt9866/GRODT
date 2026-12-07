@@ -15,6 +15,8 @@ export interface BidInput {
   laborMode?: "hourly" | "unit";
   laborQty?: number;
   laborUnitRate?: number;
+  /** Round the bid UP to this many dollars (1, 10, 100…); the extra goes to profit. 0 or unset = to the cent. */
+  roundTo?: number;
   /** Subcontractors, allowances and other custom lines, summed. */
   subs?: number;
 }
@@ -52,8 +54,14 @@ export function calcBid(i: BidInput): BidResult {
   const subs = cents(n(i.subs));
   const jobCost = cents(materialsWithTax + labor + other + subs);
   const overhead = cents(jobCost * (n(i.overheadPct) / 100));
-  const profit = cents((jobCost + overhead) * (n(i.markupPct) / 100));
-  const bid = cents(jobCost + overhead + profit);
+  let profit = cents((jobCost + overhead) * (n(i.markupPct) / 100));
+  let bid = cents(jobCost + overhead + profit);
+  const step = n(i.roundTo);
+  if (step > 0 && bid > 0) {
+    const rounded = Math.ceil(Math.round(bid * 100) / (step * 100)) * step;
+    profit = cents(profit + rounded - bid);
+    bid = cents(rounded);
+  }
   const margin = bid > 0 ? profit / bid : 0;
   return { materials, tax, materialsWithTax, labor, other, subs, jobCost, overhead, profit, bid, margin };
 }

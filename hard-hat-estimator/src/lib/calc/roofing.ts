@@ -24,10 +24,15 @@ export interface RoofingInput {
   ridges: number;
   hips: number;
   wastePct: number;
+  /** Valley length (flat), ft. Optional. */
+  valleys?: number;
+  /** Optional lines, off unless asked for. */
+  iceWater?: boolean;
+  nails?: boolean;
 }
 
 export const ROOFING_DEFAULT_INPUT: RoofingInput = {
-  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10,
+  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false,
 };
 
 export const ROOFING_RULES: RuleDef[] = [
@@ -37,6 +42,9 @@ export const ROOFING_RULES: RuleDef[] = [
   { key: "squaresPerRoll", label: "Underlayment per roll", unit: "squares", value: 10, source: "Typical synthetic underlayment roll — check your label" },
   { key: "dripEdgePieceFt", label: "Drip edge piece length", unit: "ft", value: 10, source: "Standard 10 ft piece" },
   { key: "dripEdgeOverlap", label: "Drip edge overlap/waste factor", unit: "×", value: 1.1, source: "Allows for laps and cuts" },
+  { key: "iceWaterWidthFt", label: "Ice & water shield width (eaves and valleys)", unit: "ft", value: 3, source: "One roll width; cold-climate codes often want 24 in past the wall, so check yours (only used when switched on)" },
+  { key: "iceWaterSqFtPerRoll", label: "Ice & water shield per roll", unit: "sq ft", value: 200, source: "Typical 3 ft × 66.7 ft roll — check your label (only used when switched on)" },
+  { key: "nailsLbPerSquare", label: "Roofing nails per square", unit: "lb", value: 2.5, source: "About 4 nails per shingle, 1¼ in; more in high-wind zones — check your wrapper (only used when switched on)" },
 ];
 
 export interface RoofingResult extends CalcResult {
@@ -52,6 +60,8 @@ export interface RoofingResult extends CalcResult {
   ridgeBundles: number;
   underlaymentRolls: number;
   dripEdgePieces: number;
+  iceWaterRolls: number;
+  nailsLb: number;
 }
 
 export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROOFING_RULES)): RoofingResult {
@@ -72,10 +82,14 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
   const underlaymentLayers = lowSlope ? 2 : 1;
   const underlaymentRolls = n(rules.squaresPerRoll) ? ceilUp((squaresWithWaste * underlaymentLayers) / rules.squaresPerRoll) : 0;
   const dripEdgePieces = n(rules.dripEdgePieceFt) ? ceilUp((starterLength * n(rules.dripEdgeOverlap)) / rules.dripEdgePieceFt) : 0;
+  const valleyLength = n(input.valleys) * hipFactor;
+  const iceWaterArea = (n(input.eaves) + valleyLength) * n(rules.iceWaterWidthFt ?? 3);
+  const iceWaterRolls = input.iceWater && n(rules.iceWaterSqFtPerRoll ?? 200) ? ceilUp(iceWaterArea / (rules.iceWaterSqFtPerRoll ?? 200)) : 0;
+  const nailsLb = input.nails ? ceilUp(squaresWithWaste * n(rules.nailsLbPerSquare ?? 2.5)) : 0;
 
   return {
     pitchFactor, hipFactor, roofArea, squares, squaresWithWaste, bundles, starterLength, starterBundles,
-    ridgeLength, ridgeBundles, underlaymentRolls, dripEdgePieces,
+    ridgeLength, ridgeBundles, underlaymentRolls, dripEdgePieces, iceWaterRolls, nailsLb,
     stats: [
       { label: `Pitch factor (${pitch}/12)`, value: `${pitchFactor}` },
       { label: "Roof area", value: `${fmt(roofArea)} sq ft` },
@@ -83,6 +97,7 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
       { label: "Squares with waste", value: `${fmt(squaresWithWaste, 2)}` },
       { label: "Starter / drip edge length", value: `${fmt(starterLength, 1)} ft` },
       { label: "Ridge + hip length", value: `${fmt(ridgeLength, 1)} ft` },
+      ...(valleyLength > 0 ? [{ label: "Valley length", value: `${fmt(valleyLength, 1)} ft` }] : []),
     ],
     lines: [
       { priceKey: "roof_shingle_bundle", name: "Shingle bundles", qty: bundles, unit: "bundle" },
@@ -93,6 +108,8 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
         ...(lowSlope ? { note: "Low slope: two layers (half-lapped). Shingles aren't allowed under 2/12." } : {}),
       },
       { priceKey: "roof_drip_edge_piece", name: "Drip edge (10 ft pieces)", qty: dripEdgePieces, unit: "piece" },
+      ...(input.iceWater ? [{ priceKey: "roof_ice_water_roll", name: "Ice & water shield (eaves + valleys)", qty: iceWaterRolls, unit: "roll" }] : []),
+      ...(input.nails ? [{ priceKey: "roof_nails_lb", name: "Roofing nails", qty: nailsLb, unit: "lb" }] : []),
     ],
   };
 }

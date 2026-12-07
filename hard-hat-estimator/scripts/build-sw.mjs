@@ -38,8 +38,13 @@ self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE)
       .then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => {}))))
-      .then(() => self.skipWaiting())
   );
+});
+
+// An update waits until the page says "reload now" (the app shows an "Update ready" button),
+// so old pages never mix with new files.
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {

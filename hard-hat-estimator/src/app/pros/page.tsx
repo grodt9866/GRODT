@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BRAND, DIRECTORY } from "@/lib/brand";
 import { TRADES, contactLinks, findPros, type Mode, type Pro } from "@/lib/directory";
@@ -107,6 +108,7 @@ export default function ProsPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-hat/15 text-hat-ink"><Users className="h-6 w-6" /></div>
                 <p className="mt-3 font-semibold">No {trade ? trade.toLowerCase() + " " : ""}pros listed {where ? "near " + where : "yet"}.</p>
                 <p className="mt-1 text-sm text-mute">Be the first in your area — listing is free. Know a good one? Send them this app.</p>
+                <p className="mt-3 text-sm text-mute">Need someone now? <Link href="/bids" className="font-semibold text-hat-ink underline underline-offset-2">Send a job out for bids</Link> to any contractor, and check their license on your state&apos;s lookup from there.</p>
               </div>
             )}
             {near.length > 0 && (

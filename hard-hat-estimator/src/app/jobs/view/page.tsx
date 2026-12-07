@@ -8,12 +8,12 @@ import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
 import { depositSplit, priceLines, markupToMargin } from "@/lib/calc";
 import { clientSplit, defaultScope, jobTotals } from "@/lib/quote";
-import { downloadBlob, makeQuotePdf, quoteFileName, shareQuote } from "@/lib/pdf";
+import { downloadBlob, makeQuotePdf, quoteFileName, quoteNumber, shareQuote } from "@/lib/pdf";
 import { SPECS } from "@/calculators/specs";
 import {
-  BottomBar, Button, Card, Section, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented, TextField, Toggle, TopBar, money, useToast,
+  BottomBar, Button, Card, Section, Disclaimer, ExampleBanner, Footer, IconButton, Label, Modal, NumberField, Page, Pill, Segmented, TextField, Toggle, TopBar, money, useToast,
 } from "@/components/ui";
-import { CALC_ICONS, Close, Download, Info, Plus, Share, Trash } from "@/components/icons";
+import { CALC_ICONS, Close, Download, Eye, Info, Plus, Share, Trash } from "@/components/icons";
 import ProGate from "@/components/ProGate";
 import { pluralUnit } from "@/lib/units";
 import { ToolsCard } from "@/components/brand";
@@ -62,6 +62,7 @@ function JobDetail({ job }: { job: Job }) {
   const { can } = usePlan();
   const [biz] = useBusiness();
   const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState(false);
   const [toast, showToast] = useToast();
 
   const update = (patch: Partial<Job>) => jobsRepo.save({ ...job, ...patch });
@@ -137,7 +138,19 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         </Section>
 
-        <Card flush>
+        <nav aria-label="Jump to" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          {([["materials", "Materials"], ["bid", "Bid"], ["quote", "Quote"], ["bids", "Get bids"]] as const).map(([id, label]) => (
+            <a key={id} href={`#${id}`} onClick={(e) => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              e.preventDefault();
+              if (el instanceof HTMLDetailsElement) el.open = true;
+              el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+            }} className="flex h-10 shrink-0 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-mute active:border-hat/60">{label}</a>
+          ))}
+        </nav>
+
+        <Card flush id="materials">
           <div className="px-4 pt-4"><Label right={<span className="tnum text-sm font-semibold">{money(materialsSubtotal)}</span>}>Materials</Label></div>
           {job.items.length === 0 && <p className="px-4 pb-3 text-sm text-mute">Nothing added yet. Pick a calculator below, then tap “Save to job”.</p>}
           <ul className="divide-y divide-line border-t border-line">
@@ -197,7 +210,7 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         </Card>
 
-        <Section title="Bid builder" summary={money(bid.bid)} defaultOpen>
+        <Section id="bid" title="Bid builder" summary={money(bid.bid)} defaultOpen>
           <div className="flex flex-col gap-5">
             <Group title="Materials">
               <div className="col-span-2">{bidField("taxPct", "Sales tax", "%")}</div>
@@ -256,6 +269,10 @@ function JobDetail({ job }: { job: Job }) {
             <Group title="Overhead & profit">
               {bidField("overheadPct", "Overhead", "%")}
               {bidField("markupPct", "Markup", "%")}
+              <div className="col-span-2">
+                <Segmented label="Round the bid up to" value={bidSettings.roundTo ?? 0} onChange={(v: number) => update({ bid: { ...bidSettings, roundTo: v } })}
+                  options={[{ value: 0, label: "Cents" }, { value: 1, label: "$1" }, { value: 10, label: "$10" }, { value: 100, label: "$100" }]} />
+              </div>
             </Group>
             <Group title="Payment terms">
               <div className="col-span-2">{bidField("depositPct", "Deposit due on acceptance", "%")}</div>
@@ -270,7 +287,7 @@ function JobDetail({ job }: { job: Job }) {
             {bid.subs > 0 && row("Subcontractors & allowances", money(bid.subs))}
             {row("Job cost", money(bid.jobCost), { strong: true })}
             {row(`Overhead · ${bidSettings.overheadPct || 0}%`, money(bid.overhead))}
-            {row(`Profit · ${bidSettings.markupPct || 0}% markup`, money(bid.profit))}
+            {row(`Profit · ${bidSettings.markupPct || 0}% markup${bidSettings.roundTo ? " + rounding" : ""}`, money(bid.profit))}
             <div className="flex items-center justify-between py-3">
               <span className="font-semibold">Bid price</span>
               <span className="display tnum text-[28px] leading-none text-hat-ink">{money(bid.bid)}</span>
@@ -291,7 +308,7 @@ function JobDetail({ job }: { job: Job }) {
           </p>
         </Section>
 
-        <Section title="Client quote" summary="PDF">
+        <Section id="quote" title="Client quote" summary="PDF">
           {!can("pdfQuotes") ? <ProGate feature="PDF quotes" /> : (
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
@@ -299,7 +316,8 @@ function JobDetail({ job }: { job: Job }) {
               {bidSettings.showBreakdown && <p className="-mt-1 text-xs leading-relaxed text-subtle">Overhead and profit are spread across both parts, so the client&apos;s materials figure is higher than your supplier cost.</p>}
               <p className="text-xs leading-relaxed text-subtle">The quote shows your business details, scope, materials and total — never your costs or markup.
                 {!biz.name && <> Add your business name and logo under <Link href="/jobs" className="text-hat-ink">My Jobs → Business profile</Link>.</>}</p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-2">
+                <Button variant="secondary" size="md" onClick={() => setPreview(true)}><Eye className="h-5 w-5" />Preview</Button>
                 <Button variant="secondary" size="md" onClick={onDownload} disabled={busy}><Download className="h-5 w-5" />PDF</Button>
                 <Button variant="secondary" size="md" onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Share</Button>
               </div>
@@ -316,6 +334,40 @@ function JobDetail({ job }: { job: Job }) {
         </Button>
         <Footer />
       </Page>
+      <Modal open={preview} onClose={() => setPreview(false)} title="What your client sees">
+        <div className="rounded-xl border border-line bg-ink p-4 text-sm">
+          <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
+            <div className="min-w-0">
+              <div className="font-semibold">{biz.name || "Your business name"}</div>
+              <div className="text-xs text-subtle">{[biz.phone, biz.email, biz.license && `Lic. ${biz.license}`].filter(Boolean).join(" · ") || "Add your details under My Jobs → Business profile"}</div>
+            </div>
+            <div className="shrink-0 text-right text-xs text-subtle">QUOTE<br />{quoteNumber(job)}</div>
+          </div>
+          <div className="py-3 text-xs text-mute">For <span className="font-semibold text-fg">{job.client || "Client name"}</span>{job.address && <> · {job.address}</>}</div>
+          <div className="whitespace-pre-line text-[13px]">{scope || "Add a scope of work."}</div>
+          {materials.length > 0 && (
+            <ul className="mt-3 space-y-0.5 border-t border-line pt-3 text-[13px] text-mute">
+              {materials.map((m) => <li key={m.name}><span className="tnum font-semibold text-fg">{m.qty}</span> {pluralUnit(m.unit, m.qty)} · {m.name}</li>)}
+            </ul>
+          )}
+          <div className="mt-3 space-y-1 border-t border-line pt-3">
+            {bidSettings.showBreakdown && (() => { const sp = clientSplit(bid); return <>
+              <div className="flex justify-between text-mute"><span>Materials</span><span className="tnum">{money(sp.materials)}</span></div>
+              <div className="flex justify-between text-mute"><span>Labor &amp; everything else</span><span className="tnum">{money(sp.rest)}</span></div>
+            </>; })()}
+            <div className="flex items-center justify-between"><span className="font-semibold">Total</span><span className="display tnum text-2xl">{money(bid.bid)}</span></div>
+            {bidSettings.depositPct > 0 && <>
+              <div className="flex justify-between text-mute"><span>Deposit due on acceptance ({bidSettings.depositPct}%)</span><span className="tnum">{money(deposit)}</span></div>
+              <div className="flex justify-between text-mute"><span>Balance on completion</span><span className="tnum">{money(balance)}</span></div>
+            </>}
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-subtle">Your costs, overhead and markup are never on the quote.</p>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <Button variant="secondary" size="md" onClick={() => { setPreview(false); onDownload(); }} disabled={busy}><Download className="h-5 w-5" />PDF</Button>
+          <Button size="md" onClick={() => { setPreview(false); onShare(); }} disabled={busy}><Share className="h-5 w-5" />Send</Button>
+        </div>
+      </Modal>
       <BottomBar label="Bid price" value={money(bid.bid)}>
         {can("pdfQuotes") && <Button onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Send quote</Button>}
       </BottomBar>
