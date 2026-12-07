@@ -15,6 +15,7 @@ import {
 } from "@/components/ui";
 import { CALC_ICONS, Close, Download, Info, Plus, Share, Trash } from "@/components/icons";
 import ProGate from "@/components/ProGate";
+import GetBids from "@/components/GetBids";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -207,6 +208,8 @@ function JobDetail({ job }: { job: Job }) {
             </div>
           )}
         </Card>
+
+        <GetBids job={job} scope={scope} materials={materials} business={biz} yourEstimate={bid.jobCost} onToast={showToast} />
 
         <Disclaimer />
         <Button variant="danger" size="md" onClick={() => { if (confirm(`Delete “${job.name}”? This can't be undone.`)) { jobsRepo.remove(job.id); router.push("/jobs"); } }}>

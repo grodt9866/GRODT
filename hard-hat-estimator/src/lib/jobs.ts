@@ -2,6 +2,7 @@
 import type { MaterialLine, Stat } from "./calc/types";
 import type { BidInput } from "./calc/bid";
 import { readJSON, useStored, writeJSON } from "./storage";
+import type { BidRequest, ReceivedBid } from "./bids";
 
 export type CalculatorId = "drywall" | "paint" | "concrete" | "framing" | "roofing";
 
@@ -34,6 +35,9 @@ export interface Job {
   updatedAt: string;
   items: JobItem[];
   bid: BidSettings;
+  /** Asking other contractors to bid on (part of) this job. */
+  bidRequest?: BidRequest;
+  bidsIn?: ReceivedBid[];
 }
 
 export const DEFAULT_BID: BidSettings = {

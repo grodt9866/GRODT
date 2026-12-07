@@ -1,28 +1,11 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { BRAND, DIRECTORY } from "@/lib/brand";
-import { TRADES, contactLinks, findPros, parseCSV, rowsToPros, type Mode, type Pro } from "@/lib/directory";
+import { TRADES, contactLinks, findPros, type Mode, type Pro } from "@/lib/directory";
 import { useStored } from "@/lib/storage";
+import { useDirectory } from "@/lib/useDirectory";
 import { Button, Disclaimer, Footer, Page, Pill, Segmented, TabBar, TopBar } from "@/components/ui";
 import { Globe, Info, Mail, Message, Phone, Pin, Plus, Users } from "@/components/icons";
-
-type Cache = { at: string; csv: string };
-
-function useDirectory() {
-  const [cache, setCache, loaded] = useStored<Cache | null>("directory-cache", null);
-  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "offline">("idle");
-  useEffect(() => {
-    if (!DIRECTORY.csvUrl || !loaded) return;
-    setStatus("loading");
-    fetch(DIRECTORY.csvUrl, { cache: "no-store" })
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
-      .then((csv) => { setCache({ at: new Date().toISOString(), csv }); setStatus("ok"); })
-      .catch(() => setStatus("offline"));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loaded]);
-  const pros = useMemo(() => (cache ? rowsToPros(parseCSV(cache.csv)) : []), [cache]);
-  return { pros, status, cachedAt: cache?.at, loaded };
-}
 
 function GetListed({ compact = false }: { compact?: boolean }) {
   const href = DIRECTORY.applyUrl || BRAND.socials.instagramDm;

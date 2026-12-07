@@ -21,15 +21,15 @@ export function quoteNumber(job: Job) {
   return `Q-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}-${job.id.replace(/-/g, "").slice(0, 4).toUpperCase()}`;
 }
 
-/** One-page client quote. jsPDF is loaded only when needed. */
-export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
-  const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ unit: "pt", format: "letter" });
-  const W = 612, M = 50, R = W - M, CW = W - 2 * M;
+type Doc = InstanceType<typeof import("jspdf").jsPDF>;
+
+/** Brand bar + logo + business details. Returns the y to continue from. */
+function drawHeader(doc: Doc, business: BusinessInfo): number {
+  const W = 612, M = 50, R = W - M;
   const grey = (v: number) => doc.setTextColor(v, v, v);
   const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
+  const q = { business };
   let y = 0;
-
   // Brand bar
   doc.setFillColor(245, 183, 0); doc.rect(0, 0, W, 6, "F");
   y = 44;
@@ -51,7 +51,19 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   font("normal", 9); grey(90);
   [q.business.phone, q.business.email, q.business.license && `Lic. # ${q.business.license}`].filter(Boolean)
     .forEach((c, i) => doc.text(String(c), R, y + 27 + i * 12, { align: "right" }));
-  y += 100;
+  return y + 100;
+}
+
+/** One-page client quote. jsPDF is loaded only when needed. */
+export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
+  const W = 612, M = 50, R = W - M, CW = W - 2 * M;
+  const grey = (v: number) => doc.setTextColor(v, v, v);
+  const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
+  let y = 0;
+
+  y = drawHeader(doc, q.business);
 
   // Title + meta
   grey(15); font("bold", 28); doc.text("Quote", M, y);
@@ -165,4 +177,110 @@ export function downloadBlob(blob: Blob, name: string) {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+export interface BidPackage {
+  job: Job;
+  business: BusinessInfo;
+  trade: string;
+  area: string;
+  due: string;
+  scope: string;
+  notes: string;
+  materials: QuoteMaterial[];
+}
+
+export function rfbNumber(job: Job) {
+  return quoteNumber(job).replace(/^Q-/, "RFB-");
+}
+
+/** One-page Request for Bid: scope and quantities, never prices. */
+export async function makeBidRequestPdf(b: BidPackage): Promise<Blob> {
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
+  const W = 612, M = 50, R = W - M, CW = W - 2 * M;
+  const grey = (v: number) => doc.setTextColor(v, v, v);
+  const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
+  let y = drawHeader(doc, b.business);
+
+  grey(15); font("bold", 26); doc.text("Request for Bid", M, y);
+  const meta: [string, string][] = [["RFB #", rfbNumber(b.job)], ["Date", new Date().toLocaleDateString("en-US")], ["Bids due", b.due ? new Date(b.due + "T12:00").toLocaleDateString("en-US") : "ASAP"]];
+  meta.forEach(([k, v], i) => {
+    font("normal", 9); grey(120); doc.text(k, R - 90, y - 22 + i * 13, { align: "right" });
+    grey(20); doc.text(v, R, y - 22 + i * 13, { align: "right" });
+  });
+  y += 14; doc.setDrawColor(225); doc.setLineWidth(0.75); doc.line(M, y, R, y); y += 22;
+
+  const col2 = M + CW / 2;
+  font("bold", 8); grey(130); doc.text("PROJECT", M, y); doc.text("TRADE / LOCATION", col2, y);
+  font("normal", 10.5); grey(20);
+  const proj: string[] = doc.splitTextToSize(b.job.name, CW / 2 - 12);
+  proj.forEach((t, i) => doc.text(t, M, y + 15 + i * 13));
+  const where = [b.trade || "General", b.area || "Location on request"];
+  where.forEach((t, i) => doc.text(t, col2, y + 15 + i * 13));
+  y += 22 + Math.max(proj.length, where.length) * 13 + 8;
+
+  font("bold", 8); grey(130); doc.text("SCOPE OF WORK", M, y); y += 14;
+  font("normal", 10); grey(30);
+  const scope: string[] = doc.splitTextToSize(b.scope || "See quantities below.", CW).slice(0, 10);
+  scope.forEach((t) => { doc.text(t, M, y); y += 13.5; });
+  if (b.notes.trim()) {
+    y += 6; font("bold", 8); grey(130); doc.text("NOTES", M, y); y += 14; font("normal", 10); grey(30);
+    (doc.splitTextToSize(b.notes.trim(), CW) as string[]).slice(0, 5).forEach((t) => { doc.text(t, M, y); y += 13.5; });
+  }
+  y += 12;
+
+  if (b.materials.length) {
+    font("bold", 8); grey(130); doc.text("ESTIMATED QUANTITIES (VERIFY ON SITE)", M, y); y += 8;
+    doc.setFillColor(244, 244, 244); doc.rect(M, y, CW, 18, "F");
+    font("bold", 8.5); grey(80);
+    doc.text("Item", M + 8, y + 12); doc.text("Qty", R - 90, y + 12, { align: "right" }); doc.text("Unit", R - 8, y + 12, { align: "right" });
+    y += 18; font("normal", 9.5); grey(25); doc.setDrawColor(232);
+    const max = 12;
+    b.materials.slice(0, max).forEach((m) => {
+      doc.text(m.name, M + 8, y + 13); doc.text(String(m.qty), R - 90, y + 13, { align: "right" });
+      doc.text(m.qty === 1 ? m.unit : `${m.unit}s`, R - 8, y + 13, { align: "right" });
+      y += 18; doc.line(M, y, R, y);
+    });
+    if (b.materials.length > max) { grey(120); doc.text(`+ ${b.materials.length - max} more`, M + 8, y + 13); y += 18; }
+    y += 18;
+  }
+
+  // What to include
+  y = Math.max(y, 520);
+  doc.setFillColor(12, 12, 12); doc.roundedRect(M, y, CW, 96, 6, 6, "F");
+  font("bold", 10); doc.setTextColor(245, 183, 0); doc.text("PLEASE INCLUDE WITH YOUR BID", M + 18, y + 24);
+  font("normal", 9.5); doc.setTextColor(235, 235, 235);
+  ["Total price (labor + materials, or labor only if stated)", "Earliest start date and number of working days", "Contractor license # and proof of liability insurance", "What is excluded"]
+    .forEach((t, i) => doc.text(`•  ${t}`, M + 18, y + 44 + i * 13));
+  y += 120;
+
+  font("normal", 9.5); grey(40);
+  const reply = [b.business.name, b.business.phone, b.business.email].filter(Boolean).join("  ·  ");
+  if (reply) { doc.text(`Send bids to: ${reply}`, M, y); y += 16; }
+  font("normal", 8.5); grey(110);
+  doc.text(doc.splitTextToSize("Quantities are estimates for bidding only. Bidders should verify measurements and conditions on site. This request is not a contract or a promise to award work.", CW), M, y);
+
+  font("normal", 7.5); grey(150);
+  doc.text("Prepared with Hard Hat Estimator · Hard Hat Facts · @hardhat9956", W / 2, 764, { align: "center" });
+  return doc.output("blob");
+}
+
+export function bidRequestFileName(job: Job) {
+  return `Request for Bid ${rfbNumber(job)} - ${job.name.replace(/[^\w\- ]+/g, "").trim() || "Job"}.pdf`;
+}
+
+/** Share any PDF (plus text) through the phone's share sheet, else download it. */
+export async function sharePdf(blob: Blob, name: string, title: string, text: string): Promise<"shared" | "downloaded" | "cancelled"> {
+  const file = new File([blob], name, { type: "application/pdf" });
+  try {
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title, text });
+      return "shared";
+    }
+  } catch (e) {
+    if ((e as Error).name === "AbortError") return "cancelled";
+  }
+  downloadBlob(blob, name);
+  return "downloaded";
 }

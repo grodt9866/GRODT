@@ -1,0 +1,219 @@
+"use client";
+import { useMemo, useState } from "react";
+import { BASE_PATH, BRAND, DIRECTORY } from "@/lib/brand";
+import {
+  areaFromAddress, bidRequestSubject, bidRequestText, compareBids, EMPTY_REQUEST, mailHref, mapsSearchUrl, smsHref, stateFromArea, telHref,
+  type BidRequest, type ReceivedBid,
+} from "@/lib/bids";
+import { boardFor } from "@/lib/stateBoards";
+import { CALC_TRADE, TRADES, findPros } from "@/lib/directory";
+import { useDirectory } from "@/lib/useDirectory";
+import { readJSON } from "@/lib/storage";
+import { jobsRepo, newId, type Job } from "@/lib/jobs";
+import type { BusinessInfo } from "@/lib/business";
+import type { QuoteMaterial } from "@/lib/quote";
+import { bidRequestFileName, downloadBlob, makeBidRequestPdf, sharePdf } from "@/lib/pdf";
+import { Button, Card, Label, Modal, NumberField, Pill, SelectField, TextField, Toggle, money } from "./ui";
+import { Check, Copy, Download, External, Mail, Message, Phone, Pin, Plus, Search, Share, Shield, Trash } from "./icons";
+
+const sub = "mb-2 mt-5 text-[13px] font-semibold text-fg first:mt-0";
+const chip = "inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-2 px-3 text-sm font-semibold active:bg-line";
+
+function appUrl() {
+  if (BRAND.siteUrl) return BRAND.siteUrl + "/";
+  return typeof window === "undefined" ? "" : `${window.location.origin}${BASE_PATH}/`;
+}
+
+export default function GetBids({ job, scope, materials, business, yourEstimate, onToast }: {
+  job: Job; scope: string; materials: QuoteMaterial[]; business: BusinessInfo; yourEstimate: number; onToast: (m: string) => void;
+}) {
+  const defaults: BidRequest = {
+    ...EMPTY_REQUEST,
+    trade: CALC_TRADE[job.items[0]?.calculator ?? ""] ?? "",
+    area: areaFromAddress(job.address) || readJSON<string>("pros-where", ""),
+  };
+  const req: BidRequest = { ...defaults, ...job.bidRequest };
+  const save = (patch: Partial<BidRequest>) => jobsRepo.save({ ...job, bidRequest: { ...req, ...patch } });
+  const bids = useMemo(() => job.bidsIn ?? [], [job.bidsIn]);
+  const saveBids = (next: ReceivedBid[]) => jobsRepo.save({ ...job, bidsIn: next });
+
+  const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState<ReceivedBid | null>(null);
+  const { pros } = useDirectory();
+
+  const text = bidRequestText(req, {
+    jobName: job.name, scope, materials, business, appUrl: appUrl(), applyUrl: DIRECTORY.applyUrl,
+  });
+  const subject = bidRequestSubject(req, job.name);
+  const listed = findPros(pros, { trade: req.trade, where: req.area }).near.slice(0, 8);
+  const board = boardFor(stateFromArea(req.area));
+  const cmp = compareBids(bids, yourEstimate);
+
+  const pdf = () => makeBidRequestPdf({ job, business, trade: req.trade, area: req.area, due: req.due, scope, notes: req.notes, materials: req.includeQuantities ? materials : [] });
+  const onShare = async () => {
+    setBusy(true);
+    try {
+      const r = await sharePdf(await pdf(), bidRequestFileName(job), subject, text);
+      if (r === "downloaded") onToast("PDF downloaded");
+    } finally { setBusy(false); }
+  };
+  const onCopy = async () => {
+    try { await navigator.clipboard.writeText(text); onToast("Bid request copied"); } catch { onToast("Couldn't copy"); }
+  };
+  const markSent = (id: string) => { if (!req.sentTo.includes(id)) save({ sentTo: [...req.sentTo, id] }); };
+
+  return (
+    <Card>
+      <div id="bids" className="scroll-mt-20" />
+      <Label right={bids.length ? <Pill tone="hat">{bids.length} {bids.length === 1 ? "bid" : "bids"}</Pill> : undefined}>Get bids</Label>
+      <p className="-mt-1 mb-4 text-sm text-mute">Sub out part of this job or get competing prices. Bidders see the scope and quantities — never your prices.</p>
+
+      <div className="flex flex-col gap-3">
+        <SelectField label="Trade" value={req.trade} onChange={(v) => save({ trade: v })}
+          options={[{ value: "", label: "Any trade" }, ...TRADES.map((t) => ({ value: t, label: t }))]} />
+        <div className="grid grid-cols-2 gap-3">
+          <TextField label="Area shown" value={req.area} onChange={(v) => save({ area: v })} placeholder="City, ST or ZIP" />
+          <TextField label="Bids due" type="date" value={req.due} onChange={(v) => save({ due: v })} />
+        </div>
+        <TextField label="Notes for bidders (optional)" multiline value={req.notes} onChange={(v) => save({ notes: v })}
+          placeholder="Access, schedule, labor only or labor + materials…" />
+        <Toggle label="Include quantities" value={req.includeQuantities} onChange={(v) => save({ includeQuantities: v })} />
+      </div>
+
+      <h3 className={sub + " mt-5"}>Send to anyone</h3>
+      <div className="grid grid-cols-3 gap-2">
+        <Button size="md" onClick={onShare} disabled={busy} className="col-span-3"><Share className="h-5 w-5" />Send bid request</Button>
+        <button className={chip} onClick={onCopy}><Copy className="h-4 w-4" />Copy</button>
+        <button className={chip} disabled={busy} onClick={async () => { setBusy(true); try { downloadBlob(await pdf(), bidRequestFileName(job)); } finally { setBusy(false); } }}>
+          <Download className="h-4 w-4" />PDF</button>
+        <details className="contents">
+          <summary className={chip + " cursor-pointer list-none"}>Preview</summary>
+          <pre className="col-span-3 mt-1 whitespace-pre-wrap rounded-xl border border-line bg-ink p-3 font-[inherit] text-[13px] leading-relaxed text-mute">{text}</pre>
+        </details>
+      </div>
+
+      <h3 className={sub}>Listed pros {req.area ? `near ${req.area}` : ""}</h3>
+      {listed.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-line p-3 text-sm text-mute">
+          No {req.trade ? req.trade.toLowerCase() + " " : ""}pros listed {req.area ? "near " + req.area : "yet"}. Send the request to anyone above — it includes a link for them to get listed.
+        </p>
+      ) : (
+        <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+          {listed.map((p) => {
+            const sent = req.sentTo.includes(p.id);
+            return (
+              <li key={p.id} className="flex items-center gap-2 px-3 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 truncate text-sm font-semibold">{p.business}{sent && <Check className="h-4 w-4 shrink-0 text-emerald-500" aria-label="Sent" />}</div>
+                  <div className="truncate text-xs text-subtle">{[p.city, p.state].filter(Boolean).join(", ")}{p.license ? ` · Lic. ${p.license}` : ""}</div>
+                </div>
+                {p.phone && <a className={chip} href={smsHref(p.phone, text)} onClick={() => markSent(p.id)} aria-label={`Text ${p.business}`}><Message className="h-4 w-4" /></a>}
+                {/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email) && <a className={chip} href={mailHref(p.email, subject, text)} onClick={() => markSent(p.id)} aria-label={`Email ${p.business}`}><Mail className="h-4 w-4" /></a>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <h3 className={sub}>Find more contractors</h3>
+      <div className="flex flex-col gap-2">
+        <a className={chip + " justify-start"} href={mapsSearchUrl(req.trade, req.area)} target="_blank" rel="noopener">
+          <Search className="h-4 w-4 text-hat-ink" /><span className="flex-1 text-left">{req.trade || "Contractors"} near {req.area || "you"} on Google Maps</span><External className="h-4 w-4 text-subtle" />
+        </a>
+        {board?.license && (
+          <a className={chip + " justify-start"} href={board.license} target="_blank" rel="noopener">
+            <Shield className="h-4 w-4 text-hat-ink" /><span className="flex-1 text-left">Check a license · {board.name}</span><External className="h-4 w-4 text-subtle" />
+          </a>
+        )}
+        {board?.licenseNote && <p className="px-1 text-xs leading-relaxed text-subtle">{board.licenseNote}</p>}
+      </div>
+
+      <h3 className={sub}>Bids received</h3>
+      {bids.length > 1 && (
+        <div className="mb-3 grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-ink text-center">
+          {([["Low", cmp.low], ["Average", cmp.avg], ["High", cmp.high]] as const).map(([k, v]) => (
+            <div key={k} className="py-2.5"><div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{k}</div><div className="tnum font-semibold">{money(v)}</div></div>
+          ))}
+        </div>
+      )}
+      {bids.length === 0 && <p className="mb-3 text-sm text-mute">When bids come back by text or email, log them here to compare price, timing and license side by side.</p>}
+      <ul className="flex flex-col gap-2">
+        {cmp.sorted.map((b) => {
+          const diff = cmp.vsEstimate[b.id];
+          const tel = telHref(b.phone);
+          return (
+            <li key={b.id} className={`rounded-xl border p-3 ${b.accepted ? "border-hat bg-hat/5" : "border-line"}`}>
+              <div className="flex items-start justify-between gap-3">
+                <button className="min-w-0 text-left" onClick={() => setEditing(b)}>
+                  <div className="truncate font-semibold">{b.from || "Unnamed bidder"}</div>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
+                    {b.accepted && <Pill tone="hat">Accepted</Pill>}
+                    {cmp.lowId === b.id && <Pill tone="good">Lowest</Pill>}
+                    {b.days > 0 && <Pill>{b.days} {b.days === 1 ? "day" : "days"}</Pill>}
+                    {b.start && <Pill>Starts {b.start}</Pill>}
+                    <Pill>{b.license ? `Lic. ${b.license}` : "No license given"}</Pill>
+                    <Pill>{b.insured ? "Insured" : "Insurance not shown"}</Pill>
+                  </div>
+                </button>
+                <div className="shrink-0 text-right">
+                  <div className="display tnum text-[22px] leading-none">{b.amount > 0 ? money(b.amount) : "—"}</div>
+                  {diff !== undefined && <div className={`mt-1 text-xs tnum ${diff > 0 ? "text-mute" : "text-emerald-500"}`}>{diff > 0 ? "+" : diff < 0 ? "−" : ""}{money(Math.abs(diff))} vs your cost</div>}
+                </div>
+              </div>
+              {b.notes && <p className="mt-2 text-[13px] text-mute">{b.notes}</p>}
+              <div className="mt-2.5 flex gap-2">
+                {tel && <a className={chip + " flex-1"} href={tel}><Phone className="h-4 w-4" />Call</a>}
+                {tel && <a className={chip + " flex-1"} href={smsHref(b.phone, "")}><Message className="h-4 w-4" />Text</a>}
+                <button className={chip + " flex-1"} onClick={() => saveBids(bids.map((x) => ({ ...x, accepted: x.id === b.id ? !b.accepted : false })))}>
+                  <Check className="h-4 w-4" />{b.accepted ? "Undo" : "Accept"}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <Button variant="secondary" size="md" className="mt-3 w-full"
+        onClick={() => setEditing({ id: newId(), from: "", phone: "", email: "", amount: 0, days: 0, start: "", license: "", insured: false, notes: "", at: new Date().toISOString() })}>
+        <Plus className="h-5 w-5" />Log a bid
+      </Button>
+      {yourEstimate > 0 && bids.length > 0 && <p className="mt-2 flex items-center gap-1.5 text-xs text-subtle"><Pin className="h-3.5 w-3.5" />Compared with your job cost of {money(yourEstimate)}.</p>}
+
+      {editing && (
+        <BidEditor bid={editing} isNew={!bids.some((b) => b.id === editing.id)} onClose={() => setEditing(null)}
+          onSave={(b) => { saveBids(bids.some((x) => x.id === b.id) ? bids.map((x) => (x.id === b.id ? b : x)) : [...bids, b]); setEditing(null); }}
+          onDelete={() => { saveBids(bids.filter((x) => x.id !== editing.id)); setEditing(null); }} />
+      )}
+    </Card>
+  );
+}
+
+function BidEditor({ bid, isNew, onClose, onSave, onDelete }: {
+  bid: ReceivedBid; isNew: boolean; onClose: () => void; onSave: (b: ReceivedBid) => void; onDelete: () => void;
+}) {
+  const [b, setB] = useState(bid);
+  const [amount, setAmount] = useState(bid.amount ? String(bid.amount) : "");
+  const [days, setDays] = useState(bid.days ? String(bid.days) : "");
+  const set = (patch: Partial<ReceivedBid>) => setB((x) => ({ ...x, ...patch }));
+  return (
+    <Modal open onClose={onClose} title={isNew ? "Log a bid" : "Edit bid"}>
+      <div className="flex flex-col gap-3">
+        <TextField label="From (business or name)" value={b.from} onChange={(v) => set({ from: v })} />
+        <NumberField label="Bid amount" prefix="$" value={amount} onChange={setAmount} />
+        <div className="grid grid-cols-2 gap-3">
+          <NumberField label="Working days" unit="days" value={days} onChange={setDays} />
+          <TextField label="Can start" value={b.start} onChange={(v) => set({ start: v })} placeholder="e.g. Jan 6" />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <TextField label="Phone" type="tel" value={b.phone} onChange={(v) => set({ phone: v })} />
+          <TextField label="License #" value={b.license} onChange={(v) => set({ license: v })} />
+        </div>
+        <Toggle label="Showed proof of insurance" value={b.insured} onChange={(v) => set({ insured: v })} />
+        <TextField label="Notes" multiline value={b.notes} onChange={(v) => set({ notes: v })} placeholder="What's included or excluded…" />
+        <Button onClick={() => onSave({ ...b, amount: parseFloat(amount) || 0, days: Math.max(0, Math.round(parseFloat(days) || 0)) })}>
+          <Check className="h-5 w-5" />Save bid
+        </Button>
+        {!isNew && <Button variant="danger" size="md" onClick={() => confirm("Delete this bid?") && onDelete()}><Trash className="h-4 w-4" />Delete bid</Button>}
+      </div>
+    </Modal>
+  );
+}
