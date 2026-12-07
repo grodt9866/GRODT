@@ -112,7 +112,9 @@ export const PRO = {
 
 export const DIRECTORY = {
   /** Google Sheet "Directory" tab → File → Share → Publish to web → CSV link. Empty = directory not open yet. */
-  csvUrl: process.env.NEXT_PUBLIC_DIRECTORY_CSV_URL || "",
+  csvUrl: process.env.NEXT_PUBLIC_DIRECTORY_CSV_URL ||
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRK-0Og2H2Wc-CD8FapSnsEgLTYTAr5hGmfnPIXOpkluiHtMWuy1RtClBfAYtSBcSle33MlkOwCwyeh/pub?gid=79645616&single=true&output=csv",
   /** The Google Form contractors fill in to get listed. Empty = "DM LIST ME on Instagram". */
-  applyUrl: process.env.NEXT_PUBLIC_DIRECTORY_APPLY_URL || "",
+  applyUrl: process.env.NEXT_PUBLIC_DIRECTORY_APPLY_URL ||
+    "https://docs.google.com/forms/d/e/1FAIpQLSegA0o6iTLIrMmDrJ6FFUXlutNlycxJsa3OltXskqx0zYCv-A/viewform",
 };

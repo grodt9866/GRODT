@@ -39,4 +39,19 @@ describe("directory", () => {
     expect(bad.email).toBeUndefined();
     expect(bad.web ?? "").not.toMatch(/^javascript/i);
   });
+
+  it("reads the live sheet's exact headers", () => {
+    const csv = [
+      "Timestamp,Business name,Your name,Trades,City,State,ZIP code,Phone,Email,Instagram or website,License number,Open to,About your business,Agreement,Approved,Featured",
+      '12/7/2026 9:00:00,Peak Drywall,Sam Lee,"Drywall, Paint",Denver,co,80239,303-555-0100,sam@peak.example,@peakdrywall,DEN-123,"Homeowner jobs, Subcontract work",Hang and finish.,I agree,Yes,Yes',
+      "12/7/2026 9:05:00,Pending Co,Al,Roofing,Austin,TX,78701,,,,,,,I agree,,",
+    ].join("\n");
+    const pros = rowsToPros(parseCSV(csv));
+    expect(pros).toHaveLength(1);
+    expect(pros[0]).toMatchObject({
+      business: "Peak Drywall", contact: "Sam Lee", trades: ["Drywall", "Paint"], city: "Denver", state: "CO",
+      zip: "80239", phone: "303-555-0100", email: "sam@peak.example", web: "@peakdrywall", license: "DEN-123",
+      openTo: ["Homeowner jobs", "Subcontract work"], about: "Hang and finish.", featured: true,
+    });
+  });
 });
