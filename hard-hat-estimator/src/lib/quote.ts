@@ -45,3 +45,32 @@ export function clientSplit(bid: BidResult): { materials: number; rest: number }
   const materials = Math.round(bid.bid * (bid.materialsWithTax / bid.jobCost) * 100) / 100;
   return { materials, rest: Math.round((bid.bid - materials) * 100) / 100 };
 }
+
+const csvCell = (v: string | number) => {
+  const s = String(v);
+  // Quote anything with commas, quotes or line breaks; neutralise leading = + - @ so spreadsheets don't run it as a formula.
+  const safe = /^[=+\-@]/.test(s) && typeof v === "string" ? `'${s}` : s;
+  return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+};
+
+/** Supplier-ready materials list (your costs, not the client price) as CSV. */
+export function materialsCsv(job: Job, prices: PriceBook): string {
+  const book = job.priceLock ? { ...prices, ...job.priceLock.prices } : prices;
+  const rows = new Map<string, { name: string; qty: number; unit: string; price: number }>();
+  for (const l of job.items.flatMap((i) => i.lines)) {
+    if (l.qty <= 0) continue;
+    const r = rows.get(l.priceKey);
+    if (r) r.qty = Math.round((r.qty + l.qty) * 100) / 100;
+    else rows.set(l.priceKey, { name: l.name, qty: l.qty, unit: l.unit, price: book[l.priceKey] ?? 0 });
+  }
+  for (const e of job.extras ?? []) if (e.qty > 0) rows.set(`extra-${e.id}`, { name: e.name.trim() || "Other material", qty: e.qty, unit: e.unit.trim() || "ea", price: e.price });
+  const lines = [["Item", "Qty", "Unit", "Unit price", "Total"].join(",")];
+  let total = 0;
+  for (const r of rows.values()) {
+    const cost = Math.round(r.qty * r.price * 100) / 100;
+    total += cost;
+    lines.push([r.name, r.qty, r.unit, r.price.toFixed(2), cost.toFixed(2)].map(csvCell).join(","));
+  }
+  lines.push(["Materials total (before tax)", "", "", "", (Math.round(total * 100) / 100).toFixed(2)].map(csvCell).join(","));
+  return lines.join("\r\n") + "\r\n";
+}

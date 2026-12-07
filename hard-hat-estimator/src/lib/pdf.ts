@@ -69,6 +69,18 @@ function drawHeader(doc: Doc, business: BusinessInfo): number {
   return y + 100;
 }
 
+/** "How to pay" block from the business profile, if set. Returns the y to continue from. */
+function payInfo(doc: Doc, business: BusinessInfo, y: number, M: number, CW: number): number {
+  const text = (business.payInfo ?? "").trim();
+  if (!text) return y;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(130, 130, 130);
+  doc.text("HOW TO PAY", M, y); y += 12;
+  doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(30, 30, 30);
+  const lines = (doc.splitTextToSize(text, CW) as string[]).slice(0, 4);
+  doc.text(lines, M, y);
+  return y + lines.length * 12 + 12;
+}
+
 /** Client quote: one page, or more when the scope or materials list is long. jsPDF is loaded only when needed. */
 export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   const { jsPDF } = await import("jspdf");
@@ -138,8 +150,9 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
     { name: "Balance due on completion", pct: 100 - q.depositPct, amount: q.balance },
   ] : []);
   // Longer payment schedules start the total block higher so a short quote stays on one page.
-  if (onePage) y = Math.max(y, (q.split ? 470 : 500) - Math.max(0, pay.length - 2) * 14);
-  need((q.split ? 26 : 0) + 168 + (pay.length ? 18 + pay.length * 14 : 0));
+  if (onePage) y = Math.max(y, (q.split ? 470 : 500) - Math.max(0, pay.length - 2) * 14 - (q.business.payInfo?.trim() ? 60 : 0));
+  const payH = q.business.payInfo?.trim() ? 24 + Math.min(4, (doc.splitTextToSize(q.business.payInfo.trim(), CW) as string[]).length) * 12 : 0;
+  need((q.split ? 26 : 0) + 168 + (pay.length ? 18 + pay.length * 14 : 0) + payH);
   if (q.split) {
     font("normal", 9.5); grey(40);
     doc.text("Materials (incl. tax)", M + 2, y); doc.text(money(q.split.materials), R - 2, y, { align: "right" });
@@ -156,6 +169,7 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
     pay.forEach((r) => { y += 14; doc.text(`${r.name} (${+r.pct.toFixed(2)}%)`, M + 2, y); doc.text(money(r.amount), R - 2, y, { align: "right" }); });
   }
   y += 22;
+  y = payInfo(doc, q.business, y, M, CW);
 
   // Terms
   font("normal", 8.5); grey(110);
@@ -390,6 +404,7 @@ export async function makeChangeOrderPdf(c: ChangeOrderData): Promise<Blob> {
   font("bold", 22); doc.setTextColor(245, 183, 0); doc.text(money(c.original + c.prior + c.co.amount), R - 18, y + 33, { align: "right" });
   y += 74;
 
+  y = payInfo(doc, c.business, y, M, CW);
   font("normal", 8.5); grey(110);
   const terms = doc.splitTextToSize("By signing, both parties agree to this change to the scope and price. All other terms of the original quote stay the same. Work on this change starts once it is signed.", CW);
   doc.text(terms, M, y); y += terms.length * 11 + 44;

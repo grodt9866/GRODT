@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jobTotals } from "./quote";
+import { jobTotals, materialsCsv } from "./quote";
 import { DEFAULT_BID, type Job } from "./jobs";
 
 const job: Job = { id: "j", name: "Bath", client: "", address: "", scope: "", createdAt: "", updatedAt: "", items: [], bid: { ...DEFAULT_BID, laborRate: 0 } };
@@ -22,5 +22,18 @@ describe("labor lines", () => {
     const { bid } = jobTotals({ ...job, bid: { ...job.bid, laborHours: 2, laborRate: 50, lines } }, {});
     expect(bid.labor).toBe(100 + 455);
     expect(bid.subs).toBe(300);
+  });
+});
+
+describe("materials CSV", () => {
+  it("merges lines, prices them, and keeps formulas out", () => {
+    const items = [{ id: "i", calculator: "drywall", title: "t", inputs: {}, stats: [], lines: [
+      { priceKey: "a", name: "Sheets, 4x8", qty: 2, unit: "sheet" }, { priceKey: "a", name: "Sheets, 4x8", qty: 1, unit: "sheet" },
+    ] }];
+    const extras = [{ id: "e", name: "=HYPERLINK(1)", qty: 1, unit: "ea", price: 5 }];
+    const csv = materialsCsv({ ...job, items, extras } as unknown as Job, { a: 10 });
+    expect(csv.split("\r\n")).toEqual([
+      "Item,Qty,Unit,Unit price,Total", '"Sheets, 4x8",3,sheet,10.00,30.00', "'=HYPERLINK(1),1,ea,5.00,5.00", "Materials total (before tax),,,,35.00", "",
+    ]);
   });
 });

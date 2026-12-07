@@ -109,6 +109,8 @@ export default function JobsPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <TextField label="Phone" type="tel" value={biz.phone} onChange={(v) => setBiz({ ...biz, phone: v })} />
                   <TextField label="License #" value={biz.license} onChange={(v) => setBiz({ ...biz, license: v })} />
+                  <TextField label="How clients pay you (optional)" multiline value={biz.payInfo ?? ""} onChange={(v) => setBiz({ ...biz, payInfo: v.slice(0, 500) })}
+                    placeholder="Zelle to (555) 123-4567, or checks to Smith Drywall LLC" hint="Printed on your quotes and change orders, under the payment terms." />
                 </div>
                 <TextField label="Email" type="email" value={biz.email} onChange={(v) => setBiz({ ...biz, email: v })} />
                 <div>

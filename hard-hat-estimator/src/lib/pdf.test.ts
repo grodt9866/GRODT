@@ -55,3 +55,13 @@ describe("quote PDF payment schedule", () => {
     expect(await pages({ ...base, schedule })).toBe(1);
   });
 });
+
+describe("how to pay", () => {
+  it("prints the business's pay instructions and stays on one page", async () => {
+    const q = { ...base, business: { ...base.business, payInfo: "Zelle to 555-123-4567" } };
+    const text = await (await makeQuotePdf(q)).text();
+    expect(text).toContain("HOW TO PAY");
+    expect(text).toContain("Zelle to 555-123-4567");
+    expect(await pages(q)).toBe(1);
+  });
+});

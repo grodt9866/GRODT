@@ -6,6 +6,8 @@ export interface BusinessInfo {
   phone: string;
   email: string;
   license: string;
+  /** How clients pay (Zelle, check, Venmo…), printed on quotes. Optional. */
+  payInfo?: string;
   /** Small logo as a data URL (resized on upload). */
   logo: string;
 }

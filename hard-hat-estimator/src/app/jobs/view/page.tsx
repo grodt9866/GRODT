@@ -7,7 +7,7 @@ import { usePrices } from "@/lib/usePrices";
 import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
 import { depositSplit, paymentSchedule, priceLines, markupToMargin } from "@/lib/calc";
-import { clientSplit, defaultScope, jobTotals } from "@/lib/quote";
+import { clientSplit, defaultScope, jobTotals, materialsCsv } from "@/lib/quote";
 import { downloadBlob, makeQuotePdf, quoteFileName, quoteNumber, shareQuote } from "@/lib/pdf";
 import { SPECS } from "@/calculators/specs";
 import {
@@ -241,6 +241,14 @@ function JobDetail({ job }: { job: Job }) {
               <span className="flex-1">Prices locked when you sent the quote on {new Date(job.priceLock.at).toLocaleDateString()}, so price changes won&apos;t move this bid.{" "}
                 <button type="button" className="font-semibold text-hat-ink underline underline-offset-2"
                   onClick={() => confirm("Use your current prices? The bid total may change.") && update({ priceLock: undefined })}>Use current prices</button></span>
+            </div>
+          )}
+          {(job.items.length > 0 || (job.extras?.length ?? 0) > 0) && (
+            <div className="px-4 pb-3">
+              <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-hat-ink underline underline-offset-2"
+                onClick={() => downloadBlob(new Blob([materialsCsv(job, prices)], { type: "text/csv" }), `${job.name.replace(/[^\w\- ]+/g, "").trim() || "Job"} materials.csv`)}>
+                <Download className="h-4 w-4" />Download list for your supplier (CSV)
+              </button>
             </div>
           )}
           <div className="border-t border-line p-4">

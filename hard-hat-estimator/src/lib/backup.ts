@@ -61,7 +61,7 @@ function isJob(j: unknown): boolean {
 export const RESTORABLE: Record<string, (v: unknown) => boolean> = {
   jobs: (v) => Array.isArray(v) && v.length <= 2000 && v.every(isJob),
   prices: (v) => isObj(v) && Object.values(v).every((x) => typeof x === "number" && Number.isFinite(x) && x >= 0),
-  business: (v) => isObj(v) && ["name", "phone", "email", "license", "logo"].every((k) => v[k] === undefined || typeof v[k] === "string")
+  business: (v) => isObj(v) && ["name", "phone", "email", "license", "logo", "payInfo"].every((k) => v[k] === undefined || typeof v[k] === "string")
     && (!v.logo || (String(v.logo).length < 700_000 && /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v.logo)))),
   "sample-adjust": (v) => typeof v === "number" && Number.isFinite(v) && v >= 0.1 && v <= 10,
   "pros-where": (v) => typeof v === "string" && v.length < 100,

@@ -254,3 +254,22 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 **Fixes shipped:** a static page per state for public bid boards (/bids/<state>/, in the sitemap, linked from Bids, left out of the offline cache); separate ceiling sheet size in drywall; extra crew or trade labor lines (hours × rate, added to labor); optional waste on drywall mud, tape and screws (off by default); the browser is asked to keep this site's storage when the first job is created; Pro page copy now matches what's actually in each tier.
 
 **Held back:** drywall finish level (L5 skim coat) needs a sourced mud-per-sq-ft figure before it can go in.
+
+## Round 12
+
+| Factor | R11 | R12 |
+|---|---|---|
+| visual_polish | 7.8 | 7.8 |
+| ease_of_use | 7.5 | 7.4 |
+| trust_professionalism | 7.7 | 7.3 |
+| accuracy | 7.3 | 7.3 |
+| speed | 8.1 | 8.1 |
+| accessibility | 7.3 | 7.3 |
+| mobile_feel | 8.0 | 8.0 |
+| brand_fit | 8.8 | 8.8 |
+| money_potential | 6.5 | 6.3 |
+| bugs | 8.0 | 7.8 |
+
+**Fixes shipped:** paint takes up to 6 rooms; every extra room in drywall and paint can have its own wall height; "How clients pay you" in the business profile, printed as a How to pay block on quotes and change orders; supplier-ready materials CSV download on the job (merged lines, your prices, formula-safe).
+
+**Needs the owner:** robots.txt under /GRODT/ is ignored by crawlers on a github.io project site, so submit the sitemap (https://grodt9866.github.io/GRODT/sitemap.xml) in Google Search Console, or move to a custom domain.
