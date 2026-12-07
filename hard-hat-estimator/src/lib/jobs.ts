@@ -28,6 +28,9 @@ export type BidSettings = Omit<BidInput, "materialsSubtotal" | "subs"> & {
   laborUnit?: string;
 };
 
+/** A material the calculators don't cover (vanity, insulation, permit set…), priced by hand. */
+export interface ExtraMaterial { id: string; name: string; qty: number; unit: string; price: number }
+
 export type JobStatus = "draft" | "sent" | "won" | "lost";
 export const JOB_STATUSES: { value: JobStatus; label: string }[] = [
   { value: "draft", label: "Draft" }, { value: "sent", label: "Sent" }, { value: "won", label: "Won" }, { value: "lost", label: "Lost" },
@@ -48,6 +51,8 @@ export interface Job {
   /** Only the fields the user set; the rest come from the job each time. */
   bidRequest?: Partial<BidRequest>;
   bidsIn?: ReceivedBid[];
+  /** Hand-entered materials, taxed and listed like calculator materials. */
+  extras?: ExtraMaterial[];
   /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
   priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean };
 }

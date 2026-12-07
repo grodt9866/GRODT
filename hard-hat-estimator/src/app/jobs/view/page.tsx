@@ -18,6 +18,7 @@ import ProGate from "@/components/ProGate";
 import { pluralUnit } from "@/lib/units";
 import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
+import ExtraMaterials from "@/components/ExtraMaterials";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -121,7 +122,7 @@ function JobDetail({ job }: { job: Job }) {
     if ((usingExamples || unpriced > 0) && !confirm(unpriced > 0
       ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
       : "This quote uses sample prices, not your supplier's. Send it anyway?")) return false;
-    update({ priceLock: { at: new Date().toISOString(), fromSamples: liveExamples, prices: Object.fromEntries([...jobKeys].map((k) => [k, livePrices[k] ?? 0])) } });
+    update({ ...((job.status ?? "draft") === "draft" ? { status: "sent" as JobStatus } : {}), priceLock: { at: new Date().toISOString(), fromSamples: liveExamples, prices: Object.fromEntries([...jobKeys].map((k) => [k, livePrices[k] ?? 0])) } });
     return true;
   };
   const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance,
@@ -178,7 +179,7 @@ function JobDetail({ job }: { job: Job }) {
         {tab === "materials" && <div role="tabpanel" tabIndex={-1} id="panel-materials" aria-labelledby="tab-materials" className="flex flex-col gap-4">
         <Card flush id="materials">
           <div className="px-4 pt-4"><Label right={<span className="tnum text-sm font-semibold">{money(materialsSubtotal)}</span>}>Materials</Label></div>
-          {job.items.length === 0 && <p className="px-4 pb-3 text-sm text-mute">Nothing added yet. Pick a calculator below, then tap “Save to job”.</p>}
+          {job.items.length === 0 && !(job.extras ?? []).length && <p className="px-4 pb-3 text-sm text-mute">Nothing added yet. Pick a calculator below, then tap “Save to job”, or add a material by hand.</p>}
           <ul className="divide-y divide-line border-t border-line">
             {job.items.map((item) => {
               const p = priceLines(item.lines, prices);
@@ -208,6 +209,7 @@ function JobDetail({ job }: { job: Job }) {
               );
             })}
           </ul>
+          <ExtraMaterials extras={job.extras ?? []} onChange={(extras) => update({ extras })} />
           {unpriced > 0 && (
             <div role="alert" className="mx-4 mb-3 flex gap-2.5 rounded-xl border border-bad/40 bg-bad/10 p-3 text-sm">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-bad" />

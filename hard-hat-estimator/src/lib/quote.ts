@@ -9,7 +9,10 @@ export interface QuoteMaterial { name: string; qty: number; unit: string }
 export function jobTotals(job: Job, prices: PriceBook) {
   const all: MaterialLine[] = job.items.flatMap((i) => i.lines);
   // A sent quote keeps the prices it went out with.
-  const { total: materialsSubtotal } = priceLines(all, job.priceLock ? { ...prices, ...job.priceLock.prices } : prices);
+  const { total: calcMaterials } = priceLines(all, job.priceLock ? { ...prices, ...job.priceLock.prices } : prices);
+  const extras = (job.extras ?? []).filter((e) => e.qty > 0 && e.price >= 0);
+  const extrasTotal = extras.reduce((t, e) => t + Math.round(e.qty * e.price * 100) / 100, 0);
+  const materialsSubtotal = Math.round((calcMaterials + extrasTotal) * 100) / 100;
   const subs = (job.bid?.lines ?? []).reduce((t, l) => t + (Number.isFinite(l.amount) && l.amount > 0 ? l.amount : 0), 0);
   const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs });
 
@@ -21,6 +24,7 @@ export function jobTotals(job: Job, prices: PriceBook) {
     if (m) m.qty = Math.round((m.qty + l.qty) * 100) / 100;
     else merged.set(l.priceKey, { name: l.name, qty: l.qty, unit: l.unit });
   }
+  for (const e of extras) merged.set(`extra-${e.id}`, { name: e.name.trim() || "Other material", qty: e.qty, unit: e.unit.trim() || "ea" });
   return { materialsSubtotal, bid, materials: [...merged.values()] };
 }
 

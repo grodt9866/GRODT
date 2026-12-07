@@ -106,11 +106,11 @@ export function BottomBar({ label, value, children }: { label: string; value: st
   const [spoken, setSpoken] = useState(value);
   useEffect(() => { const t = setTimeout(() => setSpoken(value), 900); return () => clearTimeout(t); }, [value]);
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+    <div className="hazard-top fixed inset-x-0 bottom-0 z-30 bg-[#0E0E0E] pb-[env(safe-area-inset-bottom)] text-white">
       <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-subtle">{label}</div>
-          <div className="display tnum truncate text-[28px] leading-tight text-hat-ink" aria-hidden>{value}</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#C6C2B8]">{label}</div>
+          <div className="display tnum truncate text-[28px] leading-tight text-hat" aria-hidden>{value}</div>
           <span role="status" className="sr-only">{`${label}: ${spoken}`}</span>
         </div>
         {children}

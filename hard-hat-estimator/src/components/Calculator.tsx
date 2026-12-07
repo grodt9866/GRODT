@@ -6,6 +6,7 @@ import { priceLines, ruleDefaults, type Rules } from "@/lib/calc";
 import { HIP_FACTORS, PITCH_FACTORS, PITCHES } from "@/lib/calc/roofing";
 import { useStored } from "@/lib/storage";
 import { usePrices } from "@/lib/usePrices";
+import { FAQ } from "@/calculators/faq";
 import { SPECS, toInput, ROOFING_TABLE_SOURCE, type RawInputs } from "@/calculators/specs";
 import type { CalculatorId } from "@/lib/jobs";
 import {
@@ -217,6 +218,26 @@ export default function Calculator({ id }: { id: CalculatorId }) {
             </div>
           )}
         </details>
+
+        <section aria-labelledby="how-it-works" className="rounded-2xl border border-line bg-surface p-4">
+          <h2 id="how-it-works" className="text-base font-bold">How this {spec.title.toLowerCase()} calculator works</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-mute">{FAQ[id].intro}</p>
+          <div className="mt-3 divide-y divide-line border-t border-line">
+            {FAQ[id].items.map((f) => (
+              <details key={f.q} className="group py-1">
+                <summary className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold">
+                  <h3 className="flex-1">{f.q}</h3>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-subtle transition group-open:rotate-180" />
+                </summary>
+                <p className="pb-2 text-sm leading-relaxed text-mute">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org", "@type": "FAQPage",
+            mainEntity: FAQ[id].items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }).replace(/</g, "\\u003c") }} />
+        </section>
 
         <Disclaimer />
         <Link href="/prices" className="text-center text-sm font-medium text-mute underline-offset-4 active:underline">Edit my prices</Link>
