@@ -9,7 +9,7 @@ export interface QuoteMaterial { name: string; qty: number; unit: string }
 export function jobTotals(job: Job, prices: PriceBook) {
   const all: MaterialLine[] = job.items.flatMap((i) => i.lines);
   // A sent quote keeps the prices it went out with.
-  const { total: materialsSubtotal } = priceLines(all, job.priceLock?.prices ?? prices);
+  const { total: materialsSubtotal } = priceLines(all, job.priceLock ? { ...prices, ...job.priceLock.prices } : prices);
   const subs = (job.bid.lines ?? []).reduce((t, l) => t + (Number.isFinite(l.amount) && l.amount > 0 ? l.amount : 0), 0);
   const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs });
 

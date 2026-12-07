@@ -132,7 +132,7 @@ export function Button({
   const h = size === "lg" ? "h-14 px-5 text-base" : "h-11 px-4 text-[15px]";
   return (
     <button type={type} onClick={onClick} disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-40 ${h} ${styles} ${className}`}>
+      className={`inline-flex min-w-0 items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-40 [&>svg]:shrink-0 ${h} ${styles} ${className}`}>
       {children}
     </button>
   );
@@ -335,7 +335,7 @@ export function useToast(): [ReactNode, (msg: string) => void] {
   const show = (m: string) => {
     setMsg(m);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setMsg(""), Math.max(4000, m.length * 70));
+    timer.current = setTimeout(() => setMsg(""), Math.max(6000, m.length * 70));
   };
   // The live region is always in the page so screen readers announce each new message.
   const node = (

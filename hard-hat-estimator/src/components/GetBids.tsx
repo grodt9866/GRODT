@@ -65,7 +65,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
 
   return (
     <Section id="bids" title="Get bids from contractors" summary={bids.length ? `${bids.length} ${bids.length === 1 ? "bid" : "bids"}` : undefined}
-      defaultOpen={bids.length > 0 || (typeof window !== "undefined" && window.location.hash === "#bids")}>
+      defaultOpen>
       <p className="mb-4 text-sm text-mute">Sub out part of this job or get competing prices. Bidders see the scope and quantities — never your prices.</p>
 
       <div className="flex flex-col gap-3">

@@ -82,9 +82,9 @@ export default function ProsPage() {
         ) : (
           <>
             <Segmented label="I want to" value={mode} onChange={setMode}
-              options={[{ value: "hire", label: "Hire a pro" }, { value: "network", label: "Network" }]} />
+              options={[{ value: "hire", label: "Hire a pro" }, { value: "network", label: "Find subs & referrals" }]} />
             <label className="block">
-              <span className="mb-1.5 block text-[13px] font-medium text-mute">Where?</span>
+              <span className="mb-1.5 block text-[13px] font-medium text-mute">Your ZIP or city</span>
               <div className="flex h-14 items-center gap-2 field-focus rounded-xl border border-line bg-ink px-3">
                 <Pin className="h-5 w-5 text-subtle" />
                 <input value={where} onChange={(e) => setWhere(e.target.value)} placeholder="ZIP code or city, ST" inputMode="text" autoComplete="postal-code"

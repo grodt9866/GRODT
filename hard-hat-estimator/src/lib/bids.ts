@@ -148,8 +148,10 @@ export function bidRequestSubject(req: BidRequest): string {
 const digits = (p: string) => p.replace(/[^\d+]/g, "");
 
 /** `sms:NUM?&body=` works on both iOS and Android. */
+/** Text-message link; with no usable number (under 7 digits) it opens a blank message to pick a contact. */
 export function smsHref(phone: string, body: string): string {
-  return `sms:${digits(phone)}?&body=${encodeURIComponent(body)}`;
+  const d = digits(phone);
+  return `sms:${d.length >= 7 ? d : ""}?&body=${encodeURIComponent(body)}`;
 }
 
 export function mailHref(email: string, subject: string, body: string): string {

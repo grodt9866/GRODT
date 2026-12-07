@@ -15,7 +15,7 @@ export default function SaveToJob({ open, onClose, onSaved, item }: {
   const [name, setName] = useState("");
 
   const save = (jobId: string, jobName: string) => {
-    jobsRepo.addItem(jobId, item);
+    if (!jobsRepo.addItem(jobId, item)) { alert(`“${jobName}” was deleted, so nothing was saved. Pick another job or create a new one.`); return; }
     onSaved(jobName);
     onClose();
   };

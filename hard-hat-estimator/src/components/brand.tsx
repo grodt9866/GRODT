@@ -34,7 +34,8 @@ export function ToolsCard({ id }: { id: CalculatorId }) {
   return (
     <Card flush>
       <div className="px-4 pt-4">
-        <Label right={<span className="rounded-md bg-hat px-2 py-0.5 text-[11px] font-extrabold text-black">Gear we use</span>}>Tools for this job</Label>
+        <Label right={<span className="rounded-md bg-hat px-2 py-0.5 text-xs font-extrabold text-black">Gear we use</span>}>Tools for this job</Label>
+        <p className="-mt-1 pb-3 text-[13px] text-mute">Affiliate links: we earn from qualifying Amazon purchases.</p>
       </div>
       <ul className="border-t border-line">
         {TOOLS[id].map((t) => (
@@ -51,7 +52,7 @@ export function ToolsCard({ id }: { id: CalculatorId }) {
         ))}
       </ul>
       <p className="border-t border-line px-4 py-3 text-[13px] text-mute">
-        <span className="font-semibold text-fg">{AMAZON_DISCLOSURE}</span> Buying through these links costs you nothing extra and helps keep the videos coming.
+        {AMAZON_DISCLOSURE} Buying through these links costs you nothing extra and helps keep the videos coming.
       </p>
     </Card>
   );

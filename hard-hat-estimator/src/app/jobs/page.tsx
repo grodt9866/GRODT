@@ -144,7 +144,7 @@ export default function JobsPage() {
                 if (!f) return;
                 try {
                   const b = await readBackup(f);
-                  if (!confirm(`Replace what's on this device with this backup (${b.jobs} ${b.jobs === 1 ? "job" : "jobs"})? This can't be undone.`)) return;
+                  if (!confirm(`Replace what's on this device with this backup (${b.jobs} ${b.jobs === 1 ? "job" : "jobs"})?${b.skipped ? ` ${b.skipped} damaged ${b.skipped === 1 ? "job" : "jobs"} in the file will be left out.` : ""} This can't be undone.`)) return;
                   applyBackup(b.data);
                   showToast("Backup restored");
                 } catch (err) { showToast((err as Error).message); }

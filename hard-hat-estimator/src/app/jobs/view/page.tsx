@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { jobsRepo, newId, useJobs, DEFAULT_BID, JOB_STATUSES, type CustomLine, type Job, type BidSettings, type JobStatus } from "@/lib/jobs";
 import { usePrices } from "@/lib/usePrices";
 import { usePlan } from "@/lib/pro";
@@ -53,19 +53,32 @@ function clampField(k: keyof BidSettings, v: number): number {
   return Math.min(v, max);
 }
 
+const TABS = [["materials", "Materials"], ["bid", "Price"], ["quote", "Quote"], ["bids", "Get bids"]] as const;
+type Tab = (typeof TABS)[number][0];
+
 function JobDetail({ job }: { job: Job }) {
   const router = useRouter();
   const { prices: livePrices, usingExamples: liveExamples } = usePrices();
   // Once a quote goes out, its prices are locked so later price edits don't change a sent bid.
-  const prices = job.priceLock?.prices ?? livePrices;
-  const usingExamples = job.priceLock ? false : liveExamples;
+  // Materials added after the lock use today's prices.
+  const prices = job.priceLock ? { ...livePrices, ...job.priceLock.prices } : livePrices;
+  const usingExamples = job.priceLock ? Boolean(job.priceLock.fromSamples) : liveExamples;
   const { can } = usePlan();
   const [biz] = useBusiness();
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [tab, setTab] = useState<Tab>("materials");
+  // Open the tab named in the link (e.g. #bids from the Bids page).
+  useEffect(() => { const h = window.location.hash.slice(1); if (TABS.some(([id]) => id === h)) setTab(h as Tab); }, []);
+  const pickTab = (t: Tab) => {
+    setTab(t);
+    history.replaceState(null, "", `#${t}`);
+    window.scrollTo({ top: 0 });
+  };
   const [toast, showToast] = useToast();
 
-  const update = (patch: Partial<Job>) => jobsRepo.save({ ...job, ...patch });
+  // Merge onto the latest saved copy so an edit never overwrites changes made elsewhere.
+  const update = (patch: Partial<Job>) => jobsRepo.save({ ...(jobsRepo.get(job.id) ?? job), ...patch });
   const bidSettings: BidSettings = { ...DEFAULT_BID, ...job.bid };
 
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -100,7 +113,7 @@ function JobDetail({ job }: { job: Job }) {
       ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
       : "This quote uses sample prices, not your supplier's. Send it anyway?")) return false;
     const keys = new Set(job.items.flatMap((i) => i.lines.map((l) => l.priceKey)));
-    update({ priceLock: { at: new Date().toISOString(), prices: Object.fromEntries([...keys].map((k) => [k, livePrices[k] ?? 0])) } });
+    update({ priceLock: { at: new Date().toISOString(), fromSamples: liveExamples, prices: Object.fromEntries([...keys].map((k) => [k, livePrices[k] ?? 0])) } });
     return true;
   };
   const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance,
@@ -138,18 +151,23 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         </Section>
 
-        <nav aria-label="Jump to" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-          {([["materials", "Materials"], ["bid", "Bid"], ["quote", "Quote"], ["bids", "Get bids"]] as const).map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={(e) => {
-              const el = document.getElementById(id);
-              if (!el) return;
-              e.preventDefault();
-              if (el instanceof HTMLDetailsElement) el.open = true;
-              el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-            }} className="flex h-10 shrink-0 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-mute active:border-hat/60">{label}</a>
+        <div role="tablist" aria-label="Job sections" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-4 grid grid-cols-4 gap-1 border-b border-line bg-ink/95 px-4 py-2 backdrop-blur-md">
+          {TABS.map(([id, label], i) => (
+            <button key={id} type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
+              onClick={() => pickTab(id)}
+              onKeyDown={(e) => {
+                const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+                if (!step) return;
+                e.preventDefault();
+                const next = TABS[(i + step + TABS.length) % TABS.length][0];
+                pickTab(next);
+                document.getElementById(`tab-${next}`)?.focus();
+              }}
+              className={`h-11 rounded-xl text-sm font-semibold transition-colors ${tab === id ? "bg-hat text-black" : "text-mute active:bg-surface-2"}`}>{label}</button>
           ))}
-        </nav>
+        </div>
 
+        {tab === "materials" && <div role="tabpanel" id="panel-materials" aria-labelledby="tab-materials" className="flex flex-col gap-4">
         <Card flush id="materials">
           <div className="px-4 pt-4"><Label right={<span className="tnum text-sm font-semibold">{money(materialsSubtotal)}</span>}>Materials</Label></div>
           {job.items.length === 0 && <p className="px-4 pb-3 text-sm text-mute">Nothing added yet. Pick a calculator below, then tap “Save to job”.</p>}
@@ -210,10 +228,15 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         </Card>
 
+        {job.items.length > 0 && <ToolsCard id={job.items[0].calculator} />}
+        <Button variant="secondary" onClick={() => pickTab("bid")}>Next: price the job</Button>
+        </div>}
+
+        {tab === "bid" && <div role="tabpanel" id="panel-bid" aria-labelledby="tab-bid" className="flex flex-col gap-4">
         <Section id="bid" title="Bid builder" summary={money(bid.bid)} defaultOpen>
           <div className="flex flex-col gap-5">
             <Group title="Materials">
-              <div className="col-span-2">{bidField("taxPct", "Sales tax", "%")}</div>
+              <div className="col-span-2">{bidField("taxPct", "Sales tax", "%")}<p className="mt-1 text-xs text-mute">Charged on materials only, not labor.</p></div>
             </Group>
             <Group title="Labor">
               <div className="col-span-2">
@@ -308,7 +331,17 @@ function JobDetail({ job }: { job: Job }) {
           </p>
         </Section>
 
-        <Section id="quote" title="Client quote" summary="PDF">
+        <Button variant="secondary" onClick={() => pickTab("quote")}>Next: send the quote</Button>
+        </div>}
+
+        {tab === "quote" && <div role="tabpanel" id="panel-quote" aria-labelledby="tab-quote" className="flex flex-col gap-4">
+        {job.priceLock && (
+          <div className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 p-3 text-sm">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-mute" />
+            <span>Quote sent {new Date(job.priceLock.at).toLocaleDateString()}. Prices are locked for this job, so later price changes won&apos;t move it.</span>
+          </div>
+        )}
+        <Section id="quote" title="Client quote" summary="PDF" defaultOpen>
           {!can("pdfQuotes") ? <ProGate feature="PDF quotes" /> : (
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
@@ -325,9 +358,13 @@ function JobDetail({ job }: { job: Job }) {
           )}
         </Section>
 
+        </div>}
+
+        {tab === "bids" && <div role="tabpanel" id="panel-bids" aria-labelledby="tab-bids" className="flex flex-col gap-4">
         <GetBids job={job} scope={scope} materials={materials} business={biz} yourEstimate={bid.jobCost} onToast={showToast} />
 
-        {job.items.length > 0 && <ToolsCard id={job.items[0].calculator} />}
+        </div>}
+
         <Disclaimer />
         <Button variant="danger" size="md" onClick={() => { if (confirm(`Delete “${job.name}”? This can't be undone.`)) { jobsRepo.remove(job.id); router.push("/jobs"); } }}>
           <Trash className="h-4 w-4" />Delete job

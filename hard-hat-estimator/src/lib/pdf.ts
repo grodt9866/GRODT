@@ -52,7 +52,7 @@ function drawHeader(doc: Doc, business: BusinessInfo): number {
     try {
       const props = doc.getImageProperties(q.business.logo);
       const s = Math.min(120 / props.width, 56 / props.height);
-      doc.addImage(q.business.logo, "PNG", M, y, props.width * s, props.height * s);
+      doc.addImage(q.business.logo, /^data:image\/jpe?g/i.test(q.business.logo) ? "JPEG" : "PNG", M, y, props.width * s, props.height * s);
     } catch { /* ignore bad image */ }
   } else {
     doc.setDrawColor(200); doc.setLineDashPattern([3, 3], 0); doc.roundedRect(M, y, 100, 56, 4, 4);

@@ -49,7 +49,7 @@ export interface Job {
   bidRequest?: Partial<BidRequest>;
   bidsIn?: ReceivedBid[];
   /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
-  priceLock?: { at: string; prices: Record<string, number> };
+  priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean };
 }
 
 export const DEFAULT_BID: BidSettings = {
@@ -66,7 +66,7 @@ const KEY = "jobs";
 
 /** Repository: the only place that knows jobs live in localStorage. */
 export const jobsRepo = {
-  list: (): Job[] => readJSON<Job[]>(KEY, []),
+  list: (): Job[] => { const v = readJSON<unknown>(KEY, []); return Array.isArray(v) ? (v as Job[]) : []; },
   get: (id: string) => jobsRepo.list().find((j) => j.id === id),
   /** Update a job. A job deleted meanwhile (e.g. in another tab) stays deleted unless `insert`. */
   save(job: Job, insert = false) {
@@ -86,14 +86,16 @@ export const jobsRepo = {
     const now = new Date().toISOString();
     return jobsRepo.save({ id: newId(), ...fields, scope: "", status: "draft", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } }, true);
   },
-  addItem(jobId: string, item: Omit<JobItem, "id" | "addedAt">) {
+  /** Returns false if the job no longer exists (e.g. deleted in another tab). */
+  addItem(jobId: string, item: Omit<JobItem, "id" | "addedAt">): boolean {
     const job = jobsRepo.get(jobId);
-    if (!job) return;
+    if (!job) return false;
     jobsRepo.save({ ...job, items: [...job.items, { ...item, id: newId(), addedAt: new Date().toISOString() }] });
+    return true;
   },
 };
 
 export function useJobs() {
-  const [jobs, , loaded] = useStored<Job[]>(KEY, []);
-  return { jobs, loaded };
+  const [raw, , loaded] = useStored<Job[]>(KEY, []);
+  return { jobs: Array.isArray(raw) ? raw : [], loaded };
 }

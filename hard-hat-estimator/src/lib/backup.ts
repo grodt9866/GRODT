@@ -27,6 +27,8 @@ function isJob(j: unknown): boolean {
   if (j.bid !== undefined && !isObj(j.bid)) return false;
   if (isObj(j.bid) && Object.entries(j.bid).some(([k, x]) => k !== "lines" && k !== "laborMode" && k !== "laborUnit" && k !== "showBreakdown" && !isNum(x))) return false;
   if (isObj(j.bid) && j.bid.lines !== undefined && !(Array.isArray(j.bid.lines) && j.bid.lines.every((l) => isObj(l) && isStr(l.id, 100) && isStr(l.name, 300) && isNum(l.amount)))) return false;
+  if (j.priceLock !== undefined && !(isObj(j.priceLock) && isObj(j.priceLock.prices) && Object.values(j.priceLock.prices).every(isNum))) return false;
+  if (j.bidRequest !== undefined && !isObj(j.bidRequest)) return false;
   if (j.bidsIn !== undefined && !(Array.isArray(j.bidsIn) && j.bidsIn.length <= 200 && j.bidsIn.every((b) => isObj(b) && isStr(b.id, 100) && isNum(b.amount)))) return false;
   return j.items.every((i) => isObj(i) && isStr(i.id, 100) && isStr(i.calculator, 30) && isStr(i.title, 300) && Array.isArray(i.lines) && Array.isArray(i.stats)
     && i.lines.every((l) => isObj(l) && isStr(l.priceKey, 100) && isStr(l.name, 300) && isNum(l.qty) && isStr(l.unit, 30)));
@@ -43,18 +45,21 @@ export const RESTORABLE: Record<string, (v: unknown) => boolean> = {
 };
 
 /** What a backup file holds, checked but not yet written. */
-export async function readBackup(file: File): Promise<{ data: Record<string, unknown>; jobs: number }> {
+export async function readBackup(file: File): Promise<{ data: Record<string, unknown>; jobs: number; skipped: number }> {
   if (file.size > MAX_BYTES) throw new Error("That file is too big to be a Hard Hat Estimator backup.");
   let parsed: unknown;
   try { parsed = JSON.parse(await file.text()); } catch { throw new Error("That file isn't a Hard Hat Estimator backup."); }
   if (!isObj(parsed) || parsed.app !== "hard-hat-estimator" || !isObj(parsed.data)) throw new Error("That file isn't a Hard Hat Estimator backup.");
   const data: Record<string, unknown> = {};
+  let skipped = 0;
   for (const [k, check] of Object.entries(RESTORABLE)) {
-    const v = (parsed.data as Record<string, unknown>)[k];
+    let v = (parsed.data as Record<string, unknown>)[k];
+    // One damaged job shouldn't lose the rest: keep the good ones and count the others.
+    if (k === "jobs" && Array.isArray(v)) { const good = v.filter(isJob).slice(0, 2000); skipped = v.length - good.length; v = good; }
     if (v !== undefined && v !== null && check(v)) data[k] = v;
   }
   if (!Object.keys(data).length) throw new Error("That backup has nothing this app can restore.");
-  return { data, jobs: Array.isArray(data.jobs) ? data.jobs.length : 0 };
+  return { data, jobs: Array.isArray(data.jobs) ? data.jobs.length : 0, skipped };
 }
 
 export function applyBackup(data: Record<string, unknown>): void {

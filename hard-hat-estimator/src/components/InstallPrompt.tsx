@@ -13,7 +13,10 @@ type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ out
  */
 export default function InstallPrompt() {
   const { jobs, loaded } = useJobs();
-  const [dismissed, setDismissed, ready] = useStored<boolean>("install-dismissed", false);
+  // A dismiss hides the card for 14 days, not forever.
+  const [dismissedAt, setDismissedAt, ready] = useStored<number | boolean>("install-dismissed", false);
+  const dismissed = typeof dismissedAt === "number" && Date.now() - dismissedAt < 14 * 864e5;
+  const setDismissed = () => setDismissedAt(Date.now());
   const [bip, setBip] = useState<BIPEvent | null>(null);
   const [env, setEnv] = useState<{ standalone: boolean; ios: boolean; inApp: boolean } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -33,7 +36,7 @@ export default function InstallPrompt() {
   if (!env || !ready || !loaded || env.standalone) return null;
   const card = "relative rounded-2xl border border-hat bg-hat/10 p-4 pr-12";
   const close = (
-    <button aria-label="Dismiss" onClick={() => setDismissed(true)} className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full text-mute active:bg-surface-2">
+    <button aria-label="Dismiss" onClick={() => setDismissed()} className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full text-mute active:bg-surface-2">
       <Close className="h-5 w-5" />
     </button>
   );
@@ -60,7 +63,7 @@ export default function InstallPrompt() {
         <>
           <p className="mt-1 text-sm text-mute">Opens like an app, works with no signal, and keeps your jobs safe.</p>
           <button className="mt-3 inline-flex h-11 items-center gap-2 rounded-xl bg-hat px-4 font-semibold text-black active:bg-hat-dark"
-            onClick={async () => { await bip.prompt(); await bip.userChoice; setBip(null); setDismissed(true); }}>
+            onClick={async () => { await bip.prompt(); await bip.userChoice; setBip(null); setDismissed(); }}>
             <Download className="h-4 w-4" />Install app
           </button>
         </>

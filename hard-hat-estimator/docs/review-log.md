@@ -58,3 +58,28 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 - **SEO:** every page has its own title, description, absolute canonical, and full share preview (no more lost image or type on calculator pages). My Jobs and Prices are noindex. Structured data for the app and the brand.
 - **Security and privacy:** backups are checked field by field (a hand-edited file can't crash the job screen), and the logo is size-capped. Referrer is limited for outside links. The bid notes field warns to leave out client details. Privacy page adds hosting, removal time and under-13 sections, and softer, accurate wording.
 - **Money:** Pro button now says exactly what happens ("DM us to lock $6.99/mo", no payment now, we message you before paid plans start).
+
+## Round 3 (20 reviewers, scores 1–10)
+
+20
+| Visual polish | 7.3 | 7 | 8 |
+| Ease of use | 6.8 | 6 | 8 |
+| Trust | 6.6 | 5 | 8 |
+| Accuracy | 6.7 | 5 | 8 |
+| Speed | 8.0 | 7 | 8 |
+| Accessibility | 6.2 | 6 | 8 |
+| Mobile feel | 7.8 | 7 | 9 |
+| Brand fit | 8.7 | 7 | 9 |
+| Money potential | 5.7 | 5 | 7 |
+| Bugs | 6.9 | 5 | 8 |
+
+### Fixed after round 3
+- Job page split into tabs (Materials · Price · Quote · Get bids) with a sticky tab bar, arrow keys and "Next" buttons, so the page is no longer one long scroll.
+- Data safety: saving into a deleted job now warns instead of silently doing nothing; edits merge onto the latest saved job; restoring a backup keeps the good jobs and reports how many were skipped.
+- Price lock falls back to live prices for anything added after the quote went out; the Quote tab says when prices are locked.
+- Links: directory URLs with a "user@host" part are rejected; text links need a real phone number.
+- Amazon affiliate disclosure moved to the top of the tools card.
+- Install card comes back 14 days after a dismiss instead of never.
+- Clearer copy: "Your ZIP or city", "Find subs & referrals", and a note that sales tax applies to materials only.
+- Toasts stay up at least 6 seconds; button icons no longer shrink to a dot on narrow screens.
+- PDF logo: JPEG logos are embedded as JPEG.

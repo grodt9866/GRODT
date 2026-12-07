@@ -153,7 +153,8 @@ export function contactLinks(p: Pro): { call?: string; text?: string; email?: st
     const url = /^https?:\/\//i.test(w) ? w : `https://${w}`;
     try {
       const u = new URL(url);
-      if (u.protocol === "https:" || u.protocol === "http:") {
+      // No "user@host" tricks (https://trusted.com@evil.com) in listing links.
+      if ((u.protocol === "https:" || u.protocol === "http:") && !u.username && !u.password) {
         out.web = u.toString();
         out.webLabel = /instagram\.com/i.test(u.hostname) ? "Instagram" : "Website";
       }
