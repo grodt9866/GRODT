@@ -31,9 +31,9 @@ export type BidSettings = Omit<BidInput, "materialsSubtotal" | "subs"> & {
 /** A material the calculators don't cover (vanity, insulation, permit set…), priced by hand. */
 export interface ExtraMaterial { id: string; name: string; qty: number; unit: string; price: number }
 
-export type JobStatus = "draft" | "sent" | "won" | "lost";
+export type JobStatus = "draft" | "sent" | "won" | "paid" | "lost";
 export const JOB_STATUSES: { value: JobStatus; label: string }[] = [
-  { value: "draft", label: "Draft" }, { value: "sent", label: "Sent" }, { value: "won", label: "Won" }, { value: "lost", label: "Lost" },
+  { value: "draft", label: "Draft" }, { value: "sent", label: "Sent" }, { value: "won", label: "Won" }, { value: "paid", label: "Paid" }, { value: "lost", label: "Lost" },
 ];
 
 export interface Job {

@@ -61,14 +61,14 @@ export default function InstallPrompt() {
       <p className="font-bold">Put Hard Hat Estimator on your home screen</p>
       {bip ? (
         <>
-          <p className="mt-1 text-sm text-mute">Opens like an app, works with no signal, and keeps your jobs safe.</p>
+          <p className="mt-1 text-sm text-mute">Opens like an app and works with no signal.</p>
           <button className="mt-3 inline-flex h-11 items-center gap-2 rounded-xl bg-hat px-4 font-semibold text-black active:bg-hat-dark"
             onClick={async () => { await bip.prompt(); await bip.userChoice; setBip(null); setDismissed(); }}>
             <Download className="h-4 w-4" />Install app
           </button>
         </>
       ) : (
-        <p className="mt-1 text-sm text-mute">Tap <Share className="inline h-4 w-4 align-[-2px]" aria-label="Share" /> in Safari, then <b>Add to Home Screen</b>. It opens like an app and works with no signal.</p>
+        <p className="mt-1 text-sm text-mute">Tap <Share className="inline h-4 w-4 align-[-2px]" aria-label="Share" /> in Safari, then <b>Add to Home Screen</b>. It opens like an app and works with no signal. The home-screen app keeps its own copy of your data, so use <b>My Jobs → Back up</b> here, then <b>Restore</b> in the app to bring your jobs across.</p>
       )}
     </div>
   );

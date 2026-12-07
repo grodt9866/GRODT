@@ -118,11 +118,20 @@ function JobDetail({ job }: { job: Job }) {
   // Lock today's prices into the job the first time a quote leaves the app.
   const lockPrices = () => {
     if (!(bid.bid > 0)) { alert("This quote comes to $0. Add an estimate or labor on the Price tab before sending it."); return false; }
-    if (job.priceLock) return true;
-    if ((usingExamples || unpriced > 0) && !confirm(unpriced > 0
+    // Materials added since the last send still get checked, then join the lock at today's prices.
+    const newKeys = [...jobKeys].filter((k) => !job.priceLock || !(k in job.priceLock.prices));
+    if (job.priceLock && newKeys.length === 0 && unpriced === 0) return true;
+    const samples = job.priceLock ? samplesFor(newKeys) : liveExamples;
+    if ((samples || unpriced > 0) && !confirm(unpriced > 0
       ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
       : "This quote uses sample prices, not your supplier's. Send it anyway?")) return false;
-    update({ ...((job.status ?? "draft") === "draft" ? { status: "sent" as JobStatus } : {}), priceLock: { at: new Date().toISOString(), fromSamples: liveExamples, prices: Object.fromEntries([...jobKeys].map((k) => [k, livePrices[k] ?? 0])) } });
+    const added = Object.fromEntries(newKeys.map((k) => [k, livePrices[k] ?? 0]));
+    update({
+      ...((job.status ?? "draft") === "draft" ? { status: "sent" as JobStatus } : {}),
+      priceLock: job.priceLock
+        ? { ...job.priceLock, fromSamples: Boolean(job.priceLock.fromSamples || samples), prices: { ...job.priceLock.prices, ...added } }
+        : { at: new Date().toISOString(), fromSamples: samples, prices: added },
+    });
     return true;
   };
   const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance,

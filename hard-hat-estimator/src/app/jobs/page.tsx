@@ -73,7 +73,7 @@ export default function JobsPage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <span className="truncate font-semibold">{j.name}</span>
-                            <Pill tone={j.status === "won" ? "good" : j.status === "sent" ? "hat" : "neutral"}>
+                            <Pill tone={j.status === "won" || j.status === "paid" ? "good" : j.status === "sent" ? "hat" : "neutral"}>
                               {JOB_STATUSES.find((s) => s.value === (j.status ?? "draft"))!.label}
                             </Pill>
                           </div>

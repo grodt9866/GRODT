@@ -147,3 +147,21 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
   - Bid chips read "not provided".
 - **SEO:** the home share preview uses the keyword title and its own URL.
 - **Privacy:** the short version notes that Amazon may set its own cookies.
+
+## Round 6
+
+| Factor | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Low (R6) |
+|---|---|---|---|---|---|---|
+| Visual polish | 7.3 | 7.3 | 7.7 | 7.8 | 7.8 | 7 |
+| Ease of use | 7.1 | 6.8 | 7.2 | 7.5 | 7.5 | 7 |
+| Trust | 6.5 | 6.6 | 7.1 | 7.2 | 7.3 | 6 |
+| Accuracy | 6.7 | 6.7 | 7.0 | 7.2 | 7.4 | 6 |
+| Speed | 8.0 | 8.0 | 8.0 | 8.0 | 8.1 | 7 |
+| Accessibility | 6.1 | 6.2 | 6.7 | 7.1 | 7.2 | 7 |
+| Mobile feel | 7.7 | 7.8 | 7.7 | 7.8 | 7.8 | 7 |
+| Brand fit | 8.7 | 8.7 | 8.7 | 8.6 | 8.6 | 7 |
+| Money potential | 5.8 | 5.7 | 5.9 | 6.0 | 6.2 | 5 |
+| Bugs | 6.6 | 6.9 | 7.2 | 7.5 | 7.7 | 5 |
+
+
+**Fixes shipped:** hand-entered extra materials on the job (taxed, on the quote and PDF); per-calculator FAQ with FAQPage data; black brand bar with a hazard stripe; sending a quote marks a draft job as Sent; new **Paid** status; quote send re-checks materials added after prices were locked (sample or missing prices warn again, new items join the lock); iPhone install note now says the home-screen app keeps its own data and explains Back up → Restore.
