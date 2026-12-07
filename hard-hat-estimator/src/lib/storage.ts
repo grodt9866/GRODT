@@ -17,14 +17,18 @@ export function readJSON<T>(key: string, fallback: T): T {
   }
 }
 
+let askedPersist = false;
+
 export function writeJSON<T>(key: string, value: T): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
     window.dispatchEvent(new CustomEvent("hh-storage", { detail: key }));
+    // Ask the browser not to clear saved jobs under storage pressure (once).
+    if (key === "jobs" && !askedPersist) { askedPersist = true; navigator.storage?.persist?.().catch(() => {}); }
   } catch (e) {
     console.warn("Could not save", key, e);
-    alert("Could not save — your phone's storage for this app may be full.");
+    alert("Couldn't save. This device's storage for the app may be full: back up your jobs, then delete old ones.");
   }
 }
 

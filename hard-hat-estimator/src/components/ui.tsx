@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Briefcase, Check, Clipboard, ChevronDown, ChevronLeft, ChevronRight, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
 
 /* ---------- Layout ---------- */
@@ -46,6 +46,22 @@ export function Label({ children, right }: { children: ReactNode; right?: ReactN
       <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">{children}</h2>
       {right}
     </div>
+  );
+}
+
+/** A card that folds to one line (title + summary), so long screens stay scannable. */
+export function Section({ title, summary, defaultOpen = false, id, children }: {
+  title: string; summary?: ReactNode; defaultOpen?: boolean; id?: string; children: ReactNode;
+}) {
+  return (
+    <details id={id} open={defaultOpen} className="group scroll-mt-20 rounded-2xl border border-line bg-surface">
+      <summary className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3">
+        <h2 className="flex-1 text-xs font-semibold uppercase tracking-[0.08em] text-mute">{title}</h2>
+        {summary !== undefined && <span className="tnum text-sm font-semibold text-fg">{summary}</span>}
+        <ChevronDown className="h-5 w-5 shrink-0 text-subtle transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="px-4 pb-4">{children}</div>
+    </details>
   );
 }
 
@@ -107,7 +123,7 @@ export function Button({
     primary: "bg-hat text-black active:bg-hat-dark",
     secondary: "border border-line bg-surface-2 text-fg active:bg-line",
     ghost: "text-mute active:bg-surface-2",
-    danger: "text-red-400 active:bg-red-950/40",
+    danger: "text-bad active:bg-bad/10",
   }[variant];
   const h = size === "lg" ? "h-14 px-5 text-base" : "h-11 px-4 text-[15px]";
   return (
@@ -118,7 +134,7 @@ export function Button({
   );
 }
 
-const fieldBox = "flex items-stretch overflow-hidden rounded-xl border border-line bg-ink transition focus-within:border-hat focus-within:ring-2 focus-within:ring-hat/20";
+const fieldBox = "field-focus flex items-stretch overflow-hidden rounded-xl border border-line bg-ink transition";
 
 function FieldLabel({ children }: { children: ReactNode }) {
   return <span className="mb-1.5 block text-[13px] font-medium text-mute">{children}</span>;
@@ -163,7 +179,7 @@ export function NumberField({
 export function TextField({ label, value, onChange, placeholder, multiline, type = "text" }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; multiline?: boolean; type?: string;
 }) {
-  const cls = "w-full rounded-xl border border-line bg-ink px-3 text-base text-fg outline-none transition placeholder:text-subtle focus:border-hat focus:ring-2 focus:ring-hat/20";
+  const cls = "w-full rounded-xl border border-line bg-ink px-3 text-base text-fg outline-none transition placeholder:text-subtle focus:shadow-[0_0_0_3px_var(--hh-focus)] focus:border-transparent";
   return (
     <label className="block">
       <FieldLabel>{label}</FieldLabel>
@@ -242,15 +258,39 @@ export function ExampleBanner() {
 }
 
 export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "hat" | "good" }) {
-  const t = { neutral: "bg-surface-2 text-mute", hat: "bg-hat/15 text-hat-ink", good: "bg-emerald-500/15 text-emerald-400" }[tone];
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${t}`}>{children}</span>;
+  const t = { neutral: "bg-surface-2 text-mute", hat: "bg-hat/15 text-hat-ink", good: "bg-good/12 text-good" }[tone];
+  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${t}`}>{children}</span>;
 }
 
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Callers pass a new onClose each render; keep the effect tied to `open` only so typing never loses focus.
+  const closeRef = useRef(onClose);
+  useEffect(() => { closeRef.current = onClose; });
+  useEffect(() => {
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    ref.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRef.current();
+      if (e.key === "Tab" && ref.current) {
+        // Keep keyboard focus inside the dialog.
+        const f = ref.current.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prevOverflow; before?.focus?.(); };
+  }, [open]);
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center" onClick={onClose}>
-      <div className="animate-sheet max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-line bg-surface px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-2 sm:rounded-3xl"
+      <div ref={ref} tabIndex={-1} className="animate-sheet max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-line bg-surface px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-2 outline-none sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
         <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line sm:hidden" />
         <div className="mb-4 flex items-center justify-between">
@@ -267,7 +307,7 @@ export function useToast(): [ReactNode, (msg: string) => void] {
   const [msg, setMsg] = useState("");
   const show = (m: string) => {
     setMsg(m);
-    setTimeout(() => setMsg(""), 2500);
+    setTimeout(() => setMsg(""), 4000);
   };
   const node = msg ? (
     <div role="status" className="animate-sheet fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[60] mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-2xl">

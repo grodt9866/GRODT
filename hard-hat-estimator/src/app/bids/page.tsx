@@ -27,8 +27,8 @@ export default function BidsPage() {
   const [state, setState, stateLoaded] = useStored<string>("bids-state", "");
   useEffect(() => {
     if (stateLoaded && !state && loaded) {
-      const guess = stateFromArea(where) ?? jobs.map((j) => stateFromArea(j.address)).find(Boolean);
-      if (guess && boardFor(guess)) setState(guess);
+      const guess = [where, ...jobs.map((j) => j.address)].map(stateFromArea).find((c) => c && boardFor(c));
+      if (guess) setState(guess);
     }
   }, [stateLoaded, loaded, state, where, jobs, setState]);
   const board = boardFor(state);

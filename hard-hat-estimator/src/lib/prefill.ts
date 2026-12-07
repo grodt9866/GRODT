@@ -22,8 +22,11 @@ export function parsePrefill(fields: PrefillField[], params: URLSearchParams): R
     if (!f) continue;
     const v = rawVal.trim();
     if (f.type === "number") {
-      const num = parseFloat(v);
-      if (Number.isFinite(num) && num >= 0) out[key] = String(num);
+      // Plain decimals only (no "1e308"), within a sane size for a job site.
+      if (/^\d{1,6}(\.\d{1,3})?$/.test(v)) {
+        const num = parseFloat(v);
+        if (num <= 100000) out[key] = String(num);
+      }
     } else if (f.type === "toggle") {
       if (/^(1|y|yes|true|on)$/i.test(v)) out[key] = true;
       else if (/^(0|n|no|false|off)$/i.test(v)) out[key] = false;

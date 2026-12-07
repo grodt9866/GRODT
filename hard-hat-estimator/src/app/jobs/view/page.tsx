@@ -11,10 +11,12 @@ import { defaultScope, jobTotals } from "@/lib/quote";
 import { downloadBlob, makeQuotePdf, quoteFileName, shareQuote } from "@/lib/pdf";
 import { SPECS } from "@/calculators/specs";
 import {
-  BottomBar, Button, Card, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented, TextField, TopBar, money, useToast,
+  BottomBar, Button, Card, Section, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented, TextField, TopBar, money, useToast,
 } from "@/components/ui";
 import { CALC_ICONS, Close, Download, Info, Plus, Share, Trash } from "@/components/icons";
 import ProGate from "@/components/ProGate";
+import { pluralUnit } from "@/lib/units";
+import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
@@ -63,6 +65,7 @@ function JobDetail({ job }: { job: Job }) {
 
   const { materialsSubtotal, bid, materials } = jobTotals({ ...job, bid: bidSettings }, prices);
   const scope = job.scope || defaultScope(job);
+  const unpriced = job.items.flatMap((i) => priceLines(i.lines, prices).lines).filter((l) => l.qty > 0 && !(l.unitPrice > 0)).length;
   const { deposit, balance } = depositSplit(bid.bid, bidSettings.depositPct);
 
   const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance });
@@ -88,15 +91,14 @@ function JobDetail({ job }: { job: Job }) {
     <>
       <TopBar title={job.name} back="/jobs" />
       <Page bottom="bar">
-        <Card>
-          <Label>Job details</Label>
+        <Section title="Job details" summary={job.client || "Add client"} defaultOpen={!job.client && job.items.length === 0}>
           <div className="flex flex-col gap-3">
             <TextField label="Job name" value={job.name} onChange={(v) => update({ name: v })} />
             <TextField label="Client" value={job.client} onChange={(v) => update({ client: v })} placeholder="Client name" />
             <TextField label="Address" value={job.address} onChange={(v) => update({ address: v })} placeholder="Job site address" />
             <Segmented label="Status" value={job.status ?? "draft"} options={JOB_STATUSES} onChange={(v: JobStatus) => update({ status: v })} />
           </div>
-        </Card>
+        </Section>
 
         <Card flush>
           <div className="px-4 pt-4"><Label right={<span className="tnum text-sm font-semibold">{money(materialsSubtotal)}</span>}>Materials</Label></div>
@@ -114,8 +116,10 @@ function JobDetail({ job }: { job: Job }) {
                       <ul className="mt-1.5 space-y-0.5 text-[13px]">
                         {p.lines.filter((l) => l.qty > 0).map((l) => (
                           <li key={l.priceKey} className="flex justify-between gap-3 text-mute">
-                            <span className="min-w-0"><span className="tnum font-semibold text-fg">{l.qty}</span> {l.qty === 1 ? l.unit : `${l.unit}s`} · {l.name}</span>
-                            <span className="tnum shrink-0">{money(l.cost)}</span>
+                            <span className="min-w-0"><span className="tnum font-semibold text-fg">{l.qty}</span> {pluralUnit(l.unit, l.qty)} · {l.name}</span>
+                            {l.unitPrice > 0
+                              ? <span className="tnum shrink-0">{money(l.cost)}</span>
+                              : <Link href="/prices" className="shrink-0 font-semibold text-bad underline underline-offset-2">No price</Link>}
                           </li>
                         ))}
                       </ul>
@@ -128,11 +132,18 @@ function JobDetail({ job }: { job: Job }) {
               );
             })}
           </ul>
+          {unpriced > 0 && (
+            <div role="alert" className="mx-4 mb-3 flex gap-2.5 rounded-xl border border-bad/40 bg-bad/10 p-3 text-sm">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-bad" />
+              <span><span className="font-semibold">{unpriced} {unpriced === 1 ? "material has" : "materials have"} no price</span>, so the bid leaves {unpriced === 1 ? "it" : "them"} out.{" "}
+                <Link href="/prices" className="font-semibold underline underline-offset-2">Set prices</Link></span>
+            </div>
+          )}
           <div className="border-t border-line p-4">
             <div className="mb-2 text-xs text-subtle">Add an estimate</div>
             <div className="flex flex-wrap gap-2">
               {(Object.keys(SPECS) as (keyof typeof SPECS)[]).map((c) => (
-                <Link key={c} href={`/${c}`} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface-2 pl-2.5 pr-3.5 text-sm font-medium active:border-hat/60">
+                <Link key={c} href={`/${c}`} className="inline-flex h-11 items-center gap-1.5 rounded-full border border-line bg-surface-2 pl-2.5 pr-3.5 text-sm font-medium active:border-hat/60">
                   <Plus className="h-4 w-4 text-hat-ink" />{SPECS[c].title}
                 </Link>
               ))}
@@ -141,8 +152,9 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         </Card>
 
-        <Card>
-          <Label>Bid builder</Label>
+        {job.items.length > 0 && <ToolsCard id={job.items[0].calculator} />}
+
+        <Section title="Bid builder" summary={money(bid.bid)} defaultOpen>
           <div className="flex flex-col gap-5">
             <Group title="Materials">
               <div className="col-span-2">{bidField("taxPct", "Sales tax", "%")}</div>
@@ -192,10 +204,9 @@ function JobDetail({ job }: { job: Job }) {
             <span><span className="font-semibold text-mute">Markup ≠ margin.</span> Markup is added on top of cost; margin is the share of the price that is profit.
               {" "}{bidSettings.markupPct || 0}% markup = {pct(markupToMargin(bidSettings.markupPct))} margin (20% markup ≈ 16.7% margin).</span>
           </p>
-        </Card>
+        </Section>
 
-        <Card>
-          <Label>Client quote</Label>
+        <Section title="Client quote" summary="PDF">
           {!can("pdfQuotes") ? <ProGate feature="PDF quotes" /> : (
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
@@ -207,7 +218,7 @@ function JobDetail({ job }: { job: Job }) {
               </div>
             </div>
           )}
-        </Card>
+        </Section>
 
         <GetBids job={job} scope={scope} materials={materials} business={biz} yourEstimate={bid.jobCost} onToast={showToast} />
 

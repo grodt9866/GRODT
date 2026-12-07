@@ -33,16 +33,19 @@ export interface BidResult {
  * profit   = (job cost + overhead) × markup%
  * bid      = job cost + overhead + profit
  */
+const cents = (x: number) => Math.round(x * 100) / 100;
+
+/** Every part is rounded to cents first, so the rows on the quote always add up to the total. */
 export function calcBid(i: BidInput): BidResult {
-  const materials = n(i.materialsSubtotal);
-  const tax = materials * (n(i.taxPct) / 100);
-  const materialsWithTax = materials + tax;
-  const labor = n(i.laborHours) * n(i.laborRate);
-  const other = n(i.equipment) + n(i.dumpster) + n(i.permits) + n(i.misc);
-  const jobCost = materialsWithTax + labor + other;
-  const overhead = jobCost * (n(i.overheadPct) / 100);
-  const profit = (jobCost + overhead) * (n(i.markupPct) / 100);
-  const bid = jobCost + overhead + profit;
+  const materials = cents(n(i.materialsSubtotal));
+  const tax = cents(materials * (n(i.taxPct) / 100));
+  const materialsWithTax = cents(materials + tax);
+  const labor = cents(n(i.laborHours) * n(i.laborRate));
+  const other = cents(n(i.equipment) + n(i.dumpster) + n(i.permits) + n(i.misc));
+  const jobCost = cents(materialsWithTax + labor + other);
+  const overhead = cents(jobCost * (n(i.overheadPct) / 100));
+  const profit = cents((jobCost + overhead) * (n(i.markupPct) / 100));
+  const bid = cents(jobCost + overhead + profit);
   const margin = bid > 0 ? profit / bid : 0;
   return { materials, tax, materialsWithTax, labor, other, jobCost, overhead, profit, bid, margin };
 }

@@ -1,4 +1,5 @@
 "use client";
+import { pluralUnit } from "@/lib/units";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { priceLines, ruleDefaults, type Rules } from "@/lib/calc";
@@ -21,7 +22,7 @@ import { downloadBlob } from "@/lib/pdf";
 import { Share, Users, ChevronRight } from "./icons";
 import { CALC_TRADE } from "@/lib/directory";
 
-const plural = (unit: string, qty: number) => (qty === 1 ? unit : `${unit}s`);
+const plural = pluralUnit;
 
 export default function Calculator({ id }: { id: CalculatorId }) {
   const spec = SPECS[id];
@@ -64,7 +65,9 @@ export default function Calculator({ id }: { id: CalculatorId }) {
       const blob = await makeShareCard({ title: spec.title, subtitle: spec.describe(input).replace(new RegExp(`^${spec.title}:?\\s*`, "i"), ""), lines: result.lines });
       const file = new File([blob], `${spec.title} estimate - Hard Hat Estimator.png`, { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: `${BRAND.followLine}` }).catch(() => undefined);
+        // Many apps drop `url` when a file is shared, so the link goes in the text too.
+        const link = `${BRAND.siteUrl || window.location.origin + BASE_PATH}/${id}/`;
+        await navigator.share({ files: [file], text: `Free ${spec.title.toLowerCase()} calculator: ${link}\n${BRAND.followLine}` }).catch(() => undefined);
       } else {
         downloadBlob(blob, file.name);
         showToast("Image saved");
@@ -75,7 +78,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
   const shareLink = async () => {
     const base = BRAND.siteUrl || window.location.origin + BASE_PATH;
     const url = `${base}/${id}/${prefillQuery(raw, spec.defaults)}`;
-    const text = `${spec.title} estimate: ${result.lines.filter((l) => l.qty > 0).map((l) => `${l.qty} ${l.qty === 1 ? l.unit : l.unit + "s"} ${l.name.toLowerCase()}`).join(", ")}`;
+    const text = `${spec.title} estimate: ${result.lines.filter((l) => l.qty > 0).map((l) => `${l.qty} ${pluralUnit(l.unit, l.qty)} ${l.name.toLowerCase()}`).join(", ")}`;
     if (navigator.share) await navigator.share({ title: `${spec.title} estimate`, text, url }).catch(() => undefined);
     else { await navigator.clipboard?.writeText(url); showToast("Link copied"); }
   };
@@ -119,7 +122,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
               <li key={l.priceKey} className="grid grid-cols-[3.75rem_1fr_auto] items-center gap-3 px-4 py-3">
                 <div className="text-center">
                   <div className="tnum text-2xl font-bold leading-none text-fg">{l.qty}</div>
-                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-subtle">{plural(l.unit, l.qty)}</div>
+                  <div className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-subtle">{plural(l.unit, l.qty)}</div>
                 </div>
                 <div className="min-w-0">
                   <div className="truncate font-medium">{l.name}</div>
@@ -217,7 +220,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
         <Footer />
       </Page>
 
-      <BottomBar label="Materials total" value={money(priced.total)}>
+      <BottomBar label={usingExamples ? "Materials · example prices" : "Materials total"} value={money(priced.total)}>
         <Button onClick={() => setSaveOpen(true)}><Plus className="h-5 w-5" />Save to job</Button>
       </BottomBar>
 

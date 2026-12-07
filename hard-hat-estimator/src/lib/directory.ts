@@ -136,12 +136,15 @@ export function findPros(pros: Pro[], opts: { trade?: string; where?: string; mo
   return { near: scored.filter((x) => x.s > 0).map((x) => x.p), other: scored.filter((x) => x.s === 0).map((x) => x.p) };
 }
 
+/** Plain address only: no "?subject=" or extra recipients smuggled into a mailto link. */
+export const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
 /** Contact links — only safe schemes, never javascript: etc. */
 export function contactLinks(p: Pro): { call?: string; text?: string; email?: string; web?: string; webLabel?: string } {
-  const digits = p.phone.replace(/[^\d+]/g, "");
+  const digits = p.phone.trim().replace(/(?!^\+)[^\d]/g, "");
   const out: ReturnType<typeof contactLinks> = {};
   if (digits.replace(/\D/g, "").length >= 10) { out.call = `tel:${digits}`; out.text = `sms:${digits}`; }
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) out.email = `mailto:${p.email}`;
+  if (EMAIL_RE.test(p.email)) out.email = `mailto:${p.email}`;
   const w = p.web.trim();
   const looksLikeSite = w.includes("/") || /\.[a-z]{2,}$/i.test(w);
   if (/^@?[A-Za-z0-9._]{2,30}$/.test(w) && (w.startsWith("@") || !looksLikeSite)) {

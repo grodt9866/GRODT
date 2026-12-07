@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Footer, Pill, TabBar, money } from "@/components/ui";
 import { Briefcase, CALC_ICONS, ChevronRight, Clipboard, Tag, Users } from "@/components/icons";
 import { BrandHat, HandlePill } from "@/components/brand";
+import InstallPrompt from "@/components/InstallPrompt";
 import { BRAND, PRO } from "@/lib/brand";
 import { SPECS } from "@/calculators/specs";
 import { useJobs } from "@/lib/jobs";
@@ -18,20 +19,21 @@ export default function Home() {
 
   return (
     <>
-      <header className="relative bg-hat px-5 pb-12 pt-[calc(env(safe-area-inset-top)+1.75rem)] text-[#111]">
-        <div className="grid grid-cols-[1fr_96px] items-center gap-4">
+      <header className="relative bg-hat px-5 pb-9 pt-[calc(env(safe-area-inset-top)+1.25rem)] text-[#111]">
+        <div className="grid grid-cols-[1fr_76px] items-center gap-4">
           <div>
-            <h1 className="text-[44px] leading-[1.02]">Hard Hat<br />Estimator</h1>
-            <p className="mt-2 max-w-[32ch] text-[16px] font-semibold leading-snug">Material lists, costs and bids for your next job. Free, from the crew behind the tips.</p>
-            <HandlePill className="mt-3" />
+            <h1 className="text-[38px] leading-[1.02]">Hard Hat Estimator</h1>
+            <p className="mt-1.5 max-w-[34ch] text-[15px] font-semibold leading-snug">Material lists, costs and pro quotes in seconds. Free, from the crew behind the tips.</p>
+            <HandlePill className="mt-2.5" />
           </div>
-          <BrandHat className="w-24 drop-shadow-[0_6px_0_rgba(0,0,0,0.18)]" />
+          <BrandHat className="w-[76px] drop-shadow-[0_5px_0_rgba(0,0,0,0.18)]" />
         </div>
-        <div className="hazard absolute inset-x-0 bottom-0 h-3.5" />
+        <div className="hazard absolute inset-x-0 bottom-0 h-3" />
       </header>
 
-      <main className="flex flex-col gap-6 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5">
-        <h2 className="display px-1 text-[28px] leading-[1.05]">What are we estimating?</h2>
+      <main className="flex flex-col gap-5 px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5">
+        <InstallPrompt />
+        <h2 className="display px-1 text-[26px] leading-[1.05]">What are we estimating?</h2>
 
         <div className="grid grid-cols-2 gap-3">
           {calcs.map((id) => {
@@ -90,15 +92,15 @@ export default function Home() {
           <Link href="/pro" className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
             <span className="w-fit rounded-md bg-hat px-2 py-0.5 text-[11px] font-extrabold text-black">PRO</span>
             <span>
-              <span className="display block text-[20px] leading-none">{PRO.freeDuringLaunch ? "Free during launch" : "Go Pro"}</span>
-              <span className="mt-1 block text-xs text-mute">Quotes, bids &amp; saved jobs</span>
+              <span className="display block text-[20px] leading-none">Go Pro</span>
+              <span className="mt-1 block text-xs text-mute">{PRO.freeDuringLaunch ? "Free while we launch: quotes, bids & jobs" : "Quotes, bids & saved jobs"}</span>
             </span>
           </Link>
           <a href={BRAND.gearPage} target="_blank" rel="noopener" className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
             <span className="w-fit rounded-md bg-[#111] px-2 py-0.5 text-[11px] font-extrabold text-hat dark:bg-hat dark:text-black">Amazon</span>
             <span>
               <span className="display block text-[20px] leading-none">Gear we use</span>
-              <span className="mt-1 block text-xs text-mute">The tools behind the tips</span>
+              <span className="mt-1 block text-xs text-mute">The tools from our videos</span>
             </span>
           </a>
         </div>
@@ -106,7 +108,7 @@ export default function Home() {
         {recent.length > 0 && (
           <section>
             <div className="mb-2 flex items-center justify-between px-1">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">Recent jobs</h3>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">Recent jobs</h2>
               <Link href="/jobs" className="text-sm font-medium text-hat-ink">See all</Link>
             </div>
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">

@@ -12,7 +12,7 @@ function GetListed({ compact = false }: { compact?: boolean }) {
   return (
     <a href={href} target="_blank" rel="noopener" className={compact ? "" : "block"}>
       <Button variant={compact ? "secondary" : "primary"} size={compact ? "md" : "lg"} className={compact ? "" : "w-full"}>
-        <Plus className="h-5 w-5" />{compact ? "Get listed" : DIRECTORY.applyUrl ? "Get your business listed" : "DM “LIST ME” on Instagram"}
+        <Plus className="h-5 w-5" />{compact ? "List business" : DIRECTORY.applyUrl ? "List your business — free" : "DM “LIST ME” on Instagram"}
       </Button>
     </a>
   );
@@ -30,7 +30,7 @@ function ProCard({ p }: { p: Pro }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold">{p.business}</span>
-            {p.featured && <span className="rounded-md bg-hat px-1.5 py-0.5 text-[10px] font-extrabold text-black">FEATURED</span>}
+            {p.featured && <span className="rounded-md bg-hat px-1.5 py-0.5 text-[11px] font-extrabold text-black">FEATURED</span>}
           </div>
           <div className="mt-0.5 flex items-center gap-1 text-[13px] text-mute">
             <Pin className="h-3.5 w-3.5" />{[p.city, p.state].filter(Boolean).join(", ")} {p.zip}
@@ -84,7 +84,7 @@ export default function ProsPage() {
               options={[{ value: "hire", label: "Hire a pro" }, { value: "network", label: "Network" }]} />
             <label className="block">
               <span className="mb-1.5 block text-[13px] font-medium text-mute">Where?</span>
-              <div className="flex h-14 items-center gap-2 rounded-xl border border-line bg-ink px-3 focus-within:border-hat focus-within:ring-2 focus-within:ring-hat/20">
+              <div className="flex h-14 items-center gap-2 field-focus rounded-xl border border-line bg-ink px-3">
                 <Pin className="h-5 w-5 text-subtle" />
                 <input value={where} onChange={(e) => setWhere(e.target.value)} placeholder="ZIP code or city, ST" inputMode="text" autoComplete="postal-code"
                   className="w-full bg-transparent text-lg font-semibold outline-none placeholder:font-normal placeholder:text-subtle" />
@@ -93,7 +93,7 @@ export default function ProsPage() {
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
               {["", ...TRADES].map((t) => (
                 <button key={t || "all"} onClick={() => setTrade(t)}
-                  className={`h-10 shrink-0 rounded-full border px-4 text-sm font-semibold ${trade === t ? "border-hat bg-hat text-black" : "border-line bg-surface text-mute"}`}>
+                  className={`h-11 shrink-0 rounded-full border px-4 text-sm font-semibold ${trade === t ? "border-hat bg-hat text-black" : "border-line bg-surface text-mute"}`}>
                   {t || "All trades"}
                 </button>
               ))}
@@ -103,9 +103,10 @@ export default function ProsPage() {
             {status === "offline" && <p className="flex items-center gap-2 text-xs text-subtle"><Info className="h-4 w-4" />Offline — showing the list saved {cachedAt ? new Date(cachedAt).toLocaleDateString() : "earlier"}.</p>}
 
             {loaded && status !== "loading" && near.length === 0 && other.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-line p-6 text-center">
-                <p className="font-semibold">No {trade ? trade.toLowerCase() + " " : ""}pros listed {where ? "near " + where : "yet"}.</p>
-                <p className="mt-1 text-sm text-mute">Know a good one? Send them this app.</p>
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-line px-5 py-7 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-hat/15 text-hat-ink"><Users className="h-6 w-6" /></div>
+                <p className="mt-3 font-semibold">No {trade ? trade.toLowerCase() + " " : ""}pros listed {where ? "near " + where : "yet"}.</p>
+                <p className="mt-1 text-sm text-mute">Be the first in your area — listing is free. Know a good one? Send them this app.</p>
               </div>
             )}
             {near.length > 0 && (
@@ -121,12 +122,13 @@ export default function ProsPage() {
               </section>
             )}
             <GetListed />
+            <p className="-mt-2 px-1 text-xs text-subtle">Approved listings are public: business name, trades, city, phone, email, website and license #.</p>
           </>
         )}
 
         <p className="flex gap-2.5 px-1 text-xs leading-relaxed text-subtle">
           <Info className="mt-px h-4 w-4 shrink-0" />
-          <span>Listings are submitted by the businesses and approved by Hard Hat Facts. We don&apos;t verify licenses, insurance or work quality — check your state&apos;s license lookup, ask for proof of insurance and get a written quote before hiring.
+          <span>Listings are submitted by the businesses and reviewed by Hard Hat Facts, but licenses, insurance and work quality aren&apos;t verified. Check the license, ask for proof of insurance and get a written quote before you hire.
             {" "}<a className="font-semibold text-mute underline" href={BRAND.socials.instagramDm} target="_blank" rel="noopener">Report a listing</a></span>
         </p>
         <Disclaimer />

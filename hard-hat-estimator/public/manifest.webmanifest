@@ -1,7 +1,10 @@
 {
+  "id": "./",
   "name": "Hard Hat Estimator",
   "short_name": "Hard Hat",
-  "description": "Construction material estimator and bid builder by Hard Hat Facts.",
+  "description": "Free material lists, costs and pro quotes for drywall, paint, concrete, framing and roofing. By Hard Hat Facts.",
+  "lang": "en-US",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -36,15 +39,49 @@
   "shortcuts": [
     {
       "name": "Drywall",
-      "url": "drywall/"
+      "url": "drywall/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Concrete",
-      "url": "concrete/"
+      "url": "concrete/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "My Jobs",
-      "url": "jobs/"
+      "url": "jobs/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Bids",
+      "short_name": "Bids",
+      "url": "bids/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }

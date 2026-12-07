@@ -54,4 +54,11 @@ describe("directory", () => {
       openTo: ["Homeowner jobs", "Subcontract work"], about: "Hang and finish.", featured: true,
     });
   });
+
+  it("never lets a listing inject mailto headers or recipients", () => {
+    const base = { business: "X", contact: "", trades: [], city: "", state: "", zip: "", web: "", license: "", openTo: [], about: "", featured: false, id: "1" };
+    expect(contactLinks({ ...base, phone: "", email: "a@b.com?subject=Pay%20now" }).email).toBeUndefined();
+    expect(contactLinks({ ...base, phone: "", email: "a@b.com,victim@x.com" }).email).toBeUndefined();
+    expect(contactLinks({ ...base, phone: "303+555+0100+99", email: "ok@shop.co" })).toMatchObject({ call: "tel:303555010099", email: "mailto:ok@shop.co" });
+  });
 });

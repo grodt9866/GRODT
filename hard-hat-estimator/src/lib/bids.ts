@@ -2,8 +2,11 @@
  * Getting bids from other contractors: the request message, links to send it,
  * and comparing what comes back. Pure functions — no React, no network.
  */
+import { pluralUnit } from "./units";
 
 export interface BidRequest {
+  /** What bidders see as the project name. Never defaults to the job name (it often holds the client's name). */
+  title: string;
   trade: string;
   /** City/ZIP shown to bidders — never the street address. */
   area: string;
@@ -31,7 +34,7 @@ export interface ReceivedBid {
   accepted?: boolean;
 }
 
-export const EMPTY_REQUEST: BidRequest = { trade: "", area: "", due: "", notes: "", includeQuantities: true, sentTo: [] };
+export const EMPTY_REQUEST: BidRequest = { title: "", trade: "", area: "", due: "", notes: "", includeQuantities: true, sentTo: [] };
 
 /* ---------- Where ---------- */
 
@@ -47,10 +50,18 @@ const ZIP3: [number, string][] = [
   [886, ""], [889, "NV"], [899, ""], [900, "CA"], [962, ""], [967, "HI"], [969, ""], [970, "OR"], [980, "WA"], [995, "AK"],
 ];
 
+export const STATE_CODES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+
+/** The last 5-digit group is the ZIP ("12345 Elm St, Denver, CO 80202" → 80202). */
+function lastZip(s: string): string | null {
+  const all = s.match(/\b\d{5}(?=(?:-\d{4})?\b)/g);
+  return all ? all[all.length - 1] : null;
+}
+
 export function stateFromZip(zip: string): string | null {
-  const m = zip.match(/\b(\d{5})(?:-\d{4})?\b/);
-  if (!m) return null;
-  const z3 = parseInt(m[1].slice(0, 3), 10);
+  const z = lastZip(zip);
+  if (!z) return null;
+  const z3 = parseInt(z.slice(0, 3), 10);
   let st = "";
   for (const [start, s] of ZIP3) { if (z3 >= start) st = s; else break; }
   return st || null;
@@ -60,8 +71,13 @@ export function stateFromZip(zip: string): string | null {
 export function stateFromArea(area: string): string | null {
   const z = stateFromZip(area);
   if (z) return z;
-  const m = area.trim().match(/(?:^|[,\s])([A-Za-z]{2})\.?$/);
-  return m ? m[1].toUpperCase() : null;
+  const m = area.trim().match(/(?:^|,\s*|\s)([A-Za-z]{2})\.?(?:\s+\d{5}(?:-\d{4})?)?$/);
+  if (!m) return null;
+  const code = m[1].toUpperCase();
+  // "Main St" or "near me" end in two letters too: only a comma or a lone code counts as a state.
+  const explicit = /,\s*[A-Za-z]{2}\.?(?:\s+\d{5}(?:-\d{4})?)?$/.test(area.trim()) || area.trim().length <= 3;
+  const upper = /\s[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?$/.test(area.trim()); // "Aurora CO 80012"
+  return STATE_CODES.has(code) && (explicit || upper) ? code : null;
 }
 
 /** Pull a shareable area from a full address: "City, ST ZIP" minus the street. */
@@ -77,13 +93,17 @@ export function areaFromAddress(address: string): string {
     const st = tail[1].toUpperCase();
     return [city ? `${city}, ${st}` : st, tail[2]].filter(Boolean).join(" ");
   }
-  return a.match(/\b\d{5}\b/)?.[0] ?? "";
+  return lastZip(a) ?? "";
 }
 
 /* ---------- The request ---------- */
 
+/** The project name bidders see: the user's title, else "Drywall work". */
+export function requestTitle(req: BidRequest): string {
+  return req.title.trim() || `${req.trade && req.trade !== "Other" ? req.trade : "Construction"} work`;
+}
+
 export interface RequestContext {
-  jobName: string;
   scope: string;
   materials: { name: string; qty: number; unit: string }[];
   business: { name: string; phone: string; email: string };
@@ -102,12 +122,12 @@ export function formatDue(due: string): string {
 export function bidRequestText(req: BidRequest, ctx: RequestContext): string {
   const trade = req.trade ? req.trade.toLowerCase() : "";
   const out: string[] = [];
-  out.push(`Bid request${trade ? ` – ${trade}` : ""}: ${ctx.jobName}${req.area ? ` (${req.area})` : ""}`);
+  out.push(`Bid request${trade ? ` – ${trade}` : ""}: ${requestTitle(req)}${req.area ? ` (${req.area})` : ""}`);
   const scope = ctx.scope.trim();
   if (scope) out.push("", scope);
   if (req.includeQuantities && ctx.materials.length) {
     out.push("", "Quantities:");
-    for (const m of ctx.materials.slice(0, 8)) out.push(`• ${m.qty} ${m.qty === 1 ? m.unit : m.unit + "s"} ${m.name}`);
+    for (const m of ctx.materials.slice(0, 8)) out.push(`• ${m.qty} ${pluralUnit(m.unit, m.qty)} ${m.name}`);
     if (ctx.materials.length > 8) out.push(`• + ${ctx.materials.length - 8} more`);
   }
   if (req.notes.trim()) out.push("", req.notes.trim());
@@ -119,8 +139,8 @@ export function bidRequestText(req: BidRequest, ctx: RequestContext): string {
   return out.join("\n");
 }
 
-export function bidRequestSubject(req: BidRequest, jobName: string): string {
-  return `Bid request: ${req.trade ? req.trade + " – " : ""}${jobName}${req.area ? ` (${req.area})` : ""}`;
+export function bidRequestSubject(req: BidRequest): string {
+  return `Bid request: ${requestTitle(req)}${req.area ? ` (${req.area})` : ""}`;
 }
 
 /* ---------- Links ---------- */

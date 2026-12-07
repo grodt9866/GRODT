@@ -2,6 +2,8 @@
 import type { BusinessInfo } from "./business";
 import type { Job } from "./jobs";
 import type { QuoteMaterial } from "./quote";
+import { pluralUnit } from "./units";
+import { BRAND } from "./brand";
 
 const money = (x: number) => x.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
@@ -22,6 +24,15 @@ export function quoteNumber(job: Job) {
 }
 
 type Doc = InstanceType<typeof import("jspdf").jsPDF>;
+
+/** Footer credit with a tappable link back to the free app (every quote is a referral). */
+function madeWith(doc: Doc, W: number) {
+  const url = BRAND.siteUrl ? BRAND.siteUrl + "/" : "";
+  const text = `Made with Hard Hat Estimator${url ? " · " + url.replace(/^https?:\/\//, "") : ""} · free from @hardhat9956`;
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(150, 150, 150);
+  if (url) doc.textWithLink(text, W / 2 - doc.getTextWidth(text) / 2, 764, { url });
+  else doc.text(text, W / 2, 764, { align: "center" });
+}
 
 /** Brand bar + logo + business details. Returns the y to continue from. */
 function drawHeader(doc: Doc, business: BusinessInfo): number {
@@ -107,7 +118,7 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
     q.materials.slice(0, max).forEach((m) => {
       doc.text(m.name, M + 8, y + 13);
       doc.text(String(m.qty), R - 90, y + 13, { align: "right" });
-      doc.text(m.qty === 1 ? m.unit : `${m.unit}s`, R - 8, y + 13, { align: "right" });
+      doc.text(pluralUnit(m.unit, m.qty), R - 8, y + 13, { align: "right" });
       y += 18; doc.line(M, y, R, y);
     });
     if (q.materials.length > max) { grey(120); doc.text(`+ ${q.materials.length - max} more`, M + 8, y + 13); y += 18; }
@@ -146,7 +157,7 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   // Footer
   font("normal", 7.5); grey(150);
   doc.text("Estimates for planning only. Check plans, local code and manufacturer instructions before ordering or building.", W / 2, 752, { align: "center" });
-  doc.text("Prepared with Hard Hat Estimator · Hard Hat Facts · @hardhat9956", W / 2, 764, { align: "center" });
+  madeWith(doc, W);
 
   return doc.output("blob");
 }
@@ -158,7 +169,7 @@ export function quoteFileName(job: Job) {
 /** Use the phone's share sheet (with the PDF if supported), else download. */
 export async function shareQuote(blob: Blob, job: Job, total: number): Promise<"shared" | "downloaded" | "cancelled"> {
   const file = new File([blob], quoteFileName(job), { type: "application/pdf" });
-  const text = `Quote for ${job.name}: ${money(total)}`;
+  const text = `Quote for ${job.name}: ${money(total)}`; // the PDF itself links back to the app
   try {
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file], title: `Quote – ${job.name}`, text });
@@ -181,6 +192,8 @@ export function downloadBlob(blob: Blob, name: string) {
 
 export interface BidPackage {
   job: Job;
+  /** Project name bidders see (not the job name). */
+  title: string;
   business: BusinessInfo;
   trade: string;
   area: string;
@@ -214,7 +227,7 @@ export async function makeBidRequestPdf(b: BidPackage): Promise<Blob> {
   const col2 = M + CW / 2;
   font("bold", 8); grey(130); doc.text("PROJECT", M, y); doc.text("TRADE / LOCATION", col2, y);
   font("normal", 10.5); grey(20);
-  const proj: string[] = doc.splitTextToSize(b.job.name, CW / 2 - 12);
+  const proj: string[] = doc.splitTextToSize(b.title, CW / 2 - 12);
   proj.forEach((t, i) => doc.text(t, M, y + 15 + i * 13));
   const where = [b.trade || "General", b.area || "Location on request"];
   where.forEach((t, i) => doc.text(t, col2, y + 15 + i * 13));
@@ -239,7 +252,7 @@ export async function makeBidRequestPdf(b: BidPackage): Promise<Blob> {
     const max = 12;
     b.materials.slice(0, max).forEach((m) => {
       doc.text(m.name, M + 8, y + 13); doc.text(String(m.qty), R - 90, y + 13, { align: "right" });
-      doc.text(m.qty === 1 ? m.unit : `${m.unit}s`, R - 8, y + 13, { align: "right" });
+      doc.text(pluralUnit(m.unit, m.qty), R - 8, y + 13, { align: "right" });
       y += 18; doc.line(M, y, R, y);
     });
     if (b.materials.length > max) { grey(120); doc.text(`+ ${b.materials.length - max} more`, M + 8, y + 13); y += 18; }
@@ -262,12 +275,12 @@ export async function makeBidRequestPdf(b: BidPackage): Promise<Blob> {
   doc.text(doc.splitTextToSize("Quantities are estimates for bidding only. Bidders should verify measurements and conditions on site. This request is not a contract or a promise to award work.", CW), M, y);
 
   font("normal", 7.5); grey(150);
-  doc.text("Prepared with Hard Hat Estimator · Hard Hat Facts · @hardhat9956", W / 2, 764, { align: "center" });
+  madeWith(doc, W);
   return doc.output("blob");
 }
 
-export function bidRequestFileName(job: Job) {
-  return `Request for Bid ${rfbNumber(job)} - ${job.name.replace(/[^\w\- ]+/g, "").trim() || "Job"}.pdf`;
+export function bidRequestFileName(job: Job, title: string) {
+  return `Request for Bid ${rfbNumber(job)} - ${title.replace(/[^\w\- ]+/g, "").trim() || "Project"}.pdf`;
 }
 
 /** Share any PDF (plus text) through the phone's share sheet, else download it. */

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { AMAZON_DISCLOSURE, BRAND, TOOLS, VIDEOS, amazonSearchUrl } from "@/lib/brand";
 import type { CalculatorId } from "@/lib/jobs";
 import { Card, Label } from "./ui";
@@ -7,7 +8,7 @@ import { ChevronRight } from "./icons";
 /** The yellow hard hat from the Hard Hat Facts "Gear We Use" page. */
 export function BrandHat({ className = "" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 120 96" role="img" aria-label="Yellow hard hat">
+    <svg className={className} viewBox="0 0 120 96" aria-hidden="true">
       <ellipse cx="60" cy="84" rx="56" ry="8" fill="#111" opacity=".25" />
       <path d="M14 76 Q14 28 60 24 Q106 28 106 76 Z" fill="#111" />
       <path d="M18 74 Q20 32 60 28 Q100 32 102 74 Z" fill="#ffd23f" />
@@ -44,13 +45,13 @@ export function ToolsCard({ id }: { id: CalculatorId }) {
                 <span className="block font-semibold">{t.name}</span>
                 <span className="block text-[13px] text-mute">{t.why}</span>
               </span>
-              <span className="shrink-0 rounded-full bg-[#111] px-3 py-1.5 text-[13px] font-extrabold text-hat dark:bg-hat dark:text-black">Amazon ›</span>
+              <span className="shrink-0 rounded-full border border-fg/25 px-3 py-1.5 text-[13px] font-bold text-fg">Amazon ›</span>
             </a>
           </li>
         ))}
       </ul>
-      <p className="border-t border-line px-4 py-3 text-xs text-subtle">
-        <span className="font-semibold text-mute">{AMAZON_DISCLOSURE}</span> Buying through these links costs you nothing extra and helps keep the videos coming.
+      <p className="border-t border-line px-4 py-3 text-[13px] text-mute">
+        <span className="font-semibold text-fg">{AMAZON_DISCLOSURE}</span> Buying through these links costs you nothing extra and helps keep the videos coming.
       </p>
     </Card>
   );
@@ -79,15 +80,18 @@ export function VideosCard({ id }: { id: CalculatorId }) {
 }
 
 export function BrandFooter() {
+  const link = "inline-flex h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-bold active:bg-surface-2";
   return (
     <footer className="px-2 py-8 text-center">
       <p className="text-sm font-semibold">{BRAND.followLine}</p>
-      <p className="mt-2 text-sm text-mute">
-        <a className="font-bold underline-offset-4 hover:underline" href={BRAND.socials.instagram} target="_blank" rel="noopener">Instagram</a> ·{" "}
-        <a className="font-bold underline-offset-4 hover:underline" href={BRAND.socials.youtube} target="_blank" rel="noopener">YouTube</a> ·{" "}
-        <a className="font-bold underline-offset-4 hover:underline" href={BRAND.socials.tiktok} target="_blank" rel="noopener">TikTok</a>
+      <div className="mt-3 flex justify-center gap-2">
+        <a className={link} href={BRAND.socials.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a className={link} href={BRAND.socials.tiktok} target="_blank" rel="noopener">TikTok</a>
+        <a className={link} href={BRAND.socials.youtube} target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <p className="mt-4 text-xs text-subtle">
+        Made by Hard Hat Facts · <Link href="/privacy" className="underline underline-offset-2">Privacy</Link>
       </p>
-      <p className="mt-3 text-xs text-subtle">Made by Hard Hat Facts · {BRAND.handle}</p>
     </footer>
   );
 }

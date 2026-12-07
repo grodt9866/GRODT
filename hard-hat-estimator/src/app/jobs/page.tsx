@@ -3,14 +3,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { jobsRepo, useJobs, JOB_STATUSES } from "@/lib/jobs";
-import { exportBackup, importBackup } from "@/lib/backup";
+import { applyBackup, clearAllData, exportBackup, readBackup } from "@/lib/backup";
+import { useStored } from "@/lib/storage";
 import { downloadBlob } from "@/lib/pdf";
 import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
 import { usePrices } from "@/lib/usePrices";
 import { jobTotals } from "@/lib/quote";
 import { Button, Footer, Modal, Page, Pill, TabBar, TextField, TopBar, money, useToast } from "@/components/ui";
-import { Briefcase, Building, ChevronDown, ChevronRight, Plus } from "@/components/icons";
+import { Briefcase, Building, ChevronDown, ChevronRight, Download, Plus } from "@/components/icons";
 import ProGate from "@/components/ProGate";
 
 /** Shrink an uploaded logo so it fits comfortably in browser storage. */
@@ -42,6 +43,7 @@ export default function JobsPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const backupRef = useRef<HTMLInputElement>(null);
   const [toast, showToast] = useToast();
+  const [lastBackup, setLastBackup] = useStored<string>("last-backup", "");
 
   const newBtn = (
     <Button size="md" className="mr-1" onClick={() => setOpen(true)}><Plus className="h-5 w-5" />New</Button>
@@ -97,7 +99,7 @@ export default function JobsPage() {
                 </div>
                 <div className="flex-1">
                   <div className="font-semibold">{biz.name || "Business profile"}</div>
-                  <div className="text-xs text-subtle">Name, contact and logo shown on your quotes</div>
+                  <div className="text-xs text-subtle">Shown on every quote and bid request you send</div>
                 </div>
                 <ChevronDown className="h-5 w-5 text-subtle transition group-open:rotate-180" />
               </summary>
@@ -111,7 +113,7 @@ export default function JobsPage() {
                 <div>
                   <span className="mb-1.5 block text-[13px] font-medium text-mute">Logo</span>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-dashed border-line bg-ink text-[10px] text-subtle">
+                    <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-dashed border-line bg-ink text-xs text-subtle">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {biz.logo ? <img src={biz.logo} alt="Your logo" className="max-h-full max-w-full" /> : "LOGO"}
                     </div>
@@ -124,18 +126,32 @@ export default function JobsPage() {
               </div>
             </details>
             <section className="rounded-2xl border border-line bg-surface p-4">
-              <div className="font-semibold">Backup &amp; restore</div>
-              <p className="mt-1 text-xs leading-relaxed text-subtle">Jobs are saved on this device only. Download a backup now and then — clearing your browser data deletes them.</p>
+              <div className="flex items-center justify-between gap-3">
+                <div className="font-semibold">Back up your jobs</div>
+                <span className="text-xs text-subtle">{lastBackup ? `Last backup ${new Date(lastBackup).toLocaleDateString()}` : "Never backed up"}</span>
+              </div>
+              <p className="mt-1 text-[13px] leading-relaxed text-mute">Jobs live on this device only, so clearing your browser deletes them. Save a backup file every week or two, and keep it private: it holds your clients&apos; names and addresses.</p>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <Button size="md" variant="secondary" onClick={() => downloadBlob(exportBackup(), `hard-hat-backup-${new Date().toISOString().slice(0, 10)}.json`)}>Download backup</Button>
+                <Button size="md" variant="secondary" onClick={() => {
+                  downloadBlob(exportBackup(), `hard-hat-backup-${new Date().toISOString().slice(0, 10)}.json`);
+                  setLastBackup(new Date().toISOString());
+                }}><Download className="h-5 w-5" />Back up</Button>
                 <Button size="md" variant="secondary" onClick={() => backupRef.current?.click()}>Restore</Button>
               </div>
               <input ref={backupRef} type="file" accept="application/json,.json" className="hidden" onChange={async (e) => {
                 const f = e.target.files?.[0];
                 e.target.value = "";
-                if (!f || !confirm("Restoring replaces the jobs, prices and settings on this device. Continue?")) return;
-                try { await importBackup(f); showToast("Backup restored"); } catch (err) { alert((err as Error).message); }
+                if (!f) return;
+                try {
+                  const b = await readBackup(f);
+                  if (!confirm(`Replace what's on this device with this backup (${b.jobs} ${b.jobs === 1 ? "job" : "jobs"})? This can't be undone.`)) return;
+                  applyBackup(b.data);
+                  showToast("Backup restored");
+                } catch (err) { showToast((err as Error).message); }
               }} />
+              <button className="mt-3 text-[13px] font-semibold text-bad underline-offset-2 hover:underline" onClick={() => {
+                if (confirm("Delete every job, price and setting on this device? Back up first if you might need them. This can't be undone.")) { clearAllData(); location.reload(); }
+              }}>Delete all data on this device</button>
             </section>
           </>
         )}

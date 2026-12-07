@@ -15,7 +15,8 @@ export function useDirectory() {
     setStatus("loading");
     fetch(DIRECTORY.csvUrl, { cache: "no-store" })
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
-      .then((csv) => { setCache({ at: new Date().toISOString(), csv }); setStatus("ok"); })
+      .then((csv) => {
+        if (csv.length > 500_000) throw new Error("directory too large"); setCache({ at: new Date().toISOString(), csv }); setStatus("ok"); })
       .catch(() => setStatus("offline"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);

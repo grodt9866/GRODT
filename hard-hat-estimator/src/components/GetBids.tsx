@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { BASE_PATH, BRAND, DIRECTORY } from "@/lib/brand";
 import {
-  areaFromAddress, bidRequestSubject, bidRequestText, compareBids, EMPTY_REQUEST, mailHref, mapsSearchUrl, smsHref, stateFromArea, telHref,
+  areaFromAddress, bidRequestSubject, requestTitle, bidRequestText, compareBids, EMPTY_REQUEST, mailHref, mapsSearchUrl, smsHref, stateFromArea, telHref,
   type BidRequest, type ReceivedBid,
 } from "@/lib/bids";
 import { boardFor } from "@/lib/stateBoards";
@@ -13,11 +13,11 @@ import { jobsRepo, newId, type Job } from "@/lib/jobs";
 import type { BusinessInfo } from "@/lib/business";
 import type { QuoteMaterial } from "@/lib/quote";
 import { bidRequestFileName, downloadBlob, makeBidRequestPdf, sharePdf } from "@/lib/pdf";
-import { Button, Card, Label, Modal, NumberField, Pill, SelectField, TextField, Toggle, money } from "./ui";
+import { Button, Modal, Section, NumberField, Pill, SelectField, TextField, Toggle, money } from "./ui";
 import { Check, Copy, Download, External, Mail, Message, Phone, Pin, Plus, Search, Share, Shield, Trash } from "./icons";
 
 const sub = "mb-2 mt-5 text-[13px] font-semibold text-fg first:mt-0";
-const chip = "inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-2 px-3 text-sm font-semibold active:bg-line";
+const chip = "inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-2 px-3 text-sm font-semibold active:bg-line";
 
 function appUrl() {
   if (BRAND.siteUrl) return BRAND.siteUrl + "/";
@@ -33,7 +33,8 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
     area: areaFromAddress(job.address) || readJSON<string>("pros-where", ""),
   };
   const req: BidRequest = { ...defaults, ...job.bidRequest };
-  const save = (patch: Partial<BidRequest>) => jobsRepo.save({ ...job, bidRequest: { ...req, ...patch } });
+  // Store only what the user changed, so trade/area keep following the job until they're set.
+  const save = (patch: Partial<BidRequest>) => jobsRepo.save({ ...job, bidRequest: { ...job.bidRequest, ...patch } });
   const bids = useMemo(() => job.bidsIn ?? [], [job.bidsIn]);
   const saveBids = (next: ReceivedBid[]) => jobsRepo.save({ ...job, bidsIn: next });
 
@@ -42,18 +43,18 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
   const { pros } = useDirectory();
 
   const text = bidRequestText(req, {
-    jobName: job.name, scope, materials, business, appUrl: appUrl(), applyUrl: DIRECTORY.applyUrl,
+    scope, materials, business, appUrl: appUrl(), applyUrl: DIRECTORY.applyUrl,
   });
-  const subject = bidRequestSubject(req, job.name);
+  const subject = bidRequestSubject(req);
   const listed = findPros(pros, { trade: req.trade, where: req.area }).near.slice(0, 8);
   const board = boardFor(stateFromArea(req.area));
   const cmp = compareBids(bids, yourEstimate);
 
-  const pdf = () => makeBidRequestPdf({ job, business, trade: req.trade, area: req.area, due: req.due, scope, notes: req.notes, materials: req.includeQuantities ? materials : [] });
+  const pdf = () => makeBidRequestPdf({ job, title: requestTitle(req), business, trade: req.trade, area: req.area, due: req.due, scope, notes: req.notes, materials: req.includeQuantities ? materials : [] });
   const onShare = async () => {
     setBusy(true);
     try {
-      const r = await sharePdf(await pdf(), bidRequestFileName(job), subject, text);
+      const r = await sharePdf(await pdf(), bidRequestFileName(job, requestTitle(req)), subject, text);
       if (r === "downloaded") onToast("PDF downloaded");
     } finally { setBusy(false); }
   };
@@ -63,29 +64,30 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
   const markSent = (id: string) => { if (!req.sentTo.includes(id)) save({ sentTo: [...req.sentTo, id] }); };
 
   return (
-    <Card>
-      <div id="bids" className="scroll-mt-20" />
-      <Label right={bids.length ? <Pill tone="hat">{bids.length} {bids.length === 1 ? "bid" : "bids"}</Pill> : undefined}>Get bids</Label>
-      <p className="-mt-1 mb-4 text-sm text-mute">Sub out part of this job or get competing prices. Bidders see the scope and quantities — never your prices.</p>
+    <Section id="bids" title="Get bids from contractors" summary={bids.length ? `${bids.length} ${bids.length === 1 ? "bid" : "bids"}` : undefined}
+      defaultOpen={bids.length > 0 || (typeof window !== "undefined" && window.location.hash === "#bids")}>
+      <p className="mb-4 text-sm text-mute">Sub out part of this job or get competing prices. Bidders see the scope and quantities — never your prices.</p>
 
       <div className="flex flex-col gap-3">
+        <TextField label="Project name bidders see" value={req.title} onChange={(v) => save({ title: v })} placeholder={requestTitle({ ...req, title: "" })} />
         <SelectField label="Trade" value={req.trade} onChange={(v) => save({ trade: v })}
           options={[{ value: "", label: "Any trade" }, ...TRADES.map((t) => ({ value: t, label: t }))]} />
         <div className="grid grid-cols-2 gap-3">
           <TextField label="Area shown" value={req.area} onChange={(v) => save({ area: v })} placeholder="City, ST or ZIP" />
-          <TextField label="Bids due" type="date" value={req.due} onChange={(v) => save({ due: v })} />
+          <TextField label="Bid deadline" type="date" value={req.due} onChange={(v) => save({ due: v })} />
         </div>
         <TextField label="Notes for bidders (optional)" multiline value={req.notes} onChange={(v) => save({ notes: v })}
           placeholder="Access, schedule, labor only or labor + materials…" />
-        <Toggle label="Include quantities" value={req.includeQuantities} onChange={(v) => save({ includeQuantities: v })} />
+        <Toggle label="Show quantities to bidders" value={req.includeQuantities} onChange={(v) => save({ includeQuantities: v })} />
       </div>
 
-      <h3 className={sub + " mt-5"}>Send to anyone</h3>
+      <h3 className={sub + " mt-5"}>Send to any contractor</h3>
       <div className="grid grid-cols-3 gap-2">
         <Button size="md" onClick={onShare} disabled={busy} className="col-span-3"><Share className="h-5 w-5" />Send bid request</Button>
         <button className={chip} onClick={onCopy}><Copy className="h-4 w-4" />Copy</button>
-        <button className={chip} disabled={busy} onClick={async () => { setBusy(true); try { downloadBlob(await pdf(), bidRequestFileName(job)); } finally { setBusy(false); } }}>
+        <button className={chip} disabled={busy} onClick={async () => { setBusy(true); try { downloadBlob(await pdf(), bidRequestFileName(job, requestTitle(req))); } finally { setBusy(false); } }}>
           <Download className="h-4 w-4" />PDF</button>
+        <p className="col-span-3 text-xs leading-relaxed text-subtle">Bidders get the project name, area, scope, notes{req.includeQuantities ? ", quantities" : ""} and your business name, phone and email — never your client&apos;s name, street address or your prices.</p>
         <details className="contents">
           <summary className={chip + " cursor-pointer list-none"}>Preview</summary>
           <pre className="col-span-3 mt-1 whitespace-pre-wrap rounded-xl border border-line bg-ink p-3 font-[inherit] text-[13px] leading-relaxed text-mute">{text}</pre>
@@ -104,7 +106,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
             return (
               <li key={p.id} className="flex items-center gap-2 px-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 truncate text-sm font-semibold">{p.business}{sent && <Check className="h-4 w-4 shrink-0 text-emerald-500" aria-label="Sent" />}</div>
+                  <div className="flex items-center gap-1.5 truncate text-sm font-semibold">{p.business}{sent && <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-good"><Check className="h-3.5 w-3.5" />Sent</span>}</div>
                   <div className="truncate text-xs text-subtle">{[p.city, p.state].filter(Boolean).join(", ")}{p.license ? ` · Lic. ${p.license}` : ""}</div>
                 </div>
                 {p.phone && <a className={chip} href={smsHref(p.phone, text)} onClick={() => markSent(p.id)} aria-label={`Text ${p.business}`}><Message className="h-4 w-4" /></a>}
@@ -157,7 +159,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
                 </button>
                 <div className="shrink-0 text-right">
                   <div className="display tnum text-[22px] leading-none">{b.amount > 0 ? money(b.amount) : "—"}</div>
-                  {diff !== undefined && <div className={`mt-1 text-xs tnum ${diff > 0 ? "text-mute" : "text-emerald-500"}`}>{diff > 0 ? "+" : diff < 0 ? "−" : ""}{money(Math.abs(diff))} vs your cost</div>}
+                  {diff !== undefined && diff !== 0 && <div className={`mt-1 text-xs tnum ${diff > 0 ? "text-mute" : "text-good"}`}>{diff > 0 ? "+" : diff < 0 ? "−" : ""}{money(Math.abs(diff))} vs your cost</div>}
                 </div>
               </div>
               {b.notes && <p className="mt-2 text-[13px] text-mute">{b.notes}</p>}
@@ -174,7 +176,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
       </ul>
       <Button variant="secondary" size="md" className="mt-3 w-full"
         onClick={() => setEditing({ id: newId(), from: "", phone: "", email: "", amount: 0, days: 0, start: "", license: "", insured: false, notes: "", at: new Date().toISOString() })}>
-        <Plus className="h-5 w-5" />Log a bid
+        <Plus className="h-5 w-5" />Add a bid you received
       </Button>
       {yourEstimate > 0 && bids.length > 0 && <p className="mt-2 flex items-center gap-1.5 text-xs text-subtle"><Pin className="h-3.5 w-3.5" />Compared with your job cost of {money(yourEstimate)}.</p>}
 
@@ -183,7 +185,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
           onSave={(b) => { saveBids(bids.some((x) => x.id === b.id) ? bids.map((x) => (x.id === b.id ? b : x)) : [...bids, b]); setEditing(null); }}
           onDelete={() => { saveBids(bids.filter((x) => x.id !== editing.id)); setEditing(null); }} />
       )}
-    </Card>
+    </Section>
   );
 }
 
@@ -193,9 +195,10 @@ function BidEditor({ bid, isNew, onClose, onSave, onDelete }: {
   const [b, setB] = useState(bid);
   const [amount, setAmount] = useState(bid.amount ? String(bid.amount) : "");
   const [days, setDays] = useState(bid.days ? String(bid.days) : "");
+  const [err, setErr] = useState("");
   const set = (patch: Partial<ReceivedBid>) => setB((x) => ({ ...x, ...patch }));
   return (
-    <Modal open onClose={onClose} title={isNew ? "Log a bid" : "Edit bid"}>
+    <Modal open onClose={onClose} title={isNew ? "Add a bid you received" : "Edit bid"}>
       <div className="flex flex-col gap-3">
         <TextField label="From (business or name)" value={b.from} onChange={(v) => set({ from: v })} />
         <NumberField label="Bid amount" prefix="$" value={amount} onChange={setAmount} />
@@ -207,9 +210,16 @@ function BidEditor({ bid, isNew, onClose, onSave, onDelete }: {
           <TextField label="Phone" type="tel" value={b.phone} onChange={(v) => set({ phone: v })} />
           <TextField label="License #" value={b.license} onChange={(v) => set({ license: v })} />
         </div>
+        <TextField label="Email" type="email" value={b.email} onChange={(v) => set({ email: v })} />
         <Toggle label="Showed proof of insurance" value={b.insured} onChange={(v) => set({ insured: v })} />
         <TextField label="Notes" multiline value={b.notes} onChange={(v) => set({ notes: v })} placeholder="What's included or excluded…" />
-        <Button onClick={() => onSave({ ...b, amount: parseFloat(amount) || 0, days: Math.max(0, Math.round(parseFloat(days) || 0)) })}>
+        {err && <p className="text-sm font-semibold text-bad" role="alert">{err}</p>}
+        <Button onClick={() => {
+          const amt = parseFloat(amount);
+          if (!b.from.trim()) return setErr("Add who the bid is from.");
+          if (!Number.isFinite(amt) || amt <= 0 || amt > 1e8) return setErr("Enter the bid amount in dollars.");
+          onSave({ ...b, from: b.from.trim(), amount: Math.round(amt * 100) / 100, days: Math.min(999, Math.max(0, Math.round(parseFloat(days) || 0))) });
+        }}>
           <Check className="h-5 w-5" />Save bid
         </Button>
         {!isNew && <Button variant="danger" size="md" onClick={() => confirm("Delete this bid?") && onDelete()}><Trash className="h-4 w-4" />Delete bid</Button>}

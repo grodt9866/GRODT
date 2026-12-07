@@ -6,6 +6,7 @@ import path from "node:path";
 
 const OUT = path.resolve("out");
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+if (process.env.CI && !BASE) throw new Error("NEXT_PUBLIC_BASE_PATH must be set for the GitHub Pages build");
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -20,6 +21,8 @@ const urls = [];
 for (const f of files.sort()) {
   let rel = "/" + path.relative(OUT, f).split(path.sep).join("/");
   if (rel === "/sw.js" || rel.endsWith(".map")) continue;
+  // Phones all read woff2; skip the old .woff copies and non-Latin font subsets.
+  if (rel.endsWith(".woff") || /-(latin-ext|vietnamese|cyrillic|cyrillic-ext|greek|greek-ext)-/.test(rel)) continue;
   hash.update(rel).update(readFileSync(f));
   if (rel.endsWith("/index.html")) rel = rel.slice(0, -"index.html".length);
   urls.push(BASE + rel);
@@ -31,15 +34,26 @@ const CACHE = "hh-${version}";
 const PRECACHE = ${JSON.stringify(urls)};
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  // Best effort per file: one missing file must not leave the app with no offline copy at all.
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {
+  // Keep the previous version too, so a page that was open during an update can still load its files.
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) => {
+      const old = keys.filter((k) => k.startsWith("hh-") && k !== CACHE);
+      const keep = new Set([CACHE, old[old.length - 1]]);
+      return Promise.all(keys.filter((k) => k.startsWith("hh-") && !keep.has(k)).map((k) => caches.delete(k)));
+    }).then(() => self.clients.claim())
   );
 });
+
+const cachedPage = (req) => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("${BASE}/"));
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -47,15 +61,20 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (req.mode === "navigate") {
-    // Network first so updates show up; fall back to the cached page offline.
+    // Network first so updates show up, but never wait more than 3 s on a weak job-site signal.
+    const network = fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    });
+    const timeout = new Promise((resolve) => setTimeout(resolve, 3000)).then(() => cachedPage(req));
     e.respondWith(
-      fetch(req).catch(() =>
-        caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("${BASE}/"))
-      )
+      Promise.race([network.catch(() => cachedPage(req)), timeout.then((r) => r || network)])
+        .then((r) => r || network)
+        .catch(() => cachedPage(req))
     );
     return;
   }
-  // Static assets: cache first.
+  // Static files are versioned by name: cache first.
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) =>
       hit || fetch(req).then((res) => {

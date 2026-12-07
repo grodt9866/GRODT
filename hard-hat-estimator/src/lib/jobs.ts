@@ -36,7 +36,8 @@ export interface Job {
   items: JobItem[];
   bid: BidSettings;
   /** Asking other contractors to bid on (part of) this job. */
-  bidRequest?: BidRequest;
+  /** Only the fields the user set; the rest come from the job each time. */
+  bidRequest?: Partial<BidRequest>;
   bidsIn?: ReceivedBid[];
 }
 
@@ -56,12 +57,14 @@ const KEY = "jobs";
 export const jobsRepo = {
   list: (): Job[] => readJSON<Job[]>(KEY, []),
   get: (id: string) => jobsRepo.list().find((j) => j.id === id),
-  save(job: Job) {
+  /** Update a job. A job deleted meanwhile (e.g. in another tab) stays deleted unless `insert`. */
+  save(job: Job, insert = false) {
     const all = jobsRepo.list();
     const next = { ...job, updatedAt: new Date().toISOString() };
     const i = all.findIndex((j) => j.id === job.id);
     if (i >= 0) all[i] = next;
-    else all.unshift(next);
+    else if (insert) all.unshift(next);
+    else return next;
     writeJSON(KEY, all);
     return next;
   },
@@ -70,7 +73,7 @@ export const jobsRepo = {
   },
   create(fields: Pick<Job, "name" | "client" | "address">): Job {
     const now = new Date().toISOString();
-    return jobsRepo.save({ id: newId(), ...fields, scope: "", status: "draft", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } });
+    return jobsRepo.save({ id: newId(), ...fields, scope: "", status: "draft", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } }, true);
   },
   addItem(jobId: string, item: Omit<JobItem, "id" | "addedAt">) {
     const job = jobsRepo.get(jobId);
