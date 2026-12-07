@@ -8,8 +8,9 @@ export interface QuoteMaterial { name: string; qty: number; unit: string }
 /** Everything about a job's money in one pure function (used by screen + PDF). */
 export function jobTotals(job: Job, prices: PriceBook) {
   const all: MaterialLine[] = job.items.flatMap((i) => i.lines);
-  const { total: materialsSubtotal } = priceLines(all, prices);
-  const subs = (job.bid.lines ?? []).reduce((t, l) => t + (Number.isFinite(l.amount) ? l.amount : 0), 0);
+  // A sent quote keeps the prices it went out with.
+  const { total: materialsSubtotal } = priceLines(all, job.priceLock?.prices ?? prices);
+  const subs = (job.bid.lines ?? []).reduce((t, l) => t + (Number.isFinite(l.amount) && l.amount > 0 ? l.amount : 0), 0);
   const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs });
 
   // Combine the same material across items for the client's list.

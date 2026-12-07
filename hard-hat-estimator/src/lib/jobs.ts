@@ -48,6 +48,8 @@ export interface Job {
   /** Only the fields the user set; the rest come from the job each time. */
   bidRequest?: Partial<BidRequest>;
   bidsIn?: ReceivedBid[];
+  /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
+  priceLock?: { at: string; prices: Record<string, number> };
 }
 
 export const DEFAULT_BID: BidSettings = {

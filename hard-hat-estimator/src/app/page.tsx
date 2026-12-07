@@ -31,8 +31,30 @@ export default function Home() {
         <div className="hazard absolute inset-x-0 bottom-0 h-3" />
       </header>
 
-      <main className="flex flex-col gap-5 px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5">
+      <main id="main" tabIndex={-1} className="outline-none flex flex-col gap-5 px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5">
         <InstallPrompt />
+        {recent.length > 0 && (
+          <section>
+            <div className="mb-2 flex items-center justify-between px-1">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">Pick up where you left off</h2>
+              <Link href="/jobs" className="text-sm font-medium text-hat-ink">See all</Link>
+            </div>
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+              {recent.map((j) => (
+                <li key={j.id}>
+                  <Link href={`/jobs/view?id=${j.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-surface-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-medium">{j.name}</div>
+                      <div className="truncate text-xs text-subtle">{j.client || "No client"} · {j.items.length} {j.items.length === 1 ? "item" : "items"}</div>
+                    </div>
+                    <span className="tnum text-sm font-semibold">{money(jobTotals(j, prices).bid.bid)}</span>
+                    <ChevronRight className="h-4 w-4 text-subtle" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <h2 className="display px-1 text-[26px] leading-[1.05]">What are we estimating?</h2>
 
         <div className="grid grid-cols-2 gap-3">
@@ -41,7 +63,7 @@ export default function Home() {
             return (
               <Link key={id} href={`/${id}`}
                 className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-colors active:border-hat/60 active:bg-surface-2">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Icon className="h-6 w-6" /></div>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat text-black"><Icon className="h-6 w-6" /></div>
                 <div>
                   <div className="display text-[22px] leading-none">{SPECS[id].title}</div>
                   <div className="mt-1.5 min-h-[2.5em] text-xs leading-snug text-mute">{SPECS[id].blurb}</div>
@@ -49,11 +71,11 @@ export default function Home() {
               </Link>
             );
           })}
-          <Link href="/jobs" className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl bg-hat p-4 text-black active:bg-hat-dark">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-black/10"><Briefcase className="h-6 w-6" /></div>
+          <Link href="/jobs" className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl border-2 border-dashed border-line bg-surface-2 p-4 active:border-hat/60">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-fg"><Briefcase className="h-6 w-6" /></div>
             <div>
               <div className="display text-[22px] leading-none">My Jobs</div>
-              <div className="mt-1.5 text-xs font-medium leading-snug text-black/70">
+              <div className="mt-1.5 text-xs leading-snug text-mute">
                 {loaded && jobs.length ? `${jobs.length} saved ${jobs.length === 1 ? "job" : "jobs"}` : "Estimates & bids"}
               </div>
             </div>
@@ -84,7 +106,7 @@ export default function Home() {
             <div className="display text-[22px] leading-none">Prices</div>
             <div className="mt-1 text-xs text-mute">Your supplier&apos;s price for every material</div>
           </div>
-          {pricesLoaded && (usingExamples ? <Pill tone="hat">Examples</Pill> : <Pill tone="good">Set</Pill>)}
+          {pricesLoaded && (usingExamples ? <Pill tone="hat">Sample prices</Pill> : <Pill tone="good">Set</Pill>)}
           <ChevronRight className="h-5 w-5 text-subtle" />
         </Link>
 
@@ -105,28 +127,6 @@ export default function Home() {
           </a>
         </div>
 
-        {recent.length > 0 && (
-          <section>
-            <div className="mb-2 flex items-center justify-between px-1">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">Recent jobs</h2>
-              <Link href="/jobs" className="text-sm font-medium text-hat-ink">See all</Link>
-            </div>
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
-              {recent.map((j) => (
-                <li key={j.id}>
-                  <Link href={`/jobs/view?id=${j.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-surface-2">
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-medium">{j.name}</div>
-                      <div className="truncate text-xs text-subtle">{j.client || "No client"} · {j.items.length} {j.items.length === 1 ? "item" : "items"}</div>
-                    </div>
-                    <span className="tnum text-sm font-semibold">{money(jobTotals(j, prices).bid.bid)}</span>
-                    <ChevronRight className="h-4 w-4 text-subtle" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
         <Footer />
       </main>
       <TabBar />

@@ -17,12 +17,27 @@ export function exportBackup(): Blob {
 const MAX_BYTES = 5_000_000;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
+const isNum = (x: unknown) => typeof x === "number" && Number.isFinite(x);
+const isStr = (x: unknown, max = 5000) => typeof x === "string" && x.length <= max;
+const optStr = (x: unknown, max = 5000) => x === undefined || isStr(x, max);
+/** A job has to look like one all the way down, or the job screen and PDF could crash on it. */
+function isJob(j: unknown): boolean {
+  if (!isObj(j) || !isStr(j.id, 100) || !isStr(j.name, 300) || !Array.isArray(j.items) || j.items.length > 200) return false;
+  if (!optStr(j.client, 300) || !optStr(j.address, 500) || !optStr(j.scope, 20000)) return false;
+  if (j.bid !== undefined && !isObj(j.bid)) return false;
+  if (isObj(j.bid) && Object.entries(j.bid).some(([k, x]) => k !== "lines" && k !== "laborMode" && k !== "laborUnit" && k !== "showBreakdown" && !isNum(x))) return false;
+  if (isObj(j.bid) && j.bid.lines !== undefined && !(Array.isArray(j.bid.lines) && j.bid.lines.every((l) => isObj(l) && isStr(l.id, 100) && isStr(l.name, 300) && isNum(l.amount)))) return false;
+  if (j.bidsIn !== undefined && !(Array.isArray(j.bidsIn) && j.bidsIn.length <= 200 && j.bidsIn.every((b) => isObj(b) && isStr(b.id, 100) && isNum(b.amount)))) return false;
+  return j.items.every((i) => isObj(i) && isStr(i.id, 100) && isStr(i.calculator, 30) && isStr(i.title, 300) && Array.isArray(i.lines) && Array.isArray(i.stats)
+    && i.lines.every((l) => isObj(l) && isStr(l.priceKey, 100) && isStr(l.name, 300) && isNum(l.qty) && isStr(l.unit, 30)));
+}
+
 /** Only these keys come back from a backup, each checked for the right shape. Never plan or caches. */
 export const RESTORABLE: Record<string, (v: unknown) => boolean> = {
-  jobs: (v) => Array.isArray(v) && v.every((j) => isObj(j) && typeof j.id === "string" && typeof j.name === "string" && Array.isArray(j.items)),
+  jobs: (v) => Array.isArray(v) && v.length <= 2000 && v.every(isJob),
   prices: (v) => isObj(v) && Object.values(v).every((x) => typeof x === "number" && Number.isFinite(x) && x >= 0),
   business: (v) => isObj(v) && ["name", "phone", "email", "license", "logo"].every((k) => v[k] === undefined || typeof v[k] === "string")
-    && (!v.logo || /^data:image\/(png|jpe?g|webp);base64,/.test(String(v.logo))),
+    && (!v.logo || (String(v.logo).length < 700_000 && /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v.logo)))),
   "pros-where": (v) => typeof v === "string" && v.length < 100,
   "bids-state": (v) => typeof v === "string" && v.length <= 2,
 };

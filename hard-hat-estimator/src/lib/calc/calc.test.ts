@@ -101,6 +101,7 @@ describe("bid", () => {
   });
   it("splits deposit and balance", () => {
     expect(depositSplit(2349.6, 30)).toEqual({ deposit: 704.88, balance: 1644.72 });
+    expect(depositSplit(1000, 150)).toEqual({ deposit: 1000, balance: 0 });
     expect(depositSplit(1000, 0)).toEqual({ deposit: 0, balance: 1000 });
   });
   it("20% markup ≈ 16.7% margin", () => {

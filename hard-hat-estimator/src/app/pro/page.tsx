@@ -32,7 +32,7 @@ export default function ProPage() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.08em] text-hat">{launch ? "After launch" : "Pro"}</div>
-              <div className="display tnum mt-1 text-[40px] leading-none">${PRO.monthly}<span className="text-lg text-white/70"> /mo</span></div>
+              <div className="display tnum mt-1 text-[40px] leading-none">${PRO.monthly}<span className="text-xl text-white"> /mo</span></div>
               <div className="mt-1 text-sm text-white/75">or ${PRO.yearly}/year — save {Math.round((1 - PRO.yearly / (PRO.monthly * 12)) * 100)}%</div>
             </div>
             <span className="rounded-full bg-hat px-2.5 py-1 text-xs font-extrabold text-black">Founder price</span>
@@ -42,10 +42,10 @@ export default function ProPage() {
             {PRO.checkoutUrl ? (
               <a href={PRO.checkoutUrl} target="_blank" rel="noopener"><Button className="w-full">Upgrade to Pro</Button></a>
             ) : (
-              <a href={BRAND.socials.instagramDm} target="_blank" rel="noopener"><Button className="w-full">Save my founder price</Button></a>
+              <a href={BRAND.socials.instagramDm} target="_blank" rel="noopener"><Button className="w-full">DM us to lock ${PRO.monthly}/mo</Button></a>
             )}
           </div>
-          {!PRO.checkoutUrl && <p className="mt-2 text-center text-xs text-white/70">Opens an Instagram DM to {BRAND.handle}. Send “PRO” and we&apos;ll hold the founder price for you — nothing is charged now.</p>}
+          {!PRO.checkoutUrl && <p className="mt-2 text-center text-xs text-white/70">Opens an Instagram DM to {BRAND.handle}. Send “PRO” and we&apos;ll hold this price for you. No payment now, and we&apos;ll message you before paid plans start. Cancel any time once they do.</p>}
         </section>
 
         <Card>

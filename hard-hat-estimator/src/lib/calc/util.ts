@@ -1,7 +1,10 @@
-/** Treat NaN / Infinity / negative inputs as 0 so a half-typed form never breaks the math. */
+/** Biggest number any input can be; stops typos like 1e308 turning into Infinity. */
+export const MAX_INPUT = 1e8;
+
+/** Treat NaN / Infinity / negative inputs as 0 (and cap huge ones) so a half-typed form never breaks the math. */
 export function n(x: unknown): number {
   const v = typeof x === "number" ? x : parseFloat(String(x ?? ""));
-  return Number.isFinite(v) && v > 0 ? v : 0;
+  return Number.isFinite(v) && v > 0 ? Math.min(v, MAX_INPUT) : 0;
 }
 
 /**

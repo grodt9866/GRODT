@@ -47,7 +47,8 @@ export function calcConcrete(input: ConcreteInput, rules: Rules = ruleDefaults(C
 
   const line =
     input.buyAs === "readymix"
-      ? { priceKey: "concrete_readymix_yd", name: "Ready-mix concrete", qty: readyMixYd3, unit: "cu yd" }
+      ? { priceKey: "concrete_readymix_yd", name: "Ready-mix concrete", qty: readyMixYd3, unit: "cu yd",
+          ...(readyMixYd3 > 0 && readyMixYd3 < 1 ? { note: "Under 1 cu yd: most plants add a short-load fee. Ask yours." } : {}) }
       : { priceKey: `concrete_bag_${input.bagSize}`, name: `Concrete mix ${input.bagSize} lb bags`, qty: bags, unit: "bag" };
 
   return {

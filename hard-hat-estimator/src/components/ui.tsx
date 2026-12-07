@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Briefcase, Check, Clipboard, ChevronDown, ChevronLeft, ChevronRight, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
+import { Briefcase, Check, Clipboard, ChevronDown, ChevronLeft, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
 
 /* ---------- Layout ---------- */
 
@@ -33,7 +33,7 @@ export function IconButton({ label, onClick, children }: { label: string; onClic
 
 export function Page({ children, bottom = "tabs" }: { children: ReactNode; bottom?: "tabs" | "bar" | "none" }) {
   const pad = bottom === "none" ? "pb-6" : "pb-[calc(7rem+env(safe-area-inset-bottom))]";
-  return <main className={`flex flex-col gap-4 px-4 pt-4 ${pad}`}>{children}</main>;
+  return <main id="main" tabIndex={-1} className={`flex flex-col gap-4 px-4 pt-4 outline-none ${pad}`}>{children}</main>;
 }
 
 export function Card({ children, className = "", flush = false }: { children: ReactNode; className?: string; flush?: boolean }) {
@@ -103,7 +103,7 @@ export function BottomBar({ label, value, children }: { label: string; value: st
       <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{label}</div>
-          <div className="display tnum truncate text-[28px] leading-tight text-hat-ink">{value}</div>
+          <div className="display tnum truncate text-[28px] leading-tight text-hat-ink" aria-live="polite" aria-atomic="true">{value}</div>
         </div>
         {children}
       </div>
@@ -142,10 +142,10 @@ function FieldLabel({ children }: { children: ReactNode }) {
 
 /** Numeric field that keeps what the user types (so "1." or "" work). */
 export function NumberField({
-  label, value, onChange, unit, prefix, step = 1, stepper = false, placeholder, compact = false, hideLabel = false,
+  label, value, onChange, unit, prefix, step = 1, stepper = false, placeholder, compact = false, hideLabel = false, onBlur,
 }: {
   label: string; value: string; onChange: (v: string) => void; unit?: string; prefix?: string; step?: number;
-  stepper?: boolean; placeholder?: string; compact?: boolean; hideLabel?: boolean;
+  stepper?: boolean; placeholder?: string; compact?: boolean; hideLabel?: boolean; onBlur?: () => void;
 }) {
   const bump = (d: number) => onChange(String(Math.max(0, Math.round(((parseFloat(value) || 0) + d) * 1000) / 1000)));
   const input = (
@@ -159,7 +159,8 @@ export function NumberField({
       {prefix && <span className="flex items-center pl-3 text-subtle">{prefix}</span>}
       <input
         type="number" inputMode="decimal" min={0} step="any" value={value} placeholder={placeholder ?? "0"}
-        aria-label={label} onChange={(e) => onChange(e.target.value)} onFocus={(e) => e.target.select()}
+        aria-label={unit && !label.includes(unit) ? `${label} (${unit})` : label} onChange={(e) => onChange(e.target.value)} onFocus={(e) => e.target.select()}
+        onBlur={onBlur}
         className={`tnum w-full min-w-0 bg-transparent font-semibold text-fg outline-none placeholder:font-normal placeholder:text-subtle
           ${compact ? "px-2 text-base" : "px-3 text-lg"} ${stepper ? "text-center" : ""} ${prefix ? "pl-1" : ""}`}
       />
@@ -176,8 +177,8 @@ export function NumberField({
   return <label className="block"><FieldLabel>{label}</FieldLabel>{input}</label>;
 }
 
-export function TextField({ label, value, onChange, placeholder, multiline, type = "text" }: {
-  label: string; value: string; onChange: (v: string) => void; placeholder?: string; multiline?: boolean; type?: string;
+export function TextField({ label, value, onChange, placeholder, multiline, type = "text", hint }: {
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string; multiline?: boolean; type?: string; hint?: string;
 }) {
   const cls = "w-full rounded-xl border border-line bg-ink px-3 text-base text-fg outline-none transition placeholder:text-subtle focus:shadow-[0_0_0_3px_var(--hh-focus)] focus:border-transparent";
   return (
@@ -188,6 +189,7 @@ export function TextField({ label, value, onChange, placeholder, multiline, type
       ) : (
         <input type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={`${cls} h-12`} />
       )}
+      {hint && <span className="mt-1.5 block text-xs text-subtle">{hint}</span>}
     </label>
   );
 }
@@ -202,7 +204,17 @@ export function Segmented<T extends string | number | boolean>({ label, value, o
         {options.map((o) => {
           const on = value === o.value;
           return (
-            <button key={String(o.value)} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)}
+            <button key={String(o.value)} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} onClick={() => onChange(o.value)}
+              onKeyDown={(e) => {
+                const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+                if (!step) return;
+                e.preventDefault();
+                const i = options.findIndex((x) => x.value === value);
+                const next = options[(i + step + options.length) % options.length];
+                onChange(next.value);
+                const sib = (e.currentTarget.parentElement?.children[options.indexOf(next)] as HTMLElement | undefined);
+                sib?.focus();
+              }}
               className={`flex-1 rounded-lg text-[15px] font-semibold transition-colors ${on ? "bg-hat text-black" : "text-mute active:bg-surface-2"}`}>
               {o.label}
             </button>
@@ -249,10 +261,11 @@ export function Disclaimer() {
 
 export function ExampleBanner() {
   return (
-    <Link href="/prices" className="flex items-center gap-3 rounded-xl border border-hat/30 bg-hat/10 px-3 py-2.5 text-sm active:bg-hat/20">
+    <Link href="/prices" className="flex items-center gap-3 rounded-xl border-l-4 border-hat bg-hat/10 px-3 py-2.5 text-sm active:bg-hat/20">
       <Info className="h-5 w-5 shrink-0 text-hat-ink" />
-      <span className="flex-1 font-medium text-fg">Example prices — enter your supplier&apos;s.</span>
-      <span className="flex items-center font-semibold text-hat-ink">Set<ChevronRight className="h-4 w-4" /></span>
+      <span className="flex-1"><span className="block font-semibold text-fg">Sample prices, not your store&apos;s</span>
+        <span className="block text-xs text-mute">Totals are a ballpark until you add yours.</span></span>
+      <span className="flex h-9 shrink-0 items-center rounded-lg bg-hat px-3 font-semibold text-black">Set my prices</span>
     </Link>
   );
 }
@@ -305,15 +318,23 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
 
 export function useToast(): [ReactNode, (msg: string) => void] {
   const [msg, setMsg] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const show = (m: string) => {
     setMsg(m);
-    setTimeout(() => setMsg(""), 4000);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMsg(""), Math.max(4000, m.length * 70));
   };
-  const node = msg ? (
-    <div role="status" className="animate-sheet fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[60] mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-2xl">
-      <Check className="h-4 w-4 text-emerald-600" />{msg}
+  // The live region is always in the page so screen readers announce each new message.
+  const node = (
+    <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[60] flex justify-center px-4">
+      {msg && (
+        <div className="animate-sheet flex max-w-[90vw] items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-2xl">
+          <Check className="h-4 w-4 shrink-0 text-emerald-600" />{msg}
+        </div>
+      )}
     </div>
-  ) : null;
+  );
   return [node, show];
 }
 

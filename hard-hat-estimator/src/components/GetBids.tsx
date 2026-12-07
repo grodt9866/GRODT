@@ -14,7 +14,7 @@ import type { BusinessInfo } from "@/lib/business";
 import type { QuoteMaterial } from "@/lib/quote";
 import { bidRequestFileName, downloadBlob, makeBidRequestPdf, sharePdf } from "@/lib/pdf";
 import { Button, Modal, Section, NumberField, Pill, SelectField, TextField, Toggle, money } from "./ui";
-import { Check, Copy, Download, External, Mail, Message, Phone, Pin, Plus, Search, Share, Shield, Trash } from "./icons";
+import { Check, Copy, Download, External, Mail, Message, Phone, Plus, Search, Share, Shield, Trash } from "./icons";
 
 const sub = "mb-2 mt-5 text-[13px] font-semibold text-fg first:mt-0";
 const chip = "inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-2 px-3 text-sm font-semibold active:bg-line";
@@ -77,7 +77,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
           <TextField label="Bid deadline" type="date" value={req.due} onChange={(v) => save({ due: v })} />
         </div>
         <TextField label="Notes for bidders (optional)" multiline value={req.notes} onChange={(v) => save({ notes: v })}
-          placeholder="Access, schedule, labor only or labor + materials…" />
+          placeholder="Access, schedule, labor only or with materials" hint="Leave out your client's name, address and phone." />
         <Toggle label="Show quantities to bidders" value={req.includeQuantities} onChange={(v) => save({ includeQuantities: v })} />
       </div>
 
@@ -141,7 +141,6 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
       {bids.length === 0 && <p className="mb-3 text-sm text-mute">When bids come back by text or email, log them here to compare price, timing and license side by side.</p>}
       <ul className="flex flex-col gap-2">
         {cmp.sorted.map((b) => {
-          const diff = cmp.vsEstimate[b.id];
           const tel = telHref(b.phone);
           return (
             <li key={b.id} className={`rounded-xl border p-3 ${b.accepted ? "border-hat bg-hat/5" : "border-line"}`}>
@@ -159,7 +158,6 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
                 </button>
                 <div className="shrink-0 text-right">
                   <div className="display tnum text-[22px] leading-none">{b.amount > 0 ? money(b.amount) : "—"}</div>
-                  {diff !== undefined && diff !== 0 && <div className={`mt-1 text-xs tnum ${diff > 0 ? "text-mute" : "text-good"}`}>{diff > 0 ? "+" : diff < 0 ? "−" : ""}{money(Math.abs(diff))} vs your cost</div>}
                 </div>
               </div>
               {b.notes && <p className="mt-2 text-[13px] text-mute">{b.notes}</p>}
@@ -167,7 +165,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
                 const inBid = (job.bid.lines ?? []).some((l) => l.id === `bid-${b.id}`);
                 return (
                   <button disabled={inBid} className={chip + " mt-2.5 w-full disabled:opacity-60"}
-                    onClick={() => { jobsRepo.save({ ...job, bid: { ...job.bid, lines: [...(job.bid.lines ?? []), { id: `bid-${b.id}`, name: `${b.from}${req.trade ? ` (${req.trade.toLowerCase()})` : ""}`, amount: b.amount, kind: "sub" }] } }); onToast("Added to your bid builder"); }}>
+                    onClick={() => { jobsRepo.save({ ...job, bid: { ...job.bid, lines: [...(job.bid.lines ?? []), { id: `bid-${b.id}`, name: `${b.from}${req.trade ? ` (${req.trade.toLowerCase()})` : ""}`, amount: b.amount, kind: "sub" }] } }); onToast("Added. If this sub replaces your own labor or materials, lower those so they aren't counted twice."); }}>
                     <Plus className="h-4 w-4" />{inBid ? "In your bid as a sub cost" : "Add to my bid as a sub cost"}
                   </button>
                 );
@@ -187,7 +185,6 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
         onClick={() => setEditing({ id: newId(), from: "", phone: "", email: "", amount: 0, days: 0, start: "", license: "", insured: false, notes: "", at: new Date().toISOString() })}>
         <Plus className="h-5 w-5" />Add a bid you received
       </Button>
-      {yourEstimate > 0 && bids.length > 0 && <p className="mt-2 flex items-center gap-1.5 text-xs text-subtle"><Pin className="h-3.5 w-3.5" />Compared with your job cost of {money(yourEstimate)}.</p>}
 
       {editing && (
         <BidEditor bid={editing} isNew={!bids.some((b) => b.id === editing.id)} onClose={() => setEditing(null)}

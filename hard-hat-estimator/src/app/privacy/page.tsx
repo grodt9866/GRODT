@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { AMAZON_DISCLOSURE, BRAND } from "@/lib/brand";
 import { Card, Footer, Page, TabBar, TopBar } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "Privacy · Hard Hat Estimator",
-  description: "What Hard Hat Estimator stores, what it shares, and how to delete it.",
-};
+export const metadata = pageMeta("privacy/", "Privacy | Hard Hat Estimator", "What Hard Hat Estimator stores, what it shares, and how to delete it.");
 
 const H = ({ children }: { children: React.ReactNode }) => <h2 className="mb-2 text-base font-bold">{children}</h2>;
 const P = ({ children }: { children: React.ReactNode }) => <p className="mb-3 text-[15px] leading-relaxed text-mute last:mb-0">{children}</p>;
@@ -17,7 +14,7 @@ export default function PrivacyPage() {
       <Page>
         <Card>
           <H>The short version</H>
-          <P>No accounts, no tracking, no ads. Your jobs, clients, prices and business details are saved only in this browser on this device. We never see them.</P>
+          <P>No accounts, no tracking cookies and no analytics. Your jobs, clients, prices and business details are saved only in this browser on this device, and we don&apos;t collect them.</P>
         </Card>
         <Card>
           <H>What&apos;s stored on your device</H>
@@ -27,12 +24,17 @@ export default function PrivacyPage() {
         <Card>
           <H>What leaves your device</H>
           <P><b>Only what you send.</b> Quotes, bid requests and share images go wherever you send them (text, email, the share sheet). A bid request includes the project name, area, scope, notes, any quantities you choose, and your business name, phone and email — never your client&apos;s name, street address or your prices.</P>
-          <P><b>Local Pros directory.</b> The app downloads the public list of approved pros from a published Google Sheet, so Google sees that request (like any website visit). Nothing about you or your jobs is sent.</P>
+          <P><b>Local Pros directory.</b> The app downloads the public list of approved pros from a published Google Sheet, so Google sees that request (like any website visit). Nothing about your jobs is sent.</P>
+          <P><b>Hosting.</b> The app is served by GitHub Pages. Like any web host, GitHub sees your IP address and browser when you load the app; see GitHub&apos;s privacy statement.</P>
           <P><b>Links out.</b> Amazon, Google Maps, government bid boards and social links open those sites, which have their own privacy policies. {AMAZON_DISCLOSURE}</P>
         </Card>
         <Card>
           <H>Listed pros</H>
-          <P>If you apply to the Local Pros directory, the business name, trades, city, phone, email, website and license number you submit are published publicly once approved. To change or remove a listing, message {BRAND.handle} on Instagram.</P>
+          <P>If you apply to the Local Pros directory, the business name, trades, city, phone, email, website and license number you submit are published publicly once approved. To change or remove a listing, message {BRAND.handle} on Instagram; we aim to take listings down within 7 days. Only list a business you own or are allowed to list.</P>
+        </Card>
+        <Card>
+          <H>Kids and questions</H>
+          <P>The app is made for adults and isn&apos;t aimed at children under 13. Questions about privacy? Message {BRAND.handle} on Instagram.</P>
         </Card>
         <p className="px-1 text-xs text-subtle">Last updated December 2026.</p>
         <Footer />

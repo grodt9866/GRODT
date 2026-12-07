@@ -10,6 +10,7 @@ const groups = [...new Set(PRICE_ITEMS.map((p) => p.group))];
 export default function PricesPage() {
   const { custom, setCustom, usingExamples } = usePrices();
   const [adj, setAdj] = useState("");
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
   const setCount = PRICE_ITEMS.filter((p) => custom[p.key] !== undefined).length;
 
   return (
@@ -21,12 +22,12 @@ export default function PricesPage() {
             <Info className="h-5 w-5 shrink-0 text-hat-ink" />
             <div>
               <p className="font-semibold">Add your supplier&apos;s prices for a bid-ready total.</p>
-              <p className="mt-1 text-sm text-mute">Until you do, the grey sample prices are used. Prices near you are higher or lower? Adjust them all at once below. Your prices stay on this device.</p>
+              <p className="mt-1 text-sm text-mute">Until you do, the grey sample prices are used. You can also move all the sample prices up or down at once below. Your prices stay on this device.</p>
             </div>
           </div>
         )}
         <section className="rounded-2xl border border-line bg-surface p-4">
-          <NumberField compact label="Prices near you higher or lower? Adjust every sample price by" unit="%" value={adj} onChange={setAdj} placeholder="10" />
+          <NumberField compact label="Adjust all sample prices by a percentage" unit="%" value={adj} onChange={setAdj} placeholder="10" />
           <div className="mt-3 grid grid-cols-2 gap-3">
             {([["Raise", 1], ["Lower", -1]] as const).map(([label, sign]) => (
               <Button key={label} size="md" variant="secondary" disabled={!(parseFloat(adj) > 0 && parseFloat(adj) < 100)} onClick={() => {
@@ -40,6 +41,7 @@ export default function PricesPage() {
               }}>{label} {parseFloat(adj) > 0 ? `${parseFloat(adj)}%` : ""}</Button>
             ))}
           </div>
+          <p className="mt-2 text-xs text-subtle">{parseFloat(adj) > 0 && parseFloat(adj) < 100 ? "Prices you've set yourself stay as they are." : "Type a percentage (1–99) to turn these on."}</p>
         </section>
         {groups.map((g) => (
           <section key={g}>
@@ -57,16 +59,17 @@ export default function PricesPage() {
                     </div>
                     <div className="w-32 shrink-0">
                       <NumberField compact hideLabel prefix="$" label={`${p.name} price per ${p.unit}`}
-                        value={mine ? String(custom[p.key]) : ""} placeholder={p.example.toFixed(2)}
-                        onChange={(v) =>
-                          setCustom((c) => {
-                            const next = { ...c };
-                            const num = parseFloat(v);
-                            if (v === "" || !Number.isFinite(num)) delete next[p.key];
-                            else next[p.key] = num;
-                            return next;
-                          })
-                        } />
+                        value={drafts[p.key] ?? (mine ? String(custom[p.key]) : "")} placeholder={p.example.toFixed(2)}
+                        onBlur={() => {
+                          if (drafts[p.key] === "") setCustom((c) => { const next = { ...c }; delete next[p.key]; return next; });
+                          setDrafts((d) => { const n = { ...d }; delete n[p.key]; return n; });
+                        }}
+                        onChange={(v) => {
+                          // Keep what's typed while typing; only save a real price (0 or more). An empty box goes back to the sample price.
+                          setDrafts((d) => ({ ...d, [p.key]: v }));
+                          const num = parseFloat(v);
+                          if (Number.isFinite(num) && num >= 0) setCustom((c) => ({ ...c, [p.key]: Math.min(num, 1e6) }));
+                        }} />
                     </div>
                   </li>
                 );
@@ -75,8 +78,8 @@ export default function PricesPage() {
           </section>
         ))}
         {setCount > 0 && (
-          <Button variant="secondary" onClick={() => confirm("Clear all your prices and go back to example prices?") && setCustom({})}>
-            Reset to example prices
+          <Button variant="secondary" onClick={() => confirm("Clear all your prices and go back to sample prices?") && setCustom({})}>
+            Reset to sample prices
           </Button>
         )}
         <Footer />

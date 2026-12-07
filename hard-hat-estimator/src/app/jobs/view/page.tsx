@@ -46,9 +46,19 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** Percent fields can't pass 100 (markup can go to 1000); nothing goes below 0. */
+function clampField(k: keyof BidSettings, v: number): number {
+  if (!Number.isFinite(v) || v < 0) return 0;
+  const max = k === "markupPct" ? 1000 : /Pct$/.test(k) ? 100 : 1e8;
+  return Math.min(v, max);
+}
+
 function JobDetail({ job }: { job: Job }) {
   const router = useRouter();
-  const { prices, usingExamples } = usePrices();
+  const { prices: livePrices, usingExamples: liveExamples } = usePrices();
+  // Once a quote goes out, its prices are locked so later price edits don't change a sent bid.
+  const prices = job.priceLock?.prices ?? livePrices;
+  const usingExamples = job.priceLock ? false : liveExamples;
   const { can } = usePlan();
   const [biz] = useBusiness();
   const [busy, setBusy] = useState(false);
@@ -60,7 +70,7 @@ function JobDetail({ job }: { job: Job }) {
   const [draft, setDraft] = useState<Record<string, string>>({});
   const bidField = (k: keyof BidSettings, label: string, unit?: string, prefix?: string) => (
     <NumberField label={label} unit={unit} prefix={prefix} value={draft[k] ?? String(bidSettings[k] || "")}
-      onChange={(v) => { setDraft((d) => ({ ...d, [k]: v })); update({ bid: { ...bidSettings, [k]: parseFloat(v) || 0 } }); }} />
+      onChange={(v) => { setDraft((d) => ({ ...d, [k]: v })); update({ bid: { ...bidSettings, [k]: clampField(k, parseFloat(v)) } }); }} />
   );
 
   const { materialsSubtotal, bid, materials } = jobTotals({ ...job, bid: bidSettings }, prices);
@@ -82,13 +92,25 @@ function JobDetail({ job }: { job: Job }) {
   const unpriced = job.items.flatMap((i) => priceLines(i.lines, prices).lines).filter((l) => l.qty > 0 && !(l.unitPrice > 0)).length;
   const { deposit, balance } = depositSplit(bid.bid, bidSettings.depositPct);
 
+  // Lock today's prices into the job the first time a quote leaves the app.
+  const lockPrices = () => {
+    if (job.priceLock) return true;
+    if ((usingExamples || unpriced > 0) && !confirm(unpriced > 0
+      ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
+      : "This quote uses sample prices, not your supplier's. Send it anyway?")) return false;
+    const keys = new Set(job.items.flatMap((i) => i.lines.map((l) => l.priceKey)));
+    update({ priceLock: { at: new Date().toISOString(), prices: Object.fromEntries([...keys].map((k) => [k, livePrices[k] ?? 0])) } });
+    return true;
+  };
   const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance,
     split: bidSettings.showBreakdown ? clientSplit(bid) : undefined });
   const onDownload = async () => {
+    if (!lockPrices()) return;
     setBusy(true);
     try { downloadBlob(await makePdf(), quoteFileName(job)); } finally { setBusy(false); }
   };
   const onShare = async () => {
+    if (!lockPrices()) return;
     setBusy(true);
     try {
       const r = await shareQuote(await makePdf(), job, bid.bid);
@@ -154,6 +176,14 @@ function JobDetail({ job }: { job: Job }) {
                 <Link href="/prices" className="font-semibold underline underline-offset-2">Set prices</Link></span>
             </div>
           )}
+          {job.priceLock && (
+            <div className="mx-4 mb-3 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 p-3 text-sm">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-mute" />
+              <span className="flex-1">Prices locked when you sent the quote on {new Date(job.priceLock.at).toLocaleDateString()}, so price changes won&apos;t move this bid.{" "}
+                <button type="button" className="font-semibold text-hat-ink underline underline-offset-2"
+                  onClick={() => confirm("Use your current prices? The bid total may change.") && update({ priceLock: undefined })}>Use current prices</button></span>
+            </div>
+          )}
           <div className="border-t border-line p-4">
             <div className="mb-2 text-xs text-subtle">Add an estimate</div>
             <div className="flex flex-wrap gap-2">
@@ -166,8 +196,6 @@ function JobDetail({ job }: { job: Job }) {
             {usingExamples && job.items.length > 0 && <div className="mt-3"><ExampleBanner /></div>}
           </div>
         </Card>
-
-        {job.items.length > 0 && <ToolsCard id={job.items[0].calculator} />}
 
         <Section title="Bid builder" summary={money(bid.bid)} defaultOpen>
           <div className="flex flex-col gap-5">
@@ -268,6 +296,7 @@ function JobDetail({ job }: { job: Job }) {
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
               <Toggle label="Show a materials / labor split on the quote" value={Boolean(bidSettings.showBreakdown)} onChange={(v) => update({ bid: { ...bidSettings, showBreakdown: v } })} />
+              {bidSettings.showBreakdown && <p className="-mt-1 text-xs leading-relaxed text-subtle">Overhead and profit are spread across both parts, so the client&apos;s materials figure is higher than your supplier cost.</p>}
               <p className="text-xs leading-relaxed text-subtle">The quote shows your business details, scope, materials and total — never your costs or markup.
                 {!biz.name && <> Add your business name and logo under <Link href="/jobs" className="text-hat-ink">My Jobs → Business profile</Link>.</>}</p>
               <div className="grid grid-cols-2 gap-3">
@@ -280,6 +309,7 @@ function JobDetail({ job }: { job: Job }) {
 
         <GetBids job={job} scope={scope} materials={materials} business={biz} yourEstimate={bid.jobCost} onToast={showToast} />
 
+        {job.items.length > 0 && <ToolsCard id={job.items[0].calculator} />}
         <Disclaimer />
         <Button variant="danger" size="md" onClick={() => { if (confirm(`Delete “${job.name}”? This can't be undone.`)) { jobsRepo.remove(job.id); router.push("/jobs"); } }}>
           <Trash className="h-4 w-4" />Delete job

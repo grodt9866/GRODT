@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ServiceWorker from "@/components/ServiceWorker";
+import { BRAND } from "@/lib/brand";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -8,7 +9,9 @@ const DESC = "Free material lists, costs and bids for drywall, paint, concrete, 
 
 export const metadata: Metadata = {
   ...(SITE ? { metadataBase: new URL(SITE + "/") } : {}),
-  title: "Hard Hat Estimator · Hard Hat Facts",
+  title: "Free Construction Material Calculator & Bid Builder | Hard Hat Estimator",
+  ...(SITE ? { alternates: { canonical: SITE + "/" } } : {}),
+  referrer: "strict-origin-when-cross-origin",
   description: DESC,
   openGraph: {
     title: "Hard Hat Estimator", description: DESC, siteName: "Hard Hat Facts", type: "website",
@@ -37,10 +40,22 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Static, build-time JSON (no user data): tells search engines this is a free web app by Hard Hat Facts.
+const JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: BRAND.name, url: SITE ? SITE + "/" : undefined, sameAs: [BRAND.socials.instagram, BRAND.socials.tiktok, BRAND.socials.youtube] },
+    { "@type": "WebApplication", name: "Hard Hat Estimator", url: SITE ? SITE + "/" : undefined, applicationCategory: "BusinessApplication", operatingSystem: "Any",
+      description: DESC, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: BRAND.name } },
+  ],
+}).replace(/</g, "\\u003c");
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body className="min-h-dvh antialiased">
+        <a href="#main" className="sr-only z-[100] rounded-lg bg-hat px-4 py-3 font-semibold text-black focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to content</a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         <div className="mx-auto flex min-h-dvh max-w-xl flex-col pb-[env(safe-area-inset-bottom)]">{children}</div>
         <ServiceWorker />
       </body>

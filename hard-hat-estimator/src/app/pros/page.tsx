@@ -92,7 +92,7 @@ export default function ProsPage() {
             </label>
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
               {["", ...TRADES].map((t) => (
-                <button key={t || "all"} onClick={() => setTrade(t)}
+                <button key={t || "all"} onClick={() => setTrade(t)} aria-pressed={trade === t}
                   className={`h-11 shrink-0 rounded-full border px-4 text-sm font-semibold ${trade === t ? "border-hat bg-hat text-black" : "border-line bg-surface text-mute"}`}>
                   {t || "All trades"}
                 </button>

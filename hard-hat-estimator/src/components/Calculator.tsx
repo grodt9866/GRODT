@@ -221,7 +221,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
         <Footer />
       </Page>
 
-      <BottomBar label={usingExamples ? "Materials · example prices" : "Materials total"} value={money(priced.total)}>
+      <BottomBar label={usingExamples ? "Materials · sample prices" : "Materials total"} value={money(priced.total)}>
         <Button onClick={() => setSaveOpen(true)}><Plus className="h-5 w-5" />Save to job</Button>
       </BottomBar>
 

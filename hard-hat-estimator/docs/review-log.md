@@ -31,3 +31,30 @@ Note: several reviewers flagged "Materials $0.00" on the sample job. That came f
 - **Ease of use:** the job screen folds into sections (Job details, Bid builder, Client quote, Get bids), each with a one-line summary. The shorter home hero fits all five calculators on the first screen. Clearer copy ("Add a bid you received", "Bid deadline", "Show quantities to bidders", one "List your business" action). Prices: one "adjust all sample prices by %" control and a highlight on rows you have set.
 - **Speed and offline:** pages open from cache after 3 seconds on a weak signal. One failed file no longer stops offline install. The previous version is kept during updates. Old .woff and non-Latin fonts are skipped (precache went from 101 to 83 files). The service worker registers after the page loads.
 - **Money and growth:** Pro page rewritten (free during launch, no card needed, plus a clear founder-price offer). "Tools for this job" is now on the job screen. Amazon buttons are quieter (outlined). An install prompt appears after the first saved job, and in Instagram/TikTok in-app browsers the app offers to open in the real browser. Share images and quote PDFs link back to the app. Each calculator has its own search title, description, canonical URL and preview image, and there is a sitemap.
+
+## Round 2
+
+| Factor | Average | Lowest | Highest |
+|---|---|---|---|
+| Visual polish | 7.3 | 7 | 8 |
+| Ease of use | 7.1 | 6 | 8 |
+| Trust | 6.5 | 5 | 8 |
+| Accuracy | 6.7 | 5 | 8 |
+| Speed | 8.0 | 7 | 9 |
+| Accessibility | 6.1 | 5 | 7 |
+| Mobile feel | 7.7 | 7 | 9 |
+| Brand fit | 8.7 | 7 | 9 |
+| Money potential | 5.8 | 4 | 7 |
+| Bugs | 6.6 | 4 | 8 |
+
+Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited gaps: the job page is long and the tools list interrupts the bid; a sent quote could change when prices changed; inputs had no limits; "sample prices" weren't obvious; the share and SEO set-up; keyboard and screen-reader gaps.
+
+### Fixed after round 2
+
+- **Trust and accuracy:** a quote locks its prices when it's sent (PDF or share), so later price edits don't change a sent bid, with a "Use current prices" button to unlock. Sending a quote built on sample or missing prices asks first. The deposit can't be over 100%, percent fields stop at 100 (markup at 1000), nothing goes negative, and huge typos are capped instead of becoming Infinity. The misleading "vs your cost" line on received bids is gone, and adding a sub's bid reminds you to lower your own labor or materials so they aren't counted twice. The client materials/labor split explains that overhead and profit are spread across both.
+- **Roofing:** 2/12 and 3/12 pitches, with two layers of underlayment below 4/12 and a note on the line. Concrete warns about short-load fees under 1 cu yd. Notes now show under each line in "What to buy".
+- **Ease of use:** "Tools for this job" moved to the bottom of the job. Your last jobs show at the top of home. My Jobs no longer looks like a sixth calculator, and the calculator icons are solid yellow. One name everywhere: "sample prices", with a clear "Set my prices" button. Prices keep what you type (no more wiping on a half-typed number), say why Raise/Lower is off, and reject negative prices.
+- **Accessibility:** Yes/No and other choice buttons work with arrow keys (one Tab stop each). Toasts are always-present live regions and stay longer for long messages. Bottom-bar totals are announced. Skip-to-content link. Trade filters say which is selected. Number fields read their unit.
+- **SEO:** every page has its own title, description, absolute canonical, and full share preview (no more lost image or type on calculator pages). My Jobs and Prices are noindex. Structured data for the app and the brand.
+- **Security and privacy:** backups are checked field by field (a hand-edited file can't crash the job screen), and the logo is size-capped. Referrer is limited for outside links. The bid notes field warns to leave out client details. Privacy page adds hosting, removal time and under-13 sections, and softer, accurate wording.
+- **Money:** Pro button now says exactly what happens ("DM us to lock $6.99/mo", no payment now, we message you before paid plans start).
