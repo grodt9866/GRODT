@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   referrer: "strict-origin-when-cross-origin",
   description: DESC,
   openGraph: {
-    title: "Hard Hat Estimator", description: DESC, siteName: "Hard Hat Facts", type: "website",
+    title: "Free Construction Material Calculator & Bid Builder", description: DESC, siteName: "Hard Hat Facts", type: "website",
+    ...(SITE ? { url: SITE + "/" } : {}),
     images: [{ url: SITE ? "og.png" : `${BASE}/og.png`, width: 1200, height: 630, alt: "Hard Hat Estimator by Hard Hat Facts" }],
   },
   twitter: { card: "summary_large_image", title: "Hard Hat Estimator", description: DESC, images: [SITE ? "og.png" : `${BASE}/og.png`] },

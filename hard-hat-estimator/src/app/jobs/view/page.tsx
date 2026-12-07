@@ -91,7 +91,8 @@ function JobDetail({ job }: { job: Job }) {
   const [draft, setDraft] = useState<Record<string, string>>({});
   const bidField = (k: keyof BidSettings, label: string, unit?: string, prefix?: string, hint?: string) => (
     <NumberField label={label} unit={unit} prefix={prefix} hint={hint} value={draft[k] ?? String(bidSettings[k] || "")}
-      onChange={(v) => { setDraft((d) => ({ ...d, [k]: v })); update({ bid: { ...bidSettings, [k]: clampField(k, parseFloat(v)) } }); }} />
+      onChange={(v) => { setDraft((d) => ({ ...d, [k]: v })); update({ bid: { ...bidSettings, [k]: clampField(k, parseFloat(v)) } }); }}
+      onBlur={() => setDraft((d) => { const rest = { ...d }; delete rest[k]; return rest; })} />
   );
 
   const { materialsSubtotal, bid, materials } = jobTotals({ ...job, bid: bidSettings }, prices);
@@ -115,6 +116,7 @@ function JobDetail({ job }: { job: Job }) {
 
   // Lock today's prices into the job the first time a quote leaves the app.
   const lockPrices = () => {
+    if (!(bid.bid > 0)) { alert("This quote comes to $0. Add an estimate or labor on the Price tab before sending it."); return false; }
     if (job.priceLock) return true;
     if ((usingExamples || unpriced > 0) && !confirm(unpriced > 0
       ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
@@ -231,6 +233,9 @@ function JobDetail({ job }: { job: Job }) {
               ))}
             </div>
             {usingExamples && job.items.length > 0 && <div className="mt-3"><ExampleBanner /></div>}
+            {job.items.length > 0 && (
+              <p className="mt-3 text-xs leading-relaxed text-subtle">The bid price ({money(bid.bid)}) is materials plus tax, labor, other costs, overhead and profit; set those on the <button type="button" className="font-semibold text-hat-ink underline underline-offset-2" onClick={() => pickTab("bid")}>Price</button> tab. Doing it yourself? Your cost is the materials total.</p>
+            )}
           </div>
         </Card>
 
@@ -351,10 +356,15 @@ function JobDetail({ job }: { job: Job }) {
           {!can("pdfQuotes") ? <ProGate feature="PDF quotes" /> : (
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
-              <Toggle label="Show a materials / labor split on the quote" value={Boolean(bidSettings.showBreakdown)} onChange={(v) => update({ bid: { ...bidSettings, showBreakdown: v } })} />
+              <Toggle label="Show the client a materials / labor split" value={Boolean(bidSettings.showBreakdown)} onChange={(v) => update({ bid: { ...bidSettings, showBreakdown: v } })} />
               {bidSettings.showBreakdown && <p className="-mt-1 text-xs leading-relaxed text-subtle">Overhead and profit are spread across both parts, so the client&apos;s materials figure is higher than your supplier cost.</p>}
-              <p className="text-xs leading-relaxed text-subtle">The quote shows your business details, scope, materials and total — never your costs or markup.
-                {!biz.name && <> Add your business name and logo under <Link href="/jobs" className="text-hat-ink">My Jobs → Business profile</Link>.</>}</p>
+              {!biz.name && (
+                <div className="flex items-start gap-2.5 rounded-xl border border-hat/50 bg-hat/10 p-3 text-sm">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-hat-ink" />
+                  <span>Your quote has no business name yet. <Link href="/jobs#business" className="font-semibold text-hat-ink underline underline-offset-2">Add your name and logo</Link> so clients know who it&apos;s from.</span>
+                </div>
+              )}
+              <p className="text-xs leading-relaxed text-subtle">The quote shows your business details, scope, materials and total, never your costs or markup.</p>
               <div className="grid grid-cols-3 gap-2">
                 <Button variant="secondary" size="md" onClick={() => setPreview(true)}><Eye className="h-5 w-5" />Preview</Button>
                 <Button variant="secondary" size="md" onClick={onDownload} disabled={busy}><Download className="h-5 w-5" />PDF</Button>

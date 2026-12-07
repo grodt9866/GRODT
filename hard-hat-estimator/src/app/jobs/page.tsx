@@ -91,7 +91,8 @@ export default function JobsPage() {
               </ul>
             )}
 
-            <details className="group rounded-2xl border border-line bg-surface">
+            <details id="business" ref={(el) => { if (el && typeof window !== "undefined" && window.location.hash === "#business" && !el.dataset.opened) { el.dataset.opened = "1"; el.open = true; el.scrollIntoView({ block: "start" }); } }}
+              className="group scroll-mt-20 rounded-2xl border border-line bg-surface">
               <summary className="flex min-h-16 cursor-pointer items-center gap-3 px-4">
                 <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-subtle">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

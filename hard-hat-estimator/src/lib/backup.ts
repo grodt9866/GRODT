@@ -37,7 +37,7 @@ function isReceivedBid(b: unknown): boolean {
 function isJob(j: unknown): boolean {
   if (!isObj(j) || !isStr(j.id, 100) || !isStr(j.name, 300) || !Array.isArray(j.items) || j.items.length > 200) return false;
   if (!optStr(j.client, 300) || !optStr(j.address, 500) || !optStr(j.scope, 20000)) return false;
-  if (j.bid !== undefined && !isObj(j.bid)) return false;
+  if (!isObj(j.bid)) return false;
   if (isObj(j.bid) && Object.entries(j.bid).some(([k, x]) => k !== "lines" && k !== "laborMode" && k !== "laborUnit" && k !== "showBreakdown" && !isNum(x))) return false;
   if (isObj(j.bid) && j.bid.lines !== undefined && !(Array.isArray(j.bid.lines) && j.bid.lines.every((l) => isObj(l) && isStr(l.id, 100) && isStr(l.name, 300) && isNum(l.amount)))) return false;
   if (j.priceLock !== undefined && !(isObj(j.priceLock) && isObj(j.priceLock.prices) && Object.values(j.priceLock.prices).every(isNum))) return false;

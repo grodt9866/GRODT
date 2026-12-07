@@ -232,6 +232,7 @@ export async function makeBidRequestPdf(b: BidPackage): Promise<Blob> {
   const grey = (v: number) => doc.setTextColor(v, v, v);
   const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
   let y = drawHeader(doc, b.business);
+  const need = (h: number) => { if (y + h > 715) { doc.addPage(); y = 60; } };
 
   grey(15); font("bold", 26); doc.text("Request for Bid", M, y);
   const meta: [string, string][] = [["RFB #", rfbNumber(b.job)], ["Date", new Date().toLocaleDateString("en-US")], ["Bids due", b.due ? new Date(b.due + "T12:00").toLocaleDateString("en-US") : "ASAP"]];
@@ -252,32 +253,33 @@ export async function makeBidRequestPdf(b: BidPackage): Promise<Blob> {
 
   font("bold", 8); grey(130); doc.text("SCOPE OF WORK", M, y); y += 14;
   font("normal", 10); grey(30);
-  const scope: string[] = doc.splitTextToSize(b.scope || "See quantities below.", CW).slice(0, 10);
-  scope.forEach((t) => { doc.text(t, M, y); y += 13.5; });
+  const scope: string[] = doc.splitTextToSize(b.scope || "See quantities below.", CW);
+  scope.forEach((t) => { need(14); doc.text(t, M, y); y += 13.5; });
   if (b.notes.trim()) {
     y += 6; font("bold", 8); grey(130); doc.text("NOTES", M, y); y += 14; font("normal", 10); grey(30);
-    (doc.splitTextToSize(b.notes.trim(), CW) as string[]).slice(0, 5).forEach((t) => { doc.text(t, M, y); y += 13.5; });
+    (doc.splitTextToSize(b.notes.trim(), CW) as string[]).forEach((t) => { need(14); doc.text(t, M, y); y += 13.5; });
   }
   y += 12;
 
   if (b.materials.length) {
+    need(60);
     font("bold", 8); grey(130); doc.text("ESTIMATED QUANTITIES (VERIFY ON SITE)", M, y); y += 8;
     doc.setFillColor(244, 244, 244); doc.rect(M, y, CW, 18, "F");
     font("bold", 8.5); grey(80);
     doc.text("Item", M + 8, y + 12); doc.text("Qty", R - 90, y + 12, { align: "right" }); doc.text("Unit", R - 8, y + 12, { align: "right" });
     y += 18; font("normal", 9.5); grey(25); doc.setDrawColor(232);
-    const max = 12;
-    b.materials.slice(0, max).forEach((m) => {
+    b.materials.forEach((m) => {
+      if (y + 18 > 715) { doc.addPage(); y = 60; font("normal", 9.5); grey(25); doc.setDrawColor(232); }
       doc.text(m.name, M + 8, y + 13); doc.text(String(m.qty), R - 90, y + 13, { align: "right" });
       doc.text(pluralUnit(m.unit, m.qty), R - 8, y + 13, { align: "right" });
       y += 18; doc.line(M, y, R, y);
     });
-    if (b.materials.length > max) { grey(120); doc.text(`+ ${b.materials.length - max} more`, M + 8, y + 13); y += 18; }
     y += 18;
   }
 
-  // What to include
-  y = Math.max(y, 520);
+  // What to include (kept together with the reply line and fine print)
+  if (doc.getNumberOfPages() === 1) y = Math.max(y, 520);
+  need(190);
   doc.setFillColor(12, 12, 12); doc.roundedRect(M, y, CW, 96, 6, 6, "F");
   font("bold", 10); doc.setTextColor(245, 183, 0); doc.text("PLEASE INCLUDE WITH YOUR BID", M + 18, y + 24);
   font("normal", 9.5); doc.setTextColor(235, 235, 235);
@@ -291,8 +293,13 @@ export async function makeBidRequestPdf(b: BidPackage): Promise<Blob> {
   font("normal", 8.5); grey(110);
   doc.text(doc.splitTextToSize("Quantities are estimates for bidding only. Bidders should verify measurements and conditions on site. This request is not a contract or a promise to award work.", CW), M, y);
 
-  font("normal", 7.5); grey(150);
-  madeWith(doc, W);
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    font("normal", 7.5); grey(150);
+    if (pages > 1) doc.text(`Page ${p} of ${pages}`, R, 30, { align: "right" });
+    madeWith(doc, W);
+  }
   return doc.output("blob");
 }
 

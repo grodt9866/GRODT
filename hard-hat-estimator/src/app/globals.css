@@ -58,7 +58,8 @@
   --font-sans: "Archivo", system-ui, sans-serif;
 }
 
-html { background: var(--hh-ink); }
+/* Keep focused fields clear of the sticky top bar / job tabs and the bottom total bar. */
+html { background: var(--hh-ink); scroll-padding-top: 8rem; scroll-padding-bottom: 7.5rem; }
 body {
   background: var(--hh-ink);
   color: var(--hh-fg);

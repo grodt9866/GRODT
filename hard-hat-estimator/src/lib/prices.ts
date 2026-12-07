@@ -13,6 +13,12 @@ export const PRICE_ITEMS: PriceItem[] = [
   { key: "drywall_sheet_4x8", group: "Drywall", name: "Drywall sheet 4×8", unit: "sheet", example: 16 },
   { key: "drywall_sheet_4x10", group: "Drywall", name: "Drywall sheet 4×10", unit: "sheet", example: 20 },
   { key: "drywall_sheet_4x12", group: "Drywall", name: "Drywall sheet 4×12", unit: "sheet", example: 24 },
+  { key: "drywall_sheet_4x8_typeX", group: "Drywall", name: 'Drywall sheet 4×8, 5/8" Type X', unit: "sheet", example: 19 },
+  { key: "drywall_sheet_4x10_typeX", group: "Drywall", name: 'Drywall sheet 4×10, 5/8" Type X', unit: "sheet", example: 24 },
+  { key: "drywall_sheet_4x12_typeX", group: "Drywall", name: 'Drywall sheet 4×12, 5/8" Type X', unit: "sheet", example: 29 },
+  { key: "drywall_sheet_4x8_mr", group: "Drywall", name: "Drywall sheet 4×8, moisture-resistant", unit: "sheet", example: 20 },
+  { key: "drywall_sheet_4x10_mr", group: "Drywall", name: "Drywall sheet 4×10, moisture-resistant", unit: "sheet", example: 25 },
+  { key: "drywall_sheet_4x12_mr", group: "Drywall", name: "Drywall sheet 4×12, moisture-resistant", unit: "sheet", example: 30 },
   { key: "drywall_mud_bucket", group: "Drywall", name: "Joint compound", unit: "bucket", example: 22 },
   { key: "drywall_tape_roll", group: "Drywall", name: "Joint tape", unit: "roll", example: 6 },
   { key: "drywall_screws_lb", group: "Drywall", name: "Drywall screws", unit: "lb", example: 9 },
@@ -32,6 +38,9 @@ export const PRICE_ITEMS: PriceItem[] = [
   { key: "roof_drip_edge_piece", group: "Roofing", name: "Drip edge 10 ft", unit: "piece", example: 9 },
   { key: "roof_ice_water_roll", group: "Roofing", name: "Ice & water shield", unit: "roll", example: 120 },
   { key: "roof_nails_lb", group: "Roofing", name: "Roofing nails", unit: "lb", example: 3 },
+  { key: "roof_pipe_boot", group: "Roofing", name: "Pipe boot", unit: "ea", example: 12 },
+  { key: "roof_vent", group: "Roofing", name: "Roof vent", unit: "ea", example: 25 },
+  { key: "roof_step_flashing", group: "Roofing", name: "Step flashing piece", unit: "piece", example: 0.6 },
 ];
 
 export const EXAMPLE_PRICES: PriceBook = Object.fromEntries(PRICE_ITEMS.map((p) => [p.key, p.example]));

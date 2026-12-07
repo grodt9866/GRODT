@@ -29,10 +29,14 @@ export interface RoofingInput {
   /** Optional lines, off unless asked for. */
   iceWater?: boolean;
   nails?: boolean;
+  /** Optional counts / lengths; 0 leaves the line out. */
+  pipeBoots?: number;
+  vents?: number;
+  stepFlashingFt?: number;
 }
 
 export const ROOFING_DEFAULT_INPUT: RoofingInput = {
-  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false,
+  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0,
 };
 
 export const ROOFING_RULES: RuleDef[] = [
@@ -92,7 +96,7 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
     ridgeLength, ridgeBundles, underlaymentRolls, dripEdgePieces, iceWaterRolls, nailsLb,
     stats: [
       // Say so when the pitch entered isn't the one the math used (tables cover 2/12 to 12/12 in whole steps).
-      ...(n(input.pitch) !== pitch ? [{ label: "Pitch used", value: n(input.pitch) < 2 ? `${pitch}/12 (below 2/12 needs a membrane roof, not shingles)` : `${pitch}/12 (rounded from ${fmt(n(input.pitch), 1)}/12)` }] : []),
+      ...(n(input.pitch) !== pitch ? [{ label: "Pitch used", value: !n(input.pitch) ? `${pitch}/12 (no pitch entered)` : n(input.pitch) < 2 ? `${pitch}/12 (below 2/12 needs a membrane roof, not shingles)` : `${pitch}/12 (rounded from ${fmt(n(input.pitch), 1)}/12)` }] : []),
       { label: `Pitch factor (${pitch}/12)`, value: `${pitchFactor}` },
       { label: "Roof area", value: `${fmt(roofArea)} sq ft` },
       { label: "Squares", value: `${fmt(roundTo(squares, 1), 1)}` },
@@ -112,6 +116,10 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
       { priceKey: "roof_drip_edge_piece", name: "Drip edge (10 ft pieces)", qty: dripEdgePieces, unit: "piece" },
       ...(input.iceWater ? [{ priceKey: "roof_ice_water_roll", name: "Ice & water shield (eaves + valleys)", qty: iceWaterRolls, unit: "roll" }] : []),
       ...(input.nails ? [{ priceKey: "roof_nails_lb", name: "Roofing nails", qty: nailsLb, unit: "lb" }] : []),
+      ...(n(input.pipeBoots) > 0 ? [{ priceKey: "roof_pipe_boot", name: "Pipe boots", qty: Math.ceil(n(input.pipeBoots)), unit: "ea" }] : []),
+      ...(n(input.vents) > 0 ? [{ priceKey: "roof_vent", name: "Roof vents", qty: Math.ceil(n(input.vents)), unit: "ea" }] : []),
+      // Step flashing: 8 in pieces laid one per shingle course (5 in exposure), measured along the slope.
+      ...(n(input.stepFlashingFt) > 0 ? [{ priceKey: "roof_step_flashing", name: "Step flashing (8 in pieces)", qty: ceilUp((n(input.stepFlashingFt) * pitchFactor * 12) / 5), unit: "piece" }] : []),
     ],
   };
 }

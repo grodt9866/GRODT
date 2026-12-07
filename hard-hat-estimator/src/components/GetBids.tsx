@@ -36,7 +36,17 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
   // Store only what the user changed, so trade/area keep following the job until they're set.
   const save = (patch: Partial<BidRequest>) => jobsRepo.save({ ...job, bidRequest: { ...job.bidRequest, ...patch } });
   const bids = useMemo(() => job.bidsIn ?? [], [job.bidsIn]);
-  const saveBids = (next: ReceivedBid[]) => jobsRepo.save({ ...job, bidsIn: next });
+  // Keep sub-cost lines in step with received bids: drop a line when its bid is un-accepted or deleted,
+  // and follow the amount when a bid is edited.
+  const saveBids = (next: ReceivedBid[]) => {
+    const byId = new Map(next.map((b) => [`bid-${b.id}`, b]));
+    const lines = (job.bid?.lines ?? []).flatMap((l) => {
+      if (!l.id.startsWith("bid-")) return [l];
+      const b = byId.get(l.id);
+      return b && b.accepted && b.amount > 0 ? [{ ...l, amount: b.amount }] : [];
+    });
+    jobsRepo.save({ ...job, bidsIn: next, bid: { ...job.bid, lines } });
+  };
 
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<ReceivedBid | null>(null);
@@ -152,8 +162,8 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
                     {cmp.lowId === b.id && <Pill tone="good">Lowest</Pill>}
                     {b.days > 0 && <Pill>{b.days} {b.days === 1 ? "day" : "days"}</Pill>}
                     {b.start && <Pill>Starts {b.start}</Pill>}
-                    <Pill>{b.license ? `Lic. ${b.license}` : "No license given"}</Pill>
-                    <Pill>{b.insured ? "Insured" : "Insurance not shown"}</Pill>
+                    <Pill>{b.license ? `Lic. ${b.license}` : "License not provided"}</Pill>
+                    <Pill>{b.insured ? "Insured" : "Insurance not provided"}</Pill>
                   </div>
                 </button>
                 <div className="shrink-0 text-right">

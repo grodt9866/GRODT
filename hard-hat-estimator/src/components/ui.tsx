@@ -102,12 +102,16 @@ export function TabBar() {
 
 /** Sticky action bar at the bottom of a working screen (total + main action). */
 export function BottomBar({ label, value, children }: { label: string; value: string; children: ReactNode }) {
+  // Announce the total once typing settles, not on every keystroke.
+  const [spoken, setSpoken] = useState(value);
+  useEffect(() => { const t = setTimeout(() => setSpoken(value), 900); return () => clearTimeout(t); }, [value]);
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
       <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-subtle">{label}</div>
-          <div className="display tnum truncate text-[28px] leading-tight text-hat-ink" aria-live="polite" aria-atomic="true">{value}</div>
+          <div className="display tnum truncate text-[28px] leading-tight text-hat-ink" aria-hidden>{value}</div>
+          <span role="status" className="sr-only">{`${label}: ${spoken}`}</span>
         </div>
         {children}
       </div>

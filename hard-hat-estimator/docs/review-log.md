@@ -112,3 +112,38 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 - **Privacy page:** no selling or sharing, backup and PDF files aren't encrypted, senders can't recall what they send, the Google Form, an affiliate section, and kids' data.
 - **Offline:** precache downloads fresh copies after a deploy and skips store screenshots and the share image.
 - **Math:** bid round-up uses whole cents.
+
+## Round 5 (20 reviewers, scores 1–10)
+
+| Factor | Round 2 | Round 3 | Round 4 | Round 5 | Low (R5) |
+|---|---|---|---|---|---|
+| Visual polish | 7.3 | 7.3 | 7.7 | 7.8 | 7 |
+| Ease of use | 7.1 | 6.8 | 7.2 | 7.5 | 7 |
+| Trust | 6.5 | 6.6 | 7.1 | 7.2 | 6 |
+| Accuracy | 6.7 | 6.7 | 7.0 | 7.2 | 6 |
+| Speed | 8.0 | 8.0 | 8.0 | 8.0 | 7 |
+| Accessibility | 6.1 | 6.2 | 6.7 | 7.1 | 6 |
+| Mobile feel | 7.7 | 7.8 | 7.7 | 7.8 | 7 |
+| Brand fit | 8.7 | 8.7 | 8.7 | 8.6 | 6 |
+| Money potential | 5.8 | 5.7 | 5.9 | 6.0 | 5 |
+| Bugs | 6.6 | 6.9 | 7.2 | 7.5 | 5 |
+
+### Fixed after round 5
+- **Bugs (QA):**
+  - A restored job with no bid settings can't crash My Jobs.
+  - A $0 quote can't be sent.
+  - Un-accepting, editing or deleting a received bid now removes or updates its sub-cost line.
+  - Percent fields show the clamped value after you leave them.
+  - Bid-request PDFs flow onto extra pages instead of cutting the notes and materials.
+- **Sticky bars:** focused fields scroll clear of the top tabs and the bottom total bar. The total is announced once typing settles, not on every keystroke.
+- **Drywall:** optional board type (regular 1/2", 5/8" Type X, moisture-resistant), each with its own price; "Include ceiling?".
+- **Roofing:**
+  - Optional pipe boots, roof vents and step flashing, each left out at 0.
+  - The note says when no pitch was entered.
+- **Framing:** studs are laid out wall by wall, so every wall gets its end stud.
+- **Job page:**
+  - The Materials tab explains what the bid price adds on top of materials, with a note for DIYers.
+  - The Quote tab prompts you to add a business name before sending.
+  - Bid chips read "not provided".
+- **SEO:** the home share preview uses the keyword title and its own URL.
+- **Privacy:** the short version notes that Amazon may set its own cookies.

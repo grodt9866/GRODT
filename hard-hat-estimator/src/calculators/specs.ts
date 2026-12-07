@@ -50,8 +50,9 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "length", label: "Room length", unit: "ft" },
       { type: "number", key: "width", label: "Room width", unit: "ft" },
       { type: "number", key: "height", label: "Wall height", unit: "ft" },
-      { type: "toggle", key: "ceiling", label: "Hang ceiling?" },
+      { type: "toggle", key: "ceiling", label: "Include ceiling?" },
       { type: "segmented", key: "sheet", label: "Sheet size", options: [{ value: "4x8", label: "4×8" }, { value: "4x10", label: "4×10" }, { value: "4x12", label: "4×12" }] },
+      { type: "select", key: "board", label: "Board", options: [{ value: "half", label: 'Regular 1/2"' }, { value: "typeX", label: '5/8" Type X (fire-rated)' }, { value: "mr", label: "Moisture-resistant (baths)" }] },
       { type: "number", key: "openings", label: "Big openings to subtract", unit: "sq ft", hint: "Only large openings like a garage door or slider. Leave small doors and windows in: their cutoffs are rarely reusable." },
       { type: "number", key: "outsideCorners", label: "Outside corners (optional)", stepper: true, hint: "Adds corner bead, one stick per corner per 8 ft of wall height. Leave at 0 to skip." },
       waste,
@@ -143,6 +144,9 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       waste,
       { type: "toggle", key: "iceWater", label: "Add ice & water shield?" },
       { type: "toggle", key: "nails", label: "Add roofing nails?" },
+      { type: "number", key: "pipeBoots", label: "Pipe boots (optional)", stepper: true },
+      { type: "number", key: "vents", label: "Roof vents (optional)", stepper: true },
+      { type: "number", key: "stepFlashingFt", label: "Wall to flash (optional)", unit: "ft", hint: "Where the roof runs up a wall, measured flat. Adds step flashing; 0 to skip." },
     ],
     describe: (i) => {
       const d = i as unknown as RoofingInput;

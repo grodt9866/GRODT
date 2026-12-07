@@ -3,7 +3,8 @@ import { calcRoofing, ROOFING_DEFAULT_INPUT as DEFAULT_ROOFING } from "./roofing
 
 describe("roofing pitch notes", () => {
   it("says when the pitch was changed for the math", () => {
-    const flat = calcRoofing({ ...DEFAULT_ROOFING, pitch: 0 });
+    expect(calcRoofing({ ...DEFAULT_ROOFING, pitch: 0 }).stats.find((s) => s.label === "Pitch used")?.value).toMatch(/no pitch entered/);
+    const flat = calcRoofing({ ...DEFAULT_ROOFING, pitch: 1 });
     expect(flat.stats.find((s) => s.label === "Pitch used")?.value).toMatch(/membrane/);
     expect(calcRoofing({ ...DEFAULT_ROOFING, pitch: 5.5 }).stats.find((s) => s.label === "Pitch used")?.value).toMatch(/rounded from 5\.5/);
     expect(calcRoofing(DEFAULT_ROOFING).stats.some((s) => s.label === "Pitch used")).toBe(false);
@@ -16,5 +17,16 @@ describe("drywall corner bead", () => {
     expect(calcDrywall(DRYWALL_DEFAULT_INPUT).lines.some((l) => l.priceKey === "drywall_corner_bead")).toBe(false);
     expect(calcDrywall({ ...DRYWALL_DEFAULT_INPUT, outsideCorners: 3 }).beadSticks).toBe(3);
     expect(calcDrywall({ ...DRYWALL_DEFAULT_INPUT, height: 9, outsideCorners: 2 }).beadSticks).toBe(4);
+  });
+});
+
+describe("roofing optional items", () => {
+  it("leaves them out by default and counts them when entered", () => {
+    expect(calcRoofing(DEFAULT_ROOFING).lines.some((l) => ["roof_pipe_boot", "roof_vent", "roof_step_flashing"].includes(l.priceKey))).toBe(false);
+    const r = calcRoofing({ ...DEFAULT_ROOFING, pipeBoots: 3, vents: 2, stepFlashingFt: 10 });
+    expect(r.lines.find((l) => l.priceKey === "roof_pipe_boot")?.qty).toBe(3);
+    expect(r.lines.find((l) => l.priceKey === "roof_vent")?.qty).toBe(2);
+    // 10 ft flat × 1.118 (6/12) = 11.18 ft along the slope → 134.2 in / 5 in = 27 pieces
+    expect(r.lines.find((l) => l.priceKey === "roof_step_flashing")?.qty).toBe(27);
   });
 });

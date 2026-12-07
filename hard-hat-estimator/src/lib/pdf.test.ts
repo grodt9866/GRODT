@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { makeQuotePdf, type QuoteData } from "./pdf";
+import { makeBidRequestPdf, makeQuotePdf, type QuoteData } from "./pdf";
 import type { Job } from "./jobs";
 
 const job = { id: "j1", name: "Basement", client: "Pat", address: "", items: [], createdAt: "2026-01-01", updatedAt: "2026-01-01" } as unknown as Job;
@@ -17,5 +17,17 @@ describe("quote PDF", () => {
     expect(text).toContain("Line 60 of the scope");
     expect(text).toContain("Item 30");
     expect(await pages({ ...base, scope, materials })).toBeGreaterThan(1);
+  });
+});
+
+describe("bid request PDF", () => {
+  const pkg = { job, title: "Basement", business: base.business, trade: "Drywall", area: "Denver", due: "", scope: "Hang.", notes: "", materials: [] };
+  it("fits a short request on one page and keeps long text", async () => {
+    const short = await (await makeBidRequestPdf(pkg)).text();
+    expect((short.match(/\/Type \/Page\b/g) ?? []).length).toBe(1);
+    const notes = Array.from({ length: 30 }, (_, i) => `Note ${i + 1}`).join("\n");
+    const long = await (await makeBidRequestPdf({ ...pkg, notes, materials: Array.from({ length: 25 }, (_, i) => ({ name: `Item ${i + 1}`, qty: 1, unit: "ea" })) })).text();
+    expect(long).toContain("Note 30");
+    expect(long).toContain("Item 25");
   });
 });

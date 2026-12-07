@@ -38,7 +38,9 @@ export function calcFraming(input: FramingInput, rules: Rules = ruleDefaults(FRA
   const spacing = n(input.spacing) || 16;
   const waste = n(input.wastePct) / 100;
 
-  const baseStuds = len > 0 ? ceilUp((len * 12) / spacing) + n(input.walls) : 0;
+  // Lay out each wall on its own (using the average wall length): every wall rounds up and gets an end stud.
+  const walls = Math.max(1, Math.round(n(input.walls)));
+  const baseStuds = len > 0 ? walls * (ceilUp(((len / walls) * 12) / spacing) + 1) : 0;
   const extraStuds =
     n(input.corners) * n(rules.studsPerCorner) + n(input.tees) * n(rules.studsPerTee) + n(input.openings) * n(rules.studsPerOpening);
   const studs = ceilUp((baseStuds + extraStuds) * (1 + waste));
