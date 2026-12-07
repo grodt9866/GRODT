@@ -27,7 +27,7 @@ function JobView() {
     return (
       <>
         <TopBar title="Job not found" back="/jobs" />
-        <Page bottom="none"><p className="text-mute">This job isn&apos;t on this device. <Link className="text-hat" href="/jobs">Back to My Jobs</Link></p></Page>
+        <Page bottom="none"><p className="text-mute">This job isn&apos;t on this device. <Link className="text-hat-ink" href="/jobs">Back to My Jobs</Link></p></Page>
       </>
     );
   }
@@ -37,7 +37,7 @@ function JobView() {
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <div className="mb-2 text-[13px] font-semibold text-white">{title}</div>
+      <div className="mb-2 text-[13px] font-semibold text-fg">{title}</div>
       <div className="grid grid-cols-2 gap-3">{children}</div>
     </div>
   );
@@ -78,7 +78,7 @@ function JobDetail({ job }: { job: Job }) {
   };
 
   const row = (label: string, value: string, opts: { strong?: boolean; muted?: boolean } = {}) => (
-    <div className={`flex justify-between py-2 text-sm ${opts.strong ? "font-semibold text-white" : "text-mute"}`}>
+    <div className={`flex justify-between py-2 text-sm ${opts.strong ? "font-semibold text-fg" : "text-mute"}`}>
       <span>{label}</span><span className="tnum">{value}</span>
     </div>
   );
@@ -107,13 +107,13 @@ function JobDetail({ job }: { job: Job }) {
               return (
                 <li key={item.id} className="px-4 py-3">
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-hat/10 text-hat"><Icon className="h-5 w-5" /></div>
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-hat/10 text-hat-ink"><Icon className="h-5 w-5" /></div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold">{item.title}</div>
                       <ul className="mt-1.5 space-y-0.5 text-[13px]">
                         {p.lines.filter((l) => l.qty > 0).map((l) => (
                           <li key={l.priceKey} className="flex justify-between gap-3 text-mute">
-                            <span className="min-w-0"><span className="tnum font-semibold text-white">{l.qty}</span> {l.qty === 1 ? l.unit : `${l.unit}s`} · {l.name}</span>
+                            <span className="min-w-0"><span className="tnum font-semibold text-fg">{l.qty}</span> {l.qty === 1 ? l.unit : `${l.unit}s`} · {l.name}</span>
                             <span className="tnum shrink-0">{money(l.cost)}</span>
                           </li>
                         ))}
@@ -132,7 +132,7 @@ function JobDetail({ job }: { job: Job }) {
             <div className="flex flex-wrap gap-2">
               {(Object.keys(SPECS) as (keyof typeof SPECS)[]).map((c) => (
                 <Link key={c} href={`/${c}`} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface-2 pl-2.5 pr-3.5 text-sm font-medium active:border-hat/60">
-                  <Plus className="h-4 w-4 text-hat" />{SPECS[c].title}
+                  <Plus className="h-4 w-4 text-hat-ink" />{SPECS[c].title}
                 </Link>
               ))}
             </div>
@@ -175,7 +175,7 @@ function JobDetail({ job }: { job: Job }) {
             {row(`Profit · ${bidSettings.markupPct || 0}% markup`, money(bid.profit))}
             <div className="flex items-center justify-between py-3">
               <span className="font-semibold">Bid price</span>
-              <span className="display tnum text-[28px] leading-none text-hat">{money(bid.bid)}</span>
+              <span className="display tnum text-[28px] leading-none text-hat-ink">{money(bid.bid)}</span>
             </div>
             <div className="flex items-center justify-between py-2.5 text-sm">
               <span className="text-mute">Profit margin</span>
@@ -199,7 +199,7 @@ function JobDetail({ job }: { job: Job }) {
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
               <p className="text-xs leading-relaxed text-subtle">The quote shows your business details, scope, materials and total — never your costs or markup.
-                {!biz.name && <> Add your business name and logo under <Link href="/jobs" className="text-hat">My Jobs → Business profile</Link>.</>}</p>
+                {!biz.name && <> Add your business name and logo under <Link href="/jobs" className="text-hat-ink">My Jobs → Business profile</Link>.</>}</p>
               <div className="grid grid-cols-2 gap-3">
                 <Button variant="secondary" size="md" onClick={onDownload} disabled={busy}><Download className="h-5 w-5" />PDF</Button>
                 <Button variant="secondary" size="md" onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Share</Button>

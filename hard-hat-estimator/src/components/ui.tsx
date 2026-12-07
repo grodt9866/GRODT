@@ -11,7 +11,7 @@ export function TopBar({ title, back = "/", action }: { title: string; back?: st
     <header className="sticky top-0 z-20 border-b border-line/80 bg-ink/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="flex h-14 items-center gap-1 px-2">
         {back !== null ? (
-          <Link href={back} aria-label="Back" className="flex h-11 w-11 items-center justify-center rounded-full text-white active:bg-surface-2">
+          <Link href={back} aria-label="Back" className="flex h-11 w-11 items-center justify-center rounded-full text-fg active:bg-surface-2">
             <ChevronLeft className="h-6 w-6" />
           </Link>
         ) : <span className="w-2" />}
@@ -25,7 +25,7 @@ export function TopBar({ title, back = "/", action }: { title: string; back?: st
 export function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" aria-label={label} title={label} onClick={onClick}
-      className="flex h-11 w-11 items-center justify-center rounded-full text-mute active:bg-surface-2 active:text-white">
+      className="flex h-11 w-11 items-center justify-center rounded-full text-mute active:bg-surface-2 active:text-fg">
       {children}
     </button>
   );
@@ -67,7 +67,7 @@ export function TabBar() {
           const active = href === "/" ? path === "/" : path.startsWith(href);
           return (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-hat" : "text-subtle active:text-white"}`}>
+              className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-hat-ink" : "text-subtle active:text-fg"}`}>
               <Icon className="h-6 w-6" />
               {label}
             </Link>
@@ -85,7 +85,7 @@ export function BottomBar({ label, value, children }: { label: string; value: st
       <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{label}</div>
-          <div className="display tnum truncate text-[28px] leading-tight text-hat">{value}</div>
+          <div className="display tnum truncate text-[28px] leading-tight text-hat-ink">{value}</div>
         </div>
         {children}
       </div>
@@ -103,7 +103,7 @@ export function Button({
 }) {
   const styles = {
     primary: "bg-hat text-black active:bg-hat-dark",
-    secondary: "border border-line bg-surface-2 text-white active:bg-line",
+    secondary: "border border-line bg-surface-2 text-fg active:bg-line",
     ghost: "text-mute active:bg-surface-2",
     danger: "text-red-400 active:bg-red-950/40",
   }[variant];
@@ -134,7 +134,7 @@ export function NumberField({
     <div className={`${fieldBox} ${compact ? "h-11" : "h-14"}`}>
       {stepper && (
         <button type="button" aria-label={`Decrease ${label}`} onClick={() => bump(-step)}
-          className="flex w-12 shrink-0 items-center justify-center border-r border-line text-mute active:bg-surface-2 active:text-white">
+          className="flex w-12 shrink-0 items-center justify-center border-r border-line text-mute active:bg-surface-2 active:text-fg">
           <Minus className="h-5 w-5" />
         </button>
       )}
@@ -142,13 +142,13 @@ export function NumberField({
       <input
         type="number" inputMode="decimal" min={0} step="any" value={value} placeholder={placeholder ?? "0"}
         aria-label={label} onChange={(e) => onChange(e.target.value)} onFocus={(e) => e.target.select()}
-        className={`tnum w-full min-w-0 bg-transparent font-semibold text-white outline-none placeholder:font-normal placeholder:text-subtle
+        className={`tnum w-full min-w-0 bg-transparent font-semibold text-fg outline-none placeholder:font-normal placeholder:text-subtle
           ${compact ? "px-2 text-base" : "px-3 text-lg"} ${stepper ? "text-center" : ""} ${prefix ? "pl-1" : ""}`}
       />
       {unit && !stepper && <span className="flex items-center whitespace-nowrap pr-3 text-[13px] text-subtle">{unit}</span>}
       {stepper && (
         <button type="button" aria-label={`Increase ${label}`} onClick={() => bump(step)}
-          className="flex w-12 shrink-0 items-center justify-center border-l border-line text-mute active:bg-surface-2 active:text-white">
+          className="flex w-12 shrink-0 items-center justify-center border-l border-line text-mute active:bg-surface-2 active:text-fg">
           <Plus className="h-5 w-5" />
         </button>
       )}
@@ -161,7 +161,7 @@ export function NumberField({
 export function TextField({ label, value, onChange, placeholder, multiline, type = "text" }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; multiline?: boolean; type?: string;
 }) {
-  const cls = "w-full rounded-xl border border-line bg-ink px-3 text-base text-white outline-none transition placeholder:text-subtle focus:border-hat focus:ring-2 focus:ring-hat/20";
+  const cls = "w-full rounded-xl border border-line bg-ink px-3 text-base text-fg outline-none transition placeholder:text-subtle focus:border-hat focus:ring-2 focus:ring-hat/20";
   return (
     <label className="block">
       <FieldLabel>{label}</FieldLabel>
@@ -208,7 +208,7 @@ export function SelectField<T extends string | number>({ label, value, options, 
       <div className={`${fieldBox} relative h-14`}>
         <select value={String(value)}
           onChange={(e) => onChange(options.find((o) => String(o.value) === e.target.value)!.value)}
-          className="w-full appearance-none bg-transparent px-3 text-lg font-semibold text-white outline-none">
+          className="w-full appearance-none bg-transparent px-3 text-lg font-semibold text-fg outline-none">
           {options.map((o) => <option key={String(o.value)} value={String(o.value)}>{o.label}</option>)}
         </select>
         <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-subtle" />
@@ -232,15 +232,15 @@ export function Disclaimer() {
 export function ExampleBanner() {
   return (
     <Link href="/prices" className="flex items-center gap-3 rounded-xl border border-hat/30 bg-hat/10 px-3 py-2.5 text-sm active:bg-hat/20">
-      <Info className="h-5 w-5 shrink-0 text-hat" />
-      <span className="flex-1 font-medium text-white">Example prices — enter your supplier&apos;s.</span>
-      <span className="flex items-center font-semibold text-hat">Set<ChevronRight className="h-4 w-4" /></span>
+      <Info className="h-5 w-5 shrink-0 text-hat-ink" />
+      <span className="flex-1 font-medium text-fg">Example prices — enter your supplier&apos;s.</span>
+      <span className="flex items-center font-semibold text-hat-ink">Set<ChevronRight className="h-4 w-4" /></span>
     </Link>
   );
 }
 
 export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "hat" | "good" }) {
-  const t = { neutral: "bg-surface-2 text-mute", hat: "bg-hat/15 text-hat", good: "bg-emerald-500/15 text-emerald-400" }[tone];
+  const t = { neutral: "bg-surface-2 text-mute", hat: "bg-hat/15 text-hat-ink", good: "bg-emerald-500/15 text-emerald-400" }[tone];
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${t}`}>{children}</span>;
 }
 
@@ -278,10 +278,4 @@ export function useToast(): [ReactNode, (msg: string) => void] {
 export const money = (x: number) =>
   x.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function Footer() {
-  return (
-    <footer className="py-6 text-center text-xs text-subtle">
-      Made by <span className="font-semibold text-mute">Hard Hat Facts</span> · @hardhat9956
-    </footer>
-  );
-}
+export { BrandFooter as Footer } from "./brand";

@@ -22,6 +22,23 @@ To try it on your phone on the same Wi-Fi: `npm run build && npm start`, then op
 `http://<your-computer's-IP>:3000`. Note: "Add to Home Screen" with full offline support
 needs HTTPS, i.e. a real deployment (any static host can serve `out/`).
 
+## Going live (free, GitHub Pages)
+
+`.github/workflows/deploy-estimator.yml` builds and publishes the app to
+**https://grodt9866.github.io/GRODT/** on every push to `main` that touches this folder.
+One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+
+## Making money / promotion (all in `src/lib/brand.ts`)
+
+- **Amazon affiliate**: every calculator has "Tools for this job" using tag `hardhat0a-20`
+  (same links + disclosure as the Gear We Use page). Edit `TOOLS` to change products.
+- **Video links**: `VIDEOS` per calculator — add each new video's URL as it goes live.
+- **Pre-filled links for videos**: `/drywall/?l=12&w=12&h=8`, `/roofing/?l=44&w=30&pitch=6`,
+  `/concrete/?l=10&w=10&t=4`, `/paint/?l=14&w=12&h=8&doors=1&windows=2`, `/framing/?wall=48&walls=4&oc=16`.
+- **Share image**: story-size estimate card with the follow line → free advertising.
+- **Pro**: price + `checkoutUrl` in `PRO`. Empty checkout = "DM PRO on Instagram" early access.
+  Set `freeDuringLaunch: false` and `ENFORCE_PRO = true` (src/lib/pro.ts) once payments exist.
+
 ## Where things are
 
 | Path | What |

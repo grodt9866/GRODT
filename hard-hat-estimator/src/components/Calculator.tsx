@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { priceLines, ruleDefaults, type Rules } from "@/lib/calc";
 import { HIP_FACTORS, PITCH_FACTORS, PITCHES } from "@/lib/calc/roofing";
 import { useStored } from "@/lib/storage";
@@ -13,6 +13,12 @@ import {
 } from "./ui";
 import { CALC_ICONS, ChevronDown, Plus, Reset } from "./icons";
 import SaveToJob from "./SaveToJob";
+import { ToolsCard, VideosCard } from "./brand";
+import { parsePrefill, prefillQuery } from "@/lib/prefill";
+import { makeShareCard } from "@/lib/shareCard";
+import { BASE_PATH, BRAND } from "@/lib/brand";
+import { downloadBlob } from "@/lib/pdf";
+import { Share } from "./icons";
 
 const plural = (unit: string, qty: number) => (qty === 1 ? unit : `${unit}s`);
 
@@ -20,7 +26,15 @@ export default function Calculator({ id }: { id: CalculatorId }) {
   const spec = SPECS[id];
   const Icon = CALC_ICONS[id];
   const defaultRules = useMemo(() => ruleDefaults(spec.rules), [spec]);
-  const [raw, setRaw] = useStored<RawInputs>(`inputs:${id}`, spec.defaults);
+  const [raw, setRaw, inputsLoaded] = useStored<RawInputs>(`inputs:${id}`, spec.defaults);
+
+  // Links like /drywall/?l=12&w=12&h=8 (from a video's "link in bio") open pre-filled.
+  useEffect(() => {
+    if (!inputsLoaded) return;
+    const pre = parsePrefill(spec.fields, new URLSearchParams(window.location.search));
+    if (Object.keys(pre).length) setRaw({ ...spec.defaults, ...pre });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inputsLoaded]);
   const [ruleOverrides, setRuleOverrides] = useStored<Record<string, string>>(`rules:${id}`, {});
   const { prices, usingExamples } = usePrices();
   const [saveOpen, setSaveOpen] = useState(false);
@@ -41,6 +55,29 @@ export default function Calculator({ id }: { id: CalculatorId }) {
   const priced = priceLines(result.lines, prices);
   const set = (key: string, v: string | number | boolean) => setRaw((r) => ({ ...r, [key]: v }));
   const val = (key: string) => raw[key] ?? spec.defaults[key];
+  const [sharing, setSharing] = useState(false);
+
+  const shareImage = async () => {
+    setSharing(true);
+    try {
+      const blob = await makeShareCard({ title: spec.title, subtitle: spec.describe(input).replace(new RegExp(`^${spec.title}:?\\s*`, "i"), ""), lines: result.lines });
+      const file = new File([blob], `${spec.title} estimate - Hard Hat Estimator.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text: `${BRAND.followLine}` }).catch(() => undefined);
+      } else {
+        downloadBlob(blob, file.name);
+        showToast("Image saved");
+      }
+    } finally { setSharing(false); }
+  };
+
+  const shareLink = async () => {
+    const base = BRAND.siteUrl || window.location.origin + BASE_PATH;
+    const url = `${base}/${id}/${prefillQuery(raw, spec.defaults)}`;
+    const text = `${spec.title} estimate: ${result.lines.filter((l) => l.qty > 0).map((l) => `${l.qty} ${l.qty === 1 ? l.unit : l.unit + "s"} ${l.name.toLowerCase()}`).join(", ")}`;
+    if (navigator.share) await navigator.share({ title: `${spec.title} estimate`, text, url }).catch(() => undefined);
+    else { await navigator.clipboard?.writeText(url); showToast("Link copied"); }
+  };
 
   return (
     <>
@@ -49,7 +86,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
       } />
       <Page bottom="bar">
         <div className="flex items-center gap-3 px-1">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-hat/10 text-hat"><Icon className="h-6 w-6" /></div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Icon className="h-6 w-6" /></div>
           <p className="text-sm text-mute">{spec.blurb}. Results update as you type.</p>
         </div>
 
@@ -80,7 +117,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
             {priced.lines.map((l) => (
               <li key={l.priceKey} className="grid grid-cols-[3.75rem_1fr_auto] items-center gap-3 px-4 py-3">
                 <div className="text-center">
-                  <div className="tnum text-2xl font-bold leading-none text-white">{l.qty}</div>
+                  <div className="tnum text-2xl font-bold leading-none text-fg">{l.qty}</div>
                   <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-subtle">{plural(l.unit, l.qty)}</div>
                 </div>
                 <div className="min-w-0">
@@ -109,6 +146,14 @@ export default function Calculator({ id }: { id: CalculatorId }) {
             ))}
           </dl>
         </Card>
+
+        <div className="grid grid-cols-2 gap-3">
+          <Button variant="secondary" size="md" onClick={shareImage} disabled={sharing}><Share className="h-5 w-5" />Share image</Button>
+          <Button variant="secondary" size="md" onClick={shareLink}>Send link</Button>
+        </div>
+
+        <ToolsCard id={id} />
+        <VideosCard id={id} />
 
         <details className="group rounded-2xl border border-line bg-surface">
           <summary className="flex min-h-16 cursor-pointer items-center gap-3 px-4">

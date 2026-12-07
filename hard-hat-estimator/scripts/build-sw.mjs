@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const OUT = path.resolve("out");
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -21,7 +22,7 @@ for (const f of files.sort()) {
   if (rel === "/sw.js" || rel.endsWith(".map")) continue;
   hash.update(rel).update(readFileSync(f));
   if (rel.endsWith("/index.html")) rel = rel.slice(0, -"index.html".length);
-  urls.push(rel);
+  urls.push(BASE + rel);
 }
 const version = hash.digest("hex").slice(0, 12);
 
@@ -49,7 +50,7 @@ self.addEventListener("fetch", (e) => {
     // Network first so updates show up; fall back to the cached page offline.
     e.respondWith(
       fetch(req).catch(() =>
-        caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("/"))
+        caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("${BASE}/"))
       )
     );
     return;
@@ -66,4 +67,6 @@ self.addEventListener("fetch", (e) => {
 });
 `;
 writeFileSync(path.join(OUT, "sw.js"), sw);
+// GitHub Pages: serve the _next folder as-is.
+writeFileSync(path.join(OUT, ".nojekyll"), "");
 console.log(`sw.js: ${urls.length} files precached (version ${version})`);

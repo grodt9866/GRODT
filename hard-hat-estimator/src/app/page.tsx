@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import { Footer, Pill, TabBar, money } from "@/components/ui";
-import { Briefcase, CALC_ICONS, ChevronRight, HatMark, Tag } from "@/components/icons";
+import { Briefcase, CALC_ICONS, ChevronRight, Tag } from "@/components/icons";
+import { BrandHat, HandlePill } from "@/components/brand";
+import { BRAND, PRO } from "@/lib/brand";
 import { SPECS } from "@/calculators/specs";
 import { useJobs } from "@/lib/jobs";
 import { usePrices } from "@/lib/usePrices";
@@ -16,16 +18,20 @@ export default function Home() {
 
   return (
     <>
-      <header className="flex items-center gap-3 px-5 pb-1 pt-[calc(env(safe-area-inset-top)+1.25rem)]">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-hat text-black"><HatMark className="h-7 w-7" /></div>
-        <div>
-          <div className="display text-xl leading-none">Hard Hat <span className="text-hat">Estimator</span></div>
-          <div className="mt-0.5 text-xs text-subtle">by Hard Hat Facts</div>
+      <header className="relative bg-hat px-5 pb-12 pt-[calc(env(safe-area-inset-top)+1.75rem)] text-[#111]">
+        <div className="grid grid-cols-[1fr_96px] items-center gap-4">
+          <div>
+            <h1 className="text-[44px] leading-[1.02]">Hard Hat<br />Estimator</h1>
+            <p className="mt-2 max-w-[32ch] text-[16px] font-semibold leading-snug">Material lists, costs and bids for your next job. Free, from the crew behind the tips.</p>
+            <HandlePill className="mt-3" />
+          </div>
+          <BrandHat className="w-24 drop-shadow-[0_6px_0_rgba(0,0,0,0.18)]" />
         </div>
+        <div className="hazard absolute inset-x-0 bottom-0 h-3.5" />
       </header>
 
       <main className="flex flex-col gap-6 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5">
-        <h2 className="display px-1 text-[32px] leading-[1.05]">What are we<br />estimating today?</h2>
+        <h2 className="display px-1 text-[28px] leading-[1.05]">What are we estimating?</h2>
 
         <div className="grid grid-cols-2 gap-3">
           {calcs.map((id) => {
@@ -33,10 +39,10 @@ export default function Home() {
             return (
               <Link key={id} href={`/${id}`}
                 className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-colors active:border-hat/60 active:bg-surface-2">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat"><Icon className="h-6 w-6" /></div>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Icon className="h-6 w-6" /></div>
                 <div>
                   <div className="display text-[22px] leading-none">{SPECS[id].title}</div>
-                  <div className="mt-1.5 text-xs leading-snug text-mute">{SPECS[id].blurb}</div>
+                  <div className="mt-1.5 min-h-[2.5em] text-xs leading-snug text-mute">{SPECS[id].blurb}</div>
                 </div>
               </Link>
             );
@@ -53,7 +59,7 @@ export default function Home() {
         </div>
 
         <Link href="/prices" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat"><Tag className="h-6 w-6" /></div>
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Tag className="h-6 w-6" /></div>
           <div className="flex-1">
             <div className="display text-[22px] leading-none">Prices</div>
             <div className="mt-1 text-xs text-mute">Your supplier&apos;s price for every material</div>
@@ -62,11 +68,28 @@ export default function Home() {
           <ChevronRight className="h-5 w-5 text-subtle" />
         </Link>
 
+        <div className="grid grid-cols-2 gap-3">
+          <Link href="/pro" className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
+            <span className="w-fit rounded-md bg-hat px-2 py-0.5 text-[11px] font-extrabold text-black">PRO</span>
+            <span>
+              <span className="display block text-[20px] leading-none">{PRO.freeDuringLaunch ? "Free during launch" : "Go Pro"}</span>
+              <span className="mt-1 block text-xs text-mute">Quotes, bids &amp; saved jobs</span>
+            </span>
+          </Link>
+          <a href={BRAND.gearPage} target="_blank" rel="noopener" className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
+            <span className="w-fit rounded-md bg-[#111] px-2 py-0.5 text-[11px] font-extrabold text-hat dark:bg-hat dark:text-black">Amazon</span>
+            <span>
+              <span className="display block text-[20px] leading-none">Gear we use</span>
+              <span className="mt-1 block text-xs text-mute">The tools behind the tips</span>
+            </span>
+          </a>
+        </div>
+
         {recent.length > 0 && (
           <section>
             <div className="mb-2 flex items-center justify-between px-1">
               <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">Recent jobs</h3>
-              <Link href="/jobs" className="text-sm font-medium text-hat">See all</Link>
+              <Link href="/jobs" className="text-sm font-medium text-hat-ink">See all</Link>
             </div>
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
               {recent.map((j) => (

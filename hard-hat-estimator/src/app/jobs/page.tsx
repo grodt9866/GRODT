@@ -55,7 +55,7 @@ export default function JobsPage() {
           <>
             {loaded && jobs.length === 0 && (
               <div className="flex flex-col items-center rounded-2xl border border-dashed border-line px-6 py-10 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-hat/10 text-hat"><Briefcase className="h-6 w-6" /></div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-hat/10 text-hat-ink"><Briefcase className="h-6 w-6" /></div>
                 <p className="mt-4 font-semibold">No jobs yet</p>
                 <p className="mt-1 text-sm text-mute">Create a job, then add estimates from any calculator to build a bid and send a quote.</p>
                 <Button className="mt-5" onClick={() => setOpen(true)}><Plus className="h-5 w-5" />Create a job</Button>

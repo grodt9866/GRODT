@@ -1,0 +1,52 @@
+# Builds Hard Hat Estimator and publishes it to GitHub Pages (free):
+#   https://grodt9866.github.io/GRODT/
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+name: Deploy Hard Hat Estimator
+
+on:
+  push:
+    branches: [main]
+    paths: ["hard-hat-estimator/**", ".github/workflows/deploy-estimator.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hard-hat-estimator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hard-hat-estimator/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /GRODT
+          NEXT_PUBLIC_SITE_URL: https://grodt9866.github.io/GRODT
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: hard-hat-estimator/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

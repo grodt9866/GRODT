@@ -16,7 +16,7 @@ export default function PricesPage() {
       <Page>
         {usingExamples && (
           <div className="flex gap-3 rounded-2xl border border-hat/30 bg-hat/10 p-4">
-            <Info className="h-5 w-5 shrink-0 text-hat" />
+            <Info className="h-5 w-5 shrink-0 text-hat-ink" />
             <div>
               <p className="font-semibold">Example prices — enter your supplier&apos;s.</p>
               <p className="mt-1 text-sm text-mute">Blank fields use the example price shown in grey. Your prices stay on this device.</p>
