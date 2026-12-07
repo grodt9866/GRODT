@@ -61,7 +61,7 @@ const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%
 
 export const SPECS: Record<CalculatorId, CalcSpec> = {
   drywall: {
-    advanced: ["ceilingSheet", "openings", "outsideCorners", "extraArea", "finishWaste"],
+    advanced: ["ceilingSheet", "outsideCorners", "extraArea", "finishWaste"],
     id: "drywall", title: "Drywall", blurb: "Sheets, mud, tape, screws",
     defaults: { ...DRYWALL_DEFAULT_INPUT, ...roomDefaults },
     rules: DRYWALL_RULES,
