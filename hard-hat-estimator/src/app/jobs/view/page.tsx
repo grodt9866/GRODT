@@ -432,7 +432,7 @@ function JobDetail({ job }: { job: Job }) {
           <Button size="md" onClick={() => { setPreview(false); onShare(); }} disabled={busy}><Share className="h-5 w-5" />Send</Button>
         </div>
       </Modal>
-      <BottomBar label="Bid price" value={money(bid.bid)}>
+      <BottomBar label="Bid price" value={money(bid.bid)} sub={`Materials ${money(materialsSubtotal)} + labor`}>
         {can("pdfQuotes") && <Button onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Send quote</Button>}
       </BottomBar>
       {toast}

@@ -88,7 +88,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
 
   return (
     <>
-      <TopBar title={spec.title} action={
+      <TopBar title={`${spec.title} calculator`} action={
         <IconButton label="Reset measurements to the example" onClick={() => confirm("Reset your measurements to the example?") && setRaw(spec.defaults)}><Reset className="h-5 w-5" /></IconButton>
       } />
       <Page bottom="bar">

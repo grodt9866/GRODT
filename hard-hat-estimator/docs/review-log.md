@@ -165,3 +165,22 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 
 
 **Fixes shipped:** hand-entered extra materials on the job (taxed, on the quote and PDF); per-calculator FAQ with FAQPage data; black brand bar with a hazard stripe; sending a quote marks a draft job as Sent; new **Paid** status; quote send re-checks materials added after prices were locked (sample or missing prices warn again, new items join the lock); iPhone install note now says the home-screen app keeps its own data and explains Back up → Restore.
+
+## Round 7
+
+| Factor | R6 | R7 |
+|---|---|---|
+| visual_polish | 7.8 | 7.8 |
+| ease_of_use | 7.5 | 7.5 |
+| trust_professionalism | 7.3 | 7.3 |
+| accuracy | 7.4 | 7.3 |
+| speed | 8.1 | 8.1 |
+| accessibility | 7.2 | 7.2 |
+| mobile_feel | 7.8 | 8.0 |
+| brand_fit | 8.6 | 8.7 |
+| money_potential | 6.2 | 6.2 |
+| bugs | 7.7 | 7.8 |
+
+**Fixes shipped:** optional roofing tear-off and disposal (per square per layer, no waste) and decking-sheet replacement lines, both off by default with new price keys; calculator page titles now read "Drywall calculator" and so on; the job's bid bar shows the materials subtotal under the bid price so the jump from materials to bid makes sense.
+
+**Deferred (bigger features):** multi-room / multi-section takeoff, payment milestones, change orders, e-signature, regional price presets, framing headers and sheathing, email waitlist (needs an outside service and owner approval).

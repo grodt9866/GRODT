@@ -40,6 +40,8 @@ export const PRICE_ITEMS: PriceItem[] = [
   { key: "roof_nails_lb", group: "Roofing", name: "Roofing nails", unit: "lb", example: 3 },
   { key: "roof_pipe_boot", group: "Roofing", name: "Pipe boot", unit: "ea", example: 12 },
   { key: "roof_vent", group: "Roofing", name: "Roof vent", unit: "ea", example: 25 },
+  { key: "roof_tearoff_square", group: "Roofing", name: "Tear-off and disposal, per square per layer", unit: "square", example: 60 },
+  { key: "roof_decking_sheet", group: "Roofing", name: "Roof decking sheet 4×8 (7/16 OSB)", unit: "sheet", example: 18 },
   { key: "roof_step_flashing", group: "Roofing", name: "Step flashing piece", unit: "piece", example: 0.6 },
 ];
 

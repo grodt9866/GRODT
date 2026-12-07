@@ -33,10 +33,14 @@ export interface RoofingInput {
   pipeBoots?: number;
   vents?: number;
   stepFlashingFt?: number;
+  /** Optional tear-off: old shingle layers to strip (0 = new roof deck, no tear-off). */
+  tearOffLayers?: number;
+  /** Optional: sheets of roof decking to replace. */
+  deckingSheets?: number;
 }
 
 export const ROOFING_DEFAULT_INPUT: RoofingInput = {
-  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0,
+  length: 44, width: 30, pitch: 6, eaves: 88, rakes: 60, ridges: 44, hips: 0, wastePct: 10, valleys: 0, iceWater: false, nails: false, pipeBoots: 0, vents: 0, stepFlashingFt: 0, tearOffLayers: 0, deckingSheets: 0,
 };
 
 export const ROOFING_RULES: RuleDef[] = [
@@ -119,6 +123,9 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
       ...(n(input.pipeBoots) > 0 ? [{ priceKey: "roof_pipe_boot", name: "Pipe boots", qty: Math.ceil(n(input.pipeBoots)), unit: "ea" }] : []),
       ...(n(input.vents) > 0 ? [{ priceKey: "roof_vent", name: "Roof vents", qty: Math.ceil(n(input.vents)), unit: "ea" }] : []),
       // Step flashing: 8 in pieces laid one per shingle course (5 in exposure), measured along the slope.
+      // Tear-off is priced per square per layer (disposal / dumpster); measured on the real roof area, no waste.
+      ...(n(input.tearOffLayers) > 0 ? [{ priceKey: "roof_tearoff_square", name: `Tear-off and disposal (${Math.ceil(n(input.tearOffLayers))} layer${Math.ceil(n(input.tearOffLayers)) === 1 ? "" : "s"})`, qty: ceilUp(squares * Math.ceil(n(input.tearOffLayers))), unit: "square" }] : []),
+      ...(n(input.deckingSheets) > 0 ? [{ priceKey: "roof_decking_sheet", name: "Roof decking (4×8 sheets)", qty: Math.ceil(n(input.deckingSheets)), unit: "sheet" }] : []),
       ...(n(input.stepFlashingFt) > 0 ? [{ priceKey: "roof_step_flashing", name: "Step flashing (8 in pieces)", qty: ceilUp((n(input.stepFlashingFt) * pitchFactor * 12) / 5), unit: "piece" }] : []),
     ],
   };

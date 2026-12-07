@@ -147,6 +147,8 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "pipeBoots", label: "Pipe boots (optional)", stepper: true },
       { type: "number", key: "vents", label: "Roof vents (optional)", stepper: true },
       { type: "number", key: "stepFlashingFt", label: "Wall to flash (optional)", unit: "ft", hint: "Where the roof runs up a wall, measured flat. Adds step flashing; 0 to skip." },
+      { type: "number", key: "tearOffLayers", label: "Old layers to tear off (optional)", stepper: true, hint: "Adds tear-off and disposal per square for each layer. 0 for a new deck." },
+      { type: "number", key: "deckingSheets", label: "Decking sheets to replace (optional)", stepper: true, hint: "Rotten or soft 4×8 sheets found at tear-off. Many roofers bid a few as an allowance." },
     ],
     describe: (i) => {
       const d = i as unknown as RoofingInput;

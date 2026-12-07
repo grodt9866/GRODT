@@ -101,7 +101,7 @@ export function TabBar() {
 }
 
 /** Sticky action bar at the bottom of a working screen (total + main action). */
-export function BottomBar({ label, value, children }: { label: string; value: string; children: ReactNode }) {
+export function BottomBar({ label, value, sub, children }: { label: string; value: string; sub?: string; children: ReactNode }) {
   // Announce the total once typing settles, not on every keystroke.
   const [spoken, setSpoken] = useState(value);
   useEffect(() => { const t = setTimeout(() => setSpoken(value), 900); return () => clearTimeout(t); }, [value]);
@@ -111,6 +111,7 @@ export function BottomBar({ label, value, children }: { label: string; value: st
         <div className="min-w-0 flex-1">
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#C6C2B8]">{label}</div>
           <div className="display tnum truncate text-[28px] leading-tight text-hat" aria-hidden>{value}</div>
+          {sub && <div className="tnum truncate text-xs text-[#C6C2B8]">{sub}</div>}
           <span role="status" className="sr-only">{`${label}: ${spoken}`}</span>
         </div>
         {children}

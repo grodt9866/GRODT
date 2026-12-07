@@ -30,3 +30,16 @@ describe("roofing optional items", () => {
     expect(r.lines.find((l) => l.priceKey === "roof_step_flashing")?.qty).toBe(27);
   });
 });
+
+describe("roofing tear-off and decking", () => {
+  it("leaves both lines out by default", () => {
+    const r = calcRoofing(DEFAULT_ROOFING);
+    expect(r.lines.some((l) => l.priceKey === "roof_tearoff_square" || l.priceKey === "roof_decking_sheet")).toBe(false);
+  });
+  it("prices tear-off per square per layer, without waste", () => {
+    const r = calcRoofing({ ...DEFAULT_ROOFING, tearOffLayers: 2, deckingSheets: 3 });
+    // 44 × 30 × 1.118 = 1475.76 sq ft → 14.76 squares × 2 layers → 30
+    expect(r.lines.find((l) => l.priceKey === "roof_tearoff_square")?.qty).toBe(30);
+    expect(r.lines.find((l) => l.priceKey === "roof_decking_sheet")?.qty).toBe(3);
+  });
+});
