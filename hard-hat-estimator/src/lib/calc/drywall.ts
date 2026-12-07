@@ -21,10 +21,24 @@ export interface DrywallInput {
   outsideCorners?: number;
   /** Optional; regular 1/2" board when not set. */
   board?: BoardType;
+  /** Optional: how many rooms (1–6). Rooms 2+ share the wall height and ceiling choice. */
+  rooms?: number;
+  r2l?: number; r2w?: number; r3l?: number; r3w?: number; r4l?: number; r4w?: number;
+  r5l?: number; r5w?: number; r6l?: number; r6w?: number;
+}
+
+export const MAX_ROOMS = 6;
+/** Room sizes as [length, width], room 1 first. */
+export function drywallRooms(input: DrywallInput): [number, number][] {
+  const count = Math.min(MAX_ROOMS, Math.max(1, Math.round(n(input.rooms) || 1)));
+  const rooms: [number, number][] = [[n(input.length), n(input.width)]];
+  const rec = input as unknown as Record<string, unknown>;
+  for (let i = 2; i <= count; i++) rooms.push([n(rec[`r${i}l`] as number), n(rec[`r${i}w`] as number)]);
+  return rooms;
 }
 
 export const DRYWALL_DEFAULT_INPUT: DrywallInput = {
-  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0, board: "half",
+  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0, board: "half", rooms: 1,
 };
 
 const USG = "USG drywall finishing guide";
@@ -51,13 +65,14 @@ export interface DrywallResult extends CalcResult {
 }
 
 export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRYWALL_RULES)): DrywallResult {
-  const L = n(input.length), W = n(input.width), H = n(input.height);
+  const H = n(input.height);
   const waste = n(input.wastePct) / 100;
   const sheetSqft = SHEET_SQFT[input.sheet] ?? 32;
   const board: BoardType = input.board && input.board in BOARD_LABEL ? input.board : "half";
 
-  const wallArea = 2 * (L + W) * H;
-  const ceilingArea = input.ceiling ? L * W : 0;
+  const rooms = drywallRooms(input);
+  const wallArea = rooms.reduce((s, [l, w]) => s + 2 * (l + w) * H, 0);
+  const ceilingArea = input.ceiling ? rooms.reduce((s, [l, w]) => s + l * w, 0) : 0;
   const area = Math.max(0, wallArea + ceilingArea - n(input.openings));
 
   const sheets = ceilUp((area * (1 + waste)) / sheetSqft);
@@ -73,6 +88,7 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
   return {
     wallArea, ceilingArea, area, sheets, tapeFt, tapeRolls, mudLb, buckets, screwsLb, beadSticks,
     stats: [
+      ...(rooms.length > 1 ? [{ label: "Rooms", value: `${rooms.length}` }] : []),
       { label: "Wall area", value: `${fmt(wallArea)} sq ft` },
       { label: "Ceiling area", value: `${fmt(ceilingArea)} sq ft` },
       { label: "Area to cover", value: `${fmt(area)} sq ft` },

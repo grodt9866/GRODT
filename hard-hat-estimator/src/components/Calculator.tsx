@@ -102,7 +102,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
           <div className="grid grid-cols-2 gap-x-3 gap-y-4">
             {spec.fields.map((f) => {
               if (f.showIf && !f.showIf(raw)) return null;
-              const full = f.type === "segmented" || f.type === "select" || f.label.length > 22;
+              const full = f.type === "segmented" || f.type === "select" || (f.type === "number" && f.full) || f.label.length > 22;
               const wrap = (node: React.ReactNode) => <div key={f.key} className={full ? "col-span-2" : ""}>{node}</div>;
               switch (f.type) {
                 case "number":

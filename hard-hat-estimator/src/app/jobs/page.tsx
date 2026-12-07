@@ -126,7 +126,7 @@ export default function JobsPage() {
                 </div>
               </div>
             </details>
-            <section className="rounded-2xl border border-line bg-surface p-4">
+            <section id="backup" className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="font-semibold">Back up your jobs</div>
                 <span className="text-xs text-subtle">{lastBackup ? `Last backup ${new Date(lastBackup).toLocaleDateString()}` : "Never backed up"}</span>

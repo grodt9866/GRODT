@@ -1,5 +1,5 @@
 import {
-  calcConcrete, calcDrywall, calcFraming, calcPaint, calcRoofing,
+  calcConcrete, calcDrywall, drywallRooms, calcFraming, calcPaint, calcRoofing,
   CONCRETE_DEFAULT_INPUT, CONCRETE_RULES, DRYWALL_DEFAULT_INPUT, DRYWALL_RULES, FRAMING_DEFAULT_INPUT, FRAMING_RULES,
   PAINT_DEFAULT_INPUT, PAINT_RULES, PITCHES, ROOFING_DEFAULT_INPUT, ROOFING_RULES,
   type CalcResult, type ConcreteInput, type DrywallInput, type FramingInput, type PaintInput, type RoofingInput,
@@ -12,7 +12,7 @@ export type RawValue = string | number | boolean;
 export type RawInputs = Record<string, RawValue>;
 
 export type Field =
-  | { type: "number"; key: string; label: string; unit?: string; hint?: string; stepper?: boolean; step?: number; showIf?: (r: RawInputs) => boolean }
+  | { type: "number"; key: string; label: string; unit?: string; hint?: string; stepper?: boolean; step?: number; full?: boolean; showIf?: (r: RawInputs) => boolean }
   | { type: "toggle"; key: string; label: string; showIf?: (r: RawInputs) => boolean }
   | { type: "segmented" | "select"; key: string; label: string; options: { value: string | number; label: string }[]; showIf?: (r: RawInputs) => boolean };
 
@@ -43,12 +43,17 @@ const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%
 export const SPECS: Record<CalculatorId, CalcSpec> = {
   drywall: {
     id: "drywall", title: "Drywall", blurb: "Sheets, mud, tape, screws",
-    defaults: { ...DRYWALL_DEFAULT_INPUT },
+    defaults: { ...DRYWALL_DEFAULT_INPUT, ...Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`r${i}l`, ""], [`r${i}w`, ""]])) },
     rules: DRYWALL_RULES,
     compute: calcDrywall as CalcSpec["compute"],
     fields: [
+      { type: "number", key: "rooms", label: "Rooms", stepper: true, full: true, hint: "Add rooms to get one board count for the whole job. All rooms use the same wall height and ceiling choice." },
       { type: "number", key: "length", label: "Room length", unit: "ft" },
       { type: "number", key: "width", label: "Room width", unit: "ft" },
+      ...[2, 3, 4, 5, 6].flatMap((i): Field[] => [
+        { type: "number", key: `r${i}l`, label: `Room ${i} length`, unit: "ft", showIf: (r) => (parseFloat(String(r.rooms)) || 1) >= i },
+        { type: "number", key: `r${i}w`, label: `Room ${i} width`, unit: "ft", showIf: (r) => (parseFloat(String(r.rooms)) || 1) >= i },
+      ]),
       { type: "number", key: "height", label: "Wall height", unit: "ft" },
       { type: "toggle", key: "ceiling", label: "Include ceiling?" },
       { type: "segmented", key: "sheet", label: "Sheet size", options: [{ value: "4x8", label: "4×8" }, { value: "4x10", label: "4×10" }, { value: "4x12", label: "4×12" }] },
@@ -59,7 +64,9 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
     ],
     describe: (i) => {
       const d = i as unknown as DrywallInput;
-      return `Drywall ${d.length}×${d.width}×${d.height} ft${d.ceiling ? " + ceiling" : ""}, ${d.sheet} sheets`;
+      const rooms = drywallRooms(d);
+      const size = rooms.length > 1 ? `${rooms.length} rooms (${rooms.map(([l, w]) => `${l}×${w}`).join(", ")}), ${d.height} ft walls` : `${d.length}×${d.width}×${d.height} ft`;
+      return `Drywall ${size}${d.ceiling ? " + ceiling" : ""}, ${d.sheet} sheets`;
     },
   },
   paint: {

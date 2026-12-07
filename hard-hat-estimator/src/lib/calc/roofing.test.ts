@@ -43,3 +43,17 @@ describe("roofing tear-off and decking", () => {
     expect(r.lines.find((l) => l.priceKey === "roof_decking_sheet")?.qty).toBe(3);
   });
 });
+
+describe("drywall rooms", () => {
+  it("sums extra rooms with the shared wall height", () => {
+    const one = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, ceiling: false });
+    const two = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, ceiling: true, rooms: 2, r2l: 10, r2w: 10 });
+    expect(one.wallArea).toBe(2 * (14 + 12) * 8);
+    expect(two.wallArea).toBe(2 * (14 + 12) * 8 + 2 * (10 + 10) * 8);
+    expect(two.ceilingArea).toBe(14 * 12 + 100);
+  });
+  it("ignores room 2 sizes when rooms is 1", () => {
+    const r = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, rooms: 1, r2l: 10, r2w: 10 });
+    expect(r.wallArea).toBe(2 * (14 + 12) * 8);
+  });
+});

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { jobsRepo, newId, useJobs, DEFAULT_BID, JOB_STATUSES, type CustomLine, type Job, type BidSettings, type JobStatus } from "@/lib/jobs";
 import { usePrices } from "@/lib/usePrices";
 import { usePlan } from "@/lib/pro";
@@ -59,6 +59,7 @@ type Tab = (typeof TABS)[number][0];
 
 function JobDetail({ job }: { job: Job }) {
   const router = useRouter();
+  const askedBiz = useRef(false);
   const { prices: livePrices, samplesFor } = usePrices();
   const jobKeys = new Set(job.items.flatMap((i) => i.lines.map((l) => l.priceKey)));
   const liveExamples = samplesFor(jobKeys);
@@ -142,6 +143,11 @@ function JobDetail({ job }: { job: Job }) {
     try { downloadBlob(await makePdf(), quoteFileName(job)); } finally { setBusy(false); }
   };
   const onShare = async () => {
+    // Quotes without a business name look anonymous; offer to add it first (once per page visit).
+    if (!biz.name && !askedBiz.current) {
+      askedBiz.current = true;
+      if (confirm("Your quote has no business name, so the client won't know who it's from. Add your name and phone first?")) { router.push("/jobs#business"); return; }
+    }
     if (!lockPrices()) return;
     setBusy(true);
     try {
@@ -432,7 +438,7 @@ function JobDetail({ job }: { job: Job }) {
           <Button size="md" onClick={() => { setPreview(false); onShare(); }} disabled={busy}><Share className="h-5 w-5" />Send</Button>
         </div>
       </Modal>
-      <BottomBar label="Bid price" value={money(bid.bid)} sub={`Materials ${money(materialsSubtotal)} + labor`}>
+      <BottomBar label="Bid price" value={money(bid.bid)} sub={`${usingExamples ? "Sample prices · " : ""}Materials ${money(materialsSubtotal)} + labor`}>
         {can("pdfQuotes") && <Button onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Send quote</Button>}
       </BottomBar>
       {toast}

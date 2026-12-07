@@ -4,6 +4,7 @@ import { Footer, Pill, TabBar, money } from "@/components/ui";
 import { Briefcase, CALC_ICONS, ChevronRight, Clipboard, Tag, Users } from "@/components/icons";
 import { BrandHat, HandlePill } from "@/components/brand";
 import InstallPrompt from "@/components/InstallPrompt";
+import BackupNudge from "@/components/BackupNudge";
 import { BRAND, PRO } from "@/lib/brand";
 import { SPECS } from "@/calculators/specs";
 import { useJobs } from "@/lib/jobs";
@@ -33,6 +34,7 @@ export default function Home() {
 
       <main id="main" tabIndex={-1} className="outline-none flex flex-col gap-5 px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5">
         <InstallPrompt />
+        {loaded && <BackupNudge jobCount={jobs.length} />}
         {recent.length > 0 && (
           <section>
             <div className="mb-2 flex items-center justify-between px-1">
