@@ -16,6 +16,7 @@ export const PRICE_ITEMS: PriceItem[] = [
   { key: "drywall_mud_bucket", group: "Drywall", name: "Joint compound", unit: "bucket", example: 22 },
   { key: "drywall_tape_roll", group: "Drywall", name: "Joint tape", unit: "roll", example: 6 },
   { key: "drywall_screws_lb", group: "Drywall", name: "Drywall screws", unit: "lb", example: 9 },
+  { key: "drywall_corner_bead", group: "Drywall", name: "Corner bead (8 ft)", unit: "stick", example: 4 },
   { key: "paint_wall_gal", group: "Paint", name: "Wall paint", unit: "gallon", example: 38 },
   { key: "paint_ceiling_gal", group: "Paint", name: "Ceiling paint", unit: "gallon", example: 32 },
   { key: "paint_primer_gal", group: "Paint", name: "Primer", unit: "gallon", example: 28 },

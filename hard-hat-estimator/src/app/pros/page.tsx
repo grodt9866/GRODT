@@ -31,7 +31,7 @@ function ProCard({ p }: { p: Pro }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold">{p.business}</span>
-            {p.featured && <span className="rounded-md bg-hat px-1.5 py-0.5 text-[11px] font-extrabold text-black">FEATURED</span>}
+            {p.featured && <span className="rounded-md bg-hat px-1.5 py-0.5 text-xs font-extrabold text-black">FEATURED</span>}
           </div>
           <div className="mt-0.5 flex items-center gap-1 text-[13px] text-mute">
             <Pin className="h-3.5 w-3.5" />{[p.city, p.state].filter(Boolean).join(", ")} {p.zip}

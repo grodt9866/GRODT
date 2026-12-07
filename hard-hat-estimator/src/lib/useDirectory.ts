@@ -16,7 +16,10 @@ export function useDirectory() {
     fetch(DIRECTORY.csvUrl, { cache: "no-store" })
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
       .then((csv) => {
-        if (csv.length > 500_000) throw new Error("directory too large"); setCache({ at: new Date().toISOString(), csv }); setStatus("ok"); })
+        if (csv.length > 500_000) throw new Error("directory too large");
+        // A Google sign-in or error page comes back as HTML: keep the last good list instead of caching it.
+        if (/^\s*</.test(csv)) throw new Error("not a CSV");
+        setCache({ at: new Date().toISOString(), csv }); setStatus("ok"); })
       .catch(() => setStatus("offline"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);

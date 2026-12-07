@@ -91,6 +91,8 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
     pitchFactor, hipFactor, roofArea, squares, squaresWithWaste, bundles, starterLength, starterBundles,
     ridgeLength, ridgeBundles, underlaymentRolls, dripEdgePieces, iceWaterRolls, nailsLb,
     stats: [
+      // Say so when the pitch entered isn't the one the math used (tables cover 2/12 to 12/12 in whole steps).
+      ...(n(input.pitch) !== pitch ? [{ label: "Pitch used", value: n(input.pitch) < 2 ? `${pitch}/12 (below 2/12 needs a membrane roof, not shingles)` : `${pitch}/12 (rounded from ${fmt(n(input.pitch), 1)}/12)` }] : []),
       { label: `Pitch factor (${pitch}/12)`, value: `${pitchFactor}` },
       { label: "Roof area", value: `${fmt(roofArea)} sq ft` },
       { label: "Squares", value: `${fmt(roundTo(squares, 1), 1)}` },

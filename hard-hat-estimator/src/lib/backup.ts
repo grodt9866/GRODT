@@ -21,6 +21,19 @@ const isNum = (x: unknown) => typeof x === "number" && Number.isFinite(x);
 const isStr = (x: unknown, max = 5000) => typeof x === "string" && x.length <= max;
 const optStr = (x: unknown, max = 5000) => x === undefined || isStr(x, max);
 /** A job has to look like one all the way down, or the job screen and PDF could crash on it. */
+const optBool = (x: unknown) => x === undefined || typeof x === "boolean";
+
+function isBidRequest(r: unknown): boolean {
+  return isObj(r) && optStr(r.title, 300) && optStr(r.trade, 100) && optStr(r.area, 200) && optStr(r.due, 20) && optStr(r.notes, 5000)
+    && optBool(r.includeQuantities) && (r.sentTo === undefined || (Array.isArray(r.sentTo) && r.sentTo.length <= 500 && r.sentTo.every((x) => isStr(x, 100))));
+}
+
+function isReceivedBid(b: unknown): boolean {
+  return isObj(b) && isStr(b.id, 100) && isNum(b.amount) && optStr(b.from, 300) && optStr(b.phone, 50) && optStr(b.email, 300)
+    && (b.days === undefined || isNum(b.days)) && optStr(b.start, 40) && optStr(b.license, 100) && optBool(b.insured)
+    && optStr(b.notes, 5000) && optStr(b.at, 40) && optBool(b.accepted);
+}
+
 function isJob(j: unknown): boolean {
   if (!isObj(j) || !isStr(j.id, 100) || !isStr(j.name, 300) || !Array.isArray(j.items) || j.items.length > 200) return false;
   if (!optStr(j.client, 300) || !optStr(j.address, 500) || !optStr(j.scope, 20000)) return false;
@@ -28,9 +41,12 @@ function isJob(j: unknown): boolean {
   if (isObj(j.bid) && Object.entries(j.bid).some(([k, x]) => k !== "lines" && k !== "laborMode" && k !== "laborUnit" && k !== "showBreakdown" && !isNum(x))) return false;
   if (isObj(j.bid) && j.bid.lines !== undefined && !(Array.isArray(j.bid.lines) && j.bid.lines.every((l) => isObj(l) && isStr(l.id, 100) && isStr(l.name, 300) && isNum(l.amount)))) return false;
   if (j.priceLock !== undefined && !(isObj(j.priceLock) && isObj(j.priceLock.prices) && Object.values(j.priceLock.prices).every(isNum))) return false;
-  if (j.bidRequest !== undefined && !isObj(j.bidRequest)) return false;
-  if (j.bidsIn !== undefined && !(Array.isArray(j.bidsIn) && j.bidsIn.length <= 200 && j.bidsIn.every((b) => isObj(b) && isStr(b.id, 100) && isNum(b.amount)))) return false;
+  if (!optStr(j.createdAt, 40) || !optStr(j.updatedAt, 40)) return false;
+  if (isObj(j.priceLock) && !isStr(j.priceLock.at, 40)) return false;
+  if (j.bidRequest !== undefined && !isBidRequest(j.bidRequest)) return false;
+  if (j.bidsIn !== undefined && !(Array.isArray(j.bidsIn) && j.bidsIn.length <= 200 && j.bidsIn.every(isReceivedBid))) return false;
   return j.items.every((i) => isObj(i) && isStr(i.id, 100) && isStr(i.calculator, 30) && isStr(i.title, 300) && Array.isArray(i.lines) && Array.isArray(i.stats)
+    && i.stats.length <= 50 && i.stats.every((st) => isObj(st) && isStr(st.label, 200) && isStr(st.value, 200))
     && i.lines.every((l) => isObj(l) && isStr(l.priceKey, 100) && isStr(l.name, 300) && isNum(l.qty) && isStr(l.unit, 30)));
 }
 

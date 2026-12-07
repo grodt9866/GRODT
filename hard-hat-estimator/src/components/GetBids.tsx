@@ -134,7 +134,7 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
       {bids.length > 1 && (
         <div className="mb-3 grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-ink text-center">
           {([["Low", cmp.low], ["Average", cmp.avg], ["High", cmp.high]] as const).map(([k, v]) => (
-            <div key={k} className="py-2.5"><div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{k}</div><div className="tnum font-semibold">{money(v)}</div></div>
+            <div key={k} className="py-2.5"><div className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">{k}</div><div className="tnum font-semibold">{money(v)}</div></div>
           ))}
         </div>
       )}

@@ -14,27 +14,32 @@ export default function PrivacyPage() {
       <Page>
         <Card>
           <H>The short version</H>
-          <P>No accounts, no tracking cookies and no analytics. Your jobs, clients, prices and business details are saved only in this browser on this device, and we don&apos;t collect them.</P>
+          <P>No accounts, no tracking cookies and no analytics. Your jobs, clients, prices and business details are saved only in this browser on this device, and we don&apos;t collect them. We don&apos;t sell or share personal information.</P>
         </Card>
         <Card>
           <H>What&apos;s stored on your device</H>
           <P>Jobs (client names, addresses, quotes and bids you log), your material prices, your business profile and logo, and small settings like the area you last searched. Clearing your browser data deletes them, so use <b>My Jobs → Back up</b> now and then.</P>
+          <P>Backup files and PDF quotes contain your clients&apos; names and addresses and aren&apos;t encrypted, so keep them somewhere private.</P>
           <P>To delete everything, go to <b>My Jobs → Delete all data on this device</b>.</P>
         </Card>
         <Card>
           <H>What leaves your device</H>
-          <P><b>Only what you send.</b> Quotes, bid requests and share images go wherever you send them (text, email, the share sheet). A bid request includes the project name, area, scope, notes, any quantities you choose, and your business name, phone and email — never your client&apos;s name, street address or your prices.</P>
+          <P><b>Only what you send.</b> Quotes, bid requests and share images go wherever you send them (text, email, the share sheet). A bid request includes the project name, area, scope, notes, any quantities you choose, and your business name, phone and email — never your client&apos;s name, street address or your prices. Once you send something, the person who gets it keeps their copy; we can&apos;t recall it.</P>
           <P><b>Local Pros directory.</b> The app downloads the public list of approved pros from a published Google Sheet, so Google sees that request (like any website visit). Nothing about your jobs is sent.</P>
           <P><b>Hosting.</b> The app is served by GitHub Pages. Like any web host, GitHub sees your IP address and browser when you load the app; see GitHub&apos;s privacy statement.</P>
-          <P><b>Links out.</b> Amazon, Google Maps, government bid boards and social links open those sites, which have their own privacy policies. {AMAZON_DISCLOSURE}</P>
+          <P><b>Links out.</b> Amazon, Google Maps, government bid boards and social links open those sites, which have their own privacy policies.</P>
+        </Card>
+        <Card>
+          <H>Affiliate links</H>
+          <P>{AMAZON_DISCLOSURE} Tool links marked Amazon are affiliate links: if you buy through one, we may earn a commission at no extra cost to you. Amazon may set its own cookies when you open the link.</P>
         </Card>
         <Card>
           <H>Listed pros</H>
-          <P>If you apply to the Local Pros directory, the business name, trades, city, phone, email, website and license number you submit are published publicly once approved. To change or remove a listing, message {BRAND.handle} on Instagram; we aim to take listings down within 7 days. Only list a business you own or are allowed to list.</P>
+          <P>If you apply to the Local Pros directory, your application goes through a Google Form and approved listings are published from a Google Sheet. The business name, trades, city, phone, email, website and license number you submit are published publicly once approved. To change or remove a listing, message {BRAND.handle} on Instagram; we aim to take listings down within 7 days. Only list a business you own or are allowed to list.</P>
         </Card>
         <Card>
           <H>Kids and questions</H>
-          <P>The app is made for adults and isn&apos;t aimed at children under 13. Questions about privacy? Message {BRAND.handle} on Instagram.</P>
+          <P>The app is made for adults and isn&apos;t aimed at children under 13, and we don&apos;t knowingly collect information from them. A parent can message us to remove anything a child submitted. Questions about privacy? Message {BRAND.handle} on Instagram.</P>
         </Card>
         <p className="px-1 text-xs text-subtle">Last updated December 2026.</p>
         <Footer />

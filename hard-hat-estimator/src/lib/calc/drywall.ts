@@ -13,10 +13,12 @@ export interface DrywallInput {
   sheet: SheetSize;
   openings: number;
   wastePct: number;
+  /** Optional: outside corners to bead (count of full-height corners). Off unless entered. */
+  outsideCorners?: number;
 }
 
 export const DRYWALL_DEFAULT_INPUT: DrywallInput = {
-  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10,
+  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0,
 };
 
 const USG = "USG drywall finishing guide";
@@ -26,6 +28,7 @@ export const DRYWALL_RULES: RuleDef[] = [
   { key: "screwsLbPer1000", label: "Screws per 1,000 sq ft", unit: "lb", value: 2.7, source: USG },
   { key: "bucketLb", label: "Joint compound per bucket", unit: "lb", value: 62, source: "Check your label" },
   { key: "rollFt", label: "Tape per roll", unit: "ft", value: 500, source: "Check your label" },
+  { key: "beadStickFt", label: "Corner bead per stick", unit: "ft", value: 8, source: "Check your label" },
 ];
 
 export interface DrywallResult extends CalcResult {
@@ -38,6 +41,7 @@ export interface DrywallResult extends CalcResult {
   mudLb: number;
   buckets: number;
   screwsLb: number;
+  beadSticks: number;
 }
 
 export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRYWALL_RULES)): DrywallResult {
@@ -55,9 +59,12 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
   const mudLb = (area / 1000) * n(rules.mudLbPer1000);
   const buckets = n(rules.bucketLb) ? ceilUp(mudLb / rules.bucketLb) : 0;
   const screwsLb = ceilUp((area / 1000) * n(rules.screwsLbPer1000));
+  // One stick per corner per stick length of wall height (an 8 ft wall takes one 8 ft stick).
+  const corners = n(input.outsideCorners);
+  const beadSticks = corners && n(rules.beadStickFt ?? 8) ? corners * ceilUp(H / n(rules.beadStickFt ?? 8)) : 0;
 
   return {
-    wallArea, ceilingArea, area, sheets, tapeFt, tapeRolls, mudLb, buckets, screwsLb,
+    wallArea, ceilingArea, area, sheets, tapeFt, tapeRolls, mudLb, buckets, screwsLb, beadSticks,
     stats: [
       { label: "Wall area", value: `${fmt(wallArea)} sq ft` },
       { label: "Ceiling area", value: `${fmt(ceilingArea)} sq ft` },
@@ -70,6 +77,7 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
       { priceKey: "drywall_mud_bucket", name: "Joint compound", qty: buckets, unit: "bucket" },
       { priceKey: "drywall_tape_roll", name: "Joint tape", qty: tapeRolls, unit: "roll" },
       { priceKey: "drywall_screws_lb", name: "Drywall screws", qty: screwsLb, unit: "lb" },
+      ...(beadSticks > 0 ? [{ priceKey: "drywall_corner_bead", name: "Corner bead", qty: beadSticks, unit: "stick" }] : []),
     ],
   };
 }

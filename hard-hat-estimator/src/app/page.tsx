@@ -112,14 +112,14 @@ export default function Home() {
 
         <div className="grid grid-cols-2 gap-3">
           <Link href="/pro" className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
-            <span className="w-fit rounded-md bg-hat px-2 py-0.5 text-[11px] font-extrabold text-black">PRO</span>
+            <span className="w-fit rounded-md bg-hat px-2 py-0.5 text-xs font-extrabold text-black">PRO</span>
             <span>
               <span className="display block text-[20px] leading-none">Go Pro</span>
               <span className="mt-1 block text-xs text-mute">{PRO.freeDuringLaunch ? "Free while we launch: quotes, bids & jobs" : "Quotes, bids & saved jobs"}</span>
             </span>
           </Link>
           <a href={BRAND.gearPage} target="_blank" rel="noopener" className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
-            <span className="w-fit rounded-md bg-[#111] px-2 py-0.5 text-[11px] font-extrabold text-hat dark:bg-hat dark:text-black">Amazon</span>
+            <span className="w-fit rounded-md bg-[#111] px-2 py-0.5 text-xs font-extrabold text-hat dark:bg-hat dark:text-black">Amazon</span>
             <span>
               <span className="display block text-[20px] leading-none">Gear we use</span>
               <span className="mt-1 block text-xs text-mute">The tools from our videos</span>

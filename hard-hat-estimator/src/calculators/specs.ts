@@ -12,7 +12,7 @@ export type RawValue = string | number | boolean;
 export type RawInputs = Record<string, RawValue>;
 
 export type Field =
-  | { type: "number"; key: string; label: string; unit?: string; stepper?: boolean; step?: number; showIf?: (r: RawInputs) => boolean }
+  | { type: "number"; key: string; label: string; unit?: string; hint?: string; stepper?: boolean; step?: number; showIf?: (r: RawInputs) => boolean }
   | { type: "toggle"; key: string; label: string; showIf?: (r: RawInputs) => boolean }
   | { type: "segmented" | "select"; key: string; label: string; options: { value: string | number; label: string }[]; showIf?: (r: RawInputs) => boolean };
 
@@ -38,7 +38,7 @@ export function toInput(spec: CalcSpec, raw: RawInputs): Record<string, never> {
   return out as Record<string, never>;
 }
 
-const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%" };
+const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%", hint: "Extra for cuts and mistakes. 10% suits simple rooms; add more for lots of angles." };
 
 export const SPECS: Record<CalculatorId, CalcSpec> = {
   drywall: {
@@ -52,7 +52,8 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "height", label: "Wall height", unit: "ft" },
       { type: "toggle", key: "ceiling", label: "Hang ceiling?" },
       { type: "segmented", key: "sheet", label: "Sheet size", options: [{ value: "4x8", label: "4×8" }, { value: "4x10", label: "4×10" }, { value: "4x12", label: "4×12" }] },
-      { type: "number", key: "openings", label: "Big openings to subtract", unit: "sq ft" },
+      { type: "number", key: "openings", label: "Big openings to subtract", unit: "sq ft", hint: "Only large openings like a garage door or slider. Leave small doors and windows in: their cutoffs are rarely reusable." },
+      { type: "number", key: "outsideCorners", label: "Outside corners (optional)", stepper: true, hint: "Adds corner bead, one stick per corner per 8 ft of wall height. Leave at 0 to skip." },
       waste,
     ],
     describe: (i) => {
@@ -116,7 +117,7 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "corners", label: "Outside corners", stepper: true },
       { type: "number", key: "tees", label: "T-intersections", stepper: true },
       { type: "number", key: "openings", label: "Openings (doors/windows)", stepper: true },
-      { type: "number", key: "platesPerWall", label: "Plates per wall", stepper: true },
+      { type: "number", key: "platesPerWall", label: "Plates per wall", stepper: true, hint: "Usually 3: one bottom plate and a doubled top plate." },
       { type: "number", key: "plateStockFt", label: "Plate stock length", unit: "ft" },
       waste,
     ],
@@ -134,11 +135,11 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "length", label: "Footprint length (incl. overhang)", unit: "ft" },
       { type: "number", key: "width", label: "Footprint width (incl. overhang)", unit: "ft" },
       { type: "select", key: "pitch", label: "Roof pitch", options: PITCHES.map((p) => ({ value: p, label: `${p}/12` })) },
-      { type: "number", key: "eaves", label: "Eaves (flat)", unit: "ft" },
-      { type: "number", key: "rakes", label: "Rakes (flat)", unit: "ft" },
+      { type: "number", key: "eaves", label: "Eaves (flat)", unit: "ft", hint: "Bottom edges where the gutters go, measured flat from the ground plan." },
+      { type: "number", key: "rakes", label: "Rakes (flat)", unit: "ft", hint: "Sloped gable edges, measured flat. A simple gable has 4." },
       { type: "number", key: "ridges", label: "Ridges", unit: "ft" },
-      { type: "number", key: "hips", label: "Hips (flat)", unit: "ft" },
-      { type: "number", key: "valleys", label: "Valleys (flat)", unit: "ft" },
+      { type: "number", key: "hips", label: "Hips (flat)", unit: "ft", hint: "Outside sloped ridges on a hip roof. 0 for a plain gable." },
+      { type: "number", key: "valleys", label: "Valleys (flat)", unit: "ft", hint: "Inside corners where two roof planes meet. Cut-up roofs usually need 15% waste." },
       waste,
       { type: "toggle", key: "iceWater", label: "Add ice & water shield?" },
       { type: "toggle", key: "nails", label: "Add roofing nails?" },

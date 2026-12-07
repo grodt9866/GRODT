@@ -38,7 +38,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inputsLoaded]);
   const [ruleOverrides, setRuleOverrides] = useStored<Record<string, string>>(`rules:${id}`, {});
-  const { prices, usingExamples } = usePrices();
+  const { prices, samplesFor } = usePrices();
   const [saveOpen, setSaveOpen] = useState(false);
   const [toast, showToast] = useToast();
 
@@ -46,7 +46,8 @@ export default function Calculator({ id }: { id: CalculatorId }) {
   const changed = new Set<string>();
   for (const [k, v] of Object.entries(ruleOverrides)) {
     const num = parseFloat(v);
-    if (v !== "" && Number.isFinite(num)) {
+    // Zero or negative sizes and coverages make no sense (a 0 lb bucket buys nothing); keep the default.
+    if (v !== "" && Number.isFinite(num) && num > 0) {
       rules[k] = num;
       if (num !== defaultRules[k]) changed.add(k);
     }
@@ -55,6 +56,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
   const input = toInput(spec, raw);
   const result = spec.compute(input as never, rules);
   const priced = priceLines(result.lines, prices);
+  const usingExamples = samplesFor(result.lines.map((l) => l.priceKey));
   const set = (key: string, v: string | number | boolean) => setRaw((r) => ({ ...r, [key]: v }));
   const val = (key: string) => raw[key] ?? spec.defaults[key];
   const [sharing, setSharing] = useState(false);
@@ -86,7 +88,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
   return (
     <>
       <TopBar title={spec.title} action={
-        <IconButton label="Reset to example" onClick={() => setRaw(spec.defaults)}><Reset className="h-5 w-5" /></IconButton>
+        <IconButton label="Reset measurements to the example" onClick={() => confirm("Reset your measurements to the example?") && setRaw(spec.defaults)}><Reset className="h-5 w-5" /></IconButton>
       } />
       <Page bottom="bar">
         <div className="flex items-center gap-3 px-1">
@@ -103,7 +105,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
               const wrap = (node: React.ReactNode) => <div key={f.key} className={full ? "col-span-2" : ""}>{node}</div>;
               switch (f.type) {
                 case "number":
-                  return wrap(<NumberField label={f.label} unit={f.unit} stepper={f.stepper} step={f.step} value={String(val(f.key))} onChange={(v) => set(f.key, v)} />);
+                  return wrap(<NumberField label={f.label} unit={f.unit} hint={f.hint} stepper={f.stepper} step={f.step} value={String(val(f.key))} onChange={(v) => set(f.key, v)} />);
                 case "toggle":
                   return wrap(<Toggle label={f.label} value={Boolean(val(f.key))} onChange={(v) => set(f.key, v)} />);
                 case "segmented":
@@ -122,7 +124,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
               <li key={l.priceKey} className="grid grid-cols-[3.75rem_1fr_auto] items-center gap-3 px-4 py-3">
                 <div className="text-center">
                   <div className="tnum text-2xl font-bold leading-none text-fg">{l.qty}</div>
-                  <div className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-subtle">{plural(l.unit, l.qty)}</div>
+                  <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-subtle">{plural(l.unit, l.qty)}</div>
                 </div>
                 <div className="min-w-0">
                   <div className="truncate font-medium">{l.name}</div>

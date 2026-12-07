@@ -83,3 +83,32 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 - Clearer copy: "Your ZIP or city", "Find subs & referrals", and a note that sales tax applies to materials only.
 - Toasts stay up at least 6 seconds; button icons no longer shrink to a dot on narrow screens.
 - PDF logo: JPEG logos are embedded as JPEG.
+
+## Round 4 (20 reviewers, scores 1–10)
+
+| Factor | Round 2 | Round 3 | Round 4 | Low (R4) |
+|---|---|---|---|---|
+| Visual polish | 7.3 | 7.3 | 7.7 | 7 |
+| Ease of use | 7.1 | 6.8 | 7.2 | 6 |
+| Trust | 6.5 | 6.6 | 7.1 | 6 |
+| Accuracy | 6.7 | 6.7 | 7.0 | 5 |
+| Speed | 8.0 | 8.0 | 8.0 | 8 |
+| Accessibility | 6.1 | 6.2 | 6.7 | 6 |
+| Mobile feel | 7.7 | 7.8 | 7.7 | 7 |
+| Brand fit | 8.7 | 8.7 | 8.7 | 7 |
+| Money potential | 5.8 | 5.7 | 5.9 | 4 |
+| Bugs | 6.6 | 6.9 | 7.2 | 6 |
+
+### Fixed after round 4
+- **Job tabs:** links to a tab (like #quote) now switch tabs even while the page is open; Home/End keys work; "Next" buttons are the main yellow action and sit above the affiliate tools list.
+- **PDF quote:** long scopes and material lists flow onto extra pages (with page numbers) instead of being cut off at 9 scope lines and 12 materials.
+- **Sample-price warning:** only counts the materials in this calculator or job, so setting your own trade's prices clears it.
+- **Backup restore:** checks every received bid, bid request, stat and date, so a damaged file can't crash the job screen.
+- **Roofing:** says when the pitch used differs from the one entered (rounded, or below 2/12, which needs a membrane roof).
+- **Drywall:** optional corner bead (outside corners; off unless entered) with its own price.
+- **Hints:** waste, openings, roof edges, plates, overhead, markup and sales tax explain themselves; hints are read out by screen readers. Plain-language markup vs margin note.
+- **Readability:** darker secondary text (6:1+ contrast), no text under 12 px, stronger dark-mode borders; selected choices show a check mark.
+- **Safety:** rules of thumb ignore 0 or negative values; Reset asks first; remove buttons name the item; the directory never caches an HTML error page.
+- **Privacy page:** no selling or sharing, backup and PDF files aren't encrypted, senders can't recall what they send, the Google Form, an affiliate section, and kids' data.
+- **Offline:** precache downloads fresh copies after a deploy and skips store screenshots and the share image.
+- **Math:** bid round-up uses whole cents.

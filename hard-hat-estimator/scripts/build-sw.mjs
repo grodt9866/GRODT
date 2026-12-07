@@ -23,6 +23,8 @@ for (const f of files.sort()) {
   if (rel === "/sw.js" || rel.endsWith(".map")) continue;
   // Phones all read woff2; skip the old .woff copies and non-Latin font subsets.
   if (rel.endsWith(".woff") || /-(latin-ext|vietnamese|cyrillic|cyrillic-ext|greek|greek-ext)-/.test(rel)) continue;
+  // Store screenshots and the share image only matter to install dialogs and link previews, never offline.
+  if (rel.startsWith("/screenshots/") || rel === "/og.png") continue;
   hash.update(rel).update(readFileSync(f));
   if (rel.endsWith("/index.html")) rel = rel.slice(0, -"index.html".length);
   urls.push(BASE + rel);
@@ -37,7 +39,7 @@ self.addEventListener("install", (e) => {
   // Best effort per file: one missing file must not leave the app with no offline copy at all.
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => {}))))
+      .then((c) => Promise.all(PRECACHE.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
   );
 });
 

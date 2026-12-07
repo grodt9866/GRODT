@@ -58,7 +58,9 @@ type Tab = (typeof TABS)[number][0];
 
 function JobDetail({ job }: { job: Job }) {
   const router = useRouter();
-  const { prices: livePrices, usingExamples: liveExamples } = usePrices();
+  const { prices: livePrices, samplesFor } = usePrices();
+  const jobKeys = new Set(job.items.flatMap((i) => i.lines.map((l) => l.priceKey)));
+  const liveExamples = samplesFor(jobKeys);
   // Once a quote goes out, its prices are locked so later price edits don't change a sent bid.
   // Materials added after the lock use today's prices.
   const prices = job.priceLock ? { ...livePrices, ...job.priceLock.prices } : livePrices;
@@ -69,7 +71,12 @@ function JobDetail({ job }: { job: Job }) {
   const [preview, setPreview] = useState(false);
   const [tab, setTab] = useState<Tab>("materials");
   // Open the tab named in the link (e.g. #bids from the Bids page).
-  useEffect(() => { const h = window.location.hash.slice(1); if (TABS.some(([id]) => id === h)) setTab(h as Tab); }, []);
+  useEffect(() => {
+    const fromHash = () => { const h = window.location.hash.slice(1); if (TABS.some(([id]) => id === h)) setTab(h as Tab); };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
   const pickTab = (t: Tab) => {
     setTab(t);
     history.replaceState(null, "", `#${t}`);
@@ -82,8 +89,8 @@ function JobDetail({ job }: { job: Job }) {
   const bidSettings: BidSettings = { ...DEFAULT_BID, ...job.bid };
 
   const [draft, setDraft] = useState<Record<string, string>>({});
-  const bidField = (k: keyof BidSettings, label: string, unit?: string, prefix?: string) => (
-    <NumberField label={label} unit={unit} prefix={prefix} value={draft[k] ?? String(bidSettings[k] || "")}
+  const bidField = (k: keyof BidSettings, label: string, unit?: string, prefix?: string, hint?: string) => (
+    <NumberField label={label} unit={unit} prefix={prefix} hint={hint} value={draft[k] ?? String(bidSettings[k] || "")}
       onChange={(v) => { setDraft((d) => ({ ...d, [k]: v })); update({ bid: { ...bidSettings, [k]: clampField(k, parseFloat(v)) } }); }} />
   );
 
@@ -112,8 +119,7 @@ function JobDetail({ job }: { job: Job }) {
     if ((usingExamples || unpriced > 0) && !confirm(unpriced > 0
       ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
       : "This quote uses sample prices, not your supplier's. Send it anyway?")) return false;
-    const keys = new Set(job.items.flatMap((i) => i.lines.map((l) => l.priceKey)));
-    update({ priceLock: { at: new Date().toISOString(), fromSamples: liveExamples, prices: Object.fromEntries([...keys].map((k) => [k, livePrices[k] ?? 0])) } });
+    update({ priceLock: { at: new Date().toISOString(), fromSamples: liveExamples, prices: Object.fromEntries([...jobKeys].map((k) => [k, livePrices[k] ?? 0])) } });
     return true;
   };
   const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance,
@@ -156,10 +162,10 @@ function JobDetail({ job }: { job: Job }) {
             <button key={id} type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
               onClick={() => pickTab(id)}
               onKeyDown={(e) => {
-                const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-                if (!step) return;
+                const to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : null;
+                if (to === null) return;
                 e.preventDefault();
-                const next = TABS[(i + step + TABS.length) % TABS.length][0];
+                const next = TABS[(to + TABS.length) % TABS.length][0];
                 pickTab(next);
                 document.getElementById(`tab-${next}`)?.focus();
               }}
@@ -167,7 +173,7 @@ function JobDetail({ job }: { job: Job }) {
           ))}
         </div>
 
-        {tab === "materials" && <div role="tabpanel" id="panel-materials" aria-labelledby="tab-materials" className="flex flex-col gap-4">
+        {tab === "materials" && <div role="tabpanel" tabIndex={-1} id="panel-materials" aria-labelledby="tab-materials" className="flex flex-col gap-4">
         <Card flush id="materials">
           <div className="px-4 pt-4"><Label right={<span className="tnum text-sm font-semibold">{money(materialsSubtotal)}</span>}>Materials</Label></div>
           {job.items.length === 0 && <p className="px-4 pb-3 text-sm text-mute">Nothing added yet. Pick a calculator below, then tap “Save to job”.</p>}
@@ -192,7 +198,7 @@ function JobDetail({ job }: { job: Job }) {
                         ))}
                       </ul>
                     </div>
-                    <IconButton label="Remove item" onClick={() => confirm("Remove this item?") && update({ items: job.items.filter((i) => i.id !== item.id) })}>
+                    <IconButton label={`Remove ${item.title}`} onClick={() => confirm(`Remove “${item.title}” from this job?`) && update({ items: job.items.filter((i) => i.id !== item.id) })}>
                       <Close className="h-4 w-4" />
                     </IconButton>
                   </div>
@@ -228,15 +234,15 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         </Card>
 
+        <Button onClick={() => pickTab("bid")}>Next: price the job</Button>
         {job.items.length > 0 && <ToolsCard id={job.items[0].calculator} />}
-        <Button variant="secondary" onClick={() => pickTab("bid")}>Next: price the job</Button>
         </div>}
 
-        {tab === "bid" && <div role="tabpanel" id="panel-bid" aria-labelledby="tab-bid" className="flex flex-col gap-4">
+        {tab === "bid" && <div role="tabpanel" tabIndex={-1} id="panel-bid" aria-labelledby="tab-bid" className="flex flex-col gap-4">
         <Section id="bid" title="Bid builder" summary={money(bid.bid)} defaultOpen>
           <div className="flex flex-col gap-5">
             <Group title="Materials">
-              <div className="col-span-2">{bidField("taxPct", "Sales tax", "%")}<p className="mt-1 text-xs text-mute">Charged on materials only, not labor.</p></div>
+              <div className="col-span-2">{bidField("taxPct", "Sales tax", "%", undefined, "Charged on materials only, not labor.")}</div>
             </Group>
             <Group title="Labor">
               <div className="col-span-2">
@@ -290,8 +296,8 @@ function JobDetail({ job }: { job: Job }) {
               </div>
             </div>
             <Group title="Overhead & profit">
-              {bidField("overheadPct", "Overhead", "%")}
-              {bidField("markupPct", "Markup", "%")}
+              {bidField("overheadPct", "Overhead", "%", undefined, "% of job cost: truck, insurance, phone, office.")}
+              {bidField("markupPct", "Markup", "%", undefined, "Your profit, added on top of cost + overhead.")}
               <div className="col-span-2">
                 <Segmented label="Round the bid up to" value={bidSettings.roundTo ?? 0} onChange={(v: number) => update({ bid: { ...bidSettings, roundTo: v } })}
                   options={[{ value: 0, label: "Cents" }, { value: 1, label: "$1" }, { value: 10, label: "$10" }, { value: 100, label: "$100" }]} />
@@ -326,15 +332,15 @@ function JobDetail({ job }: { job: Job }) {
           </div>
           <p className="mt-3 flex gap-2.5 text-xs leading-relaxed text-subtle">
             <Info className="mt-px h-4 w-4 shrink-0" />
-            <span><span className="font-semibold text-mute">Markup ≠ margin.</span> Markup is added on top of cost; margin is the share of the price that is profit.
-              {" "}{bidSettings.markupPct || 0}% markup = {pct(markupToMargin(bidSettings.markupPct))} margin (20% markup ≈ 16.7% margin).</span>
+            <span><span className="font-semibold text-mute">Markup isn&apos;t margin.</span> Markup is added on top of cost; margin is the share of the price you keep.
+              {" "}A {bidSettings.markupPct || 0}% markup leaves you a {pct(markupToMargin(bidSettings.markupPct))} margin.</span>
           </p>
         </Section>
 
-        <Button variant="secondary" onClick={() => pickTab("quote")}>Next: send the quote</Button>
+        <Button onClick={() => pickTab("quote")}>Next: preview and send the quote</Button>
         </div>}
 
-        {tab === "quote" && <div role="tabpanel" id="panel-quote" aria-labelledby="tab-quote" className="flex flex-col gap-4">
+        {tab === "quote" && <div role="tabpanel" tabIndex={-1} id="panel-quote" aria-labelledby="tab-quote" className="flex flex-col gap-4">
         {job.priceLock && (
           <div className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 p-3 text-sm">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-mute" />
@@ -360,7 +366,7 @@ function JobDetail({ job }: { job: Job }) {
 
         </div>}
 
-        {tab === "bids" && <div role="tabpanel" id="panel-bids" aria-labelledby="tab-bids" className="flex flex-col gap-4">
+        {tab === "bids" && <div role="tabpanel" tabIndex={-1} id="panel-bids" aria-labelledby="tab-bids" className="flex flex-col gap-4">
         <GetBids job={job} scope={scope} materials={materials} business={biz} yourEstimate={bid.jobCost} onToast={showToast} />
 
         </div>}

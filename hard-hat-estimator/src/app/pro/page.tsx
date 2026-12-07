@@ -14,7 +14,7 @@ export default function ProPage() {
       <TopBar title="Pro" />
       <Page>
         <section className="relative overflow-hidden rounded-2xl bg-hat p-5 pb-8 text-[#111]">
-          <span className="rounded-md bg-[#111] px-2 py-0.5 text-[11px] font-extrabold text-hat">HARD HAT PRO</span>
+          <span className="rounded-md bg-[#111] px-2 py-0.5 text-xs font-extrabold text-hat">HARD HAT PRO</span>
           <h2 className="display mt-3 text-[36px] leading-none">Bid it. Send it. Win it.</h2>
           <p className="mt-2 font-semibold">Turn any estimate into a professional quote your client can sign.</p>
           <div className="hazard absolute inset-x-0 bottom-0 h-3" />

@@ -19,6 +19,9 @@ describe("backup restore checks", () => {
     expect(RESTORABLE.jobs([{ ...job, items: [{ ...job.items[0], lines: [{ priceKey: "x", name: "x", qty: "lots", unit: "ea" }] }] }])).toBe(false);
     expect(RESTORABLE.jobs([{ ...job, bid: { ...job.bid, taxPct: "8" } }])).toBe(false);
     expect(RESTORABLE.jobs([{ ...job, name: "x".repeat(1000) }])).toBe(false);
+    expect(RESTORABLE.jobs([{ ...job, items: [{ ...job.items[0], stats: [{ label: "Area", value: { n: 1 } }] }] }])).toBe(false);
+    expect(RESTORABLE.jobs([{ ...job, bidsIn: [{ id: "b1", amount: 1, notes: { x: 1 } }] }])).toBe(false);
+    expect(RESTORABLE.jobs([{ ...job, bidRequest: { trade: 5 } }])).toBe(false);
   });
   it("caps the logo size", () => {
     expect(RESTORABLE.business({ name: "A", logo: "data:image/png;base64,AAAA" })).toBe(true);

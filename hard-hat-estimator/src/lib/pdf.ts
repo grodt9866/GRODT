@@ -67,7 +67,7 @@ function drawHeader(doc: Doc, business: BusinessInfo): number {
   return y + 100;
 }
 
-/** One-page client quote. jsPDF is loaded only when needed. */
+/** Client quote: one page, or more when the scope or materials list is long. jsPDF is loaded only when needed. */
 export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "letter" });
@@ -75,6 +75,8 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   const grey = (v: number) => doc.setTextColor(v, v, v);
   const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
   let y = 0;
+  // Start a new page when the next block would run into the footer.
+  const need = (h: number) => { if (y + h > 715) { doc.addPage(); y = 60; } };
 
   y = drawHeader(doc, q.business);
 
@@ -104,31 +106,33 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   // Scope
   font("bold", 8); grey(130); doc.text("SCOPE OF WORK", M, y); y += 14;
   font("normal", 10); grey(30);
-  const scopeLines: string[] = doc.splitTextToSize(q.scope || "See project details.", CW).slice(0, 9);
-  scopeLines.forEach((t) => { doc.text(t, M, y); y += 13.5; });
+  const scopeLines: string[] = doc.splitTextToSize(q.scope || "See project details.", CW);
+  scopeLines.forEach((t) => { need(14); doc.text(t, M, y); y += 13.5; });
   y += 12;
 
   // Materials table
   if (q.materials.length) {
+    need(60);
     font("bold", 8); grey(130); doc.text("MATERIALS INCLUDED", M, y); y += 8;
     doc.setFillColor(244, 244, 244); doc.rect(M, y, CW, 18, "F");
     font("bold", 8.5); grey(80);
     doc.text("Item", M + 8, y + 12); doc.text("Qty", R - 90, y + 12, { align: "right" }); doc.text("Unit", R - 8, y + 12, { align: "right" });
     y += 18;
-    const max = 12;
     font("normal", 9.5); grey(25); doc.setDrawColor(232);
-    q.materials.slice(0, max).forEach((m) => {
+    q.materials.forEach((m) => {
+      if (y + 18 > 715) { doc.addPage(); y = 60; font("normal", 9.5); grey(25); doc.setDrawColor(232); }
       doc.text(m.name, M + 8, y + 13);
       doc.text(String(m.qty), R - 90, y + 13, { align: "right" });
       doc.text(pluralUnit(m.unit, m.qty), R - 8, y + 13, { align: "right" });
       y += 18; doc.line(M, y, R, y);
     });
-    if (q.materials.length > max) { grey(120); doc.text(`+ ${q.materials.length - max} more`, M + 8, y + 13); y += 18; }
     y += 18;
   }
 
-  // Total block
-  y = Math.max(y, q.split ? 470 : 500);
+  // Total block, terms and signature stay together.
+  const onePage = doc.getNumberOfPages() === 1;
+  if (onePage) y = Math.max(y, q.split ? 470 : 500);
+  need((q.split ? 26 : 0) + (q.depositPct > 0 ? 200 : 168));
   if (q.split) {
     font("normal", 9.5); grey(40);
     doc.text("Materials (incl. tax)", M + 2, y); doc.text(money(q.split.materials), R - 2, y, { align: "right" });
@@ -156,16 +160,21 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   doc.text(terms, M, y); y += terms.length * 11 + 30;
 
   // Acceptance
-  y = Math.min(Math.max(y, 660), 700);
+  if (doc.getNumberOfPages() === 1) y = Math.min(Math.max(y, 660), 700);
   doc.setDrawColor(60); doc.setLineWidth(0.6);
   doc.line(M, y, M + 230, y); doc.line(M + 260, y, M + 400, y); doc.line(M + 420, y, R, y);
   font("normal", 8); grey(110);
   doc.text("Client signature", M, y + 11); doc.text("Printed name", M + 260, y + 11); doc.text("Date", M + 420, y + 11);
 
   // Footer
-  font("normal", 7.5); grey(150);
-  doc.text("Estimates for planning only. Check plans, local code and manufacturer instructions before ordering or building.", W / 2, 752, { align: "center" });
-  madeWith(doc, W);
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    font("normal", 7.5); grey(150);
+    doc.text("Estimates for planning only. Check plans, local code and manufacturer instructions before ordering or building.", W / 2, 752, { align: "center" });
+    if (pages > 1) doc.text(`Page ${p} of ${pages}`, R, 30, { align: "right" });
+    madeWith(doc, W);
+  }
 
   return doc.output("blob");
 }

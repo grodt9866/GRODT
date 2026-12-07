@@ -8,5 +8,7 @@ export function usePrices() {
   const [custom, setCustom, loaded] = useStored<PriceBook>("prices", {});
   const prices: PriceBook = { ...EXAMPLE_PRICES, ...custom };
   const usingExamples = Object.keys(EXAMPLE_PRICES).some((k) => custom[k] === undefined);
-  return { prices, custom, setCustom, usingExamples, loaded };
+  /** True when any of these price keys still uses a sample price (only the materials in play count). */
+  const samplesFor = (keys: Iterable<string>) => [...keys].some((k) => k in EXAMPLE_PRICES && custom[k] === undefined);
+  return { prices, custom, setCustom, usingExamples, samplesFor, loaded };
 }

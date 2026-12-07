@@ -58,7 +58,9 @@ export function calcBid(i: BidInput): BidResult {
   let bid = cents(jobCost + overhead + profit);
   const step = n(i.roundTo);
   if (step > 0 && bid > 0) {
-    const rounded = Math.ceil(Math.round(bid * 100) / (step * 100)) * step;
+    // Integer cents so steps like $0.10 don't pick up float error.
+    const stepCents = Math.round(step * 100);
+    const rounded = (Math.ceil(Math.round(bid * 100) / stepCents) * stepCents) / 100;
     profit = cents(profit + rounded - bid);
     bid = cents(rounded);
   }

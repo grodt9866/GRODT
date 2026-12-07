@@ -146,11 +146,12 @@ function FieldLabel({ children }: { children: ReactNode }) {
 
 /** Numeric field that keeps what the user types (so "1." or "" work). */
 export function NumberField({
-  label, value, onChange, unit, prefix, step = 1, stepper = false, placeholder, compact = false, hideLabel = false, onBlur,
+  label, value, onChange, unit, prefix, step = 1, stepper = false, placeholder, compact = false, hideLabel = false, onBlur, hint,
 }: {
   label: string; value: string; onChange: (v: string) => void; unit?: string; prefix?: string; step?: number;
-  stepper?: boolean; placeholder?: string; compact?: boolean; hideLabel?: boolean; onBlur?: () => void;
+  stepper?: boolean; placeholder?: string; compact?: boolean; hideLabel?: boolean; onBlur?: () => void; hint?: string;
 }) {
+  const hintId = useId();
   const bump = (d: number) => onChange(String(Math.max(0, Math.round(((parseFloat(value) || 0) + d) * 1000) / 1000)));
   const input = (
     <div className={`${fieldBox} ${compact ? "h-11" : "h-14"}`}>
@@ -164,7 +165,7 @@ export function NumberField({
       <input
         type="number" inputMode="decimal" min={0} step="any" value={value} placeholder={placeholder ?? "0"}
         aria-label={unit && !label.includes(unit) ? `${label} (${unit})` : label} onChange={(e) => onChange(e.target.value)} onFocus={(e) => e.target.select()}
-        onBlur={onBlur}
+        onBlur={onBlur} aria-describedby={hint ? hintId : undefined}
         className={`tnum w-full min-w-0 bg-transparent font-semibold text-fg outline-none placeholder:font-normal placeholder:text-subtle
           ${compact ? "px-2 text-base" : "px-3 text-lg"} ${stepper ? "text-center" : ""} ${prefix ? "pl-1" : ""}`}
       />
@@ -177,23 +178,26 @@ export function NumberField({
       )}
     </div>
   );
-  if (hideLabel) return input;
-  return <label className="block"><FieldLabel>{label}</FieldLabel>{input}</label>;
+  const hintEl = hint && <span id={hintId} className="mt-1.5 block text-xs text-subtle">{hint}</span>;
+  if (hideLabel) return <>{input}{hintEl}</>;
+  return <label className="block"><FieldLabel>{label}</FieldLabel>{input}{hintEl}</label>;
 }
 
 export function TextField({ label, value, onChange, placeholder, multiline, type = "text", hint }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; multiline?: boolean; type?: string; hint?: string;
 }) {
+  const hintId = useId();
+  const described = hint ? hintId : undefined;
   const cls = "w-full rounded-xl border border-line bg-ink px-3 text-base text-fg outline-none transition placeholder:text-subtle focus:shadow-[0_0_0_3px_var(--hh-focus)] focus:border-transparent";
   return (
     <label className="block">
       <FieldLabel>{label}</FieldLabel>
       {multiline ? (
-        <textarea value={value} placeholder={placeholder} rows={5} onChange={(e) => onChange(e.target.value)} className={`${cls} py-3 leading-relaxed`} />
+        <textarea aria-describedby={described} value={value} placeholder={placeholder} rows={5} onChange={(e) => onChange(e.target.value)} className={`${cls} py-3 leading-relaxed`} />
       ) : (
-        <input type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={`${cls} h-12`} />
+        <input aria-describedby={described} type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={`${cls} h-12`} />
       )}
-      {hint && <span className="mt-1.5 block text-xs text-subtle">{hint}</span>}
+      {hint && <span id={hintId} className="mt-1.5 block text-xs text-subtle">{hint}</span>}
     </label>
   );
 }
@@ -219,8 +223,8 @@ export function Segmented<T extends string | number | boolean>({ label, value, o
                 const sib = (e.currentTarget.parentElement?.children[options.indexOf(next)] as HTMLElement | undefined);
                 sib?.focus();
               }}
-              className={`flex-1 rounded-lg text-[15px] font-semibold transition-colors ${on ? "bg-hat text-black" : "text-mute active:bg-surface-2"}`}>
-              {o.label}
+              className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg text-[15px] font-semibold transition-colors ${on ? "bg-hat text-black" : "text-mute active:bg-surface-2"}`}>
+              {on && <Check className="h-4 w-4 shrink-0" aria-hidden />}{o.label}
             </button>
           );
         })}

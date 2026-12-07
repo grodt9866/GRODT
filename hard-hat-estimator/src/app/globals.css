@@ -17,8 +17,8 @@
   --hh-surface-2: #F3F1EA;
   --hh-line: #E6E2D6;
   --hh-fg: #141414;
-  --hh-mute: #5C5A54;
-  --hh-subtle: #6B675F;     /* ≥4.5:1 on page and cards */
+  --hh-mute: #4A4843;
+  --hh-subtle: #5A564F;     /* ≥6:1 on page, cards and chips */
   --hh-hat-ink: #7A5900;    /* yellow used as text on light backgrounds (≥4.5:1) */
   --hh-good: #047857;
   --hh-bad: #B91C1C;
@@ -30,10 +30,10 @@
     --hh-ink: #0E0E0E;
     --hh-surface: #181818;
     --hh-surface-2: #222222;
-    --hh-line: #2C2C2C;
+    --hh-line: #363636;
     --hh-fg: #F2F0EA;
-    --hh-mute: #B4B0A6;
-    --hh-subtle: #9A968C;
+    --hh-mute: #C6C2B8;
+    --hh-subtle: #ADA99F;
     --hh-hat-ink: #F5B700;
     --hh-good: #34D399;
     --hh-bad: #F87171;
