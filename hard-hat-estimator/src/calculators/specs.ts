@@ -24,6 +24,8 @@ export interface CalcSpec {
   defaults: Record<string, RawValue>;
   rules: RuleDef[];
   compute: (input: never, rules: Rules) => CalcResult;
+  /** Optional fields tucked under "More options" (opened automatically when any is in use). */
+  advanced?: string[];
   /** One-line description used when saving to a job. */
   describe: (input: Record<string, never>) => string;
 }
@@ -59,6 +61,7 @@ const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%
 
 export const SPECS: Record<CalculatorId, CalcSpec> = {
   drywall: {
+    advanced: ["ceilingSheet", "openings", "outsideCorners", "extraArea", "finishWaste"],
     id: "drywall", title: "Drywall", blurb: "Sheets, mud, tape, screws",
     defaults: { ...DRYWALL_DEFAULT_INPUT, ...roomDefaults },
     rules: DRYWALL_RULES,
@@ -83,6 +86,7 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
     },
   },
   paint: {
+    advanced: ["extraArea"],
     id: "paint", title: "Paint", blurb: "Gallons for walls, ceiling, primer",
     defaults: { ...PAINT_DEFAULT_INPUT, ...roomDefaults },
     rules: PAINT_RULES,
@@ -128,6 +132,7 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
     },
   },
   framing: {
+    advanced: ["platesPerWall", "plateStockFt"],
     id: "framing", title: "Framing", blurb: "Studs and plates for walls",
     defaults: { ...FRAMING_DEFAULT_INPUT },
     rules: FRAMING_RULES,
@@ -149,6 +154,7 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
     },
   },
   roofing: {
+    advanced: ["measuredSquares", "iceWater", "nails", "pipeBoots", "vents", "stepFlashingFt", "ridgeVentFt", "valleyMetal", "sealantTubes", "tearOffLayers", "deckingSheets"],
     id: "roofing", title: "Roofing", blurb: "Shingles, starter, ridge, underlayment",
     defaults: { ...ROOFING_DEFAULT_INPUT, ...Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`s${i}l`, ""], [`s${i}w`, ""], [`s${i}p`, 0]])) },
     rules: ROOFING_RULES,

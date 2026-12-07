@@ -7,7 +7,7 @@ import { HIP_FACTORS, PITCH_FACTORS, PITCHES } from "@/lib/calc/roofing";
 import { useStored } from "@/lib/storage";
 import { usePrices } from "@/lib/usePrices";
 import { FAQ } from "@/calculators/faq";
-import { SPECS, toInput, ROOFING_TABLE_SOURCE, type RawInputs } from "@/calculators/specs";
+import { SPECS, toInput, ROOFING_TABLE_SOURCE, type Field, type RawInputs } from "@/calculators/specs";
 import type { CalculatorId } from "@/lib/jobs";
 import {
   BottomBar, Button, Card, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented,
@@ -86,6 +86,29 @@ export default function Calculator({ id }: { id: CalculatorId }) {
     else { await navigator.clipboard?.writeText(url); showToast("Link copied"); }
   };
 
+  const advanced = new Set(spec.advanced ?? []);
+  const advancedFields = spec.fields.filter((f) => advanced.has(f.key));
+  // Open "More options" when one of them is set to something other than its default.
+  const advancedInUse = advancedFields.some((f) => {
+    const v = raw[f.key], d = spec.defaults[f.key];
+    return v !== undefined && String(v) !== String(d) && !(String(v) === "" && !d) && !(f.type === "number" && (parseFloat(String(v)) || 0) === (parseFloat(String(d)) || 0));
+  });
+  const renderField = (f: Field) => {
+              if (f.showIf && !f.showIf(raw)) return null;
+              const full = f.type === "segmented" || f.type === "select" || (f.type === "number" && f.full) || f.label.length > 22;
+              const wrap = (node: React.ReactNode) => <div key={f.key} className={full ? "col-span-2" : ""}>{node}</div>;
+              switch (f.type) {
+                case "number":
+                  return wrap(<NumberField label={f.label} unit={f.unit} hint={f.hint} stepper={f.stepper} step={f.step} value={String(val(f.key))} onChange={(v) => set(f.key, v)} />);
+                case "toggle":
+                  return wrap(<Toggle label={f.label} value={Boolean(val(f.key))} onChange={(v) => set(f.key, v)} />);
+                case "segmented":
+                  return wrap(<Segmented label={f.label} options={f.options} value={val(f.key) as string | number} onChange={(v) => set(f.key, v)} />);
+                case "select":
+                  return wrap(<SelectField label={f.label} options={f.options} value={val(f.key) as string | number} onChange={(v) => set(f.key, v)} />);
+              }
+            };
+
   return (
     <>
       <TopBar title={`${spec.title} calculator`} action={
@@ -100,22 +123,19 @@ export default function Calculator({ id }: { id: CalculatorId }) {
         <Card>
           <Label>Measurements</Label>
           <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-            {spec.fields.map((f) => {
-              if (f.showIf && !f.showIf(raw)) return null;
-              const full = f.type === "segmented" || f.type === "select" || (f.type === "number" && f.full) || f.label.length > 22;
-              const wrap = (node: React.ReactNode) => <div key={f.key} className={full ? "col-span-2" : ""}>{node}</div>;
-              switch (f.type) {
-                case "number":
-                  return wrap(<NumberField label={f.label} unit={f.unit} hint={f.hint} stepper={f.stepper} step={f.step} value={String(val(f.key))} onChange={(v) => set(f.key, v)} />);
-                case "toggle":
-                  return wrap(<Toggle label={f.label} value={Boolean(val(f.key))} onChange={(v) => set(f.key, v)} />);
-                case "segmented":
-                  return wrap(<Segmented label={f.label} options={f.options} value={val(f.key) as string | number} onChange={(v) => set(f.key, v)} />);
-                case "select":
-                  return wrap(<SelectField label={f.label} options={f.options} value={val(f.key) as string | number} onChange={(v) => set(f.key, v)} />);
-              }
-            })}
+            {spec.fields.filter((f) => !advanced.has(f.key)).map(renderField)}
           </div>
+          {advanced.size > 0 && (
+            <details className="group mt-4 border-t border-line pt-3" open={advancedInUse || undefined}>
+              <summary className="flex min-h-11 cursor-pointer items-center justify-between text-sm font-semibold">
+                <span>More options <span className="font-normal text-subtle">({advancedFields.length})</span>{advancedInUse && <span className="ml-2 rounded bg-hat/15 px-1.5 py-0.5 text-[11px] text-hat-ink">in use</span>}</span>
+                <ChevronDown className="h-4 w-4 text-subtle transition group-open:rotate-180" />
+              </summary>
+              <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4">
+                {advancedFields.map(renderField)}
+              </div>
+            </details>
+          )}
         </Card>
 
         <Card flush>

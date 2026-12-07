@@ -309,3 +309,20 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 | bugs | 7.8 | 7.8 |
 
 **Fixes shipped:** prices download and import as CSV (matches by id or item name; blank prices keep the sample); fixed change orders using the live bid as the "original quote" (the bid on the last quote sent is now stored, and a note shows when today's bid differs); business name and phone can be typed right on the Quote tab; roofing takes measured squares from a report; optional roof sealant line.
+
+## Round 15
+
+| Factor | R14 | R15 |
+|---|---|---|
+| visual_polish | 7.8 | 7.8 |
+| ease_of_use | 7.5 | 7.5 |
+| trust_professionalism | 7.5 | 7.5 |
+| accuracy | 7.2 | 7.4 |
+| speed | 8.0 | 8.1 |
+| accessibility | 7.2 | 7.2 |
+| mobile_feel | 8.0 | 8.0 |
+| brand_fit | 8.7 | 8.8 |
+| money_potential | 6.2 | 6.5 |
+| bugs | 7.8 | 7.9 |
+
+**Fixes shipped:** optional calculator inputs grouped under "More options" (opens itself and shows "in use" when any is set); material quantities on a job can be edited by hand (marked edited, blank resets to the calculator's number); extra wall area for closets and soffits in drywall and paint; tool picks for every trade in a job, not just the first; footer link to public bids by state.

@@ -294,7 +294,7 @@ function JobDetail({ job }: { job: Job }) {
         </Card>
 
         <Button onClick={() => pickTab("bid")}>Next: price the job</Button>
-        {job.items.length > 0 && <ToolsCard id={job.items[0].calculator} />}
+        {[...new Set(job.items.map((i) => i.calculator))].slice(0, 3).map((c) => <ToolsCard key={c} id={c} />)}
         </div>}
 
         {tab === "bid" && <div role="tabpanel" tabIndex={-1} id="panel-bid" aria-labelledby="tab-bid" className="flex flex-col gap-4">
