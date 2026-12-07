@@ -37,3 +37,11 @@ describe("materials CSV", () => {
     ]);
   });
 });
+
+describe("price lock", () => {
+  const items = [{ id: "i", calculator: "drywall", title: "t", inputs: {}, stats: [], lines: [{ priceKey: "a", name: "A", qty: 2, unit: "ea" }, { priceKey: "b", name: "B", qty: 1, unit: "ea" }] }];
+  it("keeps locked prices but lets a real price replace one locked at $0", () => {
+    const j = { ...job, items, priceLock: { at: "", prices: { a: 5, b: 0 } } } as unknown as Job;
+    expect(jobTotals(j, { a: 9, b: 3 }).materialsSubtotal).toBe(2 * 5 + 3);
+  });
+});

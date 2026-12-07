@@ -7,7 +7,7 @@ import { usePrices } from "@/lib/usePrices";
 import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
 import { depositSplit, paymentSchedule, priceLines, markupToMargin } from "@/lib/calc";
-import { clientSplit, defaultScope, jobTotals, materialsCsv } from "@/lib/quote";
+import { clientSplit, defaultScope, jobTotals, lockedPrices, materialsCsv } from "@/lib/quote";
 import { downloadBlob, makeQuotePdf, quoteFileName, quoteNumber, shareQuote } from "@/lib/pdf";
 import { SPECS } from "@/calculators/specs";
 import {
@@ -67,7 +67,7 @@ function JobDetail({ job }: { job: Job }) {
   const liveExamples = samplesFor(jobKeys);
   // Once a quote goes out, its prices are locked so later price edits don't change a sent bid.
   // Materials added after the lock use today's prices.
-  const prices = job.priceLock ? { ...livePrices, ...job.priceLock.prices } : livePrices;
+  const prices = job.priceLock ? { ...livePrices, ...lockedPrices(job) } : livePrices;
   const usingExamples = job.priceLock ? Boolean(job.priceLock.fromSamples) : liveExamples;
   const { can } = usePlan();
   const [biz] = useBusiness();
@@ -123,13 +123,15 @@ function JobDetail({ job }: { job: Job }) {
   const lockPrices = () => {
     if (!(bid.bid > 0)) { alert("This quote comes to $0. Add an estimate or labor on the Price tab before sending it."); return false; }
     // Materials added since the last send still get checked, then join the lock at today's prices.
-    const newKeys = [...jobKeys].filter((k) => !job.priceLock || !(k in job.priceLock.prices));
+    // Keys locked at $0 (unpriced when sent) count as new, so a price set since then gets locked in.
+    const locked = lockedPrices(job);
+    const newKeys = [...jobKeys].filter((k) => !(k in locked));
     if (job.priceLock && newKeys.length === 0 && unpriced === 0) return true;
     const samples = job.priceLock ? samplesFor(newKeys) : liveExamples;
     if ((samples || unpriced > 0) && !confirm(unpriced > 0
       ? `${unpriced} material${unpriced === 1 ? " has" : "s have"} no price and won't be in the total. Send the quote anyway?`
       : "This quote uses sample prices, not your supplier's. Send it anyway?")) return false;
-    const added = Object.fromEntries(newKeys.map((k) => [k, livePrices[k] ?? 0]));
+    const added = Object.fromEntries(newKeys.filter((k) => (livePrices[k] ?? 0) > 0).map((k) => [k, livePrices[k]]));
     update({
       ...((job.status ?? "draft") === "draft" ? { status: "sent" as JobStatus } : {}),
       priceLock: job.priceLock

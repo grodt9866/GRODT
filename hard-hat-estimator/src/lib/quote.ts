@@ -5,11 +5,16 @@ import type { Job } from "./jobs";
 
 export interface QuoteMaterial { name: string; qty: number; unit: string }
 
+/** Prices frozen on a sent quote. A $0 entry means "had no price" and never overrides a real price set later. */
+export function lockedPrices(job: Job): PriceBook {
+  return Object.fromEntries(Object.entries(job.priceLock?.prices ?? {}).filter(([, v]) => Number.isFinite(v) && v > 0));
+}
+
 /** Everything about a job's money in one pure function (used by screen + PDF). */
 export function jobTotals(job: Job, prices: PriceBook) {
   const all: MaterialLine[] = job.items.flatMap((i) => i.lines);
   // A sent quote keeps the prices it went out with.
-  const { total: calcMaterials } = priceLines(all, job.priceLock ? { ...prices, ...job.priceLock.prices } : prices);
+  const { total: calcMaterials } = priceLines(all, job.priceLock ? { ...prices, ...lockedPrices(job) } : prices);
   const extras = (job.extras ?? []).filter((e) => e.qty > 0 && e.price >= 0);
   const extrasTotal = extras.reduce((t, e) => t + Math.round(e.qty * e.price * 100) / 100, 0);
   const materialsSubtotal = Math.round((calcMaterials + extrasTotal) * 100) / 100;
@@ -56,7 +61,7 @@ const csvCell = (v: string | number) => {
 
 /** Supplier-ready materials list (your costs, not the client price) as CSV. */
 export function materialsCsv(job: Job, prices: PriceBook): string {
-  const book = job.priceLock ? { ...prices, ...job.priceLock.prices } : prices;
+  const book = job.priceLock ? { ...prices, ...lockedPrices(job) } : prices;
   const rows = new Map<string, { name: string; qty: number; unit: string; price: number }>();
   for (const l of job.items.flatMap((i) => i.lines)) {
     if (l.qty <= 0) continue;

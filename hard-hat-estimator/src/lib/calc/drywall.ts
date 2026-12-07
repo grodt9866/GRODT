@@ -95,7 +95,9 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
       { label: "Mud needed", value: `${fmt(mudLb)} lb` },
     ],
     lines: [
-      { priceKey: `drywall_sheet_${input.sheet}${board === "half" ? "" : "_" + board}`, name: `Drywall sheets ${input.sheet}${BOARD_LABEL[board]}${ceilSize ? " (walls)" : ""}`, qty: sheets, unit: "sheet" },
+      { priceKey: `drywall_sheet_${input.sheet}${board === "half" ? "" : "_" + board}`, name: `Drywall sheets ${input.sheet}${BOARD_LABEL[board]}${ceilSize ? " (walls)" : ""}`, qty: sheets, unit: "sheet",
+        // Sheets hung sideways cover 4 ft per row, so a wall over 8 ft needs a third strip.
+        ...(rooms.some(([, , h]) => h > 8) ? { note: "Walls over 8 ft need a third strip when hung sideways. For 9 ft walls, 54 in wide board covers it in two rows." } : {}) },
       ...(ceilSize ? [{ priceKey: `drywall_sheet_${ceilSize}${board === "half" ? "" : "_" + board}`, name: `Drywall sheets ${ceilSize}${BOARD_LABEL[board]} (ceiling)`, qty: ceilingSheets, unit: "sheet" }] : []),
       { priceKey: "drywall_mud_bucket", name: "Joint compound", qty: buckets, unit: "bucket" },
       { priceKey: "drywall_tape_roll", name: "Joint tape", qty: tapeRolls, unit: "roll" },

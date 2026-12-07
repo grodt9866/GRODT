@@ -273,3 +273,22 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 **Fixes shipped:** paint takes up to 6 rooms; every extra room in drywall and paint can have its own wall height; "How clients pay you" in the business profile, printed as a How to pay block on quotes and change orders; supplier-ready materials CSV download on the job (merged lines, your prices, formula-safe).
 
 **Needs the owner:** robots.txt under /GRODT/ is ignored by crawlers on a github.io project site, so submit the sitemap (https://grodt9866.github.io/GRODT/sitemap.xml) in Google Search Console, or move to a custom domain.
+
+## Round 13
+
+| Factor | R12 | R13 |
+|---|---|---|
+| visual_polish | 7.8 | 7.8 |
+| ease_of_use | 7.4 | 7.5 |
+| trust_professionalism | 7.3 | 7.4 |
+| accuracy | 7.3 | 7.4 |
+| speed | 8.1 | 8.1 |
+| accessibility | 7.3 | 7.3 |
+| mobile_feel | 8.0 | 8.0 |
+| brand_fit | 8.8 | 8.7 |
+| money_potential | 6.3 | 6.2 |
+| bugs | 7.8 | 7.8 |
+
+**Fixes shipped:** subcontractor and allowance lines can pass through at cost (no overhead or markup); a job can switch to a DIY view that shows materials + tax instead of a bid price; fixed a price-lock bug where a material sent with no price stayed at $0 after you priced it (now $0 lock entries never override a real price); drywall notes the third strip needed on walls over 8 ft.
+
+**Held back:** a tile/flooring calculator needs sources beyond the four the owner approved for credit (USG, Quikrete, IKO, GAF).
