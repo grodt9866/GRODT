@@ -127,6 +127,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
                 <div className="min-w-0">
                   <div className="truncate font-medium">{l.name}</div>
                   <div className="tnum text-xs text-subtle">{money(l.unitPrice)} / {l.unit}</div>
+                  {l.note && <div className="mt-1 text-xs font-medium text-hat-ink">{l.note}</div>}
                 </div>
                 <div className="tnum text-right font-semibold">{money(l.cost)}</div>
               </li>

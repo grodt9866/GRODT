@@ -17,7 +17,16 @@ export interface JobItem {
   addedAt: string;
 }
 
-export type BidSettings = Omit<BidInput, "materialsSubtotal"> & { depositPct: number };
+export interface CustomLine { id: string; name: string; amount: number; kind: "sub" | "allowance" | "other" }
+
+export type BidSettings = Omit<BidInput, "materialsSubtotal" | "subs"> & {
+  depositPct: number;
+  /** Subcontractors, allowances and anything else, added to job cost. */
+  lines?: CustomLine[];
+  /** Show a materials / labor split on the client quote. */
+  showBreakdown?: boolean;
+  laborUnit?: string;
+};
 
 export type JobStatus = "draft" | "sent" | "won" | "lost";
 export const JOB_STATUSES: { value: JobStatus; label: string }[] = [

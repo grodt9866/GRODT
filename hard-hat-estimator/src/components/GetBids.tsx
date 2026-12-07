@@ -163,6 +163,15 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
                 </div>
               </div>
               {b.notes && <p className="mt-2 text-[13px] text-mute">{b.notes}</p>}
+              {b.accepted && b.amount > 0 && (() => {
+                const inBid = (job.bid.lines ?? []).some((l) => l.id === `bid-${b.id}`);
+                return (
+                  <button disabled={inBid} className={chip + " mt-2.5 w-full disabled:opacity-60"}
+                    onClick={() => { jobsRepo.save({ ...job, bid: { ...job.bid, lines: [...(job.bid.lines ?? []), { id: `bid-${b.id}`, name: `${b.from}${req.trade ? ` (${req.trade.toLowerCase()})` : ""}`, amount: b.amount, kind: "sub" }] } }); onToast("Added to your bid builder"); }}>
+                    <Plus className="h-4 w-4" />{inBid ? "In your bid as a sub cost" : "Add to my bid as a sub cost"}
+                  </button>
+                );
+              })()}
               <div className="mt-2.5 flex gap-2">
                 {tel && <a className={chip + " flex-1"} href={tel}><Phone className="h-4 w-4" />Call</a>}
                 {tel && <a className={chip + " flex-1"} href={smsHref(b.phone, "")}><Message className="h-4 w-4" />Text</a>}

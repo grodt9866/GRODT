@@ -11,6 +11,12 @@ export interface BidInput {
   misc: number;
   overheadPct: number;
   markupPct: number;
+  /** "hourly" (default): hours × rate. "unit": quantity × price per unit (e.g. 584 sq ft × $1.25). */
+  laborMode?: "hourly" | "unit";
+  laborQty?: number;
+  laborUnitRate?: number;
+  /** Subcontractors, allowances and other custom lines, summed. */
+  subs?: number;
 }
 
 export interface BidResult {
@@ -19,6 +25,7 @@ export interface BidResult {
   materialsWithTax: number;
   labor: number;
   other: number;
+  subs: number;
   jobCost: number;
   overhead: number;
   profit: number;
@@ -28,7 +35,7 @@ export interface BidResult {
 }
 
 /**
- * job cost = materials w/ tax + labor + other
+ * job cost = materials w/ tax + labor + other + subs/custom lines
  * overhead = job cost × OH%
  * profit   = (job cost + overhead) × markup%
  * bid      = job cost + overhead + profit
@@ -40,14 +47,15 @@ export function calcBid(i: BidInput): BidResult {
   const materials = cents(n(i.materialsSubtotal));
   const tax = cents(materials * (n(i.taxPct) / 100));
   const materialsWithTax = cents(materials + tax);
-  const labor = cents(n(i.laborHours) * n(i.laborRate));
+  const labor = cents(i.laborMode === "unit" ? n(i.laborQty) * n(i.laborUnitRate) : n(i.laborHours) * n(i.laborRate));
   const other = cents(n(i.equipment) + n(i.dumpster) + n(i.permits) + n(i.misc));
-  const jobCost = cents(materialsWithTax + labor + other);
+  const subs = cents(n(i.subs));
+  const jobCost = cents(materialsWithTax + labor + other + subs);
   const overhead = cents(jobCost * (n(i.overheadPct) / 100));
   const profit = cents((jobCost + overhead) * (n(i.markupPct) / 100));
   const bid = cents(jobCost + overhead + profit);
   const margin = bid > 0 ? profit / bid : 0;
-  return { materials, tax, materialsWithTax, labor, other, jobCost, overhead, profit, bid, margin };
+  return { materials, tax, materialsWithTax, labor, other, subs, jobCost, overhead, profit, bid, margin };
 }
 
 /** Markup is on cost, margin is on price: margin = m / (1 + m). */

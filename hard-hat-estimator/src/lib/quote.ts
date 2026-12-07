@@ -9,7 +9,8 @@ export interface QuoteMaterial { name: string; qty: number; unit: string }
 export function jobTotals(job: Job, prices: PriceBook) {
   const all: MaterialLine[] = job.items.flatMap((i) => i.lines);
   const { total: materialsSubtotal } = priceLines(all, prices);
-  const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal });
+  const subs = (job.bid.lines ?? []).reduce((t, l) => t + (Number.isFinite(l.amount) ? l.amount : 0), 0);
+  const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs });
 
   // Combine the same material across items for the client's list.
   const merged = new Map<string, QuoteMaterial>();
@@ -25,4 +26,14 @@ export function jobTotals(job: Job, prices: PriceBook) {
 export function defaultScope(job: Job): string {
   if (!job.items.length) return "";
   return "Furnish materials and labor for:\n" + job.items.map((i) => `• ${i.title}`).join("\n");
+}
+
+/**
+ * Client-safe split of the total: overhead and profit are spread across both parts in proportion,
+ * so the client sees materials vs labor & everything else, never your markup.
+ */
+export function clientSplit(bid: BidResult): { materials: number; rest: number } {
+  if (bid.jobCost <= 0) return { materials: 0, rest: bid.bid };
+  const materials = Math.round(bid.bid * (bid.materialsWithTax / bid.jobCost) * 100) / 100;
+  return { materials, rest: Math.round((bid.bid - materials) * 100) / 100 };
 }

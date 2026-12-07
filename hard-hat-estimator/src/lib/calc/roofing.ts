@@ -2,15 +2,18 @@ import { ceilUp, fmt, n, roundTo } from "./util";
 import type { CalcResult, RuleDef, Rules } from "./types";
 import { ruleDefaults } from "./types";
 
-/** Pitch (area / rake) factors for 4/12 … 12/12 — IKO estimating guide. */
+/** Below 4/12, shingle makers call for two layers of underlayment (low-slope application). */
+export const LOW_SLOPE_BELOW = 4;
+
+/** Pitch (area / rake) factors for 2/12 … 12/12 — IKO estimating guide. */
 export const PITCH_FACTORS: Record<number, number> = {
-  4: 1.054, 5: 1.083, 6: 1.118, 7: 1.157, 8: 1.202, 9: 1.25, 10: 1.302, 11: 1.356, 12: 1.414,
+  2: 1.014, 3: 1.031, 4: 1.054, 5: 1.083, 6: 1.118, 7: 1.157, 8: 1.202, 9: 1.25, 10: 1.302, 11: 1.356, 12: 1.414,
 };
-/** Hip / valley factors for 4/12 … 12/12 — IKO estimating guide. */
+/** Hip / valley factors for 2/12 … 12/12 — IKO estimating guide. */
 export const HIP_FACTORS: Record<number, number> = {
-  4: 1.452, 5: 1.474, 6: 1.5, 7: 1.524, 8: 1.564, 9: 1.6, 10: 1.642, 11: 1.684, 12: 1.732,
+  2: 1.424, 3: 1.436, 4: 1.452, 5: 1.474, 6: 1.5, 7: 1.524, 8: 1.564, 9: 1.6, 10: 1.642, 11: 1.684, 12: 1.732,
 };
-export const PITCHES = [4, 5, 6, 7, 8, 9, 10, 11, 12];
+export const PITCHES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export interface RoofingInput {
   length: number;
@@ -52,7 +55,7 @@ export interface RoofingResult extends CalcResult {
 }
 
 export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROOFING_RULES)): RoofingResult {
-  const pitch = Math.min(12, Math.max(4, Math.round(n(input.pitch) || 4)));
+  const pitch = Math.min(12, Math.max(2, Math.round(n(input.pitch) || 4)));
   const pitchFactor = PITCH_FACTORS[pitch];
   const hipFactor = HIP_FACTORS[pitch];
 
@@ -65,7 +68,9 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
   const starterBundles = n(rules.starterFtPerBundle) ? ceilUp(starterLength / rules.starterFtPerBundle) : 0;
   const ridgeLength = n(input.ridges) + n(input.hips) * hipFactor;
   const ridgeBundles = n(rules.ridgeFtPerBundle) ? ceilUp(ridgeLength / rules.ridgeFtPerBundle) : 0;
-  const underlaymentRolls = n(rules.squaresPerRoll) ? ceilUp(squaresWithWaste / rules.squaresPerRoll) : 0;
+  const lowSlope = pitch < LOW_SLOPE_BELOW;
+  const underlaymentLayers = lowSlope ? 2 : 1;
+  const underlaymentRolls = n(rules.squaresPerRoll) ? ceilUp((squaresWithWaste * underlaymentLayers) / rules.squaresPerRoll) : 0;
   const dripEdgePieces = n(rules.dripEdgePieceFt) ? ceilUp((starterLength * n(rules.dripEdgeOverlap)) / rules.dripEdgePieceFt) : 0;
 
   return {
@@ -83,7 +88,10 @@ export function calcRoofing(input: RoofingInput, rules: Rules = ruleDefaults(ROO
       { priceKey: "roof_shingle_bundle", name: "Shingle bundles", qty: bundles, unit: "bundle" },
       { priceKey: "roof_starter_bundle", name: "Starter strip bundles", qty: starterBundles, unit: "bundle" },
       { priceKey: "roof_ridge_bundle", name: "Ridge cap bundles", qty: ridgeBundles, unit: "bundle" },
-      { priceKey: "roof_underlayment_roll", name: "Underlayment rolls", qty: underlaymentRolls, unit: "roll" },
+      {
+        priceKey: "roof_underlayment_roll", name: "Underlayment rolls", qty: underlaymentRolls, unit: "roll",
+        ...(lowSlope ? { note: "Low slope: two layers (half-lapped). Shingles aren't allowed under 2/12." } : {}),
+      },
       { priceKey: "roof_drip_edge_piece", name: "Drip edge (10 ft pieces)", qty: dripEdgePieces, unit: "piece" },
     ],
   };

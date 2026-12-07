@@ -78,6 +78,13 @@ describe("roofing", () => {
     const r = calcRoofing({ length: 40, width: 30, pitch: 12, eaves: 0, rakes: 0, ridges: 10, hips: 10, wastePct: 0 });
     expect(r.ridgeLength).toBeCloseTo(10 + 10 * 1.732, 6);
   });
+  it("supports low slope with double underlayment", () => {
+    const r = calcRoofing({ length: 50, width: 40, pitch: 2, eaves: 0, rakes: 0, ridges: 0, hips: 0, wastePct: 0 });
+    expect(r.pitchFactor).toBe(1.014);
+    expect(r.underlaymentRolls).toBe(5); // 20.28 sq × 2 layers / 10
+    expect(r.lines.find((l) => l.priceKey === "roof_underlayment_roll")?.note).toMatch(/two layers/);
+    expect(calcRoofing({ length: 50, width: 40, pitch: 1, eaves: 0, rakes: 0, ridges: 0, hips: 0, wastePct: 0 }).pitchFactor).toBe(1.014);
+  });
 });
 
 describe("bid", () => {
@@ -113,5 +120,30 @@ describe("helpers", () => {
     const { total, lines } = priceLines([{ priceKey: "a", name: "A", qty: 3, unit: "x" }, { priceKey: "b", name: "B", qty: 2, unit: "y" }], { a: 1.5 });
     expect(lines[1].cost).toBe(0);
     expect(total).toBe(4.5);
+  });
+});
+
+describe("bid extras", () => {
+  const base = { materialsSubtotal: 1000, taxPct: 8, laborHours: 10, laborRate: 50, equipment: 0, dumpster: 0, permits: 0, misc: 0, overheadPct: 10, markupPct: 20 };
+  it("prices labor per unit and adds subcontractor lines to job cost", () => {
+    const r = calcBid({ ...base, laborMode: "unit", laborQty: 584, laborUnitRate: 1.25, subs: 2450 });
+    expect(r.labor).toBe(730);
+    expect(r.subs).toBe(2450);
+    expect(r.jobCost).toBe(1080 + 730 + 2450);
+  });
+  it("rows always add up to the bid to the cent", () => {
+    const r = calcBid({ ...base, materialsSubtotal: 333.33, taxPct: 7.25, markupPct: 17 });
+    expect(Math.round((r.jobCost + r.overhead + r.profit) * 100) / 100).toBe(r.bid);
+  });
+});
+
+
+describe("client split", () => {
+  it("adds up to the bid and never shows markup", async () => {
+    const { clientSplit } = await import("../quote");
+    const r = calcBid({ materialsSubtotal: 404, taxPct: 8, laborHours: 20, laborRate: 65, equipment: 0, dumpster: 0, permits: 0, misc: 0, overheadPct: 10, markupPct: 20 });
+    const s = clientSplit(r);
+    expect(Math.round((s.materials + s.rest) * 100) / 100).toBe(r.bid);
+    expect(s.materials).toBeGreaterThan(r.materialsWithTax);
   });
 });

@@ -16,6 +16,8 @@ export interface QuoteData {
   depositPct: number;
   deposit: number;
   balance: number;
+  /** Optional materials vs labor split shown above the total. */
+  split?: { materials: number; rest: number };
 }
 
 export function quoteNumber(job: Job) {
@@ -126,7 +128,13 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   }
 
   // Total block
-  y = Math.max(y, 500);
+  y = Math.max(y, q.split ? 470 : 500);
+  if (q.split) {
+    font("normal", 9.5); grey(40);
+    doc.text("Materials (incl. tax)", M + 2, y); doc.text(money(q.split.materials), R - 2, y, { align: "right" });
+    y += 14; doc.text("Labor, equipment & other costs", M + 2, y); doc.text(money(q.split.rest), R - 2, y, { align: "right" });
+    y += 12;
+  }
   doc.setFillColor(12, 12, 12); doc.roundedRect(M, y, CW, 58, 6, 6, "F");
   font("bold", 10); doc.setTextColor(255, 255, 255); doc.text("TOTAL PRICE", M + 18, y + 25);
   font("normal", 8.5); grey(170); doc.text("Materials, labor and listed costs", M + 18, y + 39);

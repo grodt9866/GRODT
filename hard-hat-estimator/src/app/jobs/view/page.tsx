@@ -2,16 +2,16 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
-import { jobsRepo, useJobs, DEFAULT_BID, JOB_STATUSES, type Job, type BidSettings, type JobStatus } from "@/lib/jobs";
+import { jobsRepo, newId, useJobs, DEFAULT_BID, JOB_STATUSES, type CustomLine, type Job, type BidSettings, type JobStatus } from "@/lib/jobs";
 import { usePrices } from "@/lib/usePrices";
 import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
 import { depositSplit, priceLines, markupToMargin } from "@/lib/calc";
-import { defaultScope, jobTotals } from "@/lib/quote";
+import { clientSplit, defaultScope, jobTotals } from "@/lib/quote";
 import { downloadBlob, makeQuotePdf, quoteFileName, shareQuote } from "@/lib/pdf";
 import { SPECS } from "@/calculators/specs";
 import {
-  BottomBar, Button, Card, Section, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented, TextField, TopBar, money, useToast,
+  BottomBar, Button, Card, Section, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented, TextField, Toggle, TopBar, money, useToast,
 } from "@/components/ui";
 import { CALC_ICONS, Close, Download, Info, Plus, Share, Trash } from "@/components/icons";
 import ProGate from "@/components/ProGate";
@@ -64,11 +64,26 @@ function JobDetail({ job }: { job: Job }) {
   );
 
   const { materialsSubtotal, bid, materials } = jobTotals({ ...job, bid: bidSettings }, prices);
+
+  // Labor priced per unit: quick picks from what the calculators measured (sq ft, squares, sheets).
+  const laborUnit = bidSettings.laborUnit || "sq ft";
+  const laborPicks = job.items.flatMap((i) => [
+    ...i.stats.map((st) => st.value.match(/^([\d,.]+)\s*(sq ft|squares)$/)).filter(Boolean).map((m) => ({ qty: parseFloat(m![1].replace(/,/g, "")), unit: m![2] === "squares" ? "square" : "sq ft" })),
+    ...i.lines.filter((l) => /^(sheet|bundle)$/.test(l.unit) && l.qty > 0).map((l) => ({ qty: l.qty, unit: l.unit })),
+  ]).filter((q, idx, all) => q.qty > 0 && all.findIndex((x) => x.qty === q.qty && x.unit === q.unit) === idx).slice(0, 4)
+    .map((q) => ({ ...q, label: `${q.qty.toLocaleString()} ${pluralUnit(q.unit, q.qty)}` }));
+
+  const [lineDraft, setLineDraft] = useState<Record<string, string>>({});
+  const setLine = (id: string, patch: Partial<CustomLine>) =>
+    update({ bid: { ...bidSettings, lines: (bidSettings.lines ?? []).map((l) => (l.id === id ? { ...l, ...patch } : l)) } });
+  const addLine = (kind: CustomLine["kind"]) =>
+    update({ bid: { ...bidSettings, lines: [...(bidSettings.lines ?? []), { id: newId(), name: "", amount: 0, kind }] } });
   const scope = job.scope || defaultScope(job);
   const unpriced = job.items.flatMap((i) => priceLines(i.lines, prices).lines).filter((l) => l.qty > 0 && !(l.unitPrice > 0)).length;
   const { deposit, balance } = depositSplit(bid.bid, bidSettings.depositPct);
 
-  const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance });
+  const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance,
+    split: bidSettings.showBreakdown ? clientSplit(bid) : undefined });
   const onDownload = async () => {
     setBusy(true);
     try { downloadBlob(await makePdf(), quoteFileName(job)); } finally { setBusy(false); }
@@ -160,8 +175,27 @@ function JobDetail({ job }: { job: Job }) {
               <div className="col-span-2">{bidField("taxPct", "Sales tax", "%")}</div>
             </Group>
             <Group title="Labor">
-              {bidField("laborHours", "Hours", "hrs")}
-              {bidField("laborRate", "Rate", "/ hr", "$")}
+              <div className="col-span-2">
+                <Segmented label="Price labor" value={bidSettings.laborMode ?? "hourly"} onChange={(v: "hourly" | "unit") => update({ bid: { ...bidSettings, laborMode: v } })}
+                  options={[{ value: "hourly", label: "By the hour" }, { value: "unit", label: "Per sq ft / unit" }]} />
+              </div>
+              {(bidSettings.laborMode ?? "hourly") === "hourly" ? <>
+                {bidField("laborHours", "Hours", "hrs")}
+                {bidField("laborRate", "Rate", "/ hr", "$")}
+              </> : <>
+                {bidField("laborQty", "Quantity", laborUnit)}
+                {bidField("laborUnitRate", "Price", `/ ${laborUnit}`, "$")}
+                {laborPicks.length > 0 && (
+                  <div className="col-span-2 flex flex-wrap gap-2">
+                    {laborPicks.map((q) => (
+                      <button key={q.label} className="h-11 rounded-full border border-line bg-surface-2 px-3.5 text-sm font-semibold active:bg-line"
+                        onClick={() => { setDraft((d) => ({ ...d, laborQty: String(q.qty) })); update({ bid: { ...bidSettings, laborQty: q.qty, laborUnit: q.unit } }); }}>
+                        Use {q.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>}
             </Group>
             <Group title="Other costs">
               {bidField("equipment", "Equipment", undefined, "$")}
@@ -169,6 +203,28 @@ function JobDetail({ job }: { job: Job }) {
               {bidField("permits", "Permits", undefined, "$")}
               {bidField("misc", "Misc.", undefined, "$")}
             </Group>
+            <div>
+              <div className="mb-2 text-[13px] font-semibold text-fg">Subcontractors &amp; allowances</div>
+              {(bidSettings.lines ?? []).length > 0 && (
+                <ul className="mb-3 flex flex-col gap-2">
+                  {(bidSettings.lines ?? []).map((l) => (
+                    <li key={l.id} className="grid grid-cols-[1fr_8.5rem_auto] items-end gap-2">
+                      <TextField label={l.kind === "sub" ? "Subcontractor" : l.kind === "allowance" ? "Allowance" : "Item"} value={l.name}
+                        onChange={(v) => setLine(l.id, { name: v })} placeholder={l.kind === "sub" ? "e.g. Electrician" : "e.g. Light fixtures"} />
+                      <NumberField label="Amount" prefix="$" compact value={lineDraft[l.id] ?? (l.amount ? String(l.amount) : "")}
+                        onChange={(v) => { setLineDraft((d) => ({ ...d, [l.id]: v })); setLine(l.id, { amount: parseFloat(v) || 0 }); }} />
+                      <IconButton label={`Remove ${l.name || "line"}`} onClick={() => update({ bid: { ...bidSettings, lines: (bidSettings.lines ?? []).filter((x) => x.id !== l.id) } })}>
+                        <Close className="h-4 w-4" />
+                      </IconButton>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="grid grid-cols-2 gap-3">
+                <Button size="md" variant="secondary" onClick={() => addLine("sub")}><Plus className="h-5 w-5" />Subcontractor</Button>
+                <Button size="md" variant="secondary" onClick={() => addLine("allowance")}><Plus className="h-5 w-5" />Allowance</Button>
+              </div>
+            </div>
             <Group title="Overhead & profit">
               {bidField("overheadPct", "Overhead", "%")}
               {bidField("markupPct", "Markup", "%")}
@@ -183,6 +239,7 @@ function JobDetail({ job }: { job: Job }) {
             {row(`Sales tax · ${bidSettings.taxPct || 0}%`, money(bid.tax))}
             {row("Labor", money(bid.labor))}
             {row("Other costs", money(bid.other))}
+            {bid.subs > 0 && row("Subcontractors & allowances", money(bid.subs))}
             {row("Job cost", money(bid.jobCost), { strong: true })}
             {row(`Overhead · ${bidSettings.overheadPct || 0}%`, money(bid.overhead))}
             {row(`Profit · ${bidSettings.markupPct || 0}% markup`, money(bid.profit))}
@@ -191,7 +248,7 @@ function JobDetail({ job }: { job: Job }) {
               <span className="display tnum text-[28px] leading-none text-hat-ink">{money(bid.bid)}</span>
             </div>
             <div className="flex items-center justify-between py-2.5 text-sm">
-              <span className="text-mute">Profit margin</span>
+              <span className="text-mute">Net profit margin <span className="text-subtle">(after overhead)</span></span>
               <Pill tone={bid.margin > 0 ? "good" : "neutral"}>{pct(bid.margin)}</Pill>
             </div>
             {bidSettings.depositPct > 0 && <>
@@ -210,6 +267,7 @@ function JobDetail({ job }: { job: Job }) {
           {!can("pdfQuotes") ? <ProGate feature="PDF quotes" /> : (
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
+              <Toggle label="Show a materials / labor split on the quote" value={Boolean(bidSettings.showBreakdown)} onChange={(v) => update({ bid: { ...bidSettings, showBreakdown: v } })} />
               <p className="text-xs leading-relaxed text-subtle">The quote shows your business details, scope, materials and total — never your costs or markup.
                 {!biz.name && <> Add your business name and logo under <Link href="/jobs" className="text-hat-ink">My Jobs → Business profile</Link>.</>}</p>
               <div className="grid grid-cols-2 gap-3">
