@@ -22,6 +22,12 @@ export const Trash = (p: P) => <svg {...s(p)}><path d="M4 7h16M10 11v6M14 11v6M6
 export const Grid = (p: P) => <svg {...s(p)}><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>;
 export const Briefcase = (p: P) => <svg {...s(p)}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></svg>;
 export const Tag = (p: P) => <svg {...s(p)}><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" /><circle cx="8" cy="8" r="1.5" /></svg>;
+export const Users = (p: P) => <svg {...s(p)}><circle cx="9" cy="8" r="3.2" /><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5" /><circle cx="17" cy="9" r="2.6" /><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.9" /></svg>;
+export const Phone = (p: P) => <svg {...s(p)}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>;
+export const Message = (p: P) => <svg {...s(p)}><path d="M4 5h16v11H9l-5 4z" /></svg>;
+export const Mail = (p: P) => <svg {...s(p)}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>;
+export const Globe = (p: P) => <svg {...s(p)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>;
+export const Pin = (p: P) => <svg {...s(p)}><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>;
 export const Building = (p: P) => <svg {...s(p)}><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3" /></svg>;
 
 export const Drywall = (p: P) => <svg {...s(p)}><rect x="3" y="4" width="8" height="16" rx="1" /><rect x="13" y="4" width="8" height="16" rx="1" /><path d="M5.5 7h.01M5.5 17h.01M18.5 7h.01M18.5 17h.01" /></svg>;

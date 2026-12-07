@@ -39,6 +39,12 @@ One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
 - **Pro**: price + `checkoutUrl` in `PRO`. Empty checkout = "DM PRO on Instagram" early access.
   Set `freeDuringLaunch: false` and `ENFORCE_PRO = true` (src/lib/pro.ts) once payments exist.
 
+## Local Pros directory
+
+The **Pros** tab lists approved local contractors (for homeowners hiring and contractors networking).
+Data comes from a Google Form → Sheet you approve; see **docs/directory-setup.md**.
+Until it's set up, the tab shows "The directory opens soon — DM LIST ME on Instagram".
+
 ## Where things are
 
 | Path | What |

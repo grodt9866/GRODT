@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Footer, Pill, TabBar, money } from "@/components/ui";
-import { Briefcase, CALC_ICONS, ChevronRight, Tag } from "@/components/icons";
+import { Briefcase, CALC_ICONS, ChevronRight, Tag, Users } from "@/components/icons";
 import { BrandHat, HandlePill } from "@/components/brand";
 import { BRAND, PRO } from "@/lib/brand";
 import { SPECS } from "@/calculators/specs";
@@ -57,6 +57,15 @@ export default function Home() {
             </div>
           </Link>
         </div>
+
+        <Link href="/pros" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Users className="h-6 w-6" /></div>
+          <div className="flex-1">
+            <div className="display text-[22px] leading-none">Local pros</div>
+            <div className="mt-1 text-xs text-mute">Hire a pro or find subs &amp; referrals near you</div>
+          </div>
+          <ChevronRight className="h-5 w-5 text-subtle" />
+        </Link>
 
         <Link href="/prices" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Tag className="h-6 w-6" /></div>

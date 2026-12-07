@@ -18,7 +18,8 @@ import { parsePrefill, prefillQuery } from "@/lib/prefill";
 import { makeShareCard } from "@/lib/shareCard";
 import { BASE_PATH, BRAND } from "@/lib/brand";
 import { downloadBlob } from "@/lib/pdf";
-import { Share } from "./icons";
+import { Share, Users, ChevronRight } from "./icons";
+import { CALC_TRADE } from "@/lib/directory";
 
 const plural = (unit: string, qty: number) => (qty === 1 ? unit : `${unit}s`);
 
@@ -151,6 +152,15 @@ export default function Calculator({ id }: { id: CalculatorId }) {
           <Button variant="secondary" size="md" onClick={shareImage} disabled={sharing}><Share className="h-5 w-5" />Share image</Button>
           <Button variant="secondary" size="md" onClick={shareLink}>Send link</Button>
         </div>
+
+        <Link href={`/pros/?trade=${encodeURIComponent(CALC_TRADE[id])}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-hat/15 text-hat-ink"><Users className="h-5 w-5" /></div>
+          <div className="flex-1">
+            <div className="font-semibold">Rather hire it out?</div>
+            <div className="text-xs text-mute">Find a local {CALC_TRADE[id].toLowerCase()} pro — or a sub for your crew</div>
+          </div>
+          <ChevronRight className="h-5 w-5 text-subtle" />
+        </Link>
 
         <ToolsCard id={id} />
         <VideosCard id={id} />

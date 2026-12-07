@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Briefcase, Check, ChevronDown, ChevronLeft, ChevronRight, Close, Grid, Info, Minus, Plus, Tag } from "./icons";
+import { Briefcase, Check, ChevronDown, ChevronLeft, ChevronRight, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
 
 /* ---------- Layout ---------- */
 
@@ -55,6 +55,7 @@ export const SectionTitle = Label;
 const TABS = [
   { href: "/", label: "Estimate", icon: Grid },
   { href: "/jobs", label: "Jobs", icon: Briefcase },
+  { href: "/pros", label: "Pros", icon: Users },
   { href: "/prices", label: "Prices", icon: Tag },
 ];
 
@@ -62,7 +63,7 @@ export function TabBar() {
   const path = usePathname().replace(/\/$/, "") || "/";
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-      <div className="mx-auto grid h-16 max-w-xl grid-cols-3">
+      <div className="mx-auto grid h-16 max-w-xl grid-cols-4">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? path === "/" : path.startsWith(href);
           return (

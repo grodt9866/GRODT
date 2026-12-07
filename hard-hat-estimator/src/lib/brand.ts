@@ -107,3 +107,12 @@ export const PRO = {
   /** While true, every feature is unlocked ("Free during launch"). */
   freeDuringLaunch: true,
 };
+
+/* ---------- Local pros directory ---------- */
+
+export const DIRECTORY = {
+  /** Google Sheet "Directory" tab → File → Share → Publish to web → CSV link. Empty = directory not open yet. */
+  csvUrl: process.env.NEXT_PUBLIC_DIRECTORY_CSV_URL || "",
+  /** The Google Form contractors fill in to get listed. Empty = "DM LIST ME on Instagram". */
+  applyUrl: process.env.NEXT_PUBLIC_DIRECTORY_APPLY_URL || "",
+};
