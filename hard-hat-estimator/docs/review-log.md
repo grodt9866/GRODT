@@ -326,3 +326,21 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 | bugs | 7.8 | 7.9 |
 
 **Fixes shipped:** optional calculator inputs grouped under "More options" (opens itself and shows "in use" when any is set); material quantities on a job can be edited by hand (marked edited, blank resets to the calculator's number); extra wall area for closets and soffits in drywall and paint; tool picks for every trade in a job, not just the first; footer link to public bids by state.
+
+## Round 16
+
+| Factor | R15 | R16 |
+|---|---|---|
+| visual_polish | 7.8 | 8.0 |
+| ease_of_use | 7.5 | 7.6 |
+| trust_professionalism | 7.5 | 7.5 |
+| accuracy | 7.4 | 7.5 |
+| speed | 8.1 | 8.1 |
+| accessibility | 7.2 | 7.2 |
+| mobile_feel | 8.0 | 8.0 |
+| brand_fit | 8.8 | 8.9 |
+| money_potential | 6.5 | 6.3 |
+| bugs | 7.9 | 7.8 |
+**Fixes shipped:** "Copy shopping list" button on every calculator (checklist with prices and total); home line for do-it-yourselfers; a clear "I'm doing it myself / Bidding for a client" switch at the top of a job's Materials (DIY hides the price-the-job step); drywall-only jobs show hung-and-finished price per sq ft and per sheet on the Price tab.
+
+**Not done (needs owner or backend):** plan/photo takeoff, local supplier prices, Pro waitlist capture, specific affiliate product links.

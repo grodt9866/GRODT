@@ -10,6 +10,7 @@ import { depositSplit, paymentSchedule, priceLines, markupToMargin } from "@/lib
 import { clientSplit, defaultScope, jobTotals, lockedPrices, materialsCsv } from "@/lib/quote";
 import { downloadBlob, makeQuotePdf, quoteFileName, quoteNumber, shareQuote } from "@/lib/pdf";
 import { SPECS } from "@/calculators/specs";
+import { calcDrywall, type DrywallInput } from "@/lib/calc/drywall";
 import {
   BottomBar, Button, Card, Section, Disclaimer, ExampleBanner, Footer, IconButton, Label, Modal, NumberField, Page, Pill, Segmented, TextField, Toggle, TopBar, money, useToast,
 } from "@/components/ui";
@@ -120,6 +121,9 @@ function JobDetail({ job }: { job: Job }) {
   const scope = job.scope || defaultScope(job);
   const unpriced = job.items.flatMap((i) => priceLines(i.lines, prices).lines).filter((l) => l.qty > 0 && !(l.unitPrice > 0)).length;
   const { deposit, balance } = depositSplit(bid.bid, bidSettings.depositPct);
+  const dwItems = job.items.filter((i) => i.calculator === "drywall");
+  const dwArea = dwItems.reduce((a, i) => a + calcDrywall(i.inputs as unknown as DrywallInput).area, 0);
+  const dwSheets = dwItems.reduce((a, i) => a + i.lines.filter((l) => l.priceKey.startsWith("drywall_sheet_")).reduce((b, l) => b + (l.qty || 0), 0), 0);
   const schedule = paymentSchedule(bid.bid, bidSettings.depositPct, job.payments ?? []);
 
   // Lock today's prices into the job the first time a quote leaves the app.
@@ -204,6 +208,12 @@ function JobDetail({ job }: { job: Job }) {
         </div>
 
         {tab === "materials" && <div role="tabpanel" tabIndex={-1} id="panel-materials" aria-labelledby="tab-materials" className="flex flex-col gap-4">
+        <div role="group" aria-label="Who is doing the work?" className="grid grid-cols-2 gap-1 rounded-full border border-line bg-surface-2 p-1 text-sm font-semibold">
+          {([[true, "I'm doing it myself"], [false, "Bidding for a client"]] as const).map(([v, label]) => (
+            <button key={label} type="button" aria-pressed={!!job.diy === v} onClick={() => update({ diy: v })}
+              className={`min-h-11 rounded-full px-3 ${!!job.diy === v ? "bg-hat text-black shadow-sm" : "text-mute"}`}>{label}</button>
+          ))}
+        </div>
         <Card flush id="materials">
           <div className="px-4 pt-4"><Label right={<span className="tnum text-sm font-semibold">{money(materialsSubtotal)}</span>}>Materials</Label></div>
           {job.items.length === 0 && !(job.extras ?? []).length && <p className="px-4 pb-3 text-sm text-mute">Nothing added yet. Pick a calculator below, then tap “Save to job”, or add a material by hand.</p>}
@@ -293,7 +303,7 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         </Card>
 
-        <Button onClick={() => pickTab("bid")}>Next: price the job</Button>
+        {!job.diy && <Button onClick={() => pickTab("bid")}>Next: price the job</Button>}
         {[...new Set(job.items.map((i) => i.calculator))].slice(0, 3).map((c) => <ToolsCard key={c} id={c} />)}
         </div>}
 
@@ -409,6 +419,12 @@ function JobDetail({ job }: { job: Job }) {
               <span className="text-mute">Net profit margin <span className="text-subtle">(after overhead)</span></span>
               <Pill tone={bid.margin > 0 ? "good" : "neutral"}>{pct(bid.margin)}</Pill>
             </div>
+            {dwArea > 0 && job.items.every((i) => i.calculator === "drywall") && (
+              <div className="flex items-center justify-between py-2.5 text-sm">
+                <span className="text-mute">Hung &amp; finished <span className="text-subtle">({Math.round(dwArea).toLocaleString()} sq ft · {dwSheets} sheets)</span></span>
+                <span className="tnum font-semibold">{money(bid.bid / dwArea)}/sq ft · {money(dwSheets ? bid.bid / dwSheets : 0)}/sheet</span>
+              </div>
+            )}
             {schedule.map((r) => <Fragment key={r.name + r.pct}>{row(`${r.name} · ${+r.pct.toFixed(2)}%`, money(r.amount))}</Fragment>)}
           </div>
           <p className="mt-3 flex gap-2.5 text-xs leading-relaxed text-subtle">
