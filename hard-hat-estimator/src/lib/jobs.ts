@@ -1,0 +1,75 @@
+"use client";
+import type { MaterialLine, Stat } from "./calc/types";
+import type { BidInput } from "./calc/bid";
+import { readJSON, useStored, writeJSON } from "./storage";
+
+export type CalculatorId = "drywall" | "paint" | "concrete" | "framing" | "roofing";
+
+/** A snapshot of one calculator result saved to a job. */
+export interface JobItem {
+  id: string;
+  calculator: CalculatorId;
+  title: string;
+  inputs: Record<string, unknown>;
+  lines: MaterialLine[];
+  stats: Stat[];
+  addedAt: string;
+}
+
+export type BidSettings = Omit<BidInput, "materialsSubtotal">;
+
+export interface Job {
+  id: string;
+  name: string;
+  client: string;
+  address: string;
+  scope: string;
+  createdAt: string;
+  updatedAt: string;
+  items: JobItem[];
+  bid: BidSettings;
+}
+
+export const DEFAULT_BID: BidSettings = {
+  taxPct: 8, laborHours: 0, laborRate: 65, equipment: 0, dumpster: 0, permits: 0, misc: 0, overheadPct: 10, markupPct: 20,
+};
+
+export function newId(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+const KEY = "jobs";
+
+/** Repository: the only place that knows jobs live in localStorage. */
+export const jobsRepo = {
+  list: (): Job[] => readJSON<Job[]>(KEY, []),
+  get: (id: string) => jobsRepo.list().find((j) => j.id === id),
+  save(job: Job) {
+    const all = jobsRepo.list();
+    const next = { ...job, updatedAt: new Date().toISOString() };
+    const i = all.findIndex((j) => j.id === job.id);
+    if (i >= 0) all[i] = next;
+    else all.unshift(next);
+    writeJSON(KEY, all);
+    return next;
+  },
+  remove(id: string) {
+    writeJSON(KEY, jobsRepo.list().filter((j) => j.id !== id));
+  },
+  create(fields: Pick<Job, "name" | "client" | "address">): Job {
+    const now = new Date().toISOString();
+    return jobsRepo.save({ id: newId(), ...fields, scope: "", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } });
+  },
+  addItem(jobId: string, item: Omit<JobItem, "id" | "addedAt">) {
+    const job = jobsRepo.get(jobId);
+    if (!job) return;
+    jobsRepo.save({ ...job, items: [...job.items, { ...item, id: newId(), addedAt: new Date().toISOString() }] });
+  },
+};
+
+export function useJobs() {
+  const [jobs, , loaded] = useStored<Job[]>(KEY, []);
+  return { jobs, loaded };
+}

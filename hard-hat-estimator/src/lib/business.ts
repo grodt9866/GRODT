@@ -1,0 +1,17 @@
+"use client";
+import { useStored } from "./storage";
+
+export interface BusinessInfo {
+  name: string;
+  phone: string;
+  email: string;
+  license: string;
+  /** Small logo as a data URL (resized on upload). */
+  logo: string;
+}
+
+export const EMPTY_BUSINESS: BusinessInfo = { name: "", phone: "", email: "", license: "", logo: "" };
+
+export function useBusiness() {
+  return useStored<BusinessInfo>("business", EMPTY_BUSINESS);
+}

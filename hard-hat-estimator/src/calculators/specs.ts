@@ -1,0 +1,151 @@
+import {
+  calcConcrete, calcDrywall, calcFraming, calcPaint, calcRoofing,
+  CONCRETE_DEFAULT_INPUT, CONCRETE_RULES, DRYWALL_DEFAULT_INPUT, DRYWALL_RULES, FRAMING_DEFAULT_INPUT, FRAMING_RULES,
+  PAINT_DEFAULT_INPUT, PAINT_RULES, PITCHES, ROOFING_DEFAULT_INPUT, ROOFING_RULES,
+  type CalcResult, type ConcreteInput, type DrywallInput, type FramingInput, type PaintInput, type RoofingInput,
+  type RuleDef, type Rules,
+} from "@/lib/calc";
+import type { CalculatorId } from "@/lib/jobs";
+
+/** Raw form state: numbers are kept as typed strings, choices as their values. */
+export type RawValue = string | number | boolean;
+export type RawInputs = Record<string, RawValue>;
+
+export type Field =
+  | { type: "number"; key: string; label: string; unit?: string; stepper?: boolean; step?: number; showIf?: (r: RawInputs) => boolean }
+  | { type: "toggle"; key: string; label: string; showIf?: (r: RawInputs) => boolean }
+  | { type: "segmented" | "select"; key: string; label: string; options: { value: string | number; label: string }[]; showIf?: (r: RawInputs) => boolean };
+
+export interface CalcSpec {
+  id: CalculatorId;
+  title: string;
+  blurb: string;
+  fields: Field[];
+  defaults: Record<string, RawValue>;
+  rules: RuleDef[];
+  compute: (input: never, rules: Rules) => CalcResult;
+  /** One-line description used when saving to a job. */
+  describe: (input: Record<string, never>) => string;
+}
+
+/** Turn raw form values into the numbers/choices a calc module expects. */
+export function toInput(spec: CalcSpec, raw: RawInputs): Record<string, never> {
+  const out: Record<string, unknown> = {};
+  for (const f of spec.fields) {
+    const v = raw[f.key] ?? spec.defaults[f.key];
+    out[f.key] = f.type === "number" ? parseFloat(String(v)) || 0 : v;
+  }
+  return out as Record<string, never>;
+}
+
+const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%" };
+
+export const SPECS: Record<CalculatorId, CalcSpec> = {
+  drywall: {
+    id: "drywall", title: "Drywall", blurb: "Sheets, mud, tape, screws",
+    defaults: { ...DRYWALL_DEFAULT_INPUT },
+    rules: DRYWALL_RULES,
+    compute: calcDrywall as CalcSpec["compute"],
+    fields: [
+      { type: "number", key: "length", label: "Room length", unit: "ft" },
+      { type: "number", key: "width", label: "Room width", unit: "ft" },
+      { type: "number", key: "height", label: "Wall height", unit: "ft" },
+      { type: "toggle", key: "ceiling", label: "Hang ceiling?" },
+      { type: "segmented", key: "sheet", label: "Sheet size", options: [{ value: "4x8", label: "4×8" }, { value: "4x10", label: "4×10" }, { value: "4x12", label: "4×12" }] },
+      { type: "number", key: "openings", label: "Big openings to subtract", unit: "sq ft" },
+      waste,
+    ],
+    describe: (i) => {
+      const d = i as unknown as DrywallInput;
+      return `Drywall ${d.length}×${d.width}×${d.height} ft${d.ceiling ? " + ceiling" : ""}, ${d.sheet} sheets`;
+    },
+  },
+  paint: {
+    id: "paint", title: "Paint", blurb: "Gallons for walls, ceiling, primer",
+    defaults: { ...PAINT_DEFAULT_INPUT },
+    rules: PAINT_RULES,
+    compute: calcPaint as CalcSpec["compute"],
+    fields: [
+      { type: "number", key: "length", label: "Room length", unit: "ft" },
+      { type: "number", key: "width", label: "Room width", unit: "ft" },
+      { type: "number", key: "height", label: "Wall height", unit: "ft" },
+      { type: "number", key: "doors", label: "Doors", stepper: true },
+      { type: "number", key: "windows", label: "Windows", stepper: true },
+      { type: "number", key: "coats", label: "Coats", stepper: true },
+      { type: "toggle", key: "ceiling", label: "Paint ceiling?" },
+      { type: "toggle", key: "prime", label: "Prime first?" },
+    ],
+    describe: (i) => {
+      const d = i as unknown as PaintInput;
+      return `Paint ${d.length}×${d.width}×${d.height} ft, ${d.coats} coats${d.ceiling ? " + ceiling" : ""}${d.prime ? " + primer" : ""}`;
+    },
+  },
+  concrete: {
+    id: "concrete", title: "Concrete", blurb: "Slabs, post holes, bags or yards",
+    defaults: { ...CONCRETE_DEFAULT_INPUT },
+    rules: CONCRETE_RULES,
+    compute: calcConcrete as CalcSpec["compute"],
+    fields: [
+      { type: "number", key: "length", label: "Slab length", unit: "ft" },
+      { type: "number", key: "width", label: "Slab width", unit: "ft" },
+      { type: "number", key: "thicknessIn", label: "Slab thickness", unit: "in" },
+      { type: "number", key: "holes", label: "Post holes", stepper: true },
+      { type: "number", key: "holeDiaIn", label: "Hole diameter", unit: "in" },
+      { type: "number", key: "holeDepthIn", label: "Hole depth", unit: "in" },
+      waste,
+      { type: "segmented", key: "buyAs", label: "Buy as", options: [{ value: "bags", label: "Bags" }, { value: "readymix", label: "Ready-mix" }] },
+      { type: "segmented", key: "bagSize", label: "Bag size", options: [{ value: "80", label: "80 lb" }, { value: "60", label: "60 lb" }], showIf: (r) => r.buyAs === "bags" },
+    ],
+    describe: (i) => {
+      const d = i as unknown as ConcreteInput;
+      const parts = [];
+      if (d.length && d.width && d.thicknessIn) parts.push(`${d.length}×${d.width} ft slab, ${d.thicknessIn}"`);
+      if (d.holes) parts.push(`${d.holes} post holes ${d.holeDiaIn}"×${d.holeDepthIn}"`);
+      return `Concrete: ${parts.join(" + ") || "—"}`;
+    },
+  },
+  framing: {
+    id: "framing", title: "Framing", blurb: "Studs and plates for walls",
+    defaults: { ...FRAMING_DEFAULT_INPUT },
+    rules: FRAMING_RULES,
+    compute: calcFraming as CalcSpec["compute"],
+    fields: [
+      { type: "number", key: "wallLength", label: "Total wall length", unit: "ft" },
+      { type: "number", key: "walls", label: "Number of walls", stepper: true },
+      { type: "segmented", key: "spacing", label: "Stud spacing", options: [{ value: 16, label: '16" O.C.' }, { value: 24, label: '24" O.C.' }] },
+      { type: "number", key: "corners", label: "Outside corners", stepper: true },
+      { type: "number", key: "tees", label: "T-intersections", stepper: true },
+      { type: "number", key: "openings", label: "Openings (doors/windows)", stepper: true },
+      { type: "number", key: "platesPerWall", label: "Plates per wall", stepper: true },
+      { type: "number", key: "plateStockFt", label: "Plate stock length", unit: "ft" },
+      waste,
+    ],
+    describe: (i) => {
+      const d = i as unknown as FramingInput;
+      return `Framing ${d.wallLength} ft of wall, ${d.walls} walls, ${d.spacing}" O.C.`;
+    },
+  },
+  roofing: {
+    id: "roofing", title: "Roofing", blurb: "Shingles, starter, ridge, underlayment",
+    defaults: { ...ROOFING_DEFAULT_INPUT },
+    rules: ROOFING_RULES,
+    compute: calcRoofing as CalcSpec["compute"],
+    fields: [
+      { type: "number", key: "length", label: "Footprint length (incl. overhang)", unit: "ft" },
+      { type: "number", key: "width", label: "Footprint width (incl. overhang)", unit: "ft" },
+      { type: "select", key: "pitch", label: "Roof pitch", options: PITCHES.map((p) => ({ value: p, label: `${p}/12` })) },
+      { type: "number", key: "eaves", label: "Eaves (flat)", unit: "ft" },
+      { type: "number", key: "rakes", label: "Rakes (flat)", unit: "ft" },
+      { type: "number", key: "ridges", label: "Ridges", unit: "ft" },
+      { type: "number", key: "hips", label: "Hips (flat)", unit: "ft" },
+      waste,
+    ],
+    describe: (i) => {
+      const d = i as unknown as RoofingInput;
+      return `Roofing ${d.length}×${d.width} ft footprint, ${d.pitch}/12 pitch`;
+    },
+  },
+};
+
+/** Sources shown in Rules of thumb for the roofing pitch tables (not editable rules). */
+export const ROOFING_TABLE_SOURCE = "Pitch and hip factors: IKO estimating guide";

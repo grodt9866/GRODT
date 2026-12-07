@@ -1,0 +1,34 @@
+import type { PriceBook } from "./calc/pricing";
+
+export interface PriceItem {
+  key: string;
+  group: string;
+  name: string;
+  unit: string;
+  /** EXAMPLE price only — users must enter their supplier's. */
+  example: number;
+}
+
+export const PRICE_ITEMS: PriceItem[] = [
+  { key: "drywall_sheet_4x8", group: "Drywall", name: "Drywall sheet 4×8", unit: "sheet", example: 16 },
+  { key: "drywall_sheet_4x10", group: "Drywall", name: "Drywall sheet 4×10", unit: "sheet", example: 20 },
+  { key: "drywall_sheet_4x12", group: "Drywall", name: "Drywall sheet 4×12", unit: "sheet", example: 24 },
+  { key: "drywall_mud_bucket", group: "Drywall", name: "Joint compound", unit: "bucket", example: 22 },
+  { key: "drywall_tape_roll", group: "Drywall", name: "Joint tape", unit: "roll", example: 6 },
+  { key: "drywall_screws_lb", group: "Drywall", name: "Drywall screws", unit: "lb", example: 9 },
+  { key: "paint_wall_gal", group: "Paint", name: "Wall paint", unit: "gallon", example: 38 },
+  { key: "paint_ceiling_gal", group: "Paint", name: "Ceiling paint", unit: "gallon", example: 32 },
+  { key: "paint_primer_gal", group: "Paint", name: "Primer", unit: "gallon", example: 28 },
+  { key: "concrete_bag_80", group: "Concrete", name: "Concrete mix 80 lb", unit: "bag", example: 6.5 },
+  { key: "concrete_bag_60", group: "Concrete", name: "Concrete mix 60 lb", unit: "bag", example: 5.25 },
+  { key: "concrete_readymix_yd", group: "Concrete", name: "Ready-mix concrete", unit: "cubic yard", example: 175 },
+  { key: "framing_stud", group: "Framing", name: "Stud", unit: "stud", example: 4.5 },
+  { key: "framing_plate_board", group: "Framing", name: "Plate board", unit: "board", example: 12 },
+  { key: "roof_shingle_bundle", group: "Roofing", name: "Shingles", unit: "bundle", example: 38 },
+  { key: "roof_starter_bundle", group: "Roofing", name: "Starter strip", unit: "bundle", example: 55 },
+  { key: "roof_ridge_bundle", group: "Roofing", name: "Ridge cap", unit: "bundle", example: 65 },
+  { key: "roof_underlayment_roll", group: "Roofing", name: "Underlayment", unit: "roll", example: 95 },
+  { key: "roof_drip_edge_piece", group: "Roofing", name: "Drip edge 10 ft", unit: "piece", example: 9 },
+];
+
+export const EXAMPLE_PRICES: PriceBook = Object.fromEntries(PRICE_ITEMS.map((p) => [p.key, p.example]));

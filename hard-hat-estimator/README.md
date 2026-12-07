@@ -1,0 +1,44 @@
+# Hard Hat Estimator
+
+Mobile-first construction material estimator and bid builder — the app version of the
+**Hard Hat Facts Estimating Kit**. Made by Hard Hat Facts · @hardhat9956.
+
+Next.js (App Router, static export) · TypeScript · Tailwind CSS · installable PWA · works offline.
+v1 has no backend: jobs, prices, rules and business info are saved in the browser (localStorage).
+
+## Run it
+
+```bash
+npm install
+npm run dev        # development: http://localhost:3000
+npm test           # calculator unit tests (Vitest)
+npm run build      # production build -> out/ (+ offline service worker)
+npm start          # serve the production build at http://localhost:3000
+```
+
+The service worker (offline mode) is only active in the production build (`npm run build && npm start`).
+
+To try it on your phone on the same Wi-Fi: `npm run build && npm start`, then open
+`http://<your-computer's-IP>:3000`. Note: "Add to Home Screen" with full offline support
+needs HTTPS, i.e. a real deployment (any static host can serve `out/`).
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `src/lib/calc/` | **Pure calculation modules** (drywall, paint, concrete, framing, roofing, bid, pricing) + `calc.test.ts` |
+| `src/calculators/specs.ts` | Form fields for each calculator, wired to the calc modules |
+| `src/components/Calculator.tsx` | Shared calculator screen (inputs, what to buy, rules of thumb, save to job) |
+| `src/lib/prices.ts` | Price list + EXAMPLE prices |
+| `src/lib/storage.ts`, `jobs.ts`, `business.ts` | Browser storage — the only code that knows data lives in localStorage |
+| `src/lib/pro.ts` | Pro plan flag (`ENFORCE_PRO`) gating saved jobs and PDF quotes |
+| `src/lib/quote.ts`, `pdf.ts` | Job totals + one-page PDF quote / share sheet |
+| `scripts/build-sw.mjs` | Generates the offline service worker after each build |
+| `scripts/make-icons.mjs` | Regenerates app icons (uses Playwright) |
+
+## Adding accounts and payments (v2)
+
+1. Replace the bodies of `jobsRepo` / `useStored` with API calls (screens don't change).
+2. Set the plan in `usePlan()` from the signed-in user's Stripe subscription.
+3. Flip `ENFORCE_PRO` to `true` in `src/lib/pro.ts` — `ProGate` then appears for free users.
+4. Drop `output: "export"` in `next.config.ts` if you add server routes (e.g. Stripe webhooks).
