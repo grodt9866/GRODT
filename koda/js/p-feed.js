@@ -1,6 +1,6 @@
 // 05 · Decision Pipeline / X Feed Post — neon pink 3D card lanes (video frame 6)
 K.register({
-  id: 'feed', title: 'Decision Pipeline', cls: 'feed',
+  id: 'feed', title: 'Post Scorer', cls: 'feed',
   init(el) {
     el.appendChild(K.h('style', null, `
 .feed{background:#07070b;--line:#24222e;--pbg:rgba(10,10,15,.9);--hc:#dcd;--dim:#77708a;--fg:#e6e2f0;--acc:#ff4f9a;--str:#9fe;color:#e6e2f0;display:grid!important;grid-template-rows:20px 58px 26px minmax(0,1fr) 108px 62px;gap:4px;padding:4px}
@@ -30,34 +30,34 @@ K.register({
 .feed .uc span.on{border-color:#ff3a92;color:#ff8cc0}
 `));
     const lanes = [
-      [['Score · lead_quality', 'high · 0.94'], ['Choice · action', 'book · reply'], ['Score · viral_fit', 'high 0.92', 1], ['Score · urgency', 'low'], ['Choice · next_worker', 'drafter'], ['Book · safe_to_run', 'yes']],
-      [['no generation', 'structured · free'], ['state encoder', '256-tok'], ['score head', 'ordered', 1], ['median latency', '~256 ms'], ['noun head', ''], ['cost', '$0.0004']],
-      [['draft reply', 'after gate'], ['Book_call', 'calendar'], ['type_destination', 'x · post'], ['draft_short', '≤ 280'], ['eng_oncall', 'page'], ['review', 'human']],
-      [['calendar', 'link sent'], ['code clicks', ''], ['review folder', ''], ['Slack ping', '#growth'], ['progress saved', ''], ['human gate', 'approve']],
-      [['scheduled', '09:41'], ['posted', 'queue'], ['metrics', 'pull 24h'], ['learn', 'nightly'], ['archive', ''], ['done', '']]
+      [['1 · Hook strength', 'first 2 s · 0.94'], ['Topic fit', 'construction · 0.88'], ['Viral fit', 'high · 0.92', 1], ['Trend match', 'rising · 0.71'], ['Best platform', 'TikTok'], ['Safe to post?', 'yes · no claims to check']],
+      [['2 · Watch time (est.)', '38 s of 45 s'], ['Share rate (est.)', '2.1%'], ['Overall score', '0.92 / 1.00', 1], ['Predicted views', '48k in 24 h'], ['Comment rate', '1.4%'], ['Cost to score', '$0.004']],
+      [['3 · Post it?', 'yes (score ≥ 0.85)'], ['Best time', '6:15 pm MT'], ['Where', 'TikTok + IG + Shorts'], ['Caption', '≤ 150 chars'], ['Hashtags', '5'], ['You review first?', 'yes, always']],
+      [['4 · Queue in Buffer', 'done'], ['Cut a Short', 'done'], ['Write caption', 'draft ready'], ['Reply to comments', 'auto, first hour'], ['Track for 24 h', 'running'], ['Ping you', 'when it beats 50k']],
+      [['5 · Views (24 h)', '51.2k ✓ beat guess'], ['Shares', '1,090'], ['New followers', '+214'], ['Saves', '860'], ['Guess accuracy', '94%'], ['Learned', 'hooks w/ numbers win']]
     ];
-    const chief = ['# chief.py', 'answer = result.choices["next_worker"]', 'destination = "review"', 'if answer.confidence >= 0.85:', '    destination = answer.choice', 'job.write(f"{folder}/{next}.json")', 'job.write_text(log, append=True)', 'if job.status == "done":', '    log.info("routed", dest)'];
+    const chief = ['# rule.py — the whole decision in 6 lines', 'score = scorer.rate(post)          # 0.00 – 1.00', 'if score >= 0.85:', '    buffer.queue(post, best_time())  # you approve in Buffer', 'elif score >= 0.60:', '    send_back("rewrite the hook")', 'else:', '    skip(post)'];
     el.innerHTML += `
-<div class="hd"><span style="color:#eee">/ DECISION PIPELINE</span><span style="color:#ff4f9a">SYSTEM ONE · jev-1.13.0</span><span style="flex:1"></span><span>STATE → QUESTIONS → JEV → GATE → CODE</span></div>
+<div class="hd"><span style="color:#eee">/ POST SCORER · HARD HAT FACTS</span><span style="color:#ff4f9a">rates each video before it goes out</span><span style="flex:1"></span><span>QUESTIONS → SCORE → DECIDE → ACT → RESULTS</span></div>
 <div class="kp">
- ${K.panel('DECISIONS · THIS RUN', '', '<span class="big">102</span><span style="flex:1;height:4px;background:linear-gradient(90deg,#ff2f8a 70%,#2a2836 0)"></span>')}
- ${K.panel('MEDIAN LATENCY · REPORTED', '', '<span class="big">~256 <small style="font-size:11px">ms</small></span><canvas class="sp" style="flex:1" data-spark="5" data-c="#ff4f9a"></canvas>')}
- ${K.panel('COST · 1M DECISIONS', '', '<span class="big" style="color:#ff4f9a">≈ $0.42</span><span class="lbl">$0.42 / M · out free</span>')}
- ${K.panel('CONFIDENCE · LIVE', '', '<span class="big" style="color:#dcf26a">0.92</span><span style="flex:1;height:4px;background:linear-gradient(90deg,#dcf26a 92%,#2a2836 0)"></span><span class="lbl">gate 0.85</span>')}
+ ${K.panel('POSTS SCORED (30 DAYS)', '', '<span class="big">102</span><span style="flex:1;height:4px;background:linear-gradient(90deg,#ff2f8a 70%,#2a2836 0)"></span>')}
+ ${K.panel('AVG VIEWS · SCORE ≥ 0.85', '', '<span class="big">41.8k</span><canvas class="sp" style="flex:1" data-spark="5" data-c="#ff4f9a"></canvas>')}
+ ${K.panel('AVG VIEWS · SCORE < 0.85', '', '<span class="big" style="color:#ff4f9a">6.3k</span><span class="lbl">6.6× fewer · total cost $0.42</span>')}
+ ${K.panel('THIS POST’S SCORE', '', '<span class="big" style="color:#dcf26a">0.92</span><span style="flex:1;height:4px;background:linear-gradient(90deg,#dcf26a 92%,#2a2836 0)"></span><span class="lbl">post if ≥ 0.85</span>')}
 </div>
-<div class="ttl"><span class="ep">E 04 / 12</span><h1>X FEED POST</h1><span style="color:#888">Score · viral_fit · high 0.92</span><span style="flex:1"></span><span class="pl">STATE</span><span class="pl">ASK</span><span class="pl on">JEV</span><span class="pl">GATE</span><span class="pl">CODE</span></div>
+<div class="ttl"><span class="ep">POST 4 / 12</span><h1>“WHY REBAR RUSTS” · 45 s</h1><span style="color:#888">score 0.92 → posted · lines show which answers fed which step</span><span style="flex:1"></span><span class="pl">ASK</span><span class="pl on">SCORE</span><span class="pl">DECIDE</span><span class="pl">ACT</span><span class="pl">RESULTS</span></div>
 <div class="sc"><canvas class="ov" id="fd-bg"></canvas><div class="lanes">${lanes.map(l => `<div class="ln">${l.map(c => `<div class="cd${c[2] ? ' hot' : ''}">${c[0]}<small>${c[1]}</small></div>`).join('')}</div>`).join('')}</div><canvas class="ov" id="fd-ov"></canvas></div>
 <div class="r1">
- ${K.panel('PARALLEL QUESTIONS', 'one state', ['viral_fit', 'urgency', 'audience', 'risk', 'tone'].map((q, i) => `<div class="kv"><span>${q}</span><span style="width:55%;height:4px;align-self:center;background:linear-gradient(90deg,${['#ff4f9a', '#5ad8ff', '#dcf26a', '#ff4f9a', '#a98bff'][i]} ${85 - i * 12}%,#24222e 0)"></span></div>`).join(''))}
- ${K.panel('CONFIDENCE STREAM', '', '<canvas id="fd-cs" style="width:100%;height:100%"></canvas>')}
- ${K.panel('12 USE CASES', 'case 04', '<div class="uc">' + ['email', 'youtube', 'skool', 'x feed', 'meetings', 'clips', 'contracts', 'leads', 'brain-dump', 'support', 'trading', 'agents'].map((u, i) => `<span class="${i === 3 ? 'on' : ''}">${String(i + 1).padStart(2, '0')} ${u}</span>`).join('') + '</div>')}
- ${K.panel('chief.py', '', K.code(chief))}
+ ${K.panel('SCORE PARTS (THIS POST)', 'out of 1.00', ['hook 0.94', 'viral 0.92', 'topic 0.88', 'trend 0.71', 'tone 0.62'].map((q, i) => `<div class="kv"><span>${q}</span><span style="width:55%;height:4px;align-self:center;background:linear-gradient(90deg,${['#ff4f9a', '#5ad8ff', '#dcf26a', '#ff4f9a', '#a98bff'][i]} ${85 - i * 12}%,#24222e 0)"></span></div>`).join(''))}
+ ${K.panel('VIEWS, LAST 12 POSTS', 'colour = platform', '<canvas id="fd-cs" style="width:100%;height:100%"></canvas>')}
+ ${K.panel('LAST 12 POSTS · SCORE', 'pink = this one', '<div class="uc">' + [['Rebar', .92], ['Hard hats', .88], ['Crane', .81], ['Rust', .92], ['Concrete', .76], ['Scaffold', .9], ['Trench', .87], ['Welding', .69], ['Boots', .58], ['Ladders', .86], ['Drywall', .63], ['Nails', .89]].map((u, i) => `<span class="${i === 3 ? 'on' : ''}">${u[0]} ${u[1].toFixed(2)}</span>`).join('') + '</div>')}
+ ${K.panel('THE RULE', 'rule.py', K.code(chief))}
 </div>
 <div class="r2">
- ${K.panel('LOG', '1 / s', K.rows([['draft reply', '(after gate)'], ['Score lead_quality', 'high'], ['calendar link', 'sent']]))}
- ${K.panel('THE SPLIT', 'who does what', K.rows([['LLM writes', '<canvas class="sp" style="width:120px;height:8px" data-bars="3" data-n="20" data-c="#ff4f9a"></canvas>'], ['Jev decides', '<canvas class="sp" style="width:120px;height:8px" data-bars="4" data-n="20" data-c="#5ad8ff"></canvas>']]))}
- ${K.panel('GUARDRAILS', '', K.rows([['spend cap', '$1.00'], ['actions', '≤ 18'], ['never auto-post to X', 'progress saved']]))}
- ${K.panel('UNDER × HUMAN', '', '<canvas class="sp" style="height:100%" data-bars="8" data-n="30" data-c="#a98bff"></canvas>')}
+ ${K.panel('LOG', 'today', K.rows([['6:15 pm', 'Rebar posted (0.92)'], ['6:02 pm', 'Welding sent back (0.69)'], ['5:40 pm', 'Boots skipped (0.58)']]))}
+ ${K.panel('WHO DOES WHAT', '', K.rows([['AI writes captions', '<canvas class="sp" style="width:120px;height:8px" data-bars="3" data-n="20" data-c="#ff4f9a"></canvas>'], ['Score decides', '<canvas class="sp" style="width:120px;height:8px" data-bars="4" data-n="20" data-c="#5ad8ff"></canvas>']]))}
+ ${K.panel('SAFETY RULES', '', K.rows([['Max posts/day', '3'], ['AI spend cap', '$1.00/day'], ['Posts without your OK', 'never']]))}
+ ${K.panel('FOLLOWERS GAINED / DAY', '', '<canvas class="sp" style="height:100%" data-bars="8" data-n="30" data-c="#a98bff"></canvas>')}
 </div>`;
     const sc = el.querySelector('.sc');
     const O = { c: el.querySelector('#fd-ov') }; O.ctx = O.c.getContext('2d');

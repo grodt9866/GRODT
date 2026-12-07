@@ -1,6 +1,6 @@
 // 02 · Working Prototype — grey network, yellow/green fan, dispatch panels (video frames 1–2)
 K.register({
-  id: 'prototype', title: 'Prototype', cls: 'proto',
+  id: 'prototype', title: 'Lights Launch', cls: 'proto',
   init(el) {
     el.appendChild(K.h('style', null, `
 .proto{background:#121314;--line:#2c3533;--pbg:rgba(14,17,18,.9);--hc:#cfe;--dim:#7d8784;--fg:#dfe6e3;color:#cfd6d3}
@@ -22,32 +22,33 @@ K.register({
     };
     const cv = K.canvas(el);
     const panels = [
-      P(1, 37, 15, '⋯ / 6', [['1 / 6', ''], ['6', ''], ['dependency', ''], ['running', '']]),
-      P(19, 37, 16, 'schedule_14d', [['01-2', 'prototype'], ['03-7', 'kb · quality'], ['08-13', 'live · demo'], ['D14', 'close']]),
-      P(38.5, 37, 18, 'vector.db', [['dims', '1,536'], ['chunks', 'faqs'], ['cost', '$25 / mo'], ['recall', '0.94']]),
-      P(59, 37, 13, 'kb.index', [['chunks', ''], ['faqs', ''], ['store', ''], ['recall', '']]),
-      P(19, 53.5, 18, 'schema', [['schema', 'name·need·budget'], ['written', '39'], ['state', 'typed']]),
-      P(38.5, 53, 18, 'deploy.live', [['host', '$20 / mo'], ['url', 'public'], ['uptime', '99.9%'], ['status', 'building']], 'gate 2'),
-      P(59, 53, 13, 'webhook', [['route', ''], ['verify', ''], ['latency', ''], ['status', '']]),
-      P(1, 66, 15, '⋯', [['6 / 25', ''], ['penalized', ''], ['0', ''], ['needed', '']]),
-      P(17, 66, 20, 'price_gate', [['value', '[        ]'], ['on_missing', 'STOP + ASK'], ['owner', 'you'], ['status', 'waiting']], 'gate 1'),
-      P(38.5, 66, 18, 'your_call', [['input', '[ pending ]'], ['authority', 'human'], ['offer', 'queued'], ['send', 'not approved']], 'gate 3'),
-      P(59, 66, 13, 'pipeline', [['clients', ''], ['price', ''], ['potential', ''], ['sent', '']], 'gate 2')
+      P(1, 37, 15, 'Progress', [['Day', '6 of 14'], ['Tasks done', '6 / 14'], ['On track?', '<span style="color:#7fe08a">yes</span>'], ['Next', 'call list B']]),
+      P(19, 37, 16, '14-day schedule', [['Days 1–2', 'quote tool ✓'], ['Days 3–7', 'call prospects'], ['Days 8–13', 'install jobs'], ['Day 14', 'review + invoice']]),
+      P(38.5, 37, 18, 'Prospect list', [['Homes on list', '120'], ['Contacted', '48'], ['Quotes sent', '11'], ['Booked', '4']]),
+      P(59, 37, 13, 'Pricing', [['Avg quote', '$485'], ['Per foot', '$3.25'], ['Materials', '32%'], ['Profit', '68%']]),
+      P(19, 53.5, 18, 'Lead form', [['Asks for', 'name · address · budget'], ['Filled in', '39'], ['Status', 'working']]),
+      P(38.5, 53, 18, 'Quote tool', [['Hosting', '$20 / mo'], ['Link', 'public'], ['Uptime', '99.9%'], ['Avg quote time', '4 min']], 'step 2 · live'),
+      P(59, 53, 13, 'Follow-ups', [['Due today', '6'], ['Overdue', '2'], ['Replied', '11'], ['No answer', '26']]),
+      P(1, 66, 15, 'Lost leads', [['Too pricey', '6'], ['Already have', '4'], ['No reply', '26'], ['Total', '36']]),
+      P(17, 66, 20, 'Discount check', [['Minimum price', '$350'], ['Below minimum', 'stop + ask you'], ['Decides', 'you'], ['Waiting', '1 quote']], 'step 1 · rule'),
+      P(38.5, 66, 18, 'Your approval', [['Quotes waiting', '3'], ['Total value', '$1,455'], ['Oldest', '2 days'], ['Sent without OK', 'never']], 'step 3 · you'),
+      P(59, 66, 13, 'Pipeline', [['Contacted', '48'], ['Quoted', '11'], ['Booked', '4'], ['Paid', '2']], 'funnel')
     ];
     panels.forEach(p => el.appendChild(p));
     el.insertAdjacentHTML('beforeend', `
-<div class="ban"><b>| DAYS 1–2 · WORKING PROTOTYPE</b><div style="color:#7d8784;margin-top:2px">goal $2,000/mo → 14 days → 6 workers → 0 sent</div></div>
+<div class="tag" style="left:1%;top:1%;color:#9aa;border-color:#39413f">Each line = one prospect home → <span style="color:#e8e05a">yellow contacted</span> · <span style="color:#8c8">green booked</span> · <span style="color:#e6a">pink no answer</span> · white = quote sent</div>
+<div class="ban"><b>| CHRISTMAS LIGHTS · 14-DAY LAUNCH</b><div style="color:#7d8784;margin-top:2px">goal $2,000 → booked <span style="color:#e8e05a">$1,940 (97%)</span> → paid $970 · 4 jobs × $485</div></div>
 <div class="strip">
- ${K.panel('queue', '4 1/s', K.rows([['to hold', ''], ['requested', ''], ['chat', '1,261'], ['written', ''], ['wait · 90 s', ''], ['mode', 'disabled']]))}
- ${K.panel('DISPATCH', '6 workers', ['maps.pull', 'kb.load', 'qualify', 'deploy'].map((n, i) => `<div class="kv"><span>w${i + 1} ${n}</span><span>${i ? '<span class="bar" style="opacity:.25"></span>' : '<span class="bar"></span> <span style="color:#e03a6a">12ms</span>'}</span></div>`).join(''))}
- ${K.panel('FORMULAS · LIVE', 'eval 2/7 · 113/s', K.rows([['<span style="color:#e03a6a">chats</span>', '<span style="color:#e03a6a">416</span>'], ['conv', '0.00'], ['cost/chat', '$0.23'], ['infra', '$166']]))}
- ${K.panel('OUTPUT /', '', '<div class="big">$0</div><div class="lbl">0 of 4 · sent</div>')}
+ ${K.panel('Outreach this week', '', K.rows([['Calls made', '48'], ['Texts sent', '30'], ['Flyers out', '200'], ['Reply rate', '23%'], ['Best town', 'Glenwood']]))}
+ ${K.panel('Funnel', 'contacted → paid', [['Contacted', 48, 100], ['Quoted', 11, 23], ['Booked', 4, 8], ['Paid', 2, 4]].map(r => `<div class="kv"><span>${r[0]}</span><span><span style="display:inline-block;width:${r[2] * 0.9}px;height:7px;background:#e8e05a;vertical-align:middle"></span> ${r[1]}</span></div>`).join(''))}
+ ${K.panel('Conversion', 'live', K.rows([['Contact → quote', '23%'], ['Quote → booked', '36%'], ['Revenue per job', '$485'], ['Cost per lead', '$1.15']]))}
+ ${K.panel('Revenue', 'goal $2,000', '<div class="big">$1,940</div><div class="lbl">booked · $970 paid · $60 to goal</div>')}
 </div>`);
     // tag pills floating in the fan
     const pills = []; const pr = K.rng(4);
     const pcol = ['#e04a7a', '#c03aa0', '#8a6cff', '#e8e05a', '#ff6aa0'];
     for (let i = 0; i < 16; i++) {
-      const p = K.h('div', { class: 'pill' }, ['draft', 'grow', '0.31', '0.94', 'bad', 'ok', 'lead', '12', '0.01', 'pkg'][i % 10]);
+      const p = K.h('div', { class: 'pill' }, ['Aspen', 'Basalt', 'Carbondale', 'Glenwood', 'Rifle', 'Silt', 'New Castle', 'Snowmass', 'booked', 'quoted'][i % 10]);
       p.style.background = pcol[i % 5]; el.appendChild(p); pills.push({ p, x: 0.3 + pr() * 0.45, y: 0.12 + pr() * 0.22, s: pr() });
     }
     const star = K.canvas(el); star.c.style.pointerEvents = 'none';

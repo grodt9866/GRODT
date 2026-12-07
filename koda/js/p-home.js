@@ -7,7 +7,7 @@ K.register({
 .home .rail{position:absolute;left:0;top:0;bottom:0;width:40px;border-right:1px solid #2a2a2f;display:flex;flex-direction:column;align-items:center;padding-top:56px;gap:14px;color:#6b6b75;font-size:13px}
 .home .top{position:absolute;left:40px;right:0;top:0;height:30px;display:flex;align-items:center;gap:14px;padding-left:14px;color:#9a9aa4;font-size:11px;border-bottom:1px solid #26262b}
 .home .top .t{display:flex;gap:30px;align-items:center;background:#25252a;padding:5px 12px;border-radius:6px 6px 0 0}
-.home .crumb{position:absolute;left:100px;top:38px;font-size:11px;color:#8c8c96}
+.home .crumb{position:absolute;left:110px;top:37px;font-size:11px;color:#8c8c96}
 .home .wrap{position:absolute;left:40px;right:0;top:56px;bottom:0;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:10px 30px;padding:10px 36px 14px 110px}
 .home h2{font:500 19px Georgia,"Times New Roman",serif;color:#ececf2;letter-spacing:.01em}
 .home .sub{font-size:10.5px;color:#7e7e88;max-width:430px;margin:4px 0 6px;line-height:1.4}
@@ -19,21 +19,21 @@ K.register({
     el.insertAdjacentHTML('beforeend', `
 <div class="rail"><span>⌘</span><span>◎</span><span>◷</span><span>⑂</span><span>▤</span><span>▦</span><span>⧉</span><span>›_</span><span>▣</span><span>B</span></div>
 <div class="top"><span>▢</span><span class="t">◫ Home <span style="color:#666">✕</span></span><span>+</span></div>
-<div class="crumb">Home</div>
+<div class="crumb">Home · <b style="color:#cfcfd6">312 notes</b> · 1,284 links · 18 folders · busiest: <b style="color:#f4aad6">Thu 7–8 pm</b> · most linked: <b style="color:#9fd66d">Places (60)</b></div>
 <div class="wrap">
- <div class="blk"><h2>Verbindungsfluss</h2><div class="sub">Die 18 meistverlinkten Ordner. Links stehen die Quellen, rechts die Ziele. Fahr über einen Ordner, um nur seine Flüsse zu sehen.</div><div class="cv" id="hk-s"></div></div>
- <div class="blk"><h2>Orbit-Uhr</h2><div class="sub">Wann du schreibst. Innen liegt Montag, außen Sonntag.</div><div class="cv" id="hk-o"></div><div class="cap">Am meisten los: Donnerstag zwischen 19 und 20 Uhr. Der Zeiger zeigt die aktuelle Uhrzeit.</div></div>
- <div class="blk tide"><h2>Gezeiten</h2><div class="sub">Woran du in den letzten 12 Wochen gearbeitet hast. Fahr über eine Schicht, dann leuchtet ihre Galaxie oben auf.</div><div class="cv" id="hk-g"></div></div>
+ <div class="blk"><h2>Connection flow</h2><div class="sub">Your 16 most-linked folders. Left: folders a link starts in. Right: folders it points to. The number is how many links. Hover a folder to see only its links.</div><div class="cv" id="hk-s"></div></div>
+ <div class="blk"><h2>Orbit clock</h2><div class="sub">When you write. Each ring is a day (Monday inside, Sunday outside), each slice an hour. Brighter = more edits.</div><div class="cv" id="hk-o"></div><div class="cap">Busiest: Thursday 7–8 pm (pink). The hand shows the time right now.</div></div>
+ <div class="blk tide"><h2>Tides</h2><div class="sub">What you worked on over the last 12 weeks. A thicker band = more edits in that folder that week. Hover a band to highlight it.</div><div class="cv" id="hk-g"></div></div>
 </div>`);
 
     const COL = {
-      'Orte': '#9fd66d', 'Traveling': '#8f7ff2', 'Profil': '#e2596b', 'Personen': '#7397f2', 'Praktikum 2027': '#7b5cf0',
-      'Wissen': '#d9dae8', 'Vault-Wurzel': '#cbb9ff', 'Discando': '#a24fc4', 'Gutschein-Plattform': '#c4628a', 'Adventskalender': '#d7a744',
-      'Kontakte': '#e5c56f', 'Projekte': '#f0a463', 'SMM': '#e7745a', 'Auslandssemester HKUST': '#61c2d4', 'S2.1 Organizational The…': '#b4a5da',
-      'Studium': '#84d6c4', 'Quellen': '#f1d35f', 'CampusMarkt': '#6592e6', 'S2.1 Principles of Mana…': '#c6c4f4', 'Sonstiges': '#9a8fb0'
+      'Places': '#9fd66d', 'Traveling': '#8f7ff2', 'Profile': '#e2596b', 'People': '#7397f2', 'Internship 2027': '#7b5cf0',
+      'Knowledge': '#d9dae8', 'Vault root': '#cbb9ff', 'Discando': '#a24fc4', 'Voucher platform': '#c4628a', 'Advent calendar': '#d7a744',
+      'Contacts': '#e5c56f', 'Projects': '#f0a463', 'Social media': '#e7745a', 'Exchange term HKUST': '#61c2d4', 'Organizational Theory': '#b4a5da',
+      'University': '#84d6c4', 'Sources': '#f1d35f', 'CampusMarkt': '#6592e6', 'Principles of Mgmt': '#c6c4f4', 'Other': '#9a8fb0'
     };
-    const L = [['Orte', 60], ['Traveling', 49], ['Profil', 44], ['Personen', 38], ['Praktikum 2027', 32], ['Wissen', 31], ['Vault-Wurzel', 29], ['Discando', 24], ['Gutschein-Plattform', 21], ['Adventskalender', 20], ['Kontakte', 17], ['Projekte', 17], ['SMM', 16], ['Auslandssemester HKUST', 15], ['S2.1 Organizational The…', 9], ['Studium', 8]];
-    const R = [['Orte', 60], ['Traveling', 54], ['Quellen', 52], ['Wissen', 45], ['CampusMarkt', 38], ['SMM', 38], ['Profil', 36], ['Discando', 19], ['Gutschein-Plattform', 16], ['Auslandssemester HKUST', 16], ['Vault-Wurzel', 16], ['Projekte', 15], ['S2.1 Principles of Mana…', 9], ['Studium', 6], ['Kontakte', 5], ['S2.1 Organizational The…', 1]];
+    const L = [['Places', 60], ['Traveling', 49], ['Profile', 44], ['People', 38], ['Internship 2027', 32], ['Knowledge', 31], ['Vault root', 29], ['Discando', 24], ['Voucher platform', 21], ['Advent calendar', 20], ['Contacts', 17], ['Projects', 17], ['Social media', 16], ['Exchange term HKUST', 15], ['Organizational Theory', 9], ['University', 8]];
+    const R = [['Places', 60], ['Traveling', 54], ['Sources', 52], ['Knowledge', 45], ['CampusMarkt', 38], ['Social media', 38], ['Profile', 36], ['Discando', 19], ['Voucher platform', 16], ['Exchange term HKUST', 16], ['Vault root', 16], ['Projects', 15], ['Principles of Mgmt', 9], ['University', 6], ['Contacts', 5], ['Organizational Theory', 1]];
 
     // ---------- Sankey ----------
     const S = K.canvas(el.querySelector('#hk-s'));
@@ -166,23 +166,23 @@ K.register({
       const day = (now.getDay() + 6) % 7; const rr = R0 + day * ring + ring / 2;
       ctx.save(); ctx.translate(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); ctx.rotate(a + Math.PI / 4);
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(-5, -5, 10, 10); ctx.restore();
-      ctx.fillStyle = '#f3f3f8'; ctx.font = '500 22px Georgia,serif'; ctx.fillText('Do', cx, cy - 3);
-      ctx.fillStyle = '#7f7f8a'; ctx.font = '8.5px -apple-system,Inter,sans-serif'; ctx.fillText('19–20 Uhr', cx, cy + 14);
+      ctx.fillStyle = '#f3f3f8'; ctx.font = '500 22px Georgia,serif'; ctx.fillText('Thu', cx, cy - 3);
+      ctx.fillStyle = '#7f7f8a'; ctx.font = '8.5px -apple-system,Inter,sans-serif'; ctx.fillText('7–8 pm', cx, cy + 14);
     }
 
     // ---------- Gezeiten ----------
     const G = K.canvas(el.querySelector('#hk-g'));
     const layers = [
-      ['Orte', '#a7d872', [0.9, 1, 0.75, 0.35, 0.1, 0.05, 0.05, 0.02, 0.05, 0.1, 0.1, 0.1]],
+      ['Places', '#a7d872', [0.9, 1, 0.75, 0.35, 0.1, 0.05, 0.05, 0.02, 0.05, 0.1, 0.1, 0.1]],
       ['Discando', '#a24fc4', [0.1, 0.35, 0.7, 0.4, 0.1, 0.05, 0.03, 0.02, 0.05, 0.05, 0.05, 0.05]],
-      ['Studium', '#8fe0d4', [0.05, 0.05, 0.1, 0.2, 0.5, 0.9, 0.5, 0.05, 0.25, 0.35, 0.2, 0.1]],
-      ['Wissen', '#efc4d6', [0.2, 0.2, 0.15, 0.2, 0.3, 0.4, 0.35, 0.1, 0.4, 0.55, 0.35, 0.25]],
-      ['SMM', '#8a5bf0', [0.05, 0.05, 0.05, 0.1, 0.2, 0.45, 0.4, 0.05, 0.1, 0.15, 0.1, 0.1]],
-      ['Praktikum 2027', '#7d64ee', [0.1, 0.2, 0.2, 0.15, 0.1, 0.1, 0.1, 0.1, 0.45, 0.6, 0.35, 0.3]],
+      ['University', '#8fe0d4', [0.05, 0.05, 0.1, 0.2, 0.5, 0.9, 0.5, 0.05, 0.25, 0.35, 0.2, 0.1]],
+      ['Knowledge', '#efc4d6', [0.2, 0.2, 0.15, 0.2, 0.3, 0.4, 0.35, 0.1, 0.4, 0.55, 0.35, 0.25]],
+      ['Social media', '#8a5bf0', [0.05, 0.05, 0.05, 0.1, 0.2, 0.45, 0.4, 0.05, 0.1, 0.15, 0.1, 0.1]],
+      ['Internship 2027', '#7d64ee', [0.1, 0.2, 0.2, 0.15, 0.1, 0.1, 0.1, 0.1, 0.45, 0.6, 0.35, 0.3]],
       ['Traveling', '#b9a6ff', [0.35, 0.3, 0.2, 0.15, 0.1, 0.1, 0.1, 0.05, 0.2, 0.2, 0.15, 0.2]],
-      ['Sonstiges', '#5f5577', [0.1, 0.1, 0.1, 0.1, 0.2, 0.45, 0.3, 0.05, 0.1, 0.1, 0.1, 0.1]],
-      ['Profil', '#e98b74', [0.05, 0.05, 0.05, 0.05, 0.1, 0.3, 0.15, 0.02, 0.1, 0.12, 0.05, 0.05]],
-      ['Quellen', '#f3dc8a', [0.05, 0.05, 0.05, 0.1, 0.1, 0.25, 0.1, 0.02, 0.05, 0.15, 0.1, 0.12]]
+      ['Other', '#5f5577', [0.1, 0.1, 0.1, 0.1, 0.2, 0.45, 0.3, 0.05, 0.1, 0.1, 0.1, 0.1]],
+      ['Profile', '#e98b74', [0.05, 0.05, 0.05, 0.05, 0.1, 0.3, 0.15, 0.02, 0.1, 0.12, 0.05, 0.05]],
+      ['Sources', '#f3dc8a', [0.05, 0.05, 0.05, 0.1, 0.1, 0.25, 0.1, 0.02, 0.05, 0.15, 0.1, 0.12]]
     ];
     let gh = -1, gmx = -1;
     G.c.addEventListener('mousemove', e => { const r = G.c.getBoundingClientRect(); gmx = e.clientX - r.left; G.my = e.clientY - r.top; });
@@ -191,7 +191,7 @@ K.register({
       const x = u * (arr.length - 1), i = Math.floor(x), f = x - i; const a = arr[Math.max(0, Math.min(arr.length - 1, i))], b = arr[Math.min(arr.length - 1, i + 1)];
       const k = (1 - Math.cos(f * Math.PI)) / 2; return a + (b - a) * k;
     };
-    const days = ['7.9', '21.9', '5.10', '19.10', '2.11', '16.11'];
+    const days = ['Sep 7', 'Sep 21', 'Oct 5', 'Oct 19', 'Nov 2', 'Nov 16'];
     const spur = K.rng(33); const dots = []; for (let i = 0; i < 14; i++) { const n = spur() < 0.25 ? 3 : spur() < 0.5 ? 2 : 1; for (let k = 0; k < n; k++) dots.push([i, spur(), 1.5 + spur() * 2.5]); }
     function drawTide(t) {
       G.fit(); const { ctx, w, h } = G; ctx.clearRect(0, 0, w, h);
@@ -233,7 +233,7 @@ K.register({
       });
       ctx.fillStyle = '#5c5c66'; ctx.font = '9px -apple-system,Inter,sans-serif';
       days.forEach((d, i) => ctx.fillText(d, i / 6 * w + 8, bot + 22));
-      ctx.textAlign = 'left'; ctx.fillStyle = '#8a8a94'; ctx.fillText('Spur · letzte 14 Tage', 0, bot + 46);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#8a8a94'; ctx.fillText('Trail · last 14 days (one dot per writing session, bigger = longer)', 0, bot + 46);
       dots.forEach(([d, r, s]) => {
         const x = 30 + d / 13 * (w - 50) + (r - 0.5) * 18, y = bot + 64 + (r - 0.5) * 12;
         ctx.fillStyle = `rgba(255,255,255,${0.55 + 0.45 * Math.sin(t + d)})`; ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill();

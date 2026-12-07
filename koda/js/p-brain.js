@@ -12,23 +12,23 @@ K.register({
 .brain .row{display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr;gap:4px}
 .brain .cl{display:flex;gap:16px;align-items:center;font-size:10px;border-top:1px solid #2e241d;padding-top:3px}
 `));
-    const inputs = ['prompt', 'CLAUDE.md', 'local.md', 'memory', 'rules/ppl', 'rules/MCP', 'skills', 'history', 'prefs', 'decisions', 'now.md', 'context', 'naming', 'sources', 'tokens', 'cache', 'compact', 'diff', 'notes', 'audit'];
+    const inputs = ['your message', 'CLAUDE.md', 'CLAUDE.local.md', 'memory.md', 'rules/people', 'rules/writing', 'skills', 'chat history', 'preferences', 'decisions', 'now.md', 'open files', 'naming rules', 'sources', 'brand guide', 'price list', 'clients', 'projects', 'notes', 'checklists'];
     el.innerHTML += `
-<div class="hd"><span>CLAUDE CODE / <span style="color:#e8b450">SECOND BRAIN</span></span><span style="flex:1"></span><span style="color:#7b6a58">00:02:15 · 60FPS</span></div>
-<div class="sub"><span>WORK / 6 LAYERS · 3286 LINKS</span><span>CLAUDE.md / ALWAYS</span><span>* RULES</span><span>people/** MATCHED</span><span>* MEMORY</span><span>200 LINES / AUTO</span><span style="flex:1"></span><span>&gt; claude &nbsp;# new session</span></div>
-<div class="st" id="br-st"><div class="tag" style="left:2%;top:31%">INPUTS<br><span style="color:#a08868">Signals: 24<br>session start</span></div><div class="tag" style="right:2%;top:24%">L2 rules/<br><span style="color:#a08868">paths: people/**<br>Loads: on match</span></div><div class="tag" id="br-ld" style="left:50%;bottom:5%;transform:translateX(-50%)">CLAUDE.md / LOADED</div></div>
-<div class="cl"><span style="color:#7b6a58">L3 loader :: 12/12 loaded · CLAUDE.md</span><span style="flex:1"></span><span>claude &nbsp;# new session</span><span style="color:#e8b450">LOADER</span></div>
+<div class="hd"><span>SECOND BRAIN / <span style="color:#e8b450">what Claude reads before it answers you</span></span><span style="flex:1"></span><span style="color:#7b6a58">session started 0:02:15 ago</span></div>
+<div class="sub"><span>20 sources · 12 loaded · 1,184 lines</span><span>3 always loaded</span><span>9 loaded when relevant</span><span>8 not needed this time</span><span style="flex:1"></span><span>left: everything it could read → gold dot: this session → right: the 28 rules it ends up following</span></div>
+<div class="st" id="br-st"><div class="tag" style="left:2%;top:31%">SOURCES · 20<br><span style="color:#a08868">files and notes it can read</span></div><div class="tag" style="right:2%;top:16%">RULES FOLLOWED · 28<br><span style="color:#a08868">e.g. “write in plain English”,<br>“never post without asking”</span></div><div class="tag" id="br-ld" style="left:50%;bottom:5%;transform:translateX(-50%)">12 OF 20 FILES LOADED · 1,184 LINES</div></div>
+<div class="cl"><span style="color:#7b6a58">Each spine tick = one file in load order · the pulses on the right show rules being applied</span><span style="flex:1"></span><span style="color:#e8b450">ready</span></div>
 <div class="row">
- ${K.panel('01 SESSION CHAT', '1 msg', K.rows([['header', ''], ['CLAUDE.md', '142 lines'], ['auto memory', 'loaded']]))}
- ${K.panel('02 LOAD QUEUE', '9 FILES', ['CLAUDE.md', 'CLAUDE.local.md', 'memory.md', 'rules/people.md', 'rules/writing.md', 'skills/weekly.md', 'notes/tax-policy.md', 'people/anna.md', 'projects/now.md'].map((f, i) => `<div class="kv" style="font-size:8.5px;line-height:1.25"><span>${f}</span><span style="width:${20 + (i * 23) % 40}px;height:3px;align-self:center;background:#e8b450;opacity:${1 - i * 0.08}"></span></div>`).join(''))}
- ${K.panel('03 FILE INSPECTOR', 'TRACE', '<div>CLAUDE.md</div><div class="kv"><span>Map of the brain. Under 200 lines.</span></div><div class="kv"><span>source</span><span>~/second-brain/CLAUDE.md</span></div><div class="kv"><span>loads</span><span>every session</span></div>')}
- ${K.panel('04 GRAPH INDEX', '', '<canvas id="br-gi" style="width:100%;height:100%"></canvas>')}
+ ${K.panel('THIS SESSION', '', K.rows([['Your message', '“plan this week’s posts”'], ['Files loaded', '12 of 20'], ['Lines read', '1,184'], ['Context used', '9%']]))}
+ ${K.panel('FILES LOADED', 'lines', [['CLAUDE.md', 142], ['CLAUDE.local.md', 38], ['memory.md', 196], ['rules/people.md', 64], ['rules/writing.md', 88], ['skills/weekly-plan.md', 210], ['brand-guide.md', 120], ['projects/now.md', 54], ['…4 more', 272]].map(f => `<div class="kv" style="font-size:8.5px;line-height:1.25"><span>${f[0]}</span><span>${f[1]} <span style="display:inline-block;width:${f[1] / 5}px;height:3px;vertical-align:middle;background:#e8b450"></span></span></div>`).join(''))}
+ ${K.panel('WHY EACH FILE LOADED', '', K.rows([['always', '3 files · 376 lines'], ['matched your words', '5 files · 536 lines'], ['matched open folder', '4 files · 272 lines'], ['skipped', '8 files']]))}
+ ${K.panel('LINKS BETWEEN NOTES', '18 linked', '<canvas id="br-gi" style="width:100%;height:100%"></canvas>')}
 </div>
 <div class="row">
- ${K.panel('CLAUDE.md / MAP', 'INDEX 200', K.rows([['things live', '18'], ['@ answer', ''], ['3 ALWAYS · REST ON DEMAND', '']]))}
- ${K.panel('06 MEMORY DIFF', 'WAIT', '<pre class="code">auto memory / MEMORY.md\n## preferences\n+ prose, not bullets\n## corrections\n+ never auto-post</pre>')}
- ${K.panel('07 RULE MATRIX', 'RULES × FILES', '<canvas id="br-rm" style="width:100%;height:100%"></canvas>')}
- ${K.panel('08 PROMPT AUDIT', '', K.rows([['/doctor prompt', ''], ['SCANNED', '000'], ['SELECT', '1 / 12']]))}
+ ${K.panel('HEALTH', '', K.rows([['CLAUDE.md size', '142 / 200 lines ✓'], ['Outdated notes', '2'], ['Duplicate rules', '1']]))}
+ ${K.panel('NEW THINGS IT LEARNED', 'this week', '<pre class="code">+ you prefer plain English\n+ never auto-post to TikTok\n+ quotes go out as PDF\n− old price list removed</pre>')}
+ ${K.panel('WHICH RULES FIRED', '28 rules × last 5 sessions', '<canvas id="br-rm" style="width:100%;height:100%"></canvas>')}
+ ${K.panel('TOKENS', '', K.rows([['Loaded at start', '≈ 15,400'], ['Cost per session', '≈ $0.05'], ['Saved by skipping 8', '≈ 9,800']]))}
 </div>`;
     const cv = K.canvas(el.querySelector('#br-st'));
     const r = K.rng(8);
@@ -88,7 +88,7 @@ K.register({
       for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283 + t * 0.2, rr = gh * 0.35 * (0.6 + 0.4 * ((i * 7) % 5) / 5); const x = gcx + Math.cos(a) * rr, y = gcy + Math.sin(a) * rr; gx.strokeStyle = 'rgba(232,200,150,.3)'; gx.beginPath(); gx.moveTo(gcx, gcy); gx.lineTo(x, y); gx.stroke(); gx.fillStyle = i % 5 ? '#c9b08a' : '#e8b450'; gx.fillRect(x - 1.5, y - 1.5, 3, 3); }
       // rule matrix
       let [mx, mw, mh] = fit2(rm);
-      for (let i = 0; i < 20; i++) for (let j = 0; j < 5; j++) { const v = Math.sin(i * 1.9 + j * 2.7 + Math.floor(t) * 0.4); mx.fillStyle = v > 0.6 ? '#e8b450' : v > 0 ? '#7a5a36' : '#2e241d'; mx.fillRect(i * mw / 20, j * mh / 5, mw / 20 - 1.5, mh / 5 - 1.5); }
+      for (let i = 0; i < 28; i++) for (let j = 0; j < 5; j++) { const v = Math.sin(i * 1.9 + j * 2.7 + Math.floor(t) * 0.4); mx.fillStyle = v > 0.6 ? '#e8b450' : v > 0 ? '#7a5a36' : '#2e241d'; mx.fillRect(i * mw / 28, j * mh / 5, mw / 28 - 1.5, mh / 5 - 1.5); }
     };
   }
 });

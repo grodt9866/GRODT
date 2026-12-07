@@ -1,6 +1,6 @@
 // 08 · LEAK-03 — red/white particle swoosh, agent lanes, terminal log (video frame 9)
 K.register({
-  id: 'leak', title: 'LEAK-03', cls: 'leak',
+  id: 'leak', title: 'Run Breakdown', cls: 'leak',
   init(el) {
     el.appendChild(K.h('style', null, `
 .leak{background:#060807;color:#cfd8cf;--line:#1a221b;--dim:#5d6b5f;--fg:#d6e0d6}
@@ -15,44 +15,38 @@ K.register({
 .leak .term .g{color:#2fe040}.leak .term .m{color:#6c7a6e}.leak .term .o{color:#e5443c}
 .leak .lbl2{font-size:8.5px;color:#5d6b5f;margin-top:4px}
 `));
-    const agents = Array.from({ length: 18 }, (_, i) => `agt-${String(i + 1).padStart(3, '0')} ${['subagent', 'explore', 'general', 'grep', 'read', 'test', 'fix', 'lint', 'diff'][i % 9]}`);
-    const lanes = ['explore', 'plan', 'general', 'test', 'read', 'fix', 'lint', 'diff', 'decide', 'review'];
+    const agents = Array.from({ length: 18 }, (_, i) => `#${String(i + 1).padStart(2, '0')} ${['search code', 'read files', 'plan step', 'search billing', 'read docs', 'run tests', 'fix bug', 'check style', 'compare'][i % 9]}`);
+    const lanes = ['search', 'plan', 'general', 'test', 'read', 'fix', 'style', 'compare', 'decide', 'review'];
     const files = ['auth.ts', 'retry.ts', 'billing.ts', 'hooks.ts', 'sync.ts', 'costs.md', 'api.ts', 'db.ts', 'cli.ts', 'env.ts', 'docs.md', 'main.ts', 'utils.ts', 'test.ts', 'ci.yml', 'cfg.json'];
-    const term = `<span class="m">    if (out.hits) ctx.queue.push(out);</span>
-<span class="m">  }</span>
-<span class="m">  return run("haiku", step, ctx);</span>
-<span class="m">}</span>
+    const term = `<span class="m"># What happened in run #3 (newest at bottom)</span>
+<span class="m"># helper   step      details                  model</span>
 
-<span class="g">[agt-001]</span> explore   grep src/**/*.ts        haiku
-<span class="g">[agt-002]</span> plan      read 14 files           haiku
-<span class="g">[agt-003]</span> general   test api/webhooks       haiku
-<span class="g">[agt-004]</span> explore   grep billing            haiku
-<span class="g">[agt-005]</span> read      docs/costs.md           haiku
-<span class="g">[agt-006]</span> test      47 passed  <span class="o">2 failed</span>      haiku
-<span class="o">[main]</span>    review    diff +212 −48           opus
-<span class="g">[agt-007]</span> fix       #1 retry 1/2            haiku
-<span class="g">[agt-008]</span> lint      0 errors                haiku
-<span class="g">[agt-009]</span> diff      api/sync.ts             haiku
-<span class="o">[main]</span>    decide    ship it?                opus
+<span class="g">[agt-001]</span> search    all .ts files       haiku
+<span class="g">[agt-002]</span> read      14 files           haiku
+<span class="g">[agt-003]</span> test      webhooks           haiku
+<span class="g">[agt-004]</span> search    billing code        haiku
+<span class="g">[agt-005]</span> read      costs doc          haiku
+<span class="g">[agt-006]</span> test      47 passed <span class="o">2 failed</span>   haiku
+<span class="o">[main]</span>    review    +212 / −48 lines    opus
+<span class="g">[agt-007]</span> fix       failed test #1      haiku
+<span class="g">[agt-008]</span> style     0 problems          haiku
+<span class="g">[agt-009]</span> compare   sync.ts             haiku
+<span class="o">[main]</span>    decide    ship it → yes       opus
 
-<span class="m">[docs]</span>  effort: low medium high xhigh max
-<span class="m">[docs]</span>  medium is the default on opus 5.5
-<span class="m">[docs]</span>  thinking tokens are billed as output
-<span class="m">[docs]</span>  cache: 1h on a subscription, 5 min on api
-<span class="m">[docs]</span>  /clear resets session cost to $0
-<span class="m">[docs]</span>  keep CLAUDE.md under 200 lines
-<span class="m">[docs]</span>  agent teams ~7x tokens in plan mode
+<span class="m">[tips]</span>  use Opus to plan and review, Haiku to search and read
+<span class="m">[tips]</span>  helpers on Haiku = most of the work for 1/19 of the price
+<span class="m">[tips]</span>  /clear between tasks resets the context cost to $0
+<span class="m">[tips]</span>  keep CLAUDE.md under 200 lines, it loads every session
 
-env.CLAUDE_CODE_SUBAGENT_MODEL = <span class="g">"haiku"</span>;
-env.CLAUDE_CODE_EFFORT_LEVEL   = <span class="g">"low"</span>;`;
+<span class="m">settings used:</span>  helper model = <span class="g">"haiku"</span> · effort = <span class="g">"low"</span>`;
     el.innerHTML += `
-<div class="top"><i style="background:#e5443c"></i><i style="background:#e0b030"></i><i style="background:#2fe040"></i><span style="flex:1;text-align:center">~/.claude · opus decides · haiku searches</span><span style="color:#e5443c">opus 5.5</span></div>
-<div class="lc"><div class="badge">LEAK-03</div><div class="lbl2">subagents · model split</div><div class="ar" style="color:#cfd8cf"><span>agents 18 live</span><span></span><span></span><span>main: opus</span></div>
+<div class="top"><i style="background:#e5443c"></i><i style="background:#e0b030"></i><i style="background:#2fe040"></i><span style="flex:1;text-align:center">RUN #3 COST BREAKDOWN · the expensive model (Opus) only decides, 18 cheap helpers (Haiku) do the legwork</span><span style="color:#e5443c">total $3.95</span></div>
+<div class="lc"><div class="badge">RUN #3 · $3.95</div><div class="lbl2">cost per helper (red bar = share of work)</div><div class="ar" style="color:#cfd8cf"><span>main brain · Opus</span><span class="r"></span><span class="d"></span><span style="color:#e5443c">$1.60</span></div>
 ${agents.map((a, i) => `<div class="ar"><span>${a}</span><span class="r" style="opacity:${0.6 + (i % 3) * 0.2}"></span><span class="d"></span><span style="color:#e5443c">$${(0.02 + i * 0.013).toFixed(2)}</span></div>`).join('')}
-<div class="ar" style="margin-top:4px"><span></span><span></span><span></span><span style="color:#e5443c">$3.95</span></div><div style="text-align:right;color:#fff">5x cheaper</div>
-<div class="lbl2">lane × model</div>
+<div class="ar" style="margin-top:4px;color:#cfd8cf"><span>18 helpers (Haiku)</span><span></span><span></span><span style="color:#e5443c">$2.35</span></div><div class="ar" style="color:#fff"><span>total this run</span><span></span><span></span><span>$3.95</span></div><div style="text-align:right;color:#2fe040">all-Opus would be $19.75 → 5× cheaper</div>
+<div class="lbl2">step type × model used (red Opus · dark Sonnet · grey Haiku)</div>
 ${lanes.map((l, i) => `<div class="ar" style="grid-template-columns:1fr 22px 22px 22px"><span>${l}</span><span class="r" style="opacity:${i % 4 ? 0.85 : 1}"></span><span class="d" style="background:${i % 3 ? '#4b1c1a' : '#3a3a3a'}"></span><span class="d" style="background:#262626"></span></div>`).join('')}
-<div class="lbl2">files / progress</div>
+<div class="lbl2">files touched · green done, white in progress, red failed</div>
 ${files.map((f, i) => `<div class="ar" style="grid-template-columns:50px 1fr"><span>${f}</span><span style="height:6px;width:${30 + (i * 37) % 70}%;background:${i % 4 === 1 ? '#e5443c' : i % 3 ? '#eee' : '#2fe040'}"></span></div>`).join('')}
 </div>
 <div class="rc" id="lk-c"></div>
@@ -82,7 +76,7 @@ ${files.map((f, i) => `<div class="ar" style="grid-template-columns:50px 1fr"><s
       const g = ctx.createLinearGradient(x0, 0, x0 + w * 0.25, 0); g.addColorStop(0, 'rgba(255,240,220,.95)'); g.addColorStop(1, 'rgba(255,80,60,0)');
       ctx.fillStyle = g; ctx.fillRect(x0, H * 0.965, w * 0.25, 3);
       ctx.fillStyle = '#5d6b5f'; ctx.font = '8px ui-monospace,monospace'; ctx.textAlign = 'right';
-      ctx.fillText(`tokens ${(1.2 + ((t * 0.07) % 1)).toFixed(2)}M · haiku 4.1M · $3.95 per run`, w - 10, H + 10);
+      ctx.fillText('Tokens used over the run (left = start, right = end): 5.3M total · 4.1M by cheap helpers (white) · 1.2M by Opus (red)', w - 10, H + 10);
       ctx.textAlign = 'left';
       for (let i = 0; i < 6; i++) { ctx.fillStyle = '#1a221b'; ctx.fillRect(0, i * H / 6, w, 1); }
     };

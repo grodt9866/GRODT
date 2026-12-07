@@ -1,6 +1,6 @@
 // 04 · Confidence Field · MONO — black & white grain field (video frames 4–5)
 K.register({
-  id: 'mono', title: 'Confidence Field', cls: 'mono',
+  id: 'mono', title: 'Email Sorter', cls: 'mono',
   init(el) {
     el.appendChild(K.h('style', null, `
 .mono{background:#000;--line:#2b2b2b;--pbg:#050505;--hc:#eee;--dim:#777;--fg:#ddd;--acc:#fff;--str:#bbb;color:#ddd}
@@ -17,22 +17,22 @@ K.register({
 .mono .mid{display:grid;grid-template-rows:auto 1fr 1fr 1fr;gap:4px;min-height:0}
 .mono .big{font-size:30px}
 `));
-    const code = ['    if ans.confidence >= 0.85:', '        return human_review(state, ans)', '@inbox.on("01 · email") → phishing 0.97 → code', 'def route(name, ans):', '    if name == "folder" and ans.label == "phishing":', '        code.mail.move("quarantine")      # LLM never wakes', '    elif name == "worth_reply" and ans.yes:', '        llm.write_reply(max_words=80)', '    elif name == "lead_quality":', '        if ans.label == "high":', '            code.calendar.send_link()', '    else:', '        code.crm.nurture(ans)', '    elif name == "safe_to_run" and ans.yes:', '        human.gate(ans, reason="irreversible")', '', '# Guard:', 'spend_cap = 1.00', 'max_actions = 18', 'auto_post = False', '', 'def check(self, run):', '    assert run.cost <= self.spend_cap', '    assert run.actions <= self.max_actions', '    run.save_progress()', '', 'async def loop(inbox):', '    async for state in inbox.stream():', '        res = decide(state)'];
-    const hl = new Set([2, 4, 15, 19]);
+    const code = ['# sorter.py — what happens to each new email', '', 'CUTOFF = 0.85   # AI must be at least 85% sure to act alone', '', 'def handle(email):', '    guess = ai.classify(email)     # spam / lead / invoice / support / news / personal', '    if guess.confidence < CUTOFF:', '        return send_to_you(email)          # 112 today', '    if guess.label == "spam":', '        move(email, "Spam")               # 486 today', '    elif guess.label == "lead":', '        add_to_crm(email); notify_you()   # 64 today', '    elif guess.label == "invoice":', '        save_pdf(email, "Bills/")         # 41 today', '    elif guess.label == "support":', '        send_template_reply(email)        # 118 today', '    elif guess.label == "news":', '        move(email, "Read later")         # 377 today', '    else:', '        keep_in_inbox(email)              # 46 personal', '', '# Never: delete email, send money, reply to a lead without you', '', '# Today: 1,244 emails · 1,132 handled automatically · 112 to you'];
+    const hl = new Set([2, 6, 7, 21]);
     const codeHtml = '<pre class="code">' + code.map((l, i) => { const e = l.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return hl.has(i) ? `<span class="hl">${e}</span>` : e; }).join('\n') + '</pre>';
-    const router = [['01', 'phishing', 'code', '0.97', '230'], ['02', 'click', 'code', '0.92', '310'], ['03', 'lead_quality', 'human', '0.81', '255'], ['04', 'worth_reply', 'code', '0.95', '201'], ['05', 'billing', 'code', '0.92', '241'], ['06', 'reply', 'llm', '0.88', '410']];
+    const router = [['Spam', 'moved', '97%', '486'], ['Newsletter', 'read later', '94%', '377'], ['Support', 'auto reply', '91%', '118'], ['Lead', 'to CRM', '89%', '64'], ['Invoice', 'saved', '96%', '41'], ['Personal', 'kept', '88%', '46'], ['Unsure', '→ you', '<85%', '112']];
     el.innerHTML += `
-<div class="hd"><span>/ CONFIDENCE FIELD · MONO</span><span style="flex:1"></span>${[['decisions', '12 445'], ['p50', '~252 ms'], ['cost / 1k', '≈ $0.42'], ['gate', '0.85']].map(s => `<span class="s"><i>${s[0]}</i>${s[1]}</span>`).join('')}<span>■ LIVE</span></div>
-<div class="fld" id="mo-f"><div class="tag w" style="left:56%;top:13%">GATE 0.85</div><div class="tag" style="left:55%;top:16%;border:0;color:#888;background:none;margin-top:14px">pass ↑ code acts<br>review ↓ human</div><div class="tag" style="left:16%;top:44%">■ STATE · email<br><span style="color:#888">ask · choice</span></div><div class="tag w" style="left:43%;top:48%">→ phishing · 0.97</div><div class="tag" style="left:43%;top:44%;border:0;background:none;color:#888">case 01 · email</div><div class="tag" style="left:42%;top:62%;width:26px;height:26px;padding:0;border-color:#fff"></div></div>
-<div class="side"><div class="sh"><b>JEV</b><span>SYSTEM ONE<br>decides · never chats</span></div><div class="sh"><span><b style="font-size:10px">✕ kiosa</b></span><span>@system.one</span></div><canvas id="mo-mix" style="flex:1;width:100%"></canvas></div>
+<div class="hd"><span>/ EMAIL AUTO-SORTER · how sure the AI is about each email</span><span style="flex:1"></span>${[['emails today', '1,244'], ['handled for you', '1,132 (91%)'], ['sent to you', '112'], ['avg time', '252 ms'], ['AI cost today', '$0.52']].map(s => `<span class="s"><i>${s[0]}</i>${s[1]}</span>`).join('')}<span>■ LIVE</span></div>
+<div class="fld" id="mo-f"><div class="tag" style="left:1%;top:2%;border:0;color:#999;background:none">Each dot = one email today. Up the scale (right) = AI more sure.<br>The white lines are the 85% cut-off: past them it acts alone, before them it asks you.</div><div class="tag w" style="left:56%;top:13%">CUT-OFF 85%</div><div class="tag" style="left:55%;top:16%;border:0;color:#888;background:none;margin-top:14px">above → handled automatically<br>below → sent to you</div><div class="tag" style="left:16%;top:44%">■ NEW EMAIL<br><span style="color:#888">"Your account is locked…"</span></div><div class="tag w" style="left:43%;top:48%">→ spam · 97% sure → moved</div><div class="tag" style="left:43%;top:44%;border:0;background:none;color:#888">example</div><div class="tag" style="left:42%;top:62%;width:26px;height:26px;padding:0;border-color:#fff"></div></div>
+<div class="side"><div class="sh"><b>MIX</b><span>EMAILS BY TYPE<br>% of today · confidence</span></div><div class="sh"><span>Spam · News · Support · Lead · Bills · Personal</span></div><canvas id="mo-mix" style="flex:1;width:100%"></canvas></div>
 <div class="low">
- ${K.panel('field · code · heads', '0.85 PASS · code.mail.move', codeHtml)}
- <div class="mid">${K.panel('ROUTER', 'last 6', router.map(r => `<div class="kv"><span>${r[0]} ${r[1]}</span><span>${r[2]} &nbsp; ${r[3]} &nbsp; ${r[4]}</span></div>`).join(''))}
- ${K.panel('LATENCY', 'p50 ~252 ms', '<canvas class="sp" style="height:100%" data-bars="61" data-n="48" data-c="#e8e8e8"></canvas>')}
- ${K.panel('CONFIDENCE', 'gate 0.85', '<canvas id="mo-sc" style="width:100%;height:100%"></canvas>')}
- ${K.panel('TOKENS OUT', 'LLM never generates', '<div style="display:flex;gap:10px;align-items:center"><span class="big">0</span><span class="lbl">tokens out · free<br>in $0.042 / M</span></div>')}</div>
- ${K.panel('● REC', 'time 1/1k', '<canvas id="mo-bl" style="width:100%;height:100%"></canvas>')}
- ${K.panel('SPLIT', '', '<canvas class="sp" style="height:100%" data-bars="77" data-n="14" data-c="#bbb"></canvas>')}
+ ${K.panel('sorter.py · the rules', 'highlighted = the 85% cut-off', codeHtml)}
+ <div class="mid">${K.panel('WHAT HAPPENED TODAY', 'type · action · avg sure · count', router.map(r => `<div class="kv"><span>${r[0]}</span><span>${r[1]} &nbsp; ${r[2]} &nbsp; <b style="color:#fff;font-weight:400">${r[3]}</b></span></div>`).join(''))}
+ ${K.panel('TIME PER EMAIL', 'avg 252 ms', '<canvas class="sp" style="height:100%" data-bars="61" data-n="48" data-c="#e8e8e8"></canvas>')}
+ ${K.panel('HOW SURE (EACH DOT = EMAIL)', 'line = 85%', '<canvas id="mo-sc" style="width:100%;height:100%"></canvas>')}
+ ${K.panel('TIME SAVED TODAY', '~20 s per email', '<div style="display:flex;gap:10px;align-items:center"><span class="big">6.3 h</span><span class="lbl">1,132 emails × 20 s<br>you only read 112</span></div>')}</div>
+ ${K.panel('● EMAILS PER HOUR', 'last 22 h, by type', '<canvas id="mo-bl" style="width:100%;height:100%"></canvas>')}
+ ${K.panel('LAST 14 DAYS', 'emails/day', '<canvas class="sp" style="height:100%" data-bars="77" data-n="14" data-c="#bbb"></canvas>')}
 </div>`;
     const cv = K.canvas(el.querySelector('#mo-f'));
     const r = K.rng(21);
@@ -74,7 +74,7 @@ K.register({
       const cols = 6, cw = mw / cols;
       mc.font = '8px ui-monospace,monospace'; mc.textAlign = 'center';
       for (let c = 0; c < cols; c++) {
-        for (let j = 0; j < 9; j++) { mc.fillStyle = j % 2 ? '#555' : '#111'; mc.fillText((0.5 + 0.5 * Math.sin(c * 2 + j + Math.floor(t * 2) * 0.3)).toFixed(2), c * cw + cw / 2, 12 + j * 11); }
+        for (let j = 0; j < 9; j++) { mc.fillStyle = j % 2 ? '#555' : '#111'; const MIX=[[39,97],[30,94],[9,91],[5,89],[3,96],[4,88]]; mc.fillText(j===0?['Spam','News','Supp','Lead','Bills','Pers'][c]:j===1?MIX[c][0]+'%':j===2?MIX[c][1]+'% sure':'', c * cw + cw / 2, 14 + j * 14); }
         const x = c * cw + cw / 2, top = mh * 0.45, bot = mh * 0.95;
         mc.fillStyle = '#999'; mc.fillRect(x - 0.5, top, 1, bot - top);
         const v = 0.5 + 0.4 * Math.sin(t * 0.8 + c * 1.3);

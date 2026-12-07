@@ -1,6 +1,6 @@
 // 06 · Engineering // For Swarms — red decision tree into an agent swarm (video frame 7)
 K.register({
-  id: 'swarms', title: 'Swarms', cls: 'swarm',
+  id: 'swarms', title: 'Agent Team', cls: 'swarm',
   init(el) {
     el.appendChild(K.h('style', null, `
 .swarm{background:#0a0709;--line:#2a1a1f;--pbg:rgba(12,8,10,.9);--hc:#ccc;--dim:#6b5a60;--fg:#ddd;color:#ddd;display:grid!important;grid-template-rows:22px minmax(0,1fr) 60px 62px;gap:4px;padding:4px}
@@ -13,29 +13,29 @@ K.register({
 .swarm .big{font-size:22px;color:#ff3355}
 `));
     el.innerHTML += `
-<div class="hd"><span>ENGINEERING <em>// FOR SWARMS</em></span><span style="flex:1"></span>${[['agents', '380'], ['sessions', 'R16'], ['tasks', 'X13'], ['merges', '5'], ['fails', '0'], ['cost', '$0.04']].map(s => `<span class="s">${s[0]}<b>${s[1]}</b></span>`).join('')}</div>
+<div class="hd"><span>AGENT TEAM <em>// one big job split across 24 AI helpers</em></span><span style="flex:1"></span>${[['agents', '24'], ['tasks', '120'], ['done', '96'], ['running', '21'], ['failed', '3'], ['cost', '$4.56']].map(s => `<span class="s">${s[0]}<b>${s[1]}</b></span>`).join('')}</div>
 <div class="st" id="sw-st"></div>
 <div class="row">
- ${K.panel('ISSUE STREAM', '', K.rows([['#418 ingest pipeline', 'open'], ['#417 auth retry', 'merged'], ['#416 flaky test', 'agent 112']]))}
- ${K.panel('// TASK SPLIT', '', ['browse', 'code', 'analyze', 'deploy', 'test'].map((n, i) => `<div class="kv"><span>${n}</span><span style="width:70%;height:3px;align-self:center;background:linear-gradient(90deg,#eee ${90 - i * 15}%,#2a1a1f 0)"></span></div>`).join(''))}
- ${K.panel('// DISPATCH COST', 'avg', '<span class="big">$0.038</span><div class="kv"><span>per task</span><span>$1.08 total</span></div>')}
- ${K.panel('// MERGE', '', K.rows([['diffs', '5'], ['reviewed', '5'], ['shipped', '0']]))}
+ ${K.panel('LATEST TASKS', 'job: rebuild the estimator app', K.rows([['#118 fix PDF quote layout', '<span style="color:#7fe08a">done</span>'], ['#119 add deposit field', 'running · agent 7'], ['#120 test on iPhone', '<span style="color:#ff3355">failed · retry</span>']]))}
+ ${K.panel('TASKS BY TYPE', '120 total', [['research', 30], ['write code', 36], ['analyze', 24], ['deploy', 12], ['test', 18]].map(n => `<div class="kv"><span>${n[0]} ${n[1]}</span><span style="width:60%;height:4px;align-self:center;background:linear-gradient(90deg,#eee ${n[1] / 36 * 100}%,#2a1a1f 0)"></span></div>`).join(''))}
+ ${K.panel('COST PER TASK', 'average', '<span class="big">$0.038</span><div class="kv"><span>× 120 tasks</span><span>= $4.56 total</span></div>')}
+ ${K.panel('STATUS', '', K.rows([['done', '96 (80%)'], ['running', '21'], ['failed', '3 → retrying']]))}
 </div>
 <div class="row">
- ${K.panel('// HEAT', '', '<canvas id="sw-heat" style="width:100%;height:100%"></canvas>')}
- ${K.panel('// THROUGHPUT', '', '<canvas class="sp" style="height:100%" data-bars="31" data-n="40" data-c="#c7c7c7"></canvas>')}
- ${K.panel('// PIPELINE', '', K.rows([['browse → code', '●'], ['code → test', '●'], ['test → merge', '○']]))}
- ${K.panel('// QUEUE', '', '<canvas class="sp" style="height:100%" data-bars="32" data-n="24" data-c="#ff3355"></canvas>')}
+ ${K.panel('AGENT ACTIVITY · RED = BUSY', 'last hour', '<canvas id="sw-heat" style="width:100%;height:100%"></canvas>')}
+ ${K.panel('TASKS FINISHED / MIN', 'avg 1.6', '<canvas class="sp" style="height:100%" data-bars="31" data-n="40" data-c="#c7c7c7"></canvas>')}
+ ${K.panel('TIME', '', K.rows([['started', '5:10 pm'], ['elapsed', '58 min'], ['done in about', '15 min']]))}
+ ${K.panel('WAITING TASKS', 'now 3', '<canvas class="sp" style="height:100%" data-bars="32" data-n="24" data-c="#ff3355"></canvas>')}
 </div>`;
     const cv = K.canvas(el.querySelector('#sw-st'));
     const r = K.rng(77);
     const nodes = [];
-    for (let i = 0; i < 260; i++) {
+    for (let i = 0; i < 120; i++) {
       // lens / dome shaped swarm
       const a = r(), b = r();
       const x = (a - 0.5) * 2; const lim = Math.sqrt(1 - x * x);
       const y = (b * 1.2 - 0.25) * lim;
-      nodes.push({ x, y, red: r() < 0.18, ph: r() * 6, k: r() });
+      nodes.push({ x, y, red: i < 21, ph: r() * 6, k: r() });
     }
     const heat = el.querySelector('#sw-heat'), hx = heat.getContext('2d');
     const spark = K.mountSparks(el);
@@ -50,7 +50,7 @@ K.register({
       cv.fit(); const { ctx, w, h } = cv; ctx.clearRect(0, 0, w, h);
       const cx = w / 2;
       const top = { x: cx, y: h * 0.1 };
-      const tri = [{ x: cx - w * 0.17, y: h * 0.27, n: 'CHOICE', s: 'pick worker' }, { x: cx, y: h * 0.27, n: 'SCORE', s: 'rank · 280' }, { x: cx + w * 0.17, y: h * 0.27, n: 'GATE', s: 'conf ≥ 0.85' }];
+      const tri = [{ x: cx - w * 0.17, y: h * 0.27, n: 'ASSIGN', s: 'pick an agent' }, { x: cx, y: h * 0.27, n: 'PRIORITY', s: 'most urgent first' }, { x: cx + w * 0.17, y: h * 0.27, n: 'QUALITY CHECK', s: 'must pass tests' }];
       const res = { x: cx, y: h * 0.38 };
       const sw = { cx, cy: h * 0.6, rx: w * 0.42, ry: h * 0.2 };
       const P = n => ({ x: sw.cx + n.x * sw.rx + Math.sin(t * 0.6 + n.ph) * 3, y: sw.cy + n.y * sw.ry + Math.cos(t * 0.5 + n.ph) * 2 });
@@ -60,7 +60,7 @@ K.register({
       ctx.strokeStyle = 'rgba(255,51,85,.35)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(cx - w * .22, h * .34); ctx.lineTo(cx + w * .22, h * .34); ctx.stroke(); ctx.setLineDash([]);
       // tri → swarm rays
       nodes.forEach((n, i) => {
-        if (i % 2) return; const p = P(n); const s = tri[n.x < -0.33 ? 0 : n.x > 0.33 ? 2 : 1];
+        const p = P(n); const s = tri[n.x < -0.33 ? 0 : n.x > 0.33 ? 2 : 1];
         ctx.strokeStyle = n.red ? 'rgba(255,51,85,.5)' : 'rgba(255,51,85,.18)'; ctx.lineWidth = n.red ? 0.9 : 0.5;
         ctx.beginPath(); ctx.moveTo(s.x, s.y + 12); ctx.lineTo(p.x, p.y); ctx.stroke();
       });
@@ -79,23 +79,23 @@ K.register({
       const hub = { x: cx, y: sw.cy - sw.ry * 0.05 };
       ctx.fillStyle = '#ff3355'; ctx.shadowColor = '#ff3355'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(hub.x, hub.y, 6 + Math.sin(t * 3), 0, 7); ctx.fill(); ctx.shadowBlur = 0;
       // boxes
-      ctx.strokeStyle = '#ff3355'; ctx.strokeRect(cx - 80, top.y - 18, 160, 34);
-      ctx.fillStyle = '#ff5a75'; ctx.font = '9px ui-monospace,monospace'; ctx.textAlign = 'center'; ctx.fillText('10x  DECISION LAYER', cx, top.y - 5);
-      ['PROPOSE', 'ROUTE', 'MERGE'].forEach((s, i) => { ctx.fillStyle = i === 2 ? '#ff3355' : '#3a1a22'; ctx.fillRect(cx - 72 + i * 50, top.y + 2, 44, 10); ctx.fillStyle = i === 2 ? '#200' : '#c89'; ctx.font = '7px ui-monospace,monospace'; ctx.fillText(s, cx - 50 + i * 50, top.y + 10); });
-      tri.forEach(b => box(ctx, b.x, b.y, 72, 26, b.n, b.s));
-      ctx.fillStyle = '#ccc'; ctx.font = '8px ui-monospace,monospace'; ctx.fillText('RESEARCH', res.x, res.y); ctx.fillStyle = '#666'; ctx.fillText('fan-out · 380 agents', res.x, res.y + 10);
+      ctx.strokeStyle = '#ff3355'; ctx.strokeRect(cx - 90, top.y - 18, 180, 34);
+      ctx.fillStyle = '#ff5a75'; ctx.font = '9px ui-monospace,monospace'; ctx.textAlign = 'center'; ctx.fillText('PLANNER · splits the job', cx, top.y - 5);
+      ['PLAN', 'SEND', 'COMBINE'].forEach((s, i) => { ctx.fillStyle = i === 2 ? '#ff3355' : '#3a1a22'; ctx.fillRect(cx - 72 + i * 50, top.y + 2, 44, 10); ctx.fillStyle = i === 2 ? '#200' : '#c89'; ctx.font = '7px ui-monospace,monospace'; ctx.fillText(s, cx - 50 + i * 50, top.y + 10); });
+      tri.forEach(b => box(ctx, b.x, b.y, 96, 26, b.n, b.s));
+      ctx.fillStyle = '#ccc'; ctx.font = '8px ui-monospace,monospace'; ctx.fillText('24 AGENTS · each dot = one task', res.x, res.y); ctx.fillStyle = '#888'; ctx.fillText('red = running now · grey = done', res.x, res.y + 10);
       // labels
       ctx.fillStyle = '#aaa'; ctx.font = '8.5px ui-monospace,monospace';
-      [['BROWSE', cx - sw.rx * 0.98, sw.cy - sw.ry * 0.95], ['CODE', cx + sw.rx * 0.98, sw.cy - sw.ry * 0.95], ['ANALYZE', cx - sw.rx * 0.95, sw.cy + sw.ry * 1.1], ['DEPLOY', cx + sw.rx * 0.95, sw.cy + sw.ry * 1.1], ['TEST', test.x, test.y - 4]].forEach(l => ctx.fillText(l[0], l[1], l[2]));
+      [['RESEARCH 30', cx - sw.rx * 0.98, sw.cy - sw.ry * 0.95], ['WRITE CODE 36', cx + sw.rx * 0.98, sw.cy - sw.ry * 0.95], ['ANALYZE 24', cx - sw.rx * 0.95, sw.cy + sw.ry * 1.1], ['DEPLOY 12', cx + sw.rx * 0.95, sw.cy + sw.ry * 1.1], ['TEST 18', test.x, test.y - 4]].forEach(l => ctx.fillText(l[0], l[1], l[2]));
       // tags
       const tg = (x, y, s, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, ctx.measureText(s).width + 10, 11); ctx.fillStyle = '#100'; ctx.textAlign = 'left'; ctx.fillText(s, x + 5, y + 8.5); ctx.textAlign = 'center'; };
-      tg(cx - sw.rx * 0.45, sw.cy - sw.ry * 0.45, 'agent 112 · reading', '#28b4e8');
-      tg(cx - sw.rx * 0.75, sw.cy + sw.ry * 0.75, 'agent 044 · patch.diff', '#ff3355');
-      tg(cx + sw.rx * 0.55, sw.cy + sw.ry * 0.75, 'agent 301 · ok', '#ff3355');
+      tg(cx - sw.rx * 0.45, sw.cy - sw.ry * 0.45, 'agent 7 · reading docs', '#28b4e8');
+      tg(cx - sw.rx * 0.75, sw.cy + sw.ry * 0.75, 'agent 12 · writing fix', '#ff3355');
+      tg(cx + sw.rx * 0.55, sw.cy + sw.ry * 0.75, 'agent 19 · tests pass', '#ff3355');
       // merge bar
       ctx.strokeStyle = '#666'; ctx.strokeRect(cx - w * 0.12, h * 0.92, w * 0.24, 7);
-      ctx.fillStyle = '#ddd'; ctx.fillRect(cx - w * 0.12 + 1, h * 0.92 + 1, (w * 0.24 - 2) * ((t * 0.05) % 1), 5);
-      ctx.fillStyle = '#ff5a75'; ctx.font = '8px ui-monospace,monospace'; ctx.fillText('MERGE → 0 DELIVERABLE', cx, h * 0.92 + 20);
+      ctx.fillStyle = '#ddd'; ctx.fillRect(cx - w * 0.12 + 1, h * 0.92 + 1, (w * 0.24 - 2) * (0.8 + 0.005 * Math.sin(t)), 5);
+      ctx.fillStyle = '#ff5a75'; ctx.font = '8px ui-monospace,monospace'; ctx.fillText('FINISHED 96 OF 120 TASKS (80%)', cx, h * 0.92 + 20);
       // heat strip
       const hw = heat.clientWidth, hh = heat.clientHeight; if (heat.width !== hw * 2) { heat.width = hw * 2; heat.height = hh * 2; }
       hx.setTransform(2, 0, 0, 2, 0, 0); hx.clearRect(0, 0, hw, hh);
