@@ -53,11 +53,16 @@ export interface Job {
   bidsIn?: ReceivedBid[];
   /** Hand-entered materials, taxed and listed like calculator materials. */
   extras?: ExtraMaterial[];
+  /** Optional progress payments between the deposit and the final payment. */
+  payments?: PaymentStep[];
   /** Scope changes agreed after the quote went out, numbered in order. */
   changeOrders?: ChangeOrder[];
   /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
   priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean };
 }
+
+/** A progress payment: % of the bid due at a named stage (e.g. "Drywall hung"). */
+export interface PaymentStep { id: string; name: string; pct: number }
 
 /** A priced scope change after the quote was sent. amount is the client price; negative for a credit. */
 export interface ChangeOrder {
@@ -95,6 +100,16 @@ export const jobsRepo = {
     else return next;
     writeJSON(KEY, all);
     return next;
+  },
+  /** A fresh draft copy: same items, bid and scope; no sent-quote lock, change orders or received bids. */
+  duplicate(job: Job): Job {
+    const now = new Date().toISOString();
+    const { priceLock: _l, changeOrders: _c, bidsIn: _b, ...rest } = job;
+    void _l; void _c; void _b;
+    return jobsRepo.save({
+      ...rest, id: newId(), name: `${job.name} (copy)`.slice(0, 300), status: "draft", createdAt: now, updatedAt: now,
+      items: job.items.map((i) => ({ ...i, id: newId() })), extras: job.extras?.map((e) => ({ ...e, id: newId() })),
+    }, true);
   },
   remove(id: string) {
     writeJSON(KEY, jobsRepo.list().filter((j) => j.id !== id));

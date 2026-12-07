@@ -16,6 +16,8 @@ export interface QuoteData {
   depositPct: number;
   deposit: number;
   balance: number;
+  /** Payment rows (deposit, progress payments, final). When set, replaces the deposit / balance lines. */
+  schedule?: { name: string; pct: number; amount: number }[];
   /** Optional materials vs labor split shown above the total. */
   split?: { materials: number; rest: number };
 }
@@ -131,8 +133,13 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
 
   // Total block, terms and signature stay together.
   const onePage = doc.getNumberOfPages() === 1;
-  if (onePage) y = Math.max(y, q.split ? 470 : 500);
-  need((q.split ? 26 : 0) + (q.depositPct > 0 ? 200 : 168));
+  const pay = q.schedule ?? (q.depositPct > 0 ? [
+    { name: `Deposit due on acceptance`, pct: q.depositPct, amount: q.deposit },
+    { name: "Balance due on completion", pct: 100 - q.depositPct, amount: q.balance },
+  ] : []);
+  // Longer payment schedules start the total block higher so a short quote stays on one page.
+  if (onePage) y = Math.max(y, (q.split ? 470 : 500) - Math.max(0, pay.length - 2) * 14);
+  need((q.split ? 26 : 0) + 168 + (pay.length ? 18 + pay.length * 14 : 0));
   if (q.split) {
     font("normal", 9.5); grey(40);
     doc.text("Materials (incl. tax)", M + 2, y); doc.text(money(q.split.materials), R - 2, y, { align: "right" });
@@ -144,10 +151,9 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   font("normal", 8.5); grey(170); doc.text("Materials, labor and listed costs", M + 18, y + 39);
   font("bold", 24); doc.setTextColor(245, 183, 0); doc.text(money(q.total), R - 18, y + 37, { align: "right" });
   y += 58;
-  if (q.depositPct > 0) {
-    y += 18; font("normal", 9.5); grey(40);
-    doc.text(`Deposit due on acceptance (${q.depositPct}%)`, M + 2, y); doc.text(money(q.deposit), R - 2, y, { align: "right" });
-    y += 14; doc.text("Balance due on completion", M + 2, y); doc.text(money(q.balance), R - 2, y, { align: "right" });
+  if (pay.length) {
+    y += 4; font("normal", 9.5); grey(40);
+    pay.forEach((r) => { y += 14; doc.text(`${r.name} (${+r.pct.toFixed(2)}%)`, M + 2, y); doc.text(money(r.amount), R - 2, y, { align: "right" }); });
   }
   y += 22;
 

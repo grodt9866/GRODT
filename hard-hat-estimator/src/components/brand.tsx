@@ -30,13 +30,28 @@ export function HandlePill({ className = "" }: { className?: string }) {
 }
 
 /** Affiliate tools for this trade — same Amazon links and disclosure as the Gear page. */
-export function ToolsCard({ id }: { id: CalculatorId }) {
+export function ToolsCard({ id, materials = [] }: { id: CalculatorId; materials?: string[] }) {
+  // Search terms for the shopping list: drop sizes in brackets, e.g. "Drywall (10 ft pieces)".
+  const shop = [...new Set(materials.map((m) => m.replace(/\s*\(.*?\)\s*/g, " ").trim()).filter(Boolean))];
   return (
     <Card flush>
       <div className="px-4 pt-4">
         <Label right={<span className="rounded-md bg-hat px-2 py-0.5 text-xs font-extrabold text-black">Gear we use</span>}>Tools for this job</Label>
         <p className="-mt-1 pb-3 text-[13px] text-mute">Affiliate links: we earn from qualifying Amazon purchases.</p>
       </div>
+      {shop.length > 0 && (
+        <div className="border-t border-line px-4 py-3">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-[0.06em] text-mute">Shop this list</div>
+          <div className="flex flex-wrap gap-2">
+            {shop.map((m) => (
+              <a key={m} href={amazonSearchUrl(m)} target="_blank" rel="nofollow sponsored noopener"
+                className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface-2 px-3 text-[13px] font-semibold active:bg-ink">
+                {m} ›
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
       <ul className="border-t border-line">
         {TOOLS[id].map((t) => (
           <li key={t.name} className="border-b border-line last:border-b-0">

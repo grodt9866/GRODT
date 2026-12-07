@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { jobsRepo, newId, useJobs, DEFAULT_BID, JOB_STATUSES, type CustomLine, type Job, type BidSettings, type JobStatus } from "@/lib/jobs";
 import { usePrices } from "@/lib/usePrices";
 import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
-import { depositSplit, priceLines, markupToMargin } from "@/lib/calc";
+import { depositSplit, paymentSchedule, priceLines, markupToMargin } from "@/lib/calc";
 import { clientSplit, defaultScope, jobTotals } from "@/lib/quote";
 import { downloadBlob, makeQuotePdf, quoteFileName, quoteNumber, shareQuote } from "@/lib/pdf";
 import { SPECS } from "@/calculators/specs";
@@ -16,6 +16,7 @@ import {
 import { CALC_ICONS, Close, Download, Eye, Info, Plus, Share, Trash } from "@/components/icons";
 import ProGate from "@/components/ProGate";
 import ChangeOrders from "@/components/ChangeOrders";
+import PaymentSteps from "@/components/PaymentSteps";
 import { pluralUnit } from "@/lib/units";
 import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
@@ -116,6 +117,7 @@ function JobDetail({ job }: { job: Job }) {
   const scope = job.scope || defaultScope(job);
   const unpriced = job.items.flatMap((i) => priceLines(i.lines, prices).lines).filter((l) => l.qty > 0 && !(l.unitPrice > 0)).length;
   const { deposit, balance } = depositSplit(bid.bid, bidSettings.depositPct);
+  const schedule = paymentSchedule(bid.bid, bidSettings.depositPct, job.payments ?? []);
 
   // Lock today's prices into the job the first time a quote leaves the app.
   const lockPrices = () => {
@@ -136,7 +138,7 @@ function JobDetail({ job }: { job: Job }) {
     });
     return true;
   };
-  const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance,
+  const makePdf = () => makeQuotePdf({ job, business: biz, scope, total: bid.bid, materials, depositPct: bidSettings.depositPct, deposit, balance, schedule,
     split: bidSettings.showBreakdown ? clientSplit(bid) : undefined });
   const onDownload = async () => {
     if (!lockPrices()) return;
@@ -328,6 +330,7 @@ function JobDetail({ job }: { job: Job }) {
             </Group>
             <Group title="Payment terms">
               <div className="col-span-2">{bidField("depositPct", "Deposit due on acceptance", "%")}</div>
+              <PaymentSteps steps={job.payments ?? []} depositPct={bidSettings.depositPct} onChange={(payments) => update({ payments })} />
             </Group>
           </div>
 
@@ -348,10 +351,7 @@ function JobDetail({ job }: { job: Job }) {
               <span className="text-mute">Net profit margin <span className="text-subtle">(after overhead)</span></span>
               <Pill tone={bid.margin > 0 ? "good" : "neutral"}>{pct(bid.margin)}</Pill>
             </div>
-            {bidSettings.depositPct > 0 && <>
-              {row(`Deposit due on acceptance · ${bidSettings.depositPct}%`, money(deposit))}
-              {row("Balance on completion", money(balance))}
-            </>}
+            {schedule.map((r) => <Fragment key={r.name + r.pct}>{row(`${r.name} · ${+r.pct.toFixed(2)}%`, money(r.amount))}</Fragment>)}
           </div>
           <p className="mt-3 flex gap-2.5 text-xs leading-relaxed text-subtle">
             <Info className="mt-px h-4 w-4 shrink-0" />
@@ -404,6 +404,9 @@ function JobDetail({ job }: { job: Job }) {
         </div>}
 
         <Disclaimer />
+        <Button variant="secondary" size="md" onClick={() => { const copy = jobsRepo.duplicate(job); router.push(`/jobs/view/?id=${copy.id}`); }}>
+          <Plus className="h-4 w-4" />Copy as a new job
+        </Button>
         <Button variant="danger" size="md" onClick={() => { if (confirm(`Delete “${job.name}”? This can't be undone.`)) { jobsRepo.remove(job.id); router.push("/jobs"); } }}>
           <Trash className="h-4 w-4" />Delete job
         </Button>
@@ -431,10 +434,9 @@ function JobDetail({ job }: { job: Job }) {
               <div className="flex justify-between text-mute"><span>Labor &amp; everything else</span><span className="tnum">{money(sp.rest)}</span></div>
             </>; })()}
             <div className="flex items-center justify-between"><span className="font-semibold">Total</span><span className="display tnum text-2xl">{money(bid.bid)}</span></div>
-            {bidSettings.depositPct > 0 && <>
-              <div className="flex justify-between text-mute"><span>Deposit due on acceptance ({bidSettings.depositPct}%)</span><span className="tnum">{money(deposit)}</span></div>
-              <div className="flex justify-between text-mute"><span>Balance on completion</span><span className="tnum">{money(balance)}</span></div>
-            </>}
+            {schedule.map((r) => (
+              <div key={r.name + r.pct} className="flex justify-between gap-3 text-mute"><span>{r.name} ({+r.pct.toFixed(2)}%)</span><span className="tnum">{money(r.amount)}</span></div>
+            ))}
           </div>
         </div>
         <p className="mt-3 text-xs text-subtle">Your costs, overhead and markup are never on the quote.</p>

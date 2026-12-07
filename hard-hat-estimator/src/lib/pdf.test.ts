@@ -42,3 +42,16 @@ describe("change order PDF", () => {
     expect((text.match(/\/Type \/Page\b/g) ?? []).length).toBe(1);
   });
 });
+
+describe("quote PDF payment schedule", () => {
+  it("lists progress payments and stays on one page", async () => {
+    const schedule = [
+      { name: "Deposit due on acceptance", pct: 10, amount: 100 }, { name: "Rough-in", pct: 30, amount: 300 },
+      { name: "Drywall hung", pct: 30, amount: 300 }, { name: "Paint done", pct: 20, amount: 200 }, { name: "Final payment on completion", pct: 10, amount: 100 },
+    ];
+    const text = await (await makeQuotePdf({ ...base, schedule })).text();
+    expect(text).toContain("Drywall hung");
+    expect(text).toContain("$300.00");
+    expect(await pages({ ...base, schedule })).toBe(1);
+  });
+});

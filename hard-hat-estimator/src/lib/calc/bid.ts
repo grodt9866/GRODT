@@ -79,3 +79,29 @@ export function depositSplit(bid: number, depositPct: number): { deposit: number
   const deposit = Math.round(n(bid) * (Math.min(100, n(depositPct)) / 100) * 100) / 100;
   return { deposit, balance: Math.round((n(bid) - deposit) * 100) / 100 };
 }
+
+export interface PaymentRow { name: string; pct: number; amount: number }
+
+/**
+ * Payment schedule: deposit on acceptance, any progress payments (name + % of the bid),
+ * then whatever is left on completion. Cents are rounded; the last row takes the remainder so rows sum to the bid.
+ */
+export function paymentSchedule(bid: number, depositPct: number, steps: { name: string; pct: number }[] = []): PaymentRow[] {
+  const total = n(bid);
+  const rows: { name: string; pct: number }[] = [];
+  let used = 0;
+  const add = (name: string, pct: number) => {
+    const p = Math.max(0, Math.min(100 - used, n(pct)));
+    if (p > 0) { rows.push({ name, pct: p }); used += p; }
+  };
+  add("Deposit due on acceptance", depositPct);
+  for (const s of steps) add(s.name.trim() || "Progress payment", s.pct);
+  if (rows.length === 0) return [];
+  if (used < 100) rows.push({ name: rows.length === 1 ? "Balance on completion" : "Final payment on completion", pct: Math.round((100 - used) * 100) / 100 });
+  let left = Math.round(total * 100);
+  return rows.map((r, i) => {
+    const cents = i === rows.length - 1 ? left : Math.round(total * r.pct);
+    left -= cents;
+    return { ...r, amount: cents / 100 };
+  });
+}

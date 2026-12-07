@@ -169,7 +169,7 @@ export default function Calculator({ id }: { id: CalculatorId }) {
           <ChevronRight className="h-5 w-5 text-subtle" />
         </Link>
 
-        <ToolsCard id={id} />
+        <ToolsCard id={id} materials={result.lines.filter((l) => l.qty > 0).map((l) => l.name)} />
         <VideosCard id={id} />
 
         <details className="group rounded-2xl border border-line bg-surface">
