@@ -13,8 +13,11 @@ export function jobTotals(job: Job, prices: PriceBook) {
   const extras = (job.extras ?? []).filter((e) => e.qty > 0 && e.price >= 0);
   const extrasTotal = extras.reduce((t, e) => t + Math.round(e.qty * e.price * 100) / 100, 0);
   const materialsSubtotal = Math.round((calcMaterials + extrasTotal) * 100) / 100;
-  const subs = (job.bid?.lines ?? []).reduce((t, l) => t + (Number.isFinite(l.amount) && l.amount > 0 ? l.amount : 0), 0);
-  const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs });
+  const ok = (x: number) => (Number.isFinite(x) && x > 0 ? x : 0);
+  const lines = job.bid?.lines ?? [];
+  const subs = lines.filter((l) => l.kind !== "labor").reduce((t, l) => t + ok(l.amount), 0);
+  const extraLabor = lines.filter((l) => l.kind === "labor").reduce((t, l) => t + Math.round(ok(l.hours ?? 0) * ok(l.rate ?? 0) * 100) / 100, 0);
+  const bid: BidResult = calcBid({ ...job.bid, materialsSubtotal, subs, extraLabor });
 
   // Combine the same material across items for the client's list.
   const merged = new Map<string, QuoteMaterial>();

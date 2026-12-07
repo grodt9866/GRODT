@@ -291,6 +291,24 @@ function JobDetail({ job }: { job: Job }) {
                   </div>
                 )}
               </>}
+              <div className="col-span-2 flex flex-col gap-2">
+                {(bidSettings.lines ?? []).filter((l) => l.kind === "labor").map((l) => (
+                  <div key={l.id} className="grid grid-cols-[1fr_4.5rem_5.5rem_auto] items-end gap-2">
+                    <TextField label="Crew or trade" value={l.name} placeholder="e.g. Tapers" onChange={(v) => setLine(l.id, { name: v })} />
+                    <NumberField label="Hours" compact value={lineDraft[`${l.id}:h`] ?? (l.hours ? String(l.hours) : "")}
+                      onChange={(v) => { setLineDraft((d) => ({ ...d, [`${l.id}:h`]: v })); const h = parseFloat(v) || 0; setLine(l.id, { hours: h, amount: Math.round(h * (l.rate ?? 0) * 100) / 100 }); }} />
+                    <NumberField label="Rate / hr" prefix="$" compact value={lineDraft[`${l.id}:r`] ?? (l.rate ? String(l.rate) : "")}
+                      onChange={(v) => { setLineDraft((d) => ({ ...d, [`${l.id}:r`]: v })); const r = parseFloat(v) || 0; setLine(l.id, { rate: r, amount: Math.round((l.hours ?? 0) * r * 100) / 100 }); }} />
+                    <IconButton label={`Remove ${l.name || "labor line"}`} onClick={() => update({ bid: { ...bidSettings, lines: (bidSettings.lines ?? []).filter((x) => x.id !== l.id) } })}>
+                      <Close className="h-4 w-4" />
+                    </IconButton>
+                  </div>
+                ))}
+                <button type="button" onClick={() => addLine("labor")}
+                  className="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-line bg-surface-2 px-4 text-sm font-semibold active:bg-ink">
+                  <Plus className="h-4 w-4" />Add another crew or trade
+                </button>
+              </div>
             </Group>
             <Group title="Other costs">
               {bidField("equipment", "Equipment", undefined, "$")}
@@ -300,9 +318,9 @@ function JobDetail({ job }: { job: Job }) {
             </Group>
             <div>
               <div className="mb-2 text-[13px] font-semibold text-fg">Subcontractors &amp; allowances</div>
-              {(bidSettings.lines ?? []).length > 0 && (
+              {(bidSettings.lines ?? []).some((l) => l.kind !== "labor") && (
                 <ul className="mb-3 flex flex-col gap-2">
-                  {(bidSettings.lines ?? []).map((l) => (
+                  {(bidSettings.lines ?? []).filter((l) => l.kind !== "labor").map((l) => (
                     <li key={l.id} className="grid grid-cols-[1fr_8.5rem_auto] items-end gap-2">
                       <TextField label={l.kind === "sub" ? "Subcontractor" : l.kind === "allowance" ? "Allowance" : "Item"} value={l.name}
                         onChange={(v) => setLine(l.id, { name: v })} placeholder={l.kind === "sub" ? "e.g. Electrician" : "e.g. Light fixtures"} />

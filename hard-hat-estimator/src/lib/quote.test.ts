@@ -12,3 +12,15 @@ describe("hand-entered materials", () => {
     expect(t.materials).toEqual([{ name: "Vanity", qty: 1, unit: "ea" }]);
   });
 });
+
+describe("labor lines", () => {
+  it("adds crew hours × rate to labor, not to subs", () => {
+    const lines = [
+      { id: "a", name: "Tapers", amount: 0, kind: "labor" as const, hours: 10, rate: 45.5 },
+      { id: "b", name: "Electrician", amount: 300, kind: "sub" as const },
+    ];
+    const { bid } = jobTotals({ ...job, bid: { ...job.bid, laborHours: 2, laborRate: 50, lines } }, {});
+    expect(bid.labor).toBe(100 + 455);
+    expect(bid.subs).toBe(300);
+  });
+});

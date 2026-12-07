@@ -4,8 +4,8 @@ import { BRAND, PRO } from "@/lib/brand";
 import { Button, Card, Footer, Label, Page, TabBar, TopBar } from "@/components/ui";
 import { Check } from "@/components/icons";
 
-const FREE = ["All 5 calculators with what-to-buy lists", "Your own material prices", "Public bid boards for every state", "Local pros directory", "Share estimate images & links", "Back up & restore your jobs"];
-const PRO_FEATURES = ["Unlimited saved jobs", "Bid builder: labor, overhead, markup & margin", "Branded PDF quotes with your logo", "Deposit terms, signature lines & job status", "Request bids from other contractors & compare them", "Coming next: cloud sync, e-signature, more trades"];
+const FREE = ["All 5 calculators with what-to-buy lists", "Your own material prices", "Public bid boards for every state", "Local pros directory", "Share estimate images & links"];
+const PRO_FEATURES = ["Saved jobs with backup & restore", "Bid builder: crews, subs, overhead, markup & margin", "Branded PDF quotes with your logo", "Payment milestones, change orders & signature lines", "Request bids from other contractors & compare them", "Coming next: cloud sync, e-signature, more trades"];
 
 export default function ProPage() {
   const launch = PRO.freeDuringLaunch;
@@ -23,7 +23,7 @@ export default function ProPage() {
         {launch && (
           <Card className="border-hat">
             <p className="text-lg font-bold">Every Pro feature is free while we launch.</p>
-            <p className="mt-1 text-[15px] text-mute">Nothing to pay and no card needed — just use it. Free features stay free for good.</p>
+            <p className="mt-1 text-[15px] text-mute">Nothing to pay and no card needed — just use it. Free features stay free for good, and jobs you save now stay yours.</p>
             <Link href="/jobs" className="mt-4 block"><Button className="w-full">Start a job</Button></Link>
           </Card>
         )}

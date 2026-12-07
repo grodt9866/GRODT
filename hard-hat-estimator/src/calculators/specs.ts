@@ -62,6 +62,7 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "openings", label: "Big openings to subtract", unit: "sq ft", hint: "Only large openings like a garage door or slider. Leave small doors and windows in: their cutoffs are rarely reusable." },
       { type: "number", key: "outsideCorners", label: "Outside corners (optional)", stepper: true, hint: "Adds corner bead, one stick per corner per 8 ft of wall height. Leave at 0 to skip." },
       waste,
+      { type: "toggle", key: "finishWaste", label: "Add waste to mud, tape & screws?" },
     ],
     describe: (i) => {
       const d = i as unknown as DrywallInput;

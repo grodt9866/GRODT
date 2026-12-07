@@ -21,6 +21,8 @@ export interface DrywallInput {
   outsideCorners?: number;
   /** Optional; regular 1/2" board when not set. */
   board?: BoardType;
+  /** Optional: apply the waste % to mud, tape and screws too (off = the USG coverage figures as-is). */
+  finishWaste?: boolean;
   /** Optional: a different sheet size for the ceiling ("same" or unset = the wall size). */
   ceilingSheet?: SheetSize | "same";
   /** Optional: how many rooms (1–6). Rooms 2+ share the wall height and ceiling choice. */
@@ -40,7 +42,7 @@ export function drywallRooms(input: DrywallInput): [number, number][] {
 }
 
 export const DRYWALL_DEFAULT_INPUT: DrywallInput = {
-  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0, board: "half", rooms: 1, ceilingSheet: "same",
+  length: 14, width: 12, height: 8, ceiling: true, sheet: "4x8", openings: 0, wastePct: 10, outsideCorners: 0, board: "half", rooms: 1, ceilingSheet: "same", finishWaste: false,
 };
 
 const USG = "USG drywall finishing guide";
@@ -82,11 +84,12 @@ export function calcDrywall(input: DrywallInput, rules: Rules = ruleDefaults(DRY
   const wallBoardArea = ceilSize ? Math.max(0, wallArea - n(input.openings)) : area;
   const sheets = ceilUp((wallBoardArea * (1 + waste)) / sheetSqft);
   const ceilingSheets = ceilSize ? ceilUp((ceilingArea * (1 + waste)) / SHEET_SQFT[ceilSize]) : 0;
-  const tapeFt = (area / 1000) * n(rules.tapeFtPer1000);
+  const finishArea = input.finishWaste ? area * (1 + waste) : area;
+  const tapeFt = (finishArea / 1000) * n(rules.tapeFtPer1000);
   const tapeRolls = n(rules.rollFt) ? ceilUp(tapeFt / rules.rollFt) : 0;
-  const mudLb = (area / 1000) * n(rules.mudLbPer1000);
+  const mudLb = (finishArea / 1000) * n(rules.mudLbPer1000);
   const buckets = n(rules.bucketLb) ? ceilUp(mudLb / rules.bucketLb) : 0;
-  const screwsLb = ceilUp((area / 1000) * n(rules.screwsLbPer1000));
+  const screwsLb = ceilUp((finishArea / 1000) * n(rules.screwsLbPer1000));
   // One stick per corner per stick length of wall height (an 8 ft wall takes one 8 ft stick).
   const corners = n(input.outsideCorners);
   const beadSticks = corners && n(rules.beadStickFt ?? 8) ? corners * ceilUp(H / n(rules.beadStickFt ?? 8)) : 0;

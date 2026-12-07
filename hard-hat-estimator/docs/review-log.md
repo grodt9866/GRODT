@@ -235,3 +235,22 @@ Same 20 points of view, fresh reviewers. Small gains everywhere. The most-cited 
 | bugs | 7.9 | 7.8 |
 
 **Fixes shipped:** payment milestones (progress payments between deposit and final, on the Price tab, quote preview and PDF; rows sum to the bid to the cent); Copy as a new job (fresh draft, no lock, change orders or received bids); Shop this list Amazon search links built from the calculator's materials; fixed a bug where Raise/Lower sample prices turned samples into "your" prices and hid the sample warnings (now a separate sample multiplier, with Reset, included in backups); roofing takes up to 6 sections, each with its own pitch.
+
+## Round 11
+
+| Factor | R10 | R11 |
+|---|---|---|
+| visual_polish | 7.9 | 7.8 |
+| ease_of_use | 7.5 | 7.5 |
+| trust_professionalism | 7.5 | 7.7 |
+| accuracy | 7.4 | 7.3 |
+| speed | 8.1 | 8.1 |
+| accessibility | 7.4 | 7.3 |
+| mobile_feel | 8.0 | 8.0 |
+| brand_fit | 8.8 | 8.8 |
+| money_potential | 6.2 | 6.5 |
+| bugs | 7.8 | 8.0 |
+
+**Fixes shipped:** a static page per state for public bid boards (/bids/<state>/, in the sitemap, linked from Bids, left out of the offline cache); separate ceiling sheet size in drywall; extra crew or trade labor lines (hours × rate, added to labor); optional waste on drywall mud, tape and screws (off by default); the browser is asked to keep this site's storage when the first job is created; Pro page copy now matches what's actually in each tier.
+
+**Held back:** drywall finish level (L5 skim coat) needs a sourced mud-per-sq-ft figure before it can go in.

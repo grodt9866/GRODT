@@ -90,3 +90,12 @@ describe("drywall ceiling sheet size", () => {
     expect(r.lines.filter((l) => l.priceKey.startsWith("drywall_sheet")).length).toBe(1);
   });
 });
+
+describe("drywall finishing waste", () => {
+  it("is off by default and scales mud when on", () => {
+    const off = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, wastePct: 10 });
+    const on = calcDrywall({ ...DRYWALL_DEFAULT_INPUT, wastePct: 10, finishWaste: true });
+    expect(on.mudLb).toBeCloseTo(off.mudLb * 1.1, 6);
+    expect(calcDrywall(DRYWALL_DEFAULT_INPUT).mudLb).toBe(off.mudLb);
+  });
+});

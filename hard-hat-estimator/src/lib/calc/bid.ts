@@ -17,6 +17,8 @@ export interface BidInput {
   laborUnitRate?: number;
   /** Round the bid UP to this many dollars (1, 10, 100…); the extra goes to profit. 0 or unset = to the cent. */
   roundTo?: number;
+  /** Extra crews or trades priced by the hour (labor lines), added to labor. */
+  extraLabor?: number;
   /** Subcontractors, allowances and other custom lines, summed. */
   subs?: number;
 }
@@ -49,7 +51,7 @@ export function calcBid(i: BidInput): BidResult {
   const materials = cents(n(i.materialsSubtotal));
   const tax = cents(materials * (n(i.taxPct) / 100));
   const materialsWithTax = cents(materials + tax);
-  const labor = cents(i.laborMode === "unit" ? n(i.laborQty) * n(i.laborUnitRate) : n(i.laborHours) * n(i.laborRate));
+  const labor = cents((i.laborMode === "unit" ? n(i.laborQty) * n(i.laborUnitRate) : n(i.laborHours) * n(i.laborRate)) + n(i.extraLabor));
   const other = cents(n(i.equipment) + n(i.dumpster) + n(i.permits) + n(i.misc));
   const subs = cents(n(i.subs));
   const jobCost = cents(materialsWithTax + labor + other + subs);

@@ -17,7 +17,11 @@ export interface JobItem {
   addedAt: string;
 }
 
-export interface CustomLine { id: string; name: string; amount: number; kind: "sub" | "allowance" | "other" }
+export interface CustomLine {
+  id: string; name: string; amount: number; kind: "sub" | "allowance" | "other" | "labor";
+  /** Labor lines only: hours × rate (amount is kept in step). */
+  hours?: number; rate?: number;
+}
 
 export type BidSettings = Omit<BidInput, "materialsSubtotal" | "subs"> & {
   depositPct: number;
@@ -116,6 +120,8 @@ export const jobsRepo = {
   },
   create(fields: Pick<Job, "name" | "client" | "address">): Job {
     const now = new Date().toISOString();
+    // Jobs are the one thing worth keeping: ask the browser not to clear this site's storage when space runs low.
+    if (typeof navigator !== "undefined") navigator.storage?.persist?.().catch(() => undefined);
     return jobsRepo.save({ id: newId(), ...fields, scope: "", status: "draft", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } }, true);
   },
   /** Returns false if the job no longer exists (e.g. deleted in another tab). */
