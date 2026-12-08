@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRODT</title>
+<style>
+  :root { --violet: #b48cff; --dim: #8a7bb0; }
+  html, body { margin: 0; height: 100%; background: #07050f; overflow: hidden; }
+  body {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--dim);
+    background:
+      radial-gradient(60% 55% at 62% 62%, rgba(92, 52, 210, .32), transparent 70%),
+      radial-gradient(45% 40% at 35% 30%, rgba(150, 70, 220, .14), transparent 70%),
+      #07050f;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #status {
+    position: fixed; left: 0; right: 0; bottom: 6vh; text-align: center;
+    font-size: 12px; letter-spacing: .25em; text-transform: lowercase; opacity: .75;
+    transition: opacity .4s;
+  }
+  #brand {
+    position: fixed; left: 22px; top: 18px; font-size: 12px; letter-spacing: .4em;
+    color: var(--violet); opacity: .55;
+  }
+  #help {
+    position: fixed; right: 18px; top: 16px; font-size: 11px; opacity: 0; transition: opacity .3s;
+    text-align: right; line-height: 1.7;
+  }
+  body:hover #help { opacity: .45; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="brand">GRODT</div>
+<div id="status">idle</div>
+<div id="help">1 idle · 2 thinking · 3 speaking<br>space cycles · double-click fullscreen</div>
+<script>
+(() => {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const statusEl = document.getElementById('status');
+  let W, H, DPR;
+  function size() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  addEventListener('resize', size); size();
+
+  // ---- seeded random so the shape is the same every load
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // ---- nodes on a Fibonacci sphere, each with its own "wander" direction for the blob state
+  const N = 640;
+  const nodes = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i + .5) * 2 / N, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+    const s = { x: Math.cos(th) * r, y, z: Math.sin(th) * r };
+    // blob target: pulled toward a few hub centres, giving the tangled "thinking" look
+    nodes.push({ s, k: rnd(), ph: rnd() * Math.PI * 2, sz: .6 + rnd() * 1.4, hub: (rnd() * 6) | 0 });
+  }
+  const hubs = Array.from({ length: 6 }, () => {
+    const a = rnd() * Math.PI * 2, b = Math.acos(2 * rnd() - 1);
+    return { x: Math.sin(b) * Math.cos(a) * .45, y: Math.cos(b) * .45, z: Math.sin(b) * Math.sin(a) * .45 };
+  });
+
+  // ---- edges: each node to its nearest neighbours on the sphere, plus a few long chords
+  const edges = [];
+  for (let i = 0; i < N; i++) {
+    const a = nodes[i].s, d = [];
+    for (let j = 0; j < N; j++) if (j !== i) {
+      const b = nodes[j].s;
+      d.push([(a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2, j]);
+    }
+    d.sort((p, q) => p[0] - q[0]);
+    for (let n = 0; n < 3; n++) if (d[n][1] > i) edges.push([i, d[n][1], .55 + rnd() * .45]);
+    if (rnd() < .06) edges.push([i, (rnd() * N) | 0, .25]);
+  }
+
+  // ---- states
+  const STATES = ['idle', 'thinking', 'speaking'];
+  let state = 'idle', blob = 0, energy = 0;
+  function setState(s) { state = s; statusEl.textContent = s; }
+  addEventListener('keydown', e => {
+    if (e.key === '1') setState('idle');
+    if (e.key === '2') setState('thinking');
+    if (e.key === '3') setState('speaking');
+    if (e.key === ' ') setState(STATES[(STATES.indexOf(state) + 1) % 3]);
+  });
+  addEventListener('dblclick', () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+  // Let a host app drive it: window.postMessage({grodt:'thinking'}, '*') or GRODT.setState('speaking')
+  addEventListener('message', e => e.data && STATES.includes(e.data.grodt) && setState(e.data.grodt));
+  window.GRODT = { setState };
+  const q = new URLSearchParams(location.search).get('state'); if (STATES.includes(q)) setState(q);
+
+  // ---- mouse tilt
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
+
+  const P = new Float32Array(N * 3); // projected x, y, depth
+  let rotY = 0, rotX = -.25, last = performance.now();
+
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const t = now / 1000;
+    const wantBlob = state === 'thinking' ? 1 : 0;
+    blob += (wantBlob - blob) * Math.min(1, dt * 1.6);
+    const pulse = state === 'speaking'
+      ? .5 + .5 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 3.1 + 1) + .4 * Math.sin(t * 13))
+      : 0;
+    energy += (pulse - energy) * Math.min(1, dt * 10);
+
+    rotY += dt * (.12 + blob * .25);
+    const ry = rotY + mx * .6, rx = rotX + my * .5;
+    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+    const R = Math.min(W, H) * .3 * (1 + energy * .06), ox = W / 2, oy = H / 2 - H * .02;
+
+    for (let i = 0; i < N; i++) {
+      const n = nodes[i], s = n.s, h = hubs[n.hub];
+      // breathing ripple across the sphere surface
+      const rip = 1 + .035 * Math.sin(t * 1.3 + s.y * 4 + n.ph) + energy * .08 * Math.sin(t * 9 + s.x * 6);
+      let x = s.x * rip, y = s.y * rip, z = s.z * rip;
+      if (blob > .001) {
+        // tangle: pull toward a hub, swirl, and jitter
+        const w = blob * (.55 + .35 * n.k), sw = t * (.6 + n.k) + n.ph;
+        const bx = h.x + s.x * .55 + .12 * Math.sin(sw), by = h.y + s.y * .55 + .12 * Math.cos(sw * 1.3), bz = h.z + s.z * .55 + .12 * Math.sin(sw * .7);
+        x += (bx - x) * w; y += (by - y) * w; z += (bz - z) * w;
+      }
+      // rotate
+      const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+      const y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+      const persp = 2.6 / (2.6 + z2);
+      P[i * 3] = ox + x1 * R * persp; P[i * 3 + 1] = oy + y1 * R * persp; P[i * 3 + 2] = z2;
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+
+    // edges, two passes: wide soft glow then thin bright core
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.lineWidth = pass ? .8 : 3.2;
+      for (const [a, b, w] of edges) {
+        const za = P[a * 3 + 2], zb = P[b * 3 + 2];
+        const front = 1 - ((za + zb) / 2 + 1) / 2;              // 1 near, 0 far
+        const al = (pass ? .8 : .13) * w * (.25 + .75 * front) * (1 + energy * .8);
+        // purple → pink at the front, deep indigo at the back
+        const hue = 268 + front * 24 - blob * 10;
+        ctx.strokeStyle = `hsla(${hue},95%,${62 + front * 16}%,${al})`;
+        ctx.beginPath(); ctx.moveTo(P[a * 3], P[a * 3 + 1]); ctx.lineTo(P[b * 3], P[b * 3 + 1]); ctx.stroke();
+      }
+    }
+
+    // nodes
+    for (let i = 0; i < N; i++) {
+      const z = P[i * 3 + 2], front = 1 - (z + 1) / 2, n = nodes[i];
+      const tw = .6 + .4 * Math.sin(t * 2.2 + n.ph * 3);
+      const r = n.sz * (.6 + front * .9) * (1 + energy * .5);
+      ctx.fillStyle = `hsla(${285 + front * 20},100%,${75 + front * 15}%,${(.25 + .7 * front) * tw})`;
+      ctx.beginPath(); ctx.arc(P[i * 3], P[i * 3 + 1], r, 0, 6.283); ctx.fill();
+    }
+
+    // stray sparks around the orb
+    for (let i = 0; i < 70; i++) {
+      const a = i * 2.399 + t * .05 * (i % 3 + 1), d = R * (1.15 + .35 * ((i * 37) % 11) / 11 + .05 * Math.sin(t + i));
+      const x = ox + Math.cos(a) * d, y = oy + Math.sin(a * 1.3) * d * .8;
+      ctx.fillStyle = `hsla(280,100%,80%,${.15 + .15 * Math.sin(t * 2 + i)})`;
+      ctx.fillRect(x, y, 1.2, 1.2);
+    }
+
+    // core glow
+    const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, R * 1.1);
+    g.addColorStop(0, `rgba(190,120,255,${.10 + energy * .18 + blob * .06})`);
+    g.addColorStop(1, 'rgba(120,60,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(ox - R * 1.2, oy - R * 1.2, R * 2.4, R * 2.4);
+
+    ctx.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
