@@ -2,6 +2,8 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-08 nailpops | a run of close-ups on one full-height painted wall read as 18 s with no cut | swap in a short wall panel with bare studs and sky above it for close-ups
+2026-12-08 nailpops | half the video used one giant cut-open wall from similar angles | alternate with real-size shots and show the actual tool (drill, hammer) doing the work
 2026-12-07 roofleak | parts lifted in an exploded demo sat in the path of the next part, and clip.py's 0.25 s samples missed it | slide lifted parts sideways out of the path and check frames every 0.25 s through the swap
 2026-12-07 roofleak | overlay ends at L(n) - .1 kept fading after the cut | end arrows and labels at L(n) - .26
 2026-12-07 roofleak | water shown as separate blue balls looks computer-made | draw it as a thin running stream or sheet
