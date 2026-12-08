@@ -2,6 +2,9 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-07 roofleak | parts lifted in an exploded demo sat in the path of the next part, and clip.py's 0.25 s samples missed it | slide lifted parts sideways out of the path and check frames every 0.25 s through the swap
+2026-12-07 roofleak | overlay ends at L(n) - .1 kept fading after the cut | end arrows and labels at L(n) - .26
+2026-12-07 roofleak | water shown as separate blue balls looks computer-made | draw it as a thin running stream or sheet
 2026-12-07 anchors | first hook finished its action in 1 s, then sat still for 2 s | hold the tension at frame 0 and let the crash land on the spoken word
 2026-12-07 anchors | explained an idea (grips more) without proving it | end each tip with a quick test on screen (weak one pulls out, strong one holds a load)
 2026-12-07 anchors | falling objects all moved in step, which looks computer-made | give each its own spin, speed and landing spot
