@@ -398,7 +398,7 @@ function JobDetail({ job }: { job: Job }) {
             </Group>
             <Group title="Payment terms">
               <div className="col-span-2">{bidField("depositPct", "Deposit due on acceptance", "%")}</div>
-              <PaymentSteps steps={job.payments ?? []} depositPct={bidSettings.depositPct} onChange={(payments) => update({ payments })} />
+              {!can("paymentSchedule") ? <ProGate feature="Payment schedules" /> : <PaymentSteps steps={job.payments ?? []} depositPct={bidSettings.depositPct} onChange={(payments) => update({ payments })} />}
             </Group>
           </div>
 
@@ -445,7 +445,7 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         )}
         <Section id="quote" title="Client quote" summary="PDF" defaultOpen>
-          {!can("pdfQuotes") ? <ProGate feature="PDF quotes" /> : (
+          {(
             <div className="flex flex-col gap-3">
               <TextField label="Scope of work" multiline value={scope} onChange={(v) => update({ scope: v })} />
               <Toggle label="Show the client a materials / labor split" value={Boolean(bidSettings.showBreakdown)} onChange={(v) => update({ bid: { ...bidSettings, showBreakdown: v } })} />
@@ -471,7 +471,7 @@ function JobDetail({ job }: { job: Job }) {
         </Section>
 
         {(job.priceLock || (job.changeOrders?.length ?? 0) > 0) && (
-          <ChangeOrders job={job} business={biz} original={job.priceLock?.total ?? bid.bid} current={bid.bid} onChange={(changeOrders) => update({ changeOrders })} onToast={showToast} />
+          (!can("changeOrders") ? <ProGate feature="Change orders" /> : <ChangeOrders job={job} business={biz} original={job.priceLock?.total ?? bid.bid} current={bid.bid} onChange={(changeOrders) => update({ changeOrders })} onToast={showToast} />)
         )}
 
         </div>}
@@ -529,7 +529,7 @@ function JobDetail({ job }: { job: Job }) {
         </BottomBar>
       ) : (
         <BottomBar label="Bid price" value={money(bid.bid)} sub={`${usingExamples ? "Sample prices · " : ""}Materials ${money(materialsSubtotal)} + labor`}>
-          {can("pdfQuotes") && <Button onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Send quote</Button>}
+          {<Button onClick={onShare} disabled={busy}><Share className="h-5 w-5" />Send quote</Button>}
         </BottomBar>
       )}
       {toast}

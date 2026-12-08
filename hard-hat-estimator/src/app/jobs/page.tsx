@@ -12,7 +12,6 @@ import { usePrices } from "@/lib/usePrices";
 import { jobTotals } from "@/lib/quote";
 import { Button, Footer, Modal, Page, Pill, TabBar, TextField, TopBar, money, useToast } from "@/components/ui";
 import { Briefcase, Building, ChevronDown, ChevronRight, Download, Plus } from "@/components/icons";
-import ProGate from "@/components/ProGate";
 
 /** Shrink an uploaded logo so it fits comfortably in browser storage. */
 function resizeImage(file: File, max = 400): Promise<string> {
@@ -36,7 +35,7 @@ export default function JobsPage() {
   const router = useRouter();
   const { jobs, loaded } = useJobs();
   const { prices } = usePrices();
-  const { can } = usePlan();
+  const { canAddJob } = usePlan();
   const [biz, setBiz] = useBusiness();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", client: "", address: "" });
@@ -51,9 +50,9 @@ export default function JobsPage() {
 
   return (
     <>
-      <TopBar title="My Jobs" back={null} action={can("saveJobs") ? newBtn : undefined} />
+      <TopBar title="My Jobs" back={null} action={canAddJob(jobs.filter((j) => !j.diy).length) ? newBtn : undefined} />
       <Page>
-        {!can("saveJobs") ? <ProGate feature="Saved jobs" /> : (
+        {(
           <>
             {loaded && jobs.length === 0 && (
               <div className="flex flex-col items-center rounded-2xl border border-dashed border-line px-6 py-10 text-center">

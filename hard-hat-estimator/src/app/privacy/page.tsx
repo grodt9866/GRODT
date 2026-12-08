@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <Page>
         <Card>
           <H>The short version</H>
-          <P>No accounts, no tracking cookies and no analytics in this app (Amazon may set its own cookies if you open one of our tool links). Your jobs, clients, prices and business details are saved only in this browser on this device, and we don&apos;t collect them. We don&apos;t sell or share personal information.</P>
+          <P>Hard Hat Estimator is run by Hard Hat Facts ({BRAND.handle}). No accounts, no tracking cookies and no analytics in this app (Amazon may set its own cookies if you open one of our tool links). Your jobs, clients, prices and business details are saved only in this browser on this device, and we don&apos;t collect them. We don&apos;t sell or share personal information.</P>
         </Card>
         <Card>
           <H>What&apos;s stored on your device</H>

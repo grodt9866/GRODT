@@ -2,16 +2,16 @@
 import Link from "next/link";
 import { useState } from "react";
 import { jobsRepo, useJobs, type JobItem } from "@/lib/jobs";
-import { usePlan } from "@/lib/pro";
+import { FREE_JOB_LIMIT, usePlan } from "@/lib/pro";
 import { Button, Modal, TextField } from "./ui";
 import { Briefcase, ChevronRight } from "./icons";
-import ProGate from "./ProGate";
 
 export default function SaveToJob({ open, onClose, onSaved, item }: {
   open: boolean; onClose: () => void; onSaved: (jobName: string) => void; item: Omit<JobItem, "id" | "addedAt">;
 }) {
   const { jobs } = useJobs();
-  const { can } = usePlan();
+  const { canAddJob } = usePlan();
+  const roomForNew = canAddJob(jobs.filter((j) => !j.diy).length);
   const [name, setName] = useState("");
 
   const save = (jobId: string, jobName: string) => {
@@ -22,7 +22,7 @@ export default function SaveToJob({ open, onClose, onSaved, item }: {
 
   return (
     <Modal open={open} onClose={onClose} title="Save to job">
-      {!can("saveJobs") ? <ProGate feature="Saved jobs" /> : (
+      {(
         <div className="flex flex-col gap-4">
           <p className="rounded-xl bg-ink px-3 py-2.5 text-sm text-mute">{item.title}</p>
           {jobs.length > 0 && (
@@ -39,7 +39,7 @@ export default function SaveToJob({ open, onClose, onSaved, item }: {
               ))}
             </ul>
           )}
-          <form className="flex flex-col gap-3" onSubmit={(e) => {
+          {roomForNew ? <form className="flex flex-col gap-3" onSubmit={(e) => {
             e.preventDefault();
             if (!name.trim()) return;
             const job = jobsRepo.create({ name: name.trim(), client: "", address: "" });
@@ -48,7 +48,7 @@ export default function SaveToJob({ open, onClose, onSaved, item }: {
           }}>
             <TextField label={jobs.length ? "Or start a new job" : "New job name"} value={name} onChange={setName} placeholder="e.g. Smith basement" />
             <Button type="submit" disabled={!name.trim()}>Create job &amp; save</Button>
-          </form>
+          </form> : <p className="text-sm text-mute">The free plan keeps {FREE_JOB_LIMIT} jobs at a time. <Link href="/pro" className="font-semibold text-hat-ink underline">See Pro</Link> for unlimited jobs.</p>}
           <Link href="/jobs" className="text-center text-sm text-mute">Go to My Jobs</Link>
         </div>
       )}

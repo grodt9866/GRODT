@@ -100,8 +100,11 @@ export const VIDEOS: Record<CalculatorId, VideoLink[]> = {
 
 export const PRO = {
   /** Shown on the Pro page. Change freely. */
-  monthly: 6.99,
-  yearly: 49,
+  monthly: 9.99,
+  yearly: 99,
+  /** Founder price, kept for life by anyone who joins before paid plans start (waitlist or "PRO" DM). */
+  founderMonthly: 6.99,
+  founderYearly: 49,
   /** Set to a Stripe Payment Link / Gumroad URL when payments are set up. Empty = early-access via Instagram DM. */
   checkoutUrl: "",
   /** While true, every feature is unlocked ("Free during launch"). */

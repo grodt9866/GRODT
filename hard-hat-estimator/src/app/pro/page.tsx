@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { BRAND, PRO } from "@/lib/brand";
+import { FREE_JOB_LIMIT } from "@/lib/pro";
 import { Button, Card, Footer, Label, Page, TabBar, TopBar } from "@/components/ui";
 import { Check } from "@/components/icons";
 
-const FREE = ["All 5 calculators with what-to-buy lists", "Your own material prices", "Public bid boards for every state", "Local pros directory", "Share estimate images & links"];
-const PRO_FEATURES = ["Saved jobs with backup & restore", "Bid builder: crews, subs, overhead, markup & margin", "Branded PDF quotes with your logo", "Payment milestones, change orders & signature lines", "Request bids from other contractors & compare them", "Coming next: cloud sync, e-signature, more trades"];
+const FREE = ["All calculators with shopping lists you can copy", "Your own material prices and a regional adjust", "Do-it-yourself jobs with your materials cost", `Up to ${FREE_JOB_LIMIT} contractor jobs at a time`, "PDF quotes (with a small Hard Hat Estimator footer)", "Every download: quotes, materials and price lists", "Public bid boards for every state and the Local Pros directory"];
+const PRO_FEATURES = ["Unlimited jobs, and copy a job to start the next one", "Quotes with your logo and no footer", "Change orders and payment schedules", "Crew labor and subs at cost in the bid", "Import your price list from a spreadsheet", "Coming with accounts: cloud backup, follow-up reminders, client e-sign and online payment"];
 
 export default function ProPage() {
   const launch = PRO.freeDuringLaunch;
@@ -31,9 +32,9 @@ export default function ProPage() {
         <section className="rounded-2xl border-2 border-hat bg-[#111] p-4 text-white">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.08em] text-hat">{launch ? "After launch" : "Pro"}</div>
-              <div className="display tnum mt-1 text-[40px] leading-none">${PRO.monthly}<span className="text-xl text-white"> /mo</span></div>
-              <div className="mt-1 text-sm text-white/75">or ${PRO.yearly}/year — save {Math.round((1 - PRO.yearly / (PRO.monthly * 12)) * 100)}%</div>
+              <div className="text-xs font-bold uppercase tracking-[0.08em] text-hat">{launch ? "Join before launch" : "Pro"}</div>
+              <div className="display tnum mt-1 text-[40px] leading-none">${PRO.founderMonthly}<span className="text-xl text-white"> /mo</span></div>
+              <div className="mt-1 text-sm text-white/75">or ${PRO.founderYearly}/year, for life if you join before launch. Regular price ${PRO.monthly}/mo or ${PRO.yearly}/year.</div>
             </div>
             <span className="rounded-full bg-hat px-2.5 py-1 text-xs font-extrabold text-black">Founder price</span>
           </div>
@@ -42,7 +43,7 @@ export default function ProPage() {
             {PRO.checkoutUrl ? (
               <a href={PRO.checkoutUrl} target="_blank" rel="noopener"><Button className="w-full">Upgrade to Pro</Button></a>
             ) : (
-              <a href={BRAND.socials.instagramDm} target="_blank" rel="noopener"><Button className="w-full">DM us to lock ${PRO.monthly}/mo</Button></a>
+              <a href={BRAND.socials.instagramDm} target="_blank" rel="noopener"><Button className="w-full">DM us to lock ${PRO.founderMonthly}/mo</Button></a>
             )}
           </div>
           {!PRO.checkoutUrl && <p className="mt-2 text-center text-xs text-white/70">Opens an Instagram DM to {BRAND.handle}. Send “PRO” and we&apos;ll hold this price for you. No payment now, and we&apos;ll message you before paid plans start. Cancel any time once they do.</p>}

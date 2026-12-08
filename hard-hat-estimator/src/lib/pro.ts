@@ -9,9 +9,17 @@ import { useStored } from "./storage";
 export const ENFORCE_PRO = false;
 
 export type Plan = "free" | "pro";
-export type Feature = "saveJobs" | "pdfQuotes";
+/**
+ * Owner decision (docs/owner-decisions.md): free covers every calculator, DIY jobs,
+ * up to FREE_JOB_LIMIT contractor jobs, quote PDFs (with the "Made with" footer) and
+ * every export. Pro covers running the business and getting paid.
+ */
+export type Feature = "unlimitedJobs" | "brandedQuotes" | "changeOrders" | "paymentSchedule" | "laborSubs" | "priceImport";
 
-const PRO_FEATURES: Feature[] = ["saveJobs", "pdfQuotes"];
+const PRO_FEATURES: Feature[] = ["unlimitedJobs", "brandedQuotes", "changeOrders", "paymentSchedule", "laborSubs", "priceImport"];
+
+/** Contractor (non-DIY) jobs a free plan can keep at once. */
+export const FREE_JOB_LIMIT = 3;
 
 export function canUse(feature: Feature, plan: Plan): boolean {
   if (!ENFORCE_PRO) return true;
@@ -21,5 +29,10 @@ export function canUse(feature: Feature, plan: Plan): boolean {
 export function usePlan() {
   // v2: replace with the signed-in user's subscription status from the server.
   const [plan] = useStored<Plan>("plan", "free");
-  return { plan, can: (f: Feature) => canUse(f, plan) };
+  return {
+    plan,
+    can: (f: Feature) => canUse(f, plan),
+    /** Whether another contractor job can be created, given how many there are now. */
+    canAddJob: (contractorJobs: number) => canUse("unlimitedJobs", plan) || contractorJobs < FREE_JOB_LIMIT,
+  };
 }
