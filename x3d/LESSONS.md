@@ -2,6 +2,8 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-08 crack | the recap line played over one still finished wall | cut to a one-second flash of each tip on its own word, then the finished wall
+2026-12-08 crack | TIP chip centred at the top covered the work, and cracks drawn thin vanished in wide shots | put the TIP chip at W * .2 and draw the problem dark and at least .04 ft wide
 2026-12-08 nailpops | a run of close-ups on one full-height painted wall read as 18 s with no cut | swap in a short wall panel with bare studs and sky above it for close-ups
 2026-12-08 nailpops | half the video used one giant cut-open wall from similar angles | alternate with real-size shots and show the actual tool (drill, hammer) doing the work
 2026-12-07 roofleak | parts lifted in an exploded demo sat in the path of the next part, and clip.py's 0.25 s samples missed it | slide lifted parts sideways out of the path and check frames every 0.25 s through the swap
