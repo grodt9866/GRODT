@@ -2,6 +2,9 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-09 wires (bang) | two GSAP camera tweens overlapped and the earlier one finished last, leaving the camera stuck zoomed for 4 s | trim the previous camera tween whenever a new move or cut starts
+2026-12-09 wires (bang) | relative x:'+=' entrances resolved against stale values, so a drill bit slid in without its drill | use absolute from/to positions with immediateRender:false for every rig entrance
+2026-12-09 wires (bang) | prep.py trimmed every pause to 0.24 s and Edward ran at 3.3 words/s | keep natural sentence pauses (up to 1 s) and a 1 s gap between chapters to land near 2.6 words/s
 2026-12-08 crack | the recap line played over one still finished wall | cut to a one-second flash of each tip on its own word, then the finished wall
 2026-12-08 crack | TIP chip centred at the top covered the work, and cracks drawn thin vanished in wide shots | put the TIP chip at W * .2 and draw the problem dark and at least .04 ft wide
 2026-12-08 nailpops | a run of close-ups on one full-height painted wall read as 18 s with no cut | swap in a short wall panel with bare studs and sky above it for close-ups
