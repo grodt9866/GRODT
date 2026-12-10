@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-pdfjs.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-pdfjs.mjs",
     "build": "next build && node scripts/build-sw.mjs",
     "start": "npx --yes serve@14 out -l 3000",
     "lint": "eslint",
@@ -16,6 +18,7 @@
     "@fontsource/archivo": "^5.3.1",
     "jspdf": "^4.2.1",
     "next": "15.5.29",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },

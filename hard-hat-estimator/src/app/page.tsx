@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Footer, Pill, TabBar, money } from "@/components/ui";
-import { Briefcase, Building, CALC_ICONS, ChevronRight, Clipboard, Tag, Users } from "@/components/icons";
+import { Blueprint, Briefcase, Building, CALC_ICONS, ChevronRight, Clipboard, Tag, Users } from "@/components/icons";
 import { BrandHat, HandlePill } from "@/components/brand";
 import InstallPrompt from "@/components/InstallPrompt";
 import BackupNudge from "@/components/BackupNudge";
@@ -86,6 +86,15 @@ export default function Home() {
             </div>
           </Link>
         </div>
+
+        <Link href="/plans" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-surface-2">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Blueprint className="h-6 w-6" /></div>
+          <div className="flex-1">
+            <div className="display text-[22px] leading-none">Plans &amp; takeoff</div>
+            <div className="mt-1 text-xs text-mute">Keep each job&apos;s plan sheets, measure them to scale, fill in the calculators</div>
+          </div>
+          <ChevronRight className="h-5 w-5 text-subtle" />
+        </Link>
 
         <Link href="/leads" className="flex items-center gap-3 rounded-2xl border-2 border-hat bg-surface p-4 active:bg-surface-2">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat text-black"><Building className="h-6 w-6" /></div>

@@ -45,6 +45,16 @@ The **Pros** tab lists approved local contractors (for homeowners hiring and con
 Data comes from a Google Form → Sheet you approve; see **docs/directory-setup.md**.
 Until it's set up, the tab shows "The directory opens soon — DM LIST ME on Instagram".
 
+## Plans and takeoff
+
+The **Plans** screen is a plan room for each job: upload a PDF plan set (one sheet per page, sheet number
+and title read from the title block, grouped by discipline) or photos of plans. Uploading a newer set makes
+matching sheet numbers a new revision and keeps the old ones in history. Open a sheet to set its scale
+(the printed scale, or a dimension you know), measure lengths, areas and counts, then send them to a
+calculator as a pre-filled link, or download a CSV or a marked-up copy. Everything stays in the browser:
+sheet details and takeoffs in localStorage (`plans`), the files in IndexedDB (`hh-plans`). PDFs are read
+with pdf.js; `scripts/copy-pdfjs.mjs` copies its fonts and decoders into `public/pdfjs/` before dev and build.
+
 ## Where things are
 
 | Path | What |
@@ -56,6 +66,8 @@ Until it's set up, the tab shows "The directory opens soon — DM LIST ME on Ins
 | `src/lib/storage.ts`, `jobs.ts`, `business.ts` | Browser storage — the only code that knows data lives in localStorage |
 | `src/lib/pro.ts` | Pro plan flag (`ENFORCE_PRO`) gating saved jobs and PDF quotes |
 | `src/lib/quote.ts`, `pdf.ts` | Job totals + one-page PDF quote (quote #, deposit, signature lines) / share sheet |
+| `src/lib/takeoff.ts`, `sheets.ts` | **Pure** takeoff math (scale, lengths, areas, calculator links) and plan-room rules (sheet numbers, disciplines, revisions) + tests |
+| `src/lib/plans.ts`, `planRender.ts`, `planUpload.ts` | Plan storage (IndexedDB files, localStorage sheets) and reading PDFs/photos |
 | `src/lib/backup.ts` | Download / restore a JSON backup of everything stored on the device |
 | `src/components/ui.tsx`, `icons.tsx` | Design system: top bar, tab bar, sticky action bar, fields, sheets, icons |
 | `scripts/build-sw.mjs` | Generates the offline service worker after each build |
