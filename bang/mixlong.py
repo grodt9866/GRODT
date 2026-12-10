@@ -49,6 +49,15 @@ for b in range(nb):
         f=ch[(b*2)%3]*2; n=int(.4*SR); x=np.arange(n)/SR
         place(mus,np.sin(2*np.pi*f*x)*env(n,.003,.18)*.5+np.sin(2*np.pi*f*2*x)*env(n,.002,.06)*.15,t+beat*.5,.12)
 mus=lpf(mus,900)+lpf(pad,1500)+drums
+# ---- music drops (EDITING.md): abrupt cut, quick swell back in ----
+for typ,t,dur in info["SFX"]:
+    if typ!="drop": continue
+    a=int((t-.04)*SR); b=int((t+dur)*SR); rb=int(.35*SR)
+    if a<0 or a>=N: continue
+    g=np.ones(N); cut=int(.03*SR)
+    g[a:a+cut]=np.linspace(1,.04,len(g[a:a+cut])); g[a+cut:b]=.04
+    g[b:b+rb]=np.linspace(.04,1,len(g[b:b+rb]))
+    mus*=g
 fade=np.ones(N); i=int((D-2.0)*SR); fade[i:]=np.linspace(1,0,N-i)**1.5; mus*=fade
 # ---- sfx ----
 sfx=np.zeros(N)
@@ -82,6 +91,7 @@ def slash():
 GEN={"tick":(tick,.5),"whoosh":(lambda:whoosh(.6,300,2200),.42),"whooshOut":(lambda:whoosh(.45,1800,400),.3),"snap":(snap,.55),"pop":(pop,.4),
      "thunk":(thunk,.8),"stamp":(stamp,.75),"tape":(tape,.35),"check":(check,.3),"hit":(hit,.6),"chapter":(chapter,.5),"slash":(slash,.6)}
 for typ,t,g in info["SFX"]:
+    if typ=="drop": continue
     f,base=GEN[typ]; place(sfx,f(),t,base*g)
 # ---- voice ----
 vsr,v=w.read("audio/vo_full.wav"); v=resample_poly(v.astype(np.float64)/32768,SR,vsr); voice=np.zeros(N); place(voice,v,0,1.0)
