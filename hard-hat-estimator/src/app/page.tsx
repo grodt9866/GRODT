@@ -11,7 +11,7 @@ import { useJobs } from "@/lib/jobs";
 import { usePrices } from "@/lib/usePrices";
 import { jobTotals } from "@/lib/quote";
 
-const calcs = ["drywall", "paint", "concrete", "framing", "roofing"] as const;
+const calcs = ["drywall", "paint", "concrete", "framing", "roofing", "tile"] as const;
 
 export default function Home() {
   const { jobs, loaded } = useJobs();

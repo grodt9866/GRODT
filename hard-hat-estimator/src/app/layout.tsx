@@ -5,7 +5,7 @@ import { BRAND } from "@/lib/brand";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const DESC = "Free material lists, costs and bids for drywall, paint, concrete, framing and roofing. From Hard Hat Facts (@hardhat9956).";
+const DESC = "Free material lists, costs and bids for drywall, paint, concrete, framing, roofing, tile and flooring. From Hard Hat Facts (@hardhat9956).";
 
 export const metadata: Metadata = {
   ...(SITE ? { metadataBase: new URL(SITE + "/") } : {}),

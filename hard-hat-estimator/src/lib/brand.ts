@@ -78,6 +78,13 @@ export const TOOLS: Record<CalculatorId, Tool[]> = {
     { name: "Chalk line", why: "Keep shingle courses straight", query: "chalk line reel" },
     { name: "Roof snow rake", why: "Clear the edge from the ground", query: "roof snow rake" },
   ],
+  tile: [
+    { name: "Square-notch trowel set", why: "Match the notch to the tile size", query: "square notch tile trowel set" },
+    { name: "Tile leveling system", why: "Keeps big tile edges flush", query: "tile leveling system clips wedges" },
+    { name: "Manual tile cutter", why: "Clean straight cuts, no dust", query: "manual tile cutter 24 inch" },
+    { name: "Grout float and sponge", why: "Pack joints and clean up", query: "grout float sponge kit" },
+    { name: "Knee pads", why: "You'll be on the floor all day", query: "gel knee pads construction" },
+  ],
 };
 
 /* ---------- Videos (cross-promotion) ---------- */
@@ -94,6 +101,7 @@ export const VIDEOS: Record<CalculatorId, VideoLink[]> = {
   concrete: [],
   framing: [],
   roofing: [],
+  tile: [],
 };
 
 /* ---------- Pro (no payments yet) ---------- */

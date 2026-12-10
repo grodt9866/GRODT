@@ -13,7 +13,7 @@ export const OPEN_TO = ["Homeowner jobs", "Subcontract work", "Hiring subs", "Re
 
 /** Calculator → directory trade, for "Rather hire it out?" links. */
 export const CALC_TRADE: Record<string, string> = {
-  drywall: "Drywall", paint: "Painting", concrete: "Concrete", framing: "Framing", roofing: "Roofing",
+  drywall: "Drywall", paint: "Painting", concrete: "Concrete", framing: "Framing", roofing: "Roofing", tile: "Tile",
 };
 
 export interface Pro {
