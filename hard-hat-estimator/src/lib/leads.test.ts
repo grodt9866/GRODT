@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
+import { dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, scrubNames, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
 
 const row = (over: Record<string, string> = {}) => ({
   job_filing_number: "M01234567-I1", house_no: "425", street_name: "WEST END   AVENUE", borough: "Manhattan", postcode: "10024",
@@ -70,5 +70,25 @@ describe("NYC open jobs", () => {
 
   it("shortens long descriptions on a word", () => {
     expect(shortDescription("word ".repeat(80), 40)).toMatch(/^(word ){6,}word…$/);
+  });
+});
+
+describe("Extras", () => {
+  const la = (over: Record<string, string> = {}) => ({ permit_nbr: "26014-20000-04593", primary_address: "13500 N HARLEY AVE", zip_code: "91342", apc: "North Valley", cpa: "Sylmar", permit_group: "Building", permit_type: "Bldg-Alter/Repair", status_desc: "Submitted", submitted_date: "2026-12-05T00:00:00.000", valuation: "85000", work_desc: "KITCHEN REMODEL, NEW PARTITIONS", ...over });
+  it("drops staff notes that name a person", () => {
+    const j = jobFromLA(la({ work_desc: "ATTN JANE DOE EMAILED 12/03/2026 SUPPLEMENTAL: NEW PARTITIONS AT 2ND FLOOR" }));
+    expect(JSON.stringify(j)).not.toMatch(/JANE|DOE/i);
+    expect(scrubNames("Repair facade per LL11")).toBe("Repair facade per LL11");
+  });
+  it("skips LA supplementals (revisions to another permit)", () => {
+    expect(jobFromLA(la({ permit_nbr: "24010-10001-05152" }))).toBeNull();
+    expect(jobFromLA(la())).not.toBeNull();
+  });
+  it("keeps SF permits still in intake triage, dated by creation", () => {
+    const j = jobFromSF({ permit_number: "202612089999", permit_type_definition: "additions alterations or repairs", street_number: "84", street_name: "Anderson", street_suffix: "St", zipcode: "94110", neighborhoods_analysis_boundaries: "Bernal Heights", status: "triage", permit_creation_date: "2026-12-08T15:22:18.000", estimated_cost: "262091.0", description: "interior remodel: relocate bathroom, new partitions" });
+    expect(j).toMatchObject({ filed: "2026-12-08", status: "Triage", desc: expect.stringMatching(/^Interior/) });
+  });
+  it("matches 'repair roof' wording", () => {
+    expect(tradesFor("REPAIR ROOF AND ASSOCIATED ALTERATIONS", "Alteration")).toEqual(["roofing"]);
   });
 });
