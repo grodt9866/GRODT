@@ -65,3 +65,21 @@ describe("how to pay", () => {
     expect(await pages(q)).toBe(1);
   });
 });
+
+describe("quote PDF schedule and exclusions", () => {
+  it("prints start, duration, what's not included and the valid-for days on one page", async () => {
+    const q = { ...base, validDays: 14, timeline: { start: "Tue, Jan 5, 2027", duration: "About 3 working days" },
+      exclusions: ["Permits and permit fees", "Repair of hidden damage (rot, mold, termites) found once work starts", "Debris haul-away"],
+      materials: Array.from({ length: 3 }, (_, i) => ({ name: `Item ${i + 1}`, qty: 1, unit: "ea" })),
+      schedule: [{ name: "Deposit due on acceptance", pct: 30, amount: 300 }, { name: "Balance on completion", pct: 70, amount: 700 }] };
+    const text = await (await makeQuotePdf(q)).text();
+    for (const s of ["ESTIMATED START", "Tue, Jan 5, 2027", "About 3 working days", "NOT INCLUDED IN THIS PRICE", "Debris haul-away", "Valid for 14 days"]) expect(text).toContain(s);
+    expect(await pages(q)).toBe(1);
+  });
+  it("leaves both blocks out when nothing is set", async () => {
+    const text = await (await makeQuotePdf(base)).text();
+    expect(text).not.toContain("ESTIMATED START");
+    expect(text).not.toContain("NOT INCLUDED");
+    expect(text).toContain("Valid for 30 days");
+  });
+});

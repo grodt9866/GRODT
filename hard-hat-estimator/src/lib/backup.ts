@@ -52,6 +52,9 @@ function isJob(j: unknown): boolean {
   if (j.changeOrders !== undefined && !(Array.isArray(j.changeOrders) && j.changeOrders.length <= 200 && j.changeOrders.every((c) => isObj(c)
     && isStr(c.id, 100) && isNum(c.number) && isStr(c.title, 300) && isStr(c.description, 20000) && isNum(c.amount) && isStr(c.createdAt, 40)))) return false;
   if (j.bidRequest !== undefined && !isBidRequest(j.bidRequest)) return false;
+  if (!(j.mode === undefined || j.mode === "quick" || j.mode === "full") || !(j.durationUnit === undefined || j.durationUnit === "days" || j.durationUnit === "weeks")) return false;
+  if (!(j.startDate === undefined || (isStr(j.startDate, 10) && /^\d{4}-\d{2}-\d{2}$/.test(j.startDate as string))) || !optStr(j.exclusions, 5000)) return false;
+  if (!(j.duration === undefined || isNum(j.duration)) || !(j.validDays === undefined || isNum(j.validDays))) return false;
   if (j.bidsIn !== undefined && !(Array.isArray(j.bidsIn) && j.bidsIn.length <= 200 && j.bidsIn.every(isReceivedBid))) return false;
   return j.items.every((i) => isObj(i) && isStr(i.id, 100) && isStr(i.calculator, 30) && isStr(i.title, 300) && Array.isArray(i.lines) && Array.isArray(i.stats)
     && i.stats.length <= 50 && i.stats.every((st) => isObj(st) && isStr(st.label, 200) && isStr(st.value, 200))
@@ -62,11 +65,12 @@ function isJob(j: unknown): boolean {
 export const RESTORABLE: Record<string, (v: unknown) => boolean> = {
   jobs: (v) => Array.isArray(v) && v.length <= 2000 && v.every(isJob),
   prices: (v) => isObj(v) && Object.values(v).every((x) => typeof x === "number" && Number.isFinite(x) && x >= 0),
-  business: (v) => isObj(v) && ["name", "phone", "email", "license", "logo", "payInfo"].every((k) => v[k] === undefined || typeof v[k] === "string")
+  business: (v) => isObj(v) && ["name", "phone", "email", "license", "logo", "payInfo", "exclusions"].every((k) => v[k] === undefined || typeof v[k] === "string")
     && (!v.logo || (String(v.logo).length < 700_000 && /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v.logo)))),
   "sample-adjust": (v) => typeof v === "number" && Number.isFinite(v) && v >= 0.1 && v <= 10,
   "pros-where": (v) => typeof v === "string" && v.length < 100,
   "bids-state": (v) => typeof v === "string" && v.length <= 2,
+  "job-mode": (v) => v === "quick" || v === "full",
 };
 
 /** What a backup file holds, checked but not yet written. */

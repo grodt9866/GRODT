@@ -8,6 +8,8 @@ export interface BusinessInfo {
   license: string;
   /** How clients pay (Zelle, check, Venmo…), printed on quotes. Optional. */
   payInfo?: string;
+  /** Standard exclusions every new job starts with (one per line). */
+  exclusions?: string;
   /** Small logo as a data URL (resized on upload). */
   logo: string;
 }
