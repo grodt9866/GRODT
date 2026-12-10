@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths: ["hard-hat-estimator/**", ".github/workflows/deploy-estimator.yml"]
   workflow_dispatch:
-  # Daily rebuild so the NYC open jobs list stays fresh (about 6:17 a.m. New York time).
+  # Daily rebuild so the open jobs lists stay fresh (about 6:17 a.m. New York time).
   schedule:
     - cron: "17 11 * * *"
 
@@ -36,9 +36,9 @@ jobs:
           cache-dependency-path: hard-hat-estimator/package-lock.json
       - run: npm ci
       - run: npm test
-      # Refresh the open jobs list from NYC Open Data. If the city's site is down,
-      # keep the committed copy rather than failing the deploy.
-      - run: node scripts/fetch-nyc-leads.mjs || echo "::warning::NYC open jobs refresh failed; using the committed copy"
+      # Refresh the open jobs lists from each city's open data. A city that is down
+      # keeps its committed copy rather than failing the deploy.
+      - run: node scripts/fetch-leads.mjs || echo "::warning::Open jobs refresh failed; using the committed copies"
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /GRODT

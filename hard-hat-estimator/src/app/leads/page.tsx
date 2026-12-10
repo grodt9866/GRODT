@@ -6,61 +6,68 @@ import { BASE_PATH } from "@/lib/brand";
 import { jobsRepo } from "@/lib/jobs";
 import { usePlan } from "@/lib/pro";
 import { useStored } from "@/lib/storage";
+import { LEAD_CITIES, leadCity } from "@/lib/leadCities";
 import { Button, Footer, Page, Pill, Segmented, SelectField, TabBar, TextField, TopBar, money } from "@/components/ui";
 import { Building, External, Info, Pin, Plus } from "@/components/icons";
 import ProGate from "@/components/ProGate";
 
 type Trade = "roofing" | "facade" | "drywall" | "paint" | "concrete";
 interface OpenJob {
-  id: string; filing: string; addr: string; boro: string; zip: string; area: string; bin: string; cost: number;
+  id: string; addr: string; region: string; zip: string; area: string; cost: number; url?: string;
   type: string; status: string; filed: string; approved: string; desc: string; bldg: string; trades: Trade[]; unsafe?: string;
 }
-interface UnsafeFacade { bin: string; addr: string; boro: string; filed: string; wall: string; planFiled?: boolean }
-interface LeadData { updated: string; source: string; minCost: number; days: number; jobs: OpenJob[]; unsafe: UnsafeFacade[] }
+interface UnsafeFacade { bin: string; addr: string; region: string; url: string; filed: string; wall: string; planFiled?: boolean }
+interface LeadData { updated: string; source: string; minCost: number; days: number; jobs: OpenJob[]; unsafe?: UnsafeFacade[] }
 
 const TRADE_LABEL: Record<Trade, string> = { drywall: "Drywall & interiors", paint: "Paint", concrete: "Concrete", roofing: "Roofing", facade: "Facade & masonry" };
-const BOROS = ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"];
 const PAGE = 25;
 
 const daysAgo = (d: string) => Math.max(0, Math.round((Date.now() - Date.parse(d + "T12:00:00")) / 86400000));
 const ago = (d: string) => { const n = daysAgo(d); return n === 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`; };
 const longDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-/** The city's public building record (owner, filings, violations) by building ID. */
-const cityRecord = (bin: string) => `https://a810-bisweb.nyc.gov/bisweb/PropertyProfileOverviewServlet?bin=${encodeURIComponent(bin)}`;
-const mapLink = (addr: string, boro: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${addr}, ${boro}, NY`)}`;
+const mapLink = (addr: string, place: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${addr}, ${place}`)}`;
 const linkBtn = "inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-2 text-sm font-semibold active:bg-line";
 
 export default function LeadsPage() {
   const router = useRouter();
   const { can } = usePlan();
+  const [cityId, setCityId] = useStored<string>("leads-city", LEAD_CITIES[0].id);
+  const city = leadCity(cityId);
   const [data, setData] = useState<LeadData | null>(null);
   const [failed, setFailed] = useState(false);
-  const [view, setView] = useStored<"plans" | "unsafe">("leads-view", "plans");
+  const [viewPick, setView] = useStored<"plans" | "unsafe">("leads-view", "plans");
+  const view = city.unsafeFacades ? viewPick : "plans";
   const [trade, setTrade] = useStored<Trade | "all">("leads-trade", "all");
-  const [boro, setBoro] = useStored<string>("leads-boro", "all");
+  const [regionPick, setBoro] = useStored<string>("leads-region", "all");
   const [minCost, setMinCost] = useStored<number>("leads-min", 50000);
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(PAGE);
 
   useEffect(() => {
-    fetch(`${BASE_PATH}/data/nyc-leads.json`, { cache: "no-cache" })
+    let live = true;
+    setData(null); setFailed(false);
+    fetch(`${BASE_PATH}/data/leads/${city.id}.json`, { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(setData)
-      .catch(() => setFailed(true));
-  }, []);
-  useEffect(() => setShown(PAGE), [view, trade, boro, minCost, q]);
+      .then((d) => live && setData(d))
+      .catch(() => live && setFailed(true));
+    return () => { live = false; };
+  }, [city.id]);
+  const regions = useMemo(() => [...new Set((data?.jobs ?? []).map((j) => j.region).filter(Boolean))].sort(), [data]);
+  const boro = regions.includes(regionPick) ? regionPick : "all";
+  useEffect(() => setShown(PAGE), [city.id, view, trade, boro, minCost, q]);
 
   const needle = q.trim().toLowerCase();
   const match = (s: string) => !needle || s.toLowerCase().includes(needle);
   const jobs = useMemo(() => (data?.jobs ?? []).filter((j) =>
-    (trade === "all" || j.trades.includes(trade)) && (boro === "all" || j.boro === boro) && j.cost >= minCost
+    (trade === "all" || j.trades.includes(trade)) && (boro === "all" || j.region === boro) && j.cost >= minCost
     && match(`${j.addr} ${j.area} ${j.zip} ${j.desc}`)), [data, trade, boro, minCost, needle]); // eslint-disable-line react-hooks/exhaustive-deps
   const unsafe = useMemo(() => (data?.unsafe ?? []).filter((u) =>
-    (boro === "all" || u.boro === boro) && match(`${u.addr} ${u.wall}`)), [data, boro, needle]); // eslint-disable-line react-hooks/exhaustive-deps
+    (boro === "all" || u.region === boro) && match(`${u.addr} ${u.wall}`)), [data, boro, needle]); // eslint-disable-line react-hooks/exhaustive-deps
   const total = useMemo(() => jobs.reduce((a, j) => a + j.cost, 0), [jobs]);
 
-  const startJob = (addr: string, boroName: string, zip: string, scope: string) => {
-    const job = jobsRepo.create({ name: addr, client: "", address: `${addr}, ${boroName}, NY${zip ? " " + zip : ""}` });
+  const place = `${city.name === "New York City" ? "New York" : city.name}, ${city.state}`;
+  const startJob = (addr: string, zip: string, scope: string) => {
+    const job = jobsRepo.create({ name: addr, client: "", address: `${addr}, ${place}${zip ? " " + zip : ""}` });
     jobsRepo.save({ ...job, scope });
     router.push(`/jobs/view?id=${job.id}`);
   };
@@ -71,27 +78,34 @@ export default function LeadsPage() {
       <TopBar title="Open jobs" />
       <Page>
         <section className="rounded-2xl bg-hat p-5 text-[#111]">
-          <span className="rounded-md bg-[#111] px-2 py-0.5 text-xs font-extrabold text-hat">NEW YORK CITY</span>
+          <span className="rounded-md bg-[#111] px-2 py-0.5 text-xs font-extrabold uppercase text-hat">{city.name}</span>
           <h2 className="display mt-3 text-[32px] leading-none">Jobs that still need a contractor</h2>
-          <p className="mt-2 text-[15px] font-medium">Building plans filed with the city that have no permit yet. The permit names the contractor, so no permit usually means nobody has been hired. Updated every day.</p>
+          <p className="mt-2 text-[15px] font-medium">Permit applications filed with the city that have no permit issued yet. The permit names the contractor, so no permit usually means nobody has been hired. Updated every day.</p>
         </section>
 
         {!can("openJobs") ? <ProGate feature="Open jobs" /> : (
           <>
-            <Segmented label="Show" value={view} onChange={setView}
-              options={[{ value: "plans", label: "Plans filed" }, { value: "unsafe", label: "Unsafe facades" }]} />
+            <SelectField label="City" value={city.id} onChange={setCityId}
+              options={LEAD_CITIES.map((c) => ({ value: c.id, label: `${c.name}, ${c.state}` }))} />
+            <p className="-mt-2 text-xs text-subtle">Only cities that publish permit applications before they&apos;re issued. More as cities open their data.</p>
+            {city.unsafeFacades && (
+              <Segmented label="Show" value={view} onChange={setView}
+                options={[{ value: "plans", label: "Plans filed" }, { value: "unsafe", label: "Unsafe facades" }]} />
+            )}
             <div className="grid grid-cols-2 gap-3">
               {view === "plans" && (
                 <SelectField label="Trade" value={trade} onChange={setTrade}
                   options={[{ value: "all", label: "All trades" }, ...(Object.keys(TRADE_LABEL) as Trade[]).map((t) => ({ value: t, label: TRADE_LABEL[t] }))]} />
               )}
-              <SelectField label="Borough" value={boro} onChange={setBoro}
-                options={[{ value: "all", label: "All boroughs" }, ...BOROS.map((b) => ({ value: b, label: b }))]} />
+              {city.regionLabel && regions.length > 1 && (
+                <SelectField label={city.regionLabel} value={boro} onChange={setBoro}
+                  options={[{ value: "all", label: "All" }, ...regions.map((b) => ({ value: b, label: b }))]} />
+              )}
               {view === "plans" && (
                 <SelectField label="Job size" value={minCost} onChange={setMinCost}
                   options={[25000, 50000, 100000, 250000, 1000000].map((v) => ({ value: v, label: `${money(v).replace(/\.00$/, "")}+` }))} />
               )}
-              <div className={view === "plans" ? "" : "col-span-2"}>
+              <div className={((view === "plans" ? 2 : 0) + (city.regionLabel && regions.length > 1 ? 1 : 0) + 1) % 2 ? "col-span-2" : ""}>
                 <TextField label="Search" value={q} onChange={setQ} placeholder="Street, ZIP or area" />
               </div>
             </div>
@@ -114,7 +128,7 @@ export default function LeadsPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="font-bold">{j.addr}</div>
-                      <div className="mt-0.5 flex items-center gap-1 text-[13px] text-mute"><Pin className="h-3.5 w-3.5 shrink-0" />{[j.area, j.boro].filter(Boolean).join(", ")} {j.zip}</div>
+                      <div className="mt-0.5 flex items-center gap-1 text-[13px] text-mute"><Pin className="h-3.5 w-3.5 shrink-0" />{[...new Set([j.area, j.region])].filter(Boolean).join(", ") || city.name} {j.zip}</div>
                     </div>
                     <div className="text-right">
                       <div className="display tnum text-[22px] leading-none">{money(j.cost).replace(/\.00$/, "")}</div>
@@ -127,38 +141,38 @@ export default function LeadsPage() {
                   </div>
                   <p className="mt-2 text-[13px] leading-relaxed text-mute">{j.desc}</p>
                   <p className="mt-1.5 text-xs text-subtle">
-                    {j.status === "Approved" ? `Approved ${ago(j.approved || j.filed)}` : `${j.status} · filed ${ago(j.filed)}`} · no permit yet · {j.type}{j.bldg && j.bldg !== "Other" ? ` · ${j.bldg}` : ""}
+                    {j.status === "Approved" ? `Approved ${ago(j.approved || j.filed)}` : `${j.status} · filed ${ago(j.filed)}`} · no permit yet · {j.type}{j.bldg ? ` · ${j.bldg}` : ""}
                   </p>
                   <div className="mt-3 flex gap-2">
-                    <button type="button" className={linkBtn} onClick={() => startJob(j.addr, j.boro, j.zip, j.desc)}><Plus className="h-4 w-4" />Start a job</button>
-                    <a className={linkBtn} href={cityRecord(j.bin)} target="_blank" rel="noopener"><Building className="h-4 w-4" />City record</a>
-                    <a className={linkBtn} href={mapLink(j.addr, j.boro)} target="_blank" rel="noopener" aria-label={`Map of ${j.addr}`}><External className="h-4 w-4" />Map</a>
+                    <button type="button" className={linkBtn} onClick={() => startJob(j.addr, j.zip, j.desc)}><Plus className="h-4 w-4" />Start a job</button>
+                    {j.url && <a className={linkBtn} href={j.url} target="_blank" rel="noopener"><Building className="h-4 w-4" />{city.recordLabel}</a>}
+                    <a className={linkBtn} href={mapLink(j.addr, place)} target="_blank" rel="noopener" aria-label={`Map of ${j.addr}`}><External className="h-4 w-4" />Map</a>
                   </div>
                 </li>
               ))}
               {view === "unsafe" && unsafe.slice(0, shown).map((u) => (
                 <li key={u.bin} className="rounded-2xl border border-line bg-surface p-4">
                   <div className="font-bold">{u.addr}</div>
-                  <div className="mt-0.5 flex items-center gap-1 text-[13px] text-mute"><Pin className="h-3.5 w-3.5 shrink-0" />{u.boro}</div>
+                  <div className="mt-0.5 flex items-center gap-1 text-[13px] text-mute"><Pin className="h-3.5 w-3.5 shrink-0" />{u.region}</div>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <Pill tone="hat">Unsafe · filed {longDate(u.filed)}</Pill>
                     {u.wall && <Pill>{u.wall}</Pill>}
                     {u.planFiled ? <Pill>Repair plan filed</Pill> : <Pill tone="good">No repair plan filed yet</Pill>}
                   </div>
                   <div className="mt-3 flex gap-2">
-                    <button type="button" className={linkBtn} onClick={() => startJob(u.addr, u.boro, "", `Facade repairs (unsafe facade report filed ${longDate(u.filed)}).`)}><Plus className="h-4 w-4" />Start a job</button>
-                    <a className={linkBtn} href={cityRecord(u.bin)} target="_blank" rel="noopener"><Building className="h-4 w-4" />City record</a>
-                    <a className={linkBtn} href={mapLink(u.addr, u.boro)} target="_blank" rel="noopener" aria-label={`Map of ${u.addr}`}><External className="h-4 w-4" />Map</a>
+                    <button type="button" className={linkBtn} onClick={() => startJob(`${u.addr}, ${u.region}`, "", `Facade repairs (unsafe facade report filed ${longDate(u.filed)}).`)}><Plus className="h-4 w-4" />Start a job</button>
+                    <a className={linkBtn} href={u.url} target="_blank" rel="noopener"><Building className="h-4 w-4" />{city.recordLabel}</a>
+                    <a className={linkBtn} href={mapLink(`${u.addr}, ${u.region}`, place)} target="_blank" rel="noopener" aria-label={`Map of ${u.addr}`}><External className="h-4 w-4" />Map</a>
                   </div>
                 </li>
               ))}
             </ul>
             {data && list.length > shown && <Button variant="secondary" onClick={() => setShown((n) => n + PAGE)}>Show more ({(list.length - shown).toLocaleString()} left)</Button>}
-            {data && list.length === 0 && <p className="text-center text-sm text-mute">Nothing matches. Try a lower job size or another borough.</p>}
+            {data && list.length === 0 && <p className="text-center text-sm text-mute">Nothing matches. Try a lower job size, another trade or a wider area.</p>}
 
             <p className="flex gap-2.5 text-xs leading-relaxed text-subtle">
               <Info className="mt-px h-4 w-4 shrink-0" />
-              <span>From public records: {data?.source ?? "NYC Open Data, Department of Buildings"}. No permit doesn&apos;t guarantee nobody is hired, and the dollar figure is the design team&apos;s estimate on the plan, not a bid. The city record shows the owner; reach out yourself and respect do-not-contact requests. Jobs you start here are saved only on this device. <Link href="/privacy" className="underline">Privacy</Link></span>
+              <span>From public records: {data?.source ?? `${city.name} open data`}. No permit doesn&apos;t guarantee nobody is hired, and the dollar figure is the design team&apos;s estimate on the plan, not a bid. The city record shows the owner; reach out yourself and respect do-not-contact requests. Jobs you start here are saved only on this device. <Link href="/privacy" className="underline">Privacy</Link></span>
             </p>
           </>
         )}

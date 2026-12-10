@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dedupeJobs, jobFromFiling, linkLeads, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/nyc-leads-core.mjs";
+import { dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
 
 const row = (over: Record<string, string> = {}) => ({
   job_filing_number: "M01234567-I1", house_no: "425", street_name: "WEST END   AVENUE", borough: "Manhattan", postcode: "10024",
@@ -41,11 +41,26 @@ describe("NYC open jobs", () => {
   it("lists buildings whose latest facade report is unsafe and links them to filed plans", () => {
     const f = (bin: string, date: string, status: string) => ({ bin, house_no: "1", street_name: "MAIN ST", borough: "Bronx", filing_date: date, current_status: status, exterior_wall_material_s_: "MASONRY;OTHER" });
     const unsafe = unsafeFacades([f("1", "2026-01-01", "UNSAFE"), f("1", "2026-06-01", "SAFE"), f("2", "2026-09-23", "UNSAFE")]);
-    expect(unsafe).toEqual([{ bin: "2", addr: "1 Main St", boro: "Bronx", filed: "2026-09-23", wall: "Masonry" }]);
-    const job = { ...jobFromFiling(row()), bin: "2" };
+    expect(unsafe).toEqual([{ bin: "2", addr: "1 Main St", region: "Bronx", url: expect.stringContaining("bin=2"), filed: "2026-09-23", wall: "Masonry" }]);
+    const job = jobFromFiling(row({ bin: "2" }));
     const linked = linkLeads([job], unsafe);
     expect(linked.jobs[0].unsafe).toBe("2026-09-23");
+    expect(linked.jobs[0].bin).toBeUndefined();
     expect(linked.unsafe[0].planFiled).toBe(true);
+  });
+
+  it("reads Los Angeles, San Francisco and Seattle applications the same way", () => {
+    const la = jobFromLA({ permit_nbr: "26016-10000-33661", primary_address: "5757 W WILSHIRE BLVD", zip_code: "90036", apc: "Central", cnc: "MID CITY WEST CC", permit_group: "Building", permit_type: "Bldg-Alter/Repair", status_desc: "PC Assigned", submitted_date: "2026-12-04T00:00:00.000", valuation: "75000", work_desc: "INTERIOR TENANT IMPROVEMENT, NEW PARTITIONS" });
+    expect(la).toMatchObject({ addr: "5757 W Wilshire Blvd", region: "Central", area: "Mid City West CC", cost: 75000, trades: ["drywall"], url: expect.stringContaining("id1=26016&id2=10000&id3=33661") });
+    expect(jobFromLA({ permit_nbr: "1-2-3", primary_address: "1 A ST", permit_group: "Building", permit_type: "Bldg-Alter/Repair", status_desc: "Permit Issued", valuation: "90000", work_desc: "REROOF" })).toBeNull();
+    expect(jobFromLA({ permit_nbr: "1-2-3", primary_address: "1 A ST", permit_group: "Building", permit_type: "Nonbldg-New", status_desc: "Submitted", valuation: "90000", work_desc: "NEW RETAINING WALL" })!.trades).toEqual(["concrete"]);
+    const sf = jobFromSF({ permit_number: "202612081632", permit_type_definition: "otc alterations permit", street_number: "238", street_name: "Hanover", street_suffix: "St", zipcode: "94112", neighborhoods_analysis_boundaries: "Excelsior", status: "filed", filed_date: "2026-12-08T00:00:00.000", estimated_cost: "175000.0", revised_cost: "0.0", description: "convert garage. new partitions" });
+    expect(sf).toMatchObject({ addr: "238 Hanover St", cost: 175000, type: "Over-the-counter alterations permit", trades: ["drywall"] });
+    expect(jobFromSF({ permit_number: "1", street_number: "1", street_name: "A", status: "issued", issued_date: "2026-12-01", estimated_cost: "90000", description: "reroof" })).toBeNull();
+    const base = { permitnum: "7159271-CN", originaladdress1: "8710 DAYTON AVE N", originalzip: "98103", estprojectcost: "502287", applieddate: "2026-12-08T00:00:00.000", statuscurrent: "Application Completed", permittypedesc: "New", link: { url: "https://example.test/x" } };
+    expect(jobFromSeattle({ ...base, description: "Construct new one-family dwelling per plan." })!.trades).toHaveLength(5);
+    expect(jobFromSeattle({ ...base, description: "Construct new shed with concrete slab" })!.trades).toEqual(["concrete"]);
+    expect(jobFromSeattle({ ...base, description: "New dwelling", contractorcompanyname: "ACME BUILDERS" })).toBeNull();
   });
 
   it("makes all-caps descriptions readable", () => {
