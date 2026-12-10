@@ -2,6 +2,9 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-09 roof-start (bang) | a water stream drawn along a surface kept its old path when the shingle under it lifted, so it floated in mid-air | fade or reroute any stream the moment the part it rides on moves
+2026-12-09 roof-start (bang) | an in-plane 180° rotation swung the shingle's corners through the bench top | flip flat parts with scaleY (cos) around their centre, or lift them clear by half the diagonal first
+2026-12-09 roof-start (bang) | one cut-away scene with eased camera moves read as a 45 s stretch with no cut | make most framing changes hard cuts and drop in a second scene (house exterior) every 15 s
 2026-12-09 wires (bang) | two GSAP camera tweens overlapped and the earlier one finished last, leaving the camera stuck zoomed for 4 s | trim the previous camera tween whenever a new move or cut starts
 2026-12-09 wires (bang) | relative x:'+=' entrances resolved against stale values, so a drill bit slid in without its drill | use absolute from/to positions with immediateRender:false for every rig entrance
 2026-12-09 wires (bang) | prep.py trimmed every pause to 0.24 s and Edward ran at 3.3 words/s | keep natural sentence pauses (up to 1 s) and a 1 s gap between chapters to land near 2.6 words/s
