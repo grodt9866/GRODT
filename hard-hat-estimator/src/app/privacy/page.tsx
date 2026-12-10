@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import { AMAZON_DISCLOSURE, BRAND } from "@/lib/brand";
+import { ANALYTICS, SIGNUP } from "@/lib/signup";
 import { Card, Footer, Page, TabBar, TopBar } from "@/components/ui";
 
 export const metadata = pageMeta("privacy/", "Privacy | Hard Hat Estimator", "What Hard Hat Estimator stores, what it shares, and how to delete it.");
@@ -14,7 +15,7 @@ export default function PrivacyPage() {
       <Page>
         <Card>
           <H>The short version</H>
-          <P>Hard Hat Estimator is run by Hard Hat Facts ({BRAND.handle}). No accounts, no tracking cookies and no analytics in this app (Amazon may set its own cookies if you open one of our tool links). Your jobs, clients, prices and business details are saved only in this browser on this device, and we don&apos;t collect them. We don&apos;t sell or share personal information.</P>
+          <P>Hard Hat Estimator is run by Hard Hat Facts ({BRAND.handle}). No accounts and no tracking cookies in this app{ANALYTICS.cloudflareToken ? ", and only cookieless page counts" : ", and no analytics"} (Amazon may set its own cookies if you open one of our tool links). Your jobs, clients, prices and business details are saved only in this browser on this device, and we don&apos;t collect them. We don&apos;t sell or share personal information.</P>
         </Card>
         <Card>
           <H>What&apos;s stored on your device</H>
@@ -26,6 +27,8 @@ export default function PrivacyPage() {
           <H>What leaves your device</H>
           <P><b>Only what you send.</b> Quotes, bid requests and share images go wherever you send them (text, email, the share sheet). A bid request includes the project name, area, scope, notes, any quantities you choose, and your business name, phone and email — never your client&apos;s name, street address or your prices. Once you send something, the person who gets it keeps their copy; we can&apos;t recall it.</P>
           <P><b>Local Pros directory.</b> The app downloads the public list of approved pros from a published Google Sheet, so Google sees that request (like any website visit). Nothing about your jobs is sent.</P>
+          {ANALYTICS.cloudflareToken && <P><b>Page counts.</b> We use Cloudflare Web Analytics to count visits to each page, so we know which calculators people use. It sets no cookies, doesn&apos;t follow you to other sites and doesn&apos;t build a profile of you. Cloudflare sees the page address, the site that sent you, your browser type and your IP address (used for a rough country, not stored with the visit). Nothing you type into the app is sent.</P>}
+          {SIGNUP.buttondownUser && <P><b>Email sign-ups.</b> If you join the Pro waitlist{SIGNUP.tagging ? " or sign up for new-lead alerts" : ""}, your email address{SIGNUP.tagging ? " and the city and trades you pick" : ""} go to Buttondown, the service that sends our emails. We use them only to send what you signed up for, never sell them, and every email has an unsubscribe link. To be removed completely, unsubscribe or message us.</P>}
           <P><b>Hosting.</b> The app is served by GitHub Pages. Like any web host, GitHub sees your IP address and browser when you load the app; see GitHub&apos;s privacy statement.</P>
           <P><b>Links out.</b> Amazon, Google Maps, government bid boards and social links open those sites, which have their own privacy policies.</P>
         </Card>

@@ -39,13 +39,31 @@ jobs:
       # Refresh the open jobs lists from each city's open data. A city that is down
       # keeps its committed copy rather than failing the deploy.
       - run: node scripts/fetch-leads.mjs || echo "::warning::Open jobs refresh failed; using the committed copies"
+      # Mark which open jobs are new since the live site, write the new-job feeds, and queue
+      # alert emails (queued only on the daily run, so a code push never sends a second batch).
+      - run: node scripts/lead-alerts.mjs || echo "::warning::New-lead tracking failed; feeds and alerts skipped"
+        env:
+          NEXT_PUBLIC_SITE_URL: https://grodt9866.github.io/GRODT
+          LEAD_ALERTS_SEND: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /GRODT
           NEXT_PUBLIC_SITE_URL: https://grodt9866.github.io/GRODT
+          # Public settings, set under repo Settings → Secrets and variables → Actions → Variables.
+          # Empty = that feature stays off (see hard-hat-estimator/docs/email-and-analytics-setup.md).
+          NEXT_PUBLIC_BUTTONDOWN_USER: ${{ vars.BUTTONDOWN_USER }}
+          NEXT_PUBLIC_BUTTONDOWN_TAGS: ${{ vars.BUTTONDOWN_TAGS }}
+          NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hard-hat-estimator/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lead-alerts
+          path: hard-hat-estimator/.alerts/outbox.json
+          if-no-files-found: ignore
+          retention-days: 7
 
   deploy:
     needs: build
@@ -56,3 +74,29 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Emails today's new open jobs to subscribers, by city and trade, once the site that the
+  # emails link to is live. Off until the BUTTONDOWN_API_KEY secret is added and the
+  # LEAD_ALERTS variable is "on"; until then it only logs what it would send.
+  alerts:
+    needs: deploy
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hard-hat-estimator
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hard-hat-estimator/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: lead-alerts
+          path: hard-hat-estimator/.alerts
+      - run: node scripts/send-lead-alerts.mjs .alerts/outbox.json
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          LEAD_ALERTS: ${{ vars.LEAD_ALERTS }}

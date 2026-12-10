@@ -22,6 +22,7 @@ import { pluralUnit } from "@/lib/units";
 import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
 import ExtraMaterials from "@/components/ExtraMaterials";
+import WaitlistNudge from "@/components/WaitlistNudge";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -444,6 +445,7 @@ function JobDetail({ job }: { job: Job }) {
             <span>Quote sent {new Date(job.priceLock.at).toLocaleDateString()}. Prices are locked for this job, so later price changes won&apos;t move it.</span>
           </div>
         )}
+        {job.priceLock && <WaitlistNudge />}
         <Section id="quote" title="Client quote" summary="PDF" defaultOpen>
           {(
             <div className="flex flex-col gap-3">

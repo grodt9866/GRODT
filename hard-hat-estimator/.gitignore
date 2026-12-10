@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# new-lead alert emails and feeds (made in the deploy workflow)
+/.alerts/
+/public/data/leads/feeds/

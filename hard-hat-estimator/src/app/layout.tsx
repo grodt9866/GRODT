@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ServiceWorker from "@/components/ServiceWorker";
 import { BRAND } from "@/lib/brand";
+import { ANALYTICS } from "@/lib/signup";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Hard Hat Estimator", description: DESC, images: [SITE ? "og.png" : `${BASE}/og.png`] },
   manifest: `${BASE}/manifest.webmanifest`,
   applicationName: "Hard Hat Estimator",
+  // Google Search Console ownership check (HTML-tag method).
+  ...(ANALYTICS.googleVerification ? { verification: { google: ANALYTICS.googleVerification } } : {}),
   appleWebApp: { capable: true, title: "Hard Hat", statusBarStyle: "black-translucent" },
   icons: {
     icon: [
@@ -59,6 +62,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         <div id="app" className="mx-auto flex min-h-dvh max-w-xl flex-col pb-[env(safe-area-inset-bottom)]">{children}</div>
         <ServiceWorker />
+        {/* Cloudflare Web Analytics: cookieless page counts, no personal data. */}
+        {ANALYTICS.cloudflareToken && (
+          <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS.cloudflareToken })} />
+        )}
       </body>
     </html>
   );
