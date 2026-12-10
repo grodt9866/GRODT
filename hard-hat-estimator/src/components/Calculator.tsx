@@ -8,7 +8,8 @@ import { useStored } from "@/lib/storage";
 import { usePrices } from "@/lib/usePrices";
 import { FAQ } from "@/calculators/faq";
 import { SPECS, toInput, ROOFING_TABLE_SOURCE, type Field, type RawInputs } from "@/calculators/specs";
-import type { CalculatorId } from "@/lib/jobs";
+import { jobsRepo, type CalculatorId } from "@/lib/jobs";
+import { leadNotesFor } from "@/lib/leadBid";
 import {
   BottomBar, Button, Card, Disclaimer, ExampleBanner, Footer, IconButton, Label, NumberField, Page, Pill, Segmented,
   SelectField, Toggle, TopBar, money, useToast,
@@ -32,10 +33,15 @@ export default function Calculator({ id }: { id: CalculatorId }) {
   const [raw, setRaw, inputsLoaded] = useStored<RawInputs>(`inputs:${id}`, spec.defaults);
 
   // Links like /drywall/?l=12&w=12&h=8 (from a video's "link in bio") open pre-filled.
+  // "Bid it" on an Open jobs lead adds ?job=<id>: start fresh, and save straight to that job.
+  const [bidJob, setBidJob] = useState<{ id: string; name: string; notes: string[] } | null>(null);
   useEffect(() => {
     if (!inputsLoaded) return;
-    const pre = parsePrefill(spec.fields, new URLSearchParams(window.location.search));
-    if (Object.keys(pre).length) setRaw({ ...spec.defaults, ...pre });
+    const params = new URLSearchParams(window.location.search);
+    const pre = parsePrefill(spec.fields, params);
+    const job = params.get("job") ? jobsRepo.get(params.get("job")!) : undefined;
+    if (Object.keys(pre).length || job) setRaw({ ...spec.defaults, ...pre });
+    if (job) setBidJob({ id: job.id, name: job.name, notes: leadNotesFor(job.id, id) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inputsLoaded]);
   const [ruleOverrides, setRuleOverrides] = useStored<Record<string, string>>(`rules:${id}`, {});
@@ -127,6 +133,17 @@ export default function Calculator({ id }: { id: CalculatorId }) {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-hat/10 text-hat-ink"><Icon className="h-6 w-6" /></div>
           <p className="text-sm text-mute">{spec.blurb}. Results update as you type.</p>
         </div>
+
+        {bidJob && (
+          <section className="rounded-2xl border border-hat/40 bg-hat/10 p-4 text-sm">
+            <div className="font-semibold">Bidding: {bidJob.name}</div>
+            {bidJob.notes.map((n) => <p key={n} className="mt-1.5 leading-relaxed text-mute">{n}</p>)}
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <Link href={`/jobs/view/?id=${bidJob.id}`} className="font-semibold text-hat-ink underline underline-offset-2">Back to the job</Link>
+              <button type="button" className="font-semibold text-mute underline underline-offset-2" onClick={() => setSaveOpen(true)}>Save to a different job</button>
+            </div>
+          </section>
+        )}
 
         <Card>
           <Label>Measurements</Label>
@@ -274,7 +291,12 @@ export default function Calculator({ id }: { id: CalculatorId }) {
       </Page>
 
       <BottomBar label={usingExamples ? "Materials · sample prices" : "Materials total"} value={money(priced.total)}>
-        <Button onClick={() => setSaveOpen(true)}><Plus className="h-5 w-5" />Save to job</Button>
+        {bidJob ? (
+          <Button onClick={() => {
+            if (jobsRepo.addItem(bidJob.id, { calculator: id, title: spec.describe(input), inputs: input, lines: result.lines, stats: result.stats })) showToast(`Saved to ${bidJob.name}`);
+            else { setBidJob(null); setSaveOpen(true); }
+          }}><Plus className="h-5 w-5" />Save to this job</Button>
+        ) : <Button onClick={() => setSaveOpen(true)}><Plus className="h-5 w-5" />Save to job</Button>}
       </BottomBar>
 
       <SaveToJob

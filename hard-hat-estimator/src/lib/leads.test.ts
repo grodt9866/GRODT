@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, scrubNames, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
+import { businessName, dedupeJobs, jobFromAustin, jobFromChicago, jobFromMoco, planFacts, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, scrubNames, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
 
 const row = (over: Record<string, string> = {}) => ({
   job_filing_number: "M01234567-I1", house_no: "425", street_name: "WEST END   AVENUE", borough: "Manhattan", postcode: "10024",
@@ -90,5 +90,61 @@ describe("Extras", () => {
   });
   it("matches 'repair roof' wording", () => {
     expect(tradesFor("REPAIR ROOF AND ASSOCIATED ALTERATIONS", "Alteration")).toEqual(["roofing"]);
+  });
+});
+
+describe("plan sizes from the description", () => {
+  it("reads the work area, skipping existing space and lots", () => {
+    expect(planFacts("Interior tenant improvement, new partitions. (Area of Work: 3,368 SF) .")).toEqual({ sqft: 3368 });
+    expect(planFacts("Renovation of (e) 1,169 sf dwelling. Demolish (e) 290 sf addition. Construct (n) 740 sf addition")).toEqual({ sqft: 740 });
+    expect(planFacts("New 2,000 sq ft house on a 6,000 sf lot")).toEqual({ sqft: 2000 });
+    expect(planFacts("Sidewalk shed (300 psf) along the frontage")).toEqual({});
+  });
+  it("reads roofs, slabs and stories", () => {
+    expect(planFacts("RE-ROOF 2,400 SQ FT OF ROOFING ON 2-STORY HOUSE")).toEqual({ roofSqft: 2400, stories: 2 });
+    expect(planFacts("Remove 25 squares of shingles and reroof")).toEqual({ roofSqft: 2500 });
+    expect(planFacts("new roof deck above addition (220 sf roof deck)")).toEqual({});
+    expect(planFacts('Pour new 20 x 30 concrete driveway, 4" thick concrete slab')).toEqual({ slab: { l: 20, w: 30 }, slabIn: 4 });
+    expect(planFacts("new 500 sf patio slab")).toEqual({ slabSqft: 500 });
+    expect(planFacts("Construct new two-story single family dwelling")).toEqual({ stories: 2 });
+  });
+});
+
+describe("contractor names", () => {
+  it("keeps businesses and drops people", () => {
+    expect(businessName("ZSD CONSTRUCTION LLC")).toBe("Zsd Construction LLC");
+    expect(businessName("DPR Construction  *MAIN**")).toBe("DPR Construction");
+    expect(businessName("DRAPSZO, VICTOR")).toBe("");
+    expect(businessName("LILIANA SADLER")).toBe("");
+    expect(businessName("")).toBe("");
+  });
+});
+
+describe("new cities", () => {
+  it("reads Montgomery County applications still open", () => {
+    const r = { permitno: "1179505", status: "Open", stno: "12404", stname: "FELDON", suffix: "ST", city: "SILVER SPRING", zip: "20906", addeddate: "2026-12-04T11:12:48.000", buildingarea: "960", declaredvaluation: "80000", description: "Customer Wants To Use ePlans  Interior work only,INTERIOR: RENOVATE EXISTING 2 STORY DWELLING. NEW PARTITIONS", applicationtype: "BUILDING RESIDENTIAL PERMIT", worktype: "ALTER", usecode: "SINGLE FAMILY DWELLING" };
+    expect(jobFromMoco(r)).toMatchObject({ id: "1179505", addr: "12404 Feldon St", region: "Silver Spring", cost: 80000, trades: ["drywall"], facts: { sqft: 960, stories: 2 }, desc: expect.stringMatching(/^Interior: renovate/) });
+    expect(jobFromMoco({ ...r, status: "Issued" })).toBeNull();
+    expect(jobFromMoco({ ...r, issueddate: "2026-12-05" })).toBeNull();
+    expect(jobFromMoco({ ...r, worktype: "CONSTRUCT", usecode: "SINGLE FAMILY DWELLING", description: "New single family dwelling" })).toMatchObject({ isNew: true, trades: expect.arrayContaining(["roofing", "drywall"]) });
+  });
+
+  it("reads Chicago permits just issued, naming only a business GC", () => {
+    const r = { permit_: "101088374", permit_type: "PERMIT - RENOVATION/ALTERATION", issue_date: "2026-11-12T00:00:00.000", application_start_date: "2026-09-11T00:00:00.000", reported_cost: "250000", street_number: "5232", street_direction: "S", street_name: "GREENWOOD AVE", ward: "4",
+      work_description: "SELF-CERT 2019 CBRC: 2 STORY ADDITION AND INTERIOR RENOVATION OF SINGLE FAMILY RESIDENCE.", contact_1_type: "SELF CERT ARCHITECT", contact_1_name: "HUCHTING, WILLIAM P", contact_2_type: "CONTRACTOR-GENERAL CONTRACTOR", contact_2_name: "GDFL CONSTRUCTION LLC", contact_3_type: "OWNER OCCUPIED", contact_3_name: "PETER CALLAHAN" };
+    const j = jobFromChicago(r);
+    expect(j).toMatchObject({ id: "101088374", addr: "5232 S Greenwood Ave", region: "Ward 4", cost: 250000, issued: "2026-11-12", gc: "Gdfl Construction LLC", trades: ["drywall"] });
+    expect(JSON.stringify(j)).not.toMatch(/HUCHTING|CALLAHAN/i);
+    expect(jobFromChicago({ ...r, work_description: "DDS 2019 CBC REVISION TO PERMIT #101075524 TO ELIMINATE SHAFTS. RENOVATION" })).toBeNull();
+    expect(jobFromChicago({ ...r, permit_type: "PERMIT - WRECKING/DEMOLITION" })).toBeNull();
+  });
+
+  it("reads Austin permits just issued, sized by square feet", () => {
+    const r = { permittype: "BP", permit_number: "2026-155139 BP", work_class: "Remodel", status_current: "Active", issue_date: "2026-12-08T00:00:00.000", applieddate: "2026-11-30T00:00:00.000",
+      description: "Re-roof existing commercial property", remodel_repair_sqft: "7410", number_of_floors: "1", original_address1: "14001 AVERY RANCH BLVD BLDG 28", original_zip: "78717", council_district: "6",
+      permit_class: "C-1000 Commercial Remodel", permit_class_mapped: "Commercial", contractor_trade: "General Contractor", contractor_company_name: "Priority Roofing of Austin", link: { url: "https://abc.austintexas.gov/x" } };
+    expect(jobFromAustin(r)).toMatchObject({ cost: 0, trades: ["roofing"], gc: "Priority Roofing of Austin", region: "District 6", facts: { sqft: 7410, stories: 1 }, url: "https://abc.austintexas.gov/x" });
+    expect(jobFromAustin({ ...r, work_class: "Demolition" })).toBeNull();
+    expect(jobFromAustin({ ...r, remodel_repair_sqft: "0" })).toBeNull();
   });
 });

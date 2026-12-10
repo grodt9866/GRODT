@@ -6,6 +6,11 @@
 //   Los Angeles: LADBS building permits submitted (gwh9-jnip)
 //   San Francisco: DBI building permits (i98e-djp9)
 //   Seattle: SDCI building permits (76t5-zqzr)
+//   Montgomery County, MD: DPS residential (m88u-pqki) and commercial (i26v-w6bd) permits, status Open
+// Cities that only publish issued permits get a second kind of lead, "just permitted":
+// the general contractor is hired, so subs pitch their trade to the GC.
+//   Chicago: building permits (ydr8-5enu)
+//   Austin: issued construction permits (3syk-w9eu)
 // No person's name is ever copied out: only the building, the work and the dates.
 
 /** Trades the app's calculators cover, matched on the job description. */
@@ -58,10 +63,65 @@ export function shortDescription(s, max = 180) {
   return cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 20)).replace(/[,.;:\s]+$/, "") + "…";
 }
 
-/** Shared shape: one open job, or null when it isn't a lead (no cost, no trade we cover). */
+const WORD_NUM = { one: 1, single: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const num = (s) => parseFloat(String(s).replace(/,/g, ""));
+const AREA = /(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:\+\/-\s*)?(?:sq\.?\s*f(?:ee)?t\.?|square\s*f(?:ee|oo)t|s\.f\.?|sf)(?![a-z])/gi;
+const CONCRETE_WORK = /\b(SLABS?|PATIOS?|DRIVEWAYS?|SIDEWALKS?(?! SHED)|CONCRETE PADS?|PADS?|FOOTINGS?)\b/i;
+
+/**
+ * Sizes a bidder can start from, read out of the plan's description: floor area of the work,
+ * stories, roof area and slab size. Only what the text says; nothing is guessed here.
+ */
+export function planFacts(description) {
+  const d = String(description || "");
+  const facts = {};
+  const sentences = d.split(/(?<=[.;])\s+|\n+/);
+  for (const sentence of sentences) {
+    for (const m of sentence.matchAll(AREA)) {
+      const v = num(m[1]);
+      if (!(v >= 20 && v <= 2000000)) continue;
+      const before = sentence.slice(Math.max(0, m.index - 14), m.index);
+      const after = sentence.slice(m.index + m[0].length, m.index + m[0].length + 24);
+      if (/(\(e\)|exist\w*|ext'?g)\s*$/i.test(before) || /^\s*(of\s+)?(lot|parcel|site|land)\b/i.test(after)) continue;
+      const near = `${before} ${after}`;
+      if (/roof ?(top )?deck/i.test(near)) continue;
+      if (/roof/i.test(near)) { facts.roofSqft ??= Math.round(v); continue; }
+      if (CONCRETE_WORK.test(sentence) && !/\b(ADU|DWELLING|ADDITION|STORY|UNIT|OFFICE|SUITE)\b/i.test(sentence)) facts.slabSqft ??= Math.round(v);
+      else facts.sqft ??= Math.round(v);
+    }
+    const squares = sentence.match(/(\d+(?:\.\d+)?)\s*squares\b/i);
+    if (squares && /roof/i.test(sentence)) facts.roofSqft ??= Math.round(num(squares[1]) * 100);
+    if (CONCRETE_WORK.test(sentence)) {
+      const dims = sentence.match(/(\d+(?:\.\d+)?)\s*(?:'|ft\.?|feet)?(?:\s*-\s*\d+\s*(?:"|in\.?))?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:'|ft\.?|feet)?(?![\d"])/i);
+      if (dims && !facts.slab) {
+        const [l, w] = [num(dims[1]), num(dims[2])];
+        if (l >= 2 && w >= 2 && l <= 2000 && w <= 2000) facts.slab = { l, w };
+      }
+      const thick = sentence.match(/(\d+(?:\.\d+)?)\s*(?:"|in\.?|inch(?:es)?)\s*(?:thick\s*)?(?:reinforced\s*)?(?:concrete\s*)?(?:slab|concrete)/i);
+      if (thick && num(thick[1]) >= 2 && num(thick[1]) <= 24) facts.slabIn ??= num(thick[1]);
+    }
+  }
+  const st = d.match(/\b(\d{1,2}|one|single|two|three|four|five|six|seven|eight|nine|ten)[\s-]*(?:story|stories|storey|sty)\b/i);
+  if (st) {
+    const n = WORD_NUM[st[1].toLowerCase()] ?? Number(st[1]);
+    if (n >= 1 && n <= 80) facts.stories = n;
+  }
+  return facts;
+}
+
+/** A contractor's business name, or "" when it looks like a person (we never copy out people's names). */
+export function businessName(name) {
+  const n = tidy(String(name || "").replace(/\*+\s*MAIN\s*\*+/gi, "").replace(/\*+/g, ""));
+  if (!n || /,\s*[A-Z]+(\s+[A-Z]\.?)?$/i.test(n) && !/\b(INC|LLC|CORP|CO|LTD|LP)\.?$/i.test(n)) return "";
+  if (!/\b(INC|LLC|L\.L\.C|CORP\w*|CO|COMPANY|CONSTRUCT\w*|BUILD\w*|GROUP|SERVICES?|CONTRACT\w*|ROOFING|RENOVATIONS?|REMODEL\w*|DEVELOP\w*|HOMES?|ENTERPRISES?|LTD|LP|PARTNERS|DESIGN\w*|RESTORATION|SOLUTIONS|INDUSTRIES|ASSOCIATES|MANAGEMENT|PROPERTIES|ELECTRIC|MECHANICAL|PLUMBING|SYSTEMS|& SONS)\b/i.test(n)) return "";
+  return /[a-z]/.test(n) ? n : title(n).replace(/\b(Llc|Lp|Ii|Iii|Usa|Hvac)\b/g, (m) => m.toUpperCase());
+}
+
+/** Shared shape: one lead, or null when it isn't one (no size, no trade we cover). */
 function openJob(f) {
   const cost = Math.round(Number(f.cost) || 0);
-  if (cost <= 0 || !f.id || !f.addr) return null;
+  const facts = { ...planFacts(f.desc), ...(Number(f.sqft) > 0 ? { sqft: Math.round(Number(f.sqft)) } : {}), ...(Number(f.stories) > 0 ? { stories: Number(f.stories) } : {}) };
+  if ((cost <= 0 && !(f.noCost && facts.sqft)) || !f.id || !f.addr) return null;
   const trades = tradesFor(f.desc, f.isNew ? "New Building" : f.type);
   if (!trades.length) return null;
   return {
@@ -69,6 +129,10 @@ function openJob(f) {
     type: tidy(f.type), status: tidy(f.status), filed: day(f.filed), approved: day(f.approved),
     desc: shortDescription(sentenceCase(scrubNames(f.desc)).replace(/^[a-z]/, (c) => c.toUpperCase())), bldg: tidy(f.bldg), trades, url: f.url,
     ...(f.bin ? { bin: tidy(f.bin) } : {}),
+    ...(Object.keys(facts).length ? { facts } : {}),
+    ...(f.issued ? { issued: day(f.issued) } : {}),
+    ...(f.gc ? { gc: f.gc } : {}),
+    ...(f.isNew || /^New Building/i.test(String(f.type || "")) ? { isNew: true } : {}),
   };
 }
 const streetAddress = (s) => title(s).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (_, n, x) => n + x.toLowerCase()).replace(/\b([NSEW])\b(?=\s)/g, (m) => m.toUpperCase());
@@ -133,10 +197,11 @@ export function jobFromSeattle(r) {
 }
 
 /** Keep one row per job (the first filing seen), newest first. */
-export function dedupeJobs(jobs) {
+export function dedupeJobs(jobs, by = "filed") {
   const seen = new Map();
   for (const j of jobs) if (j && !seen.has(j.id)) seen.set(j.id, j);
-  return [...seen.values()].sort((a, b) => (b.approved || b.filed).localeCompare(a.approved || a.filed));
+  const when = (j) => (by === "issued" ? j.issued : j.approved || j.filed) || "";
+  return [...seen.values()].sort((a, b) => when(b).localeCompare(when(a)));
 }
 
 /** Facade filings → buildings whose latest report is UNSAFE. */
@@ -169,4 +234,47 @@ export function linkLeads(jobs, unsafe) {
     jobs: jobs.map((j) => (unsafeBins.has(j.bin) ? { ...j, unsafe: unsafeBins.get(j.bin) } : j)).map((j) => { const { bin, ...rest } = j; void bin; return rest; }),
     unsafe: unsafe.map((u) => (facadePlanBins.has(u.bin) ? { ...u, planFiled: true } : u)),
   };
+}
+
+/** Montgomery County, MD: building permit applications still Open (not issued). */
+export function jobFromMoco(r) {
+  if (!r || r.issueddate || r.status !== "Open") return null;
+  if (/demoli|raze/i.test(`${r.worktype} ${r.description}`)) return null;
+  const desc = String(r.description || "").replace(/^(\s*Customer Wants To Use ePlans\s*|\s*Interior work only\s*|,)+/i, "");
+  return openJob({
+    id: r.permitno, addr: tidy(`${tidy(r.stno)} ${title([r.predir, r.stname, r.suffix, r.postdir].filter(Boolean).join(" "))}`),
+    region: title(r.city), area: title(r.city), zip: r.zip, cost: r.declaredvaluation, sqft: r.buildingarea,
+    type: `${title(r.worktype)}${/COMMERCIAL/i.test(r.applicationtype || "") ? " (commercial)" : ""}`, isNew: r.worktype === "CONSTRUCT" && !/ACCESSORY|GARAGE|SHED|DECK|POOL|FENCE/i.test(`${r.usecode} ${desc}`),
+    status: "Open", filed: r.addeddate, approved: "", desc, bldg: title(r.usecode),
+  });
+}
+
+const CHI_GC = /^CONTRACTOR-GENERAL CONTRACTOR$/;
+/** Chicago: building permits issued recently, with the general contractor named. Revisions and wrecking are skipped. */
+export function jobFromChicago(r) {
+  if (!r || !r.issue_date || !/NEW CONSTRUCTION|RENOVATION|EXPRESS PERMIT/i.test(r.permit_type || "")) return null;
+  if (/^\s*(DDS\s+)?(\d{4}\s+CB\w*\s+)?REVISION\b|\bREVISION TO PERMIT\b/i.test(r.work_description || "")) return null;
+  let gc = "";
+  for (let i = 1; i <= 15; i++) if (CHI_GC.test(r[`contact_${i}_type`] || "")) { gc = businessName(r[`contact_${i}_name`]); break; }
+  return openJob({
+    id: r.permit_ || r.id, addr: streetAddress(`${tidy(r.street_number)} ${tidy(r.street_direction)} ${tidy(r.street_name)}`),
+    region: r.ward ? `Ward ${tidy(r.ward)}` : "", area: "", zip: "", cost: r.reported_cost,
+    type: title(String(r.permit_type || "").replace(/^PERMIT\s*[-–]\s*/, "")), isNew: /NEW CONSTRUCTION/i.test(r.permit_type || ""),
+    status: "Permit issued", filed: r.application_start_date, issued: r.issue_date, approved: "", gc,
+    desc: String(r.work_description || "").replace(/^(SELF-CERT\s*)?(DDS\s*)?(\d{4}\s+CB\w*\s*[:.-]?\s*)?/i, ""), bldg: "",
+  });
+}
+
+/** Austin: building permits issued recently. The dataset has no dollar value, so leads are sized by square feet. */
+export const AUSTIN_WORK = ["New", "Addition", "Addition and Remodel", "Remodel", "Repair", "Shell"];
+export function jobFromAustin(r) {
+  if (!r || !r.issue_date || r.permittype !== "BP" || !AUSTIN_WORK.includes(r.work_class) || r.status_current !== "Active") return null;
+  const sqft = (Number(r.remodel_repair_sqft) || 0) + (Number(r.total_new_add_sqft) || 0);
+  return openJob({
+    id: r.permit_number, addr: streetAddress(r.original_address1), region: r.council_district ? `District ${tidy(r.council_district)}` : "", area: "", zip: r.original_zip,
+    cost: 0, noCost: true, sqft, stories: r.number_of_floors,
+    type: `${tidy(r.permit_class_mapped)} ${String(r.work_class || "").toLowerCase()}`, isNew: r.work_class === "New",
+    status: "Permit issued", filed: r.applieddate, issued: r.issue_date, approved: "", gc: r.contractor_trade === "General Contractor" ? businessName(r.contractor_company_name) : "",
+    desc: r.description, bldg: tidy(r.permit_class).replace(/^[RC]-\s*\d+\s*/, ""), url: r.link?.url,
+  });
 }
