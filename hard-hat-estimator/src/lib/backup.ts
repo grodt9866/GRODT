@@ -1,6 +1,8 @@
 "use client";
 /** Export / import everything this app stores, so jobs survive a lost phone or cleared browser. */
 import { readJSON, writeJSON } from "./storage";
+import { isEntry, isWorker } from "./crew/transfer";
+import { isCrewSettings, isPayment } from "./crew/validate";
 
 const KEYS_PREFIX = "hh:";
 
@@ -14,7 +16,7 @@ export function exportBackup(): Blob {
   return new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
 }
 
-const MAX_BYTES = 5_000_000;
+const MAX_BYTES = 20_000_000;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 const isNum = (x: unknown) => typeof x === "number" && Number.isFinite(x);
@@ -67,6 +69,11 @@ export const RESTORABLE: Record<string, (v: unknown) => boolean> = {
   "sample-adjust": (v) => typeof v === "number" && Number.isFinite(v) && v >= 0.1 && v <= 10,
   "pros-where": (v) => typeof v === "string" && v.length < 100,
   "bids-state": (v) => typeof v === "string" && v.length <= 2,
+  // Crew timecards and pay (photos and videos stay on the device; they're too big for a backup file).
+  "crew-workers": (v) => Array.isArray(v) && v.length <= 1000 && v.every(isWorker),
+  "crew-entries": (v) => Array.isArray(v) && v.length <= 50000 && v.every(isEntry),
+  "crew-payments": (v) => Array.isArray(v) && v.length <= 20000 && v.every(isPayment),
+  "crew-settings": isCrewSettings,
 };
 
 /** What a backup file holds, checked but not yet written. */
@@ -96,4 +103,5 @@ export function clearAllData(): void {
   const keys: string[] = [];
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; if (k.startsWith(KEYS_PREFIX)) keys.push(k); }
   keys.forEach((k) => localStorage.removeItem(k));
+  try { indexedDB.deleteDatabase("hh-media"); } catch { /* timecard photos and videos */ }
 }
