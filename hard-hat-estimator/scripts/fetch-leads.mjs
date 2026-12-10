@@ -4,7 +4,7 @@
 // keeps its last good file; the script fails only if every city failed.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { OPEN_STATUSES, SEATTLE_OPEN, dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, unsafeFacades } from "./leads-core.mjs";
+import { OPEN_STATUSES, SEATTLE_OPEN, SF_OPEN, dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, unsafeFacades } from "./leads-core.mjs";
 
 const DAYS = Number(process.env.LEADS_DAYS || 60);
 const MIN_COST = 25000;
@@ -52,9 +52,10 @@ const CITIES = {
   sf: {
     source: "DataSF, Department of Building Inspection (building permits)",
     async load() {
-      const rows = await soql("data.sf.gov", "i98e-djp9", `SELECT permit_number, permit_type_definition, street_number, street_name, street_suffix, zipcode, neighborhoods_analysis_boundaries, status, filed_date, approved_date, issued_date, estimated_cost, revised_cost, description, existing_use, proposed_use
-        WHERE issued_date IS NULL AND status IN ('filed','approved','reinstated') AND estimated_cost::number >= ${MIN_COST} AND filed_date >= '${since(DAYS)}'
-        ORDER BY filed_date DESC LIMIT 50000`);
+      const rows = await soql("data.sf.gov", "i98e-djp9", `SELECT permit_number, permit_type_definition, street_number, street_name, street_suffix, zipcode, neighborhoods_analysis_boundaries, status, filed_date, permit_creation_date, approved_date, issued_date, estimated_cost, revised_cost, description, existing_use, proposed_use
+        WHERE issued_date IS NULL AND status IN (${list(SF_OPEN)}) AND (estimated_cost::number >= ${MIN_COST} OR revised_cost::number >= ${MIN_COST})
+          AND permit_creation_date >= '${since(DAYS)}'
+        ORDER BY permit_creation_date DESC LIMIT 50000`);
       return { rows: rows.length, jobs: dedupeJobs(rows.map(jobFromSF)) };
     },
   },

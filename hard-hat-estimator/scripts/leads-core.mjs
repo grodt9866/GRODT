@@ -10,7 +10,7 @@
 
 /** Trades the app's calculators cover, matched on the job description. */
 export const TRADE_PATTERNS = {
-  roofing: /\b(RE-?ROOF\w*|ROOFING|NEW ROOF|ROOF (REPLACEMENT|REPAIRS?|MEMBRANE|COVERING|DECK)|REPLACE (THE )?ROOF)\b/,
+  roofing: /\b(RE-?ROOF\w*|ROOFING|NEW ROOF|ROOF (REPLACEMENT|REPAIRS?|MEMBRANE|COVERING|DECK)|(REPAIR|REPLACE|REBUILD) (THE |EXISTING |\(E\) )?ROOF)\b/,
   facade: /\b(FA[CÇ]ADES?|PARAPETS?|MASONRY|BRICK\w*|RE-?POINT\w*|LINTELS?|FISP|LL ?11|LOCAL LAW 11|CORNICES?|STUCCO|TERRA ?COTTA)\b/,
   drywall: /\b(PARTITIONS?|GYPSUM|SHEETROCK|DRYWALL|GUT RENOVATION|INTERIOR RENOVATION|RENOVAT\w*|FINISHES)\b/,
   paint: /\b(PAINT\w*)\b/,
@@ -44,6 +44,10 @@ export const sentenceCase = (s) => {
   return t.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g, (m) => m.toUpperCase())
     .replace(/\b(nyc|dob|fisp|ll ?11|hvac|ada|c of o|nb|alt)\b/g, (m) => m.toUpperCase());
 };
+/** Filings sometimes carry a staff note like "ATTN JANE DOE EMAILED 12/03/2026" (LA does): drop it, so no names leave the city's data. */
+export const scrubNames = (s) => String(s || "")
+  .replace(/\bATTN:?\s+[A-Za-z][A-Za-z'.-]*(\s+[A-Za-z][A-Za-z'.-]*)?(\s+EMAILED)?(\s+\d{1,2}\/\d{1,2}\/\d{2,4})?/gi, " ")
+  .replace(/\b(EMAILED|EMAIL(ED)? TO)\s+\d{1,2}\/\d{1,2}\/\d{2,4}/gi, " ");
 const day = (s) => (s ? String(s).slice(0, 10) : "");
 export const address = (houseNo, street) => tidy(`${tidy(houseNo)} ${title(street)}`);
 
@@ -63,7 +67,7 @@ function openJob(f) {
   return {
     id: String(f.id), addr: f.addr, region: tidy(f.region), area: tidy(f.area), zip: tidy(f.zip).slice(0, 5), cost,
     type: tidy(f.type), status: tidy(f.status), filed: day(f.filed), approved: day(f.approved),
-    desc: shortDescription(sentenceCase(f.desc)), bldg: tidy(f.bldg), trades, url: f.url,
+    desc: shortDescription(sentenceCase(scrubNames(f.desc)).replace(/^[a-z]/, (c) => c.toUpperCase())), bldg: tidy(f.bldg), trades, url: f.url,
     ...(f.bin ? { bin: tidy(f.bin) } : {}),
   };
 }
@@ -89,6 +93,8 @@ export const LA_CLOSED = ["Permit Issued", "Permit Finaled", "Issued", "Cancelle
 export function jobFromLA(r) {
   if (!r || r.issue_date || LA_CLOSED.includes(r.status_desc) || r.permit_group !== "Building") return null;
   if (/demolition/i.test(r.permit_type || "")) return null;
+  // "24010-10001-05152" is a supplemental (revision) to permit 24010-10000-05152, not a new job.
+  if (/^\d{5}-\d{4}[1-9]-\d+$/.test(String(r.permit_nbr || ""))) return null;
   const parts = String(r.permit_nbr || "").split("-");
   return openJob({
     id: r.permit_nbr, addr: streetAddress(r.primary_address), region: r.apc, area: title(r.cnc || r.cpa).replace(/\b(Cc|Nc)\b/g, (m) => m.toUpperCase()), zip: r.zip_code,
@@ -98,16 +104,17 @@ export function jobFromLA(r) {
   });
 }
 
-/** San Francisco: permits filed or approved, not yet issued. */
+/** San Francisco: permits filed, in intake triage or approved, not yet issued. Triage rows have no filed_date yet. */
+export const SF_OPEN = ["filed", "triage", "approved", "reinstated"];
 export function jobFromSF(r) {
-  if (!r || r.issued_date || !["filed", "approved", "reinstated"].includes(r.status)) return null;
+  if (!r || r.issued_date || !SF_OPEN.includes(r.status)) return null;
   if (/demolition/i.test(r.permit_type_definition || "")) return null;
   const cost = Number(r.revised_cost) > 0 ? r.revised_cost : r.estimated_cost;
   return openJob({
     id: r.permit_number, addr: tidy(`${tidy(r.street_number)} ${title(r.street_name)} ${title(r.street_suffix)}`),
     region: title(r.neighborhoods_analysis_boundaries), area: title(r.neighborhoods_analysis_boundaries), zip: r.zipcode,
     cost, type: sentenceCase(String(r.permit_type_definition || "").toUpperCase()).replace(/^Otc /, "Over-the-counter "), isNew: /new construction/i.test(r.permit_type_definition || ""),
-    status: title(r.status), filed: r.filed_date, approved: r.approved_date, desc: r.description, bldg: title(r.proposed_use || r.existing_use),
+    status: title(r.status), filed: r.filed_date || r.permit_creation_date, approved: r.approved_date, desc: r.description, bldg: title(r.proposed_use || r.existing_use),
     url: `https://dbiweb02.sfgov.org/dbipts/default.aspx?page=PermitDetails&PermitNumber=${encodeURIComponent(r.permit_number || "")}`,
   });
 }
