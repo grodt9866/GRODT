@@ -85,7 +85,8 @@ export function planFacts(description) {
       const before = sentence.slice(Math.max(0, m.index - 14), m.index);
       const after = sentence.slice(m.index + m[0].length, m.index + m[0].length + 24);
       if (/(\(e\)|exist\w*|ext'?g)\s*$/i.test(before) || /^\s*(of\s+)?(lot|parcel|site|land)\b/i.test(after)) continue;
-      const near = `${before} ${after}`;
+      // Only the same clause counts: "1,600 sf, new roof" is floor area, "2,400 sf of roofing" is roof.
+      const near = `${before.split(/[,;(]/).pop()} ${after.split(/[,;)]/)[0]}`;
       if (/roof ?(top )?deck/i.test(near)) continue;
       if (/roof/i.test(near)) { facts.roofSqft ??= Math.round(v); continue; }
       if (CONCRETE_WORK.test(sentence) && !/\b(ADU|DWELLING|ADDITION|STORY|UNIT|OFFICE|SUITE)\b/i.test(sentence)) facts.slabSqft ??= Math.round(v);

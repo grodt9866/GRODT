@@ -213,7 +213,7 @@ export default function LeadsPage() {
             {view !== "mine" && data && (
               <p className="text-sm text-mute" aria-live="polite">
                 {view === "plans"
-                  ? <><b className="text-fg">{jobs.length.toLocaleString()} {issued ? "permits" : "jobs"}</b>{total > 0 && <> worth <b className="text-fg">{dollars(total)}</b>{issued ? "" : " on their plans"}</>}, {issued ? "issued" : "filed"} in the last {data.days} days.</>
+                  ? <><b className="text-fg">{jobs.length.toLocaleString()} {issued ? (jobs.length === 1 ? "permit" : "permits") : jobs.length === 1 ? "job" : "jobs"}</b>{total > 0 && <> worth <b className="text-fg">{dollars(total)}</b>{issued ? "" : " on their plans"}</>}, {issued ? "issued" : "filed"} in the last {data.days} days.</>
                   : <><b className="text-fg">{unsafe.length.toLocaleString()} buildings</b> whose latest facade inspection says unsafe. The owner must repair the facade.</>}
                 {" "}Updated {longDate(data.updated.slice(0, 10))}.
                 {view === "plans" && (firstVisit ? " New leads get a NEW badge from your next visit." : baseline ? ` ${newCount.toLocaleString()} new since your last visit.` : "")}

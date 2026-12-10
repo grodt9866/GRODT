@@ -107,6 +107,7 @@ describe("plan sizes from the description", () => {
   it("reads roofs, slabs and stories", () => {
     expect(planFacts("RE-ROOF 2,400 SQ FT OF ROOFING ON 2-STORY HOUSE")).toEqual({ roofSqft: 2400, stories: 2 });
     expect(planFacts("Scope: roof replacement. Area: 2500 sq. Ft. Roof covering: asphalt shingles.")).toEqual({ roofSqft: 2500 });
+    expect(planFacts("2 story addition and interior renovation, 1,600 SF, new roof and painting")).toEqual({ sqft: 1600, stories: 2 });
     expect(planFacts("Remove 25 squares of shingles and reroof")).toEqual({ roofSqft: 2500 });
     expect(planFacts("new roof deck above addition (220 sf roof deck)")).toEqual({});
     expect(planFacts('Pour new 20 x 30 concrete driveway, 4" thick concrete slab')).toEqual({ slab: { l: 20, w: 30 }, slabIn: 4 });
