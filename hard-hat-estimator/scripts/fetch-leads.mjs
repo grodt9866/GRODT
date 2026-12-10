@@ -4,10 +4,12 @@
 // keeps its last good file; the script fails only if every city failed.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { OPEN_STATUSES, SEATTLE_OPEN, dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, unsafeFacades } from "./leads-core.mjs";
+import { AUSTIN_WORK, OPEN_STATUSES, SEATTLE_OPEN, SF_OPEN, dedupeJobs, jobFromAustin, jobFromChicago, jobFromFiling, jobFromLA, jobFromMoco, jobFromSF, jobFromSeattle, linkLeads, unsafeFacades } from "./leads-core.mjs";
 
 const DAYS = Number(process.env.LEADS_DAYS || 60);
 const MIN_COST = 25000;
+/** Cities that only publish issued permits: how far back "just permitted" goes. */
+const ISSUED_DAYS = Number(process.env.LEADS_ISSUED_DAYS || 30);
 const DIR = path.resolve("public/data/leads");
 const since = (days) => new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
 const list = (xs) => xs.map((s) => `'${s}'`).join(",");
@@ -52,9 +54,10 @@ const CITIES = {
   sf: {
     source: "DataSF, Department of Building Inspection (building permits)",
     async load() {
-      const rows = await soql("data.sf.gov", "i98e-djp9", `SELECT permit_number, permit_type_definition, street_number, street_name, street_suffix, zipcode, neighborhoods_analysis_boundaries, status, filed_date, approved_date, issued_date, estimated_cost, revised_cost, description, existing_use, proposed_use
-        WHERE issued_date IS NULL AND status IN ('filed','approved','reinstated') AND estimated_cost::number >= ${MIN_COST} AND filed_date >= '${since(DAYS)}'
-        ORDER BY filed_date DESC LIMIT 50000`);
+      const rows = await soql("data.sf.gov", "i98e-djp9", `SELECT permit_number, permit_type_definition, street_number, street_name, street_suffix, zipcode, neighborhoods_analysis_boundaries, status, filed_date, permit_creation_date, approved_date, issued_date, estimated_cost, revised_cost, description, existing_use, proposed_use
+        WHERE issued_date IS NULL AND status IN (${list(SF_OPEN)}) AND (estimated_cost::number >= ${MIN_COST} OR revised_cost::number >= ${MIN_COST})
+          AND permit_creation_date >= '${since(DAYS)}'
+        ORDER BY permit_creation_date DESC LIMIT 50000`);
       return { rows: rows.length, jobs: dedupeJobs(rows.map(jobFromSF)) };
     },
   },
@@ -67,6 +70,42 @@ const CITIES = {
       return { rows: rows.length, jobs: dedupeJobs(rows.map(jobFromSeattle)) };
     },
   },
+  moco: {
+    source: "dataMontgomery, Department of Permitting Services (residential and commercial building permits)",
+    async load() {
+      const q = `SELECT permitno, status, stno, predir, stname, suffix, postdir, city, zip, addeddate, issueddate, buildingarea, declaredvaluation, description, applicationtype, worktype, usecode
+        WHERE status = 'Open' AND issueddate IS NULL AND declaredvaluation >= ${MIN_COST} AND addeddate >= '${since(DAYS)}' ORDER BY addeddate DESC LIMIT 50000`;
+      const rows = [...await soql("data.montgomerycountymd.gov", "m88u-pqki", q), ...await soql("data.montgomerycountymd.gov", "i26v-w6bd", q)];
+      return { rows: rows.length, jobs: dedupeJobs(rows.map(jobFromMoco)) };
+    },
+  },
+  chicago: {
+    kind: "issued",
+    days: ISSUED_DAYS,
+    source: "Chicago Data Portal, Department of Buildings (building permits)",
+    async load() {
+      const rows = await soql("data.cityofchicago.org", "ydr8-5enu", `SELECT *
+        WHERE issue_date >= '${since(ISSUED_DAYS)}' AND reported_cost >= ${MIN_COST}
+          AND permit_type IN ('PERMIT - NEW CONSTRUCTION', 'PERMIT - RENOVATION/ALTERATION', 'PERMIT – EXPRESS PERMIT PROGRAM')
+        ORDER BY issue_date DESC LIMIT 50000`);
+      return { rows: rows.length, jobs: dedupeJobs(rows.map(jobFromChicago), "issued") };
+    },
+  },
+  austin: {
+    kind: "issued",
+    days: ISSUED_DAYS,
+    source: "City of Austin Open Data, Development Services (issued construction permits)",
+    async load() {
+      const rows = await soql("datahub.austintexas.gov", "3syk-w9eu", `SELECT permittype, permit_number, permit_class_mapped, permit_class, work_class, description, issue_date, applieddate, status_current,
+          remodel_repair_sqft, total_new_add_sqft, number_of_floors, original_address1, original_zip, council_district, link, contractor_trade, contractor_company_name
+        WHERE permittype = 'BP' AND status_current = 'Active' AND issue_date >= '${since(ISSUED_DAYS)}' AND work_class IN (${list(AUSTIN_WORK)})
+        ORDER BY issue_date DESC LIMIT 50000`);
+      // One row per contractor on the permit: keep the general contractor's row first.
+      rows.sort((a, b) => (b.contractor_trade === "General Contractor") - (a.contractor_trade === "General Contractor"));
+      const jobs = dedupeJobs(rows.map(jobFromAustin), "issued").filter((j) => (j.facts?.sqft ?? 0) >= 200);
+      return { rows: rows.length, jobs };
+    },
+  },
 };
 
 mkdirSync(DIR, { recursive: true });
@@ -76,9 +115,9 @@ let ok = 0;
 for (const [id, city] of Object.entries(CITIES)) {
   try {
     const { rows, jobs, unsafe } = await city.load();
-    const data = { updated: new Date().toISOString(), source: city.source, minCost: MIN_COST, days: DAYS, jobs, ...(unsafe ? { unsafe } : {}) };
+    const data = { updated: new Date().toISOString(), kind: city.kind ?? "filed", source: city.source, minCost: MIN_COST, days: city.days ?? DAYS, jobs, ...(unsafe ? { unsafe } : {}) };
     writeFileSync(path.join(DIR, `${id}.json`), JSON.stringify(data));
-    index[id] = { updated: data.updated, jobs: jobs.length, value: jobs.reduce((a, j) => a + j.cost, 0) };
+    index[id] = { updated: data.updated, jobs: jobs.length, value: jobs.reduce((a, j) => a + (j.cost || 0), 0) };
     console.log(`leads ${id}: ${jobs.length} open jobs from ${rows} rows${unsafe ? `, ${unsafe.length} unsafe facades` : ""}`);
     ok++;
   } catch (e) {
