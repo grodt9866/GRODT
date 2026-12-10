@@ -27,6 +27,8 @@ for (const f of files.sort()) {
   if (rel.startsWith("/screenshots/") || rel === "/og.png") continue;
   // Per-state bid pages are for search engines and links out; the main Bids page covers them offline.
   if (/^\/bids\/[^/]+\//.test(rel)) continue;
+  // Daily data (open jobs) is fetched fresh, never precached.
+  if (rel.startsWith("/data/")) continue;
   hash.update(rel).update(readFileSync(f));
   if (rel.endsWith("/index.html")) rel = rel.slice(0, -"index.html".length);
   urls.push(BASE + rel);
@@ -80,6 +82,16 @@ self.addEventListener("fetch", (e) => {
       Promise.race([network.catch(() => cachedPage(req)), timeout.then((r) => r || network)])
         .then((r) => r || network)
         .catch(() => cachedPage(req))
+    );
+    return;
+  }
+  // Daily data: network first, falling back to the last copy when offline.
+  if (url.pathname.startsWith("${BASE}/data/")) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || Response.error()))
     );
     return;
   }

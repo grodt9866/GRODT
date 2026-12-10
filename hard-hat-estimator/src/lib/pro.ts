@@ -14,9 +14,9 @@ export type Plan = "free" | "pro";
  * up to FREE_JOB_LIMIT contractor jobs, quote PDFs (with the "Made with" footer) and
  * every export. Pro covers running the business and getting paid.
  */
-export type Feature = "unlimitedJobs" | "brandedQuotes" | "changeOrders" | "paymentSchedule" | "laborSubs" | "priceImport";
+export type Feature = "unlimitedJobs" | "brandedQuotes" | "changeOrders" | "paymentSchedule" | "laborSubs" | "priceImport" | "openJobs";
 
-const PRO_FEATURES: Feature[] = ["unlimitedJobs", "brandedQuotes", "changeOrders", "paymentSchedule", "laborSubs", "priceImport"];
+const PRO_FEATURES: Feature[] = ["unlimitedJobs", "brandedQuotes", "changeOrders", "paymentSchedule", "laborSubs", "priceImport", "openJobs"];
 
 /** Contractor (non-DIY) jobs a free plan can keep at once. */
 export const FREE_JOB_LIMIT = 3;

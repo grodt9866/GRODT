@@ -106,7 +106,7 @@ export function BrandFooter() {
         <a className={link} href={BRAND.socials.youtube} target="_blank" rel="noopener">YouTube</a>
       </div>
       <p className="mt-4 text-xs text-subtle">
-        Made by Hard Hat Facts · <Link href="/bids/" className="underline underline-offset-2">Public bids by state</Link> · <Link href="/privacy" className="underline underline-offset-2">Privacy</Link>
+        Made by Hard Hat Facts · <Link href="/bids/" className="underline underline-offset-2">Public bids by state</Link> · <Link href="/leads/" className="underline underline-offset-2">Open jobs in NYC</Link> · <Link href="/privacy" className="underline underline-offset-2">Privacy</Link>
       </p>
     </footer>
   );
