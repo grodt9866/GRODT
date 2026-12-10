@@ -16,6 +16,10 @@ describe("NYC open jobs", () => {
     expect(tradesFor("ERECT A NEW 6 STORY RESIDENTIAL BUILDING", "New Building")).toHaveLength(5);
     expect(tradesFor("PROPOSED BUILDING PAVEMENT PLAN IN CONJUNCTION WITH JOB X1", "New Building")).toEqual([]);
     expect(tradesFor("INSTALL NEW BOILER", "Alteration")).toEqual([]);
+    // What the building is made of isn't masonry work.
+    expect(tradesFor("RENOVATION OF A THREE DWELLING UNIT MASONRY BUILDING", "Alteration")).toEqual(["drywall"]);
+    expect(tradesFor("RENOVATE EXISTING 2 STORY BRICK & FRAME SINGLE FAMILY DWELLING", "Alteration")).toEqual(["drywall"]);
+    expect(tradesFor("TUCKPOINT AND REPAIR BRICK PARAPET", "Alteration")).toEqual(["facade"]);
   });
 
   it("keeps a filed plan with no permit, without any names", () => {
@@ -102,6 +106,7 @@ describe("plan sizes from the description", () => {
   });
   it("reads roofs, slabs and stories", () => {
     expect(planFacts("RE-ROOF 2,400 SQ FT OF ROOFING ON 2-STORY HOUSE")).toEqual({ roofSqft: 2400, stories: 2 });
+    expect(planFacts("Scope: roof replacement. Area: 2500 sq. Ft. Roof covering: asphalt shingles.")).toEqual({ roofSqft: 2500 });
     expect(planFacts("Remove 25 squares of shingles and reroof")).toEqual({ roofSqft: 2500 });
     expect(planFacts("new roof deck above addition (220 sf roof deck)")).toEqual({});
     expect(planFacts('Pour new 20 x 30 concrete driveway, 4" thick concrete slab')).toEqual({ slab: { l: 20, w: 30 }, slabIn: 4 });

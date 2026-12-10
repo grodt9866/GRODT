@@ -28,12 +28,14 @@ export const OPEN_STATUSES = ["Approved", "Plan Examiner Review", "Objections", 
 
 /** Mentions of other filings ("in conjunction with the interior renovation under job X") aren't this job's work. */
 const stripCrossRefs = (d) => d.replace(/\b(IN CONJUNCTION WITH|IN CONNECTION WITH|FILED UNDER|COVERED UNDER|AS PART OF)\b[^.;]*/g, " ");
+/** "Renovate a brick building" says what the building is made of, not that there's masonry work. */
+const stripBuildingMaterial = (d) => d.replace(/\b(BRICK|MASONRY|FRAME|STUCCO)(\s*(AND|&|\/)\s*(BRICK|MASONRY|FRAME|STUCCO))?\s+(SINGLE|ONE|TWO|THREE|MULTI|\d)?[\w-]*\s*(FAMILY\s+)?(BUILDING|DWELLING|RESIDENCE|HOUSE|HOME|STRUCTURE|GARAGE|BLDG|COACH HOUSE)S?\b/g, " ");
 
 const WHOLE_BUILDING = /\b(ERECT\w*|CONSTRUCT\w*|NEW)\b.*\b(BUILDINGS?|DWELLINGS?|RESIDENCES?|HOUSES?|HOMES?|STOR(Y|IES)|UNITS?|APARTMENTS?|TOWNHOUSES?|SFD|ADU)\b|\b\d+[- ]STOR(Y|IES)\b/;
 const SMALL_STRUCTURE = /\b(SHEDS?|FENCES?|SIGNS?|CARPORTS?|PERGOLAS?|GAZEBOS?|TRELLIS\w*|POOLS?|SPAS?)\b/;
 
 export function tradesFor(description, jobType) {
-  const d = stripCrossRefs(String(description || "").toUpperCase());
+  const d = stripBuildingMaterial(stripCrossRefs(String(description || "").toUpperCase()));
   // A whole new building needs every trade; its side filings (pavement plans, plumbing) don't.
   if (/^New Building/i.test(String(jobType || "")) && WHOLE_BUILDING.test(d) && !SMALL_STRUCTURE.test(d)) return [...TRADES];
   return TRADES.filter((t) => TRADE_PATTERNS[t].test(d));
@@ -75,7 +77,7 @@ const CONCRETE_WORK = /\b(SLABS?|PATIOS?|DRIVEWAYS?|SIDEWALKS?(?! SHED)|CONCRETE
 export function planFacts(description) {
   const d = String(description || "");
   const facts = {};
-  const sentences = d.split(/(?<=[.;])\s+|\n+/);
+  const sentences = d.split(/(?<!\b(?:sq|ft|approx|no|e|n)\.)(?<=[.;])\s+|\n+/i);
   for (const sentence of sentences) {
     for (const m of sentence.matchAll(AREA)) {
       const v = num(m[1]);
@@ -261,7 +263,7 @@ export function jobFromChicago(r) {
     region: r.ward ? `Ward ${tidy(r.ward)}` : "", area: "", zip: "", cost: r.reported_cost,
     type: title(String(r.permit_type || "").replace(/^PERMIT\s*[-–]\s*/, "")), isNew: /NEW CONSTRUCTION/i.test(r.permit_type || ""),
     status: "Permit issued", filed: r.application_start_date, issued: r.issue_date, approved: "", gc,
-    desc: String(r.work_description || "").replace(/^(SELF-CERT\s*)?(DDS\s*)?(\d{4}\s+CB\w*\s*[:.-]?\s*)?/i, ""), bldg: "",
+    desc: String(r.work_description || "").replace(/^\s*([A-Z-]{2,10}\s+)?\d{4}\s+CB\w*\s*[:.\-–]?\s*/i, "").replace(/^\s*(SELF-CERT|DDS|SPR)\s*[:.\-–]?\s*/i, ""), bldg: "",
   });
 }
 
