@@ -90,7 +90,7 @@ export default function Home() {
         <Link href="/leads" className="flex items-center gap-3 rounded-2xl border-2 border-hat bg-surface p-4 active:bg-surface-2">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat text-black"><Building className="h-6 w-6" /></div>
           <div className="flex-1">
-            <div className="display text-[22px] leading-none">Open jobs · NYC</div>
+            <div className="display text-[22px] leading-none">Open jobs · NYC, LA, SF, Seattle</div>
             <div className="mt-1 text-xs text-mute">Plans filed with the city, no contractor yet. New every day.</div>
           </div>
           <ChevronRight className="h-5 w-5 text-subtle" />

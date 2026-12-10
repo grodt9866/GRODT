@@ -6,9 +6,9 @@
 
 /** Trades the app's calculators cover, matched on the job description. */
 export const TRADE_PATTERNS = {
-  roofing: /\b(RE-?ROOF\w*|ROOFING|NEW ROOF|ROOF (REPLACEMENT|REPAIRS?|MEMBRANE|COVERING|DECK)|REPLACE (THE )?ROOF)\b/,
+  roofing: /\b(RE-?ROOF\w*|ROOFING|NEW ROOF|ROOF (REPLACEMENT|REPAIRS?|MEMBRANE|COVERING|DECK)|(REPAIR|REPLACE|REBUILD) (THE |EXISTING |\(E\) )?ROOF)\b/,
   facade: /\b(FA[CÇ]ADES?|PARAPETS?|MASONRY|BRICK\w*|RE-?POINT\w*|LINTELS?|FISP|LL ?11|LOCAL LAW 11|CORNICES?|STUCCO|TERRA ?COTTA)\b/,
-  drywall: /\b(PARTITIONS?|GYPSUM|SHEETROCK|DRYWALL|GUT RENOVATION|INTERIOR RENOVATION|RENOVAT\w*|FINISHES)\b/,
+  drywall: /\b(PARTITIONS?|GYPSUM|SHEETROCK|DRYWALL|GUT RENOVATION|INTERIOR RENOVATION|RENOVAT\w*|REMODEL\w*|FINISHES)\b/,
   paint: /\b(PAINT\w*)\b/,
   concrete: /\b(CONCRETE|SIDEWALKS?|SLABS?|FOUNDATIONS?|CURBS?|DRIVEWAYS?|RETAINING WALLS?|UNDERPINNING)\b/,
 };
@@ -20,10 +20,14 @@ export const OPEN_STATUSES = ["Approved", "Plan Examiner Review", "Objections", 
 /** Mentions of other filings ("in conjunction with the interior renovation under job X") aren't this job's work. */
 const stripCrossRefs = (d) => d.replace(/\b(IN CONJUNCTION WITH|IN CONNECTION WITH|FILED UNDER|COVERED UNDER|AS PART OF)\b[^.;]*/g, " ");
 
-export function tradesFor(description, jobType) {
+/** Words that mean a whole building (or a whole added unit) goes up, not a side filing. */
+const WHOLE_BUILD = /\b(ERECT\w*|CONSTRUCT\w*|NEW (\d+[- ]STOR(Y|IES)|BUILDING)|\d+[- ]STOR(Y|IES)|DWELLINGS?|ADU|SFD|SFR|ADDITION)\b/;
+
+/** `isNew`: the filing is for a new building (or an addition), per the city's own job type. */
+export function tradesFor(description, jobType, isNew = /^New Building/i.test(String(jobType || ""))) {
   const d = stripCrossRefs(String(description || "").toUpperCase());
   // A whole new building needs every trade; its side filings (pavement plans, plumbing) don't.
-  if (/^New Building/i.test(String(jobType || "")) && /\b(ERECT\w*|CONSTRUCT\w*|NEW (\d+[- ]STOR(Y|IES)|BUILDING)|\d+[- ]STOR(Y|IES))\b/.test(d)) return [...TRADES];
+  if (isNew && WHOLE_BUILD.test(d)) return [...TRADES];
   return TRADES.filter((t) => TRADE_PATTERNS[t].test(d));
 }
 
@@ -37,8 +41,13 @@ export const sentenceCase = (s) => {
   return t.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g, (m) => m.toUpperCase())
     .replace(/\b(nyc|dob|fisp|ll ?11|hvac|ada|c of o|nb|alt)\b/g, (m) => m.toUpperCase());
 };
+/** Filings sometimes carry a staff note like "ATTN JANE DOE EMAILED 12/03/2026": drop it, no names leave the city's data. */
+export const scrubNames = (s) => String(s || "")
+  .replace(/\bATTN:?\s+[A-Za-z][A-Za-z'.-]*(\s+[A-Za-z][A-Za-z'.-]*)?(\s+EMAILED)?(\s+\d{1,2}\/\d{1,2}\/\d{2,4})?/gi, " ")
+  .replace(/\b(EMAILED|EMAIL(ED)? TO)\s+\d{1,2}\/\d{1,2}\/\d{2,4}/gi, " ");
 const day = (s) => (s ? String(s).slice(0, 10) : "");
 export const address = (houseNo, street) => tidy(`${tidy(houseNo)} ${title(street)}`);
+export { tidy, title, day };
 
 export function shortDescription(s, max = 180) {
   const t = tidy(s);
@@ -63,12 +72,13 @@ export function jobFromFiling(r) {
     zip: tidy(r.postcode),
     area: tidy(r.nta),
     bin: tidy(r.bin),
+    link: r.bin ? `https://a810-bisweb.nyc.gov/bisweb/PropertyProfileOverviewServlet?bin=${encodeURIComponent(tidy(r.bin))}` : "",
     cost,
     type: tidy(r.job_type),
     status: tidy(r.filing_status),
     filed: day(r.filing_date),
     approved: day(r.approved_date),
-    desc: shortDescription(sentenceCase(r.job_description)),
+    desc: shortDescription(sentenceCase(scrubNames(r.job_description))),
     bldg: tidy(r.building_type),
     trades,
   };
