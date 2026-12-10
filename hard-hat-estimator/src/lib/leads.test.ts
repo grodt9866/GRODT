@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dedupeJobs, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
+import { companyName, dedupeJobs, genericJob, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
 
 const row = (over: Record<string, string> = {}) => ({
   job_filing_number: "M01234567-I1", house_no: "425", street_name: "WEST END   AVENUE", borough: "Manhattan", postcode: "10024",
@@ -70,5 +70,29 @@ describe("NYC open jobs", () => {
 
   it("shortens long descriptions on a word", () => {
     expect(shortDescription("word ".repeat(80), 40)).toMatch(/^(word ){6,}word…$/);
+  });
+});
+
+describe("Other cities and counties", () => {
+  const base = { id: "B1", addr: "123 MAIN ST", zip: "60601", region: "Loop", filed: "2026-11-20T00:00:00", cost: 80000, desc: "Kitchen remodel . Kitchen remodel . ", url: "https://example.gov/p/B1" };
+
+  it("keeps only company names, never a person's", () => {
+    expect(companyName("ACME ROOFING LLC")).toBe("Acme Roofing LLC");
+    expect(companyName("John Smith")).toBe("");
+    expect(companyName("")).toBe("");
+  });
+
+  it("splits filed plans from issued permits and drops closed ones", () => {
+    const open = genericJob({ ...base, status: "IN REVIEW" });
+    expect(open?.kind).toBe("open");
+    expect(open?.contractor).toBeUndefined();
+    expect(open?.addr).toBe("123 Main St");
+    expect(open?.desc).toBe("Kitchen remodel");
+    const issued = genericJob({ ...base, status: "Issued", issued: "2026-11-25T00:00:00", contractor: "JANE DOE" });
+    expect(issued?.kind).toBe("permitted");
+    expect(issued?.contractor).toBeUndefined();
+    expect(genericJob({ ...base, status: "Issued", issued: "2026-11-25", contractor: "BIG BUILDERS INC" })?.contractor).toBe("Big Builders INC");
+    expect(genericJob({ ...base, status: "Finaled" })).toBeNull();
+    expect(genericJob({ ...base, status: "Withdrawn" })).toBeNull();
   });
 });

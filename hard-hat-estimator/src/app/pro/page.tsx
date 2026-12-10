@@ -6,7 +6,7 @@ import { Button, Card, Footer, Label, Page, TabBar, TopBar } from "@/components/
 import { Check } from "@/components/icons";
 
 const FREE = ["All calculators with shopping lists you can copy", "Your own material prices and a regional adjust", "Do-it-yourself jobs with your materials cost", `Up to ${FREE_JOB_LIMIT} contractor jobs at a time`, "PDF quotes (with a small Hard Hat Estimator footer)", "Every download: quotes, materials and price lists", "Public bid boards for every state and the Local Pros directory"];
-const PRO_FEATURES = ["Open jobs: plans filed with no contractor yet in NYC, LA, SF and Seattle, new every day", "Unlimited jobs, and copy a job to start the next one", "Quotes with your logo and no footer", "Change orders and payment schedules", "Crew labor and subs at cost in the bid", "Import your price list from a spreadsheet", "Coming with accounts: cloud backup, follow-up reminders, client e-sign and online payment"];
+const PRO_FEATURES = ["Open jobs: new permits in 18 US cities and counties, with or without a contractor yet, new every day", "Unlimited jobs, and copy a job to start the next one", "Quotes with your logo and no footer", "Change orders and payment schedules", "Crew labor and subs at cost in the bid", "Import your price list from a spreadsheet", "Coming with accounts: cloud backup, follow-up reminders, client e-sign and online payment"];
 
 export default function ProPage() {
   const launch = PRO.freeDuringLaunch;

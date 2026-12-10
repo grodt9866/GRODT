@@ -11,10 +11,10 @@
 /** Trades the app's calculators cover, matched on the job description. */
 export const TRADE_PATTERNS = {
   roofing: /\b(RE-?ROOF\w*|ROOFING|NEW ROOF|ROOF (REPLACEMENT|REPAIRS?|MEMBRANE|COVERING|DECK)|REPLACE (THE )?ROOF)\b/,
-  facade: /\b(FA[CÇ]ADES?|PARAPETS?|MASONRY|BRICK\w*|RE-?POINT\w*|LINTELS?|FISP|LL ?11|LOCAL LAW 11|CORNICES?|STUCCO|TERRA ?COTTA)\b/,
-  drywall: /\b(PARTITIONS?|GYPSUM|SHEETROCK|DRYWALL|GUT RENOVATION|INTERIOR RENOVATION|RENOVAT\w*|FINISHES)\b/,
+  facade: /\b(FA[CÇ]ADES?|PARAPETS?|MASONRY|BRICK\w*|RE-?POINT\w*|LINTELS?|FISP|LL ?11|LOCAL LAW 11|CORNICES?|STUCCO|TERRA ?COTTA|SIDING)\b/,
+  drywall: /\b(PARTITIONS?|GYPSUM|SHEETROCK|DRYWALL|GUT RENOVATION|INTERIOR RENOVATION|RENOVAT\w*|FINISHES|REMODEL\w*|KITCHENS?|BATHROOMS?|TENANT IMPROVEMENTS?|BUILD-?OUTS?|FINISH-?OUTS?|ADDITIONS?|BASEMENT FINISH\w*)\b/,
   paint: /\b(PAINT\w*)\b/,
-  concrete: /\b(CONCRETE|SIDEWALKS?|SLABS?|FOUNDATIONS?|CURBS?|DRIVEWAYS?|RETAINING WALLS?|UNDERPINNING)\b/,
+  concrete: /\b(CONCRETE|SIDEWALKS?|SLABS?|FOUNDATIONS?|CURBS?|DRIVEWAYS?|RETAINING WALLS?|UNDERPINNING|PATIOS?|FLATWORK|STEM WALLS?)\b/,
 };
 export const TRADES = Object.keys(TRADE_PATTERNS);
 
@@ -162,4 +162,31 @@ export function linkLeads(jobs, unsafe) {
     jobs: jobs.map((j) => (unsafeBins.has(j.bin) ? { ...j, unsafe: unsafeBins.get(j.bin) } : j)).map((j) => { const { bin, ...rest } = j; void bin; return rest; }),
     unsafe: unsafe.map((u) => (facadePlanBins.has(u.bin) ? { ...u, planFiled: true } : u)),
   };
+}
+
+/** Statuses that mean the job is over or dead, not a lead. */
+export const CLOSED_STATUS = /(final|complete|closed|withdr|cancel|void|expire|abandon|abort|denied|revoked|suspend|c of [co]|certificate|inactive)/i;
+const BUSINESS = /\b(L\.?L\.?C|INC|CORP\w*|CO|COMPANY|LTD|L\.?L?\.?P|PLLC|CONSTRUCTION|BUILDERS?|BUILDING|ROOFING|CONTRACT\w*|SERVICES?|GROUP|HOMES?|RENOVATIONS?|REMODEL\w*|DEVELOPMENT|ENTERPRISES?|SOLAR|ELECTRIC\w*|PLUMBING|MECHANICAL|HVAC|PAINTING|CONCRETE|MASONRY|DESIGN|PROPERTIES|SYSTEMS|ENERGY|EXTERIORS?|INTERIORS?|INDUSTRIES|SOLUTIONS|ASSOCIATES)\b/i;
+/** Only a company name is shown for a contractor; a bare person's name is dropped. */
+export function companyName(s) {
+  const t = tidy(String(s || "").replace(/^"|"$/g, ""));
+  if (!t || !BUSINESS.test(t)) return "";
+  return t === t.toUpperCase() ? title(t).replace(/\b(Llc|Inc|Hvac|Lp|Llp|Pllc)\b/g, (m) => m.toUpperCase()) : t;
+}
+
+/**
+ * Any city's permit row, already mapped to common fields (see leads-cities.mjs) →
+ * an "open" job (filed, not issued: no contractor yet) or a "permitted" one
+ * (issued: contractor hired, useful to subs and suppliers), or null.
+ */
+export function genericJob(f) {
+  if (!f || CLOSED_STATUS.test(f.status || "")) return null;
+  const permitted = Boolean(f.issued) || /^(issued|active)$/i.test(tidy(f.status));
+  // Feeds glue type and description fields together: drop repeats and stray separators.
+  const parts = [...new Set(String(f.desc || "").split(/\s+\.\s+|\s*\.\s*$/).map(tidy).filter(Boolean))];
+  const status = tidy(f.status) === tidy(f.status).toUpperCase() ? title(f.status) : tidy(f.status);
+  const j = openJob({ ...f, desc: parts.join(". "), status, addr: f.addr === String(f.addr).toUpperCase() ? title(f.addr) : f.addr });
+  if (!j) return null;
+  const contractor = permitted ? companyName(f.contractor) : "";
+  return { ...j, kind: permitted ? "permitted" : "open", ...(permitted ? { issued: day(f.issued || f.filed) } : {}), ...(contractor ? { contractor } : {}) };
 }

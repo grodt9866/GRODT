@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         </Card>
         <Card>
           <H>Listed pros</H>
-          <P><b>Open jobs.</b> The open jobs lists are built every day from public building-permit records that New York City, Los Angeles, San Francisco and Seattle publish on their open data sites. It shows the building, the work and the dates on the filing, never anyone&apos;s name. Loading it sends a normal page request to this site and nothing else.</P>
+          <P><b>Open jobs.</b> The open jobs lists are built every day from public building-permit records that US cities and counties publish on their open data sites. It shows the building, the work and the dates on the filing, never anyone&apos;s name. Loading it sends a normal page request to this site and nothing else.</P>
           <P>If you apply to the Local Pros directory, your application goes through a Google Form and approved listings are published from a Google Sheet. The business name, trades, city, phone, email, website and license number you submit are published publicly once approved. To change or remove a listing, message {BRAND.handle} on Instagram; we aim to take listings down within 7 days. Only list a business you own or are allowed to list.</P>
         </Card>
         <Card>

@@ -91,7 +91,7 @@ export default function Home() {
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat text-black"><Building className="h-6 w-6" /></div>
           <div className="flex-1">
             <div className="display text-[22px] leading-none">Open jobs</div>
-            <div className="mt-1 text-xs text-mute">Plans filed with the city, no contractor yet. NYC, LA, SF &amp; Seattle, new every day.</div>
+            <div className="mt-1 text-xs text-mute">New building permits in 18 cities and counties, from NYC to LA. New every day.</div>
           </div>
           <ChevronRight className="h-5 w-5 text-subtle" />
         </Link>
