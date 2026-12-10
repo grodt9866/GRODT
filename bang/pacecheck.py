@@ -30,5 +30,14 @@ for a, b, name in bounds:
     d = sum(1 for t in drops if a <= t < b)
     if j > 4: print(f"WARN  chapter '{name}': {j} big jolts (save them for the key moments)")
     if d > (2 if short else 1): print(f"FAIL  chapter '{name}': {d} music drops (max {2 if short else 1})"); bad += 1
+# re-engagement (MrBeast manual): a big jolt in the first 30 s, and within +-30 s of every 3-minute mark
+jolt_t = [t for t, typ in cues if typ in JOLTS] + drops
+if not any(t <= 30 for t in jolt_t): print("WARN  no big jolt/surprise in the first 30 s"); 
+if not short:
+    m = 180
+    while m < D - 60:
+        if not any(abs(t - m) <= 30 for t in jolt_t):
+            print(f"FAIL  no re-engagement beat near {m//60}:00 (add a surprise + stamp/slam/musicDrop within 30 s)"); bad += 1
+        m += 180
 print(f"{len(cues)} visual cues over {D:.1f}s = one every {D/max(1,len(cues)):.1f}s; {len(drops)} music drops; {'FAIL' if bad else 'OK'}")
 sys.exit(1 if bad else 0)
