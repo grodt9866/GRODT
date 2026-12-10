@@ -10,6 +10,7 @@ import { LEAD_CITIES, leadCity } from "@/lib/leadCities";
 import { Button, Footer, Page, Pill, Segmented, SelectField, TabBar, TextField, TopBar, money } from "@/components/ui";
 import { Building, External, Info, Pin, Plus } from "@/components/icons";
 import ProGate from "@/components/ProGate";
+import LeadAlerts from "@/components/LeadAlerts";
 
 type Trade = "roofing" | "facade" | "drywall" | "paint" | "concrete";
 interface OpenJob {
@@ -169,6 +170,8 @@ export default function LeadsPage() {
             </ul>
             {data && list.length > shown && <Button variant="secondary" onClick={() => setShown((n) => n + PAGE)}>Show more ({(list.length - shown).toLocaleString()} left)</Button>}
             {data && list.length === 0 && <p className="text-center text-sm text-mute">Nothing matches. Try a lower job size, another trade or a wider area.</p>}
+
+            {view === "plans" && <LeadAlerts city={city} trade={trade} />}
 
             <p className="flex gap-2.5 text-xs leading-relaxed text-subtle">
               <Info className="mt-px h-4 w-4 shrink-0" />

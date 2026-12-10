@@ -4,6 +4,8 @@ import { BRAND, PRO } from "@/lib/brand";
 import { FREE_JOB_LIMIT } from "@/lib/pro";
 import { Button, Card, Footer, Label, Page, TabBar, TopBar } from "@/components/ui";
 import { Check } from "@/components/icons";
+import EmailSignup from "@/components/EmailSignup";
+import { SIGNUP, WAITLIST_TAG } from "@/lib/signup";
 
 const FREE = ["All calculators with shopping lists you can copy", "Your own material prices and a regional adjust", "Do-it-yourself jobs with your materials cost", `Up to ${FREE_JOB_LIMIT} contractor jobs at a time`, "PDF quotes (with a small Hard Hat Estimator footer)", "Every download: quotes, materials and price lists", "Public bid boards for every state and the Local Pros directory"];
 const PRO_FEATURES = ["Open jobs: plans filed with no contractor yet in NYC, LA, SF and Seattle, new every day", "Unlimited jobs, and copy a job to start the next one", "Quotes with your logo and no footer", "Change orders and payment schedules", "Crew labor and subs at cost in the bid", "Import your price list from a spreadsheet", "Coming with accounts: cloud backup, follow-up reminders, client e-sign and online payment"];
@@ -42,12 +44,25 @@ export default function ProPage() {
           <div className="mt-5">
             {PRO.checkoutUrl ? (
               <a href={PRO.checkoutUrl} target="_blank" rel="noopener"><Button className="w-full">Upgrade to Pro</Button></a>
+            ) : SIGNUP.buttondownUser ? (
+              <a href="#waitlist"><Button className="w-full">Lock ${PRO.founderMonthly}/mo with your email</Button></a>
             ) : (
               <a href={BRAND.socials.instagramDm} target="_blank" rel="noopener"><Button className="w-full">DM us to lock ${PRO.founderMonthly}/mo</Button></a>
             )}
           </div>
-          {!PRO.checkoutUrl && <p className="mt-2 text-center text-xs text-white/70">Opens an Instagram DM to {BRAND.handle}. Send “PRO” and we&apos;ll hold this price for you. No payment now, and we&apos;ll message you before paid plans start. Cancel any time once they do.</p>}
+          {!PRO.checkoutUrl && (SIGNUP.buttondownUser
+            ? <p className="mt-2 text-center text-xs text-white/70">No payment now. Rather message us? <a href={BRAND.socials.instagramDm} target="_blank" rel="noopener" className="font-semibold text-hat underline underline-offset-2">DM “PRO” to {BRAND.handle}</a> and we&apos;ll hold the same price.</p>
+            : <p className="mt-2 text-center text-xs text-white/70">Opens an Instagram DM to {BRAND.handle}. Send “PRO” and we&apos;ll hold this price for you. No payment now, and we&apos;ll message you before paid plans start. Cancel any time once they do.</p>)}
         </section>
+
+        {!PRO.checkoutUrl && SIGNUP.buttondownUser && (
+          <Card id="waitlist">
+            <Label>Pro waitlist</Label>
+            <p className="mb-3 text-[15px] text-mute">Join with your email to keep ${PRO.founderMonthly}/mo or ${PRO.founderYearly}/year for life. We&apos;ll email you before paid plans start, and nothing is charged until you choose to upgrade.</p>
+            <EmailSignup kind="waitlist" tags={[WAITLIST_TAG]} cta="Join the Pro waitlist"
+              note={<>You&apos;ll get one email to confirm, then only Pro news. Unsubscribe from any email. Your address goes to Buttondown, our email service. <Link href="/privacy" className="underline">Privacy</Link></>} />
+          </Card>
+        )}
 
         <Card>
           <Label>Free forever</Label>
