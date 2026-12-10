@@ -20,6 +20,12 @@ export interface QuoteData {
   schedule?: { name: string; pct: number; amount: number }[];
   /** Optional materials vs labor split shown above the total. */
   split?: { materials: number; rest: number };
+  /** Estimated start and duration (see quoteTimeline). */
+  timeline?: { start: string; duration: string } | null;
+  /** What the price doesn't cover, printed as "Not included". */
+  exclusions?: string[];
+  /** Days the quote stays valid (default 30). */
+  validDays?: number;
 }
 
 export function quoteNumber(job: Job) {
@@ -97,7 +103,8 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   // Title + meta
   grey(15); font("bold", 28); doc.text("Quote", M, y);
   const date = new Date();
-  const valid = new Date(date.getTime() + 30 * 864e5);
+  const days = q.validDays && q.validDays > 0 ? Math.round(q.validDays) : 30;
+  const valid = new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
   const meta: [string, string][] = [["Quote #", quoteNumber(q.job)], ["Date", date.toLocaleDateString("en-US")], ["Valid until", valid.toLocaleDateString("en-US")]];
   meta.forEach(([k, v], i) => {
     font("normal", 9); grey(120); doc.text(k, R - 90, y - 22 + i * 13, { align: "right" });
@@ -116,6 +123,13 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
   const projLines: string[] = doc.splitTextToSize(q.job.name, CW / 2);
   projLines.forEach((t, i) => doc.text(t, col2, y + 15 + i * 13));
   y += 22 + Math.max(forLines.length, projLines.length) * 13 + 8;
+
+  // When
+  if (q.timeline) {
+    font("bold", 8); grey(130); doc.text("ESTIMATED START", M, y); doc.text("ESTIMATED DURATION", col2, y);
+    font("normal", 10.5); grey(20); doc.text(q.timeline.start, M, y + 15); doc.text(q.timeline.duration, col2, y + 15);
+    y += 38;
+  }
 
   // Scope
   font("bold", 8); grey(130); doc.text("SCOPE OF WORK", M, y); y += 14;
@@ -143,16 +157,35 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
     y += 18;
   }
 
+  // Exclusions: what the price doesn't cover
+  const excl = (q.exclusions ?? []).filter((e) => e.trim());
+  if (excl.length) {
+    need(40);
+    font("bold", 8); grey(130); doc.text("NOT INCLUDED IN THIS PRICE", M, y); y += 14;
+    font("normal", 10); grey(30);
+    excl.forEach((e) => {
+      (doc.splitTextToSize(e, CW - 14) as string[]).forEach((t, i) => { need(14); if (i === 0) doc.text("•", M + 2, y); doc.text(t, M + 14, y); y += 13.5; });
+    });
+    y += 12;
+  }
+
   // Total block, terms and signature stay together.
   const onePage = doc.getNumberOfPages() === 1;
   const pay = q.schedule ?? (q.depositPct > 0 ? [
     { name: `Deposit due on acceptance`, pct: q.depositPct, amount: q.deposit },
     { name: "Balance due on completion", pct: 100 - q.depositPct, amount: q.balance },
   ] : []);
+  font("normal", 8.5);
+  const terms: string[] = doc.splitTextToSize(
+    `This quote covers the scope above${excl.length ? " and excludes the items listed as not included" : ""}. Changes to the scope, hidden conditions or code-required work may change the price and will be agreed in writing before work proceeds.${q.timeline ? " Start date and duration are estimates and depend on acceptance, weather and material availability." : ""} Valid for ${days} day${days === 1 ? "" : "s"} from the date above.`,
+    CW,
+  );
+  // Terms past three lines push the total block up by the same amount.
+  const termsExtra = Math.max(0, terms.length - 3) * 11;
   // Longer payment schedules start the total block higher so a short quote stays on one page.
-  if (onePage) y = Math.max(y, (q.split ? 470 : 500) - Math.max(0, pay.length - 2) * 14 - (q.business.payInfo?.trim() ? 60 : 0));
+  if (onePage) y = Math.max(y, (q.split ? 470 : 500) - Math.max(0, pay.length - 2) * 14 - (q.business.payInfo?.trim() ? 60 : 0) - termsExtra);
   const payH = q.business.payInfo?.trim() ? 24 + Math.min(4, (doc.splitTextToSize(q.business.payInfo.trim(), CW) as string[]).length) * 12 : 0;
-  need((q.split ? 26 : 0) + 168 + (pay.length ? 18 + pay.length * 14 : 0) + payH);
+  need((q.split ? 26 : 0) + 168 + termsExtra + (pay.length ? 18 + pay.length * 14 : 0) + payH);
   if (q.split) {
     font("normal", 9.5); grey(40);
     doc.text("Materials (incl. tax)", M + 2, y); doc.text(money(q.split.materials), R - 2, y, { align: "right" });
@@ -173,10 +206,6 @@ export async function makeQuotePdf(q: QuoteData): Promise<Blob> {
 
   // Terms
   font("normal", 8.5); grey(110);
-  const terms = doc.splitTextToSize(
-    "This quote covers the scope above. Changes to the scope, hidden conditions or code-required work may change the price and will be agreed in writing before work proceeds. Valid for 30 days from the date above.",
-    CW,
-  );
   doc.text(terms, M, y); y += terms.length * 11 + 30;
 
   // Acceptance

@@ -28,6 +28,16 @@ describe("backup restore checks", () => {
     expect(RESTORABLE.jobs([{ ...job, bidsIn: [{ id: "b1", amount: 1, notes: { x: 1 } }] }])).toBe(false);
     expect(RESTORABLE.jobs([{ ...job, bidRequest: { trade: 5 } }])).toBe(false);
   });
+  it("checks quick-quote, schedule and exclusion fields", () => {
+    const terms = { mode: "quick", startDate: "2027-01-05", duration: 3, durationUnit: "days", exclusions: "Permits", validDays: 14, bid: { ...job.bid, fixedPrice: 1500 } };
+    expect(RESTORABLE.jobs([{ ...job, ...terms }])).toBe(true);
+    expect(RESTORABLE.jobs([{ ...job, mode: "fast" }])).toBe(false);
+    expect(RESTORABLE.jobs([{ ...job, startDate: "next week" }])).toBe(false);
+    expect(RESTORABLE.jobs([{ ...job, duration: "3" }])).toBe(false);
+    expect(RESTORABLE.jobs([{ ...job, exclusions: ["Permits"] }])).toBe(false);
+    expect(RESTORABLE.business({ name: "A", exclusions: "Permits" })).toBe(true);
+    expect(RESTORABLE["job-mode"]("full")).toBe(true);
+  });
   it("caps the logo size", () => {
     expect(RESTORABLE.business({ name: "A", logo: "data:image/png;base64,AAAA" })).toBe(true);
     expect(RESTORABLE.business({ logo: "data:image/png;base64," + "A".repeat(800_000) })).toBe(false);

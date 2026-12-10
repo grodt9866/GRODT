@@ -32,6 +32,8 @@ export type BidSettings = Omit<BidInput, "materialsSubtotal" | "subs"> & {
   /** Show a materials / labor split on the client quote. */
   showBreakdown?: boolean;
   laborUnit?: string;
+  /** A price the contractor typed in. When set (even 0), it is the bid total instead of the calculated price. */
+  fixedPrice?: number;
 };
 
 /** A material the calculators don't cover (vanity, insulation, permit set…), priced by hand. */
@@ -67,7 +69,24 @@ export interface Job {
   changeOrders?: ChangeOrder[];
   /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
   priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean; /** Bid price on the last quote sent. */ total?: number };
+  /** "quick": one simple screen (client, job, price, when, send). "full" or unset: the tabbed bid builder. */
+  mode?: JobMode;
+  /** Estimated start date, YYYY-MM-DD. */
+  startDate?: string;
+  /** How long the work takes, in durationUnit (working days by default). */
+  duration?: number;
+  durationUnit?: DurationUnit;
+  /** What the price does NOT cover, one item per line. Printed on the quote as "Not included". */
+  exclusions?: string;
+  /** Days the quote stays valid. Default 30. */
+  validDays?: number;
 }
+
+export type JobMode = "quick" | "full";
+export type DurationUnit = "days" | "weeks";
+export const DEFAULT_VALID_DAYS = 30;
+/** The mode new jobs open in: quick for someone new, then whatever they last picked. */
+export const JOB_MODE_KEY = "job-mode";
 
 /** A progress payment: % of the bid due at a named stage (e.g. "Drywall hung"). */
 export interface PaymentStep { id: string; name: string; pct: number }
@@ -112,8 +131,9 @@ export const jobsRepo = {
   /** A fresh draft copy: same items, bid and scope; no sent-quote lock, change orders or received bids. */
   duplicate(job: Job): Job {
     const now = new Date().toISOString();
-    const { priceLock: _l, changeOrders: _c, bidsIn: _b, ...rest } = job;
-    void _l; void _c; void _b;
+    // The start date belongs to the old job; duration and exclusions carry over.
+    const { priceLock: _l, changeOrders: _c, bidsIn: _b, startDate: _s, ...rest } = job;
+    void _l; void _c; void _b; void _s;
     return jobsRepo.save({
       ...rest, id: newId(), name: `${job.name} (copy)`.slice(0, 300), status: "draft", createdAt: now, updatedAt: now,
       items: job.items.map((i) => ({ ...i, id: newId() })), extras: job.extras?.map((e) => ({ ...e, id: newId() })),
@@ -126,7 +146,12 @@ export const jobsRepo = {
     const now = new Date().toISOString();
     // Jobs are the one thing worth keeping: ask the browser not to clear this site's storage when space runs low.
     if (typeof navigator !== "undefined") navigator.storage?.persist?.().catch(() => undefined);
-    return jobsRepo.save({ id: newId(), ...fields, scope: "", status: "draft", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID } }, true);
+    const mode = readJSON<JobMode>(JOB_MODE_KEY, "quick") === "full" ? "full" : "quick";
+    const exclusions = readJSON<{ exclusions?: string }>("business", {}).exclusions?.trim();
+    return jobsRepo.save({
+      id: newId(), ...fields, scope: "", status: "draft", createdAt: now, updatedAt: now, items: [], bid: { ...DEFAULT_BID }, mode,
+      ...(exclusions ? { exclusions } : {}),
+    }, true);
   },
   /** Returns false if the job no longer exists (e.g. deleted in another tab). */
   addItem(jobId: string, item: Omit<JobItem, "id" | "addedAt">): boolean {
