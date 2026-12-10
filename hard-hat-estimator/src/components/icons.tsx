@@ -51,3 +51,6 @@ export const HatMark = (p: P) => (
 );
 
 export const CALC_ICONS = { drywall: Drywall, paint: Paint, concrete: Concrete, framing: Framing, roofing: Roofing };
+export const Blueprint = (p: P) => <svg {...s(p)}><path d="M4 4h13l3 3v13H4z" /><path d="M8 8h5v4H8zM13 10h3M8 16h8M11 12v4" /></svg>;
+export const Ruler = (p: P) => <svg {...s(p)}><path d="m3 17 14-14 4 4L7 21z" /><path d="m7 13 2 2M10 10l2 2M13 7l2 2" /></svg>;
+export const Upload = (p: P) => <svg {...s(p)}><path d="M12 15V3M8 7l4-4 4 4" /><path d="M5 19h14" /></svg>;

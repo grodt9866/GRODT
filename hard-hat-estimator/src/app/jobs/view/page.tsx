@@ -22,6 +22,7 @@ import { pluralUnit } from "@/lib/units";
 import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
 import ExtraMaterials from "@/components/ExtraMaterials";
+import JobPlansLink from "@/components/JobPlansLink";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -190,6 +191,7 @@ function JobDetail({ job }: { job: Job }) {
             <Segmented label="Status" value={job.status ?? "draft"} options={JOB_STATUSES} onChange={(v: JobStatus) => update({ status: v })} />
           </div>
         </Section>
+        <JobPlansLink jobId={job.id} />
 
         <div role="tablist" aria-label="Job sections" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-4 grid grid-cols-4 gap-1 border-b border-line bg-ink/95 px-4 py-2 backdrop-blur-md">
           {TABS.map(([id, label], i) => (
