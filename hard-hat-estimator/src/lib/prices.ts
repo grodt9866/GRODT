@@ -22,6 +22,7 @@ export const PRICE_ITEMS: PriceItem[] = [
   { key: "drywall_mud_bucket", group: "Drywall", name: "Joint compound", unit: "bucket", example: 22 },
   { key: "drywall_tape_roll", group: "Drywall", name: "Joint tape", unit: "roll", example: 6 },
   { key: "drywall_screws_lb", group: "Drywall", name: "Drywall screws", unit: "lb", example: 9 },
+  { key: "drywall_skim_pail", group: "Drywall", name: "Level 5 skim coat (primer-surfacer), 5 gal", unit: "pail", example: 75 },
   { key: "drywall_corner_bead", group: "Drywall", name: "Corner bead (8 ft)", unit: "stick", example: 4 },
   { key: "paint_wall_gal", group: "Paint", name: "Wall paint", unit: "gallon", example: 38 },
   { key: "paint_ceiling_gal", group: "Paint", name: "Ceiling paint", unit: "gallon", example: 32 },
@@ -46,6 +47,13 @@ export const PRICE_ITEMS: PriceItem[] = [
   { key: "roof_tearoff_square", group: "Roofing", name: "Tear-off and disposal, per square per layer", unit: "square", example: 60 },
   { key: "roof_decking_sheet", group: "Roofing", name: "Roof decking sheet 4×8 (7/16 OSB)", unit: "sheet", example: 18 },
   { key: "roof_step_flashing", group: "Roofing", name: "Step flashing piece", unit: "piece", example: 0.6 },
+  { key: "tile_sqft", group: "Tile & flooring", name: "Tile", unit: "sq ft", example: 3.5 },
+  { key: "tile_thinset_bag", group: "Tile & flooring", name: "Thinset mortar, 50 lb", unit: "bag", example: 22 },
+  { key: "tile_grout_sanded", group: "Tile & flooring", name: "Sanded grout, 25 lb", unit: "bag", example: 22 },
+  { key: "tile_grout_unsanded", group: "Tile & flooring", name: "Unsanded grout, 10 lb", unit: "bag", example: 17 },
+  { key: "tile_backer_sheet", group: "Tile & flooring", name: "Cement backer board 3×5", unit: "sheet", example: 14 },
+  { key: "floor_plank_sqft", group: "Tile & flooring", name: "Plank flooring (laminate, vinyl, wood)", unit: "sq ft", example: 3 },
+  { key: "floor_underlayment_roll", group: "Tile & flooring", name: "Flooring underlayment, 100 sq ft", unit: "roll", example: 30 },
 ];
 
 export const EXAMPLE_PRICES: PriceBook = Object.fromEntries(PRICE_ITEMS.map((p) => [p.key, p.example]));

@@ -4,7 +4,7 @@ import { stateSlug } from "@/lib/stateSlug";
 
 export const dynamic = "force-static";
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
-const PAGES = ["", "drywall/", "paint/", "concrete/", "framing/", "roofing/", "bids/", "pros/", "leads/", "pro/", "privacy/"];
+const PAGES = ["", "drywall/", "paint/", "concrete/", "framing/", "roofing/", "tile/", "bids/", "pros/", "leads/", "pro/", "privacy/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

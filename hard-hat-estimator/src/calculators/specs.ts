@@ -1,5 +1,5 @@
 import {
-  calcConcrete, calcDrywall, drywallRooms, roomList, describeRooms, calcFraming, calcPaint, calcRoofing,
+  calcConcrete, calcDrywall, calcTile, tileAreas, FINISH_LEVELS, TILE_DEFAULT_INPUT, TILE_RULES, TROWEL_LABEL, type TileInput, drywallRooms, roomList, describeRooms, calcFraming, calcPaint, calcRoofing,
   CONCRETE_DEFAULT_INPUT, CONCRETE_RULES, DRYWALL_DEFAULT_INPUT, DRYWALL_RULES, FRAMING_DEFAULT_INPUT, FRAMING_RULES,
   PAINT_DEFAULT_INPUT, PAINT_RULES, PITCHES, ROOFING_DEFAULT_INPUT, ROOFING_RULES,
   type CalcResult, type ConcreteInput, type DrywallInput, type FramingInput, type PaintInput, type RoofingInput,
@@ -57,6 +57,8 @@ const roomFields = (hint: string): Field[] => [
 ];
 const roomDefaults = { extraArea: 0, ...Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`r${i}l`, ""], [`r${i}w`, ""], [`r${i}h`, ""]])) };
 
+const isTile = (r: RawInputs) => r.material !== "plank";
+
 const waste: Field = { type: "number", key: "wastePct", label: "Waste", unit: "%", hint: "Extra for cuts and mistakes. 10% suits simple rooms; add more for lots of angles." };
 
 export const SPECS: Record<CalculatorId, CalcSpec> = {
@@ -77,12 +79,14 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       { type: "number", key: "outsideCorners", label: "Outside corners (optional)", stepper: true, hint: "Adds corner bead, one stick per corner per 8 ft of wall height. Leave at 0 to skip." },
       waste,
       { type: "toggle", key: "finishWaste", label: "Add waste to mud, tape & screws?" },
+      { type: "select", key: "finishLevel", label: "Finish level (Gypsum Association)", options: FINISH_LEVELS.map((l) => ({ value: l.level, label: l.label })) },
     ],
     describe: (i) => {
       const d = i as unknown as DrywallInput;
       const rooms = drywallRooms(d);
       const size = rooms.length > 1 ? `${rooms.length} rooms (${describeRooms(rooms)}), ${d.height} ft walls` : `${d.length}×${d.width}×${d.height} ft`;
-      return `Drywall ${size}${d.ceiling ? " + ceiling" : ""}, ${d.sheet} sheets`;
+      const lvl = Math.round(Number(d.finishLevel ?? 4));
+      return `Drywall ${size}${d.ceiling ? " + ceiling" : ""}, ${d.sheet} sheets${Number.isFinite(lvl) && lvl !== 4 ? `, Level ${lvl} finish` : ""}`;
     },
   },
   paint: {
@@ -194,6 +198,44 @@ export const SPECS: Record<CalculatorId, CalcSpec> = {
       const d = i as unknown as RoofingInput;
       const extra = Math.min(6, Math.max(1, Math.round(Number(d.sections) || 1))) - 1;
       return `Roofing ${d.length}×${d.width} ft footprint, ${d.pitch}/12 pitch${extra > 0 ? ` + ${extra} more section${extra === 1 ? "" : "s"}` : ""}`;
+    },
+  },
+  tile: {
+    advanced: ["extraArea", "subtract", "tileT", "wastePct", "backer"],
+    id: "tile", title: "Tile & flooring", blurb: "Tile, thinset, grout, plank flooring",
+    defaults: { ...TILE_DEFAULT_INPUT, ...Object.fromEntries([2, 3, 4, 5, 6].flatMap((i) => [[`a${i}l`, ""], [`a${i}w`, ""]])) },
+    rules: TILE_RULES,
+    compute: calcTile as CalcSpec["compute"],
+    fields: [
+      { type: "segmented", key: "material", label: "Material", options: [{ value: "tile", label: "Tile" }, { value: "plank", label: "Laminate / vinyl plank / wood" }] },
+      { type: "number", key: "areas", label: "Areas", stepper: true, full: true, hint: "A floor, a shower wall, a backsplash: add one area for each rectangle. Walls are width × height." },
+      { type: "number", key: "length", label: "Length", unit: "ft", step: 0.1 },
+      { type: "number", key: "width", label: "Width", unit: "ft", step: 0.1 },
+      ...[2, 3, 4, 5, 6].flatMap((i): Field[] => {
+        const showIf = (r: RawInputs) => (parseFloat(String(r.areas)) || 1) >= i;
+        return [
+          { type: "number", key: `a${i}l`, label: `Area ${i} length`, unit: "ft", step: 0.1, showIf },
+          { type: "number", key: `a${i}w`, label: `Area ${i} width`, unit: "ft", step: 0.1, showIf },
+        ];
+      }),
+      { type: "number", key: "tileL", label: "Tile length", unit: "in", step: 0.25, showIf: isTile },
+      { type: "number", key: "tileW", label: "Tile width", unit: "in", step: 0.25, showIf: isTile },
+      { type: "select", key: "joint", label: "Grout joint", showIf: isTile, options: [{ value: 0.0625, label: '1/16"' }, { value: 0.125, label: '1/8"' }, { value: 0.1875, label: '3/16"' }, { value: 0.25, label: '1/4"' }, { value: 0.375, label: '3/8"' }] },
+      { type: "segmented", key: "layout", label: "Layout", showIf: isTile, options: [{ value: "straight", label: "Straight" }, { value: "diagonal", label: "Diagonal" }, { value: "herringbone", label: "Herringbone" }] },
+      { type: "select", key: "trowel", label: "Trowel notch", showIf: isTile, options: (["q14", "q14x38", "q12"] as const).map((t) => ({ value: t, label: TROWEL_LABEL[t] })) },
+      { type: "number", key: "boxSqft", label: "Sq ft per box (optional)", unit: "sq ft", step: 0.01, full: true, hint: "From the box label. Rounds the order up to full boxes. Leave at 0 to buy by the sq ft." },
+      { type: "toggle", key: "underlayment", label: "Add underlayment?", showIf: (r) => r.material === "plank" },
+      { type: "number", key: "extraArea", label: "Extra area (optional)", unit: "sq ft", full: true, hint: "Closets, a niche or an odd shape the areas above don't cover." },
+      { type: "number", key: "subtract", label: "Area to leave out (optional)", unit: "sq ft", full: true, hint: "A tub, island or cabinets that sit on the subfloor." },
+      { type: "number", key: "tileT", label: "Tile thickness (grout depth)", unit: "in", step: 0.0625, full: true, showIf: isTile, hint: "Most porcelain floor tile is 3/8 in (0.375). Wall tile is often 1/4 in." },
+      { type: "number", key: "wastePct", label: "Waste override", unit: "%", full: true, hint: "Leave at 0 to use the layout's figure from Rules of thumb (15% straight tile, 20% diagonal or herringbone, 10% plank)." },
+      { type: "toggle", key: "backer", label: "Add cement backer board?", showIf: isTile },
+    ],
+    describe: (i) => {
+      const d = i as unknown as TileInput;
+      const areas = tileAreas(d);
+      const size = areas.length > 1 ? `${areas.length} areas` : `${d.length}×${d.width} ft`;
+      return d.material === "plank" ? `Plank flooring ${size}` : `Tile ${size}, ${d.tileL}×${d.tileW} in tile, ${d.layout}`;
     },
   },
 };

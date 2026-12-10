@@ -8,3 +8,4 @@ export * from "./roofing";
 export * from "./bid";
 export * from "./pricing";
 export * from "./rooms";
+export * from "./tile";

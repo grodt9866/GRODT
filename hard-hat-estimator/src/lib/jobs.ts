@@ -4,7 +4,7 @@ import type { BidInput } from "./calc/bid";
 import { readJSON, useStored, writeJSON } from "./storage";
 import type { BidRequest, ReceivedBid } from "./bids";
 
-export type CalculatorId = "drywall" | "paint" | "concrete" | "framing" | "roofing";
+export type CalculatorId = "drywall" | "paint" | "concrete" | "framing" | "roofing" | "tile";
 
 /** A snapshot of one calculator result saved to a job. */
 export interface JobItem {

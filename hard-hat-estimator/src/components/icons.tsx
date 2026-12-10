@@ -50,4 +50,6 @@ export const HatMark = (p: P) => (
   </svg>
 );
 
-export const CALC_ICONS = { drywall: Drywall, paint: Paint, concrete: Concrete, framing: Framing, roofing: Roofing };
+export const Tile = (p: P) => <svg {...s(p)}><rect x="3" y="3" width="18" height="18" rx="1.5" /><path d="M3 9.5h18M3 15h18M9 3v6.5M15 9.5V15M9 15v6" /></svg>;
+
+export const CALC_ICONS = { drywall: Drywall, paint: Paint, concrete: Concrete, framing: Framing, roofing: Roofing, tile: Tile };
