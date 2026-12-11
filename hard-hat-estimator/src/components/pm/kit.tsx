@@ -1,27 +1,31 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, Pill, SelectField } from "@/components/ui";
 import { Download, Plus } from "@/components/icons";
 import { pm, newId } from "@/lib/pm/store";
 import { statusOf } from "@/lib/pm/schema";
 import type { Comment, FileRef, Member, PMRecord, RecordType } from "@/lib/pm/types";
 
+/** The project on screen: lets file views fetch a shared project's files from the cloud. */
+export const ProjectIdContext = createContext("");
+
 /** An object URL for a stored file, released when the screen no longer shows it. */
 export function useFileUrl(fileId?: string): string {
+  const projectId = useContext(ProjectIdContext);
   const [url, setUrl] = useState("");
   useEffect(() => {
     if (!fileId) return;
     let u = "", live = true;
-    pm.getFile(fileId).then((f) => { if (f && live) { u = URL.createObjectURL(f.blob); setUrl(u); } }).catch(() => undefined);
+    pm.getFile(fileId, projectId).then((f) => { if (f && live) { u = URL.createObjectURL(f.blob); setUrl(u); } }).catch(() => undefined);
     return () => { live = false; if (u) URL.revokeObjectURL(u); setUrl(""); };
-  }, [fileId]);
+  }, [fileId, projectId]);
   return url;
 }
 
-export async function openFile(fileId: string) {
+export async function openFile(fileId: string, projectId?: string) {
   // Open the tab first (same tap), then point it at the file, so pop-up blockers allow it.
   const w = window.open("", "_blank");
-  const f = await pm.getFile(fileId);
+  const f = await pm.getFile(fileId, projectId);
   if (!f) { w?.close(); alert("That file isn't on this device any more."); return; }
   const url = URL.createObjectURL(f.blob);
   if (w) w.location.href = url;
@@ -62,6 +66,7 @@ export function FileButton({ projectId, label, accept, multiple, capture, onFile
 }
 
 export function FileRow({ file, label, right }: { file: FileRef; label?: ReactNode; right?: ReactNode }) {
+  const projectId = useContext(ProjectIdContext);
   return (
     <div className="flex items-center gap-3 py-2">
       <div className="min-w-0 flex-1">
@@ -69,9 +74,21 @@ export function FileRow({ file, label, right }: { file: FileRef; label?: ReactNo
         <div className="truncate text-xs text-subtle">{file.name} · {size(file.size)}</div>
       </div>
       {right}
-      <button type="button" onClick={() => openFile(file.fileId)} aria-label={`Open ${file.name}`}
-        className="flex h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-sm font-semibold active:bg-surface-2"><Download className="h-4 w-4" />Open</button>
+      <OpenLink onOpen={() => openFile(file.fileId, projectId)} label={`Open ${file.name}`}
+        className="flex h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-sm font-semibold active:bg-surface-2"><Download className="h-4 w-4" />Open</OpenLink>
     </div>
+  );
+}
+
+/**
+ * A control that only opens or shows something. It's a link, not a button, so it
+ * keeps working inside a view-only (disabled) form: people who can't edit can still look.
+ */
+export function OpenLink({ onOpen, label, className = "", children }: { onOpen: () => void; label?: string; className?: string; children: ReactNode }) {
+  return (
+    <a href="#" role="button" aria-label={label} className={className}
+      onClick={(e) => { e.preventDefault(); onOpen(); }}
+      onKeyDown={(e) => { if (e.key === " ") { e.preventDefault(); onOpen(); } }}>{children}</a>
   );
 }
 

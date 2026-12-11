@@ -11,6 +11,7 @@ import { useBusiness } from "@/lib/business";
 import { usePrices } from "@/lib/usePrices";
 import { jobTotals } from "@/lib/quote";
 import { Button, Footer, Modal, Page, Pill, TabBar, TextField, TopBar, money, useToast } from "@/components/ui";
+import { SharedWithMe } from "@/components/cloud/CloudPanels";
 import { Briefcase, Building, ChevronDown, ChevronRight, Download, Plus } from "@/components/icons";
 
 /** Shrink an uploaded logo so it fits comfortably in browser storage. */
@@ -52,6 +53,7 @@ export default function JobsPage() {
     <>
       <TopBar title="My Jobs" back={null} action={canAddJob(jobs.filter((j) => !j.diy).length) ? newBtn : undefined} />
       <Page>
+        <SharedWithMe />
         {(
           <>
             {loaded && jobs.length === 0 && (

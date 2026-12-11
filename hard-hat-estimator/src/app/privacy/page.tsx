@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <H>What&apos;s stored on your device</H>
           <P>Jobs (client names, addresses, quotes and bids you log), your material prices, your business profile and logo, and small settings like the area you last searched. Clearing your browser data deletes them, so use <b>My Jobs → Back up</b> now and then.</P>
           <P>Backup files and PDF quotes contain your clients&apos; names and addresses and aren&apos;t encrypted, so keep them somewhere private.</P>
-          <P><b>Projects.</b> Drawings, documents, photos, RFIs, logs and everything else in a project workspace are kept in this browser&apos;s own database on this device. They are not uploaded anywhere. A project file you save is yours to keep or move; deleting a job deletes its project records too.</P>
+          <P><b>Projects.</b> Drawings, documents, photos, RFIs, logs and everything else in a project workspace are kept in this browser&apos;s own database on this device. They are not uploaded unless you share the project: then its records, files and estimate are stored with Supabase (our database host) so the people you invite can open it, each seeing only what their role allows, and signing in uses your email address. A project file you save is yours to keep or move; deleting a job deletes its project records on this device.</P>
           <P>To delete everything, go to <b>My Jobs → Delete all data on this device</b>.</P>
         </Card>
         <Card>

@@ -6,6 +6,7 @@ import { blank } from "./logic";
 import { pm, subscribe } from "./store";
 import type { Activity, Member, PMRecord, RecordOf, RecordType, Role } from "./types";
 import { ORG } from "./types";
+import { cloudState } from "../cloud/sync";
 
 export interface ProjectData {
   loaded: boolean;
@@ -47,12 +48,21 @@ export function useProject(projectId: string): ProjectData {
 export function useMe(projectId: string, data: ProjectData, ownerName: string) {
   const key = `pm-me:${projectId}`;
   const [meId, setMeId] = useState<string>("");
-  useEffect(() => { setMeId(readJSON<string>(key, "")); }, [key]);
+  // A shared project: the signed-in person's role and record come from the cloud, not this device.
+  const [shared, setShared] = useState<{ role: Role; memberId: string } | null>(null);
+  useEffect(() => {
+    setMeId(readJSON<string>(key, ""));
+    const read = () => { const c = cloudState(projectId); setShared(c ? { role: c.role, memberId: c.memberId } : null); };
+    read();
+    const on = (e: Event) => { if ((e as CustomEvent).detail === `cloud:${projectId}`) read(); };
+    window.addEventListener("hh-storage", on);
+    return () => window.removeEventListener("hh-storage", on);
+  }, [key, projectId]);
   const members = data.of("member");
-  const me = members.find((m) => m.id === meId);
+  const me = members.find((m) => m.id === (shared ? shared.memberId : meId));
 
   useEffect(() => {
-    if (!data.loaded || data.error || members.length) return;
+    if (!data.loaded || data.error || members.length || cloudState(projectId)) return;
     // Brand-new project: the person who opened it runs it.
     let cancelled = false;
     pm.save({ ...blank("member"), projectId, type: "member", name: ownerName || "Me", role: "owner" }, ownerName || "Me")
@@ -61,10 +71,10 @@ export function useMe(projectId: string, data: ProjectData, ownerName: string) {
     return () => { cancelled = true; };
   }, [data.loaded, data.error, members.length, projectId, ownerName, key]);
 
-  const role: Role = me?.role ?? (members.length ? "field" : "owner");
+  const role: Role = shared ? shared.role : me?.role ?? (members.length ? "field" : "owner");
   const name = me?.name ?? (ownerName || "Me");
   return {
-    me: me as Member | undefined, name, role,
+    me: me as Member | undefined, name, role, shared: Boolean(shared),
     setMe: (id: string) => { writeJSON(key, id); setMeId(id); },
     /** May I do this? `rec` decides "own" grants (made by me or assigned to me). */
     can: (action: Action, type?: RecordType, rec?: PMRecord) => canDo(role, action, type, Boolean(rec && isMine(rec, me, name))),

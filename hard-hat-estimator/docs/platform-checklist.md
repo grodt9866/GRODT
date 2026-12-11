@@ -3,7 +3,7 @@
 Status key: **Done** = works end to end and is tested. **Partial** = works, with the limit named. **Planned** = not built.
 **Needs outside service/hardware** = can't be honestly finished without a backend, a third-party API or a device.
 
-Last updated: 2026-12-11 (System 1 shipped).
+Last updated: 2026-12-11 (System 1 shipped; shared projects built, waiting on the Supabase project).
 
 ## Phase 1 audit (what already existed)
 
@@ -41,10 +41,10 @@ Last updated: 2026-12-11 (System 1 shipped).
 | Comments on any record | **Done** | |
 | Cross-links | **Done** | "Linked to this" on every record (e.g. RFIs and punch items on a drawing). |
 | Project file export / import | **Done** | Records + files + activity in one file; move a project to another device. |
-| Role-based permissions | **Partial** | Owner / admin / PM / superintendent / sub / field worker matrix enforced in every screen and tested. **No sign-in yet**, so the role is picked per device ("I am"): good for keeping a crew phone simple, not security. Real enforcement needs accounts + a server. |
-| Project communication | **Partial** | Comments, RFI / submittal responses, "send to" by email or share sheet. No in-app chat or notifications between people: needs accounts + a server. |
-| Real-time collaboration | **Needs outside service** | Same-device tabs update live. Between people/devices needs a backend (e.g. Supabase, Firebase or our own server) — owner approval required. |
-| Secure document storage | **Partial** | Files stay on the device, never uploaded. Cloud storage with access control needs a backend. |
+| Role-based permissions | **Done (shared projects)** / Partial (device-only) | Shared projects: sign-in, and the server checks every change against the role (`pm_can`, tested on Postgres against the app's table). Device-only projects: role picked per device ("I am"), not security. **Goes live once Supabase is connected** (docs/cloud-setup.md). |
+| Project communication | **Partial** | Comments, RFI / submittal responses and answers sync between people on a shared project; "send to" by email or share sheet. Not yet: push / email notifications, chat. |
+| Real-time collaboration | **Built, waiting on Supabase project** | Two-way sync, offline first, live "changed" pings, conflict handling (first save wins, the other is kept in history). Tested end to end with two browsers against the real SQL. |
+| Secure document storage | **Built, waiting on Supabase project** | Private storage bucket, members only; files download on demand and are cached on the device. Device-only projects never upload. |
 | Main backup includes projects | **Planned** | The app-wide backup covers jobs, prices and settings; projects use their own project file for now. |
 
 ## Systems 2–6
@@ -57,6 +57,7 @@ Last updated: 2026-12-11 (System 1 shipped).
 | 5. BIM (IFC viewing, elements, clash) | **Planned** | Will need a geometry/IFC engine (e.g. web-ifc, open source) added as a dependency. |
 | 6. Survey & site layout | **Planned** | File-based (CSV/LandXML points) first. GNSS / total-station links **need hardware + vendor SDKs**. |
 
-## Decision waiting on the owner
+## Waiting on the owner
 
-Multi-user features (sign-in, real permissions, shared projects across people, live updates, cloud files) need a hosted backend and accounts. Per the standing rule, nothing outside is signed up for or deployed without approval.
+- Supabase approved (2026-12-11). Needs: the Supabase project created by the owner, then the steps in docs/cloud-setup.md.
+- An email sender (SMTP) for sign-in emails to people outside the Supabase team: owner's call.

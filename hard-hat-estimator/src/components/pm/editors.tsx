@@ -10,7 +10,7 @@ import type { ProjectData } from "@/lib/pm/hooks";
 import type { Action } from "@/lib/pm/permissions";
 import { ROLES, type Activity, type Member, type PMRecord, type RecordOf, type RecordType, type Response } from "@/lib/pm/types";
 import { jobsRepo, newId as jobId } from "@/lib/jobs";
-import { Comments, FileButton, FileRow, PersonField, Problems, StatusPill, Thumb, VersionHistory, fmtDate, fmtTime, sendTo } from "./kit";
+import { Comments, FileButton, FileRow, OpenLink, PersonField, Problems, StatusPill, Thumb, VersionHistory, fmtDate, fmtTime, sendTo } from "./kit";
 
 export interface Ctx {
   projectId: string;
@@ -353,7 +353,7 @@ function TaskBody({ draft, set, ctx }: BodyProps) {
       </Row>
       <StatusField type="task" value={t.status} onChange={(v) => set({ status: v } as Partial<PMRecord>)} />
       <TextField label="Notes" value={t.notes} onChange={(v) => set({ notes: v } as Partial<PMRecord>)} multiline />
-      {linked && <p className="text-sm text-mute">From: <button type="button" className="font-semibold text-hat-ink underline" onClick={() => ctx.open(linked)}>{titleOf(linked)}</button></p>}
+      {linked && <p className="text-sm text-mute">From: <OpenLink className="font-semibold text-hat-ink underline" onOpen={() => ctx.open(linked)}>{titleOf(linked)}</OpenLink></p>}
       {t.id && <Button variant="ghost" onClick={() => sendTo(ctx.data.of("member").find((m) => m.id === t.assigneeId), `Task: ${t.title}`, `${t.notes}\n${t.due ? `Due ${fmtDate(t.due)}\n` : ""}— ${ctx.name}`)}>Send to assignee</Button>}
     </>
   );
@@ -368,7 +368,7 @@ function PhotoStrip({ ids, ctx, onAdd, onRemove, editable }: { ids: string[]; ct
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {photos.map((ph) => (
           <div key={ph.id} className="relative">
-            <button type="button" onClick={() => ctx.open(ph)} className="block w-full" aria-label={`Open photo ${ph.caption || ph.name}`}><Thumb fileId={ph.fileId} alt={ph.caption || ph.name} className="aspect-square w-full rounded-xl" /></button>
+            <OpenLink onOpen={() => ctx.open(ph)} className="block w-full" label={`Open photo ${ph.caption || ph.name}`}><Thumb fileId={ph.fileId} alt={ph.caption || ph.name} className="aspect-square w-full rounded-xl" /></OpenLink>
             {editable && <button type="button" aria-label="Remove photo" onClick={() => onRemove(ph.id)} className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white"><Trash className="h-4 w-4" /></button>}
           </div>
         ))}
@@ -489,7 +489,7 @@ function MeetingBody({ draft, set, save, ctx, editable }: BodyProps) {
                 <PersonField label="Who" value={it.ownerId} onChange={(v) => item(i, { ownerId: v })} members={members} />
                 <TextField label="By" type="date" value={it.due} onChange={(v) => item(i, { due: v })} />
               </Row>
-              {it.taskId ? <button type="button" className="text-left text-sm font-semibold text-hat-ink underline" onClick={() => { const t = ctx.data.byId(it.taskId); if (t) ctx.open(t); }}>Open its task</button>
+              {it.taskId ? <OpenLink className="text-left text-sm font-semibold text-hat-ink underline" onOpen={() => { const t = ctx.data.byId(it.taskId); if (t) ctx.open(t); }}>Open its task</OpenLink>
                 : editable && <Button size="md" variant="ghost" onClick={() => makeTask(i)}>Make it a task</Button>}
             </div>
           ))}

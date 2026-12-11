@@ -77,6 +77,10 @@ export function titleOf(r: PMRecord): string {
   }
 }
 
+/** Where to fetch a file this device doesn't have (set by the cloud sync). */
+let fileFallback: ((projectId: string, fileId: string) => Promise<{ name: string; blob: Blob } | null>) | null = null;
+export function setFileFallback(f: typeof fileFallback) { fileFallback = f; }
+
 export const pm = {
   async list<T extends RecordType>(projectId: string, type: T): Promise<RecordOf<T>[]> {
     const d = await db();
@@ -168,9 +172,42 @@ export const pm = {
     await finished(tx);
     return f;
   },
-  async getFile(id: string): Promise<StoredFile | undefined> {
+  async getFile(id: string, projectId?: string): Promise<StoredFile | undefined> {
     const d = await db();
-    return (await done(d.transaction("files").objectStore("files").get(id))) as StoredFile | undefined;
+    const f = (await done(d.transaction("files").objectStore("files").get(id))) as StoredFile | undefined;
+    if (f || !projectId || !fileFallback) return f;
+    // Not on this device: a shared project's file can come from the cloud.
+    const got = await fileFallback(projectId, id).catch(() => null);
+    if (!got) return undefined;
+    const stored: StoredFile = { id, projectId, name: got.name, mime: got.blob.type || "application/octet-stream", size: got.blob.size, blob: got.blob, createdAt: now() };
+    const tx = d.transaction("files", "readwrite");
+    tx.objectStore("files").put(stored);
+    await finished(tx);
+    return stored;
+  },
+  async hasFile(id: string): Promise<boolean> {
+    const d = await db();
+    return (await done(d.transaction("files").objectStore("files").count(id))) > 0;
+  },
+
+  /* ---------- for sync: write cloud copies as-is (no version bump, no activity line) ---------- */
+  async putRaw(projectId: string, records: PMRecord[], deleteIds: string[] = [], activity: Activity[] = []): Promise<void> {
+    if (!records.length && !deleteIds.length && !activity.length) return;
+    const d = await db();
+    const tx = d.transaction(["records", "history", "activity"], "readwrite");
+    const recs = tx.objectStore("records");
+    for (const r of records) {
+      // Keep the local copy being replaced, so nothing is lost if two people edited it.
+      recs.get(r.id).onsuccess = (e) => {
+        const before = (e.target as IDBRequest<PMRecord | undefined>).result;
+        if (before && JSON.stringify(before) !== JSON.stringify(r)) tx.objectStore("history").put({ ...before, savedAt: now(), replacedBy: "cloud" });
+        recs.put(r);
+      };
+    }
+    for (const id of deleteIds) recs.delete(id);
+    for (const a of activity) tx.objectStore("activity").put({ ...a, projectId });
+    await finished(tx);
+    notify(projectId);
   },
 
   /** Delete everything stored for a project (when its job is deleted). */

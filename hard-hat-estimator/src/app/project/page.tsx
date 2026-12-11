@@ -5,7 +5,10 @@ import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { Button, Card, Label, Page, Pill, SelectField, TopBar, money } from "@/components/ui";
 import { Download, Plus, Search } from "@/components/icons";
 import { RecordSheet, type Ctx } from "@/components/pm/editors";
-import { Empty, StatusPill, Thumb, fmtDate, fmtTime } from "@/components/pm/kit";
+import { ProjectCloudCard, SignInSheet, TeamAccess } from "@/components/cloud/CloudPanels";
+import { cloudEnabled } from "@/lib/cloud/api";
+import { joinShared, useSession } from "@/lib/cloud/useCloud";
+import { Empty, ProjectIdContext, StatusPill, Thumb, fmtDate, fmtTime } from "@/components/pm/kit";
 import { useJobs, jobsRepo } from "@/lib/jobs";
 import { useBusiness } from "@/lib/business";
 import { useMe, useProject, isMine } from "@/lib/pm/hooks";
@@ -36,10 +39,11 @@ function Workspace() {
   const ctx: Ctx = { projectId: id, data, me: who.me, name: who.name, can: who.can, open: setTarget };
 
   if (!loaded) return null;
-  if (!job) return (<><TopBar title="Project" back="/jobs" /><Page><Card><p className="text-sm text-mute">This project isn&apos;t on this device. It may have been deleted.</p><Link href="/jobs" className="mt-3 inline-block font-semibold text-hat-ink underline">Back to My Jobs</Link></Card></Page></>);
+  if (!job) return <NotHere id={id} />;
 
   const visible = SECTIONS.filter((s) => !("type" in s) || who.can("view", s.type));
   return (
+    <ProjectIdContext.Provider value={id}>
     <div data-wide className="flex flex-col">
       <TopBar title={job.name} back={`/jobs/view?id=${id}`} />
       <div className="lg:flex lg:gap-6 lg:px-4">
@@ -58,12 +62,13 @@ function Workspace() {
           <Page>
             {data.error ? <Card><p className="text-sm text-bad">{data.error} Private browsing can block it; try a normal window.</p></Card>
               : !data.loaded ? <p className="text-sm text-mute">Loading…</p>
-              : <SectionView section={section} ctx={ctx} jobId={id} go={go} role={who.role} setMe={who.setMe} />}
+              : <SectionView section={section} ctx={ctx} jobId={id} go={go} role={who.role} setMe={who.setMe} shared={who.shared} />}
           </Page>
         </div>
       </div>
       <RecordSheet target={target} ctx={ctx} onClose={() => { setTarget(null); if (wanted) router.replace(`/project?id=${id}${section === "overview" ? "" : `&s=${section}`}`, { scroll: false }); }} />
     </div>
+    </ProjectIdContext.Provider>
   );
 }
 
@@ -74,11 +79,11 @@ function openCount(data: ReturnType<typeof useProject>, type: RecordType): numbe
   return data.of(type).filter((r) => "status" in r && !isDone(type, r.status)).length;
 }
 
-function SectionView({ section, ctx, jobId, go, role, setMe }: { section: SectionId; ctx: Ctx; jobId: string; go: (s: SectionId) => void; role: string; setMe: (id: string) => void }) {
+function SectionView({ section, ctx, jobId, go, role, setMe, shared }: { section: SectionId; ctx: Ctx; jobId: string; go: (s: SectionId) => void; role: string; setMe: (id: string) => void; shared: boolean }) {
   switch (section) {
     case "overview": return <Overview ctx={ctx} jobId={jobId} go={go} />;
     case "activity": return <ActivityFeed ctx={ctx} />;
-    case "team": return <Team ctx={ctx} role={role} setMe={setMe} />;
+    case "team": return <Team ctx={ctx} role={role} setMe={setMe} shared={shared} />;
     case "photo": return <Photos ctx={ctx} />;
     default: return <RecordList type={section} ctx={ctx} />;
   }
@@ -214,7 +219,7 @@ function Photos({ ctx }: { ctx: Ctx }) {
 }
 
 /* ---------- Team ---------- */
-function Team({ ctx, role, setMe }: { ctx: Ctx; role: string; setMe: (id: string) => void }) {
+function Team({ ctx, role, setMe, shared }: { ctx: Ctx; role: string; setMe: (id: string) => void; shared: boolean }) {
   const members = ctx.data.of("member");
   const companies = ctx.data.of("company").sort((a, b) => a.name.localeCompare(b.name));
   const manage = ctx.can("manageTeam");
@@ -222,10 +227,15 @@ function Team({ ctx, role, setMe }: { ctx: Ctx; role: string; setMe: (id: string
   return (
     <>
       <Header title="Team">{manage && <Button size="md" onClick={() => ctx.open({ type: "member" })}><Plus className="h-5 w-5" />Add person</Button>}</Header>
-      <Card>
-        <SelectField label="I am" value={ctx.me?.id ?? ""} onChange={setMe} options={[{ value: "", label: "Pick yourself" }, ...members.map((m) => ({ value: m.id, label: `${m.name} (${ROLES.find((r) => r.value === m.role)?.label})` }))]} />
-        <p className="mt-2 text-xs text-subtle">What you can do here follows your role ({ROLES.find((r) => r.value === role)?.label}). There are no sign-ins yet, so this is set per device: it keeps a crew phone simple, but it isn&apos;t security.</p>
-      </Card>
+      {shared ? (
+        <Card><p className="text-sm">This is a shared project. You&apos;re <b>{ctx.me?.name ?? "signed in"}</b> as {ROLES.find((r) => r.value === role)?.label}; the server checks every change against that role.</p></Card>
+      ) : (
+        <Card>
+          <SelectField label="I am" value={ctx.me?.id ?? ""} onChange={setMe} options={[{ value: "", label: "Pick yourself" }, ...members.map((m) => ({ value: m.id, label: `${m.name} (${ROLES.find((r) => r.value === m.role)?.label})` }))]} />
+          <p className="mt-2 text-xs text-subtle">What you can do here follows your role ({ROLES.find((r) => r.value === role)?.label}). On a project that isn&apos;t shared, this is set per device: it keeps a crew phone simple, but it isn&apos;t security. Share the project (Overview) to make roles real.</p>
+        </Card>
+      )}
+      <TeamAccess projectId={ctx.projectId} members={members} canManage={manage} />
       <Card flush>
         <ul className="divide-y divide-line">
           {members.map((m) => (
@@ -359,6 +369,7 @@ function Overview({ ctx, jobId, go }: { ctx: Ctx; jobId: string; go: (s: Section
         <Label right={<button type="button" className="text-sm font-semibold text-hat-ink underline" onClick={() => go("activity")}>All activity</button>}>Recent activity</Label>
         {data.activity.length ? <ul className="flex flex-col gap-1.5 text-sm">{data.activity.slice(0, 6).map((a) => <li key={a.id} className="truncate"><span className="text-subtle">{fmtTime(a.at)}</span> · {a.by} {a.action} {a.title}</li>)}</ul> : <p className="text-sm text-mute">Nothing yet. Start with your drawings or a daily log.</p>}
       </Card>
+      <ProjectCloudCard job={job} me={ctx.me} canManage={ctx.can("manageTeam")} />
       <Card>
         <Label>Project file</Label>
         <p className="text-sm text-mute">This project lives on this device. Save a project file (records, drawings, documents and photos) to keep a copy or open it on another device.</p>
@@ -370,6 +381,28 @@ function Overview({ ctx, jobId, go }: { ctx: Ctx; jobId: string; go: (s: Section
       </Card>
       <p className="px-1 text-xs text-subtle">{data.records.length} records on this project.</p>
     </>
+  );
+}
+
+/** The project isn't on this device: maybe it was shared with the signed-in person. */
+function NotHere({ id }: { id: string }) {
+  const { email, ready } = useSession();
+  const [state, setState] = useState<"idle" | "joining" | "none" | "error">("idle");
+  const [signIn, setSignIn] = useState(false);
+  useEffect(() => {
+    if (!cloudEnabled || !email || !id) return;
+    setState("joining");
+    joinShared(id).then((ok) => setState(ok ? "idle" : "none")).catch(() => setState("error"));
+  }, [email, id]);
+  return (
+    <><TopBar title="Project" back="/jobs" /><Page><Card>
+      {state === "joining" ? <p className="text-sm text-mute">Opening the shared project…</p>
+        : cloudEnabled && ready && !email ? (
+          <><p className="text-sm text-mute">This project isn&apos;t on this device. If someone shared it with you, sign in with the email they invited.</p>
+            <div className="mt-3"><Button size="md" onClick={() => setSignIn(true)}>Sign in</Button></div></>
+        ) : <p className="text-sm text-mute">{state === "error" ? "Couldn't reach the shared project. Check your connection and try again." : state === "none" && email ? `This project isn't shared with ${email}, or it was deleted.` : "This project isn't on this device. It may have been deleted."}</p>}
+      <Link href="/jobs" className="mt-3 inline-block font-semibold text-hat-ink underline">Back to My Jobs</Link>
+    </Card></Page><SignInSheet open={signIn} onClose={() => setSignIn(false)} /></>
   );
 }
 
