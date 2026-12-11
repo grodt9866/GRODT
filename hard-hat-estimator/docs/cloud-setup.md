@@ -51,6 +51,17 @@ psql "$PG" -f supabase/tests/local-auth-stub.sql -f supabase/migrations/20261211
 PM_TEST_PG="$PG" npx vitest run supabase/tests
 ```
 
+## Local pros marketplace (the Pros tab)
+
+Migration `supabase/migrations/20261211010000_subs.sql` (applied to the live project on 2026-12-11).
+
+- A business signs in on **Pros → List business** and makes one listing (photos, trades, city, availability, contact). New listings wait for review.
+- **Admins** review them at `/pros/admin/`: approve, reject with a note, hide, see reports, hide reviews. Only emails in `public.sub_admins` are admins. The brand Gmail is the first admin. To add another, run in the Supabase SQL editor:
+  `insert into public.sub_admins values (lower('someone@example.com'));`
+- Signed-in people can leave one review per listing and report listings. Reviews aren't tied to real jobs (the page says so).
+- Photos go to the public `sub-photos` bucket (5 MB max, JPEG/PNG/WebP). The app shrinks them to 1600 px first. People can only add or delete files in their own folder.
+- Edits to an approved listing go live right away. A hidden listing stays hidden until an admin shows it.
+
 ## Known limits
 
 - RFI / submittal / punch numbers are given on each device: two people creating one offline at the same moment can get the same number.

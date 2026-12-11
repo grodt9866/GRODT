@@ -35,6 +35,10 @@ export const Search = (p: P) => <svg {...s(p)}><circle cx="11" cy="11" r="6.5" /
 export const Shield = (p: P) => <svg {...s(p)}><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" /><path d="m9 12 2 2 4-4" /></svg>;
 export const External = (p: P) => <svg {...s(p)}><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>;
 export const Building = (p: P) => <svg {...s(p)}><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3" /></svg>;
+export const Heart = (p: P) => <svg {...s(p)}><path d="M12 20s-7.5-4.6-9.3-9.3C1.5 7.4 3.7 4.5 6.9 4.5c2 0 3.4 1.1 4.1 2.4l1 1.6 1-1.6c.7-1.3 2.1-2.4 4.1-2.4 3.2 0 5.4 2.9 4.2 6.2C19.5 15.4 12 20 12 20z" /></svg>;
+export const Star = (p: P) => <svg {...s(p)}><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></svg>;
+export const Camera = (p: P) => <svg {...s(p)}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>;
+export const Sliders = (p: P) => <svg {...s(p)}><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>;
 
 export const Drywall = (p: P) => <svg {...s(p)}><rect x="3" y="4" width="8" height="16" rx="1" /><rect x="13" y="4" width="8" height="16" rx="1" /><path d="M5.5 7h.01M5.5 17h.01M18.5 7h.01M18.5 17h.01" /></svg>;
 export const Paint = (p: P) => <svg {...s(p)}><rect x="4" y="3" width="13" height="6" rx="1.5" /><path d="M17 6h3v5h-8v3" /><rect x="10.5" y="14" width="3" height="7" rx="1" /></svg>;

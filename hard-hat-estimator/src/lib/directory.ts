@@ -31,7 +31,24 @@ export interface Pro {
   openTo: string[];
   about: string;
   featured: boolean;
+  /** Where the listing came from: the owner's Google Sheet, or a self-serve marketplace listing. */
+  source?: "sheet" | "listing";
+  /** Marketplace listings only (optional so sheet rows keep working). */
+  photos?: string[];
+  rating?: number | null;
+  reviews?: number;
+  availability?: Availability;
+  availableFrom?: string | null;
+  insured?: boolean;
+  crew?: number;
+  years?: number;
+  radius?: number;
+  rate?: string;
+  since?: string | null;
 }
+
+/** now = taking work now; soon = booking from a date; booked = not taking work. */
+export type Availability = "now" | "soon" | "booked";
 
 /** RFC 4180-style CSV parser (quotes, escaped quotes, newlines inside quotes). */
 export function parseCSV(text: string): string[][] {
@@ -99,6 +116,7 @@ export function rowsToPros(rows: string[][]): Pro[] {
       openTo: list(get(r, "openTo", 200)),
       about: get(r, "about", 280),
       featured: /^y(es)?$/i.test(get(r, "featured")),
+      source: "sheet" as const,
     }))
     .filter((p) => p.business);
 }
@@ -114,24 +132,46 @@ export function nearness(p: Pro, where: string): number {
     return 0;
   }
   const [cityPart, statePart] = w.split(",").map((s) => s.trim());
-  if (cityPart && p.city.toLowerCase() === cityPart) return 3;
+  const otherState = statePart?.length === 2 && p.state && p.state.toLowerCase() !== statePart;
+  if (cityPart && p.city.toLowerCase() === cityPart && !otherState) return 3;
   if ((statePart || cityPart).length === 2 && p.state.toLowerCase() === (statePart || cityPart)) return 1;
   return 0;
 }
 
 export type Mode = "hire" | "network";
 
-/** Filter by trade + mode, sort featured and nearby first. */
-export function findPros(pros: Pro[], opts: { trade?: string; where?: string; mode?: Mode }): { near: Pro[]; other: Pro[] } {
+export interface FindOpts {
+  trade?: string; where?: string; mode?: Mode;
+  /** Only pros taking work now (or soon). Sheet rows don't say, so they're dropped. */
+  available?: boolean;
+  licensed?: boolean;
+  insured?: boolean;
+  /** Only these ids (e.g. the saved ones). */
+  only?: string[];
+  sort?: "best" | "rating";
+}
+
+/** How good a listing is for sorting: rating weighted by how many reviews back it up. */
+export const score = (p: Pro) => (p.rating ?? 0) * Math.min(p.reviews ?? 0, 10) / 10 + (p.photos?.length ? 0.2 : 0) + (p.availability === "now" ? 0.3 : 0);
+
+/** Filter by trade + mode + filters, sort featured and nearby first. */
+export function findPros(pros: Pro[], opts: FindOpts): { near: Pro[]; other: Pro[] } {
   const matches = pros.filter((p) => {
     if (opts.trade && !p.trades.some((t) => t.toLowerCase() === opts.trade!.toLowerCase())) return false;
     if (opts.mode === "hire" && p.openTo.length && !p.openTo.includes("Homeowner jobs")) return false;
     if (opts.mode === "network" && p.openTo.length && p.openTo.every((o) => o === "Homeowner jobs")) return false;
+    if (opts.available && p.availability !== "now" && p.availability !== "soon") return false;
+    if (opts.licensed && !p.license) return false;
+    if (opts.insured && !p.insured) return false;
+    if (opts.only && !opts.only.includes(p.id)) return false;
     return true;
   });
   const where = opts.where ?? "";
+  const byRating = opts.sort === "rating";
   const scored = matches.map((p) => ({ p, s: nearness(p, where) }))
-    .sort((a, b) => b.s - a.s || Number(b.p.featured) - Number(a.p.featured) || a.p.business.localeCompare(b.p.business));
+    .sort((a, b) => b.s - a.s
+      || (byRating ? (b.p.rating ?? 0) - (a.p.rating ?? 0) || (b.p.reviews ?? 0) - (a.p.reviews ?? 0) : 0)
+      || Number(b.p.featured) - Number(a.p.featured) || score(b.p) - score(a.p) || a.p.business.localeCompare(b.p.business));
   if (!where.trim()) return { near: scored.map((x) => x.p), other: [] };
   return { near: scored.filter((x) => x.s > 0).map((x) => x.p), other: scored.filter((x) => x.s === 0).map((x) => x.p) };
 }

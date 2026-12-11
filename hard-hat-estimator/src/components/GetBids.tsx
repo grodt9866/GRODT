@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BASE_PATH, BRAND, DIRECTORY } from "@/lib/brand";
 import {
   areaFromAddress, bidRequestSubject, requestTitle, bidRequestText, compareBids, EMPTY_REQUEST, mailHref, mapsSearchUrl, smsHref, stateFromArea, telHref,
@@ -56,7 +56,11 @@ export default function GetBids({ job, scope, materials, business, yourEstimate,
     scope, materials, business, appUrl: appUrl(), applyUrl: DIRECTORY.applyUrl,
   });
   const subject = bidRequestSubject(req);
-  const listed = findPros(pros, { trade: req.trade, where: req.area }).near.slice(0, 8);
+  // "Ask for a bid" on a pro's page opens this job with that pro pinned first.
+  const [bidTo, setBidTo] = useState("");
+  useEffect(() => { setBidTo(new URLSearchParams(window.location.search).get("bidTo") ?? ""); }, []);
+  const picked = pros.find((p) => p.id === bidTo);
+  const listed = [...(picked ? [picked] : []), ...findPros(pros, { trade: req.trade, where: req.area }).near.filter((p) => p.id !== bidTo)].slice(0, 8);
   const board = boardFor(stateFromArea(req.area));
   const cmp = compareBids(bids, yourEstimate);
 

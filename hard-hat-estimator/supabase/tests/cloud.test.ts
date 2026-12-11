@@ -104,6 +104,6 @@ describe.skipIf(!CONN)("cloud database (Supabase migration on local Postgres)", 
   it("logs activity with the signed-in user", () => {
     as("sub", `select public.pm_log('${P}', ${j([{ id: "a1", at: "2026-12-11T10:00:00Z", by: "Sam", action: "created", ref: { type: "rfi", id: "rfi-2" }, title: "RFI 2", changes: [] }])})`);
     expect(pull("owner").activity.map((a: { id: string }) => a.id)).toContain("a1");
-    expect(run(`select by_user from public.pm_activity where id = 'a1'`)).toBe(U.sub);
+    expect(run(`select by_user from public.pm_activity where id = 'a1' and project_id = '${P}'`)).toBe(U.sub);
   });
 });

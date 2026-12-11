@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         <Card>
           <H>What leaves your device</H>
           <P><b>Only what you send.</b> Quotes, bid requests and share images go wherever you send them (text, email, the share sheet). A bid request includes the project name, area, scope, notes, any quantities you choose, and your business name, phone and email — never your client&apos;s name, street address or your prices. Once you send something, the person who gets it keeps their copy; we can&apos;t recall it.</P>
-          <P><b>Local Pros directory.</b> The app downloads the public list of approved pros from a published Google Sheet, so Google sees that request (like any website visit). Nothing about your jobs is sent.</P>
+          <P><b>Local Pros directory.</b> The app downloads the public list of approved pros from a published Google Sheet and from Supabase, so Google and Supabase see that request (like any website visit), and listing photos load from Supabase. Nothing about your jobs is sent.</P>
           <P><b>Hosting.</b> The app is served by GitHub Pages. Like any web host, GitHub sees your IP address and browser when you load the app; see GitHub&apos;s privacy statement.</P>
           <P><b>Links out.</b> Amazon, Google Maps, government bid boards and social links open those sites, which have their own privacy policies.</P>
         </Card>
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
         <Card>
           <H>Listed pros</H>
           <P><b>Open jobs.</b> The open jobs lists are built every day from public building-permit records that US cities and counties publish on their open data sites. It shows the building, the work and the dates on the filing, never anyone&apos;s name. Loading it sends a normal page request to this site and nothing else.</P>
-          <P>If you apply to the Local Pros directory, your application goes through a Google Form and approved listings are published from a Google Sheet. The business name, trades, city, phone, email, website and license number you submit are published publicly once approved. To change or remove a listing, message {BRAND.handle} on Instagram; we aim to take listings down within 7 days. Only list a business you own or are allowed to list.</P>
+          <P>If you apply to the Local Pros directory, your application goes through a Google Form and approved listings are published from a Google Sheet. The business name, trades, city, phone, email, website and license number you submit are published publicly once approved. If you list your business inside the app instead, you sign in with your email (kept private, seen only by our reviewers) and your listing, work photos and any reviews are stored with Supabase; once approved, everything on the listing and its photos is public. You can edit or delete it yourself any time from My listing, which also deletes its photos and reviews. Reviews you post show the name you type. For a listing made through the Google Form, to change or remove it, message {BRAND.handle} on Instagram; we aim to take listings down within 7 days. Only list a business you own or are allowed to list.</P>
         </Card>
         <Card>
           <H>Kids and questions</H>

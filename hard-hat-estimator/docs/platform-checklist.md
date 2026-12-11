@@ -47,6 +47,18 @@ Last updated: 2026-12-11 (System 1 shipped; shared projects built, waiting on th
 | Secure document storage | **Built, waiting on Supabase project** | Private storage bucket, members only; files download on demand and are cached on the device. Device-only projects never upload. |
 | Main backup includes projects | **Planned** | The app-wide backup covers jobs, prices and settings; projects use their own project file for now. |
 
+## Local subs marketplace (added on request, 2026-12-11)
+
+| Feature | Status | Notes |
+|---|---|---|
+| Browse local subs by city/ZIP and trade, Airbnb-style cards | **Done** | Photos, rating, availability, saved (heart, on this device), filters: available now, licensed, insured, top rated. Merges the existing Google Sheet listings. |
+| Self-serve listings with photos | **Done** | Sign in, one listing per account, admin approval queue at /pros/admin. |
+| Reviews and reports | **Done** | One review per signed-in person; not verified against real jobs. Admins can hide reviews. |
+| Ask a pro for a bid | **Done** | Opens a job's bid request with that pro pinned first. |
+| Who's pulling permits in town | **Done** | Contractors named on recently issued permits, from the cities' open data (only cities whose feeds name contractors). Not listings; labeled as such. |
+| Distance search (miles) | Planned | Today "near" means same ZIP, ZIP region, city or state; no geocoding. |
+| In-app messaging | Planned | Contact is by call, text, email or the bid-request text. |
+
 ## Systems 2–6
 
 | System | Status | What exists today |
