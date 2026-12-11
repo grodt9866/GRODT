@@ -2,6 +2,9 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-10 rim-joist (bang) | after a re-voice the processed voice file (vo_mix) was not rebuilt, so two rounds mixed old narration under new timings | rebuild voice processing + mix in one script every time timing.json changes, then check the whisper transcript of out.mp4
+2026-12-10 rim-joist (bang) | a pipe and cable drawn running "toward the viewer" in the basement elevation read as dangling rods with free ends | draw wall penetrations as end-view rings and cut the foam around them
+2026-12-10 rim-joist (bang) | Speko instructions + speed 0.97 raised Edward's pitch range only ~7% (not audible); re-voicing the close one sentence per call fixed a rising "all winter" ending, and inserting 0.2-0.4 s breaths before key words broke the run-on | for voice, use per-sentence re-voices and targeted breaths, not style instructions
 2026-12-10 speed-square (bang) | trimming sentence pauses at Whisper's word end clipped final consonants ("bio" heard as "box") | find the real end of each word by energy before cutting a pause
 2026-12-10 speed-square (bang) | Speko "instructions" for a warmer read did not change measured pitch range; a single-line re-voice did fix a rising "First, the big one." | find rising statement endings by pitch and re-voice only those lines
 2026-12-10 speed-square (bang) | a top-view saw drawn edge-on read as "a rod in a fist", and pencil lines drawn after the saw showed on top of the hand | draw tools in their recognisable side profile and layer hands/tools above every mark
