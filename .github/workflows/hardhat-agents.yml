@@ -89,8 +89,8 @@ jobs:
             carousel-pm)   BOOK=playbooks/carousel.md; SLOT="the EVENING carousel (treat it as evening whatever the clock says)" ;;
           esac
           {
-            echo "GRODT=$GITHUB_WORKSPACE/grodt"
-            echo "AUD=$GITHUB_WORKSPACE/audrey"
+            echo "GRODT=$GITHUB_WORKSPACE"
+            echo "AUD=$GITHUB_WORKSPACE/.hhf-audrey"
             echo "NOTIFY_FILE=$RUNNER_TEMP/notify.md"
             echo "SUMMARY_FILE=$RUNNER_TEMP/summary.md"
             echo "ARTIFACT_DIR=$RUNNER_TEMP/out"
@@ -116,7 +116,6 @@ jobs:
         if: steps.pick.outputs.go == 'true'
         uses: actions/checkout@v4
         with:
-          path: grodt
           fetch-depth: 1
 
       - name: Check out audrey (private)
@@ -125,7 +124,7 @@ jobs:
         with:
           repository: grodt9866/audrey
           token: ${{ secrets.AUDREY_REPO_TOKEN }}
-          path: audrey
+          path: .hhf-audrey
           fetch-depth: 1
 
       - name: Set up tools
@@ -135,7 +134,8 @@ jobs:
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
           pip install -q --break-system-packages faster-whisper num2words scipy
           sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
-          for d in grodt audrey; do
+          echo ".hhf-audrey/" >> .git/info/exclude
+          for d in . .hhf-audrey; do
             git -C "$d" config user.name "Hard Hat agents"
             git -C "$d" config user.email "noreply@anthropic.com"
           done
@@ -172,6 +172,11 @@ jobs:
       - name: Report
         if: always() && steps.pick.outputs.go == 'true'
         run: |
+          OUT="$RUNNER_TEMP/claude-execution-output.json"
+          if [ -f "$OUT" ]; then
+            echo "Claude's final message:"; jq -r '[.[] | select(.type=="result")] | last | (.result // "none")' "$OUT" | head -c 1500; echo
+            jq -c '[.[] | select(.type=="system" and .subtype=="init")] | last | .mcp_servers' "$OUT" 2>/dev/null || true
+          fi
           {
             echo "## ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"
             cat "$SUMMARY_FILE" 2>/dev/null
