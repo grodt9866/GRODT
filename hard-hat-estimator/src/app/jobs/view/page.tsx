@@ -22,6 +22,7 @@ import { pluralUnit } from "@/lib/units";
 import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
 import ExtraMaterials from "@/components/ExtraMaterials";
+import JobLabor from "@/components/crew/JobLabor";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -434,6 +435,8 @@ function JobDetail({ job }: { job: Job }) {
           </p>
         </Section>
 
+        {!job.diy && <JobLabor job={job} bidLabor={bid.labor} bidHours={(bidSettings.laborMode ?? "hourly") === "hourly" ? bidSettings.laborHours : undefined} laborRate={bidSettings.laborRate}
+          onUseRate={(r) => { setDraft((d) => { const rest = { ...d }; delete rest.laborRate; return rest; }); update({ bid: { ...bidSettings, laborMode: "hourly", laborRate: r } }); }} />}
         <Button onClick={() => pickTab("quote")}>Next: preview and send the quote</Button>
         </div>}
 

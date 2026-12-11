@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { Clock } from "./crew/icons";
 import { Briefcase, Check, Clipboard, ChevronDown, ChevronLeft, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
 
 /* ---------- Layout ---------- */
@@ -75,6 +76,7 @@ export const SectionTitle = Label;
 const TABS = [
   { href: "/", label: "Estimate", icon: Grid },
   { href: "/jobs", label: "Jobs", icon: Briefcase },
+  { href: "/crew", label: "Crew", icon: Clock },
   { href: "/bids", label: "Bids", icon: Clipboard },
   { href: "/pros", label: "Pros", icon: Users },
   { href: "/prices", label: "Prices", icon: Tag },
@@ -84,9 +86,9 @@ export function TabBar() {
   const path = usePathname().replace(/\/$/, "") || "/";
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-      <div className="mx-auto grid h-16 max-w-xl grid-cols-5">
+      <div className="mx-auto grid h-16 max-w-xl grid-cols-6">
         {TABS.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" ? path === "/" : path.startsWith(href);
+          const active = href === "/" ? path === "/" : path.startsWith(href) || (href === "/crew" && path.startsWith("/timesheet"));
           return (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}
               className={`flex flex-col items-center justify-center gap-1 text-xs font-semibold ${active ? "text-hat-ink" : "text-subtle active:text-fg"}`}>
