@@ -2,6 +2,9 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-11 sticking-door (bang) | gsap fromTo() renders its from-state at build time, so hidden props (screw, driver, pencil) showed on screen from frame 0; and props inside a translated scene group got the scene offset added twice | give every prop fromTo immediateRender:false and position props in their scene's local coordinates
+2026-12-11 sticking-door (bang) | voicing Edward one sentence per call at speed 0.95 and joining with 0.45-0.85 s varied gaps took him from 170 to 148 wpm and raised Audrey's human score 4 -> 6; a long gradient caption band read as a smear | voice tips per sentence with varied gaps from the start; no caption backdrop band
+2026-12-11 sticking-door (bang) | YouTube Short could not post: Buffer's YouTube daily limit and Windsor's 1 upload/day were both used by the long video | on long-video days expect the noon YouTube Short to be blocked unless a route has quota left
 2026-12-10 rim-joist (bang) | after a re-voice the processed voice file (vo_mix) was not rebuilt, so two rounds mixed old narration under new timings | rebuild voice processing + mix in one script every time timing.json changes, then check the whisper transcript of out.mp4
 2026-12-10 rim-joist (bang) | a pipe and cable drawn running "toward the viewer" in the basement elevation read as dangling rods with free ends | draw wall penetrations as end-view rings and cut the foam around them
 2026-12-10 rim-joist (bang) | Speko instructions + speed 0.97 raised Edward's pitch range only ~7% (not audible); re-voicing the close one sentence per call fixed a rising "all winter" ending, and inserting 0.2-0.4 s breaths before key words broke the run-on | for voice, use per-sentence re-voices and targeted breaths, not style instructions
