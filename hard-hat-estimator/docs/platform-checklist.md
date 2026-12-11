@@ -1,0 +1,62 @@
+# Unified construction platform: implementation checklist
+
+Status key: **Done** = works end to end and is tested. **Partial** = works, with the limit named. **Planned** = not built.
+**Needs outside service/hardware** = can't be honestly finished without a backend, a third-party API or a device.
+
+Last updated: 2026-12-11 (System 1 shipped).
+
+## Phase 1 audit (what already existed)
+
+| Area | What was there | Kept / reused |
+|---|---|---|
+| Project record | `Job` in localStorage (`src/lib/jobs.ts`, `jobsRepo`): name, client, address, status | Yes: a job **is** the project. The workspace hangs off its id. |
+| Estimating | 5 calculators (drywall, paint, concrete, framing, roofing), extra materials, prices, sample prices | Yes, unchanged |
+| Bid / financial | Labor, subs, allowances, overhead, markup, rounding, deposit, payment steps, price lock on send | Yes, unchanged |
+| Change orders | Numbered, priced, on the job and the quote PDF | Yes: RFIs now create change orders here |
+| Quotes | Branded PDF, share | Yes |
+| Subcontractor bidding | Bid requests, received bids, accept | Yes |
+| Directory / leads | Local Pros, Open jobs (18 cities) | Yes |
+| Users / roles | None (no accounts, by owner decision for v1) | New role model added (see below) |
+| Backend | None: static GitHub Pages PWA | Not added (needs owner approval) |
+
+## System 1: Project management
+
+| Feature | Status | Notes |
+|---|---|---|
+| Shared project database | **Done** | IndexedDB `hh-pm`: records, history, activity, files. One repository (`src/lib/pm/store.ts`) so a server can replace it. |
+| Project creation / workspace | **Done** | Every job has a workspace at `/project?id=…`, linked from the job screen. |
+| Project dashboard | **Done** | Open RFIs, submittals, punch, overdue, contract (quote + change orders), last daily log, my items, recent activity. |
+| Drawing management + revisions | **Done** | Sheets by number and discipline; every revision kept with file, date, note, who; duplicate sheet numbers refused. |
+| Documents + approvals | **Done** | Folders, versions, send for approval, approve / reject with notes; a new version resets approval. |
+| RFIs | **Done** | Numbered; linked to drawing **and revision**; flags when the drawing has been revised since; ball in court, due, official answers, cost and schedule impact. |
+| Submittals | **Done** | Numbered; spec section, company, reviewer, resubmissions, review decisions (approved / as noted / revise / rejected). |
+| Daily logs | **Done** | One per date; crews with workers and hours (man-hours), work, delays, safety, photos; copy yesterday's crews. |
+| Punch list | **Done** | Numbered; location, drawing, assignee, photos, open → ready to check → closed. |
+| Change orders | **Done** | Existing feature; an RFI with a cost impact makes one in one tap. |
+| Meeting minutes | **Done** | Attendees, items with owner and date; an item becomes a linked task. |
+| Tasks | **Done** | Assignee, due, status, link back to where it came from. |
+| Contractor / sub management | **Done** | Company directory shared across projects (type, trade, contact, license, insurance expiry with an expired warning); people per project with role and company. |
+| Photo documentation | **Done** | Camera or library; gallery; attached to logs and punch items. |
+| Activity history / audit trail | **Done** | Every create, edit, delete, revision, answer and approval with who, when and what changed. Every record keeps its earlier versions. |
+| Comments on any record | **Done** | |
+| Cross-links | **Done** | "Linked to this" on every record (e.g. RFIs and punch items on a drawing). |
+| Project file export / import | **Done** | Records + files + activity in one file; move a project to another device. |
+| Role-based permissions | **Partial** | Owner / admin / PM / superintendent / sub / field worker matrix enforced in every screen and tested. **No sign-in yet**, so the role is picked per device ("I am"): good for keeping a crew phone simple, not security. Real enforcement needs accounts + a server. |
+| Project communication | **Partial** | Comments, RFI / submittal responses, "send to" by email or share sheet. No in-app chat or notifications between people: needs accounts + a server. |
+| Real-time collaboration | **Needs outside service** | Same-device tabs update live. Between people/devices needs a backend (e.g. Supabase, Firebase or our own server) — owner approval required. |
+| Secure document storage | **Partial** | Files stay on the device, never uploaded. Cloud storage with access control needs a backend. |
+| Main backup includes projects | **Planned** | The app-wide backup covers jobs, prices and settings; projects use their own project file for now. |
+
+## Systems 2–6
+
+| System | Status | What exists today |
+|---|---|---|
+| 2. Estimating & financial spreadsheets | **Partial** | Calculators, prices, bid, labor, subs, markup, change orders, payment steps. Not yet: general spreadsheet engine with formulas, Excel import/export (.xlsx), charts, budgets vs actuals, purchase orders, cost codes, inventory. |
+| 3. Scheduling (Gantt) | **Planned** | — |
+| 4. Advanced scheduling (CPM, baselines, leveling) | **Planned** | — |
+| 5. BIM (IFC viewing, elements, clash) | **Planned** | Will need a geometry/IFC engine (e.g. web-ifc, open source) added as a dependency. |
+| 6. Survey & site layout | **Planned** | File-based (CSV/LandXML points) first. GNSS / total-station links **need hardware + vendor SDKs**. |
+
+## Decision waiting on the owner
+
+Multi-user features (sign-in, real permissions, shared projects across people, live updates, cloud files) need a hosted backend and accounts. Per the standing rule, nothing outside is signed up for or deployed without approval.

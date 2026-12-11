@@ -14,7 +14,7 @@ import { calcDrywall, type DrywallInput } from "@/lib/calc/drywall";
 import {
   BottomBar, Button, Card, Section, Disclaimer, ExampleBanner, Footer, IconButton, Label, Modal, NumberField, Page, Pill, Segmented, TextField, Toggle, TopBar, money, useToast,
 } from "@/components/ui";
-import { CALC_ICONS, Close, Download, Eye, Info, Plus, Share, Trash } from "@/components/icons";
+import { Building, CALC_ICONS, ChevronRight, Close, Download, Eye, Info, Plus, Share, Trash } from "@/components/icons";
 import ProGate from "@/components/ProGate";
 import ChangeOrders from "@/components/ChangeOrders";
 import PaymentSteps from "@/components/PaymentSteps";
@@ -190,6 +190,13 @@ function JobDetail({ job }: { job: Job }) {
             <Segmented label="Status" value={job.status ?? "draft"} options={JOB_STATUSES} onChange={(v: JobStatus) => update({ status: v })} />
           </div>
         </Section>
+
+        <Link href={`/project?id=${job.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 active:bg-surface-2">
+          <Building className="h-6 w-6 shrink-0 text-hat-ink" />
+          <span className="min-w-0 flex-1"><span className="block font-semibold">Project workspace</span>
+            <span className="block truncate text-xs text-mute">Drawings, RFIs, submittals, daily logs, punch list, team</span></span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-subtle" />
+        </Link>
 
         <div role="tablist" aria-label="Job sections" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-4 grid grid-cols-4 gap-1 border-b border-line bg-ink/95 px-4 py-2 backdrop-blur-md">
           {TABS.map(([id, label], i) => (

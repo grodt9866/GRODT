@@ -96,4 +96,6 @@ export function clearAllData(): void {
   const keys: string[] = [];
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; if (k.startsWith(KEYS_PREFIX)) keys.push(k); }
   keys.forEach((k) => localStorage.removeItem(k));
+  // Project workspaces (drawings, RFIs, logs, photos) live in the browser's database.
+  try { indexedDB.deleteDatabase("hh-pm"); } catch { /* no IndexedDB */ }
 }

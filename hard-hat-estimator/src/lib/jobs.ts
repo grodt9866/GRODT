@@ -121,6 +121,8 @@ export const jobsRepo = {
   },
   remove(id: string) {
     writeJSON(KEY, jobsRepo.list().filter((j) => j.id !== id));
+    // The job's project records (drawings, RFIs, logs, photos…) go with it.
+    import("./pm/store").then((m) => m.pm.removeProject(id)).catch(() => undefined);
   },
   create(fields: Pick<Job, "name" | "client" | "address">): Job {
     const now = new Date().toISOString();

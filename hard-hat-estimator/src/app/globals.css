@@ -99,3 +99,8 @@ html { scroll-padding-bottom: 7rem; scroll-padding-top: 4.5rem; }
   content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 4px;
   background: repeating-linear-gradient(-45deg, var(--color-hat, #F5B700) 0 10px, #0E0E0E 10px 20px);
 }
+
+/* Project workspace: room for a sidebar and wide lists on desktop. */
+#app:has([data-wide]) { max-width: 80rem; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
