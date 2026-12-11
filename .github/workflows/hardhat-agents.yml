@@ -1,0 +1,192 @@
+# Hard Hat Facts daily jobs, run headless with Claude Code in GitHub Actions.
+# Why: since June 15, 2026, Claude Code GitHub Actions runs bill to the plan's separate
+# Agent SDK credit, not to Kai's weekly Claude limit (Kai, Dec 10, 2026: "do this to save usage").
+#
+# SAFE BY DEFAULT
+# - Scheduled runs do nothing until the job's name is in the repo variable HHF_ACTIONS_JOBS
+#   (comma list: short-noon,short-evening,carousel-am,carousel-pm). Turn a job on here only
+#   after pausing the matching claude.ai scheduled task, or both will post.
+# - Manual runs (Actions tab > Run workflow) default to a DRY RUN: everything is made, nothing is posted.
+#
+# Secrets needed: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`), BUFFER_API_KEY,
+# WINDSOR_API_KEY, SPEKO_API_KEY, AUDREY_REPO_TOKEN (fine-grained token: grodt9866/audrey, Contents read/write).
+name: Hard Hat agents
+
+on:
+  schedule:
+    # Two crons per job: one for Denver winter time (UTC-7), one for summer time (UTC-6).
+    # The "pick" step runs only the one that matches today's offset.
+    - cron: "52 15 * * *"   # noon Short, 8:52 AM MST
+    - cron: "52 14 * * *"   # noon Short, 8:52 AM MDT
+    - cron: "47 19 * * *"   # evening Short, 12:47 PM MST
+    - cron: "47 18 * * *"   # evening Short, 12:47 PM MDT
+    - cron: "47 11 * * *"   # morning carousel, 4:47 AM MST
+    - cron: "47 10 * * *"   # morning carousel, 4:47 AM MDT
+    - cron: "47 22 * * *"   # evening carousel, 3:47 PM MST
+    - cron: "47 21 * * *"   # evening carousel, 3:47 PM MDT
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job
+        type: choice
+        options: [short-noon, short-evening, carousel-am, carousel-pm]
+        default: short-noon
+      dry_run:
+        description: Dry run (make it, post nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hardhat-${{ github.event.schedule || inputs.job }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Pick the job
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          INPUT_JOB: ${{ inputs.job }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+          LIVE_JOBS: ${{ vars.HHF_ACTIONS_JOBS }}
+        run: |
+          set -eu
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            JOB="$INPUT_JOB"; DRY="$INPUT_DRY"
+          else
+            case "$SCHED" in
+              "52 15 * * *") JOB=short-noon;    OFF=-0700 ;;
+              "52 14 * * *") JOB=short-noon;    OFF=-0600 ;;
+              "47 19 * * *") JOB=short-evening; OFF=-0700 ;;
+              "47 18 * * *") JOB=short-evening; OFF=-0600 ;;
+              "47 11 * * *") JOB=carousel-am;   OFF=-0700 ;;
+              "47 10 * * *") JOB=carousel-am;   OFF=-0600 ;;
+              "47 22 * * *") JOB=carousel-pm;   OFF=-0700 ;;
+              "47 21 * * *") JOB=carousel-pm;   OFF=-0600 ;;
+              *) echo "unknown schedule $SCHED"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            if [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then
+              echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            case ",${LIVE_JOBS}," in
+              *",$JOB,"*) ;;
+              *) echo "$JOB is not switched on in HHF_ACTIONS_JOBS; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            DRY=false
+          fi
+          case "$JOB" in
+            short-noon)    BOOK=playbooks/short.md;    SLOT="the NOON slot" ;;
+            short-evening) BOOK=playbooks/short.md;    SLOT="the EVENING slot" ;;
+            carousel-am)   BOOK=playbooks/carousel.md; SLOT="the MORNING carousel (treat it as morning whatever the clock says)" ;;
+            carousel-pm)   BOOK=playbooks/carousel.md; SLOT="the EVENING carousel (treat it as evening whatever the clock says)" ;;
+          esac
+          {
+            echo "GRODT=$GITHUB_WORKSPACE/grodt"
+            echo "AUD=$GITHUB_WORKSPACE/audrey"
+            echo "NOTIFY_FILE=$RUNNER_TEMP/notify.md"
+            echo "SUMMARY_FILE=$RUNNER_TEMP/summary.md"
+            echo "ARTIFACT_DIR=$RUNNER_TEMP/out"
+            echo "RUN_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "DRY_RUN=$DRY"
+            echo "CLAUDE_SESSION=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_ENV"
+          {
+            echo "go=true"
+            echo "job=$JOB"
+            echo "prompt<<HHF_EOF"
+            echo "You are running Kai's Hard Hat Facts job \"$JOB\" in GitHub Actions. Dry run: $DRY."
+            echo "1. Read \$GRODT/.github/agents/actions-runner.md in full and follow it."
+            echo "2. Then read \$GRODT/$BOOK in full and follow it exactly as this job's instructions. You are running $SLOT."
+            if [ "$DRY" = "true" ]; then
+              echo "3. This is a DRY RUN: never wait for a posting time, and post nothing anywhere (see the runner file)."
+            fi
+            echo "HHF_EOF"
+          } >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/out"; : > "$RUNNER_TEMP/notify.md"; : > "$RUNNER_TEMP/summary.md"
+
+      - name: Check out GRODT
+        if: steps.pick.outputs.go == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: grodt
+          fetch-depth: 1
+
+      - name: Check out audrey (private)
+        if: steps.pick.outputs.go == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: grodt9866/audrey
+          token: ${{ secrets.AUDREY_REPO_TOKEN }}
+          path: audrey
+          fetch-depth: 1
+
+      - name: Set up tools
+        if: steps.pick.outputs.go == 'true'
+        run: |
+          set -eu
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
+          pip install -q --break-system-packages faster-whisper num2words scipy
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          for d in grodt audrey; do
+            git -C "$d" config user.name "Hard Hat agents"
+            git -C "$d" config user.email "noreply@anthropic.com"
+          done
+          test -x /usr/bin/google-chrome
+
+      - name: Write MCP config
+        if: steps.pick.outputs.go == 'true'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          SPEKO_API_KEY: ${{ secrets.SPEKO_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          jq -n --arg b "$BUFFER_API_KEY" --arg w "$WINDSOR_API_KEY" --arg s "$SPEKO_API_KEY" '{mcpServers: {
+            Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}},
+            Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}},
+            Speko: {type: "http", url: "https://mcp.speko.ai/mcp", headers: {Authorization: ("Bearer " + $s)}}
+          }}' > "$RUNNER_TEMP/mcp.json"
+
+      - name: Run Claude
+        if: steps.pick.outputs.go == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ steps.pick.outputs.prompt }}
+          claude_args: >-
+            --model claude-opus-5-5
+            --mcp-config ${{ runner.temp }}/mcp.json
+            --permission-mode bypassPermissions
+            --max-turns 600
+
+      - name: Report
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          {
+            echo "## ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"
+            cat "$SUMMARY_FILE" 2>/dev/null
+            if [ -s "$NOTIFY_FILE" ]; then echo; echo "### ⚠️ For Kai"; cat "$NOTIFY_FILE"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$RUNNER_TEMP/mcp.json"
+
+      - name: Keep the files
+        if: always() && steps.pick.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pick.outputs.job }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Email Kai if something needs him
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          if [ -s "$NOTIFY_FILE" ]; then echo "Notification for Kai (see summary)"; exit 1; fi

@@ -2,6 +2,12 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-10 rim-joist (bang) | after a re-voice the processed voice file (vo_mix) was not rebuilt, so two rounds mixed old narration under new timings | rebuild voice processing + mix in one script every time timing.json changes, then check the whisper transcript of out.mp4
+2026-12-10 rim-joist (bang) | a pipe and cable drawn running "toward the viewer" in the basement elevation read as dangling rods with free ends | draw wall penetrations as end-view rings and cut the foam around them
+2026-12-10 rim-joist (bang) | Speko instructions + speed 0.97 raised Edward's pitch range only ~7% (not audible); re-voicing the close one sentence per call fixed a rising "all winter" ending, and inserting 0.2-0.4 s breaths before key words broke the run-on | for voice, use per-sentence re-voices and targeted breaths, not style instructions
+2026-12-10 speed-square (bang) | trimming sentence pauses at Whisper's word end clipped final consonants ("bio" heard as "box") | find the real end of each word by energy before cutting a pause
+2026-12-10 speed-square (bang) | Speko "instructions" for a warmer read did not change measured pitch range; a single-line re-voice did fix a rising "First, the big one." | find rising statement endings by pitch and re-voice only those lines
+2026-12-10 speed-square (bang) | a top-view saw drawn edge-on read as "a rod in a fist", and pencil lines drawn after the saw showed on top of the hand | draw tools in their recognisable side profile and layer hands/tools above every mark
 2026-12-09 roof-start (bang) | a water stream drawn along a surface kept its old path when the shingle under it lifted, so it floated in mid-air | fade or reroute any stream the moment the part it rides on moves
 2026-12-09 roof-start (bang) | an in-plane 180° rotation swung the shingle's corners through the bench top | flip flat parts with scaleY (cos) around their centre, or lift them clear by half the diagonal first
 2026-12-09 roof-start (bang) | one cut-away scene with eased camera moves read as a 45 s stretch with no cut | make most framing changes hard cuts and drop in a second scene (house exterior) every 15 s
