@@ -43,9 +43,10 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /GRODT
           NEXT_PUBLIC_SITE_URL: https://grodt9866.github.io/GRODT
-          # Shared projects (Supabase). Repository variables, not secrets: both are public by design.
-          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          # Shared projects (Supabase). Both values are public by design (they ship in the site's JavaScript);
+          # access is controlled by sign-in and the database functions. Repository variables override them.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://bhtumevcystbxiksgmzi.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_i3flklm00igEQdWxhb1PJg_jcGyMN9h' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hard-hat-estimator/out

@@ -1,5 +1,8 @@
 # Shared projects (Supabase) — setup
 
+**Status (2026-12-11): connected.** Project `bhtumevcystbxiksgmzi` (us-west-2). Migration applied, sign-in URLs set,
+build settings in `.github/workflows/deploy-estimator.yml`. Still to do: an email sender (step 5), which also unlocks the sign-in code in the email (step 4).
+
 The app works without this: projects stay on each device. Connecting Supabase turns
 on sign-in, sharing a project with a team, server-checked roles, live sync and cloud files.
 Until the two GitHub variables below are set, the live site shows none of it.
