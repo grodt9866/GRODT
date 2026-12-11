@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Briefcase, Check, Clipboard, ChevronDown, ChevronLeft, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
+import { Briefcase, Building, Check, Clipboard, ChevronDown, ChevronLeft, Close, Grid, Info, Minus, Plus, Tag, Users } from "./icons";
+import { tabsFor, useProfile, type TabId } from "@/lib/profile";
 
 /* ---------- Layout ---------- */
 
@@ -72,20 +73,23 @@ export function Section({ title, summary, defaultOpen = false, id, children }: {
 /** Kept for older imports. */
 export const SectionTitle = Label;
 
-const TABS = [
-  { href: "/", label: "Estimate", icon: Grid },
-  { href: "/jobs", label: "Jobs", icon: Briefcase },
-  { href: "/bids", label: "Bids", icon: Clipboard },
-  { href: "/pros", label: "Pros", icon: Users },
-  { href: "/prices", label: "Prices", icon: Tag },
-];
+const TABS: Record<TabId, { href: string; label: string; icon: typeof Grid }> = {
+  estimate: { href: "/", label: "Estimate", icon: Grid },
+  jobs: { href: "/jobs", label: "Jobs", icon: Briefcase },
+  leads: { href: "/leads", label: "Leads", icon: Building },
+  bids: { href: "/bids", label: "Bids", icon: Clipboard },
+  pros: { href: "/pros", label: "Pros", icon: Users },
+  prices: { href: "/prices", label: "Prices", icon: Tag },
+};
 
 export function TabBar() {
   const path = usePathname().replace(/\/$/, "") || "/";
+  // Tabs follow the role picked at setup; until it loads, the default set (same as the static HTML).
+  const { profile } = useProfile();
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
       <div className="mx-auto grid h-16 max-w-xl grid-cols-5">
-        {TABS.map(({ href, label, icon: Icon }) => {
+        {tabsFor(profile?.role).map((t) => TABS[t]).map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? path === "/" : path.startsWith(href);
           return (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}

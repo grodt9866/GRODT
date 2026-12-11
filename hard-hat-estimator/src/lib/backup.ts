@@ -1,6 +1,7 @@
 "use client";
 /** Export / import everything this app stores, so jobs survive a lost phone or cleared browser. */
 import { readJSON, writeJSON } from "./storage";
+import { isProfile } from "./profile";
 
 const KEYS_PREFIX = "hh:";
 
@@ -67,6 +68,7 @@ export const RESTORABLE: Record<string, (v: unknown) => boolean> = {
   "sample-adjust": (v) => typeof v === "number" && Number.isFinite(v) && v >= 0.1 && v <= 10,
   "pros-where": (v) => typeof v === "string" && v.length < 100,
   "bids-state": (v) => typeof v === "string" && v.length <= 2,
+  profile: isProfile,
 };
 
 /** What a backup file holds, checked but not yet written. */

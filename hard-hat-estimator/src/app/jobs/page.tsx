@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { jobsRepo, useJobs, JOB_STATUSES } from "@/lib/jobs";
 import { applyBackup, clearAllData, exportBackup, readBackup } from "@/lib/backup";
 import { useStored } from "@/lib/storage";
@@ -44,6 +44,13 @@ export default function JobsPage() {
   const backupRef = useRef<HTMLInputElement>(null);
   const [toast, showToast] = useToast();
   const [lastBackup, setLastBackup] = useStored<string>("last-backup", "");
+  // "/jobs?new=1" (from the home screen's first step) opens the new job form.
+  // "/jobs?new=bids" also lands on the job's bid request once it's made.
+  const [thenBids, setThenBids] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("new");
+    if (q !== null) { setOpen(true); setThenBids(q === "bids"); }
+  }, []);
 
   const newBtn = (
     <Button size="md" className="mr-1" onClick={() => setOpen(true)}><Plus className="h-5 w-5" />New</Button>
@@ -175,7 +182,7 @@ export default function JobsPage() {
           const job = jobsRepo.create({ name: form.name.trim(), client: form.client.trim(), address: form.address.trim() });
           setForm({ name: "", client: "", address: "" });
           setOpen(false);
-          router.push(`/jobs/view?id=${job.id}`);
+          router.push(`/jobs/view?id=${job.id}${thenBids ? "#bids" : ""}`);
         }}>
           <TextField label="Job name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="Smith basement" />
           <TextField label="Client" value={form.client} onChange={(v) => setForm({ ...form, client: v })} placeholder="Jane Smith" />
