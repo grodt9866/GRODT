@@ -2,6 +2,9 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-11 running-toilet (bang) | GSAP fromTo with x on an SVG <g> that already had transform=translate(60,270) replaced the x offset, so every TIP tag sat at x=0, half off the left edge | animate tags from x:-20 to their real x (or wrap in an inner group); check a still of every tag
+2026-12-11 running-toilet (bang) | Speko 'instructions' (energetic contractor) on tip openers raised Edward's median pitch from ~145 Hz to 200-264 Hz, so it would sound like a different speaker; kept the plain takes and human-not-AI stayed 5 | for variety, re-voice single lines without style instructions and check median pitch stays within ~20 Hz of the rest
+2026-12-11 running-toilet (bang) | slow 0.3 s fades on the link card and the timer board were not detected as cuts (6.1 s 'no cut' stretch) and props sat 55 px above the bench (floating) | bring cards/boards in with a hard 0.1 s cut plus a camera change behind them, and set every prop's bottom on its surface with a contact shadow
 2026-12-11 sticking-door (bang) | gsap fromTo() renders its from-state at build time, so hidden props (screw, driver, pencil) showed on screen from frame 0; and props inside a translated scene group got the scene offset added twice | give every prop fromTo immediateRender:false and position props in their scene's local coordinates
 2026-12-11 sticking-door (bang) | voicing Edward one sentence per call at speed 0.95 and joining with 0.45-0.85 s varied gaps took him from 170 to 148 wpm and raised Audrey's human score 4 -> 6; a long gradient caption band read as a smear | voice tips per sentence with varied gaps from the start; no caption backdrop band
 2026-12-11 sticking-door (bang) | YouTube Short could not post: Buffer's YouTube daily limit and Windsor's 1 upload/day were both used by the long video | on long-video days expect the noon YouTube Short to be blocked unless a route has quota left
