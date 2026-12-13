@@ -56,8 +56,8 @@ jobs:
           SCHED: ${{ github.event.schedule }}
           INPUT_JOB: ${{ inputs.job }}
           INPUT_DRY: ${{ inputs.dry_run }}
-          # Shorts switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
-          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening"
+          # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,carousel-pm"
         run: |
           set -eu
           if [ "$EVENT" = "workflow_dispatch" ]; then
