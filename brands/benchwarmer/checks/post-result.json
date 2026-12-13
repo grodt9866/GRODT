@@ -1,9 +1,9 @@
 {
- "id": "BW-2026-12-13-noon",
- "started": "2026-12-13T18:28:25.449Z",
+ "id": "BW-2026-12-13-evening",
+ "started": "2026-12-13T21:20:49.457Z",
  "assets": [
   {
-   "id": "6b1ee3c92fc1563b904ac8d0",
+   "id": "6b1f0c31ee74fb26b3c21ad6",
    "status": "ready"
   }
  ],
@@ -11,23 +11,23 @@
   {
    "channelId": "6b1ecfddce80d47a499f6484",
    "ok": true,
-   "id": "6b1ee3cb5f81751efe228d1d",
+   "id": "6b1f0c33cc218f1d97cc0f2c",
    "status": "scheduled",
    "mode": "customScheduled",
-   "dueAt": "2026-12-13T12:00:00-07:00"
+   "dueAt": "2026-12-13T18:00:00-07:00"
   },
   {
    "channelId": "6b1ecfb7ce80d47a499f5c65",
    "ok": true,
-   "id": "6b1ee3cb5f81751efe228d1e",
+   "id": "6b1f0c33cc218f1d97cc0f2f",
    "status": "scheduled",
    "mode": "customScheduled",
-   "dueAt": "2026-12-13T12:00:00-07:00"
+   "dueAt": "2026-12-14T00:00:00-07:00"
   }
  ],
  "asset_status": [
   "ready"
  ],
  "ok": true,
- "finished": "2026-12-13T18:28:27.910Z"
+ "finished": "2026-12-13T21:20:51.808Z"
 }
