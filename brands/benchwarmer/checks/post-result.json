@@ -1,33 +1,65 @@
 {
- "id": "BW-2026-12-13-evening",
- "started": "2026-12-13T21:20:49.457Z",
+ "id": "BW-2026-12-13-carousel-pm",
+ "started": "2026-12-13T23:56:19.684Z",
  "assets": [
   {
-   "id": "6b1f0c31ee74fb26b3c21ad6",
+   "id": "6b1f30a327e599f27e6845b4",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a4ee74fb26b3c2380d",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a5936793d3fd2a9be3",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a5485fe0072f211beb",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a6199b1d116ca24995",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a7485fe0072f211bec",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a78181bcd746190267",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a875ca88f1d01cef85",
+   "status": "ready"
+  },
+  {
+   "id": "6b1f30a927e599f27e6845b6",
    "status": "ready"
   }
  ],
  "posts": [
   {
-   "channelId": "6b1ecfddce80d47a499f6484",
+   "channelId": "6b1ecfb7ce80d47a499f5c65",
    "ok": true,
-   "id": "6b1f0c33cc218f1d97cc0f2c",
+   "id": "6b1f30aa409ff957989e0b76",
    "status": "scheduled",
    "mode": "customScheduled",
    "dueAt": "2026-12-13T18:00:00-07:00"
-  },
-  {
-   "channelId": "6b1ecfb7ce80d47a499f5c65",
-   "ok": true,
-   "id": "6b1f0c33cc218f1d97cc0f2f",
-   "status": "scheduled",
-   "mode": "customScheduled",
-   "dueAt": "2026-12-14T00:00:00-07:00"
   }
  ],
  "asset_status": [
+  "ready",
+  "ready",
+  "ready",
+  "ready",
+  "ready",
+  "ready",
+  "ready",
+  "ready",
   "ready"
  ],
  "ok": true,
- "finished": "2026-12-13T21:20:51.808Z"
+ "finished": "2026-12-13T23:56:26.388Z"
 }
