@@ -42,8 +42,6 @@ on:
     - cron: "47 10 * * *"   # carousel-am (MDT)
     - cron: "47 22 * * *"   # carousel-pm (MST)
     - cron: "47 21 * * *"   # carousel-pm (MDT)
-    - cron: "5 17,2 * * *"   # comments (MST)
-    - cron: "5 16,1 * * *"   # comments (MDT)
   workflow_dispatch:
     inputs:
       job:
@@ -139,8 +137,6 @@ jobs:
               "47 10 * * *") JOB=carousel-am; OFF=-0600 ;;
               "47 22 * * *") JOB=carousel-pm; OFF=-0700 ;;
               "47 21 * * *") JOB=carousel-pm; OFF=-0600 ;;
-              "5 17,2 * * *") JOB=comments; OFF=-0700 ;;
-              "5 16,1 * * *") JOB=comments; OFF=-0600 ;;
               *) echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi

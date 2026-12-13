@@ -17,7 +17,7 @@ Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md 
 | `audrey` | 12:00 AM | Audrey midnight review | Review the day's newest posted Short and long video; write lessons for tomorrow |
 | `metric` | 11:05 PM (Sunday: + weekly report) | Metric nightly + weekly | Real numbers from Buffer, daily report, Sunday weekly report, recommendations |
 | `hunter` | 7:17 PM Tue + Fri | Hunter hook research | Viral football hooks research, update `knowledge/hook-patterns.md` |
-| `comments` | 10:05 AM, 7:05 PM | comment replies | Reply to new comments on Benchwarmer posts (Windsor, Benchwarmer accounts only) |
+| `comments` | OFF (Kai, Dec 13, 2026: doesn't want comment replies) | comment replies | Manual run only |
 | `milestones` | 7:22 PM | milestone call | Followers 1K/2.5K/5K/10K…, a post passing 100K views → notify Kai (no phone call: Benchwarmer has no Speko key) |
 
 TikTok (Kai, Dec 13, 2026: carousels at 6 AM and 6 PM): 6 AM carousel, 12 PM video, 6 PM carousel, 12 AM video. Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
@@ -76,6 +76,7 @@ Post `BW-<today>-long` (a brief). Research every chapter (scout.md), write the f
 Buffer list_posts for the Benchwarmer TikTok channel (last 26 h to +48 h). A FAILURE = status error, due in the last 24 h, no sent/scheduled twin (videos and carousels both). Re-post by `edit_post` on that same post (never a second copy), only if the TikTok rules allow now or within 6 h; otherwise notify. At most one re-post per run. Nothing failed → one summary line.
 
 ## comments
+OFF: no schedule (Kai, Dec 13, 2026: "I honestly don't care about comment replies"). Runs only if started by hand.
 Reply to new comments on Benchwarmer posts in Benchwarmer's voice (confident, funny, knowledgeable; never mean; argue the football, not the person), like Hard Hat's comment replies. Windsor (`Windsor_ai_for_Social_Media`): use ONLY the Benchwarmer TikTok (benchwarmer126) and YouTube ("Benchwarmer") accounts; if get_connectors shows neither, write one summary line ("Benchwarmer accounts not in Windsor yet") and stop: never touch any other account (Hard Hat's 17841439136614585, 144256, hardhat258 are off-limits). At most 20 replies a run, skip spam and anything hostile, no links, no claims Atlas hasn't verified. Log replied comment ids in `$AUD/brands/benchwarmer/data/comments.json` so nothing gets two replies.
 
 ## watchdog (read-only)
