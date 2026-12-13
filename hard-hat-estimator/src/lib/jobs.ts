@@ -66,6 +66,8 @@ export interface Job {
   /** Scope changes agreed after the quote went out, numbered in order. */
   changeOrders?: ChangeOrder[];
   /** Suggested schedule from the Estimator: dated phases from a start date. */
+  /** The open public contract this job prices (from the Bids tab). */
+  contract?: { id: string; url: string; due: string };
   timeline?: { start: string; finish: string; phases: { name: string; start: string; end: string; days: number; wait?: string }[] };
   /** Prices frozen when the quote was sent, so editing Prices later doesn't change a sent bid. */
   priceLock?: { at: string; prices: Record<string, number>; fromSamples?: boolean; /** Bid price on the last quote sent. */ total?: number };

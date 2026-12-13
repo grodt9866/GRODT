@@ -27,6 +27,7 @@ interface Draft {
   photos: { fileId: string; name: string; mime: string; size: number; caption: string }[];
   start: string;
   notes: string;
+  contract?: { id: string; url: string; due: string };
 }
 const today = () => new Date().toISOString().slice(0, 10);
 const fresh = (): Draft => ({ id: newId(), name: "", client: "", address: "", job: { ...JOB_DEFAULTS }, trades: [], states: {}, photos: [], start: today(), notes: "" });
@@ -98,7 +99,8 @@ export default function EstimatorPage() {
     const name = q.get("name"); const trade = q.get("trade") as CalculatorId | null;
     if (!name && !trade) return;
     setD({ ...fresh(), name: (name ?? "").slice(0, 120), address: (q.get("area") ?? "").slice(0, 120), notes: (q.get("scope") ?? "").slice(0, 2000),
-      trades: trade && TRADE_ORDER.includes(trade) ? [trade] : [] });
+      trades: trade && TRADE_ORDER.includes(trade) ? [trade] : [],
+      contract: q.get("contract") ? { id: q.get("contract")!.slice(0, 80), url: q.get("url") ?? "", due: q.get("due") ?? "" } : undefined });
     window.history.replaceState(null, "", window.location.pathname);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);
@@ -141,6 +143,7 @@ export default function EstimatorPage() {
         client: draft.client.trim(), address: draft.address.trim(), scope, status: "draft", createdAt: now, updatedAt: now,
         items: est.trades.map((t) => ({ id: newId(), calculator: t.trade, title: t.title, inputs: t.inputs, lines: t.lines, stats: t.stats, addedAt: now })),
         bid: { ...DEFAULT_BID, laborHours: est.hours, laborRate: profile.laborRate, overheadPct: profile.overheadPct, markupPct: profile.markupPct, taxPct: profile.taxPct, roundTo: 10 },
+        ...(draft.contract ? { contract: draft.contract } : {}),
         timeline: { start: plan.phases[0]?.start ?? draft.start, finish: plan.finish, phases: plan.phases.map((p) => ({ name: `${SPECS[p.trade].title}: ${p.name}`, start: p.start, end: p.end, days: p.days, wait: p.waitDays ? `${p.waitLabel} (${p.waitDays} day${p.waitDays === 1 ? "" : "s"})` : undefined })) },
       };
       if (jobsRepo.get(job.id)) job.id = newId();

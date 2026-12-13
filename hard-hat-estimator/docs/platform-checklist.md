@@ -16,6 +16,7 @@ Last updated: 2026-12-13 (Estimator tab added; System 1 and the subs marketplace
 | Quotes | Branded PDF, share | Yes |
 | Subcontractor bidding | Bid requests, received bids, accept | Yes |
 | Directory / leads | Local Pros, Open jobs (18 cities) | Yes |
+| Open public contracts | **Added 2026-12-13**: Bids tab lists open construction solicitations from NYC (City Record) and LA (RAMP LA), refreshed daily by `scripts/fetch-bids.mjs`. Suggested bid = agency estimate, else the middle of similar awards in that city (last 18 months), adjusted for the user's overhead and markup. "Price it" opens the Estimator; the saved job shows as "Your bid". Qualification lists get no price. More cities need sources with due dates and links; federal (SAM.gov) needs an API key signup (owner approval). | New |
 | Users / roles | None (no accounts, by owner decision for v1) | New role model added (see below) |
 | Backend | None: static GitHub Pages PWA | Not added (needs owner approval) |
 
