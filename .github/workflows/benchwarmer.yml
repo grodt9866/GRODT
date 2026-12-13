@@ -153,6 +153,7 @@ jobs:
             echo "You are running BENCHWARMER job \"$JOB\" in GitHub Actions. Dry run: $DRY. Denver time now: $(TZ=America/Denver date '+%a %Y-%m-%d %H:%M')."
             echo "Read \$GITHUB_WORKSPACE/brands/benchwarmer/playbook.md in full and follow its rules and the \"$JOB\" section. Brand data and agent files: \$AUD/brands/benchwarmer/."
             if [ -n "$POST" ]; then echo "Work on post $POST."; fi
+            echo "Kai's rule (Dec 13, 2026): get the posts out no matter what. If a step fails, try another way before giving up. Before you stop for ANY reason, write a one-line summary to \$SUMMARY_FILE, and if this slot's post was not made and scheduled, write why to \$NOTIFY_FILE."
             if [ "$DRY" = "true" ]; then echo "DRY RUN: publish, upload and schedule nothing anywhere; never wait for a posting time; make and review only."; fi
             echo "BW_EOF"
           } >> "$GITHUB_OUTPUT"
@@ -207,6 +208,7 @@ jobs:
       - name: Report
         if: always() && steps.pick.outputs.go == 'true'
         run: |
+          if [ ! -s "$SUMMARY_FILE" ] && [ ! -s "$NOTIFY_FILE" ]; then echo "Benchwarmer ${{ steps.pick.outputs.job }} ended without a summary: nothing confirmed made or scheduled. Check the slot." > "$NOTIFY_FILE"; fi
           { echo "## Benchwarmer ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"; cat "$SUMMARY_FILE" 2>/dev/null
             if [ -s "$NOTIFY_FILE" ]; then echo; echo "### For Kai"; cat "$NOTIFY_FILE"; fi; } >> "$GITHUB_STEP_SUMMARY"
           rm -f "$RUNNER_TEMP/mcp.json"
