@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { companyName, dedupeJobs, genericJob, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
+import { arcDay, companyName, dedupeJobs, jobFromAspen, jobFromBoulder, jobFromDenver, permitPullers, genericJob, jobFromFiling, jobFromLA, jobFromSF, jobFromSeattle, linkLeads, sentenceCase, shortDescription, tradesFor, unsafeFacades } from "../../scripts/leads-core.mjs";
 
 const row = (over: Record<string, string> = {}) => ({
   job_filing_number: "M01234567-I1", house_no: "425", street_name: "WEST END   AVENUE", borough: "Manhattan", postcode: "10024",
@@ -94,5 +94,53 @@ describe("Other cities and counties", () => {
     expect(genericJob({ ...base, status: "Issued", issued: "2026-11-25", contractor: "BIG BUILDERS INC" })?.contractor).toBe("Big Builders INC");
     expect(genericJob({ ...base, status: "Finaled" })).toBeNull();
     expect(genericJob({ ...base, status: "Withdrawn" })).toBeNull();
+  });
+});
+
+describe("Colorado permits", () => {
+  const denver = { PERMIT_NUM: "2026-RESCON-0003265", ADDRESS: "843 N Ogden ST", CLASS: "Alteration/Tenant Finish", VALUATION: 51843,
+    CONTRACTOR_NAME: "WH CONSTRUCTION LLC", DATE_ISSUED: Date.UTC(2026, 11, 10), DATE_RECEIVED: Date.UTC(2026, 10, 2), FINAL_DATE: null, CANCEL: null, NEIGHBORHOOD: "Capitol Hill" };
+  it("reads a Denver permit as permitted, with the company and a remodel trade", () => {
+    const j = jobFromDenver(denver, "Residential")!;
+    expect(j).toMatchObject({ kind: "permitted", addr: "843 N Ogden St", region: "Capitol Hill", cost: 51843, issued: "2026-12-10", filed: "2026-11-02", contractor: "WH Construction LLC" });
+    expect(j.trades).toContain("drywall");
+  });
+  it("drops finished or cancelled Denver permits", () => {
+    expect(jobFromDenver({ ...denver, FINAL_DATE: Date.UTC(2026, 11, 11) }, "Residential")).toBeNull();
+    expect(jobFromDenver({ ...denver, CANCEL: Date.UTC(2026, 11, 11) }, "Residential")).toBeNull();
+  });
+  const boulder = { PermitNum: "BLD-SFD2026-00700", PermitType: "Building Permit - Single Family Detached Dwelling", PermitWorkType: "Alteration",
+    Description: "Remodel of the primary bathroom", AppliedDate: "2026-12-01", IssuedDate: null, StatusCurrent: "Received", OriginalAddress: "325 FOX CT",
+    OriginalZip: "80302", EstProjectCost: "30000.0", ContractorCompanyName: "Waiting for Licensed Contractor" };
+  it("treats a Boulder application waiting for a contractor as an open job", () => {
+    expect(jobFromBoulder(boulder)).toMatchObject({ kind: "open", addr: "325 Fox Ct", zip: "80302", cost: 30000, type: "Single Family Detached Dwelling" });
+  });
+  it("skips a Boulder application that already names a contractor, and non-building permits", () => {
+    expect(jobFromBoulder({ ...boulder, ContractorCompanyName: "ACME BUILDERS LLC" })).toBeNull();
+    expect(jobFromBoulder({ ...boulder, PermitType: "Sign Permit" })).toBeNull();
+    expect(jobFromBoulder({ ...boulder, IssuedDate: "2026-12-05", ContractorCompanyName: "ACME BUILDERS LLC" })).toMatchObject({ kind: "permitted", contractor: "Acme Builders LLC" });
+  });
+  it("never copies Aspen's applicant (a person)", () => {
+    const j = jobFromAspen({ Permit__Number: "26-4233", Address__Street: "455 RIO GRANDE PL", Type: "Building", Status: "New Application", Applicant: "Jane Doe",
+      New_Application_Date: Date.UTC(2026, 11, 1), Issue_Date: null, Description: "Kitchen remodel", Valuation: 90000, Class_of_Work: "Alteration", Use_of_Building: "Commercial" })!;
+    expect(j).toMatchObject({ kind: "open", addr: "455 Rio Grande Pl", filed: "2026-12-01" });
+    expect(JSON.stringify(j)).not.toContain("Jane");
+  });
+  it("arcDay reads epoch and text dates", () => {
+    expect(arcDay(Date.UTC(2026, 0, 5))).toBe("2026-01-05");
+    expect(arcDay("2026-02-03")).toBe("2026-02-03");
+    expect(arcDay(null)).toBe("");
+  });
+  it("ranks who is pulling permits, merging spellings and leaving out owners and people", () => {
+    const p = permitPullers([
+      { name: "THRASHER INC", cost: 1000, date: "2026-12-01", type: "Repair" },
+      { name: "Thrasher, Inc.", cost: 2000, date: "2026-12-09", type: "Repair" },
+      { name: "DBS INC DBA COLORADO STRUCTURAL REPAIR", cost: 500, date: "2026-12-02", type: "Repair" },
+      { name: "ENERGY TRANSITION PARTNERS INC dba", cost: 10, date: "2026-12-02", type: "Electrical" },
+      { name: "HOME OWNER", cost: 9, date: "2026-12-02", type: "Addition" },
+      { name: "John Smith", cost: 9, date: "2026-12-02", type: "Addition" },
+    ]);
+    expect(p[0]).toMatchObject({ name: "Thrasher INC", permits: 2, value: 3000, last: "2026-12-09", types: ["Repair"] });
+    expect(p.map((x) => x.name)).toEqual(["Thrasher INC", "DBS INC", "Energy Transition Partners INC"]);
   });
 });

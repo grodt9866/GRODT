@@ -6,6 +6,8 @@
 //   Los Angeles: LADBS building permits submitted (gwh9-jnip)
 //   San Francisco: DBI building permits (i98e-djp9)
 //   Seattle: SDCI building permits (76t5-zqzr)
+//   Colorado (ArcGIS): Denver construction permits, Boulder construction permits, Aspen permits in review
+// Denver and Boulder also give "who's pulling permits": permits per contractor company (permitPullers).
 // No person's name is ever copied out: only the building, the work and the dates.
 
 /** Trades the app's calculators cover, matched on the job description. */
@@ -171,7 +173,8 @@ const BUSINESS = /\b(L\.?L\.?C|INC|CORP\w*|CO|COMPANY|LTD|L\.?L?\.?P|PLLC|CONSTR
 export function companyName(s) {
   const t = tidy(String(s || "").replace(/^"|"$/g, ""));
   if (!t || !BUSINESS.test(t)) return "";
-  return t === t.toUpperCase() ? title(t).replace(/\b(Llc|Inc|Hvac|Lp|Llp|Pllc)\b/g, (m) => m.toUpperCase()) : t;
+  // ALL CAPS → Title Case, keeping suffixes and vowel-less abbreviations (DBS, WH) upper.
+  return t === t.toUpperCase() ? title(t).replace(/\b(Llc|Inc|Hvac|Lp|Llp|Pllc)\b/g, (m) => m.toUpperCase()).replace(/\b[B-DF-HJ-NP-TV-Z][b-df-hj-np-tv-z]{1,3}\b/g, (m) => m.toUpperCase()) : t;
 }
 
 /**
@@ -189,4 +192,77 @@ export function genericJob(f) {
   if (!j) return null;
   const contractor = permitted ? companyName(f.contractor) : "";
   return { ...j, kind: permitted ? "permitted" : "open", ...(permitted ? { issued: day(f.issued || f.filed) } : {}), ...(contractor ? { contractor } : {}) };
+}
+
+// ---------- Colorado (ArcGIS feeds: Denver, Boulder, Aspen) ----------
+
+/** ArcGIS dates come as epoch milliseconds (Denver, Aspen) or as text (Boulder). */
+export const arcDay = (v) => (v == null || v === "" ? "" : typeof v === "number" ? new Date(v).toISOString().slice(0, 10) : day(v));
+
+/** Denver lists a permit class but no description: say what the class means so trades can be matched. */
+const DENVER_CLASS = {
+  "New Building": "New building", "Addition": "Addition", "Alteration/Tenant Finish": "Interior remodel or tenant finish",
+  "Repair/Replace": "Repair or replace", "Phased Construction": "Phased construction", "Foundation Only/Excavation": "Foundation and excavation",
+  "New Non-Building Structure": "New structure (not a building)",
+};
+/** Denver residential / commercial construction permits (issued, with the contractor). */
+export function jobFromDenver(r, kind) {
+  if (!r || r.CANCEL || r.FINAL_DATE || !DENVER_CLASS[r.CLASS]) return null;
+  return genericJob({
+    id: r.PERMIT_NUM, addr: streetAddress(r.ADDRESS), region: title(r.NEIGHBORHOOD), area: title(r.NEIGHBORHOOD),
+    cost: r.VALUATION, desc: DENVER_CLASS[r.CLASS], type: `${kind}: ${r.CLASS}`, isNew: r.CLASS === "New Building",
+    status: "Issued", filed: arcDay(r.DATE_RECEIVED), issued: arcDay(r.DATE_ISSUED), contractor: r.CONTRACTOR_NAME, bldg: kind,
+  });
+}
+
+/** Boulder construction permits: open until issued; "Waiting for Licensed Contractor" means nobody is hired. */
+export const BOULDER_TYPES = /^(Building Permit|Roofing Replacement|Siding Replacement)/;
+export const boulderContractor = (s) => (/waiting for/i.test(s || "") ? "" : String(s || ""));
+export function jobFromBoulder(r) {
+  if (!r || !BOULDER_TYPES.test(r.PermitType || "")) return null;
+  const contractor = boulderContractor(r.ContractorCompanyName);
+  // Filed with a contractor already named: not a lead (but still counted as a permit pulled).
+  if (!r.IssuedDate && companyName(contractor)) return null;
+  return genericJob({
+    id: r.PermitNum, addr: streetAddress(r.OriginalAddress), zip: r.OriginalZip, cost: r.EstProjectCost,
+    desc: [r.PermitWorkType, r.Description].filter(Boolean).join(". "), isNew: /new/i.test(r.PermitWorkType || ""),
+    type: String(r.PermitType || "").replace(/^Building Permit - /, "").replace(/ Permit$/, ""),
+    status: r.StatusCurrent, filed: arcDay(r.AppliedDate), issued: arcDay(r.IssuedDate), contractor,
+    url: `https://www.google.com/search?q=${encodeURIComponent(`Boulder permit ${r.PermitNum}`)}`,
+  });
+}
+
+/** Aspen building permits still in review (the applicant is a person, so it's never copied). */
+export function jobFromAspen(r) {
+  if (!r || r.Issue_Date || !/^Building/i.test(r.Type || "")) return null;
+  return genericJob({
+    id: r.Permit__Number, addr: streetAddress(r.Address__Street), cost: r.Valuation,
+    desc: [r.Class_of_Work, r.Description].filter(Boolean).join(". "), isNew: /^New/i.test(r.Class_of_Work || ""),
+    type: [r.Type, r.Class_of_Work].filter(Boolean).join(": "), status: r.Status, filed: arcDay(r.New_Application_Date), bldg: r.Use_of_Building,
+  });
+}
+
+/**
+ * "Who's pulling permits": permits per contractor company over a window, busiest first.
+ * rows: { name, cost, date, type }. Owner-builders and people's names are left out.
+ */
+export function permitPullers(rows, top = 60) {
+  const by = new Map();
+  for (const r of rows) {
+    // "X INC DBA Y": show the trade name Y, or X when Y alone doesn't read as a company.
+    const [legal, trade] = String(r.name || "").replace(/[,\s]+D\/?B\/?A\.?$/i, "").split(/\s+D\/?B\/?A\s+/i);
+    const name = (trade && companyName(trade)) || companyName(legal);
+    if (!name || /\b(home ?owner|owner)\b/i.test(name)) continue;
+    const key = name.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(llc|inc|corp|corporation|co|company|ltd)\b/g, "").replace(/\s+/g, "");
+    const p = by.get(key) ?? { name, permits: 0, value: 0, last: "", types: new Map() };
+    p.permits++; p.value += Math.max(0, Math.round(Number(r.cost) || 0));
+    if (r.date > p.last) p.last = r.date;
+    const t = tidy(r.type);
+    if (t) p.types.set(t, (p.types.get(t) ?? 0) + 1);
+    by.set(key, p);
+  }
+  return [...by.values()]
+    .sort((a, b) => b.permits - a.permits || b.value - a.value)
+    .slice(0, top)
+    .map((p) => ({ name: p.name, permits: p.permits, value: p.value, last: p.last, types: [...p.types].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t) }));
 }
