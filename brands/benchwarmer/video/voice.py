@@ -1,20 +1,24 @@
-import json, re, numpy as np, soundfile as sf, sys
-from kokoro_onnx import Kokoro
-k = Kokoro("/home/claude/kk/kokoro-v1.0.onnx", "/home/claude/kk/voices-v1.0.bin")
-s = json.load(open(sys.argv[1])); voice = sys.argv[2] if len(sys.argv) > 2 else 'am_michael'
-# one TTS call per sentence so each line gets its own intonation
+import json, re, glob, os, subprocess, numpy as np, soundfile as sf, sys
+# Benchwarmer voiceover assembler. Voice = EDWARD (Speko inworld-tts-2), one clip per sentence saved as raw_0.wav, raw_1.wav ...
+# Usage: python3 voice.py script.json --raw <dir>   -> vo.wav + lines.json
+s = json.load(open(sys.argv[1]))
+if '--raw' not in sys.argv: sys.exit('Benchwarmer uses Edward (Speko). Voice each sentence, save raw_N.wav, then: voice.py script.json --raw <dir>')
+d = sys.argv[sys.argv.index('--raw') + 1]
 lines = [x.strip() for x in re.split(r'(?<=[.?!])\s+', s['narration']) if x.strip()]
-say = {"Fifty-three feet, four inches apart.": "Fifty three feet, four inches apart.",
-       "Wide-side run or short-side throw?": "Wide side run, or short side throw?",
-       "Comment what your school runs, and send this to your O.C.": "Comment what your school runs, and send this to your O C."}
-pauses = [0.18,0.32,0.38,0.28,0.42,0.30,0.22,0.36,0.30,0.44,0.26,0.40,0.34,0.30,0.28]
-out=[]; t=0.12; sr=24000; seg=[]; audio=[np.zeros(int(0.12*sr),np.float32)]
-for i,l in enumerate(lines):
-    a, sr = k.create(say.get(l,l), voice=voice, speed=1.06, lang="en-us")
-    a = a.astype(np.float32)
-    # trim leading/trailing silence
-    nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0,nz[0]-240):nz[-1]+480]
+files = sorted(glob.glob(os.path.join(d, 'raw_*.wav')), key=lambda f: int(re.findall(r'raw_(\d+)', f)[0]))
+if len(files) != len(lines): sys.exit(f'{len(files)} clips for {len(lines)} sentences: one raw_N.wav per sentence')
+sr = 24000
+pauses = [0.32,0.48,0.40,0.55,0.36,0.62,0.44,0.38,0.70,0.42]   # varied, a little longer before key points
+seg=[]; audio=[]; t=0.0
+for i,(l,f) in enumerate(zip(lines, files)):
+    tmp = f + '.24k.wav'
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-ac','1','-ar',str(sr),tmp], check=True)
+    a,_ = sf.read(tmp, dtype='float32'); os.remove(tmp)
+    nz = np.where(np.abs(a) > 0.01)[0]
+    a = a[(max(0,nz[0]-240) if i else nz[0]):nz[-1]+600]   # first word at 0.0 s
     seg.append({'i':i,'text':l,'start':round(t,3),'end':round(t+len(a)/sr,3)}); audio.append(a); t += len(a)/sr
-    p = pauses[i % len(pauses)]; audio.append(np.zeros(int(p*sr),np.float32)); t += p
+    if i < len(lines)-1:
+        p = pauses[i % len(pauses)]; audio.append(np.zeros(int(p*sr),np.float32)); t += p
+audio.append(np.zeros(int(0.4*sr),np.float32))
 a = np.concatenate(audio); sf.write('vo.wav', a, sr)
 json.dump(seg, open('lines.json','w'), indent=1); print(len(lines),'lines', round(len(a)/sr,2),'s')

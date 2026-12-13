@@ -178,16 +178,19 @@ jobs:
           mkdir -p ~/.fonts && cp brands/benchwarmer/assets/Anton-Regular.ttf ~/.fonts/ && fc-cache -f >/dev/null
           echo ".bw-audrey/" >> .git/info/exclude
           for d in . .bw-audrey; do git -C "$d" config user.name "Benchwarmer agents"; git -C "$d" config user.email "noreply@anthropic.com"; done
-      - name: Write MCP config (Benchwarmer's own Buffer key only)
+      - name: Write MCP config (Benchwarmer's own Buffer key; Speko for Edward on video jobs)
         if: steps.pick.outputs.go == 'true'
         env:
           BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          SPEKO_API_KEY: ${{ secrets.SPEKO_API_KEY }}
         run: |
           umask 077
           # Windsor only for the comments, metric and milestones jobs (Benchwarmer accounts only, see playbook)
           case "$BW_JOB" in comments|metric|milestones) W="$WINDSOR_API_KEY" ;; *) W="" ;; esac
-          jq -n --arg b "$BW_BUFFER_API_KEY" --arg w "$W" '{mcpServers: ({Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}} + (if $w == "" then {} else {Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}}} end))}' > "$RUNNER_TEMP/mcp.json"
+          # Speko only for the video jobs: Edward's voice (Kai, Dec 13, 2026), under the playbook's credit floor
+          case "$BW_JOB" in short-noon|short-evening|long) S="$SPEKO_API_KEY" ;; *) S="" ;; esac
+          jq -n --arg b "$BW_BUFFER_API_KEY" --arg w "$W" --arg s "$S" '{mcpServers: ({Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}} + (if $w == "" then {} else {Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}}} end) + (if $s == "" then {} else {Speko: {type: "http", url: "https://mcp.speko.ai/mcp", headers: {Authorization: ("Bearer " + $s)}}} end))}' > "$RUNNER_TEMP/mcp.json"
       - name: Clean the Claude token
         if: steps.pick.outputs.go == 'true'
         env: {RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}

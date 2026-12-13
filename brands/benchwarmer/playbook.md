@@ -1,7 +1,7 @@
 # BENCHWARMER playbook (GitHub Actions jobs)
 Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exactly, runs every scheduled job in GitHub Actions (Agent SDK credit, not his weekly Claude limit), FULLY AUTOMATIC (Audrey's APPROVED + the gate = publish; no waiting for Kai).
 
-Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts, Speko credit or the `media` ref.
+Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice, under the CREDIT FLOOR below.
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.
 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
@@ -22,6 +22,13 @@ Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md 
 
 TikTok (Kai, Dec 13, 2026: carousels at 6 AM and 6 PM): 6 AM carousel, 12 PM video, 6 PM carousel, 12 AM video. Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
 
+## Voice: EDWARD (Kai, Dec 13, 2026: "Use the same voice that we used for Hard Hat Facts")
+Every Benchwarmer video (Shorts and long) is voiced by Edward, exactly as Hard Hat: Speko `audio_synthesize` with {"text": <one or two sentences>, "intent": {"language": "en-US", "optimizeFor": "accuracy"}, "voice": "Edward", "model": "inworld-tts-2", "constraints": {"allowedProviders": {"tts": ["inworld:inworld-tts-2"]}}}, optional "instructions" (e.g. "confident, energetic football analyst talking to a buddy, natural pacing") and "speed" 0.95–1.05. Never Kokoro, another voice, provider, clone or ElevenLabs. Save each clip in order as `raw_0.wav`, `raw_1.wav`… then `python3 voice.py script.json --raw .` (video/README.md).
+**CREDIT FLOOR (protects Hard Hat, which shares this credit):** call `credits_balance_get` before voicing. Under **$0.75** → voice nothing, post nothing for that slot, notify Kai ("Speko credit is under $0.75, so Benchwarmer's <slot> was skipped to keep Hard Hat's voice running. Top up Speko and the next run picks up."). Never take the balance under $0.75 with re-voices; at most 2 full re-voices per video (single-line re-voices are fine). Never top up.
+
+## Ending (Kai, Dec 13, 2026)
+Every video ends with Edward saying "Follow for more." over the end card (`assets/endcard-1080x1920.png`: FOLLOW FOR MORE), shown at least 1.5 s. Any comment/debate line comes right before it. Carousels: the last slide says FOLLOW FOR MORE. Long videos: the same line over a 16:9 version of the card.
+
 ## Formats (Kai, Dec 13, 2026: "Let's focus on more football")
 Noon Short = PLAY DESIGN (animated X's and O's: the play, the read, what it beats). Evening Short = HISTORY, a famous play/game BREAKDOWN, or ERA VS ERA (two Hall of Famers at one position from different eras, about once a week). Carousels rotate RULES / player-or-team TIER LIST / TIMELINE / ERA VS ERA (each at least once a week; tier lists are labelled as our take, stats sourced and dated, names only, no photos). Details: `$AUD/brands/benchwarmer/knowledge/formats.md`. No fan-type or lifestyle fluff.
 
@@ -41,7 +48,7 @@ Same crew and order as Hard Hat's playbooks, Benchwarmer versions of each agent 
 2. **ATLAS PRE-CHECK + HUNTER**, started together: Atlas checks every planned claim (atlas.md) → `E atlas ID pre <STATUS> "notes"`; Hunter writes 10 hooks with the 20-viewer swipe panel (hunter.md) and Claude uses #1 unless Atlas flags it.
 3. **FRESHNESS**: compare the plan (format, hook, opening frame, length, music) with the last 7 posts in `E list`; change anything that repeats (Hard Hat's sameness rule).
 4. **EXPERIMENT** (noon only): apply the running experiment in `knowledge/experiments.json`, changing only its variable; the evening Short is the baseline. Log the run in that experiment's `runs` (date, post id).
-5. Make it (editing rules: `knowledge/editing.md` + GRODT `bang/EDITING.md`), then the **AUDREY** loop.
+5. Make it (editing rules: `knowledge/editing.md` + GRODT `bang/EDITING.md`), then the **AUDREY** loop (Shorts and long are voiced by Edward; check the CREDIT FLOOR first).
 6. **ATLAS FINAL CHECK** on the final transcript, every label and the caption → `E atlas ID final <STATUS> "notes"`. REVISION = fix and re-check; REJECTED twice = post nothing, notify Kai. The gate refuses factual posts without it.
 7. Host, schedule, then append Hunter's winning hook and Audrey's final scores to `knowledge/hook-patterns.md`.
 
@@ -49,7 +56,7 @@ Same crew and order as Hard Hat's playbooks, Benchwarmer versions of each agent 
 1. Slot = `noon` or `evening`. Today = Denver date (a dry run may name a post id instead). Post = `BW-<today>-<slot>` from `E list`. If it doesn't exist (queue ran out), pick a topic in the slot's format (formats.md) as Claude (claude.md steps 2–4, scout.md: real sources, checked today) and `E new` it; if that fails, skip and notify.
 2. Read `$AUD/brands/benchwarmer/feedback/latest.md` (Audrey's lessons) and the newest `reports/analytics/` note; apply them.
 3. Facts: re-open every source URL in the script; fix or drop any claim the page doesn't support (`E revise` if the script changes).
-4. Make it per `brands/benchwarmer/video/README.md` (1080x1920, ≤150 words, Kokoro am_michael; `video/example-hash-marks/` is the approved style reference). Stills first, then full render, then `python3 $AUD/engine/audrey.py evidence` (read only).
+4. Make it per `brands/benchwarmer/video/README.md` (1080x1920, ≤150 words, Edward voice per "Voice: EDWARD", ending "Follow for more."; `video/example-hash-marks/` is the approved style reference). Stills first, then full render, then `python3 $AUD/engine/audrey.py evidence` (read only).
 5. Quality loop (Kai's rule): `E video` → `E submit` → ONE fresh Audrey agent (agents/audrey.md + knowledge/quality-standards.md + evidence + script) → she records `E review`. Act on every problem (`E revise` with decisions), re-render, repeat; target every score 9+. Clock: no new render after 11:15 AM (noon) / 5:15 PM (evening). Newest version not APPROVED by then → post nothing, notify Kai.
 6. Host: commit the mp4 as `<ID>/v<N>.mp4` on the GRODT branch `benchwarmer-media` (never Hard Hat's `media`; custom refs are refused); URL `https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/<ID>/v<N>.mp4` (curl 200 + exact size). Buffer `upload_asset` (wait until ready).
 7. `E approve ID --by audrey-gate`; per platform: `E gate`, `E golive ID PLATFORM` → Buffer `create_post` mode `customScheduled`, dueAt = that time with the Denver offset; YouTube metadata `{"youtube":{"type":"short","title":…,"categoryId":"17","privacy":"public","madeForKids":false,"isAiGenerated":true}}`, TikTok `{"tiktok":{"title":…,"isAiGenerated":true}}`; then `E schedule ID PLATFORM slot --ref <buffer id>`.
@@ -60,7 +67,7 @@ Same department steps. Series branding like Hard Hat's "Trade tips": every long 
 Post `BW-<today>-long` (a brief). Research every chapter (scout.md), write the full ~1,200–1,500-word script with sources (`E revise`), make it 1920x1080 in the same Bang 2D style (chapters ≈ 2 min each), Audrey loop (type long), no new render after 8:15 AM, schedule YouTube 9:00 AM (metadata `{"youtube":{"type":"regularVideo","title":…,"categoryId":"17","privacy":"public","madeForKids":false,"isAiGenerated":true}}`, chapters in the description). Buffer can't set custom thumbnails; the Mac task does (status in thumbs/<date>.json).
 
 ## carousel-am / carousel-pm
-1. Post `BW-<today>-carousel-am|pm` from `E list`; missing → write one as Claude in the next format of the RULES / TIER LIST / TIMELINE / ERA VS ERA rotation (check the last 4 carousels in `E list`; 4–10 slides, each ≤40 words, a hook on slide 1, a payoff, a follow/comment slide last; sourced when factual) and `E new` it. Read `feedback/latest.md` (carousel items) first.
+1. Post `BW-<today>-carousel-am|pm` from `E list`; missing → write one as Claude in the next format of the RULES / TIER LIST / TIMELINE / ERA VS ERA rotation (check the last 4 carousels in `E list`; 4–10 slides, each ≤40 words, a hook on slide 1, a payoff, a FOLLOW FOR MORE slide last; sourced when factual) and `E new` it. Read `feedback/latest.md` (carousel items) first.
 2. Make it with `brands/benchwarmer/video/carousel/` (README: `build_carousel.py carousel.html slides.json out.html`, then `node render.mjs <out.html> png snap 0 1 2 …` = one 1080x1920 JPEG per slide). Each slide may carry `head` (use *word* for orange), `body`, `tag`, `kind` (cover/end) and `svg`: draw an original diagram or illustration for every content slide (no logos, no real-player likenesses). `example-slides.json` is the approved style reference.
 3. `E slides ID <files…>` → `E submit` → Audrey loop (type carousel; contact sheet of every slide). Target 9+; no new render after 5:30 AM (am) / 5:30 PM (pm); not APPROVED by then → post nothing, notify.
 4. Host each slide as `<ID>/slide<N>.jpg` on the `benchwarmer-media` branch, Buffer `upload_asset` each image (wait until ready), `E approve ID --by audrey-gate`, `E gate ID tiktok`, then ONE Buffer `create_post` on the TikTok channel, mode `customScheduled`, dueAt = `E golive ID tiktok`, assets = every slide in order `{"image":{"id":…,"metadata":{"altText":…}}}`, metadata `{"tiktok":{"title":…,"isAiGenerated":true}}`; then `E schedule ID tiktok slot --ref <buffer id>`.
