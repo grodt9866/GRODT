@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "checked": "2026-12-13T17:13:58.178Z",
+ "account": {
+  "name": "kaibuisness9",
+  "timezone": "America/Denver"
+ },
+ "organizations": [
+  {
+   "organizationId": "6b1ecf0bf0b65000139ee0d2",
+   "name": "My organization",
+   "limits": {
+    "channels": 3,
+    "members": 0,
+    "scheduledPosts": 10,
+    "tags": 250,
+    "ideas": 100
+   },
+   "channels": [
+    {
+     "id": "6b1ecfddce80d47a499f6484",
+     "name": "Benchwarmer ",
+     "service": "youtube",
+     "type": "channel",
+     "isDisconnected": false,
+     "isLocked": false
+    },
+    {
+     "id": "6b1ecfb7ce80d47a499f5c65",
+     "name": "benchwarmer126",
+     "service": "tiktok",
+     "type": "account",
+     "isDisconnected": false,
+     "isLocked": false
+    }
+   ]
+  }
+ ]
+}
