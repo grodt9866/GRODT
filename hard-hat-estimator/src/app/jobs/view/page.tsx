@@ -19,7 +19,6 @@ import ProGate from "@/components/ProGate";
 import ChangeOrders from "@/components/ChangeOrders";
 import PaymentSteps from "@/components/PaymentSteps";
 import { pluralUnit } from "@/lib/units";
-import { ToolsCard } from "@/components/brand";
 import GetBids from "@/components/GetBids";
 import ExtraMaterials from "@/components/ExtraMaterials";
 
@@ -311,7 +310,6 @@ function JobDetail({ job }: { job: Job }) {
         </Card>
 
         {!job.diy && <Button onClick={() => pickTab("bid")}>Next: price the job</Button>}
-        {[...new Set(job.items.map((i) => i.calculator))].slice(0, 3).map((c) => <ToolsCard key={c} id={c} />)}
         </div>}
 
         {tab === "bid" && <div role="tabpanel" tabIndex={-1} id="panel-bid" aria-labelledby="tab-bid" className="flex flex-col gap-4">

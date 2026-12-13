@@ -15,7 +15,7 @@ import {
 } from "./ui";
 import { CALC_ICONS, ChevronDown, Plus, Reset } from "./icons";
 import SaveToJob from "./SaveToJob";
-import { ToolsCard, VideosCard } from "./brand";
+import { VideosCard } from "./brand";
 import { parsePrefill, prefillQuery } from "@/lib/prefill";
 import { makeShareCard } from "@/lib/shareCard";
 import { BASE_PATH, BRAND } from "@/lib/brand";
@@ -197,8 +197,6 @@ export default function Calculator({ id }: { id: CalculatorId }) {
           </div>
           <ChevronRight className="h-5 w-5 text-subtle" />
         </Link>
-
-        <ToolsCard id={id} materials={result.lines.filter((l) => l.qty > 0).map((l) => l.name)} />
         <VideosCard id={id} />
 
         <details className="group rounded-2xl border border-line bg-surface">
