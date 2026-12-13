@@ -1,0 +1,14 @@
+# Benchwarmer video toolkit (Bang-style: GSAP timeline + deterministic seek + frame render)
+Benchwarmer only. Never writes to Hard Hat's `bang/`, `x3d/`, `topics.md` or the `media` ref.
+
+Setup (once per machine): `pip install kokoro-onnx soundfile faster-whisper cairocffi`; Kokoro model files from
+github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0: kokoro-v1.0.onnx, voices-v1.0.bin) into /home/claude/kk/;
+`npm i puppeteer-core gsap` in /home/claude/bw; fonts: ../assets/Anton-Regular.ttf into ~/.fonts.
+
+1. `python3 voice.py script.json am_michael` → vo.wav + lines.json (one TTS call per sentence, natural pauses)
+2. `ffmpeg -i vo.wav -ac 1 -ar 16000 vo16.wav && python3 words.py` → timing.json (word times from Whisper, script spelling)
+3. Scene page: copy `example-hash-marks/scene_base.html` (brand layout: headline band, field/diagram area clipped above the caption band at 62-68% height, watermark top-left), write a new `tl.js` timeline keyed to `L[i]` line starts, join them (`/*TL*/`), `python3 build.py scene.html timing.json out.html`
+4. Stills first: `node render.mjs $PWD/out.html snap snap 0 1 2 ...`; fix, then `node render.mjs $PWD/out.html frames range 0 D 30` (two halves in parallel)
+5. `python3 audio.py D` (original beat + SFX + ducking) → loudnorm -14.5 LUFS, TP -3 → mux with ffmpeg
+6. Evidence for Audrey: `python3 <audrey>/engine/audrey.py evidence v.mp4 ev/`
+Library: commit finished videos to the git ref `refs/benchwarmer/<POST ID>` (never `media`), public link via raw.githubusercontent.com.

@@ -1,0 +1,162 @@
+# BENCHWARMER daily jobs, run headless with Claude Code in GitHub Actions (Agent SDK credit, not Kai's weekly limit).
+# Completely separate from hardhat-agents.yml: its own gate variable, its own Buffer key, its own data folder.
+#
+# SAFE BY DEFAULT
+# - Scheduled runs do nothing until the job's name is in the repo variable BW_ACTIONS_JOBS
+#   (comma list: make-am,make-pm,make-eve,publish,analytics).
+# - Manual runs (Actions tab > Run workflow) default to a DRY RUN: everything is made, nothing is published.
+# - The "check" job only reads the Benchwarmer Buffer account (channels list) and commits the result.
+#
+# Secrets: CLAUDE_CODE_OAUTH_TOKEN, AUDREY_REPO_TOKEN (shared with Hard Hat's workflow, read only here),
+#          BW_BUFFER_API_KEY (Benchwarmer's own Buffer account; never Hard Hat's BUFFER_API_KEY).
+name: Benchwarmer agents
+
+on:
+  push:
+    branches: [main]
+    paths: ["brands/benchwarmer/checks/request.txt"]
+  schedule:
+    # Denver winter (UTC-7) / summer (UTC-6) pairs; the pick step keeps only the one matching today.
+    - cron: "30 13 * * *"   # make-am 6:30 AM MST
+    - cron: "30 12 * * *"   # make-am 6:30 AM MDT
+    - cron: "30 18 * * *"   # make-pm 11:30 AM MST
+    - cron: "30 17 * * *"   # make-pm 11:30 AM MDT
+    - cron: "30 21 * * *"   # make-eve 2:30 PM MST
+    - cron: "30 20 * * *"   # make-eve 2:30 PM MDT
+    - cron: "40,0,20 17-23,0-3 * * *"  # publish window, every 20 min (both seasons; the job checks Denver time)
+    - cron: "30 5 * * *"    # analytics 10:30 PM MST
+    - cron: "30 4 * * *"    # analytics 10:30 PM MDT
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job
+        type: choice
+        options: [make-am, make-pm, make-eve, publish, analytics, check]
+        default: make-pm
+      dry_run:
+        description: Dry run (make it, publish nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: benchwarmer-${{ github.event.schedule || inputs.job || 'check' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Read-only Buffer check
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+        run: |
+          set -eu
+          node brands/benchwarmer/checks/buffer-check.mjs > brands/benchwarmer/checks/buffer.json
+          cat brands/benchwarmer/checks/buffer.json
+          git config user.name "Benchwarmer agents"; git config user.email "noreply@anthropic.com"
+          git add brands/benchwarmer/checks/buffer.json
+          git commit -m "Benchwarmer: Buffer connection check" || exit 0
+          git pull --rebase -q && git push -q
+
+  run:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job != 'check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Pick the job
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          INPUT_JOB: ${{ inputs.job }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+          LIVE_JOBS: ${{ vars.BW_ACTIONS_JOBS }}
+        run: |
+          set -eu
+          OFFNOW=$(TZ=America/Denver date +%z)
+          if [ "$EVENT" = "workflow_dispatch" ]; then JOB="$INPUT_JOB"; DRY="$INPUT_DRY"; else
+            case "$SCHED" in
+              "30 13 * * *") JOB=make-am;  OFF=-0700 ;; "30 12 * * *") JOB=make-am;  OFF=-0600 ;;
+              "30 18 * * *") JOB=make-pm;  OFF=-0700 ;; "30 17 * * *") JOB=make-pm;  OFF=-0600 ;;
+              "30 21 * * *") JOB=make-eve; OFF=-0700 ;; "30 20 * * *") JOB=make-eve; OFF=-0600 ;;
+              "30 5 * * *")  JOB=analytics; OFF=-0700 ;; "30 4 * * *") JOB=analytics; OFF=-0600 ;;
+              "40,0,20 17-23,0-3 * * *") JOB=publish; OFF="$OFFNOW" ;;
+              *) echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            case ",${LIVE_JOBS}," in *",$JOB,"*) ;; *) echo "$JOB is off (BW_ACTIONS_JOBS)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+            DRY=false
+          fi
+          {
+            echo "AUD=$GITHUB_WORKSPACE/.bw-audrey"; echo "NOTIFY_FILE=$RUNNER_TEMP/notify.md"; echo "SUMMARY_FILE=$RUNNER_TEMP/summary.md"
+            echo "DRY_RUN=$DRY"; echo "BRAND=BENCHWARMER"
+          } >> "$GITHUB_ENV"
+          {
+            echo "go=true"; echo "job=$JOB"
+            echo "prompt<<BW_EOF"
+            echo "You are running BENCHWARMER job \"$JOB\" in GitHub Actions. Dry run: $DRY."
+            echo "Read \$GITHUB_WORKSPACE/brands/benchwarmer/playbook.md in full and follow it for this job. The brand's data and agent files are in \$AUD/brands/benchwarmer/."
+            if [ "$DRY" = "true" ]; then echo "DRY RUN: publish nothing anywhere and never schedule a post; make and review only."; fi
+            echo "BW_EOF"
+          } >> "$GITHUB_OUTPUT"
+          : > "$RUNNER_TEMP/notify.md"; : > "$RUNNER_TEMP/summary.md"
+      - uses: actions/checkout@v4
+        if: steps.pick.outputs.go == 'true'
+        with: {fetch-depth: 1}
+      - uses: actions/checkout@v4
+        if: steps.pick.outputs.go == 'true'
+        with: {repository: grodt9866/audrey, token: "${{ secrets.AUDREY_REPO_TOKEN }}", path: .bw-audrey, fetch-depth: 1}
+      - name: Set up tools
+        if: steps.pick.outputs.go == 'true'
+        run: |
+          set -eu
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
+          pip install -q --break-system-packages kokoro-onnx soundfile faster-whisper cairocffi
+          sudo mkdir -p /home/claude/kk /home/claude/bw /home/claude/bwassets && sudo chown -R "$USER" /home/claude
+          curl -sfL -o /home/claude/kk/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -sfL -o /home/claude/kk/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          (cd /home/claude/bw && npm init -y >/dev/null && npm i -s puppeteer-core gsap >/dev/null)
+          cp brands/benchwarmer/video/render.mjs /home/claude/bw/; cp brands/benchwarmer/assets/*.png /home/claude/bwassets/
+          mkdir -p ~/.fonts && cp brands/benchwarmer/assets/Anton-Regular.ttf ~/.fonts/ && fc-cache -f >/dev/null
+          echo ".bw-audrey/" >> .git/info/exclude
+          for d in . .bw-audrey; do git -C "$d" config user.name "Benchwarmer agents"; git -C "$d" config user.email "noreply@anthropic.com"; done
+      - name: Write MCP config (Benchwarmer's own Buffer key only)
+        if: steps.pick.outputs.go == 'true'
+        env: {BW_BUFFER_API_KEY: "${{ secrets.BW_BUFFER_API_KEY }}"}
+        run: |
+          umask 077
+          jq -n --arg b "$BW_BUFFER_API_KEY" '{mcpServers: {Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}}}' > "$RUNNER_TEMP/mcp.json"
+      - name: Clean the Claude token
+        if: steps.pick.outputs.go == 'true'
+        env: {RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
+        run: |
+          T=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$T"; echo "BW_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
+      - name: Run Claude
+        if: steps.pick.outputs.go == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.BW_CLAUDE_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: ${{ steps.pick.outputs.prompt }}
+          claude_args: >-
+            --model claude-opus-5-5
+            --mcp-config ${{ runner.temp }}/mcp.json
+            --permission-mode bypassPermissions
+            --max-turns 400
+      - name: Report
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          { echo "## Benchwarmer ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"; cat "$SUMMARY_FILE" 2>/dev/null
+            if [ -s "$NOTIFY_FILE" ]; then echo; echo "### For Kai"; cat "$NOTIFY_FILE"; fi; } >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$RUNNER_TEMP/mcp.json"
+          if [ -s "$NOTIFY_FILE" ]; then exit 1; fi

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(file:///root/.fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#111820;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#111820;font-family:Inter,sans-serif}
+svg{position:absolute;left:0;top:0}
+#head{position:absolute;left:60px;right:60px;top:110px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center}
+#head div{position:absolute;font-family:Anton;color:#F4F4F4;font-size:118px;line-height:1.0;letter-spacing:1px;text-transform:uppercase;opacity:0}
+#head b{color:#FF762E;font-weight:normal}
+#cap{position:absolute;left:0;right:0;top:1182px;height:130px;display:flex;justify-content:center;align-items:center}
+#cap span.pill{background:rgba(17,24,32,.86);border-radius:22px;padding:14px 30px;font-weight:800;font-size:74px;color:#F4F4F4;letter-spacing:-1px;white-space:nowrap}
+#cap i{font-style:normal}
+#cap i.on{color:#FF762E}
+.chip{position:absolute;font-family:Anton;font-size:64px;padding:8px 26px 10px;border-radius:14px;opacity:0;white-space:nowrap}
+#wm{position:absolute;left:40px;top:44px;height:46px;opacity:.7}
+#end{position:absolute;inset:0;opacity:0}
+.card{position:absolute;top:420px;width:430px;height:470px;border-radius:30px;background:#1b2531;border:6px solid #687684;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton;color:#F4F4F4;font-size:86px;line-height:1.05;text-align:center;opacity:0}
+.card small{font-family:Inter;font-weight:800;font-size:40px;color:#687684;margin-top:24px;letter-spacing:2px}
+</style></head><body>
+<div id="stage">
+<svg id="bg" width="1080" height="1920"></svg>
+<svg id="fieldsvg" width="1080" height="1920"><defs><clipPath id="clip"><rect x="0" y="338" width="1080" height="812"/></clipPath></defs><g clip-path="url(#clip)"><g id="cam"><g id="field"></g></g></g></svg>
+<div id="head"></div>
+<div class="chip" id="chipHS" style="background:#F4F4F4;color:#111820">HIGH SCHOOL</div>
+<div class="chip" id="chipCO" style="background:#687684;color:#F4F4F4">COLLEGE</div>
+<div class="chip" id="chipNFL" style="background:#FF762E;color:#111820">NFL</div>
+<div class="chip" id="chipTX" style="background:#111820;color:#F4F4F4;border:5px solid #FF762E;font-size:58px">TX HIGH SCHOOL = COLLEGE HASHES</div>
+<div class="card" id="cardA" style="left:70px">WIDE-SIDE<br>RUN</div>
+<div class="card" id="cardB" style="left:580px">SHORT-SIDE<br>THROW</div><div class="chip" id="chipCM" style="background:#F4F4F4;color:#111820;font-size:58px">COMMENT YOUR SCHOOL 👇</div><div class="chip" id="chipOC" style="background:#FF762E;color:#111820;font-size:58px">SEND THIS TO YOUR O.C. ➜</div>
+<img id="wm" src="file:///home/claude/bwassets/watermark.png">
+<div id="cap"></div>
+<img id="end" src="file:///home/claude/bwassets/endcard-1080x1920.png">
+</div>
+<script src="file:///home/claude/bw/node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const TIMING = /*TIMING*/null;
+const L = TIMING.lines.map(l=>l.start), W = TIMING.words;
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||document.getElementById('field')).appendChild(e);return e};
+// ---------- background grid
+const bg=document.getElementById('bg');
+for(let y=0;y<1920;y+=96){const l=document.createElementNS(NS,'line');Object.entries({x1:0,x2:1080,y1:y,y2:y,stroke:'#687684','stroke-opacity':.10,'stroke-width':2}).forEach(([k,v])=>l.setAttribute(k,v));bg.appendChild(l)}
+// ---------- field geometry: 160 ft across 900 px
+const FX=90, FW=900, PXFT=FW/160, PXYD=PXFT*3, TOP=372, BOT=1140;
+const xft=ft=>FX+ft*PXFT;
+el('rect',{x:FX,y:TOP-30,width:FW,height:BOT-TOP+60,fill:'#163527',rx:10});
+// end zone + stripes
+el('rect',{x:FX,y:TOP-30,width:FW,height:30+10*PXYD,fill:'#1b4031'});
+const lines=el('g',{stroke:'#F4F4F4','stroke-opacity':.9});
+el('line',{x1:FX,x2:FX+FW,y1:TOP,y2:TOP,'stroke-width':6},lines);              // end line
+for(let yd=10;yd*PXYD+TOP<=BOT;yd+=5){const y=TOP+yd*PXYD;el('line',{x1:FX+6,x2:FX+FW-6,y1:y,y2:y,'stroke-width':yd==10?8:4},lines)}
+el('line',{x1:FX,x2:FX,y1:TOP-30,y2:BOT+30,'stroke-width':8},lines); el('line',{x1:FX+FW,x2:FX+FW,y1:TOP-30,y2:BOT+30,'stroke-width':8},lines);
+// yard numbers (generic, no logos)
+const nums=el('g',{fill:'#F4F4F4','fill-opacity':.55,'font-family':'Anton','font-size':64});
+[[20,'1 0'],[25,''],[30,'2 0'],[40,'3 0']].forEach(([yd,t])=>{if(!t)return;const y=TOP+yd*PXYD+22;const a=el('text',{x:FX+70,y,'text-anchor':'middle',transform:`rotate(90 ${FX+70} ${y-22})`},nums);a.textContent=t;const b=el('text',{x:FX+FW-70,y,'text-anchor':'middle',transform:`rotate(-90 ${FX+FW-70} ${y-22})`},nums);b.textContent=t});
+// sideline yard ticks
+for(let yd=10;yd*PXYD+TOP<=BOT;yd++){if(yd%5==0)continue;const y=TOP+yd*PXYD;el('line',{x1:FX+8,x2:FX+30,y1:y,y2:y,stroke:'#F4F4F4','stroke-opacity':.7,'stroke-width':4});el('line',{x1:FX+FW-30,x2:FX+FW-8,y1:y,y2:y,stroke:'#F4F4F4','stroke-opacity':.7,'stroke-width':4})}
+// hash rows (exaggerated tick width for phone readability)
+function hashRow(id){const g=el('g',{id});for(let yd=10;yd*PXYD+TOP<=BOT;yd++){const y=TOP+yd*PXYD;el('rect',{x:-22,y:y-4,width:44,height:8,fill:'#F4F4F4',rx:3},g)}return g}
+const HL=hashRow('hashL'), HR=hashRow('hashR');
+const glowL=el('rect',{x:-26,y:TOP+10*PXYD-14,width:52,height:BOT-TOP-10*PXYD+28,rx:26,fill:'#FF762E',opacity:0}); HL.prepend(glowL);
+const glowR=el('rect',{x:-26,y:TOP+10*PXYD-14,width:52,height:BOT-TOP-10*PXYD+28,rx:26,fill:'#FF762E',opacity:0}); HR.prepend(glowR);
+// goalpost (top-down): crossbar on the end line, uprights 18'6"
+const GP=el('g',{id:'gp',opacity:0});
+el('rect',{x:xft(80-9.25),y:TOP-10,width:18.5*PXFT,height:20,rx:8,fill:'#FF762E'},GP);
+el('circle',{cx:xft(80-9.25),cy:TOP,r:17,fill:'#F4F4F4'},GP); el('circle',{cx:xft(80+9.25),cy:TOP,r:17,fill:'#F4F4F4'},GP);
+// thirds brackets (HS)
+const BR=el('g',{id:'br',opacity:0,stroke:'#FF762E','stroke-width':6,fill:'none'});
+[[0,53.33],[53.33,106.67],[106.67,160]].forEach(([a,b])=>{const y=TOP+12*PXYD;el('path',{d:`M${xft(a)+8} ${y+16} V${y} H${xft(b)-8} V${y+16}`},BR)});
+const brT=el('g',{id:'brT',opacity:0,fill:'#F4F4F4','font-family':'Anton','font-size':46,'text-anchor':'middle'});
+[26.67,80,133.33].forEach(c=>{const t=el('text',{x:xft(c),y:TOP+12*PXYD-14},brT);t.textContent="53' 4\""});
+// dimension line between hashes
+const DIM=el('g',{id:'dim',opacity:0});
+const dimLine=el('line',{x1:0,x2:0,y1:TOP+24.5*PXYD,y2:TOP+24.5*PXYD,stroke:'#FF762E','stroke-width':8,'stroke-linecap':'round'},DIM);
+const dimBox=el('rect',{x:0,y:TOP+24.5*PXYD-56,width:240,height:80,rx:16,fill:'#111820',stroke:'#FF762E','stroke-width':5},DIM);
+const dimTxt=el('text',{x:0,y:TOP+24.5*PXYD+6,fill:'#F4F4F4','font-family':'Anton','font-size':58,'text-anchor':'middle'},DIM);
+// ball (top-down)
+const BALL=el('g',{id:'ball',opacity:0});
+el('ellipse',{cx:0,cy:0,rx:34,ry:21,fill:'#FF762E',stroke:'#111820','stroke-width':4},BALL);
+el('line',{x1:-12,x2:12,y1:0,y2:0,stroke:'#111820','stroke-width':4},BALL);
+[-8,-1,6].forEach(x=>el('line',{x1:x,x2:x,y1:-5,y2:5,stroke:'#111820','stroke-width':3},BALL));
+// run arrow + kick line
+const RUN=el('path',{id:'run',d:'',fill:'none',stroke:'#FF762E','stroke-width':16,'stroke-linecap':'round','stroke-linejoin':'round'});
+const RUNHEAD=el('path',{d:'M0 -30 L34 0 L0 30 Z',fill:'#FF762E',opacity:0});
+const WIDE=el('g',{opacity:0}); const wr=el('rect',{x:0,y:0,width:330,height:92,rx:18,fill:'#FF762E'},WIDE); const wt=el('text',{x:165,y:68,'font-family':'Anton','font-size':66,fill:'#111820','text-anchor':'middle'},WIDE); wt.textContent='WIDE SIDE';
+const SHORT=el('g',{opacity:0}); el('rect',{x:0,y:0,width:150,height:70,rx:14,fill:'#687684'},SHORT); const st=el('text',{x:75,y:52,'font-family':'Anton','font-size':46,fill:'#F4F4F4','text-anchor':'middle'},SHORT); st.textContent='SHORT';
+const KICK=el('line',{id:'kick',x1:0,x2:0,y1:0,y2:0,stroke:'#F4F4F4','stroke-width':8,'stroke-dasharray':'22 16',opacity:0});
+/*TL*/window.OPENER={ready:true,DURATION,seek:t=>{tl.seek(t,false);caption(t)}};
+OPENER.seek(0);
+</script></body></html>

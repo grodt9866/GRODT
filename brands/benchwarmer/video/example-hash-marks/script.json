@@ -1,0 +1,120 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-14",
+ "slot": "pm",
+ "pillar": "KNOWLEDGE",
+ "title": "Why the hash marks move at every level",
+ "hook": "NFL hash marks are exactly as wide as the goalposts. High school? Not even close.",
+ "narration": "NFL hash marks are exactly as wide as the goalposts. High school? Not even close. High school cuts the field into perfect thirds. Fifty-three feet, four inches apart. College pulls them in to forty feet. And the NFL squeezes them to eighteen and a half. Here's why that matters. Spot the ball on a high school hash, and one side of the field is twice as wide as the other. In the NFL? Almost even. And a kick from an NFL hash lines up dead straight with an upright. Texas high schools? College hashes. Your move, Texas. Wide-side run or short-side throw? Comment what your school runs, and send this to your O.C.",
+ "scenes": [
+  {
+   "t": "0-3",
+   "vo": "NFL hash marks are exactly as wide as the goalposts.",
+   "visual": "Frame 0: zoomed on the goal end, NFL hash rows glowing, dashed guides drop straight down from both uprights onto the rows",
+   "on_screen": "NFL HASHES = GOALPOST WIDTH"
+  },
+  {
+   "t": "3-5",
+   "vo": "High school? Not even close.",
+   "visual": "Hard cut out; rows slam out to the high school spots, dashed upright guides stay to show the gap",
+   "on_screen": "HIGH SCHOOL? NOT EVEN CLOSE"
+  },
+  {
+   "t": "5-10",
+   "vo": "High school cuts the field into perfect thirds. Fifty-three feet, four inches apart.",
+   "visual": "Three equal brackets, 53'4\" dimension",
+   "on_screen": "HIGH SCHOOL: PERFECT THIRDS"
+  },
+  {
+   "t": "10-12",
+   "vo": "College pulls them in to forty feet.",
+   "visual": "Rows slide in, 40' dimension",
+   "on_screen": "COLLEGE: 40 FEET"
+  },
+  {
+   "t": "12-15",
+   "vo": "And the NFL squeezes them to eighteen and a half.",
+   "visual": "Rows slam to the middle, 18'6\" dimension",
+   "on_screen": "NFL: 18' 6\""
+  },
+  {
+   "t": "15-22",
+   "vo": "Here's why that matters. Spot the ball on a high school hash, and one side of the field is twice as wide as the other.",
+   "visual": "Ball on the left HS hash; short side bracket 53'4\" in grey, wide side 106'8\" in orange with a 2X tag",
+   "on_screen": "ONE SIDE IS 2X WIDER"
+  },
+  {
+   "t": "22-25",
+   "vo": "In the NFL? Almost even.",
+   "visual": "Rows snap to NFL, brackets re-measure 70'9\" vs 89'3\"",
+   "on_screen": "NFL: ALMOST EVEN"
+  },
+  {
+   "t": "25-29",
+   "vo": "And a kick from an NFL hash lines up dead straight with an upright.",
+   "visual": "Ball on the NFL hash at the 17, dashed kick line runs straight up the row into the upright; ball stays on the field",
+   "on_screen": "HASH = UPRIGHT"
+  },
+  {
+   "t": "29-33",
+   "vo": "Texas high schools? College hashes. Your move, Texas.",
+   "visual": "Rows already at college width on the first frame; TX chip and 40' dimension",
+   "on_screen": "TEXAS: COLLEGE HASHES"
+  },
+  {
+   "t": "33-39",
+   "vo": "Wide-side run or short-side throw? Comment what your school runs, and send this to your O.C.",
+   "visual": "Two cards WIDE-SIDE RUN / SHORT-SIDE THROW, footer COMMENT YOUR SCHOOL, then SEND TO YOUR O.C. chip, end card",
+   "on_screen": "WHAT DOES YOUR SCHOOL RUN?"
+  }
+ ],
+ "caption": "NFL hash marks = goalpost width. High school? Not even close. \ud83c\udfc8 Wide-side run or short-side throw \u2014 what does your school run?",
+ "hashtags": [
+  "#football",
+  "#highschoolfootball",
+  "#collegefootball",
+  "#nfl",
+  "#footballtips",
+  "#benchwarmer"
+ ],
+ "post_time": "16:00",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "NFL inbounds lines 70'9\" from sideline; college 60'",
+   "url": "https://operations.nfl.com/the-rules/nfl-rulebook/index.html",
+   "checked": "2026-12-13"
+  },
+  {
+   "claim": "NFL hash marks 70'9\" from each sideline (field 160' wide \u2192 18'6\" apart)",
+   "url": "https://operations.nfl.com/learn-the-game/nfl-basics/terms-glossary/glossary-terms-list/hashmarks",
+   "checked": "2026-12-13"
+  },
+  {
+   "claim": "NFL hashes set at 70'9\" in 1972",
+   "url": "https://profootballhof.com/blogs/2021/01/blogs-stories-from-the-pro-football-hall-of-fame-archives-markings-on-gridiron-evolve-over-time",
+   "checked": "2026-12-13"
+  },
+  {
+   "claim": "NFL hash marks in line with goalposts, both 18'6\" apart",
+   "url": "https://en.wikipedia.org/wiki/Hash_mark_(sports)",
+   "checked": "2026-12-13"
+  },
+  {
+   "claim": "NFHS diagram: hashes 53'4\" from each sideline, field split 53'4\" x3",
+   "url": "https://www.lisd.net/cms/lib/TX01918037/Centricity/Domain/5957/footballsignals%20copy.pdf",
+   "checked": "2026-12-13"
+  },
+  {
+   "claim": "Texas high school fields use NCAA (60') hashes",
+   "url": "https://marching.musicforall.org/wp-content/uploads/sites/5/2026/08/BOA-General-Field-Diagram-26.pdf",
+   "checked": "2026-12-13"
+  },
+  {
+   "claim": "Derived: field 160' wide; HS hash 53'4\" from one sideline leaves 106'8\" to the other (2x); NFL 70'9\" vs 89'3\"",
+   "url": "https://operations.nfl.com/the-rules/nfl-rulebook/index.html",
+   "checked": "2026-12-13"
+  }
+ ],
+ "product": null
+}

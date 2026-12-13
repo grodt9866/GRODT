@@ -1,0 +1,673 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "NFL hash marks are exactly as wide as the goalposts.",
+   "start": 0.12,
+   "end": 3.764
+  },
+  {
+   "i": 1,
+   "text": "High school?",
+   "start": 3.944,
+   "end": 4.729
+  },
+  {
+   "i": 2,
+   "text": "Not even close.",
+   "start": 5.049,
+   "end": 6.092
+  },
+  {
+   "i": 3,
+   "text": "High school cuts the field into perfect thirds.",
+   "start": 6.472,
+   "end": 9.086
+  },
+  {
+   "i": 4,
+   "text": "Fifty-three feet, four inches apart.",
+   "start": 9.366,
+   "end": 11.574
+  },
+  {
+   "i": 5,
+   "text": "College pulls them in to forty feet.",
+   "start": 11.994,
+   "end": 14.175
+  },
+  {
+   "i": 6,
+   "text": "And the NFL squeezes them to eighteen and a half.",
+   "start": 14.475,
+   "end": 17.107
+  },
+  {
+   "i": 7,
+   "text": "Here's why that matters.",
+   "start": 17.326,
+   "end": 18.639
+  },
+  {
+   "i": 8,
+   "text": "Spot the ball on a high school hash, and one side of the field is twice as wide as the other.",
+   "start": 18.999,
+   "end": 24.558
+  },
+  {
+   "i": 9,
+   "text": "In the NFL?",
+   "start": 24.858,
+   "end": 25.822
+  },
+  {
+   "i": 10,
+   "text": "Almost even.",
+   "start": 26.262,
+   "end": 27.212
+  },
+  {
+   "i": 11,
+   "text": "And a kick from an NFL hash lines up dead straight with an upright.",
+   "start": 27.472,
+   "end": 31.508
+  },
+  {
+   "i": 12,
+   "text": "Texas high schools?",
+   "start": 31.908,
+   "end": 33.062
+  },
+  {
+   "i": 13,
+   "text": "College hashes.",
+   "start": 33.402,
+   "end": 34.384
+  },
+  {
+   "i": 14,
+   "text": "Your move, Texas.",
+   "start": 34.684,
+   "end": 35.722
+  },
+  {
+   "i": 15,
+   "text": "Wide-side run or short-side throw?",
+   "start": 36.002,
+   "end": 38.29
+  },
+  {
+   "i": 16,
+   "text": "Comment what your school runs, and send this to your O.C.",
+   "start": 38.47,
+   "end": 41.609
+  }
+ ],
+ "words": [
+  {
+   "w": "NFL",
+   "t": 0.12,
+   "line": 0
+  },
+  {
+   "w": "hash",
+   "t": 0.3,
+   "line": 0
+  },
+  {
+   "w": "marks",
+   "t": 0.74,
+   "line": 0
+  },
+  {
+   "w": "are",
+   "t": 1.22,
+   "line": 0
+  },
+  {
+   "w": "exactly",
+   "t": 1.64,
+   "line": 0
+  },
+  {
+   "w": "as",
+   "t": 2.34,
+   "line": 0
+  },
+  {
+   "w": "wide",
+   "t": 2.62,
+   "line": 0
+  },
+  {
+   "w": "as",
+   "t": 2.88,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 3.0,
+   "line": 0
+  },
+  {
+   "w": "goalposts.",
+   "t": 3.16,
+   "line": 0
+  },
+  {
+   "w": "High",
+   "t": 3.944,
+   "line": 1
+  },
+  {
+   "w": "school?",
+   "t": 4.1,
+   "line": 1
+  },
+  {
+   "w": "Not",
+   "t": 5.16,
+   "line": 2
+  },
+  {
+   "w": "even",
+   "t": 5.16,
+   "line": 2
+  },
+  {
+   "w": "close.",
+   "t": 5.38,
+   "line": 2
+  },
+  {
+   "w": "High",
+   "t": 6.472,
+   "line": 3
+  },
+  {
+   "w": "school",
+   "t": 6.56,
+   "line": 3
+  },
+  {
+   "w": "cuts",
+   "t": 6.92,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 7.2,
+   "line": 3
+  },
+  {
+   "w": "field",
+   "t": 7.44,
+   "line": 3
+  },
+  {
+   "w": "into",
+   "t": 7.76,
+   "line": 3
+  },
+  {
+   "w": "perfect",
+   "t": 7.98,
+   "line": 3
+  },
+  {
+   "w": "thirds.",
+   "t": 8.26,
+   "line": 3
+  },
+  {
+   "w": "Fifty-three",
+   "t": 9.366,
+   "line": 4
+  },
+  {
+   "w": "feet,",
+   "t": 9.62,
+   "line": 4
+  },
+  {
+   "w": "four",
+   "t": 10.34,
+   "line": 4
+  },
+  {
+   "w": "inches",
+   "t": 10.7,
+   "line": 4
+  },
+  {
+   "w": "apart.",
+   "t": 11.0,
+   "line": 4
+  },
+  {
+   "w": "College",
+   "t": 11.994,
+   "line": 5
+  },
+  {
+   "w": "pulls",
+   "t": 12.2,
+   "line": 5
+  },
+  {
+   "w": "them",
+   "t": 12.56,
+   "line": 5
+  },
+  {
+   "w": "in",
+   "t": 12.56,
+   "line": 5
+  },
+  {
+   "w": "to",
+   "t": 12.92,
+   "line": 5
+  },
+  {
+   "w": "forty",
+   "t": 13.26,
+   "line": 5
+  },
+  {
+   "w": "feet.",
+   "t": 13.62,
+   "line": 5
+  },
+  {
+   "w": "And",
+   "t": 14.475,
+   "line": 6
+  },
+  {
+   "w": "the",
+   "t": 14.54,
+   "line": 6
+  },
+  {
+   "w": "NFL",
+   "t": 14.62,
+   "line": 6
+  },
+  {
+   "w": "squeezes",
+   "t": 14.94,
+   "line": 6
+  },
+  {
+   "w": "them",
+   "t": 15.64,
+   "line": 6
+  },
+  {
+   "w": "to",
+   "t": 15.82,
+   "line": 6
+  },
+  {
+   "w": "eighteen",
+   "t": 16.04,
+   "line": 6
+  },
+  {
+   "w": "and",
+   "t": 16.36,
+   "line": 6
+  },
+  {
+   "w": "a",
+   "t": 16.62,
+   "line": 6
+  },
+  {
+   "w": "half.",
+   "t": 16.62,
+   "line": 6
+  },
+  {
+   "w": "Here's",
+   "t": 17.38,
+   "line": 7
+  },
+  {
+   "w": "why",
+   "t": 17.56,
+   "line": 7
+  },
+  {
+   "w": "that",
+   "t": 17.76,
+   "line": 7
+  },
+  {
+   "w": "matters.",
+   "t": 18.0,
+   "line": 7
+  },
+  {
+   "w": "Spot",
+   "t": 19.18,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "t": 19.18,
+   "line": 8
+  },
+  {
+   "w": "ball",
+   "t": 19.38,
+   "line": 8
+  },
+  {
+   "w": "on",
+   "t": 19.62,
+   "line": 8
+  },
+  {
+   "w": "a",
+   "t": 19.88,
+   "line": 8
+  },
+  {
+   "w": "high",
+   "t": 19.94,
+   "line": 8
+  },
+  {
+   "w": "school",
+   "t": 20.14,
+   "line": 8
+  },
+  {
+   "w": "hash,",
+   "t": 20.48,
+   "line": 8
+  },
+  {
+   "w": "and",
+   "t": 21.36,
+   "line": 8
+  },
+  {
+   "w": "one",
+   "t": 21.5,
+   "line": 8
+  },
+  {
+   "w": "side",
+   "t": 21.66,
+   "line": 8
+  },
+  {
+   "w": "of",
+   "t": 22.0,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "t": 22.12,
+   "line": 8
+  },
+  {
+   "w": "field",
+   "t": 22.22,
+   "line": 8
+  },
+  {
+   "w": "is",
+   "t": 22.62,
+   "line": 8
+  },
+  {
+   "w": "twice",
+   "t": 22.86,
+   "line": 8
+  },
+  {
+   "w": "as",
+   "t": 23.1,
+   "line": 8
+  },
+  {
+   "w": "wide",
+   "t": 23.42,
+   "line": 8
+  },
+  {
+   "w": "as",
+   "t": 23.7,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "t": 24.06,
+   "line": 8
+  },
+  {
+   "w": "other.",
+   "t": 24.22,
+   "line": 8
+  },
+  {
+   "w": "In",
+   "t": 24.86,
+   "line": 9
+  },
+  {
+   "w": "the",
+   "t": 24.94,
+   "line": 9
+  },
+  {
+   "w": "NFL?",
+   "t": 25.06,
+   "line": 9
+  },
+  {
+   "w": "Almost",
+   "t": 26.5,
+   "line": 10
+  },
+  {
+   "w": "even.",
+   "t": 27.0,
+   "line": 10
+  },
+  {
+   "w": "And",
+   "t": 27.52,
+   "line": 11
+  },
+  {
+   "w": "a",
+   "t": 27.58,
+   "line": 11
+  },
+  {
+   "w": "kick",
+   "t": 27.76,
+   "line": 11
+  },
+  {
+   "w": "from",
+   "t": 28.0,
+   "line": 11
+  },
+  {
+   "w": "an",
+   "t": 28.1,
+   "line": 11
+  },
+  {
+   "w": "NFL",
+   "t": 28.4,
+   "line": 11
+  },
+  {
+   "w": "hash",
+   "t": 28.96,
+   "line": 11
+  },
+  {
+   "w": "lines",
+   "t": 28.96,
+   "line": 11
+  },
+  {
+   "w": "up",
+   "t": 29.76,
+   "line": 11
+  },
+  {
+   "w": "dead",
+   "t": 30.02,
+   "line": 11
+  },
+  {
+   "w": "straight",
+   "t": 30.24,
+   "line": 11
+  },
+  {
+   "w": "with",
+   "t": 30.6,
+   "line": 11
+  },
+  {
+   "w": "an",
+   "t": 30.92,
+   "line": 11
+  },
+  {
+   "w": "upright.",
+   "t": 31.02,
+   "line": 11
+  },
+  {
+   "w": "Texas",
+   "t": 32.0,
+   "line": 12
+  },
+  {
+   "w": "high",
+   "t": 32.12,
+   "line": 12
+  },
+  {
+   "w": "schools?",
+   "t": 32.38,
+   "line": 12
+  },
+  {
+   "w": "College",
+   "t": 33.402,
+   "line": 13
+  },
+  {
+   "w": "hashes.",
+   "t": 33.64,
+   "line": 13
+  },
+  {
+   "w": "Your",
+   "t": 34.76,
+   "line": 14
+  },
+  {
+   "w": "move,",
+   "t": 34.78,
+   "line": 14
+  },
+  {
+   "w": "Texas.",
+   "t": 34.94,
+   "line": 14
+  },
+  {
+   "w": "Wide-side",
+   "t": 36.002,
+   "line": 15
+  },
+  {
+   "w": "run",
+   "t": 36.44,
+   "line": 15
+  },
+  {
+   "w": "or",
+   "t": 37.06,
+   "line": 15
+  },
+  {
+   "w": "short-side",
+   "t": 37.14,
+   "line": 15
+  },
+  {
+   "w": "throw?",
+   "t": 37.72,
+   "line": 15
+  },
+  {
+   "w": "Comment",
+   "t": 38.5,
+   "line": 16
+  },
+  {
+   "w": "what",
+   "t": 38.58,
+   "line": 16
+  },
+  {
+   "w": "your",
+   "t": 38.94,
+   "line": 16
+  },
+  {
+   "w": "school",
+   "t": 39.02,
+   "line": 16
+  },
+  {
+   "w": "runs,",
+   "t": 39.26,
+   "line": 16
+  },
+  {
+   "w": "and",
+   "t": 39.74,
+   "line": 16
+  },
+  {
+   "w": "send",
+   "t": 40.24,
+   "line": 16
+  },
+  {
+   "w": "this",
+   "t": 40.46,
+   "line": 16
+  },
+  {
+   "w": "to",
+   "t": 40.72,
+   "line": 16
+  },
+  {
+   "w": "your",
+   "t": 40.86,
+   "line": 16
+  },
+  {
+   "w": "O.C.",
+   "t": 41.0,
+   "line": 16
+  }
+ ]
+}
