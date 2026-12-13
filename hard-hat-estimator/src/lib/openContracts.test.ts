@@ -90,3 +90,54 @@ describe("suggested bid", () => {
     expect(jobForContract(jobs, "la-1")?.id).toBe("b");
   });
 });
+
+import { cdotBudget, contractFromCDOT, contractFromDenver, parseBoulderCounty, parseDenverAwards, parseDenverList, parseGrandJunction, usDate } from "../../scripts/bids-core.mjs";
+import { statesIn } from "./openContracts";
+
+describe("Colorado sources", () => {
+  it("reads Denver's open bids, estimate and awards", () => {
+    const list = parseDenverList(`<a href="https://www.denvergov.org/Business/Contract-Administration/Bids/202686679" >
+      <h2 class="list-item-title">La Alma Lincoln Improvements</h2><p>Reference number: Contract No. 202686679</p>
+      <p class="applications-closing">Closing date
+      December 15, 2026, 03:00 PM</p><p class="status-list"><span class="label">Status:&nbsp;</span>Open</p></a>`);
+    expect(list).toEqual([{ id: "202686679", url: "https://www.denvergov.org/Business/Contract-Administration/Bids/202686679", title: "La Alma Lincoln Improvements", due: "2026-12-15", open: true }]);
+    const c = contractFromDenver(list[0], "<p>Estimated Construction Cost: Between $9,300,000.00 and $10,300,000.00.</p><p>Call 720-388-6219</p>");
+    expect(c).toMatchObject({ id: "denver-202686679", city: "denver", estimate: { min: 9.3e6, max: 10.3e6 }, prequalified: false });
+    expect(JSON.stringify(c)).not.toContain("720-388");
+    const aw = parseDenverAwards(`<tr><td><a href="x.pdf"><i></i>202683590 - 2026 Sidewalk Spot Repair<span>(PDF)</span></a></td><td style="">$3,424,371.00</td><td>&nbsp;KEENE CONCRETE, INC.</td></tr>
+      <tr><td><a>202685511 - 2026 Emergency Wastewater Repairs<span>(PDF)</span></a></td><td>$3,000,000.00</td><td>X</td></tr>`);
+    expect(aw).toEqual([
+      { city: "denver", type: "concrete", amount: 3424371, date: "2026-07-01", title: "2026 Sidewalk Spot Repair" },
+      { city: "denver", type: "site", amount: 3000000, date: "2026-07-01", title: "2026 Emergency Wastewater Repairs" },
+    ]);
+  });
+
+  it("reads CDOT projects: open, coming soon, budget range, no names", () => {
+    const base = { ProjectId: "17217", ProjectNumber: "STA 0142-052", ProjectLocation: "SH 14 WELD/LOGAN CL-EAST", County: "Logan", ProposalOfWork: "BRIDGE RESURFACING WITH HMA OVERLAY", ProjectManager: "Joel Smith", PhoneNumber: "970-520-7005", DeliveryMethod: "1 - Design-Bid-Build", AdBy: "STATE", BudgetRange: "$10,000,000 to $20,000,000" };
+    const open = contractFromCDOT({ ...base, ActualAd_Date: Date.parse("2026-12-01"), Letting_Date: Date.parse("2026-12-17") }, "2026-12-13");
+    expect(open).toMatchObject({ id: "cdot-17217", status: "open", due: "2026-12-17", place: "Logan County", type: "site", estimate: { min: 1e7, max: 2e7 } });
+    expect(JSON.stringify(open)).not.toMatch(/Joel|970-520/);
+    expect(contractFromCDOT({ ...base, ScheduledAd_Date: Date.parse("2027-01-14") }, "2026-12-13")).toMatchObject({ status: "upcoming", due: "2027-01-14" });
+    expect(contractFromCDOT({ ...base, ActualAd_Date: Date.parse("2026-10-01"), Letting_Date: Date.parse("2026-11-01") }, "2026-12-13")).toBeNull();
+    expect(cdotBudget("$1 to $1,000,000")).toEqual({ max: 1e6 });
+    expect(cdotBudget("Greater than $20,000,000")).toEqual({ min: 2e7 });
+    expect(cdotBudget("Budget Pending")).toBeNull();
+  });
+
+  it("reads Boulder County and Grand Junction lists, skipping non-construction", () => {
+    const b = parseBoulderCounty(`<tr><td>01/22/2027 2:00 pm</td><td>IFB-340-26</td><td><a href="https://bouldercounty.bonfirehub.com/opportunities/1">Road Shop Roof Replacement</a></td><td>Public Works</td></tr>
+      <tr><td>01/05/2027 2:00 pm</td><td>RFP-336-26</td><td><a href="https://x">Lohr Agricultural Lease</a></td><td>Parks</td></tr>`);
+    expect(b).toEqual([expect.objectContaining({ id: "boulder-IFB-340-26", due: "2027-01-22", type: "roofing", url: "https://bouldercounty.bonfirehub.com/opportunities/1" })]);
+    const g = parseGrandJunction(`<p><strong>Crosby Avenue Improvements<br>IFB-6020-27-DD</strong><br>Responses Due February 9, 2027, before 2:00 p.m.</p>
+      <p><strong>Liquid Polymer<br>IFB-6008-27-KN</strong><br>Responses Due February 1, 2027</p>`);
+    expect(g).toEqual([expect.objectContaining({ id: "gj-IFB-6020-27-DD", due: "2027-02-09", method: "Invitation for Bid" })]);
+    expect(usDate("01/05/2027 2:00 pm")).toBe("2027-01-05");
+  });
+
+  it("lists Colorado first", () => {
+    const data = { updated: "", comparables: {}, cities: { nyc: { name: "NYC", state: "NY", source: "", updated: "" }, denver: { name: "Denver", state: "CO", source: "", updated: "" } },
+      contracts: [c({ city: "nyc" }), c({ city: "nyc", id: "2" }), c({ city: "denver", id: "3" })] };
+    expect(statesIn(data)).toEqual(["CO", "NY"]);
+    expect(filterContracts(data.contracts, { state: "CO", city: "", types: [], within: 0, hidePQL: false }, "2026-12-13", data.cities).map((x) => x.id)).toEqual(["3"]);
+  });
+});

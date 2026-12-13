@@ -8,7 +8,7 @@ import { usePrices } from "@/lib/usePrices";
 import { jobTotals } from "@/lib/quote";
 import { DEFAULT_PROFILE, type Profile } from "@/lib/estimator";
 import {
-  WORK_LABEL, compactMoney, daysLeft, estimatorLink, filterContracts, isListRange, jobForContract, suggestBid,
+  COLORADO_BOARDS, STATE_NAMES, WORK_LABEL, compactMoney, daysLeft, statesIn, estimatorLink, filterContracts, isListRange, jobForContract, suggestBid,
   type BidsData, type OpenContract, type WorkType,
 } from "@/lib/openContracts";
 import { localBidSearchUrl, stateFromArea } from "@/lib/bids";
@@ -49,16 +49,18 @@ function ContractCard({ c, data, profile, yourBid }: { c: OpenContract; data: Bi
   const left = daysLeft(c.due, today());
   const sug = suggestBid(c, data.comparables, profile);
   const list = c.prequalified || isListRange(c.estimate);
-  const cityShort = c.city === "nyc" ? "NYC" : c.city === "la" ? "LA" : city?.name ?? "";
+  const cityShort = c.city === "nyc" ? "NYC" : c.city === "la" ? "LA" : c.city === "cdot" ? "CDOT" : city?.name ?? "";
   return (
     <li className="p-4">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <Pill tone={left <= 3 ? "hat" : "neutral"}>{dueText(left)} · {fmtDue(c.due)}</Pill>
+        {c.status === "upcoming"
+          ? <Pill>Coming soon · ad {left <= 0 ? "any day" : fmtDue(c.due)}</Pill>
+          : <Pill tone={left <= 3 ? "hat" : "neutral"}>{dueText(left)} · {fmtDue(c.due)}</Pill>}
         <Pill>{WORK_LABEL[c.type]}</Pill>
         {list && <Pill>Qualification list</Pill>}
       </div>
       <h3 className="mt-2 font-semibold leading-snug">{c.title}</h3>
-      <p className="text-xs text-subtle">{c.agency} · {city?.name ?? c.city}{c.method ? ` · ${c.method}` : ""}</p>
+      <p className="text-xs text-subtle">{c.place && c.place !== city?.name ? `${c.place} · ` : ""}{c.agency}{c.agency.includes(city?.name ?? "\u0000") ? "" : ` · ${city?.name ?? c.city}`}{c.method ? ` · ${c.method}` : ""}{c.project ? ` · ${c.project}` : ""}</p>
 
       <div className="mt-3 rounded-xl bg-surface-2 p-3">
         {yourBid ? (
@@ -74,7 +76,7 @@ function ContractCard({ c, data, profile, yourBid }: { c: OpenContract; data: Bi
             </div>
             <p className="mt-1 text-xs leading-relaxed text-subtle">
               {sug.basis === "estimate"
-                ? <>Agency estimate {c.estimate?.min && c.estimate?.max && c.estimate.min !== c.estimate.max ? `${compactMoney(c.estimate.min)}–${compactMoney(c.estimate.max)}` : `${c.estimate?.max && !c.estimate?.min ? "under " : ""}${compactMoney(sug.reference)}`}</>
+                ? <>{c.city === "cdot" ? "CDOT budget" : "Agency estimate"} {c.estimate?.min && c.estimate?.max && c.estimate.min !== c.estimate.max ? `${compactMoney(c.estimate.min)}–${compactMoney(c.estimate.max)}` : `${c.estimate?.max && !c.estimate?.min ? "under " : ""}${compactMoney(sug.reference)}`}</>
                 : <>Middle of {sug.range?.n} similar {cityShort} contracts awarded in the last 18 months</>}
               {sug.range && <>{sug.basis === "estimate" ? ". Similar awards: " : ", most "}{compactMoney(sug.range.low)}–{compactMoney(sug.range.high)}</>}
               {Math.abs(sug.factor - 1) > 0.005 && <>. Adjusted {sug.factor > 1 ? "up" : "down"} {Math.round(Math.abs(sug.factor - 1) * 100)}% for your margins</>}.
@@ -106,7 +108,9 @@ const TYPES = Object.keys(WORK_LABEL) as WorkType[];
 function OpenContracts({ jobs }: { jobs: ReturnType<typeof useJobs>["jobs"] }) {
   const [data, setData] = useState<BidsData | null>(null);
   const [err, setErr] = useState(false);
+  const [st, setSt] = useStored<string>("bids-region", "CO");
   const [city, setCity] = useStored<string>("bids-city", "");
+  const [hideUpcoming, setHideUpcoming] = useStored<boolean>("bids-hide-upcoming", false);
   const [types, setTypes] = useStored<WorkType[]>("bids-types", []);
   const [within, setWithin] = useStored<number>("bids-within", 0);
   const [hidePQL, setHidePQL] = useStored<boolean>("bids-hide-lists", false);
@@ -117,19 +121,28 @@ function OpenContracts({ jobs }: { jobs: ReturnType<typeof useJobs>["jobs"] }) {
   useEffect(() => {
     fetch(`${BASE_PATH}/data/bids.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject())).then(setData).catch(() => setErr(true));
   }, []);
-  const list = useMemo(() => (data ? filterContracts(data.contracts, { city, types, within, hidePQL }, today()) : []), [data, city, types, within, hidePQL]);
+  const list = useMemo(() => (data ? filterContracts(data.contracts, { state: st, city, types, within, hidePQL, hideUpcoming }, today(), data.cities) : []), [data, st, city, types, within, hidePQL, hideUpcoming]);
   const setPct = (k: "overheadPct" | "markupPct", v: string) => { const n = Number(v); if (Number.isFinite(n) && n >= 0 && n <= 100) setProfile({ ...profile, [k]: n }); };
 
   if (err) return <Card><p className="text-sm text-mute">Couldn&apos;t load open contracts. Check your connection and try again.</p></Card>;
   if (!data) return <Card><p className="text-sm text-mute">Loading open contracts…</p></Card>;
-  const present = TYPES.filter((t) => data.contracts.some((c) => c.type === t && (!city || c.city === city)));
+  const inState = (id: string) => !st || data.cities[id]?.state === st;
+  const present = TYPES.filter((t) => data.contracts.some((c) => c.type === t && inState(c.city) && (!city || c.city === city)));
+  const places = Object.entries(data.cities).filter(([id]) => inState(id) && data.contracts.some((c) => c.city === id));
+  const upcoming = list.filter((c) => c.status === "upcoming").length;
   return (
     <Card flush>
-      <div className="px-4 pt-4"><Label right={<Pill tone="hat">{list.length} open</Pill>}>Open public contracts</Label></div>
-      <div className="mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
-        <Chip on={!city} onClick={() => setCity("")}>All cities</Chip>
-        {Object.entries(data.cities).map(([id, c]) => <Chip key={id} on={city === id} onClick={() => setCity(city === id ? "" : id)}>{c.name}</Chip>)}
+      <div className="px-4 pt-4"><Label right={<Pill tone="hat">{list.length - upcoming} open{upcoming ? ` · ${upcoming} soon` : ""}</Pill>}>Open public contracts</Label></div>
+      <div className="mt-1 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="State">
+        {statesIn(data).map((code) => <Chip key={code} on={st === code} onClick={() => { setSt(code); setCity(""); }}>{STATE_NAMES[code] ?? code}</Chip>)}
+        <Chip on={!st} onClick={() => { setSt(""); setCity(""); }}>All states</Chip>
       </div>
+      {places.length > 1 && (
+        <div className="mt-2 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Agency">
+          <Chip on={!city} onClick={() => setCity("")}>{st ? `All ${STATE_NAMES[st] ?? st}` : "Everywhere"}</Chip>
+          {places.map(([id, c]) => <Chip key={id} on={city === id} onClick={() => setCity(city === id ? "" : id)}>{c.name}</Chip>)}
+        </div>
+      )}
       <div className="mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
         {present.map((t) => <Chip key={t} on={types.includes(t)} onClick={() => setTypes(types.includes(t) ? types.filter((x) => x !== t) : [...types, t])}>{WORK_LABEL[t]}</Chip>)}
       </div>
@@ -137,6 +150,9 @@ function OpenContracts({ jobs }: { jobs: ReturnType<typeof useJobs>["jobs"] }) {
         <SelectField label="Bids due" value={within} onChange={(v) => setWithin(Number(v))}
           options={[{ value: 0, label: "Any time" }, { value: 7, label: "Next 7 days" }, { value: 14, label: "Next 2 weeks" }, { value: 30, label: "Next 30 days" }]} />
         <Toggle label="Hide qualification lists" value={hidePQL} onChange={setHidePQL} />
+        {data.contracts.some((c) => c.status === "upcoming" && inState(c.city)) && (
+          <div className="col-span-2"><Toggle label="Show projects coming soon (not advertised yet)" value={!hideUpcoming} onChange={(v) => setHideUpcoming(!v)} /></div>
+        )}
       </div>
       {list.length === 0 ? (
         <p className="mt-3 border-t border-line p-4 text-sm text-mute">Nothing matches. Try fewer filters.</p>
@@ -151,6 +167,22 @@ function OpenContracts({ jobs }: { jobs: ReturnType<typeof useJobs>["jobs"] }) {
       {list.length > shown && (
         <button type="button" onClick={() => setShown(shown + 15)} className="w-full border-t border-line py-3.5 text-sm font-semibold text-hat-ink active:bg-surface-2">Show {Math.min(15, list.length - shown)} more</button>
       )}
+      {st === "CO" && (
+        <div className="border-t border-line px-4 py-3">
+          <Section title="More Colorado bid boards" summary={`${COLORADO_BOARDS.length} official sites`}>
+            <ul className="-mx-1 divide-y divide-line">
+              {COLORADO_BOARDS.map((b) => (
+                <li key={b.url}>
+                  <a href={b.url} target="_blank" rel="noopener" className="flex items-center gap-3 px-1 py-2.5 active:bg-surface-2">
+                    <span className="min-w-0 flex-1"><span className="block font-semibold leading-snug">{b.name}</span><span className="block text-xs text-subtle">{b.note}</span></span>
+                    <External className="h-4 w-4 shrink-0 text-subtle" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
+      )}
       <div className="border-t border-line px-4 py-3">
         <Section title="Your margins" summary={`${profile.overheadPct}% overhead · ${profile.markupPct}% markup`}>
           <div className="grid grid-cols-2 gap-3">
@@ -161,7 +193,7 @@ function OpenContracts({ jobs }: { jobs: ReturnType<typeof useJobs>["jobs"] }) {
         </Section>
       </div>
       <p className="border-t border-line px-4 py-3 text-xs leading-relaxed text-subtle">
-        Updated {data.updated}. From {Object.values(data.cities).map((c) => c.source).join("; ")}. A suggested bid is a starting point, not a price: read the plans, specs, bonding and insurance requirements before you bid.
+        Updated {data.updated}. From {Object.values(data.cities).filter((c) => !st || c.state === st).map((c) => c.source).join("; ")}. A suggested bid is a starting point, not a price: read the plans, specs, bonding and insurance requirements before you bid.
       </p>
     </Card>
   );

@@ -10,13 +10,14 @@ Last updated: 2026-12-13 (Estimator tab added; System 1 and the subs marketplace
 | Area | What was there | Kept / reused |
 |---|---|---|
 | Project record | `Job` in localStorage (`src/lib/jobs.ts`, `jobsRepo`): name, client, address, status | Yes: a job **is** the project. The workspace hangs off its id. |
+| Prices | **Updated 2026-12-13**: search bar, collapsible categories, sizes and grades grouped with a picker, your own sizes and materials (add, edit, delete) usable from a job's "From my price list". | Yes |
 | Estimating | **Estimator tab** (2026-12-13): one guided estimate across trades with job and trade dropdowns, material grades, suggested prices, photos and a day-by-day timeline from the crew's own pace; saves a job with items, timeline, photos and tasks. Plus the original 5 calculators (drywall, paint, concrete, framing, roofing), extra materials, prices, sample prices | Yes, unchanged |
 | Bid / financial | Labor, subs, allowances, overhead, markup, rounding, deposit, payment steps, price lock on send | Yes, unchanged |
 | Change orders | Numbered, priced, on the job and the quote PDF | Yes: RFIs now create change orders here |
 | Quotes | Branded PDF, share | Yes |
 | Subcontractor bidding | Bid requests, received bids, accept | Yes |
 | Directory / leads | Local Pros, Open jobs (18 cities) | Yes |
-| Open public contracts | **Added 2026-12-13**: Bids tab lists open construction solicitations from NYC (City Record) and LA (RAMP LA), refreshed daily by `scripts/fetch-bids.mjs`. Suggested bid = agency estimate, else the middle of similar awards in that city (last 18 months), adjusted for the user's overhead and markup. "Price it" opens the Estimator; the saved job shows as "Your bid". Qualification lists get no price. More cities need sources with due dates and links; federal (SAM.gov) needs an API key signup (owner approval). | New |
+| Open public contracts | **Added 2026-12-13**: Bids tab lists open construction solicitations, Colorado first: Denver (bids, estimates, bid tabulations), CDOT Go Sheet (advertised + coming soon statewide), Boulder County and Grand Junction, plus NYC (City Record) and LA (RAMP LA), refreshed daily by `scripts/fetch-bids.mjs`. Suggested bid = agency estimate, else the middle of similar awards in that city (last 18 months), adjusted for the user's overhead and markup. "Price it" opens the Estimator; the saved job shows as "Your bid". Qualification lists get no price. More cities need sources with due dates and links; federal (SAM.gov) needs an API key signup (owner approval). | New |
 | Users / roles | None (no accounts, by owner decision for v1) | New role model added (see below) |
 | Backend | None: static GitHub Pages PWA | Not added (needs owner approval) |
 

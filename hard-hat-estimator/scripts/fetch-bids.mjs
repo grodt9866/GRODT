@@ -3,7 +3,7 @@
 // No keys needed. A city whose site is down keeps its last good data.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { award, comparables, contractFromLA, contractFromNYC, dedupeContracts } from "./bids-core.mjs";
+import { award, comparables, contractFromCDOT, contractFromDenver, contractFromLA, contractFromNYC, dedupeContracts, parseBoulderCounty, parseDenverAwards, parseDenverList, parseGrandJunction } from "./bids-core.mjs";
 
 const FILE = path.resolve("public/data/bids.json");
 const today = new Date().toISOString().slice(0, 10);
@@ -23,7 +23,58 @@ async function soql(host, dataset, query) {
   }
 }
 
+async function page(url) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { Accept: "text/html,application/json", "User-Agent": "Mozilla/5.0 (compatible; HardHatEstimator/1.0; public bid listings)" } });
+      if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+      return await res.text();
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+}
+
+const GOSHEET = "https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/GoSheet_Projects/FeatureServer/0/query";
+
+// Colorado first: it's the app's home market.
 const CITIES = {
+  denver: {
+    name: "Denver", state: "CO",
+    source: "City and County of Denver, Department of Transportation and Infrastructure (current bidding opportunities and bid tabulations)",
+    async load() {
+      const list = parseDenverList(await page("https://www.denvergov.org/Business/Contract-Administration/Current")).filter((x) => x.open && x.due >= today);
+      const contracts = [];
+      for (const item of list) contracts.push(contractFromDenver(item, await page(item.url).catch(() => "")));
+      const awards = parseDenverAwards(await page("https://www.denvergov.org/Business/Contract-Administration/Results"));
+      return { contracts: contracts.filter(Boolean), awards };
+    },
+  },
+  cdot: {
+    name: "Colorado statewide (CDOT)", state: "CO",
+    source: "Colorado Department of Transportation, Go Sheet (advertised and upcoming highway and bridge projects)",
+    async load() {
+      const q = new URLSearchParams({ where: "1=1", outFields: "ProjectId,PROJECT_ID,ProjectNumber,ProjectLocation,County,ProposalOfWork,DeliveryMethod,AdBy,BudgetRange,ActualAd_Date,ScheduledAd_Date,Letting_Date", returnGeometry: "false", f: "json", resultRecordCount: "2000" });
+      const data = JSON.parse(await page(`${GOSHEET}?${q}`));
+      if (!Array.isArray(data.features)) throw new Error("CDOT Go Sheet: no features");
+      return { contracts: data.features.map((f) => contractFromCDOT(f.attributes, today)).filter(Boolean), awards: [] };
+    },
+  },
+  boulder: {
+    name: "Boulder County", state: "CO",
+    source: "Boulder County Procurement (current solicitations chart)",
+    async load() {
+      return { contracts: parseBoulderCounty(await page("https://bouldercounty.gov/government/budget-and-finance/procurement/bid-opportunities/")).filter((c) => c.due >= today), awards: [] };
+    },
+  },
+  gj: {
+    name: "Grand Junction", state: "CO",
+    source: "City of Grand Junction Purchasing (current projects)",
+    async load() {
+      return { contracts: parseGrandJunction(await page("https://www.gjcity.org/501/Purchasing-Bids")).filter((c) => c.due >= today), awards: [] };
+    },
+  },
   nyc: {
     name: "New York City", state: "NY",
     source: "NYC Open Data, The City Record Online (solicitations and award notices)",
@@ -68,5 +119,5 @@ for (const [id, c] of Object.entries(CITIES)) {
 }
 if (!ok) { console.error("Every city failed"); process.exit(1); }
 mkdirSync(path.dirname(FILE), { recursive: true });
-writeFileSync(FILE, JSON.stringify({ updated: today, cities, contracts: dedupeContracts(contracts), comparables: comparables(awards), awards }));
+writeFileSync(FILE, JSON.stringify({ updated: today, cities, contracts: dedupeContracts(contracts.filter((c) => c.due >= today)), comparables: comparables(awards), awards }));
 console.log(`wrote ${FILE}`);

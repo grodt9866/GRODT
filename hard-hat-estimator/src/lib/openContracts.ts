@@ -18,7 +18,15 @@ export const ESTIMATOR_TRADE: Partial<Record<WorkType, CalculatorId>> = { roofin
 export interface Estimate { min?: number; max?: number }
 export interface OpenContract {
   id: string; city: string; title: string; type: WorkType; agency: string; method: string;
-  posted: string; due: string; estimate: Estimate | null; prequalified: boolean; url: string;
+  posted: string;
+  /** Bids due; for a project that isn't advertised yet, the planned advertisement date. */
+  due: string;
+  estimate: Estimate | null; prequalified: boolean; url: string;
+  /** County or city the work is in, when the source covers a whole state. */
+  place?: string;
+  /** "upcoming" = announced, not advertised yet. */
+  status?: "open" | "upcoming";
+  project?: string;
 }
 export interface Comparable { n: number; low: number; median: number; high: number; recent: { title: string; amount: number; date: string }[] }
 export interface BidsData {
@@ -49,7 +57,7 @@ const round = (n: number) => {
 
 /** A range this wide is a qualification list for many jobs, not one job's price. */
 export function isListRange(e: Estimate | null): boolean {
-  return Boolean(e?.min && e?.max && e.max / e.min > 3);
+  return Boolean(e?.min && e?.max && e.max / e.min > 6);
 }
 
 /** Single figure for the agency estimate: the middle of a narrow range, else the stated figure. */
@@ -77,10 +85,20 @@ export function daysLeft(due: string, today: string): number {
   return Math.round((Date.parse(due.slice(0, 10) + "T12:00:00Z") - Date.parse(today + "T12:00:00Z")) / 86_400_000);
 }
 
-export interface ContractFilter { city: string; types: WorkType[]; within: number; hidePQL: boolean }
+export interface ContractFilter { state?: string; city: string; types: WorkType[]; within: number; hidePQL: boolean; hideUpcoming?: boolean }
 
-export function filterContracts(list: OpenContract[], f: ContractFilter, today: string): OpenContract[] {
+/** States in the feed, Colorado first (the home market), then by number of contracts. */
+export const STATE_NAMES: Record<string, string> = { CO: "Colorado", NY: "New York", CA: "California" };
+export function statesIn(data: BidsData): string[] {
+  const n: Record<string, number> = {};
+  for (const c of data.contracts) { const st = data.cities[c.city]?.state; if (st) n[st] = (n[st] ?? 0) + 1; }
+  return Object.keys(n).sort((a, b) => (a === "CO" ? -1 : b === "CO" ? 1 : n[b] - n[a]));
+}
+
+export function filterContracts(list: OpenContract[], f: ContractFilter, today: string, cities: BidsData["cities"] = {}): OpenContract[] {
   return list.filter((c) => {
+    if (f.state && cities[c.city]?.state !== f.state) return false;
+    if (f.hideUpcoming && c.status === "upcoming") return false;
     const left = daysLeft(c.due, today);
     if (left < 0) return false;
     if (f.city && c.city !== f.city) return false;
@@ -88,8 +106,20 @@ export function filterContracts(list: OpenContract[], f: ContractFilter, today: 
     if (f.within > 0 && left > f.within) return false;
     if (f.hidePQL && (c.prequalified || isListRange(c.estimate))) return false;
     return true;
-  }).sort((a, b) => a.due.localeCompare(b.due));
+  }).sort((a, b) => (a.status === "upcoming" ? 1 : 0) - (b.status === "upcoming" ? 1 : 0) || a.due.localeCompare(b.due));
 }
+
+/** Official Colorado bid boards for agencies without a feed here. Most Colorado cities post on Rocky Mountain E-Purchasing. */
+export const COLORADO_BOARDS: { name: string; url: string; note: string }[] = [
+  { name: "Rocky Mountain E-Purchasing System", url: "https://www.bidnetdirect.com/colorado", note: "Most Colorado cities, counties and districts post here: Colorado Springs, Aurora, Fort Collins, Longmont, Lakewood and more. Free vendor registration." },
+  { name: "State of Colorado (ColoradoVSS)", url: "https://osc.colorado.gov/spco/solicitations", note: "State agency solicitations" },
+  { name: "CDOT bid openings", url: "https://www.codot.gov/business/bidding/future-bidding-opportunities", note: "Highway and bridge lettings. Prequalification required." },
+  { name: "Denver", url: "https://www.denvergov.org/Business/Contract-Administration/Current", note: "City and County of Denver bids" },
+  { name: "Colorado Springs", url: "https://coloradosprings.gov/solicitations", note: "Open RFPs, RFQs and IFBs" },
+  { name: "Boulder County", url: "https://bouldercounty.gov/government/budget-and-finance/procurement/bid-opportunities/", note: "Current solicitations" },
+  { name: "Longmont", url: "https://longmontcolorado.gov/purchasing-and-contracts/solicitations-rfps-bids/", note: "Bids and RFPs" },
+  { name: "Grand Junction", url: "https://www.gjcity.org/501/Purchasing-Bids", note: "Current projects. Prequalification over $500K." },
+];
 
 /** The job you priced for a contract, if any (latest one wins). */
 export function jobForContract(jobs: Job[], contractId: string): Job | undefined {
@@ -105,7 +135,7 @@ export function estimatorLink(c: OpenContract, cityName: string): string {
 }
 
 export function compactMoney(n: number): string {
-  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace(/\.0$/, "")}M`;
+  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(n >= 100_000_000 ? 0 : 1).replace(/\.0$/, "")}M`;
   if (n >= 1_000) return `$${Math.round(n / 1_000)}K`;
   return `$${Math.round(n)}`;
 }
