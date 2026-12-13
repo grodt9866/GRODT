@@ -10,6 +10,8 @@ Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md 
 | `short-noon` | 8:52 AM | noon Short | Make today's `noon` post → schedule YouTube 12:00 PM + TikTok 12:00 PM |
 | `short-evening` | 12:47 PM | evening Short | Make today's `evening` post → schedule YouTube 6:00 PM + TikTok 12:00 AM (that night) |
 | `long` | 1:40 AM Mon/Wed/Fri | long YouTube explainer | ~10 min 16:9 video → schedule YouTube 9:00 AM |
+| `carousel-am` | 4:47 AM | morning carousel | Make today's `carousel-am` TikTok photo carousel → schedule TikTok 6:00 AM |
+| `carousel-pm` | 3:47 PM | evening carousel | Make today's `carousel-pm` TikTok photo carousel → schedule TikTok 6:00 PM |
 | `tiktok-retry` | 12:20 AM, 6:20 AM, 12:20 PM, 6:20 PM | TikTok retry | Re-post one FAILED TikTok video, within the rules |
 | `watchdog` | 9:52 AM, 12:52 PM, 6:52 PM | posting watchdog | Read-only: a slot 40+ min past with nothing live, 2+ failures, a broken connection → notify Kai |
 | `audrey` | 12:00 AM | Audrey midnight review | Review the day's newest posted Short and long video; write lessons for tomorrow |
@@ -17,7 +19,7 @@ Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md 
 | `hunter` | 7:17 PM Tue + Fri | Hunter hook research | Viral football hooks research, update `knowledge/hook-patterns.md` |
 | `milestones` | 7:22 PM | milestone call | Followers 1K/2.5K/5K/10K…, a post passing 100K views → notify Kai (no phone call: Benchwarmer has no Speko key) |
 
-TikTok rules (Hard Hat's, enforced by `E schedule`): at most 2 TikTok videos a day, never two within 5 hours. The evening TikTok goes out at 12:00 AM.
+TikTok (Kai, Dec 13, 2026: carousels at 6 AM and 6 PM): 6 AM carousel, 12 PM video, 6 PM carousel, 12 AM video. Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
 
 ## Rules every job follows
 1. `E export` first. `control.paused` true → post nothing, say why. A post dated before `control.launch_date` is never made or posted.
@@ -40,16 +42,22 @@ TikTok rules (Hard Hat's, enforced by `E schedule`): at most 2 TikTok videos a d
 8. Summary line: topic, rounds, final scores, Buffer ids.
 
 ## long (Mon/Wed/Fri)
-Post `BW-<today>-long` (a brief). Research every chapter (research.md), write the full ~1,200–1,500-word script with sources (`E revise`), make it 1920x1080 in the same Bang 2D style (chapters ≈ 2 min each), Audrey loop (type long), no new render after 8:15 AM, schedule YouTube 9:00 AM (type video, categoryId 17, chapters in the description). Buffer can't set custom thumbnails; note "thumb: auto" in the summary.
+Post `BW-<today>-long` (a brief). Research every chapter (research.md), write the full ~1,200–1,500-word script with sources (`E revise`), make it 1920x1080 in the same Bang 2D style (chapters ≈ 2 min each), Audrey loop (type long), no new render after 8:15 AM, schedule YouTube 9:00 AM (metadata `{"youtube":{"type":"regularVideo","title":…,"categoryId":"17","privacy":"public","madeForKids":false,"isAiGenerated":true}}`, chapters in the description). Buffer can't set custom thumbnails; note "thumb: auto" in the summary.
+
+## carousel-am / carousel-pm
+1. Post `BW-<today>-carousel-am|pm` from `E list`; missing → write one as Claude (4–10 slides, each ≤40 words, a hook on slide 1, a payoff, a follow/comment slide last; sourced when factual) and `E new` it. Read `feedback/latest.md` (carousel items) first.
+2. Make it with `brands/benchwarmer/video/carousel/` (README: `build_carousel.py carousel.html slides.json out.html`, then `node render.mjs <out.html> png snap 0 1 2 …` = one 1080x1920 JPEG per slide). Each slide may carry `head` (use *word* for orange), `body`, `tag`, `kind` (cover/end) and `svg`: draw an original diagram or illustration for every content slide (no logos, no real-player likenesses). `example-slides.json` is the approved style reference.
+3. `E slides ID <files…>` → `E submit` → Audrey loop (type carousel; contact sheet of every slide). Target 9+; no new render after 5:30 AM (am) / 5:30 PM (pm); not APPROVED by then → post nothing, notify.
+4. Host each slide in `refs/benchwarmer/<ID>`, Buffer `upload_asset` each image (wait until ready), `E approve ID --by audrey-gate`, `E gate ID tiktok`, then ONE Buffer `create_post` on the TikTok channel, mode `customScheduled`, dueAt = `E golive ID tiktok`, assets = every slide in order `{"image":{"id":…,"metadata":{"altText":…}}}`, metadata `{"tiktok":{"title":…,"isAiGenerated":true}}`; then `E schedule ID tiktok slot --ref <buffer id>`.
 
 ## tiktok-retry
-Buffer list_posts for the Benchwarmer TikTok channel (last 26 h to +48 h). A FAILURE = status error, due in the last 24 h, no sent/scheduled twin. Re-post by `edit_post` on that same post (never a second copy), only if the TikTok rules allow now or within 6 h; otherwise notify. At most one re-post per run. Nothing failed → one summary line.
+Buffer list_posts for the Benchwarmer TikTok channel (last 26 h to +48 h). A FAILURE = status error, due in the last 24 h, no sent/scheduled twin (videos and carousels both). Re-post by `edit_post` on that same post (never a second copy), only if the TikTok rules allow now or within 6 h; otherwise notify. At most one re-post per run. Nothing failed → one summary line.
 
 ## watchdog (read-only)
-Check the slots that passed 40+ min ago today (YT 12 PM, 6 PM; TT 12 PM, 12 AM; long 9 AM M/W/F) against Buffer sent posts and `E list`. Serious = a slot with nothing live, 2+ failures on one platform in 24 h, Buffer auth or a disconnected channel, or `errors.jsonl` entries flagged needs_kai. Serious → `$NOTIFY_FILE` with what broke and the one fix. Otherwise one line.
+Check the slots that passed 40+ min ago today (TT 6 AM carousel, 12 PM, 6 PM carousel, 12 AM; YT 12 PM, 6 PM; long 9 AM M/W/F) against Buffer sent posts and `E list`. Serious = a slot with nothing live, 2+ failures on one platform in 24 h, Buffer auth or a disconnected channel, or `errors.jsonl` entries flagged needs_kai. Serious → `$NOTIFY_FILE` with what broke and the one fix. Otherwise one line.
 
 ## audrey
-You are Audrey (agents/audrey.md). Review the newest PUBLISHED Short (alternate noon/evening) and, on Mon/Wed/Fri, the long video, from their final evidence; write each review to `$AUD/brands/benchwarmer/reports/audrey/<date>-<ID>.json`. Then rewrite `$AUD/brands/benchwarmer/feedback/latest.md`: at most 5 clear items per type (short, long), each with "Done when", repeat offenders first. Start no review after 1:15 AM.
+You are Audrey (agents/audrey.md). Review the newest PUBLISHED Short (alternate noon/evening), the newest carousel (alternate am/pm) and, on Mon/Wed/Fri, the long video, from their final evidence; write each review to `$AUD/brands/benchwarmer/reports/audrey/<date>-<ID>.json`. Then rewrite `$AUD/brands/benchwarmer/feedback/latest.md`: at most 5 clear items per type (short, carousel, long), each with "Done when", repeat offenders first. Start no review after 1:15 AM.
 
 ## metric
 You are the Analytics agent (agents/analytics.md). Buffer list_posts with metrics for both Benchwarmer channels (last 8 days); `E metrics` for each post with new numbers (source "buffer <date>"); daily note `reports/analytics/<date>.md`; Sunday: weekly report `reports/analytics/week-<date>.md` with 3–5 recommendations, each also `E log analytics "…"`. Never estimate.

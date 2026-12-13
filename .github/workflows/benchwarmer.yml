@@ -38,12 +38,16 @@ on:
     - cron: "17 1 * * 3,6"   # hunter (MDT)
     - cron: "22 2 * * *"   # milestones (MST)
     - cron: "22 1 * * *"   # milestones (MDT)
+    - cron: "47 11 * * *"   # carousel-am (MST)
+    - cron: "47 10 * * *"   # carousel-am (MDT)
+    - cron: "47 22 * * *"   # carousel-pm (MST)
+    - cron: "47 21 * * *"   # carousel-pm (MDT)
   workflow_dispatch:
     inputs:
       job:
         description: Which job
         type: choice
-        options: [short-noon, short-evening, long, tiktok-retry, watchdog, audrey, metric, hunter, milestones, check]
+        options: [carousel-am, carousel-pm, short-noon, short-evening, long, tiktok-retry, watchdog, audrey, metric, hunter, milestones, check]
         default: short-noon
       post:
         description: Optional post id (dry runs)
@@ -129,6 +133,10 @@ jobs:
               "17 1 * * 3,6") JOB=hunter; OFF=-0600 ;;
               "22 2 * * *") JOB=milestones; OFF=-0700 ;;
               "22 1 * * *") JOB=milestones; OFF=-0600 ;;
+              "47 11 * * *") JOB=carousel-am; OFF=-0700 ;;
+              "47 10 * * *") JOB=carousel-am; OFF=-0600 ;;
+              "47 22 * * *") JOB=carousel-pm; OFF=-0700 ;;
+              "47 21 * * *") JOB=carousel-pm; OFF=-0600 ;;
               *) echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
