@@ -1,6 +1,6 @@
 {
  "ok": true,
- "checked": "2026-12-13T17:29:47.576Z",
+ "checked": "2026-12-13T19:07:22.773Z",
  "account": {
   "name": "kaibuisness9",
   "timezone": "America/Denver"
@@ -34,6 +34,26 @@
      "isLocked": false
     }
    ]
+  }
+ ],
+ "posts": [
+  {
+   "id": "6b1ee3cb5f81751efe228d1d",
+   "status": "sent",
+   "channelId": "6b1ecfddce80d47a499f6484",
+   "sentAt": "2026-12-13T19:00:27.872Z",
+   "dueAt": "2026-12-13T19:00:00.000Z",
+   "externalLink": "https://www.youtube.com/shorts/Tk00B1mVJJA",
+   "error": null
+  },
+  {
+   "id": "6b1ee3cb5f81751efe228d1e",
+   "status": "sent",
+   "channelId": "6b1ecfb7ce80d47a499f5c65",
+   "sentAt": "2026-12-13T19:01:16.628Z",
+   "dueAt": "2026-12-13T19:00:00.000Z",
+   "externalLink": "https://tiktok.com/@benchwarmer126/video/7718865461219298573",
+   "error": null
   }
  ]
 }
