@@ -13,7 +13,7 @@ name: Benchwarmer agents
 on:
   push:
     branches: [main]
-    paths: ["brands/benchwarmer/checks/request.txt", "brands/benchwarmer/checks/dryrun.txt"]
+    paths: ["brands/benchwarmer/checks/request.txt", "brands/benchwarmer/checks/dryrun.txt", "brands/benchwarmer/checks/post-request.json"]
   schedule:
     # Denver winter (MST) / summer (MDT) pairs; the pick step keeps only the one matching today.
     - cron: "52 15 * * *"   # short-noon (MST)
@@ -68,7 +68,7 @@ concurrency:
 
 jobs:
   check:
-    if: (github.event_name == 'push' && !contains(join(github.event.commits.*.modified, ','), 'dryrun.txt') && !contains(join(github.event.commits.*.added, ','), 'dryrun.txt')) || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
+    if: (github.event_name == 'push' && (contains(join(github.event.commits.*.modified, ','), 'request.txt') || contains(join(github.event.commits.*.added, ','), 'request.txt')) && !contains(join(github.event.commits.*.modified, ','), 'dryrun.txt')) || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -86,6 +86,29 @@ jobs:
           git config user.name "Benchwarmer agents"; git config user.email "noreply@anthropic.com"
           git add brands/benchwarmer/checks/buffer.json
           git commit -m "Benchwarmer: Buffer connection check" || exit 0
+          git pull --rebase -q && git push -q
+
+  post:
+    # Publishes one approved post (no Claude) when brands/benchwarmer/checks/post-request.json is pushed.
+    if: github.event_name == 'push' && (contains(join(github.event.commits.*.modified, ','), 'post-request.json') || contains(join(github.event.commits.*.added, ','), 'post-request.json'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: {group: benchwarmer-post, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Publish through Benchwarmer's Buffer
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+        run: |
+          set -eu
+          node brands/benchwarmer/checks/buffer-post.mjs > brands/benchwarmer/checks/post-result.json
+          cat brands/benchwarmer/checks/post-result.json
+          git config user.name "Benchwarmer agents"; git config user.email "noreply@anthropic.com"
+          git add brands/benchwarmer/checks/post-result.json
+          git commit -m "Benchwarmer: post result" || exit 0
           git pull --rebase -q && git push -q
 
   run:
