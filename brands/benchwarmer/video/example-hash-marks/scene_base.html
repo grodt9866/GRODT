@@ -8,7 +8,7 @@ svg{position:absolute;left:0;top:0}
 #head{position:absolute;left:60px;right:60px;top:110px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center}
 #head div{position:absolute;font-family:Anton;color:#F4F4F4;font-size:118px;line-height:1.0;letter-spacing:1px;text-transform:uppercase;opacity:0}
 #head b{color:#FF762E;font-weight:normal}
-#cap{position:absolute;left:0;right:0;top:1182px;height:130px;display:flex;justify-content:center;align-items:center}
+#cap{position:absolute;left:0;right:0;top:1348px;height:130px;display:flex;justify-content:center;align-items:center}
 #cap span.pill{background:rgba(17,24,32,.86);border-radius:22px;padding:14px 30px;font-weight:800;font-size:74px;color:#F4F4F4;letter-spacing:-1px;white-space:nowrap}
 #cap i{font-style:normal}
 #cap i.on{color:#FF762E}
@@ -19,8 +19,8 @@ svg{position:absolute;left:0;top:0}
 .card small{font-family:Inter;font-weight:800;font-size:40px;color:#687684;margin-top:24px;letter-spacing:2px}
 </style></head><body>
 <div id="stage">
-<svg id="bg" width="1080" height="1920"></svg>
-<svg id="fieldsvg" width="1080" height="1920"><defs><clipPath id="clip"><rect x="0" y="338" width="1080" height="812"/></clipPath></defs><g clip-path="url(#clip)"><g id="cam"><g id="field"></g></g></g></svg>
+<svg id="bg" width="1080" height="1920"></svg><svg id="trio" width="1080" height="1920" style="opacity:0"></svg>
+<svg id="fieldsvg" width="1080" height="1920"><defs><clipPath id="clip"><rect x="0" y="338" width="1080" height="972"/></clipPath></defs><g clip-path="url(#clip)"><g id="cam"><g id="field"></g></g></g></svg>
 <div id="head"></div>
 <div class="chip" id="chipHS" style="background:#F4F4F4;color:#111820">HIGH SCHOOL</div>
 <div class="chip" id="chipCO" style="background:#687684;color:#F4F4F4">COLLEGE</div>
@@ -42,7 +42,7 @@ const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e
 const bg=document.getElementById('bg');
 for(let y=0;y<1920;y+=96){const l=document.createElementNS(NS,'line');Object.entries({x1:0,x2:1080,y1:y,y2:y,stroke:'#687684','stroke-opacity':.10,'stroke-width':2}).forEach(([k,v])=>l.setAttribute(k,v));bg.appendChild(l)}
 // ---------- field geometry: 160 ft across 900 px
-const FX=90, FW=900, PXFT=FW/160, PXYD=PXFT*3, TOP=372, BOT=1140;
+const FX=90, FW=900, PXFT=FW/160, PXYD=PXFT*3, TOP=372, BOT=1295;
 const xft=ft=>FX+ft*PXFT;
 el('rect',{x:FX,y:TOP-30,width:FW,height:BOT-TOP+60,fill:'#163527',rx:10});
 // end zone + stripes

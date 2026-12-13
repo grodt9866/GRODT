@@ -19,7 +19,7 @@ function H(id,html,size){const d=document.createElement('div');d.innerHTML=html;
 H('h0','NFL HASHES =<br><b>GOALPOST WIDTH</b>',112);
 H('h1','HIGH SCHOOL?<br><b>NOT EVEN CLOSE</b>');
 H('h3','HIGH SCHOOL:<br><b>PERFECT THIRDS</b>');
-H('h5','COLLEGE:<br><b>40 FEET</b>');
+H('h5','COLLEGE:<br><b>40 FEET</b>');H('h3b','SAME GAME.<br><b>3 DIFFERENT FIELDS</b>',108);
 H('h6','NFL:<br><b>18\' 6"</b>');
 H('h7','WHY IT<br><b>MATTERS</b>',140);
 H('h8','ONE SIDE IS<br><b>2X WIDER</b>');
@@ -34,12 +34,12 @@ const pages=[];{let cur=[];W.forEach((w,i)=>{const prev=cur.length?W[cur[cur.len
   const brk=prev&&(/[.,?!]$/.test(prev.w)||prev.line!=w.line||(cur.length>=3&&!pair)||(cur.length>=2&&!pair&&i+1<W.length&&KEEP.has((w.w+' '+W[i+1].w).toLowerCase().replace(/[^a-z ]/g,''))));
   if(brk){pages.push(cur);cur=[]}cur.push(i)});pages.push(cur)}
 const CAP=document.getElementById('cap');
-function caption(t){let pg=null;for(const p of pages){if(W[p[0]].t<=t+0.02)pg=p}
+function caption(t){let pg=t<W[0].t?pages[0]:null;for(const p of pages){if(W[p[0]].t<=t+0.02)pg=p}
   const line=pg?TIMING.lines[W[pg[0]].line]:null;
   if(!pg||t>line.end+0.35||t>=END0){CAP.innerHTML='';return}
   CAP.innerHTML='<span class="pill">'+pg.map(i=>`<i class="${W[i].t<=t+0.02&&(i==pg[pg.length-1]||W[i+1].t>t+0.02)?'on':''}">${W[i].w.replace(/[.,?]/g,'').replace(/-/g,' ').toUpperCase()}</i>`).join(' ')+'</span>'}
 // ---------- timeline
-const END0=TIMING.lines[TIMING.lines.length-1].end+0.5, DURATION=END0+1.7;
+const END0=TIMING.lines[TIMING.lines.length-1].end+0.3, DURATION=END0+1.3;
 const tl=gsap.timeline({paused:true});
 const HS=[xft(53.33),xft(106.67)], CO=[xft(60),xft(100)], NF=[xft(70.75),xft(89.25)];
 const CAM=document.getElementById('cam'); gsap.set(CAM,{transformOrigin:'540px 372px'});
@@ -52,46 +52,60 @@ function dim(t,xs,label,out){tl.set(dimLine,{attr:{x1:xs[0]+24,x2:xs[0]+24}},t).
 const rows=(xs,t,d,ease)=>tl.to(HL,{x:xs[0],duration:d,ease:ease||'power3.inOut'},t).to(HR,{x:xs[1],duration:d,ease:ease||'power3.inOut'},t);
 // 0: frame 0 = the answer. Zoomed on the goal end, NFL rows under the uprights, guides glowing
 gsap.set(HL,{x:NF[0]}); gsap.set(HR,{x:NF[1]}); gsap.set(GP,{opacity:1}); gsap.set(GUIDE,{opacity:1}); gsap.set([glowL,glowR],{opacity:.5});
-gsap.set(heads.h0,{opacity:1}); gsap.set('#chipNFL',{left:90,top:1050,opacity:1});
+gsap.set(heads.h0,{opacity:1}); gsap.set('#chipNFL',{left:90,top:1190,opacity:1});
 tl.fromTo(CAM,{scale:1.7},{scale:1.5,duration:L[1],ease:'none',immediateRender:true},0);
 tl.fromTo(GUIDE,{opacity:1},{opacity:.35,duration:.25,yoyo:true,repeat:5,immediateRender:false},0.4);
 // 1-2: hard cut out, rows slam out to high school
-show('h1',L[1]); tl.set(CAM,{scale:1},L[1]).set([glowL,glowR],{opacity:0},L[1]); chip('chipHS',90,1050,L[1]);
+show('h1',L[1]); tl.set(CAM,{scale:1},L[1]).set([glowL,glowR],{opacity:0},L[1]); chip('chipHS',90,1190,L[1]);
 rows(HS,L[2]-0.15,.2,'power4.in'); tl.fromTo(CAM,{x:0},{x:14,duration:.05,yoyo:true,repeat:3,immediateRender:false},L[2]+0.06);
-tl.set([GUIDE,GP],{opacity:0},L[3]);
+tl.set([GUIDE,GP],{opacity:0},L[5]);
+
+// trio: three fields side by side (HS / COLLEGE / NFL)
+{const S=document.getElementById('trio');const mk=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);S.appendChild(e);return e};
+ [['HIGH SCHOOL',53.33,'#F4F4F4','#111820'],['COLLEGE',60,'#687684','#F4F4F4'],['NFL',70.75,'#FF762E','#111820']].forEach(([lab,d],i)=>{});
+ const cols=[['HIGH SCHOOL',53.33,'#F4F4F4','#111820'],['COLLEGE',60,'#687684','#F4F4F4'],['NFL',70.75,'#FF762E','#111820']];
+ cols.forEach(([lab,d,bgc,fg],i)=>{const x0=40+i*340,w=320,y0=380,h=820,px=w/160;
+  mk('rect',{x:x0,y:y0,width:w,height:h,rx:10,fill:'#163527',stroke:'#F4F4F4','stroke-width':4});
+  for(let y=y0+60;y<y0+h;y+=70)mk('line',{x1:x0+4,x2:x0+w-4,y1:y,y2:y,stroke:'#F4F4F4','stroke-opacity':.6,'stroke-width':3});
+  [d,160-d].forEach(f=>{for(let y=y0+74;y<y0+h-10;y+=14)mk('rect',{x:x0+f*px-9,y:y,width:18,height:5,fill:'#F4F4F4'})});
+  const g=mk('rect',{x:x0+20,y:y0+h+26,width:w-40,height:84,rx:14,fill:bgc});const tx=mk('text',{x:x0+w/2,y:y0+h+86,'text-anchor':'middle','font-family':'Anton','font-size':50,fill:fg});tx.textContent=lab;});}
+show('h3b',L[3]); tl.set('#fieldsvg',{opacity:0},L[3]).set(CHIPS,{opacity:0},L[3]).set('#trio',{opacity:1},L[3]).set(DIM,{opacity:0},L[3]);
+tl.fromTo('#trio',{scale:1.08},{scale:1,transformOrigin:'540px 800px',duration:.35,ease:'power3.out',immediateRender:false},L[3]);
+tl.set('#trio',{opacity:0},L[5]).set('#fieldsvg',{opacity:1},L[5]).set([GUIDE,GP],{opacity:0},L[5]);
+
 // 3-4: thirds
-show('h3',L[3]); tl.to(BR,{opacity:1,duration:.12},L[3]+0.9).to(brT,{opacity:1,duration:.12},L[3]+1.3);
-dim(L[4],HS,'53\' 4"',L[5]); tl.set([BR,brT],{opacity:0},L[5]);
+show('h3',L[5]); chip('chipHS',90,1190,L[5]); tl.to(BR,{opacity:1,duration:.12},L[5]+0.9).to(brT,{opacity:1,duration:.12},L[5]+1.3);
+dim(L[6],HS,'53\' 4"',L[7]); tl.set([BR,brT],{opacity:0},L[7]);
 // 5: college
-show('h5',L[5]); chip('chipCO',90,1050,L[5]); rows(CO,L[5]+0.2,.45); dim(L[5]+0.75,CO,'40\'',L[6]);
+show('h5',L[7]); chip('chipCO',90,1190,L[7]); rows(CO,L[7]+0.05,.22,'power4.in'); dim(L[7]+0.3,CO,'40\'',L[8]);
 // 6: NFL
-show('h6',L[6]); chip('chipNFL',90,1050,L[6]); rows(NF,L[6]+0.55,.2,'power4.in'); tl.fromTo(CAM,{x:0},{x:12,duration:.05,yoyo:true,repeat:3,immediateRender:false},L[6]+0.76);
-dim(L[6]+1.3,NF,'18\' 6"',L[7]); tl.set(dimBox,{attr:{x:(NF[0]+NF[1])/2-120}},L[6]+1.3);
+show('h6',L[8]); chip('chipNFL',90,1190,L[8]); rows(NF,L[8]+0.05,.2,'power4.in'); tl.fromTo(CAM,{x:0},{x:12,duration:.05,yoyo:true,repeat:3,immediateRender:false},L[8]+0.26);
+dim(L[8]+0.4,NF,'18\' 6"',L[9]); tl.set(dimBox,{attr:{x:(NF[0]+NF[1])/2-120}},L[8]+0.4);
 // 7: why it matters — push in on the field
-show('h7',L[7]); tl.set(CHIPS,{opacity:0},L[7]).fromTo(CAM,{scale:1},{scale:1.08,duration:1.5,ease:'power1.in',immediateRender:false},L[7]);
+show('h7',L[9]); tl.set(CHIPS,{opacity:0},L[9]).fromTo(CAM,{scale:1},{scale:1.08,duration:1.5,ease:'power1.in',immediateRender:false},L[9]);
 // 8: high school hash: short side vs wide side (2x)
-show('h8',L[8]); chip('chipHS',90,1050,L[8]); tl.set(CAM,{scale:1},L[8]); rows(HS,L[8],.01);
-const by=TOP+21*PXYD; tl.set(BALL,{x:HS[0],y:by,scale:1.4},L[8]).fromTo(BALL,{opacity:0,scale:2.4},{opacity:1,scale:1.4,duration:.3,ease:'bounce.out',immediateRender:false},L[8]+0.6);
-measure(L[8]+2.2,HS[0],'53\' 4"','106\' 8"',.5);
-tl.fromTo(SD.wb,{scale:1},{scale:1.15,transformOrigin:'center',duration:.15,yoyo:true,repeat:1,immediateRender:false},L[8]+4.3);
+show('h8',L[10]); chip('chipHS',90,1190,L[10]); tl.set(CAM,{scale:1},L[10]); rows(HS,L[10],.01);
+const by=TOP+21*PXYD; tl.set(BALL,{x:HS[0],y:by,scale:1.4},L[10]).fromTo(BALL,{opacity:0,scale:2.4},{opacity:1,scale:1.4,duration:.3,ease:'bounce.out',immediateRender:false},L[10]+0.6);
+measure(L[10]+2.2,HS[0],'53\' 4"','106\' 8"',.5);
+tl.fromTo(SD.wb,{scale:1},{scale:1.15,transformOrigin:'center',duration:.15,yoyo:true,repeat:1,immediateRender:false},L[10]+4.3);
 // 9-10: NFL almost even
-show('h9',L[9]); chip('chipNFL',90,1050,L[9]); tl.set(SD.g,{opacity:0},L[9]); rows(NF,L[9]+0.1,.25,'power4.in'); tl.to(BALL,{x:NF[0],duration:.25,ease:'power4.in'},L[9]+0.1);
-measure(L[10]-0.1,NF[0],'70\' 9"','89\' 3"',.4);
+show('h9',L[11]); chip('chipNFL',90,1190,L[11]); tl.set(SD.g,{opacity:0},L[11]); rows(NF,L[11]+0.1,.25,'power4.in'); tl.to(BALL,{x:NF[0],duration:.25,ease:'power4.in'},L[11]+0.1);
+measure(L[12]-0.1,NF[0],'70\' 9"','89\' 3"',.4);
 // 11: kick lines up with the upright (ball stays on the field)
-show('h11',L[11]); tl.set([SD.g],{opacity:0},L[11]).set(GP,{opacity:1},L[11]);
-const ky=TOP+17*PXYD; tl.set(BALL,{x:NF[0],y:ky,scale:1.2},L[11]);
-tl.set(KICK,{attr:{x1:NF[0],x2:NF[0],y1:ky-26,y2:ky-26}},L[11]).set(KICK,{opacity:1},L[11]+1.0).to(KICK,{attr:{y2:TOP},duration:.8,ease:'power2.out'},L[11]+1.0);
-tl.to(CAM,{scale:1.55,duration:1.6,ease:'power2.inOut'},L[11]+1.6).to([glowL],{opacity:.6,duration:.2},L[11]+2.4);
+show('h11',L[13]); tl.set([SD.g],{opacity:0},L[13]).set(GP,{opacity:1},L[13]);
+const ky=TOP+17*PXYD; tl.set(BALL,{x:NF[0],y:ky,scale:1.2},L[13]);
+tl.set(KICK,{attr:{x1:NF[0],x2:NF[0],y1:ky-26,y2:ky-26}},L[13]).set(KICK,{opacity:1},L[13]+1.0).to(KICK,{attr:{y2:TOP},duration:.8,ease:'power2.out'},L[13]+1.0);
+tl.to(CAM,{scale:1.55,duration:1.6,ease:'power2.inOut'},L[13]+1.6).to([glowL],{opacity:.6,duration:.2},L[13]+2.4);
 // 12-14: Texas — college rows from the first frame
-tl.set([KICK,BALL,GP,glowL],{opacity:0},L[12]-0.02).set(CAM,{scale:1},L[12]-0.02); rows(CO,L[12]-0.02,.01);
-show('h12',L[12]); chip('chipTX',60,1050,L[12]); dim(L[12]+0.2,CO,'40\'',L[15]);
-tl.fromTo(heads.h12,{rotation:0},{rotation:-2,duration:.1,yoyo:true,repeat:3,immediateRender:false},L[14]);
+tl.set([KICK,BALL,GP,glowL],{opacity:0},L[14]-0.02).set(CAM,{scale:1},L[14]-0.02); rows(CO,L[14]-0.02,.01);
+show('h12',L[14]); chip('chipTX',60,1190,L[14]); dim(L[14]+0.2,CO,'40\'',L[16]);
+tl.fromTo(heads.h12,{rotation:0},{rotation:-2,duration:.1,yoyo:true,repeat:3,immediateRender:false},L[15]);
 // 15-16: your call
-show('h15',L[15]); tl.set(DIM,{opacity:0},L[15]).set('#fieldsvg',{opacity:.15},L[15]).set(CHIPS,{opacity:0},L[15]);
-tl.fromTo('#cardA',{opacity:0,x:-200,rotation:-8},{opacity:1,x:0,rotation:-3,duration:.28,ease:'back.out(1.6)',immediateRender:false},L[15]);
-tl.fromTo('#cardB',{opacity:0,x:200,rotation:8},{opacity:1,x:0,rotation:3,duration:.28,ease:'back.out(1.6)',immediateRender:false},L[15]+1.1);
-chip('chipCM',150,950,L[16]); tl.set('#chipCM',{left:(1080-760)/2},L[16]);
-tl.to('#cardA',{borderColor:'#FF762E',scale:1.04,duration:.15,yoyo:true,repeat:1},L[16]).to('#cardB',{borderColor:'#FF762E',scale:1.04,duration:.15,yoyo:true,repeat:1},L[16]+0.3);
+show('h15',L[16]); tl.set(DIM,{opacity:0},L[16]).set('#fieldsvg',{opacity:.15},L[16]).set(CHIPS,{opacity:0},L[16]);
+tl.fromTo('#cardA',{opacity:0,x:-200,rotation:-8},{opacity:1,x:0,rotation:-3,duration:.28,ease:'back.out(1.6)',immediateRender:false},L[16]);
+tl.fromTo('#cardB',{opacity:0,x:200,rotation:8},{opacity:1,x:0,rotation:3,duration:.28,ease:'back.out(1.6)',immediateRender:false},L[16]+1.1);
+chip('chipCM',150,950,L[17]); tl.set('#chipCM',{left:(1080-760)/2},L[17]);
+tl.to('#cardA',{borderColor:'#FF762E',scale:1.04,duration:.15,yoyo:true,repeat:1},L[17]).to('#cardB',{borderColor:'#FF762E',scale:1.04,duration:.15,yoyo:true,repeat:1},L[17]+0.3);
 const oc=TIMING.words.find(w=>/^send/i.test(w.w)); if(oc){tl.set('#chipCM',{opacity:0},oc.t);chip('chipOC',150,950,oc.t)}
 // end card
 tl.set('#end',{opacity:1},END0).set('#wm',{opacity:0},END0).set(CHIPS,{opacity:0},END0);

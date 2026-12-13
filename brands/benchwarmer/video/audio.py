@@ -12,7 +12,7 @@ def clap():
     tt=np.arange(int(.18*SR))/SR; x=rng.standard_normal(len(tt)); x=np.diff(np.r_[0,x]); return x*np.exp(-tt*28)*.5
 def hat():
     tt=np.arange(int(.05*SR))/SR; x=np.diff(np.r_[0,rng.standard_normal(len(tt))]); return np.diff(np.r_[0,x])*np.exp(-tt*90)*.25
-bpm=96; beat=60/bpm; end=dur-1.5
+bpm=96; beat=60/bpm; end=dur-1.2
 k,c,h=kick(),clap(),hat()
 b=0.0; i=0
 while b<end:
@@ -51,9 +51,9 @@ def thud(at,g=.8):
     tt=np.arange(int(.4*SR))/SR; s=np.sin(2*np.pi*np.cumsum(38+60*np.exp(-tt*20))/SR)*np.exp(-tt*7); i=int(at*SR); j=min(n,i+len(s)); sfx[i:j]+=g*s[:j-i]
 def pop(at,g=.25):
     tt=np.arange(int(.08*SR))/SR; s=np.sin(2*np.pi*(900-5000*tt)*tt)*np.exp(-tt*50); i=int(at*SR); j=min(n,i+len(s)); sfx[i:j]+=g*s[:j-i]
-for x in (L[1],L[3],L[5],L[6],L[7],L[8],L[9],L[11],L[12],L[15]): whoosh(x-0.12)
-thud(L[2]+0.06); thud(L[6]+0.76); thud(L[9]+0.33,.5)
-for x in (L[8]+0.6,L[8]+2.2,L[10]-0.1,L[12],L[15],L[15]+1.1,L[16]): pop(x)
+for x in (L[1],L[3],L[5],L[7],L[8],L[9],L[10],L[11],L[13],L[14],L[16]): whoosh(x-0.12)
+thud(L[2]+0.06); thud(L[3],.6); thud(L[7]+0.27,.6); thud(L[8]+0.26); thud(L[11]+0.33,.5)
+for x in (L[10]+0.6,L[10]+2.2,L[12]-0.1,L[14],L[16],L[16]+1.1,L[17]): pop(x)
 mix=bed+sfx*0.5+v*1.0
 mix/= max(1.0,np.max(np.abs(mix))/0.95)
 sf.write('mix_raw.wav',np.stack([mix,mix],1),SR)

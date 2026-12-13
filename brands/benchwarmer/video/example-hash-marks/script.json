@@ -5,7 +5,7 @@
  "pillar": "KNOWLEDGE",
  "title": "Why the hash marks move at every level",
  "hook": "NFL hash marks are exactly as wide as the goalposts. High school? Not even close.",
- "narration": "NFL hash marks are exactly as wide as the goalposts. High school? Not even close. High school cuts the field into perfect thirds. Fifty-three feet, four inches apart. College pulls them in to forty feet. And the NFL squeezes them to eighteen and a half. Here's why that matters. Spot the ball on a high school hash, and one side of the field is twice as wide as the other. In the NFL? Almost even. And a kick from an NFL hash lines up dead straight with an upright. Texas high schools? College hashes. Your move, Texas. Wide-side run or short-side throw? Comment what your school runs, and send this to your O.C.",
+ "narration": "NFL hash marks are exactly as wide as the goalposts. High school? Not even close. Same game. Three different fields. High school: perfect thirds. Fifty-three feet, four inches apart. College: forty feet. NFL: eighteen and a half. Here's why that matters. Spot the ball on a high school hash, and one side of the field is twice as wide as the other. In the NFL? Almost even. And a kick from an NFL hash lines up dead straight with an upright. Texas high schools use college hashes. Your move, Texas. Wide-side run or short-side throw? Comment what your school runs, and send this to your O.C.",
  "scenes": [
   {
    "t": "0-3",
@@ -18,6 +18,12 @@
    "vo": "High school? Not even close.",
    "visual": "Hard cut out; rows slam out to the high school spots, dashed upright guides stay to show the gap",
    "on_screen": "HIGH SCHOOL? NOT EVEN CLOSE"
+  },
+  {
+   "t": "5-7",
+   "vo": "Same game. Three different fields.",
+   "visual": "Hard cut to three mini fields side by side (HS / COLLEGE / NFL) with their hash rows",
+   "on_screen": "SAME GAME. 3 DIFFERENT FIELDS."
   },
   {
    "t": "5-10",
@@ -57,7 +63,7 @@
   },
   {
    "t": "29-33",
-   "vo": "Texas high schools? College hashes. Your move, Texas.",
+   "vo": "Texas high schools use college hashes. Your move, Texas.",
    "visual": "Rows already at college width on the first frame; TX chip and 40' dimension",
    "on_screen": "TEXAS: COLLEGE HASHES"
   },
@@ -106,13 +112,13 @@
    "checked": "2026-12-13"
   },
   {
-   "claim": "Texas high school fields use NCAA (60') hashes",
-   "url": "https://marching.musicforall.org/wp-content/uploads/sites/5/2026/08/BOA-General-Field-Diagram-26.pdf",
+   "claim": "Derived: field 160' wide; HS hash 53'4\" from one sideline leaves 106'8\" to the other (2x); NFL 70'9\" vs 89'3\"",
+   "url": "https://operations.nfl.com/the-rules/nfl-rulebook/index.html",
    "checked": "2026-12-13"
   },
   {
-   "claim": "Derived: field 160' wide; HS hash 53'4\" from one sideline leaves 106'8\" to the other (2x); NFL 70'9\" vs 89'3\"",
-   "url": "https://operations.nfl.com/the-rules/nfl-rulebook/index.html",
+   "claim": "Texas (UIL) high schools must mark the NCAA hashes: 60 ft in from each sideline",
+   "url": "https://uiltexas.org/football/faq",
    "checked": "2026-12-13"
   }
  ],
