@@ -11,6 +11,6 @@ github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0: kokoro-v1.0.onnx
 4. Stills first: `node render.mjs $PWD/out.html snap snap 0 1 2 ...`; fix, then `node render.mjs $PWD/out.html frames range 0 D 30` (two halves in parallel)
 5. `python3 audio.py D` (original beat + SFX + ducking) → loudnorm -14.5 LUFS, TP -3 → mux with ffmpeg
 6. Evidence for Audrey: `python3 <audrey>/engine/audrey.py evidence v.mp4 ev/`
-Library: commit finished videos to the git ref `refs/benchwarmer/<POST ID>` (never `media`), public link via raw.githubusercontent.com.
+Library: commit finished videos as `<POST ID>/v<N>.mp4` on the `benchwarmer-media` branch (never `media`); public link via raw.githubusercontent.com.
 
 Carousels: `carousel/carousel.html` + `carousel/build_carousel.py` (slides.json → out.html), then `node render.mjs $PWD/out.html png snap 0 1 2 …` gives one 1080x1920 JPEG per slide. `carousel/example-slides.json` is the approved style.
