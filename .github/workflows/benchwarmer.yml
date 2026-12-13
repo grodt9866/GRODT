@@ -51,7 +51,46 @@ on:
         type: choice
         options: [comments, carousel-am, carousel-pm, short-noon, short-evening, long, tiktok-retry, watchdog, audrey, metric, hunter, milestones, check]
         default: short-noon
-      run:
+      post:
+        description: Optional post id (dry runs)
+        type: string
+        default: ""
+      dry_run:
+        description: Dry run (make it, publish nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: benchwarmer-${{ github.event.schedule || inputs.job || 'check' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: (github.event_name == 'push' && contains(toJSON(github.event.commits), 'checks/request.txt')) || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Read-only Buffer check
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+        run: |
+          set -eu
+          node brands/benchwarmer/checks/buffer-check.mjs > brands/benchwarmer/checks/buffer.json
+          cat brands/benchwarmer/checks/buffer.json
+          git config user.name "Benchwarmer agents"; git config user.email "noreply@anthropic.com"
+          git add brands/benchwarmer/checks/buffer.json
+          git commit -m "Benchwarmer: Buffer connection check" || exit 0
+          git pull --rebase -q && git push -q
+
+  run:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job != 'check') || (github.event_name == 'push' && contains(toJSON(github.event.commits), 'dryrun.txt'))
     runs-on: ubuntu-latest
     timeout-minutes: 340
@@ -146,7 +185,7 @@ on:
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
         run: |
           umask 077
-          # Windsor only for the comments and metric jobs (Benchwarmer accounts only, see playbook)
+          # Windsor only for the comments, metric and milestones jobs (Benchwarmer accounts only, see playbook)
           case "$BW_JOB" in comments|metric|milestones) W="$WINDSOR_API_KEY" ;; *) W="" ;; esac
           jq -n --arg b "$BW_BUFFER_API_KEY" --arg w "$W" '{mcpServers: ({Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}} + (if $w == "" then {} else {Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}}} end))}' > "$RUNNER_TEMP/mcp.json"
       - name: Clean the Claude token
