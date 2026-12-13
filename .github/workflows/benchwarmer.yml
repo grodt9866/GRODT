@@ -68,7 +68,7 @@ concurrency:
 
 jobs:
   check:
-    if: (github.event_name == 'push' && (contains(join(github.event.commits.*.modified, ','), 'request.txt') || contains(join(github.event.commits.*.added, ','), 'request.txt')) && !contains(join(github.event.commits.*.modified, ','), 'dryrun.txt')) || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
+    if: (github.event_name == 'push' && contains(toJSON(github.event.commits), 'checks/request.txt')) || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -90,7 +90,7 @@ jobs:
 
   post:
     # Publishes one approved post (no Claude) when brands/benchwarmer/checks/post-request.json is pushed.
-    if: github.event_name == 'push' && (contains(join(github.event.commits.*.modified, ','), 'post-request.json') || contains(join(github.event.commits.*.added, ','), 'post-request.json'))
+    if: github.event_name == 'push' && contains(toJSON(github.event.commits), 'post-request.json')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency: {group: benchwarmer-post, cancel-in-progress: false}
@@ -112,7 +112,7 @@ jobs:
           git pull --rebase -q && git push -q
 
   run:
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job != 'check') || (github.event_name == 'push' && (contains(join(github.event.commits.*.modified, ','), 'dryrun.txt') || contains(join(github.event.commits.*.added, ','), 'dryrun.txt')))
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job != 'check') || (github.event_name == 'push' && contains(toJSON(github.event.commits), 'dryrun.txt'))
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
