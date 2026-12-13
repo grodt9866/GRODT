@@ -1,21 +1,21 @@
 {
- "id": "BW-2026-12-13-noon",
+ "id": "BW-2026-12-13-evening",
  "media": [
   {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-noon/v6.mp4",
-   "name": "BW-2026-12-13-noon.mp4",
+   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-evening/v5.mp4",
+   "name": "BW-2026-12-13-evening.mp4",
    "type": "video"
   }
  ],
  "posts": [
   {
    "channelId": "6b1ecfddce80d47a499f6484",
-   "dueAt": "2026-12-13T12:00:00-07:00",
-   "text": "Two safeties or one? Your first clue to the coverage. 🧠🏈 Cover 2 or Cover 3, fight me in the comments. Tag the friend who yells COVER 2 at the TV.\n\n#football #benchwarmer #footballiq #defense #coverage",
+   "dueAt": "2026-12-13T18:00:00-07:00",
+   "text": "Your QB's incompletions used to be turnovers. \ud83e\udd2f In 1906 the forward pass finally became legal, with a catch. Chaos or genius?\n\n#football #benchwarmer #footballhistory #collegefootball",
    "metadata": {
     "youtube": {
      "type": "short",
-     "title": "Cover 2 vs Cover 3: Count the Safeties",
+     "title": "The Forward Pass Was Illegal Until 1906",
      "categoryId": "17",
      "privacy": "public",
      "madeForKids": false,
@@ -25,15 +25,14 @@
   },
   {
    "channelId": "6b1ecfb7ce80d47a499f5c65",
-   "dueAt": "2026-12-13T12:00:00-07:00",
-   "text": "Two safeties or one? Your first clue to the coverage. 🧠🏈 Cover 2 or Cover 3, fight me in the comments. Tag the friend who yells COVER 2 at the TV.\n\n#football #benchwarmer #footballiq #defense #coverage",
+   "dueAt": "2026-12-14T00:00:00-07:00",
+   "text": "Your QB's incompletions used to be turnovers. \ud83e\udd2f In 1906 the forward pass finally became legal, with a catch. Chaos or genius?\n\n#football #benchwarmer #footballhistory #collegefootball",
    "metadata": {
     "tiktok": {
-     "title": "Cover 2 vs Cover 3: count the safeties",
+     "title": "The forward pass was illegal until 1906",
      "isAiGenerated": true
     }
    }
   }
- ],
- "attempt": 3
+ ]
 }
