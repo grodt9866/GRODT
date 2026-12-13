@@ -26,5 +26,18 @@ try {
     orgs.push({ organizationId: o.organizationId, name: o.name, limits: o.limits,
       channels: ch.map(c => ({ id: c.id, name: c.name, service: c.service, type: c.type, isDisconnected: c.isDisconnected, isLocked: c.isLocked })) });
   }
-  console.log(JSON.stringify({ ok: true, checked: new Date().toISOString(), account: { name: acc.name, timezone: acc.timezone }, organizations: orgs }, null, 1));
+  // Optional read-only post status: lines "post:<24-hex id>" in checks/request.txt
+  const posts = [];
+  try {
+    const fs = await import('node:fs');
+    const req = fs.readFileSync(new globalThis.URL('./request.txt', import.meta.url), 'utf8');
+    for (const m of req.matchAll(/^post:([a-f\d]{24})\s*$/gm)) {
+      try {
+        const g = JSON.parse(text(await rpc('tools/call', { name: 'get_post', arguments: { postId: m[1] } })).split('\n')[0]);
+        const p = g.post || g;
+        posts.push({ id: m[1], status: p.status, channelId: p.channelId || (p.channel && p.channel.id), sentAt: p.sentAt, dueAt: p.dueAt, externalLink: p.externalLink, error: p.error });
+      } catch (e) { posts.push({ id: m[1], error: String(e.message || e).replace(KEY, '***') }); }
+    }
+  } catch (e) {}
+  console.log(JSON.stringify({ ok: true, checked: new Date().toISOString(), account: { name: acc.name, timezone: acc.timezone }, organizations: orgs, posts }, null, 1));
 } catch (e) { console.log(JSON.stringify({ ok: false, checked: new Date().toISOString(), error: String(e.message || e).replace(KEY, '***') })); }
