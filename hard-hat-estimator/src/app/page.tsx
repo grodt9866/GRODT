@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Footer, Pill, TabBar, money } from "@/components/ui";
-import { Briefcase, Building, CALC_ICONS, ChevronRight, Clipboard, Tag, Users } from "@/components/icons";
+import { Briefcase, Building, CALC_ICONS, ChevronRight, Clipboard, Grid, Tag, Users } from "@/components/icons";
 import { BrandHat, HandlePill } from "@/components/brand";
 import InstallPrompt from "@/components/InstallPrompt";
 import BackupNudge from "@/components/BackupNudge";
@@ -57,35 +57,33 @@ export default function Home() {
             </ul>
           </section>
         )}
-        <div className="px-1">
-          <h2 className="display text-[26px] leading-[1.05]">What are we estimating?</h2>
-          <p className="mt-1 text-sm text-mute">Doing it yourself? Pick a project, type in your room and get a shopping list with prices. No sign-up, nothing to install.</p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          {calcs.map((id) => {
-            const Icon = CALC_ICONS[id];
-            return (
-              <Link key={id} href={`/${id}`}
-                className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-colors active:border-hat/60 active:bg-surface-2">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat text-black"><Icon className="h-6 w-6" /></div>
-                <div>
-                  <div className="display text-[22px] leading-none">{SPECS[id].title}</div>
-                  <div className="mt-1.5 min-h-[2.5em] text-xs leading-snug text-mute">{SPECS[id].blurb}</div>
-                </div>
-              </Link>
-            );
-          })}
-          <Link href="/jobs" className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl border-2 border-dashed border-line bg-surface-2 p-4 active:border-hat/60">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-fg"><Briefcase className="h-6 w-6" /></div>
-            <div>
-              <div className="display text-[22px] leading-none">My Jobs</div>
-              <div className="mt-1.5 text-xs leading-snug text-mute">
-                {loaded && jobs.length ? `${jobs.length} saved ${jobs.length === 1 ? "job" : "jobs"}` : "Estimates & bids"}
-              </div>
+        <Link href="/estimator" className="relative overflow-hidden rounded-2xl border-2 border-hat bg-surface p-5 active:bg-surface-2">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-hat text-black"><Grid className="h-7 w-7" /></div>
+            <div className="flex-1">
+              <div className="display text-[28px] leading-none">Start an estimate</div>
+              <div className="mt-1 text-sm text-mute">Any mix of trades, photos, materials, a suggested price and a timeline.</div>
             </div>
-          </Link>
-        </div>
+            <ChevronRight className="h-5 w-5 text-subtle" />
+          </div>
+        </Link>
+
+        <section>
+          <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-[0.08em] text-mute">Quick material calculators</h2>
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+            {calcs.map((id) => {
+              const Icon = CALC_ICONS[id];
+              return (
+                <Link key={id} href={`/${id}`} className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold active:bg-surface-2">
+                  <Icon className="h-4 w-4 text-hat-ink" />{SPECS[id].title}
+                </Link>
+              );
+            })}
+            <Link href="/jobs" className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-dashed border-line px-4 text-sm font-semibold text-mute">
+              <Briefcase className="h-4 w-4" />{loaded && jobs.length ? `My jobs (${jobs.length})` : "My jobs"}
+            </Link>
+          </div>
+        </section>
 
         <Link href="/leads" className="flex items-center gap-3 rounded-2xl border-2 border-hat bg-surface p-4 active:bg-surface-2">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-hat text-black"><Building className="h-6 w-6" /></div>

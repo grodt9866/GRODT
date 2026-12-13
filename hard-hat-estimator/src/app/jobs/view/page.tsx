@@ -56,6 +56,8 @@ function clampField(k: keyof BidSettings, v: number): number {
   return Math.min(v, max);
 }
 
+const fmtDay = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+
 const TABS = [["materials", "Materials"], ["bid", "Price"], ["quote", "Quote"], ["bids", "Get bids"]] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -308,6 +310,21 @@ function JobDetail({ job }: { job: Job }) {
             )}
           </div>
         </Card>
+
+        {job.timeline && job.timeline.phases.length > 0 && (
+          <Card>
+            <Label>Timeline</Label>
+            <p className="-mt-1 mb-2 text-sm text-mute">From the Estimator: {fmtDay(job.timeline.start)} to {fmtDay(job.timeline.finish)}.</p>
+            <ol className="divide-y divide-line text-sm">
+              {job.timeline.phases.map((p, i) => (
+                <li key={i} className="flex items-baseline justify-between gap-3 py-2">
+                  <span className="min-w-0">{p.name}{p.wait && <span className="block text-xs text-subtle">Then {p.wait.toLowerCase()}</span>}</span>
+                  <span className="shrink-0 text-xs text-mute">{p.start === p.end ? fmtDay(p.start) : `${fmtDay(p.start)} – ${fmtDay(p.end)}`}</span>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        )}
 
         {!job.diy && <Button onClick={() => pickTab("bid")}>Next: price the job</Button>}
         </div>}

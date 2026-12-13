@@ -3,14 +3,14 @@
 Status key: **Done** = works end to end and is tested. **Partial** = works, with the limit named. **Planned** = not built.
 **Needs outside service/hardware** = can't be honestly finished without a backend, a third-party API or a device.
 
-Last updated: 2026-12-11 (System 1 shipped; shared projects built, waiting on the Supabase project).
+Last updated: 2026-12-13 (Estimator tab added; System 1 and the subs marketplace shipped).
 
 ## Phase 1 audit (what already existed)
 
 | Area | What was there | Kept / reused |
 |---|---|---|
 | Project record | `Job` in localStorage (`src/lib/jobs.ts`, `jobsRepo`): name, client, address, status | Yes: a job **is** the project. The workspace hangs off its id. |
-| Estimating | 5 calculators (drywall, paint, concrete, framing, roofing), extra materials, prices, sample prices | Yes, unchanged |
+| Estimating | **Estimator tab** (2026-12-13): one guided estimate across trades with job and trade dropdowns, material grades, suggested prices, photos and a day-by-day timeline from the crew's own pace; saves a job with items, timeline, photos and tasks. Plus the original 5 calculators (drywall, paint, concrete, framing, roofing), extra materials, prices, sample prices | Yes, unchanged |
 | Bid / financial | Labor, subs, allowances, overhead, markup, rounding, deposit, payment steps, price lock on send | Yes, unchanged |
 | Change orders | Numbered, priced, on the job and the quote PDF | Yes: RFIs now create change orders here |
 | Quotes | Branded PDF, share | Yes |

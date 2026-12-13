@@ -73,7 +73,7 @@ export function Section({ title, summary, defaultOpen = false, id, children }: {
 export const SectionTitle = Label;
 
 const TABS = [
-  { href: "/", label: "Estimate", icon: Grid },
+  { href: "/estimator", label: "Estimator", icon: Grid },
   { href: "/jobs", label: "Jobs", icon: Briefcase },
   { href: "/bids", label: "Bids", icon: Clipboard },
   { href: "/pros", label: "Pros", icon: Users },
@@ -86,7 +86,8 @@ export function TabBar() {
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
       <div className="mx-auto grid h-16 max-w-xl grid-cols-5">
         {TABS.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" ? path === "/" : path.startsWith(href);
+          // Home is the Estimator's front door, so its tab lights up there too.
+          const active = href === "/estimator" ? path === "/" || path.startsWith(href) : path.startsWith(href);
           return (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}
               className={`flex flex-col items-center justify-center gap-1 text-xs font-semibold ${active ? "text-hat-ink" : "text-subtle active:text-fg"}`}>
