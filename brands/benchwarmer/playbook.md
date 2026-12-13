@@ -1,7 +1,7 @@
 # BENCHWARMER playbook (GitHub Actions jobs)
 Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exactly, runs every scheduled job in GitHub Actions (Agent SDK credit, not his weekly Claude limit), FULLY AUTOMATIC (Audrey's APPROVED + the gate = publish; no waiting for Kai).
 
-Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice, under the CREDIT FLOOR below.
+Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.
 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
@@ -24,7 +24,7 @@ TikTok (Kai, Dec 13, 2026: carousels at 6 AM and 6 PM): 6 AM carousel, 12 PM vid
 
 ## Voice: EDWARD (Kai, Dec 13, 2026: "Use the same voice that we used for Hard Hat Facts")
 Every Benchwarmer video (Shorts and long) is voiced by Edward, exactly as Hard Hat: Speko `audio_synthesize` with {"text": <one or two sentences>, "intent": {"language": "en-US", "optimizeFor": "accuracy"}, "voice": "Edward", "model": "inworld-tts-2", "constraints": {"allowedProviders": {"tts": ["inworld:inworld-tts-2"]}}}, optional "instructions" (e.g. "confident, energetic football analyst talking to a buddy, natural pacing") and "speed" 0.95–1.05. Never Kokoro, another voice, provider, clone or ElevenLabs. Save each clip in order as `raw_0.wav`, `raw_1.wav`… then `python3 voice.py script.json --raw .` (video/README.md).
-**CREDIT FLOOR (protects Hard Hat, which shares this credit):** call `credits_balance_get` before voicing. Under **$0.75** → voice nothing, post nothing for that slot, notify Kai ("Speko credit is under $0.75, so Benchwarmer's <slot> was skipped to keep Hard Hat's voice running. Top up Speko and the next run picks up."). Never take the balance under $0.75 with re-voices; at most 2 full re-voices per video (single-line re-voices are fine). Never top up.
+**CREDIT (Kai, Dec 13, 2026: "let them both use the same amount; when they run out, notify me and I'll buy more"):** Benchwarmer and Hard Hat share the Speko credit with the same rules. Call `credits_balance_get` before voicing. Under **$0.05** → voice and post nothing for that slot and notify Kai: "Speko credit ran out, so Benchwarmer's <slot> video was skipped. Top up Speko to bring Edward back; the next run picks up automatically." Re-voices never take the balance under $0.50; at most 3 full re-voices per video (single lines are fine). Never use another voice, never top up.
 
 ## Ending (Kai, Dec 13, 2026)
 Every video ends with Edward saying "Follow for more." over the end card (`assets/endcard-1080x1920.png`: FOLLOW FOR MORE), shown at least 1.5 s. Any comment/debate line comes right before it. Carousels: the last slide says FOLLOW FOR MORE. Long videos: the same line over a 16:9 version of the card.
@@ -48,7 +48,7 @@ Same crew and order as Hard Hat's playbooks, Benchwarmer versions of each agent 
 2. **ATLAS PRE-CHECK + HUNTER**, started together: Atlas checks every planned claim (atlas.md) → `E atlas ID pre <STATUS> "notes"`; Hunter writes 10 hooks with the 20-viewer swipe panel (hunter.md) and Claude uses #1 unless Atlas flags it.
 3. **FRESHNESS**: compare the plan (format, hook, opening frame, length, music) with the last 7 posts in `E list`; change anything that repeats (Hard Hat's sameness rule).
 4. **EXPERIMENT** (noon only): apply the running experiment in `knowledge/experiments.json`, changing only its variable; the evening Short is the baseline. Log the run in that experiment's `runs` (date, post id).
-5. Make it (editing rules: `knowledge/editing.md` + GRODT `bang/EDITING.md`), then the **AUDREY** loop (Shorts and long are voiced by Edward; check the CREDIT FLOOR first).
+5. Make it (editing rules: `knowledge/editing.md` + GRODT `bang/EDITING.md`), then the **AUDREY** loop (Shorts and long are voiced by Edward; check the Speko CREDIT first).
 6. **ATLAS FINAL CHECK** on the final transcript, every label and the caption → `E atlas ID final <STATUS> "notes"`. REVISION = fix and re-check; REJECTED twice = post nothing, notify Kai. The gate refuses factual posts without it.
 7. Host, schedule, then append Hunter's winning hook and Audrey's final scores to `knowledge/hook-patterns.md`.
 

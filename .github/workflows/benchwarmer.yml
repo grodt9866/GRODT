@@ -188,7 +188,7 @@ jobs:
           umask 077
           # Windsor only for the comments, metric and milestones jobs (Benchwarmer accounts only, see playbook)
           case "$BW_JOB" in comments|metric|milestones) W="$WINDSOR_API_KEY" ;; *) W="" ;; esac
-          # Speko only for the video jobs: Edward's voice (Kai, Dec 13, 2026), under the playbook's credit floor
+          # Speko only for the video jobs: Edward's voice (Kai, Dec 13, 2026), shared credit, same rules as Hard Hat
           case "$BW_JOB" in short-noon|short-evening|long) S="$SPEKO_API_KEY" ;; *) S="" ;; esac
           jq -n --arg b "$BW_BUFFER_API_KEY" --arg w "$W" --arg s "$S" '{mcpServers: ({Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}} + (if $w == "" then {} else {Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}}} end) + (if $s == "" then {} else {Speko: {type: "http", url: "https://mcp.speko.ai/mcp", headers: {Authorization: ("Bearer " + $s)}}} end))}' > "$RUNNER_TEMP/mcp.json"
       - name: Clean the Claude token
