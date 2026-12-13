@@ -1,0 +1,33 @@
+{
+ "id": "BW-2026-12-13-noon",
+ "started": "2026-12-13T18:28:25.449Z",
+ "assets": [
+  {
+   "id": "6b1ee3c92fc1563b904ac8d0",
+   "status": "ready"
+  }
+ ],
+ "posts": [
+  {
+   "channelId": "6b1ecfddce80d47a499f6484",
+   "ok": true,
+   "id": "6b1ee3cb5f81751efe228d1d",
+   "status": "scheduled",
+   "mode": "customScheduled",
+   "dueAt": "2026-12-13T12:00:00-07:00"
+  },
+  {
+   "channelId": "6b1ecfb7ce80d47a499f5c65",
+   "ok": true,
+   "id": "6b1ee3cb5f81751efe228d1e",
+   "status": "scheduled",
+   "mode": "customScheduled",
+   "dueAt": "2026-12-13T12:00:00-07:00"
+  }
+ ],
+ "asset_status": [
+  "ready"
+ ],
+ "ok": true,
+ "finished": "2026-12-13T18:28:27.910Z"
+}
