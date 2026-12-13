@@ -39,6 +39,7 @@ jobs:
       # Refresh the open jobs lists from each city's open data. A city that is down
       # keeps its committed copy rather than failing the deploy.
       - run: node scripts/fetch-leads.mjs || echo "::warning::Open jobs refresh failed; using the committed copies"
+      - run: node scripts/fetch-subs.mjs || echo "::warning::Subcontractor directory refresh failed; using the committed copy"
       - run: node scripts/fetch-bids.mjs || echo "::warning::Open contracts refresh failed; using the committed copy"
       - run: npm run build
         env:

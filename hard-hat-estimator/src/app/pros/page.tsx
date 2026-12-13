@@ -10,6 +10,7 @@ import { Button, Disclaimer, Footer, Page, Segmented, TabBar, TopBar } from "@/c
 import { Heart, Info, Pin, Plus, Search, Users } from "@/components/icons";
 import { ListingCard, tradeIcon, useSaved } from "@/components/pros/kit";
 import PermitContractors from "@/components/pros/PermitContractors";
+import SubsDirectory from "@/components/pros/SubsDirectory";
 
 /** "List your business": the in-app listing when the cloud is on, else the Google Form. */
 function GetListed({ compact = false }: { compact?: boolean }) {
@@ -137,6 +138,7 @@ export default function ProsPage() {
               <div className="mx-auto w-full max-w-xl"><GetListed /></div>
               <p className="-mt-2 px-1 text-center text-xs text-subtle">Approved listings are public: business name, photos, trades, city, phone, email, website and license #.</p>
 
+              <SubsDirectory where={where} />
               <PermitContractors where={where} />
             </>
           )}
