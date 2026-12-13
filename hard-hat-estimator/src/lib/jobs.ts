@@ -63,6 +63,8 @@ export interface Job {
   diy?: boolean;
   /** Optional progress payments between the deposit and the final payment. */
   payments?: PaymentStep[];
+  /** Invoices sent for this job (deposit, progress, final or custom). */
+  invoices?: import("./invoice").Invoice[];
   /** Scope changes agreed after the quote went out, numbered in order. */
   changeOrders?: ChangeOrder[];
   /** Suggested schedule from the Estimator: dated phases from a start date. */
@@ -116,8 +118,8 @@ export const jobsRepo = {
   /** A fresh draft copy: same items, bid and scope; no sent-quote lock, change orders or received bids. */
   duplicate(job: Job): Job {
     const now = new Date().toISOString();
-    const { priceLock: _l, changeOrders: _c, bidsIn: _b, ...rest } = job;
-    void _l; void _c; void _b;
+    const { priceLock: _l, changeOrders: _c, bidsIn: _b, invoices: _i, ...rest } = job;
+    void _l; void _c; void _b; void _i;
     return jobsRepo.save({
       ...rest, id: newId(), name: `${job.name} (copy)`.slice(0, 300), status: "draft", createdAt: now, updatedAt: now,
       items: job.items.map((i) => ({ ...i, id: newId() })), extras: job.extras?.map((e) => ({ ...e, id: newId() })),

@@ -39,7 +39,7 @@ function madeWith(doc: Doc, W: number) {
 }
 
 /** Brand bar + logo + business details. Returns the y to continue from. */
-function drawHeader(doc: Doc, business: BusinessInfo): number {
+function drawHeader(doc: Doc, business: BusinessInfo, placeholder = true): number {
   const W = 612, M = 50, R = W - M;
   const grey = (v: number) => doc.setTextColor(v, v, v);
   const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
@@ -56,7 +56,7 @@ function drawHeader(doc: Doc, business: BusinessInfo): number {
       const s = Math.min(120 / props.width, 56 / props.height);
       doc.addImage(q.business.logo, /^data:image\/jpe?g/i.test(q.business.logo) ? "JPEG" : "PNG", M, y, props.width * s, props.height * s);
     } catch { /* ignore bad image */ }
-  } else {
+  } else if (placeholder) {
     doc.setDrawColor(200); doc.setLineDashPattern([3, 3], 0); doc.roundedRect(M, y, 100, 56, 4, 4);
     doc.setLineDashPattern([], 0); font("normal", 8); grey(160);
     doc.text("YOUR LOGO", M + 50, y + 31, { align: "center" });
@@ -421,4 +421,127 @@ export async function makeChangeOrderPdf(c: ChangeOrderData): Promise<Blob> {
     madeWith(doc, W);
   }
   return doc.output("blob");
+}
+
+// ---------- Invoice ----------
+
+export interface InvoicePdfData {
+  job: Job;
+  business: BusinessInfo;
+  invoice: import("./invoice").Invoice;
+  /** Contract so far, for the summary box. */
+  billing?: { total: number; invoiced: number; paid: number };
+}
+
+const fmtDate = (d: string) => (d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
+
+/** A client invoice: header, bill-to, line items, payments, balance due, how to pay. */
+export async function makeInvoicePdf(d: InvoicePdfData): Promise<Blob> {
+  const { invoiceTotals, lineAmount, TERMS } = await import("./invoice");
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
+  const W = 612, M = 50, R = W - M, CW = W - 2 * M;
+  const grey = (v: number) => doc.setTextColor(v, v, v);
+  const font = (style: "normal" | "bold", size: number) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
+  const inv = d.invoice;
+  const t = invoiceTotals(inv);
+  let y = drawHeader(doc, d.business, false);
+  const need = (h: number) => { if (y + h > 715) { doc.addPage(); y = 60; } };
+
+  // Title + meta
+  grey(15); font("bold", 28); doc.text("Invoice", M, y);
+  if (t.total > 0 && t.balance <= 0) {
+    doc.setDrawColor(30, 140, 70); doc.setLineWidth(1.5); doc.roundedRect(M + 128, y - 22, 58, 24, 4, 4);
+    font("bold", 12); doc.setTextColor(30, 140, 70); doc.text("PAID", M + 157, y - 6, { align: "center" });
+  }
+  const meta: [string, string][] = [["Invoice #", inv.number], ["Date", fmtDate(inv.issued)], ["Due", inv.terms === "receipt" ? "On receipt" : fmtDate(inv.due)], ["Quote #", quoteNumber(d.job)]];
+  meta.forEach(([k, v], i) => {
+    font("normal", 9); grey(120); doc.text(k, R - 90, y - 34 + i * 13, { align: "right" });
+    grey(20); doc.text(v, R, y - 34 + i * 13, { align: "right" });
+  });
+  y += 18;
+  doc.setDrawColor(225); doc.setLineWidth(0.75); doc.line(M, y, R, y);
+  y += 22;
+
+  // Parties
+  const col2 = M + CW / 2;
+  font("bold", 8); grey(130); doc.text("BILL TO", M, y); doc.text("PROJECT", col2, y);
+  font("normal", 10.5); grey(20);
+  const forLines: string[] = [d.job.client || "—", ...(d.job.address ? doc.splitTextToSize(d.job.address, CW / 2 - 12) : [])];
+  forLines.forEach((s, i) => doc.text(s, M, y + 15 + i * 13));
+  const projLines: string[] = doc.splitTextToSize(d.job.name, CW / 2);
+  projLines.forEach((s, i) => doc.text(s, col2, y + 15 + i * 13));
+  y += 22 + Math.max(forLines.length, projLines.length) * 13 + 14;
+
+  // Line items
+  doc.setFillColor(244, 244, 244); doc.rect(M, y, CW, 20, "F");
+  font("bold", 8.5); grey(80);
+  doc.text("Description", M + 8, y + 13); doc.text("Qty", R - 170, y + 13, { align: "right" });
+  doc.text("Rate", R - 90, y + 13, { align: "right" }); doc.text("Amount", R - 8, y + 13, { align: "right" });
+  y += 20;
+  doc.setDrawColor(232);
+  for (const l of inv.lines) {
+    font("normal", 9.5);
+    const desc: string[] = doc.splitTextToSize(l.description || "—", CW - 200);
+    const h = Math.max(20, desc.length * 12 + 8);
+    if (y + h > 715) { doc.addPage(); y = 60; doc.setDrawColor(232); }
+    grey(25); desc.forEach((s, i) => doc.text(s, M + 8, y + 13 + i * 12));
+    doc.text(String(+l.qty.toFixed(2)), R - 170, y + 13, { align: "right" });
+    doc.text(money(l.rate), R - 90, y + 13, { align: "right" });
+    doc.text(money(lineAmount(l)), R - 8, y + 13, { align: "right" });
+    y += h; doc.line(M, y, R, y);
+  }
+  y += 16;
+
+  // Totals
+  need(140);
+  const totalRow = (label: string, value: string, bold = false) => {
+    font(bold ? "bold" : "normal", 10); grey(bold ? 15 : 70);
+    doc.text(label, R - 160, y, { align: "right" }); doc.text(value, R - 8, y, { align: "right" }); y += 16;
+  };
+  totalRow("Invoice total", money(t.total), true);
+  for (const p of inv.payments.filter((x) => x.amount > 0)) totalRow(`Paid ${fmtDate(p.date)}${p.method ? ` (${p.method})` : ""}`, `-${money(p.amount)}`);
+  y += 4;
+  doc.setFillColor(12, 12, 12); doc.roundedRect(M + CW / 2, y, CW / 2, 52, 6, 6, "F");
+  font("bold", 10); doc.setTextColor(255, 255, 255); doc.text("BALANCE DUE", M + CW / 2 + 16, y + 22);
+  font("normal", 8.5); grey(170); doc.text(inv.terms === "receipt" ? "Due on receipt" : `Due ${fmtDate(inv.due)}`, M + CW / 2 + 16, y + 36);
+  font("bold", 20); doc.setTextColor(245, 183, 0); doc.text(money(Math.max(0, t.balance)), R - 16, y + 33, { align: "right" });
+  y += 72;
+
+  // Contract summary (helps the client see where the job stands)
+  if (d.billing && d.billing.total > 0) {
+    need(60);
+    font("bold", 8); grey(130); doc.text("CONTRACT SUMMARY", M, y); y += 14;
+    font("normal", 9.5); grey(50);
+    ([["Contract incl. change orders", d.billing.total], ["Invoiced to date", d.billing.invoiced], ["Paid to date", d.billing.paid], ["Remaining on contract", Math.max(0, d.billing.total - d.billing.paid)]] as const)
+      .forEach(([k, v]) => { doc.text(k, M, y); doc.text(money(v), M + 260, y, { align: "right" }); y += 13; });
+    y += 10;
+  }
+
+  y = payInfo(doc, d.business, y, M, CW);
+  if (inv.notes.trim()) {
+    need(40);
+    font("bold", 8); grey(130); doc.text("NOTES", M, y); y += 13;
+    font("normal", 9.5); grey(40);
+    const lines = (doc.splitTextToSize(inv.notes.trim(), CW) as string[]).slice(0, 8);
+    doc.text(lines, M, y); y += lines.length * 12 + 10;
+  }
+  need(30);
+  font("normal", 8.5); grey(110);
+  const termText = TERMS.find((x) => x.value === inv.terms)?.label ?? "";
+  doc.text(doc.splitTextToSize(`Terms: ${termText}. Please include invoice ${inv.number} with your payment. Questions? ${[d.business.phone, d.business.email].filter(Boolean).join(" · ") || "Contact us."}`, CW), M, y);
+
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    font("normal", 8); grey(120);
+    doc.text(`Thank you for your business${d.business.name ? `, from ${d.business.name}` : ""}.`, W / 2, 752, { align: "center" });
+    if (pages > 1) { font("normal", 7.5); grey(150); doc.text(`Page ${p} of ${pages}`, R, 30, { align: "right" }); }
+    madeWith(doc, W);
+  }
+  return doc.output("blob");
+}
+
+export function invoiceFileName(job: Job, number: string) {
+  return `Invoice ${number} - ${job.name.replace(/[^\w\- ]+/g, "").trim() || "Job"}.pdf`;
 }

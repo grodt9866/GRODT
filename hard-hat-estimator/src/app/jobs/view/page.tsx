@@ -6,6 +6,7 @@ import { jobsRepo, newId, useJobs, DEFAULT_BID, JOB_STATUSES, type CustomLine, t
 import { usePrices } from "@/lib/usePrices";
 import { usePlan } from "@/lib/pro";
 import { useBusiness } from "@/lib/business";
+import Invoices from "@/components/Invoices";
 import { depositSplit, paymentSchedule, priceLines, markupToMargin } from "@/lib/calc";
 import { clientSplit, defaultScope, jobTotals, lockedPrices, materialsCsv } from "@/lib/quote";
 import { downloadBlob, makeQuotePdf, quoteFileName, quoteNumber, shareQuote } from "@/lib/pdf";
@@ -58,7 +59,7 @@ function clampField(k: keyof BidSettings, v: number): number {
 
 const fmtDay = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 
-const TABS = [["materials", "Materials"], ["bid", "Price"], ["quote", "Quote"], ["bids", "Get bids"]] as const;
+const TABS = [["materials", "Materials"], ["bid", "Price"], ["quote", "Quote"], ["invoice", "Invoice"], ["bids", "Bids"]] as const;
 type Tab = (typeof TABS)[number][0];
 
 function JobDetail({ job }: { job: Job }) {
@@ -199,7 +200,7 @@ function JobDetail({ job }: { job: Job }) {
           <ChevronRight className="h-5 w-5 shrink-0 text-subtle" />
         </Link>
 
-        <div role="tablist" aria-label="Job sections" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-4 grid grid-cols-4 gap-1 border-b border-line bg-ink/95 px-4 py-2 backdrop-blur-md">
+        <div role="tablist" aria-label="Job sections" className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-4 grid grid-cols-5 gap-1 border-b border-line bg-ink/95 px-4 py-2 backdrop-blur-md">
           {TABS.map(([id, label], i) => (
             <button key={id} type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
               onClick={() => pickTab(id)}
@@ -211,7 +212,7 @@ function JobDetail({ job }: { job: Job }) {
                 pickTab(next);
                 document.getElementById(`tab-${next}`)?.focus();
               }}
-              className={`h-11 rounded-xl text-sm font-semibold transition-colors ${tab === id ? "bg-hat text-black" : "text-mute active:bg-surface-2"}`}>{label}</button>
+              className={`h-11 rounded-xl px-0.5 text-[13px] font-semibold transition-colors sm:text-sm ${tab === id ? "bg-hat text-black" : "text-mute active:bg-surface-2"}`}>{label}</button>
           ))}
         </div>
 
@@ -495,7 +496,12 @@ function JobDetail({ job }: { job: Job }) {
         {(job.priceLock || (job.changeOrders?.length ?? 0) > 0) && (
           (!can("changeOrders") ? <ProGate feature="Change orders" /> : <ChangeOrders job={job} business={biz} original={job.priceLock?.total ?? bid.bid} current={bid.bid} onChange={(changeOrders) => update({ changeOrders })} onToast={showToast} />)
         )}
+        {job.priceLock && <Button onClick={() => pickTab("invoice")}>Next: invoice the client</Button>}
 
+        </div>}
+
+        {tab === "invoice" && <div role="tabpanel" tabIndex={-1} id="panel-invoice" aria-labelledby="tab-invoice" className="flex flex-col gap-4">
+        <Invoices job={job} business={biz} contract={job.priceLock?.total ?? bid.bid} update={update} onToast={showToast} />
         </div>}
 
         {tab === "bids" && <div role="tabpanel" tabIndex={-1} id="panel-bids" aria-labelledby="tab-bids" className="flex flex-col gap-4">
