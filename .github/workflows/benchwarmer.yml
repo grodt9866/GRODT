@@ -42,12 +42,14 @@ on:
     - cron: "47 10 * * *"   # carousel-am (MDT)
     - cron: "47 22 * * *"   # carousel-pm (MST)
     - cron: "47 21 * * *"   # carousel-pm (MDT)
+    - cron: "5 17,2 * * *"   # comments (MST)
+    - cron: "5 16,1 * * *"   # comments (MDT)
   workflow_dispatch:
     inputs:
       job:
         description: Which job
         type: choice
-        options: [carousel-am, carousel-pm, short-noon, short-evening, long, tiktok-retry, watchdog, audrey, metric, hunter, milestones, check]
+        options: [comments, carousel-am, carousel-pm, short-noon, short-evening, long, tiktok-retry, watchdog, audrey, metric, hunter, milestones, check]
         default: short-noon
       run:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job != 'check') || (github.event_name == 'push' && contains(toJSON(github.event.commits), 'dryrun.txt'))
@@ -98,6 +100,8 @@ on:
               "47 10 * * *") JOB=carousel-am; OFF=-0600 ;;
               "47 22 * * *") JOB=carousel-pm; OFF=-0700 ;;
               "47 21 * * *") JOB=carousel-pm; OFF=-0600 ;;
+              "5 17,2 * * *") JOB=comments; OFF=-0700 ;;
+              "5 16,1 * * *") JOB=comments; OFF=-0600 ;;
               *) echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -137,10 +141,14 @@ on:
           for d in . .bw-audrey; do git -C "$d" config user.name "Benchwarmer agents"; git -C "$d" config user.email "noreply@anthropic.com"; done
       - name: Write MCP config (Benchwarmer's own Buffer key only)
         if: steps.pick.outputs.go == 'true'
-        env: {BW_BUFFER_API_KEY: "${{ secrets.BW_BUFFER_API_KEY }}"}
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
         run: |
           umask 077
-          jq -n --arg b "$BW_BUFFER_API_KEY" '{mcpServers: {Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}}}' > "$RUNNER_TEMP/mcp.json"
+          # Windsor only for the comments and metric jobs (Benchwarmer accounts only, see playbook)
+          case "$BW_JOB" in comments|metric|milestones) W="$WINDSOR_API_KEY" ;; *) W="" ;; esac
+          jq -n --arg b "$BW_BUFFER_API_KEY" --arg w "$W" '{mcpServers: ({Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}} + (if $w == "" then {} else {Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}}} end))}' > "$RUNNER_TEMP/mcp.json"
       - name: Clean the Claude token
         if: steps.pick.outputs.go == 'true'
         env: {RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
