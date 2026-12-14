@@ -2,6 +2,9 @@
 
 One line per video: date | what held the score back | what to do instead.
 
+2026-12-13 smoke-alarm (bang) | hosted with ship.sh ~4 h before 6 PM, so the spare time could not be used for a voice/script round (re-hosting breaks the run-once rule); Audrey ended 8/6/6/5 with the voice still the AI tell | budget the time: keep iterating (voice + script) until ~5 PM, then ship once
+2026-12-13 smoke-alarm (bang) | a procedural render(t) page (no GSAP: every state computed from t, scenes as full-frame SVGs swapped by a shot list) was quick to write and had zero stale-tween bugs; Audrey still flagged repeated compositions (same face card for 2 tips, bedroom ~11 times) | give each tip its own set-piece and use the bedroom only for hook + payoff
+2026-12-13 smoke-alarm (bang) | Audrey (and a firefighter perspective) caught the smoke alarm drawn in a kitchen and a battery floating on a counter edge | place safety devices where code puts them (hallway/bedroom) and seat every prop on its surface with a contact shadow
 2026-12-13 frozen-pipes (bang) | Audrey called floating tools (torch, hair dryer) a fail, then called palm-only "oval" hands a rig giveaway | when a hand-held tool must be shown, draw the sleeve off the frame edge with fingers wrapped across the grip from the start, and aim the tool's business end at the part it acts on
 2026-12-13 frozen-pipes (bang) | a GSAP show() fromTo starting at t=0 left the hook title invisible on frame 0, and the word captions repeated the hook title underneath it | tl.set the hook to opacity 1 at 0 and suppress captions while the hook title is up
 2026-12-13 frozen-pipes (bang) | scenes drawn only for the 1.0x frame showed beige edges once the camera moved or zoomed, and Edward still scored human-not-AI 4 even with per-sentence takes and 0.25-0.6 s varied gaps (162 wpm) | paint every scene backdrop 2-3x the frame; next try fewer words (~130) at the same gaps so the pace drops nearer 140 wpm
