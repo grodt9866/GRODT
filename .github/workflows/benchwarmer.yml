@@ -211,6 +211,7 @@ jobs:
       - name: Report
         if: always() && steps.pick.outputs.go == 'true'
         run: |
+          OUT="$RUNNER_TEMP/claude-execution-output.json"; if [ -f "$OUT" ]; then echo "Claude's final message:"; jq -r '[.[] | select(.type=="result")] | last | (.result // "none")' "$OUT" | head -c 3000; echo; fi
           if [ ! -s "$SUMMARY_FILE" ] && [ ! -s "$NOTIFY_FILE" ]; then echo "Benchwarmer ${{ steps.pick.outputs.job }} ended without a summary: nothing confirmed made or scheduled. Check the slot." > "$NOTIFY_FILE"; fi
           { echo "## Benchwarmer ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"; cat "$SUMMARY_FILE" 2>/dev/null
             if [ -s "$NOTIFY_FILE" ]; then echo; echo "### For Kai"; cat "$NOTIFY_FILE"; fi; } >> "$GITHUB_STEP_SUMMARY"
