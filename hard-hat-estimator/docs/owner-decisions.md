@@ -42,3 +42,8 @@ Pro stays free until accounts and payments exist (v2). The split is written into
 
 ## 6. New sources (tile/flooring, drywall finish levels)
 **Decision:** yes. Allow more manufacturer and trade-association sources, credited by name only in Rules of thumb, no logos (same rule as today). Build a tile and flooring calculator next, since flooring is a common DIY project and a new search entry point, and add drywall finish levels once a named source gives the figures. No figure goes in without a named source; the tile waste factor's source is named first.
+
+## 7. Next phase: order and scope (Dec 2026)
+**Decision:** quality over speed, one project at a time, in this order: (1) layout and navigation, planned with accounts in mind; (2) legal, from a 20-item compliance list (terms, privacy rewrite, refunds, storage/cookies, consents, accessibility, business details, data deletion and so on); (3) accounts; (4) taxes. Outreach to the listed subcontractors waits until all of it is done.
+- **Business:** run by the owner under his own name for now; he plans to form Hard Hat Facts LLC in Colorado first, and the legal pages will name the LLC. Contact email and mailing address to come.
+- **Taxes means both:** (a) in the app for contractors: a sales tax line on quotes and invoices at the local rate, and tracking what they pay each sub plus W-9 collection so 1099s are easy at year end; (b) for the owner: what to register for and collect on Pro subscriptions, ready before Pro starts charging. Pro stays free, so no payment setup yet.
