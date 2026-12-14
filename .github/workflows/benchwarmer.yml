@@ -195,6 +195,8 @@ jobs:
           T=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$T"; echo "BW_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
       - name: Run Claude
         if: steps.pick.outputs.go == 'true'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}  # TikTok carousels with trending music (tools/zernio-post.mjs)
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ env.BW_CLAUDE_TOKEN }}
