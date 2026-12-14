@@ -151,6 +151,7 @@ jobs:
             echo "go=true"; echo "job=$JOB"
             echo "prompt<<BW_EOF"
             echo "You are running BENCHWARMER job \"$JOB\" in GitHub Actions. Dry run: $DRY. Denver time now: $(TZ=America/Denver date '+%a %Y-%m-%d %H:%M')."
+            echo "HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with \"waiting on …\" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written."
             echo "Read \$GITHUB_WORKSPACE/brands/benchwarmer/playbook.md in full and follow its rules and the \"$JOB\" section. Brand data and agent files: \$AUD/brands/benchwarmer/."
             if [ -n "$POST" ]; then echo "Work on post $POST."; fi
             echo "Kai's rule (Dec 13, 2026): get the posts out no matter what. If a step fails, try another way before giving up. Before you stop for ANY reason, write a one-line summary to \$SUMMARY_FILE, and if this slot's post was not made and scheduled, write why to \$NOTIFY_FILE."

@@ -104,6 +104,7 @@ jobs:
             echo "job=$JOB"
             echo "prompt<<HHF_EOF"
             echo "You are running Kai's Hard Hat Facts job \"$JOB\" in GitHub Actions. Dry run: $DRY."
+            echo "0. HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with \"waiting on …\" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written."
             echo "1. Read \$GRODT/.github/agents/actions-runner.md in full and follow it."
             echo "2. Then read \$GRODT/$BOOK in full and follow it exactly as this job's instructions. You are running $SLOT."
             if [ "$DRY" = "true" ]; then

@@ -8,6 +8,7 @@ Kai asked on Dec 10, 2026 to move his heavy daily jobs out of his Claude weekly 
 - `/home/claude` exists and you own it, so the playbook's `/home/claude/long` path works as written.
 - Installed: ffmpeg, Google Chrome at /usr/bin/google-chrome, Node 20, Python 3 with faster-whisper, num2words and scipy. You still run `npm i puppeteer-core gsap` inside /home/claude/long as the playbook says.
 - MCP servers, authenticated by API key: **Buffer**, **Windsor_ai_for_Social_Media** and **Speko**. Their tools are named `mcp__Buffer__…`, `mcp__Windsor_ai_for_Social_Media__…` and `mcp__Speko__…`. If ToolSearch exists, load them with it. If it doesn't, they are already loaded. Speko's tool names may use dots or underscores (`audio.synthesize` or `audio_synthesize`): use whichever you see.
+- HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with "waiting on …" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written.
 - The Agent tool works, so the department agents (Scout, Hunter, Atlas, Audrey) run as the playbook says.
 
 ## What is NOT available, and what to do instead
