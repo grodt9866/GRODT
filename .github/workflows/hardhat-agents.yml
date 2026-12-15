@@ -17,9 +17,10 @@ on:
     # Two crons per job: one for Denver winter time (UTC-7), one for summer time (UTC-6).
     # The "pick" step runs only the one that matches today's offset.
     # GitHub starts scheduled runs 50-95 min late (Dec 11-15, 2026), so the Shorts start early enough to
-    # be running before the backup routines' cutoffs (9:45 AM / 1:40 PM). Posting times stay 12 PM / 6 PM.
-    - cron: "22 14 * * *"   # noon Short, 7:22 AM MST
-    - cron: "22 13 * * *"   # noon Short, 7:22 AM MDT
+    # be running before the backup routines' cutoffs (9:45 AM / 1:40 PM) and inside their look-up windows
+    # (runs created after 8:30 AM / 12:30 PM). Posting times stay 12 PM / 6 PM.
+    - cron: "42 14 * * *"   # noon Short, 7:42 AM MST
+    - cron: "42 13 * * *"   # noon Short, 7:42 AM MDT
     - cron: "47 18 * * *"   # evening Short, 11:47 AM MST
     - cron: "47 17 * * *"   # evening Short, 11:47 AM MDT
     - cron: "47 11 * * *"   # morning carousel, 4:47 AM MST
@@ -61,16 +62,17 @@ jobs:
           INPUT_JOB: ${{ inputs.job }}
           INPUT_DRY: ${{ inputs.dry_run }}
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
-          # Long video switched on Dec 15, 2026 (Kai: "Make all three"); the claude.ai long-video task stays as its backup.
-          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,carousel-pm,long"
+          # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
+          # or both would make and upload one. Switch it on by adding "long" to HHF_ACTIONS_JOBS or to this list.
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,carousel-pm"
         run: |
           set -eu
           if [ "$EVENT" = "workflow_dispatch" ]; then
             JOB="$INPUT_JOB"; DRY="$INPUT_DRY"
           else
             case "$SCHED" in
-              "22 14 * * *") JOB=short-noon;    OFF=-0700 ;;
-              "22 13 * * *") JOB=short-noon;    OFF=-0600 ;;
+              "42 14 * * *") JOB=short-noon;    OFF=-0700 ;;
+              "42 13 * * *") JOB=short-noon;    OFF=-0600 ;;
               "47 18 * * *") JOB=short-evening; OFF=-0700 ;;
               "47 17 * * *") JOB=short-evening; OFF=-0600 ;;
               "47 11 * * *") JOB=carousel-am;   OFF=-0700 ;;
