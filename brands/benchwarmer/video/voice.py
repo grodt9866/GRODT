@@ -4,7 +4,8 @@ import json, re, glob, os, subprocess, numpy as np, soundfile as sf, sys
 s = json.load(open(sys.argv[1]))
 if '--raw' not in sys.argv: sys.exit('Benchwarmer uses Edward (Speko). Voice each sentence, save raw_N.wav, then: voice.py script.json --raw <dir>')
 d = sys.argv[sys.argv.index('--raw') + 1]
-lines = [x.strip() for x in re.split(r'(?<=[.?!])\s+', s['narration']) if x.strip()]
+# one clip per entry of s['lines'] when given (lets one clip hold several short sentences), else one per sentence
+lines = s['lines'] if s.get('lines') else [x.strip() for x in re.split(r'(?<=[.?!])\s+', s['narration']) if x.strip()]
 files = sorted(glob.glob(os.path.join(d, 'raw_*.wav')), key=lambda f: int(re.findall(r'raw_(\d+)', f)[0]))
 if len(files) != len(lines): sys.exit(f'{len(files)} clips for {len(lines)} sentences: one raw_N.wav per sentence')
 sr = 24000
