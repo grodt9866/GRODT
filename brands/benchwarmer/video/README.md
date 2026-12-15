@@ -1,11 +1,10 @@
 # Benchwarmer video toolkit (Bang-style: GSAP timeline + deterministic seek + frame render)
 Benchwarmer only. Never writes to Hard Hat's `bang/`, `x3d/`, `topics.md` or the `media` ref.
 
-Setup (once per machine): `pip install kokoro-onnx soundfile faster-whisper cairocffi`; Kokoro model files from
-github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0: kokoro-v1.0.onnx, voices-v1.0.bin) into /home/claude/kk/;
+Setup (once per machine): `pip install soundfile faster-whisper cairocffi praat-parselmouth`;
 `npm i puppeteer-core gsap` in /home/claude/bw; fonts: ../assets/Anton-Regular.ttf into ~/.fonts.
 
-1. Voice = EDWARD via Speko (playbook "Voice: EDWARD", credit check first): one `audio_synthesize` per sentence, saved as raw_0.wav, raw_1.wav… in order, then `python3 voice.py script.json --raw .` → vo.wav + lines.json (natural pauses). The last line is always "Follow for more." (Kokoro mode `python3 voice.py script.json am_michael` is retired; don't use it.)
+1. Voice = EDWARD via Speko (playbook "Voice: EDWARD", credit check first): one `audio_synthesize` per sentence, saved as raw_0.wav, raw_1.wav… in order, no "instructions" field, speed 0.95–1.0, then `python3 voice.py script.json --raw .` → vo.wav + lines.json (natural pauses, pitch guard, Hard Hat's voice processing). If it prints PITCH DRIFT, re-voice only the listed lines plainly and rerun. The last line is always "Follow for more." (Kokoro mode `python3 voice.py script.json am_michael` is retired; don't use it.)
 2. `ffmpeg -i vo.wav -ac 1 -ar 16000 vo16.wav && python3 words.py` → timing.json (word times from Whisper, script spelling)
 3. Scene page: copy `example-hash-marks/scene_base.html` (brand layout: headline band, field/diagram area clipped above the caption band at 62-68% height, watermark top-left), write a new `tl.js` timeline keyed to `L[i]` line starts, join them (`/*TL*/`), `python3 build.py scene.html timing.json out.html`
 4. Stills first: `node render.mjs $PWD/out.html snap snap 0 1 2 ...`; fix, then `node render.mjs $PWD/out.html frames range 0 D 30` (two halves in parallel)

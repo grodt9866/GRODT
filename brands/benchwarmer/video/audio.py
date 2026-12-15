@@ -1,4 +1,4 @@
-# Benchwarmer audio: original synthesized bed + SFX + Kokoro voice, ducked. No outside music files.
+# Benchwarmer audio: original synthesized bed + SFX + Edward voice, ducked. No outside music files.
 import json, numpy as np, soundfile as sf, sys
 SR=48000; T=json.load(open('timing.json')); L=[l['start'] for l in T['lines']]
 dur=float(sys.argv[1]); n=int(dur*SR); t=np.arange(n)/SR; rng=np.random.default_rng(7)

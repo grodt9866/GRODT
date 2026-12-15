@@ -167,10 +167,8 @@ jobs:
         run: |
           set -eu
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
-          pip install -q --break-system-packages kokoro-onnx soundfile faster-whisper cairocffi
-          sudo mkdir -p /home/claude/kk /home/claude/bw /home/claude/bwassets && sudo chown -R "$USER" /home/claude
-          curl -sfL -o /home/claude/kk/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-          curl -sfL -o /home/claude/kk/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          pip install -q --break-system-packages soundfile faster-whisper cairocffi praat-parselmouth
+          sudo mkdir -p /home/claude/bw /home/claude/bwassets && sudo chown -R "$USER" /home/claude
           (cd /home/claude/bw && npm init -y >/dev/null && npm i -s puppeteer-core gsap >/dev/null)
           cp brands/benchwarmer/video/render.mjs /home/claude/bw/; cp brands/benchwarmer/assets/*.png /home/claude/bwassets/
           mkdir -p ~/.fonts && cp brands/benchwarmer/assets/Anton-Regular.ttf ~/.fonts/ && fc-cache -f >/dev/null
