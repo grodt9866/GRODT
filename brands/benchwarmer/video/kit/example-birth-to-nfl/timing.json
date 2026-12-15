@@ -1,0 +1,154 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "149 catches in one season. Nobody in NFL history has more.",
+   "start": 0.0,
+   "end": 4.518
+  },
+  {
+   "i": 1,
+   "text": "So how did Michael Thomas get there?",
+   "start": 4.838,
+   "end": 6.452
+  },
+  {
+   "i": 2,
+   "text": "It starts in Los Angeles. March 3rd, 1993.",
+   "start": 6.932,
+   "end": 10.372
+  }
+ ],
+ "words": [
+  {
+   "w": "149",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "catches",
+   "t": 0.48,
+   "line": 0
+  },
+  {
+   "w": "in",
+   "t": 1.2,
+   "line": 0
+  },
+  {
+   "w": "one",
+   "t": 1.46,
+   "line": 0
+  },
+  {
+   "w": "season.",
+   "t": 1.6,
+   "line": 0
+  },
+  {
+   "w": "Nobody",
+   "t": 2.8,
+   "line": 0
+  },
+  {
+   "w": "in",
+   "t": 2.9,
+   "line": 0
+  },
+  {
+   "w": "NFL",
+   "t": 3.14,
+   "line": 0
+  },
+  {
+   "w": "history",
+   "t": 3.26,
+   "line": 0
+  },
+  {
+   "w": "has",
+   "t": 3.8,
+   "line": 0
+  },
+  {
+   "w": "more.",
+   "t": 4.08,
+   "line": 0
+  },
+  {
+   "w": "So",
+   "t": 4.92,
+   "line": 1
+  },
+  {
+   "w": "how",
+   "t": 4.94,
+   "line": 1
+  },
+  {
+   "w": "did",
+   "t": 5.1,
+   "line": 1
+  },
+  {
+   "w": "Michael",
+   "t": 5.18,
+   "line": 1
+  },
+  {
+   "w": "Thomas",
+   "t": 5.4,
+   "line": 1
+  },
+  {
+   "w": "get",
+   "t": 5.78,
+   "line": 1
+  },
+  {
+   "w": "there?",
+   "t": 6.08,
+   "line": 1
+  },
+  {
+   "w": "It",
+   "t": 6.94,
+   "line": 2
+  },
+  {
+   "w": "starts",
+   "t": 7.0,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 7.22,
+   "line": 2
+  },
+  {
+   "w": "Los",
+   "t": 7.44,
+   "line": 2
+  },
+  {
+   "w": "Angeles.",
+   "t": 7.58,
+   "line": 2
+  },
+  {
+   "w": "March",
+   "t": 8.7,
+   "line": 2
+  },
+  {
+   "w": "3rd,",
+   "t": 8.82,
+   "line": 2
+  },
+  {
+   "w": "1993.",
+   "t": 9.6,
+   "line": 2
+  }
+ ]
+}

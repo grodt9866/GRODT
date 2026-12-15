@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BENCHWARMER "FROM BIRTH TO THE NFL" graphics page (no character animation): record bar, title card, timeline ribbon, US map + pin. -->
+<style>
+@font-face{font-family:Anton;src:url(file:///root/.fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,'DejaVu Sans',sans-serif;
+  background:radial-gradient(1200px 900px at 50% 30%,#16263a 0%,#0b131d 55%,#070b11 100%)}
+#lines{position:absolute;inset:0;opacity:.07;background:repeating-linear-gradient(0deg,#fff 0 3px,transparent 3px 160px)}
+#wm{position:absolute;left:40px;top:50px;height:46px;opacity:.75}
+.scene{position:absolute;inset:0;opacity:0}
+.kicker{position:absolute;left:0;right:0;text-align:center;font-family:Anton;color:#FF762E;font-size:58px;letter-spacing:4px}
+.big{position:absolute;left:0;right:0;text-align:center;font-family:Anton;color:#F4F4F4;line-height:.95;text-shadow:0 8px 0 rgba(0,0,0,.5)}
+/* record bars */
+.bar{position:absolute;left:90px;height:150px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;box-sizing:border-box;font-family:Anton;width:300px}
+.bar .nm{font-size:48px;line-height:1}.bar .nm small{display:block;font-size:34px;opacity:.8;letter-spacing:2px}
+.bar .v{font-size:92px}
+#stamp1{position:absolute;left:0;right:0;top:1160px;text-align:center;opacity:0}
+#stamp1 span{display:inline-block;font-family:Anton;font-size:150px;color:#111820;background:#FF762E;padding:4px 46px 12px;border-radius:24px;transform:rotate(-5deg);box-shadow:0 14px 0 rgba(0,0,0,.4)}
+/* title */
+#ttl .name{top:620px;font-size:205px}
+#ttl .sub{top:1060px;font-size:74px;color:#FF762E;letter-spacing:6px}
+/* timeline ribbon */
+#rib{position:absolute;left:60px;right:60px;top:1600px;height:120px;opacity:0}
+#rib .ln{position:absolute;left:30px;right:30px;top:38px;height:8px;background:#2a3a4d;border-radius:4px}
+#rib .fill{position:absolute;left:30px;top:38px;height:8px;width:0;background:#FF762E;border-radius:4px}
+#rib .st{position:absolute;top:22px;width:40px;height:40px;margin-left:-20px;border-radius:20px;background:#2a3a4d;border:6px solid #0b131d;box-sizing:border-box}
+#rib .st.on{background:#FF762E}
+#rib .lb{position:absolute;top:76px;width:200px;margin-left:-100px;text-align:center;font-family:Anton;font-size:34px;color:#8fa1b5;letter-spacing:2px}
+#rib .lb.on{color:#F4F4F4}
+/* map */
+#mapwrap{position:absolute;left:60px;top:470px;width:960px;height:597px;transform-origin:70px 357px}
+#mapwrap svg{overflow:visible}
+#pinlbl{position:absolute;font-family:Anton;color:#F4F4F4;font-size:64px;opacity:0;white-space:nowrap;text-shadow:0 6px 0 rgba(0,0,0,.6)}
+#chip{position:absolute;left:0;right:0;top:1230px;text-align:center;opacity:0}
+#chip span{display:inline-block;background:#F4F4F4;color:#111820;font-family:Anton;font-size:84px;padding:10px 40px;border-radius:22px;box-shadow:0 12px 0 rgba(0,0,0,.45)}
+#chip span b{color:#FF762E;font-weight:normal}
+#cap{position:absolute;left:0;right:0;top:1395px;height:130px;display:flex;justify-content:center;align-items:center}
+#cap span.pill{background:rgba(10,14,20,.88);border-radius:22px;padding:14px 32px;font-weight:900;font-size:76px;color:#F4F4F4;letter-spacing:-1px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+#cap i{font-style:normal}#cap i.on{color:#FF762E}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="stage"><div id="lines"></div>
+<div class="scene" id="s1">
+  <div class="kicker" style="top:300px">MOST CATCHES IN ONE SEASON</div>
+  <div class="big" id="cnt" style="top:400px;font-size:300px">0</div>
+  <div class="bar" id="bH" style="top:820px;background:#2a3a4d;color:#F4F4F4"><span class="nm">HARRISON<small>2002</small></span><span class="v">143</span></div>
+  <div class="bar" id="bT" style="top:1000px;background:#FF762E;color:#111820"><span class="nm">THOMAS<small>2019</small></span><span class="v" id="bTv">0</span></div>
+</div>
+<div id="stamp1"><span>#1 ALL-TIME</span></div>
+<div class="scene" id="ttl"><div class="big name">MICHAEL<br>THOMAS</div><div class="big sub">FROM BIRTH TO THE NFL</div></div>
+<div class="scene" id="s3">
+  <div class="kicker" style="top:300px">CHAPTER 1 · BORN</div>
+  <div id="mapwrap"><svg width="960" height="597" viewBox="0 0 960 597"><path id="us" fill="#1c2d42" stroke="#4d6580" stroke-width="2.2" stroke-linejoin="round"/>
+   <g id="pin" opacity="0"><circle id="ring" r="30" fill="none" stroke="#FF762E" stroke-width="6"/><path d="M0,0 C-26,-34 -26,-70 0,-70 C26,-70 26,-34 0,0Z" fill="#FF762E" stroke="#111820" stroke-width="4"/><circle cy="-46" r="10" fill="#111820"/></g></svg>
+   <div id="pinlbl">LOS ANGELES, CA</div></div>
+  <div id="chip"><span>MARCH 3, <b>1993</b></span></div>
+</div>
+<div id="rib"><div class="ln"></div><div class="fill" id="fill"></div></div>
+<img id="wm" src="file:///home/claude/bwassets/watermark.png">
+<div id="cap"></div><div id="flash"></div>
+</div>
+<script src="file:///home/claude/bw/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="file:///home/claude/grodt/brands/benchwarmer/video/kit/bwkit.js"></script>
+<script>
+const TIMING=/*TIMING*/null, MAP=/*MAP*/null;
+const L=TIMING.lines.map(l=>l.start), LE=TIMING.lines.map(l=>l.end), wt=(li,w,n)=>BW.wordT(TIMING,li,w,n);
+const $=id=>document.getElementById(id);
+const END0=LE[2]+0.35, DURATION=END0+0.25;
+$('us').setAttribute('d',MAP.d);
+const [lx,ly]=MAP.la; $('pin').setAttribute('transform',`translate(${lx},${ly})`);
+Object.assign($('pinlbl').style,{left:(lx+60)+'px',top:(ly-110)+'px'});
+// ribbon stops
+const ST=['BORN','HIGH SCHOOL','COLLEGE','DRAFT','THE RECORD'];const RW=960-60;
+ST.forEach((s,i)=>{const x=30+i*(RW/(ST.length-1));$('rib').insertAdjacentHTML('beforeend',`<div class="st" id="st${i}" style="left:${x}px"></div><div class="lb" id="lb${i}" style="left:${x}px">${s}</div>`)});
+const caption=BW.captions(TIMING,$('cap'),{0:[2,2,4],1:[3,4],2:[4,3]});
+const tl=gsap.timeline({paused:true});
+// 1 RECORD BAR: count to 149, Thomas's bar races past Harrison's
+const C={v:0},BAR=(v)=>300+v*4.6;
+tl.set('#s1',{opacity:1},0).set('#bH',{width:BAR(143)},0).set('#bT',{width:300},0);
+tl.to(C,{v:149,duration:1.15,ease:'power2.out',onUpdate:()=>{const v=Math.round(C.v);$('cnt').textContent=v;$('bTv').textContent=v;$('bT').style.width=BAR(C.v)+'px'}},0);
+tl.fromTo('#cnt',{scale:1.25},{scale:1,duration:.3,ease:'back.out(2)'},1.15).set('#flash',{opacity:.35},1.15).to('#flash',{opacity:0,duration:.15},1.17);
+tl.fromTo('#bH',{x:0},{x:0,duration:.01},0);
+const tNobody=wt(0,'nobody');
+tl.fromTo('#stamp1',{opacity:1,scale:2.6},{opacity:1,scale:1,duration:.15,ease:'power4.in',immediateRender:false},tNobody);
+tl.to('#s1',{scale:1.06,duration:L[1]-tNobody,ease:'none'},tNobody);
+tl.set(['#s1','#stamp1'],{opacity:0},L[1]-0.02);
+// 2 TITLE + timeline ribbon
+tl.set('#ttl',{opacity:1},L[1]).fromTo('#ttl .name',{scale:1.35,opacity:0},{scale:1,opacity:1,duration:.22,ease:'power3.out',immediateRender:false},L[1])
+  .fromTo('#ttl .sub',{y:60,opacity:0},{y:0,opacity:1,duration:.25,ease:'power2.out',immediateRender:false},L[1]+0.3)
+  .fromTo('#rib',{opacity:0,y:80},{opacity:1,y:0,duration:.3,ease:'power2.out',immediateRender:false},wt(1,'thomas'));
+ST.forEach((s,i)=>tl.fromTo('#st'+i,{scale:0},{scale:1,duration:.15,ease:'back.out(3)',immediateRender:false},wt(1,'thomas')+0.1+i*0.08));
+tl.to('#ttl',{scale:1.05,duration:L[2]-L[1],ease:'none'},L[1]).set('#ttl',{opacity:0},L[2]-0.02);
+// 3 MAP: draws in, push toward Southern California, pin drops on "Los Angeles", birth chip
+tl.set('#s3',{opacity:1},L[2]).set(['#st0','#lb0'],{className:(i)=>i?'lb on':'st on'},L[2]).to('#fill',{width:0,duration:.01},L[2]);
+tl.fromTo('#us',{opacity:0,scale:.96,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.35,ease:'power2.out',immediateRender:false},L[2]);
+tl.fromTo('#mapwrap',{scale:1},{scale:1.55,x:330,y:40,duration:END0-L[2]-0.6,ease:'power2.inOut',immediateRender:false},L[2]+0.25);
+const tLA=wt(2,'los');
+tl.fromTo('#pin',{opacity:1,y:-260},{opacity:1,y:0,duration:.28,ease:'bounce.out',immediateRender:false},tLA-0.25)
+  .fromTo('#ring',{attr:{r:10},opacity:1},{attr:{r:70},opacity:0,duration:.7,ease:'power2.out',immediateRender:false},tLA+0.03)
+  .fromTo('#pinlbl',{opacity:0,x:-30},{opacity:1,x:0,duration:.22,ease:'power2.out',immediateRender:false},tLA+0.05);
+const tMar=wt(2,'march');
+tl.fromTo('#chip',{opacity:1,scale:1.8},{opacity:1,scale:1,duration:.16,ease:'power4.in',immediateRender:false},tMar-0.12);
+tl.to('#fill',{width:60,duration:.5,ease:'power2.out'},tMar);
+tl.set({},{},DURATION);
+window.OPENER={ready:true,DURATION,seek:t=>{t=Math.max(t,1e-3);tl.seek(t+1e-4,false);tl.seek(t,false);caption(t,false)}};
+document.fonts.ready.then(()=>OPENER.seek(0));OPENER.seek(0);
+</script></body></html>
