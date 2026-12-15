@@ -6,10 +6,11 @@ description: Every night, pick one safe TikTok Shop product for Hard Hat Facts a
 # TikTok Shop autopilot (Hard Hat Facts, TikTok hardhat258)
 
 Kai asked on Dec 14, 2026 for a skill that finds TikTok Shop products and makes the videos itself. His TikTok day (Kai, Dec 15, 2026: "one carousel a day, one TikTok shop a day, two videos a day" and "make the shop video every day at 6 p.m."):
-- **12:00 AM:** the evening Short (moved from 6 PM).
+- **12:00 AM:** a Short (yesterday's noon Short).
+- **6:00 AM:** a Short (yesterday's evening Short).
 - **12:00 PM:** the product carousel. The morning carousel job reads the NEWEST product in `log.json` (yesterday's 6 PM product).
 - **6:00 PM:** ONE TikTok Shop deal video. This task.
-(The 6:00 AM second shop video is gone.)
+(There is no second shop video.)
 
 This task runs every afternoon (about 2:30 PM) on Kai's Mac and schedules ONE video in TikTok Studio for 6:00 PM the same day. Do the whole job. Never hand steps back. If a step can't be done, try the workaround listed, then notify him.
 
@@ -28,7 +29,7 @@ Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
 - **On screen:** "#ad · I earn a commission if you buy" from the first frame, and an honest CTA: "tap the link below 👇". Never say "link in bio".
 - **Music:** every video gets a track from TikTok's Commercial Music Library, added in TikTok Studio before posting. Trending pop songs aren't allowed on shop videos.
 - **Gate:** post only if Audrey scores it 8+ AND TikTok's content check says "No issues found". Otherwise save it as a TikTok draft and send Kai one short message plus a push notification with the score and the top fix. Never post below 8.
-- **Slot:** the deal video at 6:00 PM America/Denver the same day, scheduled in TikTok Studio. Never post at another time: TikTok's other slots are 12:00 AM (evening Short) and 12:00 PM (carousel), and posts must stay 5+ hours apart. If it can't be ready by 6:00 PM, post it as soon as it passes the gate but not after 7:00 PM; otherwise save it as a draft and notify Kai.
+- **Slot:** the deal video at 6:00 PM America/Denver the same day, scheduled in TikTok Studio. Never post at another time: TikTok's other slots are 12:00 AM and 6:00 AM (Shorts) and 12:00 PM (carousel), and posts must stay 5+ hours apart. If it can't be ready by 6:00 PM, post it as soon as it passes the gate but not after 7:00 PM; otherwise save it as a draft and notify Kai.
 - **SHOWCASE PRODUCTS ONLY (Kai, Dec 15, 2026: "if it finds a product and the product is not already added to the showcase, just use one that already is"):** only promote a product that is already in Kai's TikTok Shop showcase. Never add products to the showcase. If the researched pick isn't there, use a product that already is (one not promoted in the last 7 days; if every showcase product was used in the last 7 days, the one used longest ago).
 - **PRODUCT LINK REQUIRED (Kai, Dec 15, 2026: "the shop video shouldn't post unless it has a product link"):** the product must be tagged/linked on the post in TikTok Studio before scheduling. Confirm the product shows on the post (screenshot of the product tag). If it can't be added or doesn't show, DON'T post: save it as a draft and notify Kai.
 - **Accounts:** never buy anything, never request samples, never message sellers.
