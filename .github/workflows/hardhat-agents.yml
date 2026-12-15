@@ -4,7 +4,7 @@
 #
 # SAFE BY DEFAULT
 # - Scheduled runs do nothing until the job's name is in the repo variable HHF_ACTIONS_JOBS
-#   (comma list: short-noon,short-evening,carousel-am,carousel-pm). Turn a job on here only
+#   (comma list: short-noon,short-evening,carousel-am,carousel-pm,long). Turn a job on here only
 #   after pausing the matching claude.ai scheduled task, or both will post.
 # - Manual runs (Actions tab > Run workflow) default to a DRY RUN: everything is made, nothing is posted.
 #
@@ -16,20 +16,24 @@ on:
   schedule:
     # Two crons per job: one for Denver winter time (UTC-7), one for summer time (UTC-6).
     # The "pick" step runs only the one that matches today's offset.
-    - cron: "52 15 * * *"   # noon Short, 8:52 AM MST
-    - cron: "52 14 * * *"   # noon Short, 8:52 AM MDT
-    - cron: "47 19 * * *"   # evening Short, 12:47 PM MST
-    - cron: "47 18 * * *"   # evening Short, 12:47 PM MDT
+    # GitHub starts scheduled runs 50-95 min late (Dec 11-15, 2026), so the Shorts start early enough to
+    # be running before the backup routines' cutoffs (9:45 AM / 1:40 PM). Posting times stay 12 PM / 6 PM.
+    - cron: "22 14 * * *"   # noon Short, 7:22 AM MST
+    - cron: "22 13 * * *"   # noon Short, 7:22 AM MDT
+    - cron: "47 18 * * *"   # evening Short, 11:47 AM MST
+    - cron: "47 17 * * *"   # evening Short, 11:47 AM MDT
     - cron: "47 11 * * *"   # morning carousel, 4:47 AM MST
     - cron: "47 10 * * *"   # morning carousel, 4:47 AM MDT
     - cron: "47 22 * * *"   # evening carousel, 3:47 PM MST
     - cron: "47 21 * * *"   # evening carousel, 3:47 PM MDT
+    - cron: "40 7 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MST
+    - cron: "40 6 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MDT
   workflow_dispatch:
     inputs:
       job:
         description: Which job
         type: choice
-        options: [short-noon, short-evening, carousel-am, carousel-pm]
+        options: [short-noon, short-evening, carousel-am, carousel-pm, long]
         default: short-noon
       dry_run:
         description: Dry run (make it, post nothing)
@@ -57,21 +61,24 @@ jobs:
           INPUT_JOB: ${{ inputs.job }}
           INPUT_DRY: ${{ inputs.dry_run }}
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
-          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,carousel-pm"
+          # Long video switched on Dec 15, 2026 (Kai: "Make all three"); the claude.ai long-video task stays as its backup.
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,carousel-pm,long"
         run: |
           set -eu
           if [ "$EVENT" = "workflow_dispatch" ]; then
             JOB="$INPUT_JOB"; DRY="$INPUT_DRY"
           else
             case "$SCHED" in
-              "52 15 * * *") JOB=short-noon;    OFF=-0700 ;;
-              "52 14 * * *") JOB=short-noon;    OFF=-0600 ;;
-              "47 19 * * *") JOB=short-evening; OFF=-0700 ;;
-              "47 18 * * *") JOB=short-evening; OFF=-0600 ;;
+              "22 14 * * *") JOB=short-noon;    OFF=-0700 ;;
+              "22 13 * * *") JOB=short-noon;    OFF=-0600 ;;
+              "47 18 * * *") JOB=short-evening; OFF=-0700 ;;
+              "47 17 * * *") JOB=short-evening; OFF=-0600 ;;
               "47 11 * * *") JOB=carousel-am;   OFF=-0700 ;;
               "47 10 * * *") JOB=carousel-am;   OFF=-0600 ;;
               "47 22 * * *") JOB=carousel-pm;   OFF=-0700 ;;
               "47 21 * * *") JOB=carousel-pm;   OFF=-0600 ;;
+              "40 7 * * 1,3,5") JOB=long;       OFF=-0700 ;;
+              "40 6 * * 1,3,5") JOB=long;       OFF=-0600 ;;
               *) echo "unknown schedule $SCHED"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then
@@ -88,6 +95,7 @@ jobs:
             short-evening) BOOK=playbooks/short.md;    SLOT="the EVENING slot" ;;
             carousel-am)   BOOK=playbooks/carousel.md; SLOT="the MORNING carousel (treat it as morning whatever the clock says)" ;;
             carousel-pm)   BOOK=playbooks/carousel.md; SLOT="the EVENING carousel (treat it as evening whatever the clock says)" ;;
+            long)          BOOK=playbooks/long.md;     SLOT="the Mon/Wed/Fri long YouTube video" ;;
           esac
           {
             echo "GRODT=$GITHUB_WORKSPACE"
