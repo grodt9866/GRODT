@@ -32,12 +32,15 @@ on:
     # TikTok safety net, moved from claude.ai Dec 15, 2026 (Kai: run on GitHub to save usage). ~12:20 AM and 6:20 AM Denver.
     - cron: "20 7,13 * * *"   # tiktok-retry MST
     - cron: "20 6,12 * * *"   # tiktok-retry MDT
+    # Audrey midnight review + department shift, every 2nd night (odd days), moved from claude.ai Dec 15, 2026 (Kai: "Use GitHub as much as possible").
+    - cron: "5 7 */2 * *"   # audrey, 12:05 AM MST
+    - cron: "5 6 */2 * *"   # audrey, 12:05 AM MDT
   workflow_dispatch:
     inputs:
       job:
         description: Which job
         type: choice
-        options: [short-noon, short-evening, carousel-am, carousel-pm, long, tiktok-retry]
+        options: [short-noon, short-evening, carousel-am, carousel-pm, long, tiktok-retry, audrey]
         default: short-noon
       dry_run:
         description: Dry run (make it, post nothing)
@@ -68,7 +71,7 @@ jobs:
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
           # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
           # or both would make and upload one. Switch it on by adding "long" to HHF_ACTIONS_JOBS or to this list.
-          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,tiktok-retry,long"
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,tiktok-retry,long,audrey"
         run: |
           set -eu
           if [ "$EVENT" = "workflow_dispatch" ]; then
@@ -87,6 +90,8 @@ jobs:
               "40 6 * * 1,3,5") JOB=long;       OFF=-0600 ;;
               "20 7,13 * * *") JOB=tiktok-retry; OFF=-0700 ;;
               "20 6,12 * * *") JOB=tiktok-retry; OFF=-0600 ;;
+              "5 7 */2 * *") JOB=audrey;        OFF=-0700 ;;
+              "5 6 */2 * *") JOB=audrey;        OFF=-0600 ;;
               *) echo "unknown schedule $SCHED"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then
@@ -107,6 +112,7 @@ jobs:
             carousel-pm)   BOOK=playbooks/carousel.md; SLOT="the EVENING carousel (treat it as evening whatever the clock says)" ;;
             long)          BOOK=playbooks/long.md;     SLOT="the Mon/Wed/Fri long YouTube video" ;;
             tiktok-retry)  BOOK=playbooks/tiktok-retry.md; SLOT="the TikTok safety net (light job: keep it to a few calls)" ;;
+            audrey)        BOOK=playbooks/audrey.md;   SLOT="Audrey's midnight review and the department shift" ;;
           esac
           {
             echo "GRODT=$GITHUB_WORKSPACE"
