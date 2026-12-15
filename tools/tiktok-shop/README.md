@@ -29,6 +29,7 @@ Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
 - **Music:** every video gets a track from TikTok's Commercial Music Library, added in TikTok Studio before posting. Trending pop songs aren't allowed on shop videos.
 - **Gate:** post only if Audrey scores it 8+ AND TikTok's content check says "No issues found". Otherwise save it as a TikTok draft and send Kai one short message plus a push notification with the score and the top fix. Never post below 8.
 - **Slot:** the deal video at 6:00 PM America/Denver the same day, scheduled in TikTok Studio. Never post at another time: TikTok's other slots are 12:00 AM (evening Short) and 12:00 PM (carousel), and posts must stay 5+ hours apart. If it can't be ready by 6:00 PM, post it as soon as it passes the gate but not after 7:00 PM; otherwise save it as a draft and notify Kai.
+- **SHOWCASE PRODUCTS ONLY (Kai, Dec 15, 2026: "if it finds a product and the product is not already added to the showcase, just use one that already is"):** only promote a product that is already in Kai's TikTok Shop showcase. Never add products to the showcase. If the researched pick isn't there, use a product that already is (one not promoted in the last 7 days; if every showcase product was used in the last 7 days, the one used longest ago).
 - **PRODUCT LINK REQUIRED (Kai, Dec 15, 2026: "the shop video shouldn't post unless it has a product link"):** the product must be tagged/linked on the post in TikTok Studio before scheduling. Confirm the product shows on the post (screenshot of the product tag). If it can't be added or doesn't show, DON'T post: save it as a draft and notify Kai.
 - **Accounts:** never buy anything, never request samples, never message sellers.
 
@@ -80,4 +81,4 @@ Kai's other posting tasks share his weekly Claude limit and come first. Keep eac
 
 
 ## Change Kai, Dec 15, 2026
-One shop video a day at 6:00 PM (was two, at 12:00 AM and 6:00 AM). Where an older step above still mentions video B, the 12 AM / 6 AM slots or "two videos", ignore it: make only the deal video (A) for 6:00 PM today, and never post it without the product link.
+One shop video a day at 6:00 PM (was two, at 12:00 AM and 6:00 AM). Where an older step above still mentions video B, the 12 AM / 6 AM slots or "two videos", ignore it: make only the deal video (A) for 6:00 PM today, only for a product already in the showcase, and never post it without the product link.
