@@ -1,3 +1,3 @@
-check 2026-12-13T12:05 post status
-post:6b1ee3cb5f81751efe228d1d
-post:6b1ee3cb5f81751efe228d1e
+Check 2026-12-15T14:20 post status (12 AM TikTok)
+post:6b2060ddf889dc38eb84b132
+post:6b2060db8e94aac05a3e0bfa
