@@ -20,10 +20,10 @@ on:
     - cron: "52 14 * * *"   # noon Short, 8:52 AM MDT
     - cron: "47 19 * * *"   # evening Short, 12:47 PM MST
     - cron: "47 18 * * *"   # evening Short, 12:47 PM MDT
-    - cron: "47 11 * * *"   # morning carousel, 4:47 AM MST
-    - cron: "47 10 * * *"   # morning carousel, 4:47 AM MDT
-    - cron: "47 22 * * *"   # evening carousel, 3:47 PM MST
-    - cron: "47 21 * * *"   # evening carousel, 3:47 PM MDT
+    - cron: "32 9 * * *"   # morning carousel, 2:32 AM MST
+    - cron: "32 8 * * *"   # morning carousel, 2:32 AM MDT
+    - cron: "17 21 * * *"   # evening carousel, 2:17 PM MST
+    - cron: "17 20 * * *"   # evening carousel, 2:17 PM MDT
   workflow_dispatch:
     inputs:
       job:
@@ -68,10 +68,10 @@ jobs:
               "52 14 * * *") JOB=short-noon;    OFF=-0600 ;;
               "47 19 * * *") JOB=short-evening; OFF=-0700 ;;
               "47 18 * * *") JOB=short-evening; OFF=-0600 ;;
-              "47 11 * * *") JOB=carousel-am;   OFF=-0700 ;;
-              "47 10 * * *") JOB=carousel-am;   OFF=-0600 ;;
-              "47 22 * * *") JOB=carousel-pm;   OFF=-0700 ;;
-              "47 21 * * *") JOB=carousel-pm;   OFF=-0600 ;;
+              "32 9 * * *") JOB=carousel-am;   OFF=-0700 ;;
+              "32 8 * * *") JOB=carousel-am;   OFF=-0600 ;;
+              "17 21 * * *") JOB=carousel-pm;   OFF=-0700 ;;
+              "17 20 * * *") JOB=carousel-pm;   OFF=-0600 ;;
               *) echo "unknown schedule $SCHED"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then

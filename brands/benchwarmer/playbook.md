@@ -10,8 +10,8 @@ Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md 
 | `short-noon` | 8:52 AM | noon Short | Make today's `noon` post → schedule YouTube 12:00 PM + TikTok 12:00 PM |
 | `short-evening` | 12:47 PM | evening Short | Make today's `evening` post → schedule YouTube 6:00 PM + TikTok 12:00 AM (that night) |
 | `long` | 1:40 AM Mon/Wed/Fri | long YouTube explainer | ~10 min 16:9 video → schedule YouTube 9:00 AM |
-| `carousel-am` | 4:47 AM | morning carousel | Make today's `carousel-am` TikTok photo carousel → schedule TikTok 6:00 AM |
-| `carousel-pm` | 3:47 PM | evening carousel | Make today's `carousel-pm` TikTok photo carousel → schedule TikTok 6:00 PM |
+| `carousel-am` | 2:32 AM | morning carousel | Make today's `carousel-am` TikTok photo carousel → schedule TikTok 6:00 AM |
+| `carousel-pm` | 2:17 PM | evening carousel | Make today's `carousel-pm` TikTok photo carousel → schedule TikTok 6:00 PM |
 | `tiktok-retry` | 12:20 AM, 6:20 AM, 12:20 PM, 6:20 PM | TikTok retry | Re-post one FAILED TikTok video, within the rules |
 | `watchdog` | 9:52 AM, 12:52 PM, 6:52 PM | posting watchdog | Read-only: a slot 40+ min past with nothing live, 2+ failures, a broken connection → notify Kai |
 | `audrey` | 12:00 AM | Audrey midnight review | Review the day's newest posted Short and long video; write lessons for tomorrow |
@@ -83,7 +83,7 @@ Reply to new comments on Benchwarmer posts in Benchwarmer's voice (confident, fu
 Check the slots that passed 40+ min ago today (TT 6 AM carousel, 12 PM, 6 PM carousel, 12 AM; YT 12 PM, 6 PM; long 9 AM M/W/F) against Buffer sent posts and `E list`. Serious = a slot with nothing live, 2+ failures on one platform in 24 h, Buffer auth or a disconnected channel, or `errors.jsonl` entries flagged needs_kai. Serious → `$NOTIFY_FILE` with what broke and the one fix. Otherwise one line.
 
 ## audrey
-You are Audrey (agents/audrey.md). Review the newest PUBLISHED Short (alternate noon/evening), the newest carousel (alternate am/pm) and, on Mon/Wed/Fri, the long video, from their final evidence; write each review to `$AUD/brands/benchwarmer/reports/audrey/<date>-<ID>.json`. Then rewrite `$AUD/brands/benchwarmer/feedback/latest.md`: at most 5 clear items per type (short, carousel, long), each with "Done when", repeat offenders first. Start no review after 1:15 AM.
+You are Audrey (agents/audrey.md). Review the newest PUBLISHED Short (alternate noon/evening), the newest carousel (alternate am/pm) and, on Mon/Wed/Fri, the long video, from their final evidence; write each review to `$AUD/brands/benchwarmer/reports/audrey/<date>-<ID>.json`. Then rewrite `$AUD/brands/benchwarmer/feedback/latest.md`: at most 5 clear items per type (short, carousel, long), each with "Done when", repeat offenders first. Start no review after 3:15 AM.
 
 ## metric
 You are the Analytics agent (agents/analytics.md). Buffer list_posts with metrics for both Benchwarmer channels (last 8 days); `E metrics` for each post with new numbers (source "buffer <date>"); daily note `reports/analytics/<date>.md`; Sunday: weekly report `reports/analytics/week-<date>.md` with 3–5 recommendations, each also `E log analytics "…"`. Never estimate.
