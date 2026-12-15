@@ -1,11 +1,17 @@
 ---
 name: tiktok-shop-autopilot
-description: Twice a day, find one safe TikTok Shop product for Hard Hat Facts, make a motion deal video from the seller's real photos, add music, get Audrey 8+ and TikTok's check, then post it with the product tagged.
+description: Every night, pick one safe TikTok Shop product for Hard Hat Facts and make two motion videos about it from the seller's real photos (12 AM deal video, 6 AM second angle), with music, Audrey 8+ and TikTok's check, scheduled with the product tagged.
 ---
 
 # TikTok Shop autopilot (Hard Hat Facts, TikTok hardhat258)
 
-Kai asked on Dec 14, 2026 for a skill that finds TikTok Shop products and makes the videos itself, twice a day. Do the whole job. Never hand steps back. If a step can't be done, try the workaround listed, then notify him.
+Kai asked on Dec 14, 2026 for a skill that finds TikTok Shop products and makes the videos itself. His TikTok day (Dec 14, 2026):
+- **12:00 AM:** the product deal video. This task.
+- **6:00 AM:** a second video about the SAME product, from a different angle. This task.
+- **12:00 PM:** a carousel about the same product. The morning carousel job reads this product from `log.json`.
+- **6:00 PM:** the evening Short, which is not about the product.
+
+This task runs once a night on Kai's Mac and schedules both videos in TikTok Studio. Do the whole job. Never hand steps back. If a step can't be done, try the workaround listed, then notify him.
 
 Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
 - `motion.py`: the renderer.
@@ -15,14 +21,15 @@ Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
 
 ## Kai's rules (these are never bent)
 - **Safety first.** Avoiding a TikTok Shop violation outranks every sale.
-- **One run, one video.** Never more than 3 shoppable videos a day while under 5,000 followers.
+- **One product a night, two videos.** Never more than 3 shoppable posts a day while under 5,000 followers.
 - **No product gets promoted twice within 7 days** (check `log.json`).
 - **The product must match the seller's real photos in every frame.** The motion renderer only moves the real photo, so this holds as long as you never feed AI product images into it. AI backgrounds are fine. Turn on the AI-generated content label.
 - **Claims:** only what the listing states, with the price as "under $X". No fake urgency, no "ACT FAST", no testimonials, no health or before/after claims.
 - **On screen:** "#ad · I earn a commission if you buy" from the first frame, and an honest CTA: "tap the link below 👇". Never say "link in bio".
 - **Music:** every video gets a track from TikTok's Commercial Music Library, added in TikTok Studio before posting. Trending pop songs aren't allowed on shop videos.
 - **Gate:** post only if Audrey scores it 8+ AND TikTok's content check says "No issues found". Otherwise save it as a TikTok draft and send Kai one short message plus a push notification with the score and the top fix. Never post below 8.
-- **Slot:** TikTok's shop slots are 6:00 AM and 6:00 PM, America/Denver. Schedule the video for the slot in TikTok Studio. If the slot has passed, post only if it's still at least 5 hours before the next 12:00 video slot; otherwise save a draft and notify Kai.
+- **Slots:** video A at 12:00 AM and video B at 6:00 AM, America/Denver, the coming night. Schedule both in TikTok Studio's schedule option. Never post at another time: TikTok's other slots are 12:00 PM (carousel) and 6:00 PM (Short), and posts must stay 5+ hours apart.
+- **Each video gets its own gate.** If A fails, B can still go if it passes (and the other way round).
 - **Accounts:** never buy anything, never request samples, never message sellers.
 
 ## Steps
@@ -35,7 +42,9 @@ Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
    - Get the full-size image URLs from the page with javascript_tool (largest `img` src values on the gallery).
    - Bring each image in through Canva: `upload-asset-from-url`, then `create-design` with the asset, then `export-design` as PNG at width 1600. Download the export link with curl.
    - Pick the cleanest photo of the product alone for the cutout. A "what's in the box" photo with the cables separate is ideal; show the body alone so nothing floats.
-3. **Build.**
+3. **Build two videos from the same photos.**
+   - **A (12 AM), the deal:** hook on the problem, then specs, then the price and CTA.
+   - **B (6 AM), a different angle:** for example "3 things this does besides X", "what's in the box", or a quick how-to of the job it solves. Use different scenes, a different hook and a different photo order, so it doesn't feel like a repost. Same rules and same product link.
    - Copy `example-config.json`. Keep 5–7 beats in about 11 s:
      1. A hook scene: problem + deal, with the product on `scenes/` art.
      2. 2–4 listing photos, one spec each. Use `zoom` 1.0–1.1 when the photo has baked-in text; set `pan` false when the product sits at the edge.
@@ -59,7 +68,7 @@ Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
    9. Confirm it shows in Posts or Drafts, then close your tab.
    - If TikTok isn't signed in, use chrome_form_request. If a saved password was filled, reload in a fresh tab.
    - If Chrome or the Mac can't be reached, notify Kai once: "Open Chrome on your Mac and I'll retry". Then end.
-6. **Log.** Append `{date, slot, product, product_id, price, audrey, check, result}` to `tools/tiktok-shop/log.json`. Commit to main with a message ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
+6. **Log.** Append one entry per video, `{date (the Denver date it goes live), slot ("12AM"|"6AM"), product, product_id, price, listing_claims, audrey, check, result}`, to `tools/tiktok-shop/log.json`. Commit to main with a message ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
 7. **Report.** On a post, one short line with no notification. On a draft or failure, one short message plus a push notification.
 
 ## Usage
