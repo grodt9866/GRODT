@@ -51,10 +51,13 @@ After the slides and caption are first made, before HOST THE SLIDES: score the c
 - The TikTok day (Kai, Dec 10, 2026, TikTok only; Instagram, Facebook and YouTube keep their own times): 12:00 AM video (the evening Short, through Buffer), 6:00 AM carousel (this task, through Zernio), 12:00 PM video (the noon Short, through Buffer), 6:00 PM carousel (this task, through Zernio), each 6 hours apart. Carousels go through Zernio, not Buffer: every task treats 6:00 AM and 6:00 PM as taken on TikTok.
 - At most two TikTok carousels a day. This task posts only its own carousel to TikTok (through Zernio) and never moves or deletes anything else there.
 
-## LINK IN BIO (Kai, Dec 6, 2026: all slideshows and videos recommend it)
-The bio link is our Amazon tool list, https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh (Amazon Associates store ID hardhat0a-20). Every run:
-- LAST SLIDE (the follow slide): under the follow headline and line, a clear yellow (#F5B700) button-style bar "🛒 TOOLS WE RECOMMEND: LINK IN BIO", with "Amazon affiliate links" small but readable under it. The follow headline stays the biggest thing. Check it on the contact sheet; a carousel without it isn't finished.
-- INSTAGRAM captions : "🛒 Tools we recommend: link in bio" and "As an Amazon Associate I earn from qualifying purchases." just before the hashtags. No web address on TikTok.
+## LINK IN BIO (Kai, Dec 6, 2026; CHANGED Dec 14, 2026: the Instagram bio no longer has the link, so never advertise it on Instagram)
+The bio link is our Amazon tool list, https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh (Amazon Associates store ID hardhat0a-20). It is NOT in the Instagram bio anymore. Every run:
+- SLIDES: no "link in bio" bar or mention on any slide (the same slides go to Instagram). The follow slide ends on the follow headline and line.
+- INSTAGRAM captions: no "link in bio" line and no Amazon disclosure line (nothing to disclose without the link).
+- FACEBOOK caption: "🛒 Tools we recommend: https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh". On tip posts, if a tool or product is used in the tips, also "🛒 Gear for this: https://www.amazon.com/s?k=<words, URL-encoded with +>&tag=hardhat0a-20" (a search link; never guess product IDs). Then "As an Amazon Associate I earn from qualifying purchases."
+- TIKTOK caption (non-shop posts): "Link in bio for the tools we use" is still fine.
+- Note the linked product (or "no product link") in CONFIRM.
 - FACEBOOK caption: "🛒 Tools we recommend: https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh". On tip posts, if a tool or product is used in the tips, also "🛒 Gear for this: https://www.amazon.com/s?k=<words, URL-encoded with +>&tag=hardhat0a-20" (a search link; never guess product IDs). Then the same disclosure line.
 - Note the linked product (or "no product link") in CONFIRM.
 
@@ -100,7 +103,7 @@ Any FACTUAL claim in any post must be accurate and sourced; jokes must not state
 - TIP posts: slide 2 explains the problem in plain words. Each tip slide: big headline (under ~10 words) with the key word in #F5B700, plus one or two full sentences on HOW and WHY. Explain any trade word the first time. One ✗/✓ mistake slide where it fits. End the tips with a one-line recap slide before the question slide.
 - HUMOR posts: one joke per slide, short and punchy, each understandable to a non-tradesperson.
 - Second-to-last slide: ONE fresh, post-specific question that invites comments (never generic, never "Which trade should we roast next?", not the same style two posts in a row). For humor, a punchy final joke slide may replace it.
-- LAST slide, always: kicker "DON'T MISS THE NEXT ONE", headline "FOLLOW @HARDHAT9956", line "New construction tips and jobsite humor every day.", then the link-in-bio bar. Source line (tip/fact posts) and photo credits small at the bottom.
+- LAST slide, always: kicker "DON'T MISS THE NEXT ONE", headline "FOLLOW @HARDHAT9956", line "New construction tips and jobsite humor every day.". Source line (tip/fact posts) and photo credits small at the bottom.
 - Every word accurate; never change a fact to make it punchier.
 
 ## DESIGN

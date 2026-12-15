@@ -40,7 +40,7 @@ After STEP 1 and before writing, save /tmp/plan.json `{"slot": "<noon|evening>",
   3. Up to three tips, each with a top tag "TIP 1/3" etc.: what to do, how, and why it works, demonstrated on screen (parts move into place, cutaways, arrows, labels, ✗ vs ✓; show the wrong way visibly failing where it fits). Two well-explained tips beat three rushed ones.
   4. A common mistake shown as ✗ then ✓ (may be folded into a tip).
   5. "Now you know how to <skill>."
-  6. The link-in-bio line and card.
+  6. (No link-in-bio line or card: Kai, Dec 14, 2026.)
   7. A share line aimed at a specific person.
 - KAI'S FIXED RULES (every format): LESS MATH, MORE TIPS, TRICKS AND EXPLANATIONS: no worked calculations, formula cards or counting sequences; at most ONE simple number, only when it makes a tip clearer. Show HOW pros do it and WHY it works, in plain English. At most three tips. NO SOURCES IN THE VIDEO: never name, quote or credit a source in narration or on screen (sources go only in captions and descriptions).
 - PACING (the user found the tape-measure video too quick): Edward at normal speed (speed 1, or down to 0.95 per VOICE QUALITY). Each point gets 3–5 short lines with the demo playing. A held beat of about 0.5–1 s after each key point. Every chip, label or card stays at least 2 s; bring in one new thing at a time. About 2.3–2.6 spoken words per second overall. If it runs long or feels rushed, CUT content; never speed up.
@@ -67,10 +67,11 @@ Human-not-AI includes the voice, and the voice is no longer a reason to stop. It
 5. Find the robotic spots (wrong stress, flat or rising endings, odd gaps, clipped words) and re-voice only those lines.
 Score the voice as part of human-not-AI, as a harsh listener. CREDIT GUARD: re-voicing costs Speko credit (a full video's voice is roughly $0.03–0.07). Never let re-voicing take the balance under $0.50, and never more than 3 full re-voices per video; partial re-voices of single lines are fine within that.
 
-## LINK IN BIO (the user, Dec 6, 2026: ALL videos must recommend it, TikTok included)
-It is our Amazon tool list, https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh (store ID hardhat0a-20). EVERY run:
-- IN THE VIDEO: right after "Now you know how to <skill>.", Edward says ONE short natural line under 12 words (e.g. "The tools we recommend are linked in our bio.") over a clean card shown at least 2 seconds: "TOOLS WE RECOMMEND" / "LINK IN BIO", with "Amazon affiliate links" small but readable. Never in the hook or tips; the share line still comes last. A video without both isn't finished.
-- INSTAGRAM and TIKTOK captions: "🛒 Tools we recommend: link in bio" and "As an Amazon Associate I earn from qualifying purchases." just before the hashtags. No web address on TikTok.
+## LINK IN BIO (the user, Dec 6, 2026; CHANGED Dec 14, 2026: the Instagram bio no longer has the link, so never advertise it on Instagram)
+It is our Amazon tool list, https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh (store ID hardhat0a-20). It is NOT in the Instagram bio anymore. EVERY run:
+- IN THE VIDEO: no link-in-bio line and no link-in-bio card (the same video goes to Instagram). After "Now you know how to <skill>." comes the share line.
+- INSTAGRAM caption: no "link in bio" line and no Amazon disclosure line.
+- TIKTOK caption: "🛒 Tools we recommend: link in bio" and "As an Amazon Associate I earn from qualifying purchases." just before the hashtags. No web address on TikTok.
 - FACEBOOK caption and YOUTUBE description: "🛒 Tools we recommend: https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh". If a tool or product is actually used in the tips, also "🛒 Gear for this: https://www.amazon.com/s?k=<words, URL-encoded with +>&tag=hardhat0a-20" (a search link; never guess product IDs). Then "As an Amazon Associate I earn from qualifying purchases."
 
 ## ART STYLE: MATCH THE LONG VIDEOS
