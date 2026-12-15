@@ -64,11 +64,11 @@ jobs:
           SCHED: ${{ github.event.schedule }}
           INPUT_JOB: ${{ inputs.job }}
           INPUT_DRY: ${{ inputs.dry_run }}
-          # Dec 15, 2026 (Kai: "if we can run it on GitHub, we should"): the long video runs here now and its claude.ai task is off; the claude.ai Short backups are off too.
+          # Dec 15, 2026: "long" stays OFF here until the claude.ai long-video task is turned off (both would upload).
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
           # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
           # or both would make and upload one. Switch it on by adding "long" to HHF_ACTIONS_JOBS or to this list.
-          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,tiktok-retry,long"
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,tiktok-retry"
         run: |
           set -eu
           if [ "$EVENT" = "workflow_dispatch" ]; then
