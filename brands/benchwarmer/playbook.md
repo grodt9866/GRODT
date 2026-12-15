@@ -30,7 +30,7 @@ Every Benchwarmer video (Shorts and long) is voiced by Edward, exactly as Hard H
 Every video ends with Edward saying "Follow for more." over the end card (`assets/endcard-1080x1920.png`: FOLLOW FOR MORE), shown at least 1.5 s. Any comment/debate line comes right before it. Carousels: the last slide says FOLLOW FOR MORE. Long videos: the same line over a 16:9 version of the card.
 
 ## Formats (Kai, Dec 13, 2026: "Let's focus on more football")
-Noon Short = PLAY DESIGN (animated X's and O's: the play, the read, what it beats). Evening Short = HISTORY, a famous play/game BREAKDOWN, or ERA VS ERA (two Hall of Famers at one position from different eras, about once a week). Carousels rotate RULES / player-or-team TIER LIST / TIMELINE / ERA VS ERA (each at least once a week; tier lists are labelled as our take, stats sourced and dated, names only, no photos). Details: `$AUD/brands/benchwarmer/knowledge/formats.md`. No fan-type or lifestyle fluff.
+Noon Short = PLAYERS (a player's story through real moments and sourced numbers, ideally tied to this week). Evening Short = HISTORY OF FOOTBALL (a famous play/game re-staged, how a rule or position changed, a tradition's origin, or ERA VS ERA about once a week). Kai, Dec 15, 2026: "make the videos about players or the history of football"; play design only inside those stories. Carousels = STAT TIER LIST / BEST GAMES / FANTASY POINTS. Details: `$AUD/brands/benchwarmer/knowledge/formats.md`. No fan-type or lifestyle fluff.
 
 ## Rules every job follows
 1. `E export` first. `control.paused` true → post nothing, say why. A post dated before `control.launch_date` is never made or posted.
