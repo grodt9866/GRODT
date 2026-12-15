@@ -62,13 +62,6 @@ Same crew and order as Hard Hat's playbooks, Benchwarmer versions of each agent 
 7. `E approve ID --by audrey-gate`; per platform: `E gate`, `E golive ID PLATFORM` → Buffer `create_post` mode `customScheduled`, dueAt = that time with the Denver offset; YouTube metadata `{"youtube":{"type":"short","title":…,"categoryId":"17","privacy":"public","madeForKids":false,"isAiGenerated":true}}`, TikTok `{"tiktok":{"title":…,"isAiGenerated":true}}`; then `E schedule ID PLATFORM slot --ref <buffer id>`.
 8. Summary line: topic, rounds, final scores, Buffer ids.
 
-## ONE-OFF (Kai, Dec 14, 2026, 7:45 PM): finish BW-2026-12-14-long and post it Tue Dec 15, 9:00 AM MT
-Kai chose: fix it and post tomorrow 9 AM. v5 (raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-14-long/v5.mp4) already has Atlas final APPROVED and all round-4 visual fixes; Audrey r5 = NEEDS REVISION only for:
-1. Captions: about 20 chunks break before the noun (e.g. "THAT'S A REAL | COLLEGE FOOTBALL SCORE" at 3.5 s, "LIKE THE REST | OF US" at 237.5 s; others near 25, 130, 241, 373 s). Rule: a caption chunk never ends on an article, adjective, preposition or possessive; break only at phrase ends; check every chunk.
-2. ~444 s: the "TEXAS: THE 25" label overlaps "NFHS: THE 10" and runs into the headline. Separate them.
-3. 485-487.6 s: 2.2 s of silence on the end card. End the video after "Follow for more." plus about 1 s.
-Change nothing else (script and narration are approved). Re-render, Atlas final + Audrey again, and if APPROVED schedule YouTube for 2026-12-15T09:00:00-07:00 with the stored title, description and metadata. The 8:15 AM render cutoff applies to that 9 AM slot. When done, delete this section.
-
 ## long (Mon/Wed/Fri)
 Same department steps. Series branding like Hard Hat's "Trade tips": every long video is **"FILM ROOM: <topic>"** with a matching FILM ROOM thumbnail (1280x720, Anton, brand colors, one bold diagram, ≤4 words; made from a Bang page and checked as a still). Commit it as `brands/benchwarmer/thumbs/<date>.jpg` + `<date>.json` {"title","status":"pending"} in GRODT; the Mac thumbnail task uploads it in YouTube Studio before 9 AM.
 Post `BW-<today>-long` (a brief). Research every chapter (scout.md), write the full ~1,200–1,500-word script with sources (`E revise`), make it 1920x1080 in the same Bang 2D style (chapters ≈ 2 min each), Audrey loop (type long), no new render after 8:15 AM, schedule YouTube 9:00 AM (metadata `{"youtube":{"type":"regularVideo","title":…,"categoryId":"17","privacy":"public","madeForKids":false,"isAiGenerated":true}}`, chapters in the description). Buffer can't set custom thumbnails; the Mac task does (status in thumbs/<date>.json).
