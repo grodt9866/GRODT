@@ -29,12 +29,15 @@ on:
     - cron: "17 20 * * *"   # evening carousel, 2:17 PM MDT
     - cron: "40 7 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MST
     - cron: "40 6 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MDT
+    # TikTok safety net, moved from claude.ai Dec 15, 2026 (Kai: run on GitHub to save usage). ~12:20 AM and 6:20 AM Denver.
+    - cron: "20 7,13 * * *"   # tiktok-retry MST
+    - cron: "20 6,12 * * *"   # tiktok-retry MDT
   workflow_dispatch:
     inputs:
       job:
         description: Which job
         type: choice
-        options: [short-noon, short-evening, carousel-am, carousel-pm, long]
+        options: [short-noon, short-evening, carousel-am, carousel-pm, long, tiktok-retry]
         default: short-noon
       dry_run:
         description: Dry run (make it, post nothing)
@@ -64,7 +67,7 @@ jobs:
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
           # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
           # or both would make and upload one. Switch it on by adding "long" to HHF_ACTIONS_JOBS or to this list.
-          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am"
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,tiktok-retry"
         run: |
           set -eu
           if [ "$EVENT" = "workflow_dispatch" ]; then
@@ -81,6 +84,8 @@ jobs:
               "17 20 * * *") JOB=carousel-pm;   OFF=-0600 ;;
               "40 7 * * 1,3,5") JOB=long;       OFF=-0700 ;;
               "40 6 * * 1,3,5") JOB=long;       OFF=-0600 ;;
+              "20 7,13 * * *") JOB=tiktok-retry; OFF=-0700 ;;
+              "20 6,12 * * *") JOB=tiktok-retry; OFF=-0600 ;;
               *) echo "unknown schedule $SCHED"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then
@@ -100,6 +105,7 @@ jobs:
             carousel-am)   BOOK=playbooks/carousel.md; SLOT="the MORNING carousel (treat it as morning whatever the clock says)" ;;
             carousel-pm)   BOOK=playbooks/carousel.md; SLOT="the EVENING carousel (treat it as evening whatever the clock says)" ;;
             long)          BOOK=playbooks/long.md;     SLOT="the Mon/Wed/Fri long YouTube video" ;;
+            tiktok-retry)  BOOK=playbooks/tiktok-retry.md; SLOT="the TikTok safety net (light job: keep it to a few calls)" ;;
           esac
           {
             echo "GRODT=$GITHUB_WORKSPACE"
@@ -112,6 +118,7 @@ jobs:
             echo "CLAUDE_SESSION=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } >> "$GITHUB_ENV"
           {
+            if [ "$JOB" = "tiktok-retry" ]; then echo "model=claude-sonnet-5-5"; else echo "model=claude-opus-5-5"; fi
             echo "go=true"
             echo "job=$JOB"
             echo "prompt<<HHF_EOF"
@@ -189,7 +196,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: ${{ steps.pick.outputs.prompt }}
           claude_args: >-
-            --model claude-opus-5-5
+            --model ${{ steps.pick.outputs.model }}
             --mcp-config ${{ runner.temp }}/mcp.json
             --permission-mode bypassPermissions
             --max-turns 600
