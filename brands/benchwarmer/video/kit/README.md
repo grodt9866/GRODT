@@ -13,8 +13,8 @@ What the kit gives you (`bwkit.js`, `base.html`):
   case-file cards (history), TOUCHDOWN-style stamps, yard counter, rule cards (✗/✓), vote cards for the debate ending.
 - World marks: chalk arrows and rings drawn on the field. FX: flash on hits, impact shake, VHS rewind, sepia for history, film grain, vignette.
 - `S.p` = the play clock. Tween it for real-time, slow-mo, freeze and rewind. Characters do the play; the camera tells the story.
-- `mix.py`: original music bed that changes per video (bpm, key, seed → 3 drum/chord variants), stadium crowd ambience with
-  level automation (roar on the big moment), real football SFX (hit, whistle, roar, rewind, stamp, tick), music drops, ducking.
+- `mix.py`: original music bed that changes per video (bpm, key, seed → 3 drum/chord variants), NO crowd ambience and NO crowd roar (Kai, Dec 15, 2026: "remove the fuzzy audio": the noise-based crowd bed hissed),
+  clean football SFX (hit, whistle, rewind, stamp, tick, pop, whoosh), music drops, ducking.
 
 Rules (Hard Hat lessons, EDITING.md, Audrey's feedback):
 1. Peak first: frame 0–1.5 s shows the payoff moving (the catch, the hit, the result) with the headline stating it.
@@ -25,7 +25,7 @@ Rules (Hard Hat lessons, EDITING.md, Audrey's feedback):
    Check the last 3 posts in `E list` before choosing.
 5. Captions hand-chunked per line (`BW.captions(TIMING,el,{line:[2,3,2]})`), 2–4 words, never ending on a/the/to.
 6. End: debate (two vote cards) → "Follow for more." over the end card.
-7. Copyright: no player photos, logos, broadcast footage or screenshots from Instagram or the web. Names + numbers + team colors on our own drawings only.
+7. Copyright: no real NFL game clips (Kai asked Dec 15; the NFL owns all game footage and Content ID claims or strikes it), no player photos, logos, broadcast footage or screenshots from Instagram or the web. Names + numbers + team colors on our own drawings only.
 
 Make one:
 1. Voice per ../README.md (Edward). `script.json` may carry `"lines": [...]` = one Speko clip per entry (several short sentences can share a clip).

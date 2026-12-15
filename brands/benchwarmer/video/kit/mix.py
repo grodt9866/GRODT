@@ -16,9 +16,10 @@ def put(buf,sig,at,g=1.0):
 def kick():
     tt=np.arange(int(.32*SR))/SR; f=45+85*np.exp(-tt*30); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*9)
 def snare():
-    tt=np.arange(int(.22*SR))/SR; x=rng.standard_normal(len(tt)); x=np.diff(np.r_[0,x]); return (x*.6+np.sin(2*np.pi*190*tt)*.5)*np.exp(-tt*22)*.55
+    tt=np.arange(int(.22*SR))/SR; x=np.convolve(rng.standard_normal(len(tt)),np.ones(6)/6,'same'); return (x*.35+np.sin(2*np.pi*190*tt)*.6)*np.exp(-tt*26)*.55
 def hat(open_=False):
-    tt=np.arange(int((.16 if open_ else .05)*SR))/SR; x=np.diff(np.r_[0,np.diff(np.r_[0,rng.standard_normal(len(tt))])]); return x*np.exp(-tt*(25 if open_ else 90))*.22
+    # clean metallic tick (summed high partials) instead of white noise: Kai, Dec 15, 2026 "remove the fuzzy audio"
+    tt=np.arange(int((.12 if open_ else .04)*SR))/SR; x=sum(np.sin(2*np.pi*f*tt+k) for k,f in enumerate((5200,6800,8300,9700))); return x*np.exp(-tt*(30 if open_ else 110))*.05
 # drum pattern variant by seed: marching-band toms or trap hats
 variant=C.get('seed',7)%3
 k,s=kick(),snare(); b=0.0; i=0
@@ -77,12 +78,16 @@ def rewind(g=.35):
 def stamp(g=.9): return thud(g)+np.r_[snare()*1.2,np.zeros(int(.4*SR)-len(snare()))][:int(.4*SR)]
 F={'whoosh':whoosh,'thud':thud,'hit':hit,'pop':pop,'tick':tick,'whistle':whistle,'roar':roar,'rewind':rewind,'stamp':stamp}
 for c in C.get('sfx',[]):
-    typ,at=c[0],c[1]; g=c[2] if len(c)>2 else None
+    typ,at=c[0],c[1]
+    if typ=='roar' and not C.get('crowd_on'): continue
+    g=c[2] if len(c)>2 else None
     sig=F[typ]() if g is None else F[typ](g); put(sfx,sig,at)
 # voice + duck
 voice,vsr=sf.read(sys.argv[2]); voice=voice if voice.ndim==1 else voice.mean(1)
 v=np.interp(t,np.arange(len(voice))/vsr,voice,right=0)
 env=np.convolve(np.abs(v),np.ones(int(.08*SR))/int(.08*SR),'same'); duck=1-0.62*np.clip(env/0.04,0,1); duck=np.convolve(duck,np.ones(int(.12*SR))/int(.12*SR),'same')
+# Kai, Dec 15, 2026: "remove the fuzzy audio": the noise crowd bed and roar hissed under the voice. Off; set "crowd_on": true to bring it back.
+if not C.get('crowd_on'): amb*=0
 mix=bed*duck*.55+amb*duck**.5+sfx*.55+v
 mix/=max(1.0,np.max(np.abs(mix))/0.95)
 sf.write(sys.argv[3],np.stack([mix,mix],1),SR); print('ok',round(dur,2))

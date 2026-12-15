@@ -166,7 +166,7 @@ function drawMarks(ctx,p,t){for(const m of K.marks){const k=m.on(p,t);if(k<=0)co
   if(m.type=='arrow'){const pts=[];for(let i=0;i<=30;i++){const u=i/30;if(u>k)break;const x=m.a[0]+(m.b[0]-m.a[0])*u,y=m.a[1]+(m.b[1]-m.a[1])*u,z=(m.a[2]||0)+((m.b[2]||0)-(m.a[2]||0))*u+4*(m.h||0)*u*(1-u);const q=P(x,y,z);if(q)pts.push(q)}
     if(pts.length>1){ctx.strokeStyle=m.col||K.look.accent;ctx.lineWidth=m.w||14;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
       if(k>=1){const a=pts[pts.length-2],b=pts[pts.length-1];const an=Math.atan2(b[1]-a[1],b[0]-a[0]);ctx.translate(b[0],b[1]);ctx.rotate(an);ctx.fillStyle=m.col||K.look.accent;ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-26,-24);ctx.lineTo(-26,24);ctx.closePath();ctx.fill()}}}
-  if(m.type=='ring'){const q=P(m.x,m.y,m.z||0);if(q){ctx.strokeStyle=m.col||K.look.accent;ctx.lineWidth=10;ctx.beginPath();ctx.arc(q[0],q[1],(m.r||90)*(0.6+0.4*Math.min(1,k)),-.5*Math.PI,-.5*Math.PI+Math.min(1,k)*2*Math.PI);ctx.stroke()}}
+  if(m.type=='ring'){let mx=m.x,my=m.y;if(m.follow){const o=K.players.find(z=>z.id==m.follow);if(o){const r=o.f(p);mx=r[0];my=r[1]}}const q=P(mx,my,m.z||0);if(q){ctx.strokeStyle=m.col||K.look.accent;ctx.lineWidth=10;ctx.beginPath();ctx.arc(q[0],q[1],(m.r||90)*(0.6+0.4*Math.min(1,k)),-.5*Math.PI,-.5*Math.PI+Math.min(1,k)*2*Math.PI);ctx.stroke()}}
   ctx.restore()}}
 // ---------------------------------------------------------------- film grain + vignette (static layers drawn once)
 let grains=[],vig=null;
