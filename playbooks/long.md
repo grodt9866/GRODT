@@ -114,6 +114,8 @@ WORK EFFICIENTLY (same quality, less usage)
 - Settle the narration wording BEFORE voicing it. In revisions, re-voice only lines whose wording changed.
 - Wait for renders with foreground commands of up to 10 minutes each (background render writing to a log, then `sleep 540; tail -1 log`).
 
+START AT AN 8 (Kai, Dec 15, 2026: "Don't start the video at a three and keep revising. Start it at an eight and start revising."). Revisions are for polish, not for fixing mistakes Audrey has already named. Before writing, run `python3 engine/audrey.py recurring` in the audrey clone and read "Claude Feedback/latest.md": every fault she has flagged more than once is a checklist item the first version must already pass. Before the first full render, make stills at 0 s, every scene change and the end, check them against that list yourself, and fix every hit. Only then render v1. If v1 still scores under 7, say which checklist item was missed in the summary/notification so the list gets better.
+
 STEP 0 – ONE RUN PER DAY, CREDIT CHECK AND SETUP
 0. ONE RUN PER DAY (Dec 15, 2026, so the GitHub job and the backup task never both make a long video). Before anything else, with git in the GRODT clone: `git pull -q origin main` and look for `claims/<YYYY-MM-DD>-long` (today's date in Denver).
    - It exists and isn't yours: another run already has today's long video. Make and upload nothing, end with one line ("Long video: another run has today"), no notification.
