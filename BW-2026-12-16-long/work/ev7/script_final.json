@@ -1,0 +1,2800 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-16",
+ "slot": "long",
+ "pillar": "KNOWLEDGE",
+ "title": "Brock Purdy: From Last Pick to MVP Favorite. Elite or System?",
+ "hook": "The draft's last pick is the MVP favorite.",
+ "paras": [
+  {
+   "ch": 0,
+   "t": "The draft's last pick is the MVP favorite. Brock Purdy. Pick two hundred sixty-two, the very last name called in the twenty twenty-two NFL draft.",
+   "b": [
+    [
+     null,
+     {
+      "k": "hookboard"
+     }
+    ],
+    [
+     "brock",
+     {
+      "k": "count",
+      "kick": "2022 NFL DRAFT \u00b7 LAST PICK",
+      "n": 262,
+      "pre": "PICK ",
+      "sub": "OF 262",
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "very",
+     {
+      "k": "stamp",
+      "txt": "MR. IRRELEVANT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "Four years later, DraftKings has him at minus four fifty to win MVP.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "MVP ODDS \u00b7 DEC 14, 2026",
+      "n": 450,
+      "pre": "\u2212",
+      "sub": "BROCK PURDY \u00b7 ODDS-ON FAVORITE",
+      "src": "SPORTS ILLUSTRATED / DRAFTKINGS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "Among quarterbacks with at least fifteen hundred attempts, no one in NFL history has a higher career passer rating. And with four games left, he's chasing the single-season record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "CAREER PASSER RATING \u00b7 MIN. 1,500 ATT",
+      "items": [
+       [
+        "PURDY",
+        107.3,
+        1
+       ]
+      ],
+      "tag": "#1 ALL-TIME",
+      "src": "PRO-FOOTBALL-REFERENCE, DEC 15, 2026"
+     }
+    ],
+    [
+     "four",
+     {
+      "k": "bars",
+      "kick": "SINGLE-SEASON PASSER RATING",
+      "items": [
+       [
+        "RODGERS 2011",
+        122.5,
+        0
+       ],
+       [
+        "PURDY 2026",
+        120.3,
+        1
+       ]
+      ],
+      "tag": "4 GAMES LEFT",
+      "src": "SF STANDARD, DEC 13, 2026"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "So here's the question. How did the last pick in the draft become the MVP favorite?",
+   "b": [
+    [
+     null,
+     {
+      "k": "question",
+      "q": "PICK 262 \u2192 MVP FAVORITE?"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "And was he ever really elite? Or just the perfect fit for Kyle Shanahan's system? Stay to the end for our answer.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "ELITE",
+      "r": "SYSTEM",
+      "li": [],
+      "ri": []
+     }
+    ],
+    [
+     "stay",
+     {
+      "k": "stamp",
+      "txt": "ANSWER AT THE END"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "This is Brock Purdy. From birth to the NFL.",
+   "b": [
+    [
+     null,
+     {
+      "k": "title",
+      "name": "BROCK PURDY",
+      "sub": "FROM BIRTH TO THE NFL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Chapter one. Brock Richard Purdy was born on December twenty-seventh, nineteen ninety-nine, in Queen Creek, Arizona.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 1,
+      "name": "BORN",
+      "year": "1999"
+     }
+    ],
+    [
+     "brock",
+     {
+      "k": "map",
+      "pins": [
+       "queen"
+      ],
+      "label": "QUEEN CREEK, AZ",
+      "chip": "DEC 27, 1999",
+      "zoom": [
+       190,
+       400,
+       2.4
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "He grew up in Gilbert, about forty minutes from State Farm Stadium. And sports ran in the family. His dad, Shawn, was drafted by the Pittsburgh Pirates in nineteen eighty-seven.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "gilbert"
+      ],
+      "label": "GILBERT, AZ",
+      "chip": "40 MIN FROM STATE FARM STADIUM",
+      "zoom": [
+       188,
+       397,
+       2.8
+      ]
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "headline",
+      "kick": "FAMILY BUSINESS",
+      "h": "DAD: DRAFTED BY THE PIRATES",
+      "sub": "MLB DRAFT \u00b7 1987"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "But Brock's dream was football. He has said he would sit on the coffee table at home and just watch.",
+   "b": [
+    [
+     null,
+     {
+      "k": "quote",
+      "q": "I would sit on our coffee table at home and just watch\u2026",
+      "who": "BROCK PURDY \u00b7 49ERS.COM, 2023"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "He didn't play tackle football until he was twelve. And when the coaches asked what position he played, he had one answer. Quarterback.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "FIRST TACKLE FOOTBALL",
+      "n": 12,
+      "pre": "AGE ",
+      "src": "49ERS.COM"
+     }
+    ],
+    [
+     "quarterback.",
+     {
+      "k": "stamp",
+      "txt": "QUARTERBACK"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 2,
+      "name": "HIGH SCHOOL",
+      "year": "2015\u20132017"
+     }
+    ],
+    [
+     "as",
+     {
+      "k": "stats",
+      "kick": "SOPHOMORE YEAR \u00b7 PERRY HS",
+      "items": [
+       [
+        8,
+        "TD PASSES"
+       ],
+       [
+        11,
+        "INTERCEPTIONS"
+       ]
+      ],
+      "src": "SI HIGH SCHOOL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "JUNIOR YEAR \u00b7 2016",
+      "items": [
+       [
+        42,
+        "TD PASSES"
+       ],
+       [
+        333,
+        "PASS YDS / GAME",
+        "",
+        "",
+        "+"
+       ],
+       [
+        842,
+        "RUSH YDS"
+       ]
+      ],
+      "src": "SI HIGH SCHOOL \u00b7 MAXPREPS"
+     }
+    ],
+    [
+     "perry",
+     {
+      "k": "stamp",
+      "txt": "STATE TITLE GAME"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "SENIOR YEAR \u00b7 2017",
+      "items": [
+       [
+        4410,
+        "PASS YDS"
+       ],
+       [
+        57,
+        "TD PASSES"
+       ],
+       [
+        1106,
+        "RUSH YDS"
+       ]
+      ],
+      "src": "MAXPREPS"
+     }
+    ],
+    [
+     "an",
+     {
+      "k": "stamp",
+      "txt": "ARIZONA 6A RECORD"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "PERRY HS CAREER",
+      "items": [
+       [
+        8932,
+        "PASS YDS"
+       ],
+       [
+        107,
+        "TD PASSES"
+       ]
+      ],
+      "src": "MAXPREPS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2017 6A STATE FINAL",
+      "items": [
+       [
+        322,
+        "PASS YDS"
+       ],
+       [
+        5,
+        "TD PASSES"
+       ],
+       [
+        131,
+        "RUSH YDS"
+       ]
+      ],
+      "src": "MAXPREPS"
+     }
+    ],
+    [
+     "perry",
+     {
+      "k": "score",
+      "kick": "2017 6A STATE FINAL",
+      "a": [
+       "CHANDLER",
+       49
+      ],
+      "b": [
+       "PERRY",
+       42
+      ],
+      "note": "FINAL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "He was the Arizona Republic's state Player of the Year. So the big schools lined up, right? Not really. He was a three-star recruit with four scholarship offers going into his senior year.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2017",
+      "h": "STATE PLAYER OF THE YEAR",
+      "sub": "ARIZONA REPUBLIC"
+     }
+    ],
+    [
+     "not",
+     {
+      "k": "stars",
+      "n": 3,
+      "sub": "4 OFFERS ENTERING SENIOR YEAR",
+      "src": "247SPORTS VIA MAXPREPS \u00b7 SI"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "gilbert",
+       "ames"
+      ],
+      "label": "AMES, IOWA",
+      "line": [
+       "gilbert",
+       "ames"
+      ],
+      "chip": "IOWA STATE \u00b7 2018",
+      "zoom": [
+       360,
+       300,
+       1.5
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 3,
+      "name": "IOWA STATE",
+      "year": "2018\u20132021"
+     }
+    ],
+    [
+     "then",
+     {
+      "k": "depth",
+      "kick": "IOWA STATE QBs \u00b7 2018",
+      "rows": [
+       "KYLE KEMPT",
+       "ZEB NOLAND",
+       "BROCK PURDY"
+      ],
+      "src": "PRO FOOTBALL NETWORK"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "OCT 6, 2018",
+      "h": "FRESHMAN TAKES OVER",
+      "sub": "AT OKLAHOMA STATE"
+     }
+    ],
+    [
+     "went",
+     {
+      "k": "stats",
+      "kick": "FRESHMAN AT OKLAHOMA STATE",
+      "items": [
+       [
+        318,
+        "PASS YDS"
+       ],
+       [
+        4,
+        "PASS TD"
+       ],
+       [
+        84,
+        "RUSH YDS"
+       ]
+      ],
+      "src": "SPORTS-REFERENCE"
+     }
+    ],
+    [
+     "iowa",
+     {
+      "k": "score",
+      "kick": "OCT 6, 2018",
+      "a": [
+       "IOWA STATE",
+       48
+      ],
+      "b": [
+       "OKLAHOMA STATE",
+       42
+      ],
+      "note": "FINAL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "That season, Iowa State went eight and two in the games he played.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2018 \u00b7 GAMES PURDY PLAYED",
+      "n": 8,
+      "suf": "\u20132",
+      "src": "SPORTS-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "FIRST 9 STARTS",
+      "n": 7,
+      "suf": "\u20132",
+      "sub": "WINS \u2013 LOSSES",
+      "src": "PRO FOOTBALL NETWORK"
+     }
+    ],
+    [
+     "as",
+     {
+      "k": "count",
+      "kick": "2019 \u00b7 SOPHOMORE",
+      "n": 3982,
+      "sub": "PASS YDS \u00b7 #1 IN THE BIG 12",
+      "src": "SPORTS-REFERENCE \u00b7 PFN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "ames",
+       "glendale"
+      ],
+      "line": [
+       "ames",
+       "glendale"
+      ],
+      "label": "FIESTA BOWL",
+      "chip": "JAN 2, 2021",
+      "zoom": [
+       330,
+       320,
+       1.5
+      ]
+     }
+    ],
+    [
+     "iowa",
+     {
+      "k": "score",
+      "kick": "FIESTA BOWL \u00b7 JAN 2, 2021",
+      "a": [
+       "IOWA STATE",
+       34
+      ],
+      "b": [
+       "OREGON",
+       17
+      ],
+      "note": "OFFENSIVE PLAYER OF THE GAME: PURDY"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2021 \u00b7 SENIOR",
+      "n": 71.7,
+      "dec": 1,
+      "suf": "%",
+      "sub": "COMPLETION RATE",
+      "src": "SPORTS-REFERENCE"
+     }
+    ],
+    [
+     "left",
+     {
+      "k": "stats",
+      "kick": "IOWA STATE CAREER",
+      "items": [
+       [
+        12170,
+        "PASS YDS"
+       ],
+       [
+        81,
+        "PASS TD"
+       ],
+       [
+        30,
+        "WINS"
+       ]
+      ],
+      "src": "SPORTS-REFERENCE \u00b7 PFN"
+     }
+    ],
+    [
+     "the",
+     {
+      "k": "stamp",
+      "txt": "MOST WINS IN SCHOOL HISTORY"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Four years. Thirty wins. More than thirty school records. And NFL teams still weren't sold.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "SPRING 2022",
+      "h": "STILL NOT SOLD",
+      "sub": "NFL TEAMS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Chapter four. The twenty twenty-two combine. He ran the forty in four point eight four seconds. His vertical jump was twenty-seven inches.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 4,
+      "name": "THE DRAFT",
+      "year": "2022"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "stats",
+      "kick": "2022 COMBINE",
+      "items": [
+       [
+        4.84,
+        "40-YD DASH",
+        "2",
+        "",
+        "s"
+       ],
+       [
+        27,
+        "VERTICAL",
+        "0",
+        "",
+        "\""
+       ],
+       [
+        212,
+        "WEIGHT (LB)"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "On draft weekend, eight quarterbacks went before him. Kenny Pickett in round one. Then Desmond Ridder, Malik Willis, Matt Corral, Bailey Zappe and Sam Howell. Even Chris Oladokun and Skylar Thompson, in the seventh round.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Then, with the two hundred sixty-second pick, the very last selection of the draft, San Francisco took Brock Purdy.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 2
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "The last pick every year gets a nickname. Mister Irrelevant. He arrived behind Trey Lance and Nate Sudfeld. Nobody expected him to play.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "TRADITION SINCE 1976",
+      "h": "MR. IRRELEVANT",
+      "sub": "THE LAST PICK OF THE DRAFT"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "depth",
+      "kick": "49ERS QBs \u00b7 2022",
+      "rows": [
+       "TREY LANCE",
+       "NATE SUDFELD",
+       "BROCK PURDY"
+      ],
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "He was the first quarterback to be Mister Irrelevant since Chad Kelly, in twenty seventeen.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "APRIL 30, 2022 \u00b7 DRAFT HISTORY",
+      "h": "FIRST QB TO GO LAST SINCE 2017",
+      "sub": "CHAD KELLY \u00b7 DENVER",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Today, Pro-Football-Reference lists his nickname as Mister Relevant.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "TODAY",
+      "h": "MR. RELEVANT",
+      "sub": "HIS LISTED NICKNAME",
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Chapter five. December fourth, twenty twenty-two, against Miami. Jimmy Garoppolo goes down with a broken foot, and the last pick in the draft walks on the field. He throws two touchdowns. San Francisco wins, thirty-three to seventeen.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 5,
+      "name": "ROOKIE",
+      "year": "2022"
+     }
+    ],
+    [
+     "jimmy",
+     {
+      "k": "headline",
+      "kick": "DEC 4, 2022",
+      "h": "STARTER DOWN",
+      "sub": "GAROPPOLO OUT \u00b7 PURDY IN"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "stats",
+      "kick": "DEC 4, 2022 vs MIAMI",
+      "items": [
+       [
+        210,
+        "PASS YDS"
+       ],
+       [
+        2,
+        "PASS TD"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "san",
+     {
+      "k": "score",
+      "kick": "DEC 4, 2022",
+      "a": [
+       "SAN FRANCISCO",
+       33
+      ],
+      "b": [
+       "MIAMI",
+       17
+      ],
+      "note": "FINAL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "One week later, his first NFL start. The opponent? Tom Brady.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DEC 11, 2022",
+      "h": "FIRST START vs TOM BRADY",
+      "sub": "SAN FRANCISCO vs TAMPA BAY"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Twenty-two seconds before halftime, from the Tampa Bay thirty-two, Purdy throws deep down the left side for Brandon Aiyuk. Touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Final score, thirty-five to seven. Sixteen of twenty-one, two touchdown passes, and one more on the ground. Mister Irrelevant just beat Tom Brady by four touchdowns.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "DEC 11, 2022",
+      "a": [
+       "SAN FRANCISCO",
+       35
+      ],
+      "b": [
+       "TAMPA BAY",
+       7
+      ],
+      "note": "FINAL"
+     }
+    ],
+    [
+     "sixteen",
+     {
+      "k": "stats",
+      "kick": "FIRST NFL START",
+      "items": [
+       [
+        16,
+        "OF 21"
+       ],
+       [
+        2,
+        "PASS TD"
+       ],
+       [
+        1,
+        "RUSH TD"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "He went five and oh as a starter that year. Then he won two playoff games. Against Seattle, he threw for three hundred thirty-two yards and three touchdowns.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2022 REGULAR SEASON STARTS",
+      "n": 5,
+      "suf": "\u20130",
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "against",
+     {
+      "k": "stats",
+      "kick": "WILD CARD vs SEATTLE \u00b7 W 41\u201323",
+      "items": [
+       [
+        332,
+        "PASS YDS"
+       ],
+       [
+        3,
+        "PASS TD"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "He made the All-Rookie team, and finished third in Offensive Rookie of the Year voting.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2022 AWARDS",
+      "items": [
+       [
+        3,
+        "OROY VOTE",
+        "0",
+        "#",
+        ""
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "stamp",
+      "txt": "ALL-ROOKIE TEAM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "So let's check the scoreboard at halftime of his story. The case for elite: the last pick in the draft went five and oh as a starter, beat Tom Brady by four touchdowns, and won two playoff games as a rookie.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "ELITE",
+      "r": "SYSTEM",
+      "li": [
+       "5\u20130 AS A ROOKIE STARTER",
+       "BEAT BRADY BY 28",
+       "2 PLAYOFF WINS"
+      ],
+      "ri": []
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "The case for system: he threw to weapons like Christian McCaffrey and Brandon Aiyuk, in an offense built by Kyle Shanahan. Shanahan's answer to that? Quote. That's pretty ridiculous. You've just got to watch the tape.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "ELITE",
+      "r": "SYSTEM",
+      "li": [
+       "5\u20130 AS A ROOKIE STARTER",
+       "BEAT BRADY BY 28",
+       "2 PLAYOFF WINS"
+      ],
+      "ri": [
+       "McCAFFREY + AIYUK",
+       "SHANAHAN'S OFFENSE"
+      ]
+     }
+    ],
+    [
+     "quote.",
+     {
+      "k": "quote",
+      "q": "That's pretty ridiculous, you've just got to watch the tape.",
+      "who": "KYLE SHANAHAN \u00b7 NBC SPORTS BAY AREA, 2023"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "And then it all fell apart. The NFC Championship in Philadelphia. First quarter. Haason Reddick hits him and knocks the ball loose. The diagnosis: a torn U C L in his right elbow, his throwing arm. San Francisco lost, thirty-one to seven.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "JAN 29, 2023 \u00b7 PHILADELPHIA",
+      "h": "AND THEN IT FELL APART",
+      "sub": "NFC CHAMPIONSHIP"
+     }
+    ],
+    [
+     "the",
+     {
+      "k": "map",
+      "pins": [
+       "santaclara",
+       "phila"
+      ],
+      "line": [
+       "santaclara",
+       "phila"
+      ],
+      "label": "PHILADELPHIA",
+      "chip": "NFC TITLE GAME",
+      "zoom": [
+       600,
+       240,
+       1.4
+      ]
+     }
+    ],
+    [
+     "the",
+     {
+      "k": "injury",
+      "h": "TORN UCL",
+      "sub": "RIGHT (THROWING) ELBOW"
+     }
+    ],
+    [
+     "san",
+     {
+      "k": "score",
+      "kick": "NFC CHAMPIONSHIP \u00b7 JAN 29, 2023",
+      "a": [
+       "PHILADELPHIA",
+       31
+      ],
+      "b": [
+       "SAN FRANCISCO",
+       7
+      ],
+      "note": "FINAL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Chapter six. Twenty twenty-three. After elbow surgery, he starts sixteen games. And he doesn't just play. He leads the entire NFL in passer rating, at one thirteen point oh, and in yards per attempt, at nine point six.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 6,
+      "name": "THE COMEBACK",
+      "year": "2023"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "stats",
+      "kick": "2023 \u00b7 #1 IN THE NFL",
+      "items": [
+       [
+        113.0,
+        "PASSER RATING",
+        "1"
+       ],
+       [
+        9.6,
+        "YDS / ATTEMPT",
+        "1"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Four thousand two hundred eighty yards. Thirty-one touchdowns. A Pro Bowl, and fourth in MVP voting.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2023 SEASON",
+      "items": [
+       [
+        4280,
+        "PASS YDS"
+       ],
+       [
+        31,
+        "PASS TD"
+       ],
+       [
+        4,
+        "MVP VOTE",
+        "0",
+        "#",
+        ""
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "a",
+     {
+      "k": "stamp",
+      "txt": "PRO BOWL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "He also led the league in touchdown rate. Seven percent of his passes went for scores.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2023 TD RATE \u00b7 #1 IN THE NFL",
+      "n": 7.0,
+      "dec": 1,
+      "suf": "%",
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "In the playoffs, they got past Green Bay, twenty-four to twenty-one.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "DIVISIONAL \u00b7 JAN 20, 2024",
+      "a": [
+       "SAN FRANCISCO",
+       24
+      ],
+      "b": [
+       "GREEN BAY",
+       21
+      ],
+      "note": "FINAL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "In the NFC Championship, Detroit led twenty-four to seven at halftime. San Francisco scored the next twenty-seven points.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "NFC CHAMPIONSHIP \u00b7 HALFTIME",
+      "a": [
+       "DETROIT",
+       24
+      ],
+      "b": [
+       "SAN FRANCISCO",
+       7
+      ],
+      "note": "HALF"
+     }
+    ],
+    [
+     "san",
+     {
+      "k": "count",
+      "kick": "SECOND HALF RUN",
+      "n": 27,
+      "sub": "STRAIGHT POINTS",
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "The play everyone remembers. Third quarter, down fourteen. Purdy throws deep down the middle for Aiyuk. The ball bounces off a defender's helmet, and Aiyuk dives and catches it. Fifty-one yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 2
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Three plays later, Purdy finds Aiyuk again for the touchdown. Final, thirty-four to thirty-one. Mister Irrelevant is going to the Super Bowl.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "NFC CHAMPIONSHIP \u00b7 JAN 28, 2024",
+      "a": [
+       "SAN FRANCISCO",
+       34
+      ],
+      "b": [
+       "DETROIT",
+       31
+      ],
+      "note": "FINAL"
+     }
+    ],
+    [
+     "mister",
+     {
+      "k": "stamp",
+      "txt": "SUPER BOWL BOUND"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Against Kansas City, he threw for two hundred fifty-five yards, one touchdown, and no interceptions. It went to overtime. Patrick Mahomes found Mecole Hardman for the winning touchdown, with three seconds left. Twenty-five to twenty-two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "SUPER BOWL LVIII",
+      "items": [
+       [
+        255,
+        "PASS YDS"
+       ],
+       [
+        1,
+        "PASS TD"
+       ],
+       [
+        0,
+        "INT"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "it",
+     {
+      "k": "headline",
+      "kick": "FEB 11, 2024",
+      "h": "OVERTIME",
+      "sub": "SUPER BOWL LVIII"
+     }
+    ],
+    [
+     "patrick",
+     {
+      "k": "score",
+      "kick": "SUPER BOWL LVIII \u00b7 OT",
+      "a": [
+       "KANSAS CITY",
+       25
+      ],
+      "b": [
+       "SAN FRANCISCO",
+       22
+      ],
+      "note": "FINAL / OT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Chapter seven. And then twenty twenty-four happened. Six wins and nine losses in his starts. A ninety-six point one passer rating. No playoffs.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 7,
+      "name": "THE DOUBT",
+      "year": "2024\u20132025"
+     }
+    ],
+    [
+     "six",
+     {
+      "k": "stats",
+      "kick": "2024 SEASON",
+      "items": [
+       [
+        6,
+        "WINS"
+       ],
+       [
+        9,
+        "LOSSES"
+       ],
+       [
+        96.1,
+        "PASSER RATING",
+        "1"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "no",
+     {
+      "k": "stamp",
+      "txt": "NO PLAYOFFS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Three thousand eight hundred sixty-four yards. Twenty touchdowns, and twelve interceptions.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2024 SEASON",
+      "items": [
+       [
+        3864,
+        "PASS YDS"
+       ],
+       [
+        20,
+        "PASS TD"
+       ],
+       [
+        12,
+        "INT"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "San Francisco paid him anyway. In May twenty twenty-five, he signed a five-year extension worth two hundred sixty-five million dollars.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "MAY 2025 \u00b7 5-YEAR EXTENSION",
+      "n": 265,
+      "pre": "$",
+      "suf": "M",
+      "src": "NBC SPORTS / PFT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Then came turf toe. He missed eight games, and backup Mac Jones went five and three. If the backup wins as well, the system crowd says, maybe it really is the system.",
+   "b": [
+    [
+     null,
+     {
+      "k": "injury",
+      "h": "TURF TOE",
+      "sub": "2025 \u00b7 8 GAMES MISSED"
+     }
+    ],
+    [
+     "backup",
+     {
+      "k": "count",
+      "kick": "MAC JONES AS STARTER \u00b7 2025",
+      "n": 5,
+      "suf": "\u20133",
+      "src": "ESPN VIA ABC7"
+     }
+    ],
+    [
+     "if",
+     {
+      "k": "vs",
+      "l": "ELITE",
+      "r": "SYSTEM",
+      "li": [
+       "5\u20130 AS A ROOKIE STARTER",
+       "#1 PASSER RATING 2023",
+       "BACK FROM A TORN UCL",
+       "17-PT PLAYOFF COMEBACK"
+      ],
+      "ri": [
+       "McCAFFREY + AIYUK",
+       "SHANAHAN'S OFFENSE",
+       "2024: 6\u20139",
+       "BACKUP WENT 5\u20133"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "When he did play in twenty twenty-five, he went seven and two in nine starts, with twenty touchdown passes.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2025 \u00b7 PURDY'S STARTS",
+      "items": [
+       [
+        7,
+        "WINS"
+       ],
+       [
+        2,
+        "LOSSES"
+       ],
+       [
+        20,
+        "PASS TD"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "with",
+     {
+      "k": "stamp",
+      "txt": "PURDY 7\u20132 \u00b7 JONES 5\u20133"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "But in the playoffs, Purdy went back to Philadelphia, the stadium where his elbow was torn three years earlier, and won twenty-three to nineteen. A week later, Seattle crushed them, forty-one to six. His career playoff record: five wins, three losses.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "santaclara",
+       "phila"
+      ],
+      "line": [
+       "santaclara",
+       "phila"
+      ],
+      "label": "PHILADELPHIA",
+      "chip": "WILD CARD \u00b7 JAN 11, 2026",
+      "zoom": [
+       600,
+       240,
+       1.4
+      ]
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "score",
+      "kick": "WILD CARD \u00b7 JAN 11, 2026",
+      "a": [
+       "SAN FRANCISCO",
+       23
+      ],
+      "b": [
+       "PHILADELPHIA",
+       19
+      ],
+      "note": "FINAL"
+     }
+    ],
+    [
+     "a",
+     {
+      "k": "score",
+      "kick": "DIVISIONAL \u00b7 JAN 17, 2026",
+      "a": [
+       "SEATTLE",
+       41
+      ],
+      "b": [
+       "SAN FRANCISCO",
+       6
+      ],
+      "note": "FINAL"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "stamp",
+      "txt": "CAREER PLAYOFFS: 5\u20133"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Chapter eight. Twenty twenty-six. Eleven wins and one loss in his starts.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 8,
+      "name": "MVP RACE",
+      "year": "2026"
+     }
+    ],
+    [
+     "eleven",
+     {
+      "k": "count",
+      "kick": "2026 \u00b7 PURDY'S STARTS",
+      "n": 11,
+      "suf": "\u20131",
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "The only loss came in Atlanta, in October.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "OCT 25, 2026",
+      "h": "ONLY LOSS: AT ATLANTA",
+      "sub": "20\u201329"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "November fifteenth, in Dallas. A shootout. Up six with three and a half minutes left, Purdy hits Christian McCaffrey on a short pass to the right, and McCaffrey goes sixty-six yards to the end zone.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "santaclara",
+       "dallas"
+      ],
+      "line": [
+       "santaclara",
+       "dallas"
+      ],
+      "label": "DALLAS",
+      "chip": "NOV 15, 2026",
+      "zoom": [
+       300,
+       360,
+       1.5
+      ]
+     }
+    ],
+    [
+     "up",
+     {
+      "k": "play",
+      "id": 3
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "San Francisco wins, forty-six to forty. Purdy's line that day: twenty-two of twenty-eight, three hundred eighty-nine yards, three touchdowns, zero interceptions.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "NOV 15, 2026",
+      "a": [
+       "SAN FRANCISCO",
+       46
+      ],
+      "b": [
+       "DALLAS",
+       40
+      ],
+      "note": "FINAL"
+     }
+    ],
+    [
+     "purdy's",
+     {
+      "k": "stats",
+      "kick": "AT DALLAS \u00b7 NOV 15, 2026",
+      "items": [
+       [
+        389,
+        "PASS YDS"
+       ],
+       [
+        3,
+        "PASS TD"
+       ],
+       [
+        0,
+        "INT"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "One week later, against Minnesota, he sprained his ankle, and missed the next game.",
+   "b": [
+    [
+     null,
+     {
+      "k": "injury",
+      "h": "ANKLE SPRAIN",
+      "sub": "NOV 22, 2026 \u00b7 MISSED 1 GAME"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "He came back in December, and threw four touchdowns against the Giants.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "DEC 6, 2026 \u00b7 AT NY GIANTS",
+      "items": [
+       [
+        308,
+        "PASS YDS"
+       ],
+       [
+        4,
+        "PASS TD"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DEC 13, 2026",
+      "h": "FIRST TO CLINCH",
+      "sub": "49ERS 12\u20131 \u00b7 NFC WEST CHAMPIONS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2026 THROUGH DEC 13",
+      "items": [
+       [
+        29,
+        "PASS TD"
+       ],
+       [
+        5,
+        "INT"
+       ],
+       [
+        71.3,
+        "COMP %",
+        "1"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ],
+    [
+     "leads",
+     {
+      "k": "ranks",
+      "kick": "2026 \u00b7 NFL RANK",
+      "items": [
+       "PASSER RATING",
+       "YDS / ATTEMPT",
+       "COMPLETION %"
+      ],
+      "src": "SF STANDARD, DEC 13, 2026"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take.",
+   "b": [
+    [
+     null,
+     {
+      "k": "question",
+      "q": "ELITE OR SYSTEM?",
+      "chip": "OUR TAKE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "ELITE",
+      "r": "SYSTEM",
+      "li": [
+       "5\u20130 AS A ROOKIE STARTER",
+       "#1 PASSER RATING 2023",
+       "BACK FROM A TORN UCL",
+       "17-PT PLAYOFF COMEBACK"
+      ],
+      "ri": [
+       "McCAFFREY + AIYUK",
+       "SHANAHAN'S OFFENSE",
+       "2024: 6\u20139",
+       "BACKUP WENT 5\u20133"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "CAREER PASSER RATING \u00b7 MIN. 1,500 ATT",
+      "items": [
+       [
+        "PURDY",
+        107.3,
+        1
+       ]
+      ],
+      "tag": "#1 ALL-TIME",
+      "src": "PRO-FOOTBALL-REFERENCE, DEC 15, 2026"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "stats",
+      "kick": "CAREER \u00b7 THROUGH DEC 13, 2026",
+      "items": [
+       [
+        8.7,
+        "Y/A \u00b7 #2 EVER",
+        "1"
+       ],
+       [
+        41,
+        "WINS"
+       ],
+       [
+        16,
+        "LOSSES"
+       ]
+      ],
+      "src": "PRO-FOOTBALL-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "This season, his passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "SINGLE-SEASON PASSER RATING",
+      "items": [
+       [
+        "RODGERS 2011",
+        122.5,
+        0
+       ],
+       [
+        "PURDY 2026",
+        120.3,
+        1
+       ]
+      ],
+      "tag": "4 GAMES LEFT",
+      "src": "SF STANDARD, DEC 13, 2026"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is the only other player under ten to one.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "MVP ODDS \u00b7 DEC 14, 2026",
+      "n": 450,
+      "pre": "\u2212",
+      "sub": "ONLY OTHER UNDER 10/1: JOE BURROW",
+      "src": "SPORTS ILLUSTRATED / DRAFTKINGS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "A system doesn't make you number one all-time. Our verdict: elite. Pick two sixty-two was never irrelevant.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "ELITE",
+      "r": "SYSTEM",
+      "li": [
+       "#1 CAREER RATING (1,500+ ATT)",
+       "#2 CAREER YDS / ATT",
+       "41\u201316 AS A STARTER"
+      ],
+      "ri": [
+       "McCAFFREY + AIYUK",
+       "SHANAHAN'S OFFENSE",
+       "2024: 6\u20139",
+       "BACKUP WENT 5\u20133"
+      ],
+      "win": "l",
+      "keep": 1
+     }
+    ],
+    [
+     "our",
+     {
+      "k": "stamp",
+      "txt": "OUR VERDICT: ELITE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy the MVP, or the best system quarterback ever? Drop it in the comments. And send this to the friend who still calls him Mister Irrelevant.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "NEXT \u00b7 THURSDAY NIGHT",
+      "h": "AT LOS ANGELES CHARGERS",
+      "sub": "DEC 17, 2026"
+     }
+    ],
+    [
+     "so",
+     {
+      "k": "debate",
+      "a": "MVP",
+      "b": "BEST SYSTEM QB EVER"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "Follow for more.",
+   "b": [
+    [
+     null,
+     {
+      "k": "end"
+     }
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "The draft's last pick is the MVP favorite. Brock Purdy. Pick two hundred sixty-two, the very last name called in the twenty twenty-two NFL draft.",
+  "Four years later, DraftKings has him at minus four fifty to win MVP.",
+  "Among quarterbacks with at least fifteen hundred attempts, no one in NFL history has a higher career passer rating. And with four games left, he's chasing the single-season record.",
+  "So here's the question. How did the last pick in the draft become the MVP favorite?",
+  "And was he ever really elite? Or just the perfect fit for Kyle Shanahan's system? Stay to the end for our answer.",
+  "This is Brock Purdy. From birth to the NFL.",
+  "Chapter one. Brock Richard Purdy was born on December twenty-seventh, nineteen ninety-nine, in Queen Creek, Arizona.",
+  "He grew up in Gilbert, about forty minutes from State Farm Stadium. And sports ran in the family. His dad, Shawn, was drafted by the Pittsburgh Pirates in nineteen eighty-seven.",
+  "But Brock's dream was football. He has said he would sit on the coffee table at home and just watch.",
+  "He didn't play tackle football until he was twelve. And when the coaches asked what position he played, he had one answer. Quarterback.",
+  "Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions.",
+  "Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game.",
+  "As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards.",
+  "Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
+  "In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
+  "He was the Arizona Republic's state Player of the Year. So the big schools lined up, right? Not really. He was a three-star recruit with four scholarship offers going into his senior year.",
+  "He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down.",
+  "Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
+  "October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two.",
+  "That season, Iowa State went eight and two in the games he played.",
+  "He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve.",
+  "In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game.",
+  "As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history.",
+  "Four years. Thirty wins. More than thirty school records. And NFL teams still weren't sold.",
+  "Chapter four. The twenty twenty-two combine. He ran the forty in four point eight four seconds. His vertical jump was twenty-seven inches.",
+  "On draft weekend, eight quarterbacks went before him. Kenny Pickett in round one. Then Desmond Ridder, Malik Willis, Matt Corral, Bailey Zappe and Sam Howell. Even Chris Oladokun and Skylar Thompson, in the seventh round.",
+  "Then, with the two hundred sixty-second pick, the very last selection of the draft, San Francisco took Brock Purdy.",
+  "The last pick every year gets a nickname. Mister Irrelevant. He arrived behind Trey Lance and Nate Sudfeld. Nobody expected him to play.",
+  "He was the first quarterback to be Mister Irrelevant since Chad Kelly, in twenty seventeen.",
+  "Today, Pro-Football-Reference lists his nickname as Mister Relevant.",
+  "Chapter five. December fourth, twenty twenty-two, against Miami. Jimmy Garoppolo goes down with a broken foot, and the last pick in the draft walks on the field. He throws two touchdowns. San Francisco wins, thirty-three to seventeen.",
+  "One week later, his first NFL start. The opponent? Tom Brady.",
+  "Twenty-two seconds before halftime, from the Tampa Bay thirty-two, Purdy throws deep down the left side for Brandon Aiyuk. Touchdown.",
+  "Final score, thirty-five to seven. Sixteen of twenty-one, two touchdown passes, and one more on the ground. Mister Irrelevant just beat Tom Brady by four touchdowns.",
+  "He went five and oh as a starter that year. Then he won two playoff games. Against Seattle, he threw for three hundred thirty-two yards and three touchdowns.",
+  "He made the All-Rookie team, and finished third in Offensive Rookie of the Year voting.",
+  "So let's check the scoreboard at halftime of his story. The case for elite: the last pick in the draft went five and oh as a starter, beat Tom Brady by four touchdowns, and won two playoff games as a rookie.",
+  "The case for system: he threw to weapons like Christian McCaffrey and Brandon Aiyuk, in an offense built by Kyle Shanahan. Shanahan's answer to that? Quote. That's pretty ridiculous. You've just got to watch the tape.",
+  "And then it all fell apart. The NFC Championship in Philadelphia. First quarter. Haason Reddick hits him and knocks the ball loose. The diagnosis: a torn U C L in his right elbow, his throwing arm. San Francisco lost, thirty-one to seven.",
+  "Chapter six. Twenty twenty-three. After elbow surgery, he starts sixteen games. And he doesn't just play. He leads the entire NFL in passer rating, at one thirteen point oh, and in yards per attempt, at nine point six.",
+  "Four thousand two hundred eighty yards. Thirty-one touchdowns. A Pro Bowl, and fourth in MVP voting.",
+  "He also led the league in touchdown rate. Seven percent of his passes went for scores.",
+  "In the playoffs, they got past Green Bay, twenty-four to twenty-one.",
+  "In the NFC Championship, Detroit led twenty-four to seven at halftime. San Francisco scored the next twenty-seven points.",
+  "The play everyone remembers. Third quarter, down fourteen. Purdy throws deep down the middle for Aiyuk. The ball bounces off a defender's helmet, and Aiyuk dives and catches it. Fifty-one yards.",
+  "Three plays later, Purdy finds Aiyuk again for the touchdown. Final, thirty-four to thirty-one. Mister Irrelevant is going to the Super Bowl.",
+  "Against Kansas City, he threw for two hundred fifty-five yards, one touchdown, and no interceptions. It went to overtime. Patrick Mahomes found Mecole Hardman for the winning touchdown, with three seconds left. Twenty-five to twenty-two.",
+  "Chapter seven. And then twenty twenty-four happened. Six wins and nine losses in his starts. A ninety-six point one passer rating. No playoffs.",
+  "Three thousand eight hundred sixty-four yards. Twenty touchdowns, and twelve interceptions.",
+  "San Francisco paid him anyway. In May twenty twenty-five, he signed a five-year extension worth two hundred sixty-five million dollars.",
+  "Then came turf toe. He missed eight games, and backup Mac Jones went five and three. If the backup wins as well, the system crowd says, maybe it really is the system.",
+  "When he did play in twenty twenty-five, he went seven and two in nine starts, with twenty touchdown passes.",
+  "But in the playoffs, Purdy went back to Philadelphia, the stadium where his elbow was torn three years earlier, and won twenty-three to nineteen. A week later, Seattle crushed them, forty-one to six. His career playoff record: five wins, three losses.",
+  "Chapter eight. Twenty twenty-six. Eleven wins and one loss in his starts.",
+  "The only loss came in Atlanta, in October.",
+  "November fifteenth, in Dallas. A shootout. Up six with three and a half minutes left, Purdy hits Christian McCaffrey on a short pass to the right, and McCaffrey goes sixty-six yards to the end zone.",
+  "San Francisco wins, forty-six to forty. Purdy's line that day: twenty-two of twenty-eight, three hundred eighty-nine yards, three touchdowns, zero interceptions.",
+  "One week later, against Minnesota, he sprained his ankle, and missed the next game.",
+  "He came back in December, and threw four touchdowns against the Giants.",
+  "The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot.",
+  "On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage.",
+  "So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take.",
+  "The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that.",
+  "But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter.",
+  "This season, his passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left.",
+  "And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is the only other player under ten to one.",
+  "A system doesn't make you number one all-time. Our verdict: elite. Pick two sixty-two was never irrelevant.",
+  "Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy the MVP, or the best system quarterback ever? Drop it in the comments. And send this to the friend who still calls him Mister Irrelevant.",
+  "Follow for more."
+ ],
+ "narration": "The draft's last pick is the MVP favorite. Brock Purdy. Pick two hundred sixty-two, the very last name called in the twenty twenty-two NFL draft. Four years later, DraftKings has him at minus four fifty to win MVP. Among quarterbacks with at least fifteen hundred attempts, no one in NFL history has a higher career passer rating. And with four games left, he's chasing the single-season record. So here's the question. How did the last pick in the draft become the MVP favorite? And was he ever really elite? Or just the perfect fit for Kyle Shanahan's system? Stay to the end for our answer. This is Brock Purdy. From birth to the NFL. Chapter one. Brock Richard Purdy was born on December twenty-seventh, nineteen ninety-nine, in Queen Creek, Arizona. He grew up in Gilbert, about forty minutes from State Farm Stadium. And sports ran in the family. His dad, Shawn, was drafted by the Pittsburgh Pirates in nineteen eighty-seven. But Brock's dream was football. He has said he would sit on the coffee table at home and just watch. He didn't play tackle football until he was twelve. And when the coaches asked what position he played, he had one answer. Quarterback. Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions. Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game. As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards. Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes. In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two. He was the Arizona Republic's state Player of the Year. So the big schools lined up, right? Not really. He was a three-star recruit with four scholarship offers going into his senior year. He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down. Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt. October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two. That season, Iowa State went eight and two in the games he played. He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve. In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game. As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history. Four years. Thirty wins. More than thirty school records. And NFL teams still weren't sold. Chapter four. The twenty twenty-two combine. He ran the forty in four point eight four seconds. His vertical jump was twenty-seven inches. On draft weekend, eight quarterbacks went before him. Kenny Pickett in round one. Then Desmond Ridder, Malik Willis, Matt Corral, Bailey Zappe and Sam Howell. Even Chris Oladokun and Skylar Thompson, in the seventh round. Then, with the two hundred sixty-second pick, the very last selection of the draft, San Francisco took Brock Purdy. The last pick every year gets a nickname. Mister Irrelevant. He arrived behind Trey Lance and Nate Sudfeld. Nobody expected him to play. He was the first quarterback to be Mister Irrelevant since Chad Kelly, in twenty seventeen. Today, Pro-Football-Reference lists his nickname as Mister Relevant. Chapter five. December fourth, twenty twenty-two, against Miami. Jimmy Garoppolo goes down with a broken foot, and the last pick in the draft walks on the field. He throws two touchdowns. San Francisco wins, thirty-three to seventeen. One week later, his first NFL start. The opponent? Tom Brady. Twenty-two seconds before halftime, from the Tampa Bay thirty-two, Purdy throws deep down the left side for Brandon Aiyuk. Touchdown. Final score, thirty-five to seven. Sixteen of twenty-one, two touchdown passes, and one more on the ground. Mister Irrelevant just beat Tom Brady by four touchdowns. He went five and oh as a starter that year. Then he won two playoff games. Against Seattle, he threw for three hundred thirty-two yards and three touchdowns. He made the All-Rookie team, and finished third in Offensive Rookie of the Year voting. So let's check the scoreboard at halftime of his story. The case for elite: the last pick in the draft went five and oh as a starter, beat Tom Brady by four touchdowns, and won two playoff games as a rookie. The case for system: he threw to weapons like Christian McCaffrey and Brandon Aiyuk, in an offense built by Kyle Shanahan. Shanahan's answer to that? Quote. That's pretty ridiculous. You've just got to watch the tape. And then it all fell apart. The NFC Championship in Philadelphia. First quarter. Haason Reddick hits him and knocks the ball loose. The diagnosis: a torn U C L in his right elbow, his throwing arm. San Francisco lost, thirty-one to seven. Chapter six. Twenty twenty-three. After elbow surgery, he starts sixteen games. And he doesn't just play. He leads the entire NFL in passer rating, at one thirteen point oh, and in yards per attempt, at nine point six. Four thousand two hundred eighty yards. Thirty-one touchdowns. A Pro Bowl, and fourth in MVP voting. He also led the league in touchdown rate. Seven percent of his passes went for scores. In the playoffs, they got past Green Bay, twenty-four to twenty-one. In the NFC Championship, Detroit led twenty-four to seven at halftime. San Francisco scored the next twenty-seven points. The play everyone remembers. Third quarter, down fourteen. Purdy throws deep down the middle for Aiyuk. The ball bounces off a defender's helmet, and Aiyuk dives and catches it. Fifty-one yards. Three plays later, Purdy finds Aiyuk again for the touchdown. Final, thirty-four to thirty-one. Mister Irrelevant is going to the Super Bowl. Against Kansas City, he threw for two hundred fifty-five yards, one touchdown, and no interceptions. It went to overtime. Patrick Mahomes found Mecole Hardman for the winning touchdown, with three seconds left. Twenty-five to twenty-two. Chapter seven. And then twenty twenty-four happened. Six wins and nine losses in his starts. A ninety-six point one passer rating. No playoffs. Three thousand eight hundred sixty-four yards. Twenty touchdowns, and twelve interceptions. San Francisco paid him anyway. In May twenty twenty-five, he signed a five-year extension worth two hundred sixty-five million dollars. Then came turf toe. He missed eight games, and backup Mac Jones went five and three. If the backup wins as well, the system crowd says, maybe it really is the system. When he did play in twenty twenty-five, he went seven and two in nine starts, with twenty touchdown passes. But in the playoffs, Purdy went back to Philadelphia, the stadium where his elbow was torn three years earlier, and won twenty-three to nineteen. A week later, Seattle crushed them, forty-one to six. His career playoff record: five wins, three losses. Chapter eight. Twenty twenty-six. Eleven wins and one loss in his starts. The only loss came in Atlanta, in October. November fifteenth, in Dallas. A shootout. Up six with three and a half minutes left, Purdy hits Christian McCaffrey on a short pass to the right, and McCaffrey goes sixty-six yards to the end zone. San Francisco wins, forty-six to forty. Purdy's line that day: twenty-two of twenty-eight, three hundred eighty-nine yards, three touchdowns, zero interceptions. One week later, against Minnesota, he sprained his ankle, and missed the next game. He came back in December, and threw four touchdowns against the Giants. The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot. On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage. So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take. The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that. But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter. This season, his passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left. And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is the only other player under ten to one. A system doesn't make you number one all-time. Our verdict: elite. Pick two sixty-two was never irrelevant. Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy the MVP, or the best system quarterback ever? Drop it in the comments. And send this to the friend who still calls him Mister Irrelevant. Follow for more.",
+ "sources": [
+  {
+   "claim": "Pick 262, last pick of 2022 draft; 8 QBs before him (Pickett 20, Ridder 74, Willis 86, Corral 94, Zappe 137, Howell 144, Oladokun 241, Thompson 247)",
+   "url": "https://www.pro-football-reference.com/years/2022/draft.htm",
+   "snippet": "7 262 SFO Brock Purdy QB",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Mr. Irrelevant since 1976; behind Trey Lance and Nate Sudfeld",
+   "url": "https://amp.nfl.com/news/mr-irrelevant-49ers-select-iowa-st-qb-brock-purdy-to-end-2022-nfl-draft",
+   "snippet": "the last pick of the NFL draft, established in 1976 / behind expected starter Trey Lance and backup Nate Sudfeld",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Born Dec 27, 1999, Queen Creek AZ; Brock Richard Purdy; nickname Mr. Relevant; combine 4.84 40, 27.0 vertical, 212 lb",
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "Born: December 27, 1999 in Queen Creek, AZ / ( Mr. Relevant ) / 2022 QB 73 212 4.84 ... 27.0",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Gilbert, 40 minutes from State Farm Stadium; Fiesta Bowl 34-17 over Oregon; Offensive Player of the Game",
+   "url": "https://iowastatedaily.com/254716/sports/takeaways-purdys-homecoming-and-new-records-lead-to-fiesta-bowl-win",
+   "snippet": "Growing up 40 minutes from State Farm Stadium as a kid in Gilbert, Arizona / named the 2021 PlayStation Fiesta Bowl Offensive Player of the Game",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Dad drafted by Pirates 1987; coffee-table quote; tackle football at 12; 'Quarterback.'",
+   "url": "https://www.49ers.com/news/from-childhood-dreams-to-nfl-reality-brock-purdy-s-journey-unveiled",
+   "snippet": "I would sit on our coffee table at home and just watch",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "HS soph 8 TD/11 INT; junior 42 TD, 333+ yds/game, 842 rush; 3-star; 4 offers entering senior year; official visits incl. Texas A&M and Alabama",
+   "url": "https://www.si.com/high-school/arizona/brock-purdy-was-underrated-in-high-school-football",
+   "snippet": "eight touchdown passes and 11 interceptions / more than 333 yards per game / only four scholarship offers entering his senior year",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "HS senior 4,410 yds, 57 TD (6A record), 1,106 rush; career 8,932 yds 107 TD; state final 322 yds 5 TD 131 rush, lost 49-42; state title games 2016-17; Arizona Republic POY",
+   "url": "https://www.maxpreps.com/news/Aon8zbSnfUyQQVV4NmBeHQ/brock-purdy-from-arizona-high-school-star-to-nfl-quarterback.htm",
+   "snippet": "threw for 4,410 yards and 57 touchdowns (an Arizona 6A record)",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "ISU: 2018 third-string, Kempt/Noland; won 7 of first 9 starts; led Big 12 in 2019 passing yds; 30 wins most by ISU starter; 32+ school records",
+   "url": "https://www.profootballnetwork.com/cfb/brock-purdys-college-stats-how-the-49ers-qb-rewrote-the-iowa-state-record-book/",
+   "snippet": "won seven of his first nine starts / led the Big 12 in passing yards / Winningest starting QB (30 wins)",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Oct 6 2018 at Oklahoma State 18/23 318 4 TD 84 rush W 48-42; 2018 8-2; 2019 3,982; 2021 71.7%; career 12,170 yds 81 TD",
+   "url": "https://www.sports-reference.com/cfb/players/brock-purdy-1.html",
+   "snippet": "@ Oklahoma State W 48-42 18 23 318 4",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Dec 4 2022: Garoppolo broken foot, Purdy 2 TD, 33-17",
+   "url": "https://www.espn.com/nfl/recap/_/gameId/401437883",
+   "snippet": "Purdy, defense lead 49ers past Fins; Garoppolo breaks foot",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "First start Dec 11 2022: 35-7 over TB, 16/21, 2 TD + rush TD; 32-yd TD to Aiyuk 0:22 left in half",
+   "url": "https://abc7news.com/post/purdy-outshines-brady-in-1st-start-as-49ers-beat-bucs-35-7/12560444/",
+   "snippet": "Purdy threw two touchdown passes and ran for another score",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Torn UCL right elbow, Reddick hit, Jan 29 2023 NFC title",
+   "url": "https://global.espn.com/nfl/story/_/id/35559440/source-49ers-qb-brock-purdy-torn-ucl-right-elbow",
+   "snippet": "complete tear of the ulnar collateral ligament (UCL) in his right throwing elbow",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Season stat lines 2022-2026 (5-0; 2023 113.0, 9.6 Y/A, 4,280, 31 TD, 7.0 TD%; 2024 6-9, 96.1; 2026 29 TD, 5 INT, 71.3%, 120.3)",
+   "url": "https://www.statmuse.com/nfl/ask/brock-purdy-stats-by-season",
+   "snippet": "2023 16 ... 4,280 9.6 31 11 113.0",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "NFC title Jan 28 2024: 24-7 at half, ricochet 51 yds off helmet, TD three plays later, 34-31",
+   "url": "https://www.cbssports.com/nfl/news/49ers-brandon-aiyuk-makes-sensational-catch-off-lions-defenders-helmet-sets-up-key-td-in-nfc-title-game-win",
+   "snippet": "hit off Vildor's helmet and bounced perfectly into the arms of a diving Aiyuk",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Super Bowl LVIII: Mahomes to Hardman, 3 seconds left in OT, 25-22",
+   "url": "https://on3.com/pro/news/mecole-hardman-makes-game-winning-touchdown-catch-in-overtime-in-super-bowl-lviii",
+   "snippet": "with three seconds left in the first overtime",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Shanahan quote",
+   "url": "https://www.nbcsportsbayarea.com/nfl/san-francisco-49ers/kyle-shanahan-refutes-brock-purdy-system-qb/1660269/",
+   "snippet": "That's pretty ridiculous, you've just got to watch the tape",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Five-year $265M extension, May 2025",
+   "url": "https://www.nfl.com/news/brock-purdy-49ers-agree-to-terms-on-five-year-265-million-extension",
+   "snippet": "five-year, $265 million extension",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "2025 turf toe; Mac Jones 8 starts, 5-3",
+   "url": "https://abc7news.com/post/49ers-rule-qb-brock-purdy-ankle-mac-jones-start-seahawks/20092148/",
+   "snippet": "started eight games in Purdy's stead in 2025 when Purdy dealt with a turf toe injury. The 49ers went 5-3",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Wild card Jan 11 2026 at PHI 23-19",
+   "url": "https://abc7news.com/post/nfl-wildcard-round-san-francisco-49ers-play-philadelphia-eagles-do-die-philly/18387244/",
+   "snippet": "23-19 win in wild-card game",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Divisional Jan 17 2026 SEA 41-6",
+   "url": "https://www.seahawks.com/news/2025-nfc-divisional-round-seahawks-win-41-6-vs-49ers",
+   "snippet": "Seahawks win 41-6 vs 49ers",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "49ers 12-1, first team to clinch a playoff berth",
+   "url": "https://www.bostonglobe.com/2026/12/13/sports/49ers-rams-nfc-west/",
+   "snippet": "the first team to clinch a playoff berth",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Leads NFL in rating, Y/A, comp%; Chargers Thursday night",
+   "url": "https://sfstandard.com/2026/12/13/49ers-clinch-nfc-west-brock-purdy-offense-rams/",
+   "snippet": "leads the NFL in passer rating, yards per attempt, and completion percentage",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "120.3 vs Rodgers 122.5 (2011), four games left",
+   "url": "https://sfstandard.com/2026/12/13/49ers-clinch-nfc-west-beat-rams-27-12/",
+   "snippet": "Purdy is at 120.3 with four games left",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Nov 15 2026 at Dallas 46-40; 22/28 389 3 TD; 66-yd TD to McCaffrey at 3:32",
+   "url": "https://abc7news.com/post/san-francisco-49ers-secure-win-dallas-cowboys-46-40-record-now-8-1/20042662/",
+   "snippet": "Purdy was 22 of 28 for a career-best 389 yards",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "MVP odds -450 DraftKings; Burrow only other under 10/1",
+   "url": "https://www.si.com/betting/nfl-mvp-odds-brock-purdy-widens-lead-over-joe-burrow-jaxon-smith-njigba-rising-after-jahmyr-gibbs-injury-2026",
+   "snippet": "Purdy sits at -450 as the odds-on favorite while Joe Burrow is the only player under 10/1",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Career 107.3 #1 (min 1,500 att); Y/A 8.7 #2; 41-16 as starter; career playoffs 5-3",
+   "url": "https://www.statmuse.com/nfl/ask/highest-career-passer-rating-minimum-1500-attempts",
+   "snippet": "Brock Purdy has the best career passer rating when throwing 1,500+ pass attempts, with a 107.3 rating",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "2026 game log: only loss Oct 25 at Atlanta 20-29; Dec 6 at NY Giants 308 yds, 4 TD; missed Nov 29 (ankle); Dec 13 vs LAR",
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "2026 Game Logs: 10/25 @ATL L 20-29 ... 12/6 @NYG W 33-23 308 yds 4 TD (PFR page, web.archive.org snapshot 2026-12-15)",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Dallas Nov 15 2026: 2nd & 10 at SF 34, 3:32 left in Q4, SF up 38-32, 66-yd TD to McCaffrey",
+   "url": "https://www.pro-football-reference.com/boxscores/202611150dal.htm",
+   "snippet": "Q4 3:32 2&10 at SFO 34 | Brock Purdy pass complete short right to Christian McCaffrey for 66 yards, touchdown",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Career Y/A 8.7, #2 all-time (PFR); career passer rating 107.3 #1 all-time (PFR leaderboard)",
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "Yds/Pass Att ... Career 8.7 (2) / Passer Rating ... Career 107.3 (1)",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "41-16 as a starter",
+   "url": "https://www.statmuse.com/nfl/ask/brock-purdy-record-as-a-starter-career",
+   "snippet": "Brock Purdy is 41-16 as a starter in his career.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Career playoff record 5-3",
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00/gamelog/post/",
+   "snippet": "Career playoff totals row, columns QBrec / Yds / TD / Int / Rate: \"5-3-0 ... 1745 8 4 89.1\"",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Season lines 2022-2026 incl. 2023 113.0 / 9.6 Y/A / 7.0 TD% (led NFL), 2024 6-9 96.1, 2026 120.3 (PFR player page)",
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "2023 ... 113.0 (led NFL) / 2024 ... 6-9-0 ... 96.1 / 2026 ... 120.3",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Ankle sprain Nov 22 2026 (left, mid-ankle), Mac Jones started Nov 29",
+   "url": "https://abc7news.com/post/49ers-rule-qb-brock-purdy-ankle-mac-jones-start-seahawks/20092148/",
+   "snippet": "it was more mid than low, which is a little bit worse",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://amp.nfl.com/news/mr-irrelevant-49ers-select-iowa-st-qb-brock-purdy-to-end-2022-nfl-draft",
+   "snippet": "He is the first Mr. Irrelevant QB since Chad Kelly went to Denver in 2017.",
+   "fact": "First QB Mr. Irrelevant since Chad Kelly (2017)",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "archive": "https://web.archive.org/web/20261215030141/https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "Season table (cols Year Age Tm Lg Pos G GS QBrec Cmp Att Cmp% Yds TD TD% Int Int% 1D Succ% Lng Y/A AY/A Y/C Y/G Rate QBR Sk Yds NY/A ANY/A Sk% 4QC GWD AV Awards): \"2022 23 SFO NFL QB 9 5 5-0-0 114 170 67.1 1374 13 7.6 4 ... 107.3 ... AP ORoY-3\"; Awards box: \"2022 NFL All-Rookie Team\"",
+   "fact": "2022: All-Rookie team, 3rd in OROY voting, 5-0",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "archive": "https://web.archive.org/web/20261215030141/https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "Season table (cols Year Age Tm Lg Pos G GS QBrec Cmp Att Cmp% Yds TD TD% Int Int% 1D Succ% Lng Y/A AY/A Y/C Y/G Rate QBR Sk Yds NY/A ANY/A Sk% 4QC GWD AV Awards): \"2023 24 SFO NFL QB 16 16 12-4-0 308 444 69.4 4280 31 7.0 11 ... 9.6 ... 113.0 73.4 ... PB,AP MVP-4,AP OPoY-6,AP CPoY-6\" (TD% 7.0, Y/A 9.6 and Rate 113.0 bold = led NFL)",
+   "fact": "2023 Pro Bowl, MVP 4th, led NFL in rating / Y/A / TD%",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "archive": "https://web.archive.org/web/20261215030141/https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "Season table (cols Year Age Tm Lg Pos G GS QBrec Cmp Att Cmp% Yds TD TD% Int Int% 1D Succ% Lng Y/A AY/A Y/C Y/G Rate QBR Sk Yds NY/A ANY/A Sk% 4QC GWD AV Awards): \"2024 25 SFO NFL QB 15 15 6-9-0 300 455 65.9 3864 20 4.4 12 ... 96.1\" / \"2025 26 SFO NFL QB 9 9 7-2-0 197 284 69.4 2167 20 7.0 10 ... 100.5\"",
+   "fact": "2024 6-9, 3,864 yds, 20 TD, 12 INT, 96.1; 2025 7-2 in 9 starts, 20 TD",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00/gamelog/post/",
+   "snippet": "Playoff game log rows (cols Rk Gcar Gtm Wk Date Tm @ Opp Result GS Cmp Att Cmp% Yds TD Int ... Rate): \"1 1 1 19 2023-01-14 SFO SEA W, 41-23 * 18 30 60.0 332 3 0 ... 131.5\" / \"4 4 1 20 2024-01-20 SFO GNB W, 24-21 * 23 39 59.0 252 1 0\" / \"5 5 2 21 2024-01-28 SFO DET W, 34-31\" / \"6 6 3 22 2024-02-11 SFO N KAN L, 22-25 (OT) * 23 38 60.5 255 1 0 ... 89.3\"",
+   "fact": "2022 WC 41-23, 332 yds 3 TD; 2023 GB 24-21; DET 34-31; SB LVIII 255 yds 1 TD 0 INT",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00/gamelog/post/",
+   "snippet": "Career playoffs row (QBrec / Yds / TD / Int / Rate): \"5-3-0 ... 1745 8 4 89.1\"",
+   "fact": "Career playoff record 5-3",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/boxscores/202401280sfo.htm",
+   "snippet": "Line score: \"Detroit Lions 14 10 0 7 31 / San Francisco 49ers 0 7 17 10 34\". Scoring table: \"2 | 0:07 | Lions | Michael Badgley 21 yard field goal | 24 | 7\" ... \"3 | 11:02 | 49ers | Jake Moody 43 yard field goal | 24 | 10\" / \"3 | 5:17 | 49ers | Brandon Aiyuk 6 yard pass from Brock Purdy | 24 | 17\" / \"3 | 3:02 | 49ers | Christian McCaffrey 1 yard rush | 24 | 24\" / \"4 | 9:52 | 49ers | Jake Moody 33 yard field goal | 24 | 27\" / \"4 | 3:02 | 49ers | Elijah Mitchell 3 yard rush | 24 | 34\" / \"4 | 0:56 | Lions | Jameson Williams 3 yard pass from Jared Goff | 31 | 34\"",
+   "fact": "NFC title: DET led 24-7 at half; SF scored the next 27",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/years/2022/draft.htm",
+   "snippet": "Rnd Pick Tm Player Pos Age: \"7 259 KAN Nazeeh Johnson S 24\" / \"7 260 LAC Zander Horvath RB 23\" / \"7 261 LAR AJ Arcuri OT 25\" / \"7 262 SFO Brock Purdy QB 22\"",
+   "fact": "Picks 259-262 (hookboard)",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "archive": "https://web.archive.org/web/20261215030141/https://www.pro-football-reference.com/players/P/PurdBr00.htm",
+   "snippet": "2026 game log rows (Date Tm @ Opp Result Cmp Att Cmp% Yds TD): \"2026-11-15 SFO @ DAL W, 46-40 22 28 78.6 389 3\" / \"2026-11-22 SFO MIN W, 35-10 21 26 80.8 255 3\" / \"2026-12-06 SFO @ NYG W, 33-23 25 34 73.5 308 4\" (no 11/29 row: did not play)",
+   "fact": "2026 Dallas / Minnesota / Giants lines; missed 11/29",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://abc7news.com/post/49ers-rule-qb-brock-purdy-ankle-mac-jones-start-seahawks/20092148/",
+   "snippet": "\"Purdy initially injured his left ankle in the second quarter of last week's win against the Minnesota Vikings.\" / \"it was more mid than low, which is a little bit worse,\" Shanahan said Friday.",
+   "fact": "Ankle sprain vs Minnesota; missed the Seattle game",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.foxsports.com/articles/nfl/the-49ers-clinch-the-nfc-west-with-a-2712-victory-over-the-rams",
+   "snippet": "\"49ers: Visit the Los Angeles Chargers on Thursday night.\" (AP, Dec 13, 2026)",
+   "fact": "Next: at LA Chargers, Thursday Dec 17",
+   "checked": "2026-12-16"
+  },
+  {
+   "url": "https://www.sports-reference.com/cfb/players/brock-purdy-1/gamelog/2018/",
+   "snippet": "2018 game log, season total row; Result column W-L for games he played: \"8-2\"",
+   "fact": "2018: 8-2 in games he played",
+   "checked": "2026-12-16"
+  }
+ ],
+ "factual": true,
+ "post_time": "YT 09:00",
+ "chapters": [
+  [
+   "0:00",
+   "Pick 262 to MVP favorite"
+  ],
+  [
+   "0:41",
+   "Born: Queen Creek, Arizona"
+  ],
+  [
+   "1:13",
+   "High school: Perry"
+  ],
+  [
+   "2:25",
+   "Iowa State"
+  ],
+  [
+   "3:32",
+   "The 2022 draft: pick 262"
+  ],
+  [
+   "4:23",
+   "Rookie: Mr. Irrelevant vs Tom Brady"
+  ],
+  [
+   "5:16",
+   "Halftime scoreboard: elite or system?"
+  ],
+  [
+   "5:57",
+   "2023: the comeback"
+  ],
+  [
+   "7:15",
+   "2024\u201325: the doubt"
+  ],
+  [
+   "8:13",
+   "2026: the MVP race"
+  ],
+  [
+   "9:11",
+   "The verdict"
+  ]
+ ],
+ "caption": "Brock Purdy went from the LAST pick of the 2022 NFL draft (No. 262, Mr. Irrelevant) to the MVP favorite. From his birth in Queen Creek, Arizona to Iowa State, the torn elbow, the Super Bowl and the 2026 record chase: is he elite, or just Kyle Shanahan's system? Our verdict is at the end. Tell us yours in the comments.\n\n0:00 Pick 262 to MVP favorite\n0:41 Born: Queen Creek, Arizona\n1:13 High school: Perry\n2:25 Iowa State\n3:32 The 2022 draft: pick 262\n4:23 Rookie: Mr. Irrelevant vs Tom Brady\n5:16 Halftime scoreboard: elite or system?\n5:57 2023: the comeback\n7:15 2024\u201325: the doubt\n8:13 2026: the MVP race\n9:11 The verdict\n\nStats: Pro-Football-Reference, StatMuse, Sports-Reference, MaxPreps, SI, NFL.com, ESPN, SF Standard (checked Dec 16, 2026). MVP odds via DraftKings (SI, Dec 14, 2026). Original graphics; no league footage or logos.\n\n#BrockPurdy #49ers #NFL #football #Benchwarmer",
+ "hashtags": [
+  "#BrockPurdy",
+  "#49ers",
+  "#NFL",
+  "#football",
+  "#Benchwarmer"
+ ],
+ "scenes": [
+  {
+   "t": "line 0",
+   "vo": "The draft's last pick is the MVP favorite. Brock Purdy. Pick two hundred sixty-two, the very last name called in the twenty twenty-two NFL draft.",
+   "visual": "hookboard, count, stamp",
+   "on_screen": " | 2022 NFL DRAFT \u00b7 LAST PICK | MR. IRRELEVANT"
+  },
+  {
+   "t": "line 1",
+   "vo": "Four years later, DraftKings has him at minus four fifty to win MVP.",
+   "visual": "count",
+   "on_screen": "MVP ODDS \u00b7 DEC 14, 2026"
+  },
+  {
+   "t": "line 2",
+   "vo": "Among quarterbacks with at least fifteen hundred attempts, no one in NFL history has a higher career passer rating. And with four games left, he's chasing the single-season record.",
+   "visual": "bars, bars",
+   "on_screen": "CAREER PASSER RATING \u00b7 MIN. 1,500 ATT | SINGLE-SEASON PASSER RATING"
+  },
+  {
+   "t": "line 3",
+   "vo": "So here's the question. How did the last pick in the draft become the MVP favorite?",
+   "visual": "question",
+   "on_screen": "PICK 262 \u2192 MVP FAVORITE?"
+  },
+  {
+   "t": "line 4",
+   "vo": "And was he ever really elite? Or just the perfect fit for Kyle Shanahan's system? Stay to the end for our answer.",
+   "visual": "vs, chip",
+   "on_screen": " | ANSWER AT THE END"
+  },
+  {
+   "t": "line 5",
+   "vo": "This is Brock Purdy. From birth to the NFL.",
+   "visual": "title",
+   "on_screen": "BROCK PURDY"
+  },
+  {
+   "t": "line 6",
+   "vo": "Chapter one. Brock Richard Purdy was born on December twenty-seventh, nineteen ninety-nine, in Queen Creek, Arizona.",
+   "visual": "chapter, map",
+   "on_screen": "BORN | QUEEN CREEK, AZ"
+  },
+  {
+   "t": "line 7",
+   "vo": "He grew up in Gilbert, about forty minutes from State Farm Stadium. And sports ran in the family. His dad, Shawn, was drafted by the Pittsburgh Pirates in nineteen eighty-seven.",
+   "visual": "map, headline",
+   "on_screen": "GILBERT, AZ | DAD: DRAFTED BY THE PIRATES"
+  },
+  {
+   "t": "line 8",
+   "vo": "But Brock's dream was football. He has said he would sit on the coffee table at home and just watch.",
+   "visual": "quote",
+   "on_screen": "I would sit on our coffee table at home and just watch\u2026"
+  },
+  {
+   "t": "line 9",
+   "vo": "He didn't play tackle football until he was twelve. And when the coaches asked what position he played, he had one answer. Quarterback.",
+   "visual": "count, stamp",
+   "on_screen": "FIRST TACKLE FOOTBALL | QUARTERBACK"
+  },
+  {
+   "t": "line 10",
+   "vo": "Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions.",
+   "visual": "chapter, stats",
+   "on_screen": "HIGH SCHOOL | SOPHOMORE YEAR \u00b7 PERRY HS"
+  },
+  {
+   "t": "line 11",
+   "vo": "Then came junior year. Forty-two touchdown passes. More than three hundred thirty passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game.",
+   "visual": "stats, stamp",
+   "on_screen": "JUNIOR YEAR \u00b7 2016 | STATE TITLE GAME"
+  },
+  {
+   "t": "line 12",
+   "vo": "As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards.",
+   "visual": "stats, stamp",
+   "on_screen": "SENIOR YEAR \u00b7 2017 | ARIZONA 6A RECORD"
+  },
+  {
+   "t": "line 13",
+   "vo": "Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
+   "visual": "stats",
+   "on_screen": "PERRY HS CAREER"
+  },
+  {
+   "t": "line 14",
+   "vo": "In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
+   "visual": "stats, score",
+   "on_screen": "2017 6A STATE FINAL | 2017 6A STATE FINAL"
+  },
+  {
+   "t": "line 15",
+   "vo": "He was the Arizona Republic's state Player of the Year. So the big schools lined up, right? Not really. He was a three-star recruit with four scholarship offers going into his senior year.",
+   "visual": "headline, stars",
+   "on_screen": "STATE PLAYER OF THE YEAR | "
+  },
+  {
+   "t": "line 16",
+   "vo": "He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down.",
+   "visual": "map",
+   "on_screen": "AMES, IOWA"
+  },
+  {
+   "t": "line 17",
+   "vo": "Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
+   "visual": "chapter, depth",
+   "on_screen": "IOWA STATE | IOWA STATE QBs \u00b7 2018"
+  },
+  {
+   "t": "line 18",
+   "vo": "October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two.",
+   "visual": "headline, stats, score",
+   "on_screen": "FRESHMAN TAKES OVER | FRESHMAN AT OKLAHOMA STATE | OCT 6, 2018"
+  },
+  {
+   "t": "line 19",
+   "vo": "That season, Iowa State went eight and two in the games he played.",
+   "visual": "count",
+   "on_screen": "2018 \u00b7 GAMES PURDY PLAYED"
+  },
+  {
+   "t": "line 20",
+   "vo": "He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve.",
+   "visual": "count, count",
+   "on_screen": "FIRST 9 STARTS | 2019 \u00b7 SOPHOMORE"
+  },
+  {
+   "t": "line 21",
+   "vo": "In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game.",
+   "visual": "map, score",
+   "on_screen": "FIESTA BOWL | FIESTA BOWL \u00b7 JAN 2, 2021"
+  },
+  {
+   "t": "line 22",
+   "vo": "As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history.",
+   "visual": "count, stats, stamp",
+   "on_screen": "2021 \u00b7 SENIOR | IOWA STATE CAREER | MOST WINS IN SCHOOL HISTORY"
+  },
+  {
+   "t": "line 23",
+   "vo": "Four years. Thirty wins. More than thirty school records. And NFL teams still weren't sold.",
+   "visual": "headline",
+   "on_screen": "STILL NOT SOLD"
+  },
+  {
+   "t": "line 24",
+   "vo": "Chapter four. The twenty twenty-two combine. He ran the forty in four point eight four seconds. His vertical jump was twenty-seven inches.",
+   "visual": "chapter, stats",
+   "on_screen": "THE DRAFT | 2022 COMBINE"
+  },
+  {
+   "t": "line 25",
+   "vo": "On draft weekend, eight quarterbacks went before him. Kenny Pickett in round one. Then Desmond Ridder, Malik Willis, Matt Corral, Bailey Zappe and Sam Howell. Even Chris Oladokun and Skylar Thompson, in the seventh round.",
+   "visual": "draft",
+   "on_screen": ""
+  },
+  {
+   "t": "line 26",
+   "vo": "Then, with the two hundred sixty-second pick, the very last selection of the draft, San Francisco took Brock Purdy.",
+   "visual": "draft, stamp",
+   "on_screen": " | PICK 262 \u00b7 SAN FRANCISCO"
+  },
+  {
+   "t": "line 27",
+   "vo": "The last pick every year gets a nickname. Mister Irrelevant. He arrived behind Trey Lance and Nate Sudfeld. Nobody expected him to play.",
+   "visual": "headline, depth",
+   "on_screen": "MR. IRRELEVANT | 49ERS QBs \u00b7 2022"
+  },
+  {
+   "t": "line 28",
+   "vo": "Today, Pro-Football-Reference lists his nickname as Mister Relevant.",
+   "visual": "headline",
+   "on_screen": "MR. RELEVANT"
+  },
+  {
+   "t": "line 29",
+   "vo": "Chapter five. December fourth, twenty twenty-two, against Miami. Jimmy Garoppolo goes down with a broken foot, and the last pick in the draft walks on the field. He throws two touchdowns. San Francisco wins, thirty-three to seventeen.",
+   "visual": "chapter, headline, stats, score",
+   "on_screen": "ROOKIE | STARTER DOWN | DEC 4, 2022 vs MIAMI | DEC 4, 2022"
+  },
+  {
+   "t": "line 30",
+   "vo": "One week later, his first NFL start. The opponent? Tom Brady.",
+   "visual": "headline",
+   "on_screen": "FIRST START vs TOM BRADY"
+  },
+  {
+   "t": "line 31",
+   "vo": "Twenty-two seconds before halftime, from the Tampa Bay thirty-two, Purdy throws deep down the left side for Brandon Aiyuk. Touchdown.",
+   "visual": "play",
+   "on_screen": ""
+  },
+  {
+   "t": "line 32",
+   "vo": "Final score, thirty-five to seven. Sixteen of twenty-one, two touchdown passes, and one more on the ground. Mister Irrelevant just beat Tom Brady by four touchdowns.",
+   "visual": "score, stats",
+   "on_screen": "DEC 11, 2022 | FIRST NFL START"
+  },
+  {
+   "t": "line 33",
+   "vo": "He went five and oh as a starter that year. Then he won two playoff games, with three hundred thirty-two yards and three touchdowns against Seattle.",
+   "visual": "count, stats",
+   "on_screen": "2022 REGULAR SEASON STARTS | WILD CARD vs SEATTLE \u00b7 W 41\u201323"
+  },
+  {
+   "t": "line 34",
+   "vo": "So let's check the scoreboard at halftime of his story. The case for elite: the last pick in the draft went five and oh as a starter, beat Tom Brady by four touchdowns, and won two playoff games as a rookie.",
+   "visual": "vs",
+   "on_screen": ""
+  },
+  {
+   "t": "line 35",
+   "vo": "The case for system: he threw to weapons like Christian McCaffrey and Brandon Aiyuk, in an offense built by Kyle Shanahan. Shanahan's answer to that? Quote. That's pretty ridiculous. You've just got to watch the tape.",
+   "visual": "vs, quote",
+   "on_screen": " | That's pretty ridiculous, you've just got to watch the tape."
+  },
+  {
+   "t": "line 36",
+   "vo": "And then it all fell apart. The NFC Championship in Philadelphia. First quarter. Haason Reddick hits him and knocks the ball loose. The diagnosis: a torn U C L in his right elbow, his throwing arm. San Francisco lost, thirty-one to seven.",
+   "visual": "headline, map, injury, score",
+   "on_screen": "AND THEN IT FELL APART | PHILADELPHIA | TORN UCL | NFC CHAMPIONSHIP \u00b7 JAN 29, 2023"
+  },
+  {
+   "t": "line 37",
+   "vo": "Chapter six. Twenty twenty-three. After elbow surgery, he starts sixteen games. And he doesn't just play. He leads the entire NFL in passer rating, at one thirteen point oh, and in yards per attempt, at nine point six.",
+   "visual": "chapter, stats",
+   "on_screen": "THE COMEBACK | 2023 \u00b7 #1 IN THE NFL"
+  },
+  {
+   "t": "line 38",
+   "vo": "Four thousand two hundred eighty yards. Thirty-one touchdowns. A Pro Bowl, and fourth in MVP voting.",
+   "visual": "stats, stamp",
+   "on_screen": "2023 SEASON | PRO BOWL"
+  },
+  {
+   "t": "line 39",
+   "vo": "He also led the league in touchdown rate. Seven percent of his passes went for scores.",
+   "visual": "count",
+   "on_screen": "2023 TD RATE \u00b7 #1 IN THE NFL"
+  },
+  {
+   "t": "line 40",
+   "vo": "In the playoffs, they got past Green Bay, twenty-four to twenty-one.",
+   "visual": "score",
+   "on_screen": "DIVISIONAL \u00b7 JAN 20, 2024"
+  },
+  {
+   "t": "line 41",
+   "vo": "In the NFC Championship, Detroit led twenty-four to seven at halftime. San Francisco scored the next twenty-seven points.",
+   "visual": "score, count",
+   "on_screen": "NFC CHAMPIONSHIP \u00b7 HALFTIME | SECOND HALF RUN"
+  },
+  {
+   "t": "line 42",
+   "vo": "The play everyone remembers. Third quarter, down fourteen. Purdy throws deep down the middle for Aiyuk. The ball bounces off a defender's helmet, and Aiyuk dives and catches it. Fifty-one yards.",
+   "visual": "play",
+   "on_screen": ""
+  },
+  {
+   "t": "line 43",
+   "vo": "Three plays later, Purdy finds Aiyuk again for the touchdown. Final, thirty-four to thirty-one. Mister Irrelevant is going to the Super Bowl.",
+   "visual": "score, stamp",
+   "on_screen": "NFC CHAMPIONSHIP \u00b7 JAN 28, 2024 | SUPER BOWL BOUND"
+  },
+  {
+   "t": "line 44",
+   "vo": "Against Kansas City, he threw for two hundred fifty-five yards, one touchdown, and no interceptions. It went to overtime. Patrick Mahomes found Mecole Hardman for the winning touchdown, with three seconds left. Twenty-five to twenty-two.",
+   "visual": "stats, headline, score",
+   "on_screen": "SUPER BOWL LVIII | OVERTIME | SUPER BOWL LVIII \u00b7 OT"
+  },
+  {
+   "t": "line 45",
+   "vo": "Chapter seven. And then twenty twenty-four happened. Six wins and nine losses in his starts. A ninety-six point one passer rating. No playoffs.",
+   "visual": "chapter, stats, stamp",
+   "on_screen": "THE DOUBT | 2024 SEASON | NO PLAYOFFS"
+  },
+  {
+   "t": "line 46",
+   "vo": "San Francisco paid him anyway. In May twenty twenty-five, he signed a five-year extension worth two hundred sixty-five million dollars.",
+   "visual": "count",
+   "on_screen": "MAY 2025 \u00b7 5-YEAR EXTENSION"
+  },
+  {
+   "t": "line 47",
+   "vo": "Then came turf toe. He missed eight games, and backup Mac Jones went five and three. If the backup wins too, the system crowd says, maybe it really is the system.",
+   "visual": "injury, count, vs",
+   "on_screen": "TURF TOE | MAC JONES AS STARTER \u00b7 2025 | "
+  },
+  {
+   "t": "line 48",
+   "vo": "But in the playoffs, Purdy went back to Philadelphia, the stadium where his elbow was torn three years earlier, and won twenty-three to nineteen. A week later, Seattle crushed them, forty-one to six. His career playoff record: five wins, three losses.",
+   "visual": "map, score, score, stamp",
+   "on_screen": "PHILADELPHIA | WILD CARD \u00b7 JAN 11, 2026 | DIVISIONAL \u00b7 JAN 17, 2026 | CAREER PLAYOFFS: 5\u20133"
+  },
+  {
+   "t": "line 49",
+   "vo": "Chapter eight. Twenty twenty-six. Eleven wins and one loss in his starts. The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot.",
+   "visual": "chapter, count, headline",
+   "on_screen": "MVP RACE | 2026 \u00b7 PURDY'S STARTS | FIRST TO CLINCH"
+  },
+  {
+   "t": "line 50",
+   "vo": "November fifteenth, in Dallas. A shootout. Up six with three and a half minutes left, Purdy hits Christian McCaffrey on a short pass to the right, and McCaffrey goes sixty-six yards to the end zone.",
+   "visual": "map, play",
+   "on_screen": "DALLAS | "
+  },
+  {
+   "t": "line 51",
+   "vo": "San Francisco wins, forty-six to forty. Purdy's line that day: twenty-two of twenty-eight, three hundred eighty-nine yards, three touchdowns, zero interceptions.",
+   "visual": "score, stats",
+   "on_screen": "NOV 15, 2026 | AT DALLAS \u00b7 NOV 15, 2026"
+  },
+  {
+   "t": "line 52",
+   "vo": "The only loss came in Atlanta, in October. Then in November, he sprained his ankle and missed a game. He came back in December and threw four touchdowns against the Giants.",
+   "visual": "headline, injury, stats",
+   "on_screen": "ONLY LOSS: AT ATLANTA | ANKLE SPRAIN | DEC 6, 2026 \u00b7 AT NY GIANTS"
+  },
+  {
+   "t": "line 53",
+   "vo": "On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage.",
+   "visual": "stats, ranks",
+   "on_screen": "2026 THROUGH DEC 13 | 2026 \u00b7 NFL RANK"
+  },
+  {
+   "t": "line 54",
+   "vo": "So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take.",
+   "visual": "question",
+   "on_screen": "ELITE OR SYSTEM?"
+  },
+  {
+   "t": "line 55",
+   "vo": "The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that.",
+   "visual": "vs",
+   "on_screen": ""
+  },
+  {
+   "t": "line 56",
+   "vo": "But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter.",
+   "visual": "bars, stats",
+   "on_screen": "CAREER PASSER RATING \u00b7 MIN. 1,500 ATT | CAREER \u00b7 THROUGH DEC 13, 2026"
+  },
+  {
+   "t": "line 57",
+   "vo": "His passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left.",
+   "visual": "bars",
+   "on_screen": "SINGLE-SEASON PASSER RATING"
+  },
+  {
+   "t": "line 58",
+   "vo": "And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is the only other player under ten to one.",
+   "visual": "count",
+   "on_screen": "MVP ODDS \u00b7 DEC 14, 2026"
+  },
+  {
+   "t": "line 59",
+   "vo": "A system doesn't do that for five seasons. Our verdict: elite. Pick two sixty-two was never irrelevant.",
+   "visual": "vs, stamp",
+   "on_screen": " | OUR VERDICT: ELITE"
+  },
+  {
+   "t": "line 60",
+   "vo": "Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy the MVP, or the best system quarterback ever? Drop it in the comments.",
+   "visual": "headline, debate",
+   "on_screen": "vs LOS ANGELES CHARGERS | "
+  },
+  {
+   "t": "line 61",
+   "vo": "Follow for more.",
+   "visual": "end",
+   "on_screen": ""
+  }
+ ]
+}

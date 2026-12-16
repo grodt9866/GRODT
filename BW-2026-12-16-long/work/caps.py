@@ -1,0 +1,77 @@
+import json,re
+U={'zero':0,'oh':0,'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10,'eleven':11,'twelve':12,'thirteen':13,'fourteen':14,'fifteen':15,'sixteen':16,'seventeen':17,'eighteen':18,'nineteen':19}
+T={'twenty':20,'thirty':30,'forty':40,'fifty':50,'sixty':60,'seventy':70,'eighty':80,'ninety':90}
+ORD={'first':1,'second':2,'third':3,'fourth':4,'fifth':5,'sixth':6,'seventh':7,'eighth':8,'ninth':9}
+SC={'hundred':100,'thousand':1000,'million':10**6}
+def val(tok):
+    """value of a single token like 'forty-two', 'twenty-seventh'; returns (n, ordinal) or None"""
+    parts=tok.split('-'); n=0; ordn=False
+    for p in parts:
+        if p in U: n+=U[p]
+        elif p in T: n+=T[p]
+        elif p in ORD: n+=ORD[p]; ordn=True
+        else: return None
+    return n,ordn
+def core(w): return re.sub(r"[^a-z\-]","",w.lower())
+def isnum(w):
+    c=core(w); return c and (val(c) is not None or c in SC or c=='point')
+def parse(ws):
+    toks=[core(w) for w in ws]; 
+    if 'point' in toks:
+        i=toks.index('point'); a=parse(ws[:i])[0]; dec=''.join(str(val(t)[0]) for t in toks[i+1:]); return a+'.'+dec, False
+    ordn=any(val(t) and val(t)[1] for t in toks if t not in SC)
+    if any(t in SC for t in toks):
+        total=0;cur=0
+        for t in toks:
+            if t in SC:
+                cur=max(cur,1)*SC[t]
+                if SC[t]>=1000: total+=cur;cur=0
+            else: cur+=val(t)[0]
+        n=total+cur; return (f"{n:,}" if n>=1000 else str(n)), ordn
+    return ''.join(str(val(t)[0]) for t in toks), ordn
+def convert(words):
+    out=[];i=0
+    while i<len(words):
+        w,t=words[i]
+        if isnum(w) and core(w)!='point':
+            j=i
+            while j<len(words) and isnum(words[j][0]) and not re.search(r'[.,?!:;]$',words[j][0]): j+=1
+            if j<len(words) and isnum(words[j][0]): j+=1   # include token that ends with punctuation
+            run=words[i:j]
+            if len(run)==1 and val(core(run[0][0])) and not val(core(run[0][0]))[1] and val(core(run[0][0]))[0]<=10 and not (i>0 and core(words[i-1][0])=='minus'):
+                out.append((w,t)); i+=1; continue
+            if core(run[0][0]) in SC and out and core(out[-1][0])=='a': t=out[-1][1]; out.pop()
+            s,o=parse([x[0] for x in run]); tail=re.findall(r'[.,?!:;]+$',run[-1][0]); 
+            if o: s+= {1:'st',2:'nd',3:'rd'}.get(int(s[-1]) if s[-1].isdigit() and not s.endswith(('11','12','13')) else 0,'th')
+            pre='−' if i>0 and core(words[i-1][0])=='minus' else ''
+            if pre: out.pop()
+            out.append((pre+s+(tail[0] if tail else ''),t)); i=j
+        else: out.append((w,t)); i+=1
+    return out
+STOP=set('a the to of and in for an at on his he by with as or'.split())
+def chunks(timing):
+    W=timing['words']; lines=timing['lines']; C=[]
+    for L in lines:
+        ws=[(w['w'],w['t']) for w in W if w['line']==L['i']]
+        ws=convert(ws)
+        # sentences
+        sent=[];cur=[]
+        for w in ws:
+            cur.append(w)
+            if re.search(r'[.?!:;,]$',w[0]): sent.append(cur);cur=[]
+        if cur: sent.append(cur)
+        for snt in sent:
+            k=0
+            while k<len(snt):
+                n=min(3,len(snt)-k)
+                if len(snt)-k==4: n=2
+                while n>1 and core(snt[k+n-1][0]) in STOP and k+n<len(snt): n-=1
+                C.append({'t':snt[k][1],'ws':[[re.sub(r'[,;:]$','',x[0]),x[1]] for x in snt[k:k+n]],'li':L['i']}); k+=n
+    for i,c in enumerate(C):
+        nxt=C[i+1]['t'] if i+1<len(C) else 1e9
+        c['end']=min(nxt, lines[c['li']]['end']+0.25)
+    return C
+if __name__=='__main__':
+    t=json.load(open('vo7/timing.json')); C=chunks(t)
+    print(' | '.join(' '.join(w[0] for w in c['ws']) for c in C[:140]))
+    json.dump(C,open('caps.json','w'))
