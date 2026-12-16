@@ -30,15 +30,12 @@ Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
 - **Music:** every video gets a track from TikTok's Commercial Music Library, added in TikTok Studio before posting. Trending pop songs aren't allowed on shop videos.
 - **Gate:** post only if Audrey scores it 8+ AND TikTok's content check says "No issues found". Otherwise save it as a TikTok draft and send Kai one short message plus a push notification with the score and the top fix. Never post below 8.
 - **Slot:** the deal video at 6:00 PM America/Denver the same day, scheduled in TikTok Studio. Never post at another time: TikTok's other slots are 12:00 AM and 6:00 AM (Shorts) and 12:00 PM (carousel), and posts must stay 5+ hours apart. If it can't be ready by 6:00 PM, post it as soon as it passes the gate but not after 7:00 PM; otherwise save it as a draft and notify Kai.
-- **SHOWCASE PRODUCTS ONLY (Kai, Dec 15, 2026: "if it finds a product and the product is not already added to the showcase, just use one that already is"):** only promote a product that is already in Kai's TikTok Shop showcase. Never add products to the showcase. If the researched pick isn't there, use a product that already is (one not promoted in the last 7 days; if every showcase product was used in the last 7 days, the one used longest ago).
+- **SHOWCASE PRODUCTS ONLY (Kai, Dec 15, 2026: "if it finds a product and the product is not already added to the showcase, just use one that already is"):** only promote a product that is already in Kai's TikTok Shop showcase. Never add products to the showcase. Never research new products: pick only from the products already listed there (step 1).
 - **PRODUCT LINK REQUIRED (Kai, Dec 15, 2026: "the shop video shouldn't post unless it has a product link"):** the product must be tagged/linked on the post in TikTok Studio before scheduling. Confirm the product shows on the post (screenshot of the product tag). If it can't be added or doesn't show, DON'T post: save it as a draft and notify Kai.
 - **Accounts:** never buy anything, never request samples, never message sellers.
 
 ## Steps
-1. **Pick the product.** Use the `tiktok-shop-product-research` skill if it's listed; otherwise do its steps: current best-seller data (web search), score candidates, pick one.
-   - Pick from Automotive, Tools & Hardware, Home Improvement or Outdoor, and something that fits the season.
-   - Skip big brands that ban AI content (e.g. SharkNinja).
-   - It must be in TikTok Studio's product picker: Add link → Products, with commission shown. Check that in Kai's Chrome (step 4) before building.
+1. **Pick the product: ONLY from Kai's showcase (Kai, Dec 15, 2026: "Only make shop videos of products listed").** Don't research or pick new products at all. In Kai's Chrome, open his TikTok Shop showcase (or TikTok Studio → Add link → Products → showcase list) and choose from the products listed there: not promoted in the last 7 days (`log.json`), passing the photo gate in step 3, fitting the season, never a big brand that bans AI content (e.g. SharkNinja). If every listed product was used in the last 7 days, take the one used longest ago. If none is usable, make no video and notify Kai with why. Never add a product to the showcase.
 2. **Get the real photos and specs.**
    - In Kai's Chrome, open the product's TikTok Shop page. Read the title, price and specs from the page text.
    - Get the full-size image URLs from the page with javascript_tool (largest `img` src values on the gallery).
