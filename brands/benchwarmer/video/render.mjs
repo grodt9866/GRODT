@@ -3,7 +3,7 @@
 import puppeteer from 'puppeteer-core'; import {mkdir} from 'node:fs/promises';
 const [page,outDir,mode,...args]=process.argv.slice(2); await mkdir(outDir,{recursive:true});
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--allow-file-access-from-files']});
-const p=await b.newPage(); await p.setViewport({width:1080,height:1920});
+const p=await b.newPage(); await p.setViewport({width:+(process.env.W||1080),height:+(process.env.H||1920)}); // W=1920 H=1080 for 16:9 long videos
 p.on('pageerror',e=>console.log('PAGEERR',e.message)); p.on('console',m=>{if(m.type()=='error')console.log('CONSOLE',m.text())});
 await p.goto('file://'+page,{waitUntil:'load'}); await p.waitForFunction('window.OPENER&&window.OPENER.ready',{timeout:60000});
 await p.evaluate(()=>document.fonts.ready);
