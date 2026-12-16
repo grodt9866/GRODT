@@ -256,7 +256,7 @@ function seek(t){
   const bd=b.end-b.t, nseg=Math.max(1,Math.round(bd/3.2)), segL=bd/nseg;
   const seg=b.spec.k==='play'?0:Math.min(nseg-1,Math.floor(lt/segL)), sl=lt-seg*segL;
   const calm=['vs','debate','bars'].includes(b.spec.k)||OVER.some(o=>o.spec.k==='stamp'&&o.t>=b.t-0.01&&o.t<b.end);
-  const fr=calm?[[1,0,0],[1.015,0,8],[0.97,0,-6],[1.015,0,8]][seg%4]:[[1,0,0],[1.1,-40,25],[0.92,30,-15],[1.1,50,20]][seg%4];
+  const fr=calm?(['vs','debate'].includes(b.spec.k)?[[1,0,0],[1.03,0,-10],[0.93,0,-12],[1.03,0,-10]]:[[1,0,0],[1.07,-30,-18],[0.92,25,-14],[1.07,30,-18]])[seg%4]:[[1,0,0],[1.1,-40,25],[0.92,30,-15],[1.1,50,20]][seg%4];
   const ent=eo(sl/0.35);const z=fr[0]*(1+0.01*sl)*(seg===0?lerp(1.04,1,ent):1);
   $('cam').style.transform=b.spec.k==='play'?'none':`translate(${fr[1]}px,${fr[2]}px) scale(${z})`;
   const SP=[['20%','30%','#2c4a6b'],['80%','65%','#4a2e1c'],['50%','20%','#24493a'],['75%','25%','#3d3a5c']][(b.id+seg)%4];
