@@ -277,26 +277,23 @@
     [
      null,
      {
-      "k": "stats",
-      "kick": "JUNIOR YEAR \u00b7 2016",
+      "k": "bars",
+      "kick": "PERRY HS \u00b7 TD PASSES BY SEASON",
       "items": [
        [
+        "2015",
+        8,
+        0
+       ],
+       [
+        "2016",
         42,
-        "TD PASSES"
-       ],
-       [
-        333,
-        "PASS YDS / GAME",
-        "",
-        "",
-        "+"
-       ],
-       [
-        842,
-        "RUSH YDS"
+        1
        ]
       ],
-      "src": "SI HIGH SCHOOL \u00b7 MAXPREPS"
+      "dec": 0,
+      "tag": "",
+      "src": "SI HIGH SCHOOL"
      }
     ],
     [
@@ -315,23 +312,28 @@
     [
      null,
      {
-      "k": "stats",
-      "kick": "SENIOR YEAR \u00b7 2017",
+      "k": "bars",
+      "kick": "PERRY HS \u00b7 TD PASSES BY SEASON",
       "items": [
        [
-        4410,
-        "PASS YDS"
+        "2015",
+        8,
+        0
        ],
        [
+        "2016",
+        42,
+        0
+       ],
+       [
+        "2017",
         57,
-        "TD PASSES"
-       ],
-       [
-        1106,
-        "RUSH YDS"
+        1
        ]
       ],
-      "src": "MAXPREPS"
+      "dec": 0,
+      "tag": "",
+      "src": "SI HIGH SCHOOL \u00b7 MAXPREPS"
      }
     ],
     [
@@ -377,28 +379,11 @@
     [
      null,
      {
-      "k": "bars",
-      "kick": "PERRY HS \u00b7 TD PASSES BY SEASON",
-      "items": [
-       [
-        "2015",
-        8,
-        0
-       ],
-       [
-        "2016",
-        42,
-        0
-       ],
-       [
-        "2017",
-        57,
-        1
-       ]
-      ],
-      "dec": 0,
-      "tag": "CAREER: 107 TD \u00b7 8,932 PASS YDS",
-      "src": "SI HIGH SCHOOL \u00b7 MAXPREPS"
+      "k": "count",
+      "kick": "PERRY HS CAREER",
+      "n": 107,
+      "sub": "TD PASSES \u00b7 8,932 PASS YDS",
+      "src": "MAXPREPS"
      }
     ]
    ]
@@ -860,7 +845,7 @@
      {
       "k": "headline",
       "kick": "TODAY",
-      "h": "MR. RELEVANT",
+      "h": "MR. <span class=\"ir\">IR</span>RELEVANT",
       "sub": "HIS LISTED NICKNAME",
       "src": "PRO-FOOTBALL-REFERENCE"
      }
@@ -904,7 +889,7 @@
         "PASS TD"
        ]
       ],
-      "src": "PRO-FOOTBALL-REFERENCE"
+      "src": "ESPN GAME LOG"
      }
     ],
     [
@@ -1463,22 +1448,22 @@
     [
      null,
      {
-      "k": "stats",
-      "kick": "2024 SEASON",
+      "k": "bars",
+      "kick": "TD PASSES \u00b7 2023 vs 2024",
       "items": [
        [
-        3864,
-        "PASS YDS"
+        "2023",
+        31,
+        0
        ],
        [
+        "2024",
         20,
-        "PASS TD"
-       ],
-       [
-        12,
-        "INT"
+        1
        ]
       ],
+      "dec": 0,
+      "tag": "12 INT IN 2024",
       "src": "PRO-FOOTBALL-REFERENCE"
      }
     ]
@@ -1785,18 +1770,10 @@
     [
      null,
      {
-      "k": "stats",
+      "k": "count",
       "kick": "DEC 6, 2026 \u00b7 AT NY GIANTS",
-      "items": [
-       [
-        308,
-        "PASS YDS"
-       ],
-       [
-        4,
-        "PASS TD"
-       ]
-      ],
+      "n": 4,
+      "sub": "TD PASSES \u00b7 308 PASS YDS",
       "src": "PRO-FOOTBALL-REFERENCE"
      }
     ]
@@ -1824,23 +1801,10 @@
     [
      null,
      {
-      "k": "stats",
+      "k": "count",
       "kick": "2026 THROUGH DEC 13",
-      "items": [
-       [
-        29,
-        "PASS TD"
-       ],
-       [
-        5,
-        "INT"
-       ],
-       [
-        71.3,
-        "COMP %",
-        "1"
-       ]
-      ],
+      "n": 29,
+      "sub": "TD PASSES \u00b7 5 INT \u00b7 71.3 COMP %",
       "src": "PRO-FOOTBALL-REFERENCE"
      }
     ],
@@ -2041,6 +2005,20 @@
       "k": "debate",
       "a": "ELITE",
       "b": "SYSTEM"
+     }
+    ],
+    [
+     "drop",
+     {
+      "k": "stamp",
+      "txt": "COMMENT: ELITE OR SYSTEM"
+     }
+    ],
+    [
+     "mister",
+     {
+      "k": "stamp",
+      "txt": "MR. RELEVANT"
      }
     ]
    ]

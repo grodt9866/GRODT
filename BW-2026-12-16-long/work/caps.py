@@ -76,6 +76,6 @@ def chunks(timing):
         c['end']=min(nxt, lines[c['li']]['end']+0.25)
     return C
 if __name__=='__main__':
-    t=json.load(open('vo8/timing.json')); C=chunks(t)
+    t=json.load(open('vo9/timing.json')); C=chunks(t)
     print(' | '.join(' '.join(w[0] for w in c['ws']) for c in C[:140]))
     json.dump(C,open('caps.json','w'))

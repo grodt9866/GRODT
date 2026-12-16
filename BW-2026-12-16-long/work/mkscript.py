@@ -36,14 +36,14 @@ p(2,"Chapter two. Perry High School in Gilbert. And the start was not pretty. As
   (None,{"k":"chapter","n":2,"name":"HIGH SCHOOL","year":"2015–2017"}),
   ("as",{"k":"count","kick":"SOPHOMORE YEAR · PERRY HS","n":8,"sub":"TD PASSES · 11 INTERCEPTIONS","src":"SI HIGH SCHOOL"}))
 p(2,"Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game.",
-  (None,{"k":"stats","kick":"JUNIOR YEAR · 2016","items":[[42,"TD PASSES"],[333,"PASS YDS / GAME","","","+"],[842,"RUSH YDS"]],"src":"SI HIGH SCHOOL · MAXPREPS"}),
+  (None,{"k":"bars","kick":"PERRY HS · TD PASSES BY SEASON","items":[["2015",8,0],["2016",42,1]],"dec":0,"tag":"","src":"SI HIGH SCHOOL"}),
   ("perry",{"k":"stamp","txt":"STATE TITLE GAME"}))
 p(2,"As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards. The next-best passer in Arizona that year? Spencer Rattler, with forty-five.",
-  (None,{"k":"stats","kick":"SENIOR YEAR · 2017","items":[[4410,"PASS YDS"],[57,"TD PASSES"],[1106,"RUSH YDS"]],"src":"MAXPREPS"}),
+  (None,{"k":"bars","kick":"PERRY HS · TD PASSES BY SEASON","items":[["2015",8,0],["2016",42,0],["2017",57,1]],"dec":0,"tag":"","src":"SI HIGH SCHOOL · MAXPREPS"}),
   ("an",{"k":"stamp","txt":"ARIZONA 6A RECORD"}),
   ("next-best",{"k":"bars","kick":"ARIZONA 2017 · TD PASSES","items":[["PURDY · PERRY",57,1],["RATTLER · PINNACLE",45,0],["CRUZ · CASTEEL",40,0]],"dec":0,"tag":"#1 IN THE STATE","src":"MAXPREPS 2017 ARIZONA PASSING LEADERS"}))
 p(2,"Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
-  (None,{"k":"bars","kick":"PERRY HS · TD PASSES BY SEASON","items":[["2015",8,0],["2016",42,0],["2017",57,1]],"dec":0,"tag":"CAREER: 107 TD · 8,932 PASS YDS","src":"SI HIGH SCHOOL · MAXPREPS"}))
+  (None,{"k":"count","kick":"PERRY HS CAREER","n":107,"sub":"TD PASSES · 8,932 PASS YDS","src":"MAXPREPS"}))
 p(2,"In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
   (None,{"k":"stats","kick":"2017 6A STATE FINAL","items":[[322,"PASS YDS"],[5,"TD PASSES"],[131,"RUSH YDS"]],"src":"MAXPREPS"}),
   ("perry",{"k":"score","kick":"2017 6A STATE FINAL","a":["CHANDLER",49],"b":["PERRY",42],"note":"FINAL"}))
@@ -89,11 +89,11 @@ p(4,"He was the first quarterback to be Mister Irrelevant since Chad Kelly, in t
   (None,{"k":"headline","kick":"APRIL 30, 2022 · DRAFT HISTORY","h":"FIRST QB TO GO LAST SINCE 2017","sub":"CHAD KELLY · DENVER","src":"NFL.COM"}))
 # 5 ROOKIE
 p(4,"Today, Pro-Football-Reference lists his nickname as Mister Relevant.",
-  (None,{"k":"headline","kick":"TODAY","h":"MR. RELEVANT","sub":"HIS LISTED NICKNAME","src":"PRO-FOOTBALL-REFERENCE"}))
+  (None,{"k":"headline","kick":"TODAY","h":"MR. <span class=\"ir\">IR</span>RELEVANT","sub":"HIS LISTED NICKNAME","src":"PRO-FOOTBALL-REFERENCE"}))
 p(5,"Chapter five. December fourth, twenty twenty-two, against Miami. Jimmy Garoppolo goes down with a broken foot, and the last pick in the draft walks on the field. He throws two touchdowns. San Francisco wins, thirty-three to seventeen.",
   (None,{"k":"chapter","n":5,"name":"ROOKIE","year":"2022"}),
   ("jimmy",{"k":"headline","kick":"DEC 4, 2022","h":"STARTER DOWN","sub":"GAROPPOLO OUT · PURDY IN"}),
-  ("he",{"k":"stats","kick":"DEC 4, 2022 vs MIAMI","items":[[210,"PASS YDS"],[2,"PASS TD"]],"src":"PRO-FOOTBALL-REFERENCE"}),
+  ("he",{"k":"stats","kick":"DEC 4, 2022 vs MIAMI","items":[[210,"PASS YDS"],[2,"PASS TD"]],"src":"ESPN GAME LOG"}),
   ("san",{"k":"score","kick":"DEC 4, 2022","a":["SAN FRANCISCO",33],"b":["MIAMI",17],"note":"FINAL"}))
 p(5,"One week later, his first NFL start. The opponent? Tom Brady.",
   (None,{"k":"headline","kick":"DEC 11, 2022","h":"FIRST START vs TOM BRADY","sub":"SAN FRANCISCO vs TAMPA BAY"}))
@@ -148,7 +148,7 @@ p(8,"Chapter seven. And then twenty twenty-four happened. Six wins and nine loss
   ("six",{"k":"stats","kick":"2024 SEASON","items":[[6,"WINS"],[9,"LOSSES"],[96.1,"PASSER RATING","1"]],"src":"PRO-FOOTBALL-REFERENCE"}),
   ("no",{"k":"stamp","txt":"NO PLAYOFFS"}))
 p(8,"Three thousand eight hundred sixty-four yards. Twenty touchdowns, and twelve interceptions.",
-  (None,{"k":"stats","kick":"2024 SEASON","items":[[3864,"PASS YDS"],[20,"PASS TD"],[12,"INT"]],"src":"PRO-FOOTBALL-REFERENCE"}))
+  (None,{"k":"bars","kick":"TD PASSES · 2023 vs 2024","items":[["2023",31,0],["2024",20,1]],"dec":0,"tag":"12 INT IN 2024","src":"PRO-FOOTBALL-REFERENCE"}))
 p(8,"San Francisco paid him anyway. In May twenty twenty-five, he signed a five-year extension worth two hundred sixty-five million dollars.",
   (None,{"k":"count","kick":"MAY 2025 · 5-YEAR EXTENSION","n":265,"pre":"$","suf":"M","src":"NBC SPORTS / PFT"}))
 p(8,"Then came turf toe. He missed eight games, and backup Mac Jones went five and three. If the backup wins as well, the system crowd says, maybe it really is the system.",
@@ -178,11 +178,11 @@ p(9,"San Francisco wins, forty-six to forty. Purdy's line that day: twenty-two o
 p(9,"One week later, against Minnesota, he sprained his ankle, and missed the next game.",
   (None,{"k":"injury","h":"ANKLE SPRAIN","sub":"NOV 22, 2026 · MISSED 1 GAME"}))
 p(9,"He came back in December, and threw four touchdowns against the Giants.",
-  (None,{"k":"stats","kick":"DEC 6, 2026 · AT NY GIANTS","items":[[308,"PASS YDS"],[4,"PASS TD"]],"src":"PRO-FOOTBALL-REFERENCE"}))
+  (None,{"k":"count","kick":"DEC 6, 2026 · AT NY GIANTS","n":4,"sub":"TD PASSES · 308 PASS YDS","src":"PRO-FOOTBALL-REFERENCE"}))
 p(9,"The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot.",
   (None,{"k":"headline","kick":"DEC 13, 2026","h":"FIRST TO CLINCH","sub":"49ERS 12–1 · NFC WEST CHAMPIONS"}))
 p(9,"On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage.",
-  (None,{"k":"stats","kick":"2026 THROUGH DEC 13","items":[[29,"PASS TD"],[5,"INT"],[71.3,"COMP %","1"]],"src":"PRO-FOOTBALL-REFERENCE"}),
+  (None,{"k":"count","kick":"2026 THROUGH DEC 13","n":29,"sub":"TD PASSES · 5 INT · 71.3 COMP %","src":"PRO-FOOTBALL-REFERENCE"}),
   ("leads",{"k":"ranks","kick":"2026 · NFL RANK","items":["PASSER RATING","YDS / ATTEMPT","COMPLETION %"],"src":"SF STANDARD, DEC 13, 2026"}))
 p(9,"This season, his passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left.",
   (None,{"k":"bars","kick":"SINGLE-SEASON PASSER RATING","items":[["RODGERS 2011",122.5,0],["PURDY 2026",120.3,1]],"tag":"4 GAMES LEFT","src":"SF STANDARD, DEC 13, 2026"}))
@@ -201,7 +201,9 @@ p(10,"A system doesn't make you number one all-time. Our verdict: elite. Pick tw
   ("our",{"k":"stamp","txt":"OUR VERDICT: ELITE"}))
 p(10,"Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy elite, or just Shanahan's system? Drop elite or system in the comments. And send this to the friend who still calls him Mister Irrelevant.",
   (None,{"k":"headline","kick":"NEXT · THURSDAY NIGHT","h":"AT LOS ANGELES CHARGERS","sub":"DEC 17, 2026"}),
-  ("is",{"k":"debate","a":"ELITE","b":"SYSTEM"}))
+  ("is",{"k":"debate","a":"ELITE","b":"SYSTEM"}),
+  ("drop",{"k":"stamp","txt":"COMMENT: ELITE OR SYSTEM"}),
+  ("mister",{"k":"stamp","txt":"MR. RELEVANT"}))
 p(10,"Follow for more.",(None,{"k":"end"}))
 def first(sub):
     return next(i for i,x in enumerate(P) if x["t"].startswith(sub))

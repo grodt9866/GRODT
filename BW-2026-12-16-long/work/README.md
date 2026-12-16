@@ -1,8 +1,9 @@
-BW-2026-12-16-long v8 work files (Brock Purdy, FROM BIRTH TO THE NFL, 16:9, 10:24). v7 files kept (vo7/).
-Rebuild v8: flac -> wav (ffmpeg -i x.flac x.wav) into vo8/, python3 build.py (scene.html + vo8/timing.json + script_draft.json -> out.html),
+BW-2026-12-16-long v9 work files (Brock Purdy, FROM BIRTH TO THE NFL, 16:9, 10:24). vo9 = vo8 raws with raw_28 replaced (vo9/raw_28.flac); copy vo8/raw_*.flac then overwrite 28.
+Rebuild v8: flac -> wav (ffmpeg -i x.flac x.wav) into vo8/, python3 build.py (scene.html + vo9/timing.json + script_draft.json -> out.html),
 render: W=1920 H=1080 node render16.mjs out.html frames range <a> <z> 30 (4 chunks in parallel ~9 min),
-music: node beats.mjs out.html > beats8.json (cues/chapters), python3 kit/mix.py cues<k>.json vo8/vo.wav mix<k>.wav (k=0,1,2), python3 xfade.py -> mix_raw.wav,
+music: node beats.mjs out.html > beats8.json (cues/chapters), python3 kit/mix.py cues<k>.json vo9/vo.wav mix<k>.wav (k=0,1,2), python3 xfade.py -> mix_raw.wav,
 mux: ffmpeg -framerate 30 -i frames/f%05d.jpg -i mix_raw.wav -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -af loudnorm=I=-14.5:TP=-3:LRA=7 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4
 Captions need Inter (apt fonts-inter; scene loads /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf).
 Script edits: mkscript.py -> script_draft.json; voice new lines with Speko Edward (no instructions), save as vo8/raw_<index>.wav, then voice.py script.json --raw vo8, align.py in vo8.
 v8 changes vs v7: see revision8.json (answers Audrey r5 = review_v7.json).
+v9 changes vs v8: see revision9.json (answers Audrey r6 = review_v8.json).
