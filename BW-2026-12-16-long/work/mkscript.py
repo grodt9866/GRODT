@@ -34,15 +34,16 @@ p(1,"He didn't play tackle football until he was twelve. And when the coaches as
 # 2 HIGH SCHOOL
 p(2,"Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions.",
   (None,{"k":"chapter","n":2,"name":"HIGH SCHOOL","year":"2015–2017"}),
-  ("as",{"k":"stats","kick":"SOPHOMORE YEAR · PERRY HS","items":[[8,"TD PASSES"],[11,"INTERCEPTIONS"]],"src":"SI HIGH SCHOOL"}))
+  ("as",{"k":"count","kick":"SOPHOMORE YEAR · PERRY HS","n":8,"sub":"TD PASSES · 11 INTERCEPTIONS","src":"SI HIGH SCHOOL"}))
 p(2,"Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game.",
   (None,{"k":"stats","kick":"JUNIOR YEAR · 2016","items":[[42,"TD PASSES"],[333,"PASS YDS / GAME","","","+"],[842,"RUSH YDS"]],"src":"SI HIGH SCHOOL · MAXPREPS"}),
   ("perry",{"k":"stamp","txt":"STATE TITLE GAME"}))
-p(2,"As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards.",
+p(2,"As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards. The next-best passer in Arizona that year? Spencer Rattler, with forty-five.",
   (None,{"k":"stats","kick":"SENIOR YEAR · 2017","items":[[4410,"PASS YDS"],[57,"TD PASSES"],[1106,"RUSH YDS"]],"src":"MAXPREPS"}),
-  ("an",{"k":"stamp","txt":"ARIZONA 6A RECORD"}))
+  ("an",{"k":"stamp","txt":"ARIZONA 6A RECORD"}),
+  ("next-best",{"k":"bars","kick":"ARIZONA 2017 · TD PASSES","items":[["PURDY · PERRY",57,1],["RATTLER · PINNACLE",45,0],["CRUZ · CASTEEL",40,0]],"dec":0,"tag":"#1 IN THE STATE","src":"MAXPREPS 2017 ARIZONA PASSING LEADERS"}))
 p(2,"Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
-  (None,{"k":"stats","kick":"PERRY HS CAREER","items":[[8932,"PASS YDS"],[107,"TD PASSES"]],"src":"MAXPREPS"}))
+  (None,{"k":"bars","kick":"PERRY HS · TD PASSES BY SEASON","items":[["2015",8,0],["2016",42,0],["2017",57,1]],"dec":0,"tag":"CAREER: 107 TD · 8,932 PASS YDS","src":"SI HIGH SCHOOL · MAXPREPS"}))
 p(2,"In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
   (None,{"k":"stats","kick":"2017 6A STATE FINAL","items":[[322,"PASS YDS"],[5,"TD PASSES"],[131,"RUSH YDS"]],"src":"MAXPREPS"}),
   ("perry",{"k":"score","kick":"2017 6A STATE FINAL","a":["CHANDLER",49],"b":["PERRY",42],"note":"FINAL"}))
@@ -59,11 +60,10 @@ p(3,"October sixth, twenty eighteen, at Oklahoma State. The freshman went eighte
   (None,{"k":"headline","kick":"OCT 6, 2018","h":"FRESHMAN TAKES OVER","sub":"AT OKLAHOMA STATE"}),
   ("went",{"k":"stats","kick":"FRESHMAN AT OKLAHOMA STATE","items":[[318,"PASS YDS"],[4,"PASS TD"],[84,"RUSH YDS"]],"src":"SPORTS-REFERENCE"}),
   ("iowa",{"k":"score","kick":"OCT 6, 2018","a":["IOWA STATE",48],"b":["OKLAHOMA STATE",42],"note":"FINAL"}))
-p(3,"That season, Iowa State went eight and two in the games he played.",
-  (None,{"k":"count","kick":"2018 · GAMES PURDY PLAYED","n":8,"suf":"–2","src":"SPORTS-REFERENCE"}))
-p(3,"He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve.",
+p(3,"He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve. Jalen Hurts, at Oklahoma, finished second.",
   (None,{"k":"count","kick":"FIRST 9 STARTS","n":7,"suf":"–2","sub":"WINS – LOSSES","src":"PRO FOOTBALL NETWORK"}),
-  ("as",{"k":"count","kick":"2019 · SOPHOMORE","n":3982,"sub":"PASS YDS · #1 IN THE BIG 12","src":"SPORTS-REFERENCE · PFN"}))
+  ("as",{"k":"count","kick":"2019 · SOPHOMORE","n":3982,"sub":"PASS YDS · #1 IN THE BIG 12","src":"SPORTS-REFERENCE · PFN"}),
+  ("jalen",{"k":"bars","kick":"2019 BIG 12 · PASSING YARDS","items":[["PURDY · IOWA STATE",3982,1],["HURTS · OKLAHOMA",3851,0],["EHLINGER · TEXAS",3663,0]],"dec":0,"tag":"#1 IN THE BIG 12","src":"ESPN 2019 BIG 12 LEADERS"}))
 p(3,"In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game.",
   (None,{"k":"map","pins":["ames","glendale"],"line":["ames","glendale"],"label":"FIESTA BOWL","chip":"JAN 2, 2021","zoom":[330,320,1.5]}),
   ("iowa",{"k":"score","kick":"FIESTA BOWL · JAN 2, 2021","a":["IOWA STATE",34],"b":["OREGON",17],"note":"OFFENSIVE PLAYER OF THE GAME: PURDY"}))
@@ -199,9 +199,9 @@ p(10,"But here's what flips it. No quarterback with at least fifteen hundred att
 p(10,"A system doesn't make you number one all-time. Our verdict: elite. Pick two sixty-two was never irrelevant.",
   (None,{"k":"vs","l":"ELITE","r":"SYSTEM","li":["#1 CAREER RATING (1,500+ ATT)","#2 CAREER YDS / ATT","41–16 AS A STARTER"],"ri":["McCAFFREY + AIYUK","SHANAHAN'S OFFENSE","2024: 6–9","BACKUP WENT 5–3"],"win":"l","keep":1}),
   ("our",{"k":"stamp","txt":"OUR VERDICT: ELITE"}))
-p(10,"Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy the MVP, or the best system quarterback ever? Drop it in the comments. And send this to the friend who still calls him Mister Irrelevant.",
+p(10,"Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy elite, or just Shanahan's system? Drop elite or system in the comments. And send this to the friend who still calls him Mister Irrelevant.",
   (None,{"k":"headline","kick":"NEXT · THURSDAY NIGHT","h":"AT LOS ANGELES CHARGERS","sub":"DEC 17, 2026"}),
-  ("so",{"k":"debate","a":"MVP","b":"BEST SYSTEM QB EVER"}))
+  ("is",{"k":"debate","a":"ELITE","b":"SYSTEM"}))
 p(10,"Follow for more.",(None,{"k":"end"}))
 def first(sub):
     return next(i for i,x in enumerate(P) if x["t"].startswith(sub))

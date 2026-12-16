@@ -2,9 +2,9 @@
 <html><head><meta charset="utf-8">
 <!-- BENCHWARMER long video (16:9): "FROM BIRTH TO THE NFL" graphics engine. Deterministic: OPENER.seek(t) sets every style from t. -->
 <style>
-@font-face{font-family:Anton;src:url(file:///home/runner/.fonts/Anton-Regular.ttf)}
+@font-face{font-family:Anton;src:url(file:///home/runner/.fonts/Anton-Regular.ttf)}@font-face{font-family:Inter;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}@font-face{font-family:Inter;font-weight:700;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}
 html,body{margin:0;background:#000;overflow:hidden}
-#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:'DejaVu Sans',sans-serif;color:#F4F4F4;
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,sans-serif;color:#F4F4F4;
   background:radial-gradient(1400px 900px at 50% 35%,#18283b 0%,#0c141e 55%,#070b11 100%)}
 #bglines{position:absolute;inset:-200px;opacity:.06;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 160px)}
 #wm{position:absolute;left:36px;top:30px;height:54px;opacity:.8;z-index:50}
@@ -39,7 +39,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 .bar{position:absolute;left:200px;height:150px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;box-sizing:border-box;font-family:Anton;font-size:64px;overflow:hidden;white-space:nowrap}
 .bar .v{font-size:100px}
 #cap{position:absolute;left:0;right:0;top:868px;height:96px;display:flex;justify-content:center;align-items:center;z-index:40}
-#cap span.p{background:rgba(8,12,18,.9);border-radius:20px;padding:8px 30px;font-weight:bold;font-size:60px;color:#F4F4F4;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+#cap span.p{background:rgba(8,12,18,.9);border-radius:20px;padding:8px 30px;font-family:Inter;font-weight:800;font-size:60px;color:#F4F4F4;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.35)}
 #cap i{font-style:normal}#cap i.on{color:#FF762E}
 #rib{position:absolute;left:60px;right:60px;top:985px;height:80px;z-index:40}
 #rib .ln{position:absolute;left:40px;right:40px;top:12px;height:8px;background:#2a3a4d;border-radius:4px}
@@ -120,7 +120,7 @@ const mk=(h)=>{const d=document.createElement('div');d.className='card';d.innerH
 const B={};
 B.count=s=>mk(`<div class="kick" style="top:110px">${s.kick}</div><div class="huge n" style="top:230px;font-size:330px"></div>${s.sub?`<div class="sub" style="top:560px">${s.sub}</div>`:''}`);
 B.stats=s=>mk(`<div class="kick" style="top:110px">${s.kick}</div><div class="tiles">${s.items.map(it=>`<div class="tile"><div class="n"></div><div class="l">${it[1]}</div></div>`).join('')}</div>`);
-B.bars=s=>{const mx=Math.max(...s.items.map(x=>x[1]))*1.04;return mk(`<div class="kick" style="top:110px">${s.kick}</div>${s.items.map((it,i)=>`<div class="bar" style="top:${(s.items.length>1?250:330)+i*190}px;background:${it[2]?'#FF762E':'#2a3a4d'};color:${it[2]?'#111820':'#F4F4F4'}"><span>${it[0]}</span><span class="v"></span></div>`).join('')}<div class="chip tg" style="top:${s.items.length>1?640:560}px"><span>${s.tag}</span></div>`)};
+B.bars=s=>{const mx=Math.max(...s.items.map(x=>x[1]))*1.04;return mk(`<div class="kick" style="top:110px">${s.kick}</div>${s.items.map((it,i)=>`<div class="bar" style="top:${s.items.length>2?185+i*160:(s.items.length>1?250:330)+i*190}px;background:${it[2]?'#FF762E':'#2a3a4d'};color:${it[2]?'#111820':'#F4F4F4'}"><span>${it[0]}</span><span class="v"></span></div>`).join('')}<div class="chip tg" style="top:${s.items.length>2?680:(s.items.length>1?640:560)}px"><span>${s.tag}</span></div>`)};
 B.question=s=>mk(`<div class="kick" style="top:150px">THE QUESTION</div><div class="huge q" style="top:260px;left:100px;right:100px;font-size:150px">${s.q}</div>${s.chip?`<div class="chip qc" style="top:560px"><span>${s.chip}</span></div>`:''}`);
 B.vs=s=>mk(`<div class="vsc L${Math.max(s.li.length,s.ri.length)>=4?" sm":""}" style="left:150px;background:#2a1a10;border:5px solid #FF762E"><div class="hd" style="color:#FF762E">${s.l}</div>${s.li.length?'':'<div class="huge qm" style="top:200px;font-size:300px;color:#FF762E">?</div>'}${s.li.map(x=>`<div class="it">${x}</div>`).join('')}</div>
  <div class="vsc R${Math.max(s.li.length,s.ri.length)>=4?" sm":""}" style="left:990px;background:#151f2b;border:5px solid #687684"><div class="hd" style="color:#c9d3dd">${s.r}</div>${s.ri.length?'':'<div class="huge qm" style="top:200px;font-size:300px;color:#687684">?</div>'}${s.ri.map(x=>`<div class="it">${x}</div>`).join('')}</div>
@@ -187,7 +187,7 @@ const U={};
 const counter=(el,v,lt,dec,pre,suf,dur)=>{const u=eo(lt/(dur||0.9));el.textContent=(pre||'')+fmt(v*u,dec)+(suf||'')};
 U.count=(d,s,lt,b)=>{const n=d.querySelector('.n');counter(n,s.n,lt,s.dec,s.pre,s.suf);n.style.transform=`scale(${lt<0.9?1:1+0.18*Math.max(0,1-(lt-0.9)/0.25)})`};
 U.stats=(d,s,lt,b)=>{d.querySelectorAll('.tile').forEach((el,i)=>{const it=s.items[i];const l=lt-i*0.35;el.style.opacity=l<0?0:1;el.style.transform=`translateY(${(1-eo(l/0.35))*80}px)`;counter(el.querySelector('.n'),it[0],Math.max(0,l),it[2],it[3],it[4],0.8)})};
-U.bars=(d,s,lt,b)=>{const mx=Math.max(...s.items.map(x=>x[1]))*1.04;d.querySelectorAll('.bar').forEach((el,i)=>{const it=s.items[i];const l=Math.max(0,lt-i*0.5);const u=eo(l/1.1);el.style.width=(320+1180*(it[1]/mx)*u)+'px';el.querySelector('.v').textContent=fmt(it[1]*u,1)});
+U.bars=(d,s,lt,b)=>{const mx=Math.max(...s.items.map(x=>x[1]))*1.04;d.querySelectorAll('.bar').forEach((el,i)=>{const it=s.items[i];const l=Math.max(0,lt-i*0.5);const u=eo(l/1.1);el.style.width=(320+1180*(it[1]/mx)*u)+'px';el.querySelector('.v').textContent=fmt(it[1]*u,s.dec??1)});
   const tg=d.querySelector('.tg');const u=eo((lt-1.3)/0.25);tg.style.opacity=lt<1.3?0:1;tg.style.transform=`scale(${lerp(1.8,1,u)})`};
 U.question=(d,s,lt)=>{const q=d.querySelector('.q');q.style.transform=`scale(${lerp(1.3,1,eo(lt/0.3))})`;q.style.opacity=clamp(lt/0.2,0,1);const c=d.querySelector('.qc');if(c){c.style.opacity=lt>0.8?1:0;c.style.transform=`scale(${lerp(1.6,1,eo((lt-0.8)/0.2))})`}};
 U.vs=(d,s,lt)=>{const L=d.querySelectorAll('.L .it'),R=d.querySelectorAll('.R .it');
@@ -255,7 +255,8 @@ function seek(t){
   // camera: entry punch, slow drift, reframe every 4 s inside long beats (no hold over 6 s)
   const bd=b.end-b.t, nseg=Math.max(1,Math.round(bd/3.2)), segL=bd/nseg;
   const seg=b.spec.k==='play'?0:Math.min(nseg-1,Math.floor(lt/segL)), sl=lt-seg*segL;
-  const fr=[[1,0,0],[1.1,-40,25],[0.92,30,-15],[1.1,50,20]][seg%4];
+  const calm=['vs','debate','bars'].includes(b.spec.k)||OVER.some(o=>o.spec.k==='stamp'&&o.t>=b.t-0.01&&o.t<b.end);
+  const fr=calm?[[1,0,0],[1.015,0,8],[0.97,0,-6],[1.015,0,8]][seg%4]:[[1,0,0],[1.1,-40,25],[0.92,30,-15],[1.1,50,20]][seg%4];
   const ent=eo(sl/0.35);const z=fr[0]*(1+0.01*sl)*(seg===0?lerp(1.04,1,ent):1);
   $('cam').style.transform=b.spec.k==='play'?'none':`translate(${fr[1]}px,${fr[2]}px) scale(${z})`;
   const SP=[['20%','30%','#2c4a6b'],['80%','65%','#4a2e1c'],['50%','20%','#24493a'],['75%','25%','#3d3a5c']][(b.id+seg)%4];
@@ -266,7 +267,7 @@ function seek(t){
   let ov=null;for(const o of OVER){if(o.t<=t&&o.t>=b.t-0.01&&t<b.end)ov=o}
   const sp=$('stampL'),cp=$('chipL');sp.style.display='none';cp.style.display='none';STAMPT=(ov&&ov.spec.k==='stamp')?ov.t:-1;
   if(ov){const l=t-ov.t;const el=ov.spec.k==='stamp'?sp:cp;el.style.display='block';el.querySelector('span').textContent=ov.spec.txt;const lowS=ov.spec.k==='stamp'&&['stats','count'].includes(b.spec.k);el.querySelector('span').style.fontSize=lowS?'84px':'';el.querySelector('span').style.transform=`scale(${lerp(1.12,1,eo(l/0.15))}) rotate(${lowS?-2:-4}deg)`;el.style.opacity=clamp(l/0.08,0,1);
-    if(ov.spec.k==='stamp'&&b.spec.k==='play')sp.style.top='300px';else if(ov.spec.k==='stamp'&&b.spec.k==='vs')sp.style.top='655px';else if(ov.spec.k==='stamp'&&['stats','count'].includes(b.spec.k))sp.style.top='736px';else sp.style.top='690px'}
+    if(ov.spec.k==='stamp'&&b.spec.k==='play')sp.style.top='300px';else if(ov.spec.k==='stamp'&&b.spec.k==='vs')sp.style.top='655px';else if(ov.spec.k==='stamp'&&['stats','count'].includes(b.spec.k))sp.style.top='712px';else sp.style.top='690px'}
   // flash on stamps / chapter cards / touchdowns
   let fl=0;if(ov&&ov.spec.k==='stamp'){const l=t-ov.t;fl=Math.max(fl,0.3*(1-l/0.15))}if(b.spec.k==='chapter'){fl=Math.max(fl,0.35*(1-lt/0.15))}if(d._flash)fl=Math.max(fl,0.3);
   $('flash').style.opacity=clamp(fl,0,1);

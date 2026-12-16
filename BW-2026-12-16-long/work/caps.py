@@ -35,10 +35,14 @@ def convert(words):
         w,t=words[i]
         if isnum(w) and core(w)!='point':
             j=i
-            while j<len(words) and isnum(words[j][0]) and not re.search(r'[.,?!:;]$',words[j][0]): j+=1
-            if j<len(words) and isnum(words[j][0]): j+=1   # include token that ends with punctuation
+            while j<len(words) and isnum(words[j][0]) and not re.search(r'[.,?!:;]$',words[j][0]):
+                j+=1
+                v=val(core(words[j-1][0]))
+                if v and v[1]: break   # an ordinal ends a number ('first nine' is 1st + 9, never 19th)
+            else:
+                if j<len(words) and isnum(words[j][0]): j+=1   # include token that ends with punctuation
             run=words[i:j]
-            if len(run)==1 and val(core(run[0][0])) and not val(core(run[0][0]))[1] and val(core(run[0][0]))[0]<=10 and not (i>0 and core(words[i-1][0])=='minus'):
+            if len(run)==1 and val(core(run[0][0])) and val(core(run[0][0]))[0]<=10 and not (i>0 and core(words[i-1][0])=='minus'):
                 out.append((w,t)); i+=1; continue
             if core(run[0][0]) in SC and out and core(out[-1][0])=='a': t=out[-1][1]; out.pop()
             s,o=parse([x[0] for x in run]); tail=re.findall(r'[.,?!:;]+$',run[-1][0]); 
@@ -72,6 +76,6 @@ def chunks(timing):
         c['end']=min(nxt, lines[c['li']]['end']+0.25)
     return C
 if __name__=='__main__':
-    t=json.load(open('vo7/timing.json')); C=chunks(t)
+    t=json.load(open('vo8/timing.json')); C=chunks(t)
     print(' | '.join(' '.join(w[0] for w in c['ws']) for c in C[:140]))
     json.dump(C,open('caps.json','w'))

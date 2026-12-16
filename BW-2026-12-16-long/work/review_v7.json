@@ -1,0 +1,48 @@
+{"brand":"BENCHWARMER",
+"overall":"v7 is a strong, well-sourced long video. The cold open (draft board revealing BROCK PURDY at pick 262 next to a -450 badge) is spoken from 0.0 s with his full name by about 3 s. 'Elite or system?' is on a chip from the first seconds and spoken by 0:33. The halftime scoreboard lands at 317 s (51%), and the verdict card flips with real numbers (107.3 #1 all-time, 8.7 Y/A #2, 41-16) in the last 80 s. Every VO number I checked matches a stored snippet: HS lines, ISU 12,170/81/30, the eight QBs before him, 5-0, 332 vs SEA, 113.0/9.6, 34-31, 25-22 OT, 6-9/96.1, $265M, 7-2 vs Jones 5-3, 5-3 playoffs, 11-1, 120.3 vs 122.5 and -450. The v7 fixes mostly landed: no outlet names on kickers, $265M shown once, the PURDY 7-2 · JONES 5-3 stamp, and the 333 and Seattle lines re-voiced. Things that still stop it shipping as is: at 174.6-177 s the caption reads 'his 19th starts' while the VO says 'his first nine starts', a wrong number for every sound-off viewer. The ARIZONA 6A RECORD stamp still overlaps the 'Plus 1,106' caption pill at 105 s. Captions render in a DejaVu fallback, not Inter: Inter is not installed on the render machine, and the 1 in '1,106' has DejaVu's base serif. The HS chapter is still five near-identical three-box stat grids in a row (79-122 s). And the closing debate ('MVP or best system QB ever?') offers two sides that aren't opposites. These are all render or wording fixes, and nothing touches accuracy of the story. I listened only through the evidence transcript, which shows ASR noise on names ('Ritter', 'Seudfeld', 'Iuch', 'Turfto'). I could not confirm pronunciation by ear beyond that.",
+"scores":{"hook":9,"entertainment":8,"accuracy":8,"script":8,"pacing":9,"structure":9,"captions":7,"visual_consistency":8,"brand_consistency":8,"engagement":8,"product":null,"copyright":9},
+"problems":[
+{"where":"174.6-177.0 s","problem":"The caption reads 'his 19th starts' while the VO says 'He won seven of his first nine starts' (script line 19). Sound-off viewers see a garbled, wrong number, right under the FIRST 9 STARTS · 7-2 card.","fix":"Set the caption words for this line from the script text, not from number normalisation: 'He won seven' / 'of his first' / 'nine starts'. Then scan every rendered caption against script 'lines' for any digit token that isn't in the script (a grep of the caption track for /\\d+(st|nd|rd|th)/ that the script doesn't contain) before rendering.","priority":"high"},
+{"where":"104.0-107.0 s","problem":"The ARIZONA 6A RECORD stamp still sits on top of the 'Plus 1,106' caption pill: the pill's top edge is hidden under the stamp's bottom edge. The v7 'stamps no longer slam into the caption band' fix missed this card, which is a stats card with a stamp under the boxes.","fix":"On stats cards with a stamp, keep the stamp's bottom at least 24 px above the caption band's top (caption band y ≥ 930 at 1080p, so stamp bottom ≤ 906). Move it up into the gap under the boxes (about y 820-880), or shift the box row up 40 px. Recheck frames at 94, 105, 422 and 473 s.","priority":"high"},
+{"where":"whole video (all captions)","problem":"Captions render in DejaVu Sans Bold, not Inter: the 1 in '1,106' has DejaVu's flag and base serif. ~/.fonts holds only Anton-Regular.ttf, and /usr/share/fonts/opentype/inter is missing, so the caption layer silently falls back. That's off-brand (Anton + Inter).","fix":"Install Inter (Inter-Bold/ExtraBold .ttf into ~/.fonts and run fc-cache), point the caption renderer at that exact file path, and make the render fail if the caption font resolves to anything but Inter (fc-match 'Inter:bold' must return Inter).","priority":"high"},
+{"where":"79-122 s (HS chapter); 158-205 s (ISU chapter)","problem":"High school is five three-box stat grids back to back (sophomore, junior, senior, career, state final), two of them held about 12 s. ISU stacks 8-2 then 7-2 count cards one after another. To a casual viewer it reads as a spreadsheet, and the 8-2 vs 7-2 back-to-back invites a 'which is it?' moment. The peer-comparison record bars that would break this up are still deferred.","fix":"Replace two of the HS grids with motion types the kit already has. Senior year becomes a RECORD BAR: 57 TD racing past the previous Arizona 6A single-season mark (only if a stored source gives that mark); otherwise use a bar of soph 8 → junior 42 → senior 57 TD. Career 8,932/107 becomes a timeline ribbon. In ISU, cut the 8-2 card and keep only 'FIRST 9 STARTS 7-2'.","priority":"polish"},
+{"where":"605.9-616.4 s","problem":"The debate card 'MVP or BEST SYSTEM QB EVER' isn't a real two-sided split. He can be both, and it doesn't mirror the video's own question (elite vs system) right after we said ELITE. The panel mostly answered 'both', which kills the argument.","fix":"Use the question the video was built on, with two named, defensible sides. VO: 'So you tell us: elite quarterback, or Shanahan's system? Drop ELITE or SYSTEM in the comments.' Cards: ELITE | SYSTEM. Put the same line in the caption's first sentence.","priority":"polish"},
+{"where":"598.6-605.0 s","problem":"During the verdict push-in, the ELITE card sits flush against the left frame edge (x≈0, outside the 5% safe area) and the BENCHWARMER watermark overlaps its top-left corner.","fix":"Clamp the camera so card bounds stay inside x 96-1824 px, and keep the watermark area (top-left 260x70) clear of card content. Or anchor the zoom on the VERDICT stamp centre instead of the ELITE card.","priority":"polish"}
+],
+"improvements":[
+"Captions are generated from script text and verified against it. Any number on screen that isn't in the script blocks the render.",
+"Fail the render when a brand font falls back, for both captions and cards.",
+"Inside one chapter, never run more than two cards of the same type back to back. Alternate grid → bar → map/timeline → score.",
+"End debates on the video's own question, with two sides that exclude each other, mirrored in the caption.",
+"Keep a 24 px gap between any stamp and the caption band on every card type, and check it on the contact sheet, not just on headline cards."
+],
+"revised_hook":"The last pick in the 2022 draft is now the MVP favorite. Brock Purdy. Pick 262 of 262, and four years later, minus 450.",
+"script_improvements":[
+"Line 19 (ISU): 'That season, Iowa State went eight and two in the games he played. He won seven of his first nine starts.' → 'He won seven of his first nine starts.' (drop the overlapping 8-2 stat)",
+"Closing: 'So you tell us, is Brock Purdy the MVP, or the best system quarterback ever?' → 'So you tell us: elite quarterback, or Shanahan's system? Drop ELITE or SYSTEM in the comments, and send this to the friend who still calls him Mr. Irrelevant.'",
+"2017 state final score card: CHANDLER is on screen but not in any stored snippet. Add the MaxPreps/AZ Republic sentence naming Chandler as the 49-42 opponent, or label it 'STATE FINAL · LOST 49-42' with no opponent name."
+],
+"panel":[
+"1 HS lineman: 'Sophomore 8 TD, 11 INT to a 57-TD senior year? That's my favorite part. Real grind story.'",
+"2 HS coach: 'Numbers check out, and the 6A record is named. Five stat grids in a row, though. Felt like reading a box score.'",
+"3 College die-hard: '107.3 at 1,500+ attempts and 8.7 Y/A #2 are right. But the caption said \"his 19th starts\"? Sloppy.'",
+"4 Casual fan: 'I followed it all. Mr. Irrelevant beating Brady by four TDs is the moment.'",
+"5 Fantasy player: '120.3 vs Rodgers' 122.5 with four games left. That's the hook I came for.'",
+"6 Youth mom: 'He didn't play tackle until 12. Sending that to every parent on our team.'",
+"7 Ex-D-II WR: 'The helmet-ricochet play on the drawn field was the right place for a field. Wish the HS part had one play too.'",
+"8 Tailgate captain: 'Fiesta Bowl back home in Arizona, nice touch. Long, but it moves.'",
+"9 Equipment nerd: '4.84 40 and a 27-inch vertical? Love that they showed the bad combine.'",
+"10 History buff: 'Dates are right: Dec 4 2022, Jan 28 2024, Jan 2 2021 Fiesta. Mr. Irrelevant since 1976, correct.'",
+"11 Meme teen: 'Board reveal plus -450 in the first second got me. Middle of high school dragged, almost skipped to chapter 5.'",
+"12 Rival fan (Seattle): '41-6 is in there, so it's honest. Still a system QB. Commenting.'",
+"13 New fan: 'Elite vs system made sense. The ending question confused me, because can't he be the MVP AND a system guy?'",
+"14 DC: 'The halftime scoreboard card was fair to both sides. Mac Jones 5-3 is the best system argument and they used it.'",
+"15 Media editor: 'Clean, no logos, sources on cards. Caption font isn't the brand font, and a stamp collides at 1:45.'",
+"16 Recruit's parent: 'Three-star with four offers going into senior year. That's the line every under-recruited kid needs.'",
+"17 Bar owner: 'Would put this on during the Thursday game build-up. Shareable ending with the Mr. Irrelevant friend.'",
+"18 Kicker: 'No special teams love again, but fair, it's a QB story.'",
+"19 80s fan: 'Comparing passer rating across eras is generous, but they said minimum attempts. Fine.'",
+"20 Sound-off scroller: 'Captions carried it except \"his 19th starts\", which made no sense next to a 7-2 card.'"
+],
+"decision":"NEEDS REVISION",
+"confidence":"high"}
