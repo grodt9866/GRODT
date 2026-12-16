@@ -21,7 +21,8 @@ def _esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
-def chart(bars, width=940, row=118, gap=22, label_w=92, value_w=176):
+def chart(bars, width=940, row=118, gap=22, label_w=92, value_w=176, scale_hi=None):
+    """scale_hi: optional fixed top of scale; bars are then drawn from zero (w = span * value / scale_hi), same scale on every slide."""
     """Horizontal bars, longest = highest value. Returns an <svg> string (viewBox width x height)."""
     vals = [b['value'] for b in bars]
     hi, lo = max(vals), min(vals)
@@ -31,7 +32,7 @@ def chart(bars, width=940, row=118, gap=22, label_w=92, value_w=176):
     out = [f'<svg viewBox="0 0 {width} {h}" xmlns="http://www.w3.org/2000/svg">']
     for i, b in enumerate(bars):
         y = i * (row + gap)
-        w = base + (span - base) * ((b['value'] - lo) / (hi - lo) if hi > lo else 1)
+        w = span * b['value'] / scale_hi if scale_hi else base + (span - base) * ((b['value'] - lo) / (hi - lo) if hi > lo else 1)
         show = b.get('show', 'full')
         if 'rank' in b:
             out.append(f'<text x="{label_w - 14}" y="{y + row / 2 + 20}" text-anchor="end" font-family="Anton" font-size="58" '
