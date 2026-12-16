@@ -1,0 +1,20 @@
+# One-off manual post of a finished Benchwarmer video (Kai, Dec 16, 2026). Manual trigger only.
+name: Benchwarmer post now
+on:
+  workflow_dispatch:
+    inputs:
+      video_url: {required: true}
+      title: {required: true}
+      description: {required: true}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/bw-post-now/post.py
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
