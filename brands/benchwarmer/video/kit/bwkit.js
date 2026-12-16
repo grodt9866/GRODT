@@ -30,7 +30,11 @@ function P(x,y,z){const c=K.cam;const dx=x-c.cx,dy=y-c.cy,dz=(z||0)-c.cz;
   const xc=dx*R[0]+dy*R[1]+dz*R[2],yc=dx*U[0]+dy*U[1]+dz*U[2];
   return [W/2+c.f*xc/zc+c.sx,H/2-c.f*yc/zc+c.sy,c.f/zc,zc]}
 K.P=P;
-function poly(ctx,pts,fill){let ok=true;const s=pts.map(p=>{const q=P(p[0],p[1],p[2]||0);if(!q)ok=false;return q});if(!ok)return;
+function poly(ctx,pts,fill){// near-plane clipped (Dec 16, 2026: close cameras used to drop whole grass stripes -> grey holes)
+  const c=K.cam,N=0.3;let v=pts.map(p=>{const dx=p[0]-c.cx,dy=p[1]-c.cy,dz=(p[2]||0)-c.cz;return [dx*R[0]+dy*R[1]+dz*R[2],dx*U[0]+dy*U[1]+dz*U[2],dx*F[0]+dy*F[1]+dz*F[2]]});
+  if(v.some(a=>a[2]<N)){const o=[];for(let i=0;i<v.length;i++){const a=v[i],b=v[(i+1)%v.length];const ia=a[2]>=N,ib=b[2]>=N;if(ia)o.push(a);
+    if(ia!=ib){const u=(N-a[2])/(b[2]-a[2]);o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,N])}}v=o}
+  if(v.length<3)return;const s=v.map(a=>[W/2+c.f*a[0]/a[2]+c.sx,H/2-c.f*a[1]/a[2]+c.sy]);
   ctx.beginPath();s.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
 function seg(ctx,a,b,w,col){// ground segment with clipping to the near plane
   const N=12;ctx.beginPath();let pen=false;
@@ -118,6 +122,8 @@ function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);i
   const T=o.team;ctx.save();ctx.translate(q[0],q[1]);
   // shadow
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,0,s*.55,s*.16,0,0,7);ctx.fill();
+  // leap: o.jump=[p0,p1,heightYards] lifts the player on a parabola; the shadow stays on the grass
+  if(o.jump&&p>o.jump[0]&&p<o.jump[1]){const u=(p-o.jump[0])/(o.jump[1]-o.jump[0]);const qz=P(x,y,4*o.jump[2]*u*(1-u));if(qz)ctx.translate(qz[0]-q[0],qz[1]-q[1])}
   ctx.rotate(lean);ctx.scale(face,1);
   const u=s/40;// design grid: player ~ 2.1 yd tall = 84 units
   ctx.lineJoin='round';ctx.lineCap='round';const OL='#0b0f14';
@@ -131,7 +137,7 @@ function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);i
   ctx.beginPath();ctx.ellipse(0,-66*u,19*u,8*u,0,Math.PI,0);ctx.fill();ctx.stroke();
   if(T.stripe){ctx.fillStyle=T.stripe;ctx.fillRect(-15*u,-44*u,30*u,4*u)}
   // number
-  ctx.fillStyle=T.num;ctx.font=`${17*u}px Anton`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(o.num),0,-52*u);
+  ctx.fillStyle=T.num;ctx.font=`${17*u}px Anton`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.save();ctx.scale(face,1);ctx.fillText(String(o.num),0,-52*u);ctx.restore();
   // arms (swing opposite legs; reach up when catching)
   let reach=0;if(o.reach){const [a,b]=o.reach;if(p>a&&p<b+0.5)reach=Math.min(1,(p-a)/.25)*Math.min(1,(b+0.5-p)/.25)}
   const arm=(a)=>{ctx.save();ctx.translate(0,-64*u);ctx.rotate(a);ctx.fillStyle=T.jersey;rr(ctx,-4.5*u,0,9*u,22*u,4.5*u);ctx.fill();ctx.stroke();ctx.fillStyle=T.glove||'#e9e2d0';ctx.beginPath();ctx.arc(0,24*u,5*u,0,7);ctx.fill();ctx.stroke();ctx.restore()};
@@ -142,7 +148,7 @@ function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);i
   ctx.strokeStyle=T.mask||'#cfd6dc';ctx.lineWidth=2.4*u;ctx.beginPath();ctx.moveTo(8*u,-84*u);ctx.lineTo(14*u,-80*u);ctx.lineTo(13*u,-73*u);ctx.lineTo(6*u,-72*u);ctx.stroke();
   ctx.restore();
   // name tag
-  if(o.tag&&o.tagOn&&o.tagOn(p,frame)){const tx=q[0],ty=q[1]-s*2.55-34;ctx.save();ctx.font='46px Anton';const w=ctx.measureText(o.tag).width+44;
+  if(o.tag&&o.tagOn&&o.tagOn(p,frame)){let jdy=0;if(o.jump&&p>o.jump[0]&&p<o.jump[1]){const u=(p-o.jump[0])/(o.jump[1]-o.jump[0]);const qz=P(x,y,4*o.jump[2]*u*(1-u));if(qz)jdy=qz[1]-q[1]}const ty=q[1]-s*2.55-34+jdy;ctx.save();ctx.font='46px Anton';const w=ctx.measureText(o.tag).width+44;const tx=Math.max(w/2+50,Math.min(W-w/2-50,q[0]));
     ctx.fillStyle=o.tagBg||'#F4F4F4';rr(ctx,tx-w/2,ty-40,w,62,14);ctx.fill();ctx.fillStyle=o.tagFg||'#111820';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.tag,tx,ty-9);
     ctx.beginPath();ctx.moveTo(tx-12,ty+22);ctx.lineTo(tx+12,ty+22);ctx.lineTo(tx,ty+36);ctx.closePath();ctx.fillStyle=o.tagBg||'#F4F4F4';ctx.fill();ctx.restore()}
   o._screen=q}
@@ -167,6 +173,9 @@ function drawMarks(ctx,p,t){for(const m of K.marks){const k=m.on(p,t);if(k<=0)co
     if(pts.length>1){ctx.strokeStyle=m.col||K.look.accent;ctx.lineWidth=m.w||14;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
       if(k>=1){const a=pts[pts.length-2],b=pts[pts.length-1];const an=Math.atan2(b[1]-a[1],b[0]-a[0]);ctx.translate(b[0],b[1]);ctx.rotate(an);ctx.fillStyle=m.col||K.look.accent;ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-26,-24);ctx.lineTo(-26,24);ctx.closePath();ctx.fill()}}}
   if(m.type=='ring'){let mx=m.x,my=m.y;if(m.follow){const o=K.players.find(z=>z.id==m.follow);if(o){const r=o.f(p);mx=r[0];my=r[1]}}const q=P(mx,my,m.z||0);if(q){ctx.strokeStyle=m.col||K.look.accent;ctx.lineWidth=10;ctx.beginPath();ctx.arc(q[0],q[1],(m.r||90)*(0.6+0.4*Math.min(1,k)),-.5*Math.PI,-.5*Math.PI+Math.min(1,k)*2*Math.PI);ctx.stroke()}}
+  if(m.type=='text'){const q=P(m.x,m.y,m.z||0);if(q&&!(m.pad&&(q[0]<m.pad||q[0]>W-m.pad))){ctx.font=(m.size||56)+'px '+(m.font||'Anton');ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=10;ctx.strokeStyle='rgba(0,0,0,.55)';ctx.strokeText(m.text,q[0],q[1]);ctx.fillStyle=m.col||'#F4F4F4';ctx.fillText(m.text,q[0],q[1])}}
+  if(m.type=='x'||m.type=='check'){const q=P(m.x,m.y,m.z||0);if(q){const r=(m.r||90)*Math.min(1,k);ctx.strokeStyle=m.col||(m.type=='x'?'#d9452b':'#2fbf63');ctx.lineWidth=18;ctx.lineCap='round';ctx.beginPath();
+    if(m.type=='x'){ctx.moveTo(q[0]-r,q[1]-r);ctx.lineTo(q[0]+r,q[1]+r);ctx.moveTo(q[0]+r,q[1]-r);ctx.lineTo(q[0]-r,q[1]+r)}else{ctx.moveTo(q[0]-r*.8,q[1]);ctx.lineTo(q[0]-r*.2,q[1]+r*.6);ctx.lineTo(q[0]+r*.9,q[1]-r*.7)}ctx.stroke()}}
   ctx.restore()}}
 // ---------------------------------------------------------------- film grain + vignette (static layers drawn once)
 let grains=[],vig=null;
