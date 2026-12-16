@@ -10,6 +10,8 @@ Kai asked on Dec 14, 2026 for a skill that finds TikTok Shop products and makes 
 - **6:00 AM:** a Short (yesterday's evening Short).
 - **12:00 PM:** the product carousel. The morning carousel job reads the NEWEST product in `log.json` (yesterday's 6 PM product).
 - **6:00 PM:** ONE TikTok Shop deal video. This task.
+
+**ON HOLD + KAI'S OWN FOOTAGE (Kai, Dec 16, 2026).** The scheduled task is paused: TikTok's quality check flagged the photo-only video as low quality (still images, product never shown in use). Kai will pick new products and film real hands-on clips himself. When it comes back on, build shop videos from HIS clips, not seller photos: "feel free to cut them up into different orders and use them as many times as possible." Reuse every clip across as many videos as you can, in different orders. To keep TikTok from treating a video as a repost, change at least the hook clip, the clip order and the on-screen text each time, and the music where you can. Never post two cuts of the same product within 48 h. Keep a list of which clips each video used in `log.json` (`clips` field).
 (There is no second shop video.)
 
 This task runs every afternoon (about 2:30 PM) on Kai's Mac and schedules ONE video in TikTok Studio for 6:00 PM the same day. Do the whole job. Never hand steps back. If a step can't be done, try the workaround listed, then notify him.
