@@ -44,20 +44,19 @@ Everything lives in the public repo grodt9866/GRODT under `tools/tiktok-shop/`:
    - Get the full-size image URLs from the page with javascript_tool (largest `img` src values on the gallery).
    - Bring each image in through Canva: `upload-asset-from-url`, then `create-design` with the asset, then `export-design` as PNG at width 1600. Download the export link with curl.
    - Pick the cleanest photo of the product alone for the cutout. A "what's in the box" photo with the cables separate is ideal; show the body alone so nothing floats.
-3. **Build two videos from the same photos.**
-   - **A (12 AM), the deal:** hook on the problem, then specs, then the price and CTA.
-   - **B (6 AM), a different angle:** for example "3 things this does besides X", "what's in the box", or a quick how-to of the job it solves. Use different scenes, a different hook and a different photo order, so it doesn't feel like a repost. Same rules and same product link.
-   - Copy `example-config.json`. Keep 5–7 beats in about 11 s:
-     1. A hook scene: problem + deal, with the product on `scenes/` art.
-     2. 2–4 listing photos, one spec each. Use `zoom` 1.0–1.1 when the photo has baked-in text; set `pan` false when the product sits at the edge.
-     3. A payoff scene with sweep + CTA.
-   - Run `python3 motion.py config.json`.
-   - Look at stills from the actual render at 0 s, every cut, and the end. Fix anything floating, clipped, cut off, or with text covering the product.
+3. **START AT AN 8 (Kai, Dec 15, 2026: "Don't start the video at a three and keep revising. Start it at an eight and start revising.").** Every shop video so far (HIEHA v1–v4, NOCO A/B) scored 3–6, and Audrey failed them for the SAME things every time. Those mistakes are now banned up front, so v1 is built to an 8, and revisions only polish:
+   - **Product pick gate (step 1).** Only pick a product whose listing has a clean photo of the product alone (plain white or plain background, nothing cropped, clamps/cables attached or neatly beside it) AND at least 3 photos without heavy baked-in seller text. If it doesn't, pick the next showcase product. Never use a photo where the seller's headline would sit under our caption.
+   - **No pasted AI scenes.** Don't composite the cutout onto `scenes/` (truck bed, garage, fireplace): "floats / halo / matte edge / no contact shadow / wrong light" was the top fail in all six reviews. Use a clean studio set instead: flat brand-colour background or a soft gradient, the product sitting on a drawn floor line with a real soft contact shadow under it, lit the same way as the photo. Never put a battery or charger next to fire or heat.
+   - **No letterboxed stills over blur.** Each body shot is full-bleed (cropped to 9:16) or the photo on a clean card. Crop or cover the seller's own text so only OUR caption shows: one caption per shot, 7 words max, never over the product.
+   - **Show how it works without faking the product.** Since we have no real footage, the middle shows the job in the kit's flat 2D style (e.g. a drawn battery with arrows showing clamps red-to-red, black-to-ground, a "STARTS" check) next to the real product photo. Never draw or AI-generate the product itself; the drawn part is clearly a diagram.
+   - **Clean edit.** Hard cuts only (no blur-whips or crossfades over text). The "#ad · I earn a commission if you buy" badge stays fixed, readable (at least 40 px tall at 1080 wide) and never under a transition. Max 3 text lines on any frame. The last frame matches the first so it loops. CTA from the middle on, not only the last 2 s. Audio: true peak under -1 dBTP, music bed from the start.
+   - **Stills gate before rendering.** Before the full render, make stills at 0 s, every beat and the end, and run them through ONE quick Audrey check (fresh agent, mode quick, stills + the listing photos + this checklist). If she would score it under 8 on the stills, fix the plan or switch product BEFORE rendering. Only render once the stills reach 8.
+   **Build the video.** ONE video for the 6 PM slot, 5–7 beats in about 11 s: hook (the problem + the product on the studio set), 2–3 spec shots, the how-it-works diagram, payoff with price and CTA. Copy `example-config.json` and run `python3 motion.py config.json` (extend motion.py for the studio set, shadow, cards and diagram if it can't do them yet; commit those changes so the next run has them). Look at stills from the actual render at 0 s, every cut and the end, and fix anything floating, clipped or covered.
 4. **Audrey.** Clone grodt9866/audrey (add_repo, push access) and follow its "Running a review" steps.
    - Use one fresh reviewer agent, type short, mode quick, with the real listing photos as ground truth (rules 21–23).
    - Record the review, then commit and push.
-   - If the score is under 8, make up to 2 revision rounds on her top fixes that the code can do (composite edges, text load, beat order). Re-review after each.
-   - Real product motion is the usual ceiling. Never fake it with AI video of the product.
+   - Under 8: up to 3 revision rounds on her top fixes, re-reviewing after each. If a fix needs a different format (not just polish), rebuild that part rather than patching it. If v1 scores under 7, the checklist above was missed: say which item in the notification.
+   - Never fake product motion with AI video of the product.
 5. **TikTok Studio, in Kai's Chrome via Claude in Chrome.** Load the chrome-browser skill first.
    1. Make a copy under 3.8 MB in /home/claude (`-b:v 2200k`).
    2. Open a new tab at tiktok.com/tiktokstudio/upload. Use `file_upload` on the hidden file input; never click "Select video".
