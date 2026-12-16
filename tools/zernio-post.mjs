@@ -8,7 +8,13 @@
 //   node tools/zernio-post.mjs check <postId>       -> prints the post's status
 //   node tools/zernio-post.mjs accounts             -> lists connected accounts (no secrets)
 // request.json: {"brand": "hardhat"|"benchwarmer", "caption": "...", "title": "<=90 chars, optional",
-//                "images": ["https://...jpg", ...], "scheduledFor": "2026-12-14T06:00:00-07:00", "dryRun": false}
+//                "images": ["https://...jpg", ...], "scheduledFor": "2026-12-14T06:00:00-07:00", "dryRun": false,
+//                "aiImages": false}
+// AI label (Kai, Dec 16, 2026): TikTok requires its AI-generated label only for realistic AI images, audio or
+// video. Drawn slides, text and real photos don't need it, and TikTok refuses the label on photo posts sent
+// through its API (HTTP 400), which left carousels on Buffer with no music. So the label is off by default.
+// Set "aiImages": true when any slide has a realistic AI-made image: this script then stops, nothing is
+// created, and the playbook's Buffer fallback posts it with the AI label (no music).
 // Needs env ZERNIO_API_KEY. Images must be public HTTPS URLs that stay up until the post time.
 import { readFileSync } from "node:fs";
 
@@ -58,6 +64,7 @@ if (cmd === "accounts") {
   if (req.images.some((u) => !/^https:\/\//.test(u))) die("image URLs must be https");
   const when = new Date(req.scheduledFor);
   if (isNaN(when) || when.getTime() < Date.now() + 2 * 60 * 1000) die("scheduledFor must be at least 2 minutes in the future");
+  if (req.aiImages === true) die("aiImages: a slide has a realistic AI-made image, so it needs TikTok's AI label, which TikTok's API refuses on photo posts. Nothing was created; use the Buffer fallback with the AI label.", 4);
   const acct = await findAccount(req.brand);
   const body = {
     content: req.caption,
@@ -66,13 +73,12 @@ if (cmd === "accounts") {
     mediaItems: req.images.map((url) => ({ type: "image", url })),
     tiktokSettings: {
       media_type: "photo",
-      auto_add_music: true, // TikTok picks a recommended, trending track
+      auto_add_music: true, // TikTok picks a recommended, trending track (the API can't choose a specific sound)
       privacy_level: "PUBLIC_TO_EVERYONE",
       allow_comment: true, allow_duet: true, allow_stitch: true,
       commercial_content_type: "none",
       content_preview_confirmed: true,
       express_consent_given: true,
-      video_made_with_ai: true,
       ...(req.title ? { title: String(req.title).slice(0, 90) } : {}),
     },
     scheduledFor: when.toISOString(),
