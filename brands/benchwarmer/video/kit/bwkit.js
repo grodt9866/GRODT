@@ -59,10 +59,10 @@ K.drawStadium=function(ctx,t){const L=K.look;
     const sz=Math.max(1.5,q[2]*.55);ctx.fillRect(q[0],q[1],sz,sz)}
   ctx.restore();
   // light towers: soft cones from the top corners (not text halos)
-  for(const [x,y] of [[-18,-8],[71,-8],[-18,118],[71,118]]){const q=P(x,y,42);if(!q)continue;
+  for(const [x,y] of [[-18,-8],[71,-8],[-18,118],[71,118]]){const q=P(x,y,42);if(!q||K.noGlow)continue;
     const R_=Math.min(q[2]*28,520),A_=Math.min(1,260/R_);const rg=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],R_);rg.addColorStop(0,'rgba(255,248,225,'+(.55*A_)+')');rg.addColorStop(.25,'rgba(255,240,200,'+(.12*A_)+')');rg.addColorStop(1,'rgba(255,240,200,0)');
     ctx.fillStyle=rg;ctx.fillRect(q[0]-R_,q[1]-R_,R_*2,R_*2);
-    if(q[2]<30){ctx.fillStyle='#fff8e6';ctx.fillRect(q[0]-q[2]*2.2,q[1]-q[2]*.8,q[2]*4.4,q[2]*1.6)}}
+    if(false){ctx.fillStyle='#fff8e6';ctx.fillRect(q[0]-q[2]*2.2,q[1]-q[2]*.8,q[2]*4.4,q[2]*1.6)}}
 };
 K.field={teamA:'',teamB:'',hashes:'nfl'};
 K.drawField=function(ctx){const L=K.look;
