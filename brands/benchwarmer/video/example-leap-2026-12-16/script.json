@@ -1,0 +1,189 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-16",
+ "slot": "evening",
+ "pillar": "HISTORY",
+ "level": "NFL",
+ "title": "The Leap That Won a Game, Then Got Banned",
+ "hook": "Watch Justin Simmons jump over the line. It won the game. Then the NFL banned it.",
+ "narration": "Watch Justin Simmons jump over the line. It won the game. Then the NFL banned it. Last Sunday, the Ravens scored two points off the Bucs' extra point. Until 2015, NFL defenses couldn't score on one. At all. November 2016. Tied at 23, 1:28 left, Saints kicking for the lead. Simmons times the snap and leaps right over the long snapper. Blocked! Will Parks scoops it up and runs 84 yards down the sideline. He nearly steps out. Two points. Broncos win, 25 to 23. Next March? Banned. Player safety. Simmons' leap, or Ravens' block? Which was crazier? Comment Simmons or Ravens. Follow for more.",
+ "lines": [
+  "Watch Justin Simmons jump over the line. It won the game. Then the NFL banned it.",
+  "Last Sunday, the Ravens scored two points off the Bucs' extra point.",
+  "Until 2015, NFL defenses couldn't score on one. At all.",
+  "November 2016. Tied at 23, 1:28 left, Saints kicking for the lead.",
+  "Simmons times the snap and leaps right over the long snapper.",
+  "Blocked! Will Parks scoops it up and runs 84 yards down the sideline.",
+  "He nearly steps out. Two points. Broncos win, 25 to 23.",
+  "Next March? Banned. Player safety.",
+  "Simmons' leap, or Ravens' block? Which was crazier?",
+  "Comment Simmons or Ravens.",
+  "Follow for more."
+ ],
+ "scenes": [
+  {
+   "t": "0-3",
+   "vo": "hook",
+   "visual": "Simmons (#31, generic orange) mid-air over the long snapper, ball hits his hands",
+   "on_screen": "THIS LEAP \u00b7 BANNED 2017 + name tag JUSTIN SIMMONS #31 \u00b7 BRONCOS S"
+  },
+  {
+   "t": "3-9",
+   "vo": "ravens + rule",
+   "visual": "badge cards slam in: SUN: RAVENS +2 ON A BLOCKED PAT / BEFORE 2015",
+   "on_screen": "BEFORE 2015: NFL DEFENSES COULDN'T SCORE ON A PAT"
+  },
+  {
+   "t": "9-13",
+   "vo": "setup",
+   "visual": "scorebug DEN 23 NO 23 4TH 1:28, field PAT formation all-22",
+   "on_screen": "NOV 13, 2016"
+  },
+  {
+   "t": "13-20",
+   "vo": "leap+block",
+   "visual": "slow-mo leap over the snapper, block, flash",
+   "on_screen": "BLOCKED"
+  },
+  {
+   "t": "20-27",
+   "vo": "return",
+   "visual": "chase cam on Parks down the sideline, yard counter to 84, toes near the line",
+   "on_screen": "84 YDS"
+  },
+  {
+   "t": "27-31",
+   "vo": "result",
+   "visual": "+2 stamp, scorebug DEN 25 NO 23",
+   "on_screen": "+2 \u00b7 BRONCOS WIN 25-23 \u00b7 badge: FIRST EVER GAME-WINNING DEFENSIVE 2-PT"
+  },
+  {
+   "t": "31-35",
+   "vo": "ban",
+   "visual": "rule card stamp",
+   "on_screen": "MARCH 2017: LEAP BANNED"
+  },
+  {
+   "t": "35-40",
+   "vo": "debate+end",
+   "visual": "vote cards then end card",
+   "on_screen": "SIMMONS LEAP / RAVENS BLOCK \u00b7 FOLLOW FOR MORE"
+  }
+ ],
+ "caption": "Justin Simmons jumped over the line and blocked the PAT, and Will Parks ran it back 84 yards for the first game-winning defensive 2-pointer (Nov 13, 2016). The NFL banned the leap the next March. Simmons' leap, or the Ravens' block on Sunday, Dec 13: which was crazier? Comment SIMMONS or RAVENS. \ud83c\udfc8",
+ "hashtags": [
+  "#football",
+  "#benchwarmer",
+  "#nflhistory",
+  "#broncos",
+  "#footballhistory"
+ ],
+ "post_time": "YT 18:00 / TT 00:00 (next day)",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "Justin Simmons wore No. 31 for the Broncos",
+   "url": "https://denversports.com/?p=2112705",
+   "snippet": "The No. 31 worn by Justin Simmons is already back in circulation for the Broncos.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Simmons was a Denver safety; he leapt over the line to block the kick",
+   "url": "https://www.si.com/nfl/2016/11/13/broncos-saints-blocked-extra-point-return-video",
+   "snippet": "Denver safety Justin Simmons leapt over the line to block the kick,",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Simmons leaped over long snapper (at center) Justin Drescher",
+   "url": "https://www.nfl.com/news/blocked-point-after-kick-lifts-broncos-past-saints-25-23-0ap3000000739013",
+   "snippet": "Justin Simmons' perfectly timed leap over Saints long snapper Justin Drescher ... \"It took me a few tries to actually time it up and make sure I could clear the center\"",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Sunday Dec 13, 2026: Ravens blocked a Bucs PAT and returned it for 2",
+   "url": "https://wjla.com/sports/baltimore-ravens/mayfields-td-pass-on-final-play-gives-bucs-33-32-win-hands-ravens-8th-straight-loss",
+   "snippet": "But the extra point was blocked by Ethan Burke. ... for a 2-point defensive conversion that put the Ravens up 32-27.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Until 2015 an NFL defense couldn't score on a PAT",
+   "url": "https://www.nfl.com/news/nfl-moves-extra-point-to-15-yard-line-for-2015-season-0ap3000000493347",
+   "snippet": "The new rule also gives the defense the ability to score two points on returns. ... Under the previous rule the ball was dead on a failed try.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "NFL adopted defensive 2-pt May 19, 2015; NCAA since 1988",
+   "url": "https://en.wikipedia.org/wiki/Two-point_conversion",
+   "snippet": "The NCAA has allowed defensive two-point conversions in college football since the 1988 season. ... On May 19, 2015, the NFL owners adopted a proposal to permit a defensive two-point conversion for the 2015 season.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Nov 13, 2016, Broncos at Saints; PAT would have put Saints up 24-23 (tied 23-23)",
+   "url": "https://www.si.com/nfl/2016/11/13/broncos-saints-blocked-extra-point-return-video",
+   "snippet": "New Orleans scored a touchdown late in the fourth quarter and lined up for an extra point attempt that would have put the Saints up 24-23.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "1:28 left",
+   "url": "https://www.nfl.com/news/blocked-point-after-kick-lifts-broncos-past-saints-25-23-0ap3000000739013",
+   "snippet": "which had put New Orleans in position to take the lead with 1:28 left",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Simmons blocked Wil Lutz's PAT; Will Parks scooped it and ran 84 yards for 2",
+   "url": "https://www.nfl.com/news/blocked-point-after-kick-lifts-broncos-past-saints-25-23-0ap3000000739013",
+   "snippet": "Will Parks scooped up Simmons' smothering block of Wil Lutz's point-after kick and ran 84 yards for a defensive 2-point conversion",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Parks ran down the sideline and nearly stepped out",
+   "url": "https://www.nfl.com/news/blocked-point-after-kick-lifts-broncos-past-saints-25-23-0ap3000000739013",
+   "snippet": "Simmons' block was scooped up by Parks, who nearly stepped out of bounds as he raced down the left sideline.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Broncos won 25-23",
+   "url": "https://www.nfl.com/news/blocked-point-after-kick-lifts-broncos-past-saints-25-23-0ap3000000739013",
+   "snippet": "that lifted Denver to a wild 25-23 victory over the Saints on Sunday",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "First defensive two-pointer to win an NFL game",
+   "url": "https://www.nfl.com/news/blocked-point-after-kick-lifts-broncos-past-saints-25-23-0ap3000000739013",
+   "snippet": "It was the first such play to provide the winning points in an NFL game",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "March 2017: NFL banned leaping over the long snapper for player safety",
+   "url": "https://www.vikings.com/news/nfl-owners-nix-leaper-play-vote-to-streamline-replay-18692474",
+   "snippet": "Prohibit players from running forward and leaping over a long snapper to block a field goal or extra point. ... Elimination of that play is designed to increase player safety. (Published Mar 28, 2017)",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Leap ban endorsed by NFL and NFLPA for safety; cites Simmons' play",
+   "url": "https://www.nfl.com/news/nfl-bans-line-leaping-approves-ejections-for-head-hits-0ap3000000795748",
+   "snippet": "Many players might be upset with the rule change, but both the NFL and NFLPA endorsed it for safety reasons.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Ravens still lost to the Bucs 33-32 on Sunday Dec 13, 2026 (vote card: '+2, STILL LOST 33-32')",
+   "url": "https://wjla.com/sports/baltimore-ravens/mayfields-td-pass-on-final-play-gives-bucs-33-32-win-hands-ravens-8th-straight-loss",
+   "snippet": "Mayfield's TD pass on final play gives Bucs 33-32 win, hands Ravens 8th straight loss",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "'Saints kicking for the lead' / 'ONE KICK FROM SAINTS 24-23'",
+   "url": "https://www.si.com/nfl/2016/11/13/broncos-saints-blocked-extra-point-return-video",
+   "snippet": "lined up for an extra point attempt that would have put the Saints up 24-23.",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Will Parks wore No. 34 for the Broncos (name tag 'WILL PARKS \u00b7 #34 DEN')",
+   "url": "https://en.wikipedia.org/wiki/Will_Parks",
+   "snippet": "Will Parks ... No. 34 \u2013 Denver Broncos (2016) [secondary; CBS4 Denver photo caption: 'Strong safety Will Parks #34 of the Denver Broncos']",
+   "checked": "2026-12-16"
+  }
+ ],
+ "product": null,
+ "product_structure": {}
+}

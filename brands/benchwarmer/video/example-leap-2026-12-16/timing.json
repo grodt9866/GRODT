@@ -1,1 +1,597 @@
-{"lines": [{"i": 0, "text": "Watch Justin Simmons jump over the line. It won the game. Then the NFL banned it.", "start": 0.0, "end": 4.575}, {"i": 1, "text": "Sunday, the Ravens scored two points off the Bucs' extra point.", "start": 4.875, "end": 8.393}, {"i": 2, "text": "Until 2015, NFL defenses couldn't score on one. At all.", "start": 8.793, "end": 13.294}, {"i": 3, "text": "November 2016. Tied at 23, 1:28 left, Saints kicking for the lead.", "start": 13.544, "end": 19.319}, {"i": 4, "text": "Simmons times the snap and leaps right over the long snapper.", "start": 19.569, "end": 22.927}, {"i": 5, "text": "Blocked! Will Parks scoops it up and runs 84 yards down the sideline.", "start": 23.227, "end": 27.476}, {"i": 6, "text": "He nearly steps out. Two points. Broncos win, 25 to 23.", "start": 27.976, "end": 32.468}, {"i": 7, "text": "Next March? Banned.", "start": 32.648, "end": 33.976}, {"i": 8, "text": "Simmons' leap, or Ravens' block? Which was crazier?", "start": 34.376, "end": 37.619}, {"i": 9, "text": "Follow for more.", "start": 37.899, "end": 38.812}], "words": [{"w": "Watch", "t": 0.0, "line": 0}, {"w": "Justin", "t": 0.16, "line": 0}, {"w": "Simmons", "t": 0.6, "line": 0}, {"w": "jump", "t": 0.9, "line": 0}, {"w": "over", "t": 1.28, "line": 0}, {"w": "the", "t": 1.58, "line": 0}, {"w": "line.", "t": 1.7, "line": 0}, {"w": "It", "t": 2.34, "line": 0}, {"w": "won", "t": 2.38, "line": 0}, {"w": "the", "t": 2.54, "line": 0}, {"w": "game.", "t": 2.7, "line": 0}, {"w": "Then", "t": 3.34, "line": 0}, {"w": "the", "t": 3.42, "line": 0}, {"w": "NFL", "t": 3.54, "line": 0}, {"w": "banned", "t": 3.76, "line": 0}, {"w": "it.", "t": 4.18, "line": 0}, {"w": "Sunday,", "t": 4.875, "line": 1}, {"w": "the", "t": 5.58, "line": 1}, {"w": "Ravens", "t": 5.64, "line": 1}, {"w": "scored", "t": 5.8, "line": 1}, {"w": "two", "t": 6.26, "line": 1}, {"w": "points", "t": 6.56, "line": 1}, {"w": "off", "t": 6.88, "line": 1}, {"w": "the", "t": 7.12, "line": 1}, {"w": "Bucs'", "t": 7.28, "line": 1}, {"w": "extra", "t": 7.44, "line": 1}, {"w": "point.", "t": 7.72, "line": 1}, {"w": "Until", "t": 8.793, "line": 2}, {"w": "2015,", "t": 8.96, "line": 2}, {"w": "NFL", "t": 10.2, "line": 2}, {"w": "defenses", "t": 10.48, "line": 2}, {"w": "couldn't", "t": 11.14, "line": 2}, {"w": "score", "t": 11.6, "line": 2}, {"w": "on", "t": 11.8, "line": 2}, {"w": "one.", "t": 12.04, "line": 2}, {"w": "At", "t": 12.32, "line": 2}, {"w": "all.", "t": 12.88, "line": 2}, {"w": "November", "t": 13.86, "line": 3}, {"w": "2016.", "t": 13.86, "line": 3}, {"w": "Tied", "t": 15.14, "line": 3}, {"w": "at", "t": 15.4, "line": 3}, {"w": "23,", "t": 15.56, "line": 3}, {"w": "1:28", "t": 17.0, "line": 3}, {"w": "left,", "t": 17.0, "line": 3}, {"w": "Saints", "t": 18.16, "line": 3}, {"w": "kicking", "t": 18.16, "line": 3}, {"w": "for", "t": 18.48, "line": 3}, {"w": "the", "t": 18.82, "line": 3}, {"w": "lead.", "t": 18.92, "line": 3}, {"w": "Simmons", "t": 19.82, "line": 4}, {"w": "times", "t": 19.82, "line": 4}, {"w": "the", "t": 20.14, "line": 4}, {"w": "snap", "t": 20.4, "line": 4}, {"w": "and", "t": 20.72, "line": 4}, {"w": "leaps", "t": 21.12, "line": 4}, {"w": "right", "t": 21.28, "line": 4}, {"w": "over", "t": 21.62, "line": 4}, {"w": "the", "t": 21.9, "line": 4}, {"w": "long", "t": 22.04, "line": 4}, {"w": "snapper.", "t": 22.2, "line": 4}, {"w": "Blocked!", "t": 23.28, "line": 5}, {"w": "Will", "t": 24.02, "line": 5}, {"w": "Parks", "t": 24.02, "line": 5}, {"w": "scoops", "t": 24.28, "line": 5}, {"w": "it", "t": 24.74, "line": 5}, {"w": "up", "t": 24.92, "line": 5}, {"w": "and", "t": 25.06, "line": 5}, {"w": "runs", "t": 25.38, "line": 5}, {"w": "84", "t": 25.8, "line": 5}, {"w": "yards", "t": 26.36, "line": 5}, {"w": "down", "t": 26.68, "line": 5}, {"w": "the", "t": 26.84, "line": 5}, {"w": "sideline.", "t": 27.1, "line": 5}, {"w": "He", "t": 28.2, "line": 6}, {"w": "nearly", "t": 28.56, "line": 6}, {"w": "steps", "t": 28.56, "line": 6}, {"w": "out.", "t": 29.36, "line": 6}, {"w": "Two", "t": 29.38, "line": 6}, {"w": "points.", "t": 30.54, "line": 6}, {"w": "Broncos", "t": 30.54, "line": 6}, {"w": "win,", "t": 30.54, "line": 6}, {"w": "25", "t": 30.84, "line": 6}, {"w": "to", "t": 30.84, "line": 6}, {"w": "23.", "t": 31.32, "line": 6}, {"w": "Next", "t": 32.72, "line": 7}, {"w": "March?", "t": 32.8, "line": 7}, {"w": "Banned.", "t": 33.62, "line": 7}, {"w": "Simmons'", "t": 34.62, "line": 8}, {"w": "leap,", "t": 34.62, "line": 8}, {"w": "or", "t": 34.98, "line": 8}, {"w": "Ravens'", "t": 35.48, "line": 8}, {"w": "block?", "t": 35.68, "line": 8}, {"w": "Which", "t": 36.56, "line": 8}, {"w": "was", "t": 36.76, "line": 8}, {"w": "crazier?", "t": 36.9, "line": 8}, {"w": "Follow", "t": 37.96, "line": 9}, {"w": "for", "t": 38.08, "line": 9}, {"w": "more.", "t": 38.36, "line": 9}]}
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "Watch Justin Simmons jump over the line. It won the game. Then the NFL banned it.",
+   "start": 0.0,
+   "end": 5.032
+  },
+  {
+   "i": 1,
+   "text": "Last Sunday, the Ravens scored two points off the Bucs' extra point.",
+   "start": 5.352,
+   "end": 9.37
+  },
+  {
+   "i": 2,
+   "text": "Until 2015, NFL defenses couldn't score on one. At all.",
+   "start": 9.85,
+   "end": 14.649
+  },
+  {
+   "i": 3,
+   "text": "November 2016. Tied at 23, 1:28 left, Saints kicking for the lead.",
+   "start": 15.049,
+   "end": 21.279
+  },
+  {
+   "i": 4,
+   "text": "Simmons times the snap and leaps right over the long snapper.",
+   "start": 21.829,
+   "end": 25.265
+  },
+  {
+   "i": 5,
+   "text": "Blocked! Will Parks scoops it up and runs 84 yards down the sideline.",
+   "start": 25.625,
+   "end": 30.073
+  },
+  {
+   "i": 6,
+   "text": "He nearly steps out. Two points. Broncos win, 25 to 23.",
+   "start": 30.693,
+   "end": 35.647
+  },
+  {
+   "i": 7,
+   "text": "Next March? Banned. Player safety.",
+   "start": 36.087,
+   "end": 38.632
+  },
+  {
+   "i": 8,
+   "text": "Simmons' leap, or Ravens' block? Which was crazier?",
+   "start": 39.012,
+   "end": 42.402
+  },
+  {
+   "i": 9,
+   "text": "Comment Simmons or Ravens.",
+   "start": 43.102,
+   "end": 44.625
+  },
+  {
+   "i": 10,
+   "text": "Follow for more.",
+   "start": 45.045,
+   "end": 45.868
+  }
+ ],
+ "words": [
+  {
+   "w": "Watch",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "Justin",
+   "t": 0.12,
+   "line": 0
+  },
+  {
+   "w": "Simmons",
+   "t": 0.6,
+   "line": 0
+  },
+  {
+   "w": "jump",
+   "t": 0.84,
+   "line": 0
+  },
+  {
+   "w": "over",
+   "t": 1.24,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 1.56,
+   "line": 0
+  },
+  {
+   "w": "line.",
+   "t": 1.66,
+   "line": 0
+  },
+  {
+   "w": "It",
+   "t": 2.46,
+   "line": 0
+  },
+  {
+   "w": "won",
+   "t": 2.56,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 2.72,
+   "line": 0
+  },
+  {
+   "w": "game.",
+   "t": 2.88,
+   "line": 0
+  },
+  {
+   "w": "Then",
+   "t": 3.88,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 3.9,
+   "line": 0
+  },
+  {
+   "w": "NFL",
+   "t": 4.04,
+   "line": 0
+  },
+  {
+   "w": "banned",
+   "t": 4.18,
+   "line": 0
+  },
+  {
+   "w": "it.",
+   "t": 4.62,
+   "line": 0
+  },
+  {
+   "w": "Last",
+   "t": 5.352,
+   "line": 1
+  },
+  {
+   "w": "Sunday,",
+   "t": 5.5,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 6.5,
+   "line": 1
+  },
+  {
+   "w": "Ravens",
+   "t": 6.56,
+   "line": 1
+  },
+  {
+   "w": "scored",
+   "t": 6.74,
+   "line": 1
+  },
+  {
+   "w": "two",
+   "t": 7.18,
+   "line": 1
+  },
+  {
+   "w": "points",
+   "t": 7.48,
+   "line": 1
+  },
+  {
+   "w": "off",
+   "t": 7.84,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 8.08,
+   "line": 1
+  },
+  {
+   "w": "Bucs'",
+   "t": 8.22,
+   "line": 1
+  },
+  {
+   "w": "extra",
+   "t": 8.4,
+   "line": 1
+  },
+  {
+   "w": "point.",
+   "t": 8.82,
+   "line": 1
+  },
+  {
+   "w": "Until",
+   "t": 10.02,
+   "line": 2
+  },
+  {
+   "w": "2015,",
+   "t": 10.04,
+   "line": 2
+  },
+  {
+   "w": "NFL",
+   "t": 11.4,
+   "line": 2
+  },
+  {
+   "w": "defenses",
+   "t": 11.6,
+   "line": 2
+  },
+  {
+   "w": "couldn't",
+   "t": 12.26,
+   "line": 2
+  },
+  {
+   "w": "score",
+   "t": 12.74,
+   "line": 2
+  },
+  {
+   "w": "on",
+   "t": 12.96,
+   "line": 2
+  },
+  {
+   "w": "one.",
+   "t": 13.2,
+   "line": 2
+  },
+  {
+   "w": "At",
+   "t": 14.16,
+   "line": 2
+  },
+  {
+   "w": "all.",
+   "t": 14.26,
+   "line": 2
+  },
+  {
+   "w": "November",
+   "t": 15.36,
+   "line": 3
+  },
+  {
+   "w": "2016.",
+   "t": 15.36,
+   "line": 3
+  },
+  {
+   "w": "Tied",
+   "t": 16.94,
+   "line": 3
+  },
+  {
+   "w": "at",
+   "t": 17.26,
+   "line": 3
+  },
+  {
+   "w": "23,",
+   "t": 17.38,
+   "line": 3
+  },
+  {
+   "w": "1:28",
+   "t": 18.9,
+   "line": 3
+  },
+  {
+   "w": "left,",
+   "t": 18.9,
+   "line": 3
+  },
+  {
+   "w": "Saints",
+   "t": 20.08,
+   "line": 3
+  },
+  {
+   "w": "kicking",
+   "t": 20.08,
+   "line": 3
+  },
+  {
+   "w": "for",
+   "t": 20.42,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 20.74,
+   "line": 3
+  },
+  {
+   "w": "lead.",
+   "t": 20.86,
+   "line": 3
+  },
+  {
+   "w": "Simmons",
+   "t": 22.1,
+   "line": 4
+  },
+  {
+   "w": "times",
+   "t": 22.1,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 22.42,
+   "line": 4
+  },
+  {
+   "w": "snap",
+   "t": 22.7,
+   "line": 4
+  },
+  {
+   "w": "and",
+   "t": 22.94,
+   "line": 4
+  },
+  {
+   "w": "leaps",
+   "t": 23.52,
+   "line": 4
+  },
+  {
+   "w": "right",
+   "t": 23.66,
+   "line": 4
+  },
+  {
+   "w": "over",
+   "t": 24.02,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 24.3,
+   "line": 4
+  },
+  {
+   "w": "long",
+   "t": 24.42,
+   "line": 4
+  },
+  {
+   "w": "snapper.",
+   "t": 24.56,
+   "line": 4
+  },
+  {
+   "w": "Blocked!",
+   "t": 25.7,
+   "line": 5
+  },
+  {
+   "w": "Will",
+   "t": 26.56,
+   "line": 5
+  },
+  {
+   "w": "Parks",
+   "t": 26.56,
+   "line": 5
+  },
+  {
+   "w": "scoops",
+   "t": 26.8,
+   "line": 5
+  },
+  {
+   "w": "it",
+   "t": 27.24,
+   "line": 5
+  },
+  {
+   "w": "up",
+   "t": 27.44,
+   "line": 5
+  },
+  {
+   "w": "and",
+   "t": 27.56,
+   "line": 5
+  },
+  {
+   "w": "runs",
+   "t": 27.74,
+   "line": 5
+  },
+  {
+   "w": "84",
+   "t": 27.92,
+   "line": 5
+  },
+  {
+   "w": "yards",
+   "t": 28.32,
+   "line": 5
+  },
+  {
+   "w": "down",
+   "t": 28.98,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "t": 29.3,
+   "line": 5
+  },
+  {
+   "w": "sideline.",
+   "t": 29.44,
+   "line": 5
+  },
+  {
+   "w": "He",
+   "t": 30.7,
+   "line": 6
+  },
+  {
+   "w": "nearly",
+   "t": 30.74,
+   "line": 6
+  },
+  {
+   "w": "steps",
+   "t": 30.9,
+   "line": 6
+  },
+  {
+   "w": "out.",
+   "t": 31.28,
+   "line": 6
+  },
+  {
+   "w": "Two",
+   "t": 32.32,
+   "line": 6
+  },
+  {
+   "w": "points.",
+   "t": 32.34,
+   "line": 6
+  },
+  {
+   "w": "Broncos",
+   "t": 33.4,
+   "line": 6
+  },
+  {
+   "w": "win,",
+   "t": 33.4,
+   "line": 6
+  },
+  {
+   "w": "25",
+   "t": 33.84,
+   "line": 6
+  },
+  {
+   "w": "to",
+   "t": 34.54,
+   "line": 6
+  },
+  {
+   "w": "23.",
+   "t": 34.96,
+   "line": 6
+  },
+  {
+   "w": "Next",
+   "t": 36.1,
+   "line": 7
+  },
+  {
+   "w": "March?",
+   "t": 36.36,
+   "line": 7
+  },
+  {
+   "w": "Banned.",
+   "t": 37.26,
+   "line": 7
+  },
+  {
+   "w": "Player",
+   "t": 38.02,
+   "line": 7
+  },
+  {
+   "w": "safety.",
+   "t": 38.02,
+   "line": 7
+  },
+  {
+   "w": "Simmons'",
+   "t": 39.32,
+   "line": 8
+  },
+  {
+   "w": "leap,",
+   "t": 39.32,
+   "line": 8
+  },
+  {
+   "w": "or",
+   "t": 40.14,
+   "line": 8
+  },
+  {
+   "w": "Ravens'",
+   "t": 40.16,
+   "line": 8
+  },
+  {
+   "w": "block?",
+   "t": 40.38,
+   "line": 8
+  },
+  {
+   "w": "Which",
+   "t": 41.54,
+   "line": 8
+  },
+  {
+   "w": "was",
+   "t": 41.56,
+   "line": 8
+  },
+  {
+   "w": "crazier?",
+   "t": 41.72,
+   "line": 8
+  },
+  {
+   "w": "Comment",
+   "t": 43.115,
+   "line": 9
+  },
+  {
+   "w": "Simmons",
+   "t": 43.475,
+   "line": 9
+  },
+  {
+   "w": "or",
+   "t": 43.845,
+   "line": 9
+  },
+  {
+   "w": "Ravens.",
+   "t": 43.995,
+   "line": 9
+  },
+  {
+   "w": "Follow",
+   "t": 45.1,
+   "line": 10
+  },
+  {
+   "w": "for",
+   "t": 45.22,
+   "line": 10
+  },
+  {
+   "w": "more.",
+   "t": 45.46,
+   "line": 10
+  }
+ ]
+}
