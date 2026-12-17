@@ -7,6 +7,12 @@
 //   node tools/zernio-post.mjs post  request.json   -> prints {"id","status","scheduledFor"}
 //   node tools/zernio-post.mjs check <postId>       -> prints the post's status
 //   node tools/zernio-post.mjs accounts             -> lists connected accounts (no secrets)
+//   node tools/zernio-post.mjs music <brand>        -> TikTok's top trending Commercial Music Library tracks (US), by rank
+// MUSIC (Kai, Dec 17, 2026: auto-added music on the Benchwarmer carousel was "the worst audio choice I've ever heard";
+// "choose one of the top five trending audios that is relevant to the topic, don't choose a sad song"):
+// run `music`, pick ONE of the top 5 that fits the topic and is upbeat, and put its "soundId" in request.json as
+// "musicSoundId". post refuses a sound that isn't in the current top 5 or looks sad/slow. TikTok's random
+// auto_add_music is only used if the music library is unavailable for the account (the post then says so).
 // request.json: {"brand": "hardhat"|"benchwarmer", "caption": "...", "title": "<=90 chars, optional",
 //                "images": ["https://...jpg", ...], "scheduledFor": "2026-12-14T06:00:00-07:00", "dryRun": false,
 //                "aiImages": false}
@@ -48,10 +54,26 @@ async function findAccount(brand) {
   return { accountId: hit._id, profileId: hit.profileId?._id || hit.profileId, username: hit.username };
 }
 
+const SAD = /\b(sad|sadness|melanchol\w*|ballad|slow|lo-?fi|sleep\w*|piano|ambient|emotional|heartbreak\w*|cry\w*|lonely|tears?|grief|acoustic|calm|relax\w*|meditat\w*|lullaby|somber|sombre|dark)\b/i;
+async function topTracks(accountId) {
+  const b = await api(`/accounts/${accountId}/tiktok/commercial-music?countryCode=US`);
+  return (b.tracks || []).slice().sort((x, y) => (x.rank ?? 1e9) - (y.rank ?? 1e9)).map((t, i) => ({
+    rank: t.rank ?? i + 1, name: t.name, artist: t.artist, genres: t.genres || [], durationSec: t.durationSec,
+    soundId: (t.clip && t.clip.id) || t.id, previewUrl: (t.clip && t.clip.previewUrl) || t.previewUrl,
+    looksSad: SAD.test([t.name, ...(t.genres || [])].join(" ")),
+  }));
+}
+
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === "accounts") {
   const { accounts = [] } = await api("/accounts");
   console.log(JSON.stringify(accounts.map((a) => ({ id: a._id, platform: a.platform, username: a.username, profile: a.profileId?.name }))));
+} else if (cmd === "music") {
+  if (!PROFILE[arg]) die("music needs a brand: hardhat or benchwarmer");
+  const acct = await findAccount(arg);
+  const tracks = await topTracks(acct.accountId);
+  if (!tracks.length) die("TikTok returned no trending tracks for this account", 5);
+  console.log(JSON.stringify({ ok: true, account: acct.username, top: tracks.slice(0, 10) }, null, 1));
 } else if (cmd === "check") {
   if (!arg) die("check needs a post id");
   const b = await api(`/posts/${arg}`);
@@ -66,6 +88,17 @@ if (cmd === "accounts") {
   if (isNaN(when) || when.getTime() < Date.now() + 2 * 60 * 1000) die("scheduledFor must be at least 2 minutes in the future");
   if (req.aiImages === true) die("aiImages: a slide has a realistic AI-made image, so it needs TikTok's AI label, which TikTok's API refuses on photo posts. Nothing was created; use the Buffer fallback with the AI label.", 4);
   const acct = await findAccount(req.brand);
+  let music = { auto_add_music: true }, track = null;
+  if (req.musicSoundId) {
+    const top = await topTracks(acct.accountId);
+    const i = top.findIndex((t) => String(t.soundId) === String(req.musicSoundId));
+    if (i < 0 || i > 4) die(`musicSoundId ${req.musicSoundId} is not in TikTok's current top 5 trending tracks; run "music ${req.brand}" and pick again`, 6);
+    track = top[i];
+    if (track.looksSad) die(`"${track.name}" looks sad or slow (${track.genres.join(", ")}); pick an upbeat one`, 7);
+    music = { auto_add_music: false, musicSoundInfo: { musicSoundId: String(track.soundId) } };
+  } else if (req.brand === "benchwarmer" && !req.allowRandomMusic) { // Hard Hat keeps TikTok's pick for now
+    die('no musicSoundId: run "music <brand>" and pick one of the top 5 (set allowRandomMusic only if the music library is unavailable)', 8);
+  }
   const body = {
     content: req.caption,
     profileId: acct.profileId,
@@ -73,7 +106,7 @@ if (cmd === "accounts") {
     mediaItems: req.images.map((url) => ({ type: "image", url })),
     tiktokSettings: {
       media_type: "photo",
-      auto_add_music: true, // TikTok picks a recommended, trending track (the API can't choose a specific sound)
+      ...music, // a chosen top-5 trending track; TikTok's random pick only when allowRandomMusic is set
       privacy_level: "PUBLIC_TO_EVERYONE",
       allow_comment: true, allow_duet: true, allow_stitch: true,
       commercial_content_type: "none",
@@ -83,10 +116,10 @@ if (cmd === "accounts") {
     },
     scheduledFor: when.toISOString(),
   };
-  if (req.dryRun) { console.log(JSON.stringify({ ok: true, dryRun: true, account: acct.username, images: req.images.length, scheduledFor: body.scheduledFor })); process.exit(0); }
+  if (req.dryRun) { console.log(JSON.stringify({ ok: true, dryRun: true, account: acct.username, music: track ? `${track.name} - ${track.artist}` : "random", images: req.images.length, scheduledFor: body.scheduledFor })); process.exit(0); }
   const b = await api("/posts", { method: "POST", body: JSON.stringify(body) });
   const p = b.post || b;
-  console.log(JSON.stringify({ ok: true, id: p._id, status: p.status, scheduledFor: p.scheduledFor, account: acct.username }));
+  console.log(JSON.stringify({ ok: true, id: p._id, status: p.status, scheduledFor: p.scheduledFor, account: acct.username, music: track ? `${track.name} - ${track.artist}` : "random (TikTok auto-add)" }));
 } else {
-  die("usage: zernio-post.mjs post <request.json> | check <postId> | accounts");
+  die("usage: zernio-post.mjs post <request.json> | check <postId> | accounts | music <brand>");
 }

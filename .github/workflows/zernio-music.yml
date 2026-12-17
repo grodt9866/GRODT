@@ -1,0 +1,16 @@
+name: zernio-music
+# Lists TikTok's top trending Commercial Music Library tracks for a brand (read-only; posts nothing).
+on:
+  workflow_dispatch:
+    inputs:
+      brand: { description: "hardhat or benchwarmer", default: "benchwarmer", required: true }
+jobs:
+  music:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/zernio-post.mjs music "${{ inputs.brand }}"
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
