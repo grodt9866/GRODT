@@ -1,6 +1,6 @@
 import numpy as np,soundfile as sf
 M=[sf.read(f'mix{k}.wav',dtype='float32')[0] for k in range(3)];SR=48000;n=len(M[0])
-seg=[(0, 0), (41.61, 1), (150.07, 2), (268.0, 0), (362.32, 1), (439.99, 2), (498.32, 1), (555.82, 0)]
+seg=[(0, 0), (41.61, 1), (142.78, 2), (263.33, 0), (357.97, 1), (435.41, 2), (493.87, 1), (551.43, 0)]
 w=np.zeros((3,n));X=int(0.6*SR)
 for i,(t,k) in enumerate(seg):
     a=int(t*SR); b=int(seg[i+1][0]*SR) if i+1<len(seg) else n

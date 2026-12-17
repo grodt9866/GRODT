@@ -1,5 +1,5 @@
 import json
-t=json.load(open('vo9/timing.json')); s=json.load(open('script_draft.json')); m=json.load(open('map.json'))
+t=json.load(open('vo10/timing.json')); s=json.load(open('script_draft.json')); m=json.load(open('map.json'))
 import caps
 C=caps.chunks(t)
 for c in C:

@@ -42,8 +42,6 @@ p(2,"As a senior, it got ridiculous. Four thousand four hundred ten passing yard
   (None,{"k":"bars","kick":"PERRY HS · TD PASSES BY SEASON","items":[["2015",8,0],["2016",42,0],["2017",57,1]],"dec":0,"tag":"","src":"SI HIGH SCHOOL · MAXPREPS"}),
   ("an",{"k":"stamp","txt":"ARIZONA 6A RECORD"}),
   ("next-best",{"k":"bars","kick":"ARIZONA 2017 · TD PASSES","items":[["PURDY · PERRY",57,1],["RATTLER · PINNACLE",45,0],["CRUZ · CASTEEL",40,0]],"dec":0,"tag":"#1 IN THE STATE","src":"MAXPREPS 2017 ARIZONA PASSING LEADERS"}))
-p(2,"Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
-  (None,{"k":"count","kick":"PERRY HS CAREER","n":107,"sub":"TD PASSES · 8,932 PASS YDS","src":"MAXPREPS"}))
 p(2,"In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
   (None,{"k":"stats","kick":"2017 6A STATE FINAL","items":[[322,"PASS YDS"],[5,"TD PASSES"],[131,"RUSH YDS"]],"src":"MAXPREPS"}),
   ("perry",{"k":"score","kick":"2017 6A STATE FINAL","a":["CHANDLER",49],"b":["PERRY",42],"note":"FINAL"}))
@@ -53,7 +51,7 @@ p(2,"He was the Arizona Republic's state Player of the Year. So the big schools 
 p(2,"He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down.",
   (None,{"k":"map","pins":["gilbert","ames"],"label":"AMES, IOWA","line":["gilbert","ames"],"chip":"IOWA STATE · 2018","zoom":[360,300,1.5]}))
 # 3 IOWA STATE
-p(3,"Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
+p(3,"Chapter three. Ames, Iowa. Brock opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
   (None,{"k":"chapter","n":3,"name":"IOWA STATE","year":"2018–2021"}),
   ("then",{"k":"depth","kick":"IOWA STATE QBs · 2018","rows":["KYLE KEMPT","ZEB NOLAND","BROCK PURDY"],"src":"PRO FOOTBALL NETWORK"}))
 p(3,"October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two.",
@@ -64,9 +62,9 @@ p(3,"He won seven of his first nine starts. As a sophomore he threw for three th
   (None,{"k":"count","kick":"FIRST 9 STARTS","n":7,"suf":"–2","sub":"WINS – LOSSES","src":"PRO FOOTBALL NETWORK"}),
   ("as",{"k":"count","kick":"2019 · SOPHOMORE","n":3982,"sub":"PASS YDS · #1 IN THE BIG 12","src":"SPORTS-REFERENCE · PFN"}),
   ("jalen",{"k":"bars","kick":"2019 BIG 12 · PASSING YARDS","items":[["PURDY · IOWA STATE",3982,1],["HURTS · OKLAHOMA",3851,0],["EHLINGER · TEXAS",3663,0]],"dec":0,"tag":"#1 IN THE BIG 12","src":"ESPN 2019 BIG 12 LEADERS"}))
-p(3,"In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game.",
-  (None,{"k":"map","pins":["ames","glendale"],"line":["ames","glendale"],"label":"FIESTA BOWL","chip":"JAN 2, 2021","zoom":[330,320,1.5]}),
-  ("iowa",{"k":"score","kick":"FIESTA BOWL · JAN 2, 2021","a":["IOWA STATE",34],"b":["OREGON",17],"note":"OFFENSIVE PLAYER OF THE GAME: PURDY"}))
+p(3,"A year later, as a junior, he took Iowa State to the Fiesta Bowl, back home in Arizona. Iowa State beat Oregon thirty-four to seventeen, and Brock was named the Offensive Player of the Game.",
+  (None,{"k":"map","pins":["ames","glendale"],"line":["ames","glendale"],"label":"FIESTA BOWL","chip":"JUNIOR · JAN 2, 2021","zoom":[330,320,1.5]}),
+  ("beat",{"k":"score","kick":"FIESTA BOWL · JAN 2, 2021","a":["IOWA STATE",34],"b":["OREGON",17],"note":"OFFENSIVE PLAYER OF THE GAME: PURDY"}))
 p(3,"As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history.",
   (None,{"k":"count","kick":"2021 · SENIOR","n":71.7,"dec":1,"suf":"%","sub":"COMPLETION RATE","src":"SPORTS-REFERENCE"}),
   ("left",{"k":"stats","kick":"IOWA STATE CAREER","items":[[12170,"PASS YDS"],[81,"PASS TD"],[30,"WINS"]],"src":"SPORTS-REFERENCE · PFN"}),
@@ -138,9 +136,10 @@ p(6,"Against Kansas City, he threw for two hundred fifty-five yards, one touchdo
   ("patrick",{"k":"score","kick":"SUPER BOWL LVIII · OT","a":["KANSAS CITY",25],"b":["SAN FRANCISCO",22],"note":"FINAL / OT"}))
 # MIDPOINT
 p(5,"So let's check the scoreboard at halftime of his story. The case for elite: the last pick in the draft went five and oh as a starter, beat Tom Brady by four touchdowns, and won two playoff games as a rookie.",
-  (None,{"k":"vs","l":"ELITE","r":"SYSTEM","li":["5–0 AS A ROOKIE STARTER","BEAT BRADY BY 28","2 PLAYOFF WINS"],"ri":[]}))
+  (None,{"k":"question","q":"HALFTIME SCOREBOARD","chip":"ELITE OR SYSTEM?"}),
+  ("case",{"k":"vs","l":"ELITE","r":"SYSTEM","li":["5–0 AS A ROOKIE STARTER","BEAT BRADY BY 28","2 PLAYOFF WINS"],"ri":[]}))
 p(5,"The case for system: he threw to weapons like Christian McCaffrey and Brandon Aiyuk, in an offense built by Kyle Shanahan. Shanahan's answer to that? Quote. That's pretty ridiculous. You've just got to watch the tape.",
-  (None,{"k":"vs","l":"ELITE","r":"SYSTEM","li":["5–0 AS A ROOKIE STARTER","BEAT BRADY BY 28","2 PLAYOFF WINS"],"ri":["McCAFFREY + AIYUK","SHANAHAN'S OFFENSE"]}),
+  (None,{"k":"vs","l":"ELITE","r":"SYSTEM","li":["5–0 AS A ROOKIE STARTER","BEAT BRADY BY 28","2 PLAYOFF WINS"],"ri":["McCAFFREY + AIYUK","SHANAHAN'S OFFENSE"],"keepL":1}),
   ("quote.",{"k":"quote","q":"That's pretty ridiculous, you've just got to watch the tape.","who":"KYLE SHANAHAN · NBC SPORTS BAY AREA, 2023"}))
 # 7 2024-25
 p(8,"Chapter seven. And then twenty twenty-four happened. Six wins and nine losses in his starts. A ninety-six point one passer rating. No playoffs.",
@@ -191,8 +190,9 @@ p(9,"And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is 
 # VERDICT
 p(10,"So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take.",
   (None,{"k":"question","q":"ELITE OR SYSTEM?","chip":"OUR TAKE"}))
-p(10,"The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that.",
-  (None,{"k":"vs","l":"ELITE","r":"SYSTEM","li":["5–0 AS A ROOKIE STARTER","#1 PASSER RATING 2023","BACK FROM A TORN UCL","17-PT PLAYOFF COMEBACK"],"ri":["McCAFFREY + AIYUK","SHANAHAN'S OFFENSE","2024: 6–9","BACKUP WENT 5–3"]}))
+p(10,"The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that. Same coach, same playbook, though. Mac Jones posted a ninety-seven point four rating last season. Jimmy Garoppolo's best season in San Francisco was a one-oh-three.",
+  (None,{"k":"vs","l":"ELITE","r":"SYSTEM","li":["5–0 AS A ROOKIE STARTER","#1 PASSER RATING 2023","BACK FROM A TORN UCL","17-PT PLAYOFF COMEBACK"],"ri":["McCAFFREY + AIYUK","SHANAHAN'S OFFENSE","2024: 6–9","BACKUP WENT 5–3"]}),
+  ("same",{"k":"bars","kick":"SAME COACH, SAME PLAYBOOK · PASSER RATING","items":[["MAC JONES · 2025",97.4,0],["GAROPPOLO · 2022",103.0,0],["PURDY · CAREER",107.3,1]],"at":[2.0,6.4,7.6],"tag":"ALL IN SHANAHAN'S OFFENSE","src":"ESPN · PRO-FOOTBALL-REFERENCE"}))
 p(10,"But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter.",
   (None,{"k":"bars","kick":"CAREER PASSER RATING · MIN. 1,500 ATT","items":[["PURDY",107.3,1]],"tag":"#1 ALL-TIME","src":"PRO-FOOTBALL-REFERENCE, DEC 15, 2026"}),
   ("his",{"k":"stats","kick":"CAREER · THROUGH DEC 13, 2026","items":[[8.7,"Y/A · #2 EVER","1"],[41,"WINS"],[16,"LOSSES"]],"src":"PRO-FOOTBALL-REFERENCE"}))

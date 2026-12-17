@@ -1,0 +1,51 @@
+{"brand":"BENCHWARMER","version":9,
+"overall":"A clean, confident 10:24 long that does what the FROM BIRTH TO THE NFL long format asks for. The payoff comes first: the draft board stops on PICK 262 and an MVP -450 badge is on screen from 0.0 s while the line 'The draft's last pick is the MVP favorite, Brock Purdy' plays. The question is spoken and shown on a card by 0:26 with 'answer at the end'. There's an ELITE vs SYSTEM halftime scoreboard at 5:21 (51%), and a verdict comes back with real numbers at 9:15. Every number I checked matches a stored source snippet (PFR season rows, the playoff log, the 2022 draft table, MaxPreps, ESPN, SF Standard, SI odds). The Shanahan and coffee-table quotes are real and correctly dated (NBC Sports Bay Area, Oct 4, 2023; 49ers.com, Nov 15, 2023). The NFL career is about 46% of the runtime, and the drawn field is used for just three plays (the Brady TD, the Aiyuk helmet catch, the McCaffrey 66-yarder). The graphics are on-brand and polished, with no logos, no photos and no footage. Captions are 2–3 words, large and in the safe area. What holds it at a 7–8 and not a 9: the 'system' side is a straw man (McCaffrey/Aiyuk, 2024 6-9, Mac Jones 5-3), and the verdict never tests Purdy against other QBs in the same Shanahan offense. That is the comparison that would actually settle the question. High school (73–150 s) is 77 s of counters with no joke or turn. The Fiesta Bowl is told as if it followed the sophomore season, and the 2020 junior year is skipped. One hold runs 6.3 s at 321 s, just over the 6 s cap. Approved on quality; the fixes below are polish and high-value script upgrades.",
+"scores":{"hook":8,"entertainment":7,"accuracy":8,"script":7,"pacing":7,"structure":8,"captions":8,"visual_consistency":8,"brand_consistency":8,"engagement":7,"product":null,"copyright":9},
+"copyright_9_note":"Cleaner than Brett Kollmann's QB breakdowns, which run on broadcast/All-22 NFL film under fair use. Here everything is original graphics and drawn plays, with team names in plain text only.",
+"problems":[
+{"where":"555.8-603.0 s","problem":"The verdict never tests the 'system' claim it set up. The only system evidence is weapons, Shanahan's offense, 2024 6-9 and Mac Jones 5-3, and the answer is Purdy's own rank among all QBs. Viewers on the system side (panel 5, 12, 14) will say the obvious counter is unanswered: how did other QBs do in the same offense?","fix":"Add one sourced split card, about 8 s, before 'A system doesn't make you number one all time': same offense, different QB. Show Purdy's 49ers passer rating and Y/A next to Garoppolo's 49ers career (PFR, 49ers seasons only) and Mac Jones's 2025 line. VO: 'Same coach, same playbook. Garoppolo: [rating]. Mac Jones: [rating]. Purdy: 107.3.' If Purdy's edge is small, say so; that is the honest debate fuel.","priority":"high"},
+{"where":"73.8-150.0 s","problem":"High school is 77 s of back-to-back counters and bars (8 TD/11 INT, 42, 57, 107, 322/5/131) with no laugh or turn until 'Not really' at 135 s. This is where a long video bleeds viewers. The 8–10 s surprise rule breaks here, and panel 4, 11 and 13 tune out.","fix":"Cut the career-totals card (112-119 s: '8,932 yards, 107 TD') and fold 131 rush yards into one line. Use the time saved for one 'wait, really?' beat tied to the numbers, e.g. 'He threw 57 touchdowns, 12 more than the guy who became a five-star at Oklahoma, and still had four offers.' Move the Rattler bar right before the three-star reveal so the contrast lands as the joke.","priority":"high"},
+{"where":"183.4-195.9 s","problem":"The Fiesta Bowl (Jan 2, 2021) comes right after the 2019 sophomore line, so it sounds like it capped his sophomore year. It actually capped the 2020 junior season, which the video skips. The chip says 'JAN 2, 2021', so panel 10 and 16 will catch the jump.","fix":"Change the VO to 'A year later, as a junior, he took Iowa State to the Fiesta Bowl, back home in Arizona...'. Retitle the map chip 'JUNIOR · FIESTA BOWL · JAN 2, 2021'.","priority":"polish"},
+{"where":"321.3-333.9 s","problem":"The longest stretch without a big visual change is 6.3 s, on the halftime ELITE vs SYSTEM card. That is over the 6 s cap in the long lesson (repeat item #1), and the elite column sits fully built while the VO reads it back.","fix":"Build the ELITE column one row per spoken clause ('went 5-0' → row 1, 'beat Tom Brady' → row 2, 'two playoff games' → row 3), each with a 1.2x punch-in. Then slide the camera to the SYSTEM column on 'The case for system'. Re-run the evidence tool and confirm the longest gap is ≤6.0 s.","priority":"high"},
+{"where":"152.8 s, 192.9 s (and 73.8-150 s generally)","problem":"The narrator's 'Purdy' comes close to 'Perry'. A plain speech-to-text pass heard 'Perry opened his freshman year' and 'Perry was named the offensive player'. That happens in and right after the chapter about Perry High School, so a sound-on viewer can mishear who is being talked about.","fix":"In the high school and Iowa State chapters, say 'Brock' or 'the freshman' and not 'Purdy' when 'Perry' (the school) is in the same or the previous line. Or set a phonetic override ('PUR-dee') in the TTS for those two lines, then re-check with whisper.","priority":"polish"},
+{"where":"480.0-485.0 s; 506.7 s","problem":"Two map beats are dead air on screen. At 480 s it's a blank US map under 'in the playoffs' with no pin. At 506 s the Dallas map is one pin with no line and no label beyond the city name. They read as filler between strong stat cards.","fix":"At 480 s, drop the blank map and open straight on the Philadelphia pin with an arc labelled 'BACK TO PHILLY · 3 YEARS LATER'. At 506 s, draw the SF→DALLAS travel line and chip 'NOV 15 · SHOOTOUT', or cut straight to the play.","priority":"polish"}
+],
+"improvements":[
+"In every 'X or Y?' long, the verdict must answer the strongest version of the other side with a like-for-like number (same coach, same team, same season). Don't just restate the subject's own ranks.",
+"Chapters that are mostly stat counters (high school, college) need one spoken surprise or joke tied to the numbers every 8–10 s. Cut totals that repeat season numbers already shown.",
+"When a chapter skips a season, say so in one line ('his junior year was cut short...') so dated chips never contradict the VO order.",
+"Check the subject's surname by speech-to-text in every chapter where a similar-sounding name (school, teammate, city) appears.",
+"Keep doing: payoff-first hook board, the question by 0:30, halftime scoreboard at ~50%, three defining plays only, a dated source line on every stat card."
+],
+"revised_hook":"Pick 262. The very last name called in the 2022 draft. Today Brock Purdy is a minus-450 MVP favorite, and nobody with 1,500 throws has ever had a higher passer rating. So was he ever elite, or just Kyle Shanahan's system?",
+"script_improvements":[
+"112.4-119.9 s: cut 'Across his high school career, 8,932 passing yards and 107 touchdown passes.' Replace with: 'Fifty-seven touchdowns. Twelve more than a future five-star. And he still had four offers.'",
+"183.4-186.7 s: 'Jalen Hurts at Oklahoma finished second.' → 'Second place? Jalen Hurts.' (shorter, lands as the reveal).",
+"186.7 s: 'In the Fiesta Bowl, back home in Arizona' → 'A year later, as a junior, he took Iowa State to the Fiesta Bowl, back home in Arizona'.",
+"210.2-214.7 s: 'and NFL teams still weren't sold' → 'and 31 teams passed on him for seven rounds.' (concrete and verifiable from the draft table, not a mood).",
+"Before 600.4 s, add: 'Same coach, same playbook. Garoppolo in San Francisco: [PFR 49ers rating]. Mac Jones last year: [rating]. Purdy: 107.3.'",
+"615.1 s: 'Drop elite or system in the comments' → 'Elite or system? One word in the comments. If you say system, tell us which QB you'd put in that offense.' (gives the system side something to argue with)."
+],
+"panel":[
+"1 HS lineman: 'Respect the Perry HS numbers, but nobody mentions his O-line once. System crowd will love that.'",
+"2 HS coach: 'Sophomore 8 TD / 11 INT to 57 TDs is a great development arc. Facts check out.'",
+"3 College die-hard: 'Hurts finishing second to him in 2019 Big 12 yards is a great nugget. Where's 2020, though? Fiesta Bowl came out of nowhere.'",
+"4 Casual fan: 'Got lost in the high school stats for a minute, came back for Mr. Irrelevant.'",
+"5 Fantasy player: '107.3 career and 120.3 this year chasing Rodgers. I'm sold on elite, but the system side barely got a hearing.'",
+"6 Youth mom: 'Didn't play tackle till 12 — showing that to my son.'",
+"7 Former D-II WR: 'Aiyuk helmet catch drawn cleanly, could tell the down and score. Nice.'",
+"8 Tailgate captain: 'Ten minutes is long, but the halftime scoreboard bit is fun at a watch party.'",
+"9 Equipment nerd: 'Combine card counts up neatly, 4.84 and 27 inches, source line on it. Respect.'",
+"10 History buff: 'Mr. Irrelevant since 1976 and Chad Kelly 2017 — correct. Fiesta Bowl was the 2020 season, not 2019.'",
+"11 Meme teen: 'MR. RELEVANT strike-through card was the best moment. HS chapter I'd skip.'",
+"12 Rival (Seahawks) fan: 'You put 41-6 on screen, fair. Still a system QB, and you never compared him to Jimmy G.'",
+"13 New fan girlfriend: 'Easy to follow with the timeline bar at the bottom, I always knew where we were.'",
+"14 DC: 'No word on YAC share or play-action rate — that's the actual system argument.'",
+"15 Media editor: 'Polished, on-brand, zero logos or footage. Verdict section needs one real counter-stat.'",
+"16 Recruit parent: 'Three stars and four offers after 42 TDs — that's the chapter every recruit's parent will share.'",
+"17 Bar owner: 'Elite or system is a real bar argument. I'd share it to the 49ers group chat.'",
+"18 Kicker: 'Jake Moody kicked two FGs in that Detroit comeback, not even a mention. As usual.'",
+"19 80s fan: 'Beating Brady by four TDs in his first start — told right, 35-7.'",
+"20 Sound-off scroller: 'Captions are big and short, the stat cards carry it. Followed it fine muted.'"
+],
+"decision":"APPROVED","confidence":"medium"}

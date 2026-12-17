@@ -374,22 +374,6 @@
   },
   {
    "ch": 2,
-   "t": "Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
-   "b": [
-    [
-     null,
-     {
-      "k": "count",
-      "kick": "PERRY HS CAREER",
-      "n": 107,
-      "sub": "TD PASSES · 8,932 PASS YDS",
-      "src": "MAXPREPS"
-     }
-    ]
-   ]
-  },
-  {
-   "ch": 2,
    "t": "In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
    "b": [
     [
@@ -485,7 +469,7 @@
   },
   {
    "ch": 3,
-   "t": "Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
+   "t": "Chapter three. Ames, Iowa. Brock opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
    "b": [
     [
      null,
@@ -620,7 +604,7 @@
   },
   {
    "ch": 3,
-   "t": "In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game.",
+   "t": "A year later, as a junior, he took Iowa State to the Fiesta Bowl, back home in Arizona. Iowa State beat Oregon thirty-four to seventeen, and Brock was named the Offensive Player of the Game.",
    "b": [
     [
      null,
@@ -635,7 +619,7 @@
        "glendale"
       ],
       "label": "FIESTA BOWL",
-      "chip": "JAN 2, 2021",
+      "chip": "JUNIOR · JAN 2, 2021",
       "zoom": [
        330,
        320,
@@ -644,7 +628,7 @@
      }
     ],
     [
-     "iowa",
+     "beat",
      {
       "k": "score",
       "kick": "FIESTA BOWL · JAN 2, 2021",
@@ -1053,6 +1037,14 @@
     [
      null,
      {
+      "k": "question",
+      "q": "HALFTIME SCOREBOARD",
+      "chip": "ELITE OR SYSTEM?"
+     }
+    ],
+    [
+     "case",
+     {
       "k": "vs",
       "l": "ELITE",
       "r": "SYSTEM",
@@ -1084,7 +1076,8 @@
       "ri": [
        "McCAFFREY + AIYUK",
        "SHANAHAN'S OFFENSE"
-      ]
+      ],
+      "keepL": 1
      }
     ],
     [
@@ -1839,7 +1832,7 @@
   },
   {
    "ch": 10,
-   "t": "The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that.",
+   "t": "The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that. Same coach, same playbook, though. Mac Jones posted a ninety-seven point four rating last season. Jimmy Garoppolo's best season in San Francisco was a one-oh-three.",
    "b": [
     [
      null,
@@ -1859,6 +1852,37 @@
        "2024: 6–9",
        "BACKUP WENT 5–3"
       ]
+     }
+    ],
+    [
+     "same",
+     {
+      "k": "bars",
+      "kick": "SAME COACH, SAME PLAYBOOK · PASSER RATING",
+      "items": [
+       [
+        "MAC JONES · 2025",
+        97.4,
+        0
+       ],
+       [
+        "GAROPPOLO · 2022",
+        103.0,
+        0
+       ],
+       [
+        "PURDY · CAREER",
+        107.3,
+        1
+       ]
+      ],
+      "at": [
+       2.0,
+       6.4,
+       7.6
+      ],
+      "tag": "ALL IN SHANAHAN'S OFFENSE",
+      "src": "ESPN · PRO-FOOTBALL-REFERENCE"
      }
     ]
    ]
@@ -2050,14 +2074,13 @@
   "Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions.",
   "Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game.",
   "As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards. The next-best passer in Arizona that year? Spencer Rattler, with forty-five.",
-  "Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes.",
   "In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two.",
   "He was the Arizona Republic's state Player of the Year. So the big schools lined up, right? Not really. He was a three-star recruit with four scholarship offers going into his senior year.",
   "He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down.",
-  "Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
+  "Chapter three. Ames, Iowa. Brock opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt.",
   "October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two.",
   "He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve. Jalen Hurts, at Oklahoma, finished second.",
-  "In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game.",
+  "A year later, as a junior, he took Iowa State to the Fiesta Bowl, back home in Arizona. Iowa State beat Oregon thirty-four to seventeen, and Brock was named the Offensive Player of the Game.",
   "As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history.",
   "Four years. Thirty wins. More than thirty school records. And NFL teams still weren't sold.",
   "Chapter four. The twenty twenty-two combine. He ran the forty in four point eight four seconds. His vertical jump was twenty-seven inches.",
@@ -2098,7 +2121,7 @@
   "The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot.",
   "On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage.",
   "So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take.",
-  "The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that.",
+  "The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that. Same coach, same playbook, though. Mac Jones posted a ninety-seven point four rating last season. Jimmy Garoppolo's best season in San Francisco was a one-oh-three.",
   "But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter.",
   "This season, his passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left.",
   "And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is the only other player under ten to one.",
@@ -2106,7 +2129,7 @@
   "Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy elite, or just Shanahan's system? Drop elite or system in the comments. And send this to the friend who still calls him Mister Irrelevant.",
   "Follow for more."
  ],
- "narration": "The draft's last pick is the MVP favorite. Brock Purdy. Pick two hundred sixty-two, the very last name called in the twenty twenty-two NFL draft. Four years later, DraftKings has him at minus four fifty to win MVP. Among quarterbacks with at least fifteen hundred attempts, no one in NFL history has a higher career passer rating. And with four games left, he's chasing the single-season record. So here's the question. How did the last pick in the draft become the MVP favorite? And was he ever really elite? Or just the perfect fit for Kyle Shanahan's system? Stay to the end for our answer. This is Brock Purdy. From birth to the NFL. Chapter one. Brock Richard Purdy was born on December twenty-seventh, nineteen ninety-nine, in Queen Creek, Arizona. He grew up in Gilbert, about forty minutes from State Farm Stadium. And sports ran in the family. His dad, Shawn, was drafted by the Pittsburgh Pirates in nineteen eighty-seven. But Brock's dream was football. He has said he would sit on the coffee table at home and just watch. He didn't play tackle football until he was twelve. And when the coaches asked what position he played, he had one answer. Quarterback. Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions. Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game. As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards. The next-best passer in Arizona that year? Spencer Rattler, with forty-five. Across his high school career, eight thousand nine hundred thirty-two passing yards, and a hundred seven touchdown passes. In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two. He was the Arizona Republic's state Player of the Year. So the big schools lined up, right? Not really. He was a three-star recruit with four scholarship offers going into his senior year. He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down. Chapter three. Ames, Iowa. Purdy opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt. October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two. He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve. Jalen Hurts, at Oklahoma, finished second. In the Fiesta Bowl, back home in Arizona, Iowa State beat Oregon thirty-four to seventeen, and Purdy was named the Offensive Player of the Game. As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history. Four years. Thirty wins. More than thirty school records. And NFL teams still weren't sold. Chapter four. The twenty twenty-two combine. He ran the forty in four point eight four seconds. His vertical jump was twenty-seven inches. On draft weekend, eight quarterbacks went before him. Kenny Pickett in round one. Then Desmond Ridder, Malik Willis, Matt Corral, Bailey Zappe and Sam Howell. Even Chris Oladokun and Skylar Thompson, in the seventh round. Then, with the two hundred sixty-second pick, the very last selection of the draft, San Francisco took Brock Purdy. The last pick every year gets a nickname. Mister Irrelevant. He arrived behind Trey Lance and Nate Sudfeld. Nobody expected him to play. He was the first quarterback to be Mister Irrelevant since Chad Kelly, in twenty seventeen. Today, Pro-Football-Reference lists his nickname as Mister Relevant. Chapter five. December fourth, twenty twenty-two, against Miami. Jimmy Garoppolo goes down with a broken foot, and the last pick in the draft walks on the field. He throws two touchdowns. San Francisco wins, thirty-three to seventeen. One week later, his first NFL start. The opponent? Tom Brady. Twenty-two seconds before halftime, from the Tampa Bay thirty-two, Purdy throws deep down the left side for Brandon Aiyuk. Touchdown. Final score, thirty-five to seven. Sixteen of twenty-one, two touchdown passes, and one more on the ground. Mister Irrelevant just beat Tom Brady by four touchdowns. He went five and oh as a starter that year. Then he won two playoff games. Against Seattle, he threw for three hundred thirty-two yards and three touchdowns. He made the All-Rookie team, and finished third in Offensive Rookie of the Year voting. So let's check the scoreboard at halftime of his story. The case for elite: the last pick in the draft went five and oh as a starter, beat Tom Brady by four touchdowns, and won two playoff games as a rookie. The case for system: he threw to weapons like Christian McCaffrey and Brandon Aiyuk, in an offense built by Kyle Shanahan. Shanahan's answer to that? Quote. That's pretty ridiculous. You've just got to watch the tape. And then it all fell apart. The NFC Championship in Philadelphia. First quarter. Haason Reddick hits him and knocks the ball loose. The diagnosis: a torn U C L in his right elbow, his throwing arm. San Francisco lost, thirty-one to seven. Chapter six. Twenty twenty-three. After elbow surgery, he starts sixteen games. And he doesn't just play. He leads the entire NFL in passer rating, at one thirteen point oh, and in yards per attempt, at nine point six. Four thousand two hundred eighty yards. Thirty-one touchdowns. A Pro Bowl, and fourth in MVP voting. He also led the league in touchdown rate. Seven percent of his passes went for scores. In the playoffs, they got past Green Bay, twenty-four to twenty-one. In the NFC Championship, Detroit led twenty-four to seven at halftime. San Francisco scored the next twenty-seven points. The play everyone remembers. Third quarter, down fourteen. Purdy throws deep down the middle for Aiyuk. The ball bounces off a defender's helmet, and Aiyuk dives and catches it. Fifty-one yards. Three plays later, Purdy finds Aiyuk again for the touchdown. Final, thirty-four to thirty-one. Mister Irrelevant is going to the Super Bowl. Against Kansas City, he threw for two hundred fifty-five yards, one touchdown, and no interceptions. It went to overtime. Patrick Mahomes found Mecole Hardman for the winning touchdown, with three seconds left. Twenty-five to twenty-two. Chapter seven. And then twenty twenty-four happened. Six wins and nine losses in his starts. A ninety-six point one passer rating. No playoffs. Three thousand eight hundred sixty-four yards. Twenty touchdowns, and twelve interceptions. San Francisco paid him anyway. In May twenty twenty-five, he signed a five-year extension worth two hundred sixty-five million dollars. Then came turf toe. He missed eight games, and backup Mac Jones went five and three. If the backup wins as well, the system crowd says, maybe it really is the system. When he did play in twenty twenty-five, he went seven and two in nine starts, with twenty touchdown passes. But in the playoffs, Purdy went back to Philadelphia, the stadium where his elbow was torn three years earlier, and won twenty-three to nineteen. A week later, Seattle crushed them, forty-one to six. His career playoff record: five wins, three losses. Chapter eight. Twenty twenty-six. Eleven wins and one loss in his starts. The only loss came in Atlanta, in October. November fifteenth, in Dallas. A shootout. Up six with three and a half minutes left, Purdy hits Christian McCaffrey on a short pass to the right, and McCaffrey goes sixty-six yards to the end zone. San Francisco wins, forty-six to forty. Purdy's line that day: twenty-two of twenty-eight, three hundred eighty-nine yards, three touchdowns, zero interceptions. One week later, against Minnesota, he sprained his ankle, and missed the next game. He came back in December, and threw four touchdowns against the Giants. The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot. On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage. So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take. The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that. But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter. This season, his passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left. And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is the only other player under ten to one. A system doesn't make you number one all-time. Our verdict: elite. Pick two sixty-two was never irrelevant. Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy elite, or just Shanahan's system? Drop elite or system in the comments. And send this to the friend who still calls him Mister Irrelevant. Follow for more.",
+ "narration": "The draft's last pick is the MVP favorite. Brock Purdy. Pick two hundred sixty-two, the very last name called in the twenty twenty-two NFL draft. Four years later, DraftKings has him at minus four fifty to win MVP. Among quarterbacks with at least fifteen hundred attempts, no one in NFL history has a higher career passer rating. And with four games left, he's chasing the single-season record. So here's the question. How did the last pick in the draft become the MVP favorite? And was he ever really elite? Or just the perfect fit for Kyle Shanahan's system? Stay to the end for our answer. This is Brock Purdy. From birth to the NFL. Chapter one. Brock Richard Purdy was born on December twenty-seventh, nineteen ninety-nine, in Queen Creek, Arizona. He grew up in Gilbert, about forty minutes from State Farm Stadium. And sports ran in the family. His dad, Shawn, was drafted by the Pittsburgh Pirates in nineteen eighty-seven. But Brock's dream was football. He has said he would sit on the coffee table at home and just watch. He didn't play tackle football until he was twelve. And when the coaches asked what position he played, he had one answer. Quarterback. Chapter two. Perry High School in Gilbert. And the start was not pretty. As a sophomore, he threw eight touchdown passes and eleven interceptions. Then came junior year. Forty-two touchdown passes. More than three hundred thirty-three passing yards a game. Eight hundred forty-two more on the ground. And Perry reached the state title game. As a senior, it got ridiculous. Four thousand four hundred ten passing yards. Fifty-seven touchdown passes, an Arizona six-A record. Plus eleven hundred six rushing yards. The next-best passer in Arizona that year? Spencer Rattler, with forty-five. In the state final he threw for three hundred twenty-two yards and five touchdowns, and ran for a hundred thirty-one more. Perry still lost, forty-nine to forty-two. He was the Arizona Republic's state Player of the Year. So the big schools lined up, right? Not really. He was a three-star recruit with four scholarship offers going into his senior year. He took official visits to Alabama and Texas A and M. Then he signed with Iowa State. And that's where the story was supposed to slow down. Chapter three. Ames, Iowa. Brock opened his freshman year as the third-string quarterback. Then the quarterbacks in front of him struggled, or got hurt. October sixth, twenty eighteen, at Oklahoma State. The freshman went eighteen of twenty-three for three hundred eighteen yards and four touchdowns. He ran for eighty-four more. Iowa State won, forty-eight to forty-two. He won seven of his first nine starts. As a sophomore he threw for three thousand nine hundred eighty-two yards, more than anyone in the Big Twelve. Jalen Hurts, at Oklahoma, finished second. A year later, as a junior, he took Iowa State to the Fiesta Bowl, back home in Arizona. Iowa State beat Oregon thirty-four to seventeen, and Brock was named the Offensive Player of the Game. As a senior he completed almost seventy-two percent of his passes. He left Ames with twelve thousand one hundred seventy passing yards, eighty-one touchdowns, and thirty wins, the most by any starting quarterback in school history. Four years. Thirty wins. More than thirty school records. And NFL teams still weren't sold. Chapter four. The twenty twenty-two combine. He ran the forty in four point eight four seconds. His vertical jump was twenty-seven inches. On draft weekend, eight quarterbacks went before him. Kenny Pickett in round one. Then Desmond Ridder, Malik Willis, Matt Corral, Bailey Zappe and Sam Howell. Even Chris Oladokun and Skylar Thompson, in the seventh round. Then, with the two hundred sixty-second pick, the very last selection of the draft, San Francisco took Brock Purdy. The last pick every year gets a nickname. Mister Irrelevant. He arrived behind Trey Lance and Nate Sudfeld. Nobody expected him to play. He was the first quarterback to be Mister Irrelevant since Chad Kelly, in twenty seventeen. Today, Pro-Football-Reference lists his nickname as Mister Relevant. Chapter five. December fourth, twenty twenty-two, against Miami. Jimmy Garoppolo goes down with a broken foot, and the last pick in the draft walks on the field. He throws two touchdowns. San Francisco wins, thirty-three to seventeen. One week later, his first NFL start. The opponent? Tom Brady. Twenty-two seconds before halftime, from the Tampa Bay thirty-two, Purdy throws deep down the left side for Brandon Aiyuk. Touchdown. Final score, thirty-five to seven. Sixteen of twenty-one, two touchdown passes, and one more on the ground. Mister Irrelevant just beat Tom Brady by four touchdowns. He went five and oh as a starter that year. Then he won two playoff games. Against Seattle, he threw for three hundred thirty-two yards and three touchdowns. He made the All-Rookie team, and finished third in Offensive Rookie of the Year voting. So let's check the scoreboard at halftime of his story. The case for elite: the last pick in the draft went five and oh as a starter, beat Tom Brady by four touchdowns, and won two playoff games as a rookie. The case for system: he threw to weapons like Christian McCaffrey and Brandon Aiyuk, in an offense built by Kyle Shanahan. Shanahan's answer to that? Quote. That's pretty ridiculous. You've just got to watch the tape. And then it all fell apart. The NFC Championship in Philadelphia. First quarter. Haason Reddick hits him and knocks the ball loose. The diagnosis: a torn U C L in his right elbow, his throwing arm. San Francisco lost, thirty-one to seven. Chapter six. Twenty twenty-three. After elbow surgery, he starts sixteen games. And he doesn't just play. He leads the entire NFL in passer rating, at one thirteen point oh, and in yards per attempt, at nine point six. Four thousand two hundred eighty yards. Thirty-one touchdowns. A Pro Bowl, and fourth in MVP voting. He also led the league in touchdown rate. Seven percent of his passes went for scores. In the playoffs, they got past Green Bay, twenty-four to twenty-one. In the NFC Championship, Detroit led twenty-four to seven at halftime. San Francisco scored the next twenty-seven points. The play everyone remembers. Third quarter, down fourteen. Purdy throws deep down the middle for Aiyuk. The ball bounces off a defender's helmet, and Aiyuk dives and catches it. Fifty-one yards. Three plays later, Purdy finds Aiyuk again for the touchdown. Final, thirty-four to thirty-one. Mister Irrelevant is going to the Super Bowl. Against Kansas City, he threw for two hundred fifty-five yards, one touchdown, and no interceptions. It went to overtime. Patrick Mahomes found Mecole Hardman for the winning touchdown, with three seconds left. Twenty-five to twenty-two. Chapter seven. And then twenty twenty-four happened. Six wins and nine losses in his starts. A ninety-six point one passer rating. No playoffs. Three thousand eight hundred sixty-four yards. Twenty touchdowns, and twelve interceptions. San Francisco paid him anyway. In May twenty twenty-five, he signed a five-year extension worth two hundred sixty-five million dollars. Then came turf toe. He missed eight games, and backup Mac Jones went five and three. If the backup wins as well, the system crowd says, maybe it really is the system. When he did play in twenty twenty-five, he went seven and two in nine starts, with twenty touchdown passes. But in the playoffs, Purdy went back to Philadelphia, the stadium where his elbow was torn three years earlier, and won twenty-three to nineteen. A week later, Seattle crushed them, forty-one to six. His career playoff record: five wins, three losses. Chapter eight. Twenty twenty-six. Eleven wins and one loss in his starts. The only loss came in Atlanta, in October. November fifteenth, in Dallas. A shootout. Up six with three and a half minutes left, Purdy hits Christian McCaffrey on a short pass to the right, and McCaffrey goes sixty-six yards to the end zone. San Francisco wins, forty-six to forty. Purdy's line that day: twenty-two of twenty-eight, three hundred eighty-nine yards, three touchdowns, zero interceptions. One week later, against Minnesota, he sprained his ankle, and missed the next game. He came back in December, and threw four touchdowns against the Giants. The Forty-Niners are twelve and one, and they were the first team in the league to clinch a playoff spot. On the season, he has twenty-nine touchdown passes and five interceptions. He leads the league in passer rating, yards per attempt, and completion percentage. So, back to the question. Was Brock Purdy ever elite, or just the system? Here's our take. The system is real. Shanahan's offense helps quarterbacks, and Mac Jones winning in it shows that. Same coach, same playbook, though. Mac Jones posted a ninety-seven point four rating last season. Jimmy Garoppolo's best season in San Francisco was a one-oh-three. But here's what flips it. No quarterback with at least fifteen hundred attempts has a higher career passer rating. He's at one oh seven point three. His yards per attempt rank second all-time. And he's forty-one and sixteen as a starter. This season, his passer rating is one twenty point three. The single-season record is Aaron Rodgers' one twenty-two point five, from twenty eleven. With four games left. And DraftKings still has him at minus four fifty to win MVP. Joe Burrow is the only other player under ten to one. A system doesn't make you number one all-time. Our verdict: elite. Pick two sixty-two was never irrelevant. Next up, the Chargers on Thursday night. So you tell us. Is Brock Purdy elite, or just Shanahan's system? Drop elite or system in the comments. And send this to the friend who still calls him Mister Irrelevant. Follow for more.",
  "sources": [
   {
    "claim": "Pick 262, last pick of 2022 draft; 8 QBs before him (Pickett 20, Ridder 74, Willis 86, Corral 94, Zappe 137, Howell 144, Oladokun 241, Thompson 247)",
@@ -2405,6 +2428,18 @@
    "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/4361741/gamelog?season=2022",
    "snippet": "2022 Regular Season · 2022-12-04 vs MIA 33-17 · completions 25, passingAttempts 37, passingYards 210, completionPct 67.6, yardsPerPassAttempt 5.7, passingTouchdowns 2, interceptions 1",
    "checked": "2026-12-16"
+  },
+  {
+   "claim": "Same-offense comparison: Mac Jones 2025 (SF) passer rating 97.4; Jimmy Garoppolo best SF season 2022 rating 103.0 (other SF seasons 96.2, 90.0, 102.0, 92.4, 98.7)",
+   "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/4241464/stats",
+   "snippet": "Mac Jones passing by season (gamesPlayed, completions, passingAttempts, completionPct, passingYards, yardsPerPassAttempt, passingTouchdowns, interceptions, longPassing, sacks, QBRating, adjQBR): 2025 san-francisco-49ers ['11','201','289','69.6','2,151','7.4','13','6','56','16','97.4','62.3']",
+   "checked": "2026-12-16"
+  },
+  {
+   "claim": "Jimmy Garoppolo 49ers seasons, best passer rating 103.0 in 2022",
+   "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/16760/stats",
+   "snippet": "2017 san-francisco-49ers QBRating 96.2; 2018 90.0; 2019 102.0; 2020 92.4; 2021 98.7; 2022 san-francisco-49ers ['11','207','308','67.2','2,437','7.9','16','4','57','18','103.0','56.3']",
+   "checked": "2026-12-16"
   }
  ],
  "factual": true,
@@ -2423,39 +2458,39 @@
    "High school: Perry"
   ],
   [
-   "2:30",
+   "2:22",
    "Iowa State"
   ],
   [
-   "3:37",
+   "3:32",
    "The 2022 draft: pick 262"
   ],
   [
-   "4:27",
+   "4:23",
    "Rookie: Mr. Irrelevant vs Tom Brady"
   ],
   [
-   "5:21",
+   "5:16",
    "Halftime scoreboard: elite or system?"
   ],
   [
-   "6:02",
+   "5:57",
    "2023: the comeback"
   ],
   [
-   "7:19",
+   "7:15",
    "2024–25: the doubt"
   ],
   [
-   "8:18",
+   "8:13",
    "2026: the MVP race"
   ],
   [
-   "9:15",
+   "9:11",
    "The verdict"
   ]
  ],
- "caption": "Brock Purdy went from the LAST pick of the 2022 NFL draft (No. 262, Mr. Irrelevant) to the MVP favorite. From his birth in Queen Creek, Arizona to Iowa State, the torn elbow, the Super Bowl and the 2026 record chase: is he elite, or just Kyle Shanahan's system? Our verdict is at the end. Elite or system? Tell us in the comments.\n\n0:00 Pick 262 to MVP favorite\n0:41 Born: Queen Creek, Arizona\n1:13 High school: Perry\n2:30 Iowa State\n3:37 The 2022 draft: pick 262\n4:27 Rookie: Mr. Irrelevant vs Tom Brady\n5:21 Halftime scoreboard: elite or system?\n6:02 2023: the comeback\n7:19 2024–25: the doubt\n8:18 2026: the MVP race\n9:15 The verdict\n\nStats: Pro-Football-Reference, StatMuse, Sports-Reference, MaxPreps, SI, NFL.com, ESPN, SF Standard (checked Dec 16, 2026). MVP odds via DraftKings (SI, Dec 14, 2026). Original graphics; no league footage or logos.\n\n#BrockPurdy #49ers #NFL #football #Benchwarmer",
+ "caption": "Brock Purdy went from the LAST pick of the 2022 NFL draft (No. 262, Mr. Irrelevant) to the MVP favorite. From his birth in Queen Creek, Arizona to Iowa State, the torn elbow, the Super Bowl and the 2026 record chase: is he elite, or just Kyle Shanahan's system? Our verdict is at the end. Elite or system? Tell us in the comments.\n\n0:00 Pick 262 to MVP favorite\n0:41 Born: Queen Creek, Arizona\n1:13 High school: Perry\n2:22 Iowa State\n3:32 The 2022 draft: pick 262\n4:23 Rookie: Mr. Irrelevant vs Tom Brady\n5:16 Halftime scoreboard: elite or system?\n5:57 2023: the comeback\n7:15 2024–25: the doubt\n8:13 2026: the MVP race\n9:11 The verdict\n\nStats: Pro-Football-Reference, StatMuse, Sports-Reference, MaxPreps, SI, NFL.com, ESPN, SF Standard (checked Dec 16, 2026). MVP odds via DraftKings (SI, Dec 14, 2026). Original graphics; no league footage or logos.\n\n#BrockPurdy #49ers #NFL #football #Benchwarmer",
  "hashtags": [
   "#BrockPurdy",
   "#49ers",
