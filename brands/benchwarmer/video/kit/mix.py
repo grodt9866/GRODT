@@ -18,18 +18,27 @@ def kick():
 def snare():
     tt=np.arange(int(.22*SR))/SR; x=np.convolve(rng.standard_normal(len(tt)),np.ones(6)/6,'same'); return (x*.35+np.sin(2*np.pi*190*tt)*.6)*np.exp(-tt*26)*.55
 def hat(open_=False):
-    # clean metallic tick (summed high partials) instead of white noise: Kai, Dec 15, 2026 "remove the fuzzy audio"
-    tt=np.arange(int((.12 if open_ else .04)*SR))/SR; x=sum(np.sin(2*np.pi*f*tt+k) for k,f in enumerate((5200,6800,8300,9700))); return x*np.exp(-tt*(30 if open_ else 110))*.05
+    # soft shaker: a very short burst of high-passed noise with random level. Kai, Dec 17, 2026: the old hat
+    # (pure 5-10 kHz sine partials) sounded like a clock "ticking" under the Purdy video. Kept short and quiet
+    # so it never becomes the hiss Kai called "fuzzy" on Dec 15.
+    L=int((.09 if open_ else .03)*SR); tt=np.arange(L)/SR
+    x=np.diff(np.diff(rng.standard_normal(L+2)))/4          # 2nd difference = steep high-pass, no tonal ring
+    x=np.convolve(x,np.ones(3)/3,'same')                     # take the harsh top off
+    env=np.minimum(1,tt/.002)*np.exp(-tt*(28 if open_ else 75))
+    return x*env*.05*rng.uniform(.75,1.0)
 # drum pattern variant by seed: marching-band toms or trap hats
 variant=C.get('seed',7)%3
 k,s=kick(),snare(); b=0.0; i=0
 while b<end:
     if i%4==0 or (variant==1 and i%8==3) or (variant==2 and i%4==2): put(bed,k,b,.9)
     if i%4 in (1,3): put(bed,s,b,.55)
-    if variant==2:
-        for q in range(4): put(bed,hat(),b+q*beat/4,.45 if q%2 else .3)
+    sw=beat*.06  # light swing on the off-beat so it grooves instead of ticking
+    if variant==2:  # trap feel: 8ths (was 16ths), with a short roll into every 4th bar
+        put(bed,hat(),b,.3); put(bed,hat(),b+beat/2+sw,.4)
+        if i%16==15:
+            for q in range(4): put(bed,hat(),b+beat/2+q*beat/8,.2+.05*q)
     else:
-        put(bed,hat(),b+beat/2,.6); put(bed,hat(i%8==7),b,.35)
+        put(bed,hat(),b+beat/2+sw,.45); put(bed,hat(i%8==7),b,.25)
     if variant==0 and i%8 in (6,7):  # snare roll into the bar (marching feel)
         for q in range(3): put(bed,s,b+q*beat/3,.25)
     b+=beat; i+=1
