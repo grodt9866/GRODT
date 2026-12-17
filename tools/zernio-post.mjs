@@ -61,6 +61,7 @@ async function topTracks(accountId) {
     rank: t.rank ?? i + 1, name: t.name, artist: t.artist, genres: t.genres || [], durationSec: t.durationSec,
     soundId: (t.clip && t.clip.id) || t.id, previewUrl: (t.clip && t.clip.previewUrl) || t.previewUrl,
     looksSad: SAD.test([t.name, ...(t.genres || [])].join(" ")),
+    notASong: (t.durationSec || 0) < 30 || /\b(sound effect|sfx|sound|buzz|noise)\b/i.test(t.name || ""),
   }));
 }
 
@@ -94,6 +95,7 @@ if (cmd === "accounts") {
     const i = top.findIndex((t) => String(t.soundId) === String(req.musicSoundId));
     if (i < 0 || i > 4) die(`musicSoundId ${req.musicSoundId} is not in TikTok's current top 5 trending tracks; run "music ${req.brand}" and pick again`, 6);
     track = top[i];
+    if (track.notASong) die(`"${track.name}" is a sound effect, not a song; pick a real track`, 7);
     if (track.looksSad) die(`"${track.name}" looks sad or slow (${track.genres.join(", ")}); pick an upbeat one`, 7);
     music = { auto_add_music: false, musicSoundInfo: { musicSoundId: String(track.soundId) } };
   } else if (req.brand === "benchwarmer" && !req.allowRandomMusic) { // Hard Hat keeps TikTok's pick for now
