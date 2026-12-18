@@ -130,7 +130,8 @@ function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);i
   // legs
   const lg=(a,c)=>{ctx.save();ctx.translate(0,-36*u);ctx.rotate(a);ctx.fillStyle=c;rr(ctx,-5.5*u,0,11*u,22*u,5*u);ctx.fill();ctx.lineWidth=2.2*u;ctx.strokeStyle=OL;ctx.stroke();
     ctx.translate(0,20*u);ctx.rotate(-Math.abs(a)*.6);ctx.fillStyle=T.sock||'#F4F4F4';rr(ctx,-5*u,0,10*u,17*u,4.5*u);ctx.fill();ctx.stroke();ctx.fillStyle=OL;rr(ctx,-6*u,14*u,15*u,6*u,3*u);ctx.fill();ctx.restore()};
-  const sw=Math.sin(ph)*0.75*run;lg(-sw,T.pants);lg(sw,T.pants);
+  const sw=Math.sin(ph)*0.75*run;const st=(o.stance||0)*(1-run);// o.stance: standing leg spread (radians)
+  lg(-sw-st,T.pants);lg(sw+st,T.pants);
   // torso + jersey
   ctx.fillStyle=T.jersey;ctx.strokeStyle=OL;ctx.lineWidth=2.6*u;rr(ctx,-15*u,-70*u,30*u,36*u,9*u);ctx.fill();ctx.stroke();
   // shoulder pads
@@ -141,7 +142,8 @@ function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);i
   // arms (swing opposite legs; reach up when catching)
   let reach=0;if(o.reach){const [a,b]=o.reach;if(p>a&&p<b+0.5)reach=Math.min(1,(p-a)/.25)*Math.min(1,(b+0.5-p)/.25)}
   const arm=(a)=>{ctx.save();ctx.translate(0,-64*u);ctx.rotate(a);ctx.fillStyle=T.jersey;rr(ctx,-4.5*u,0,9*u,22*u,4.5*u);ctx.fill();ctx.stroke();ctx.fillStyle=T.glove||'#e9e2d0';ctx.beginPath();ctx.arc(0,24*u,5*u,0,7);ctx.fill();ctx.stroke();ctx.restore()};
-  arm(sw*0.9*(1-reach)+reach*-2.6);arm(-sw*0.9*(1-reach)+reach*-2.2);
+  // o.hideArms(p,frame) -> true skips the kit arms (scene draws its own)
+  if(!(o.hideArms&&o.hideArms(p,frame))){arm(sw*0.9*(1-reach)+reach*-2.6);arm(-sw*0.9*(1-reach)+reach*-2.2)}
   // helmet
   ctx.fillStyle=T.helm;ctx.beginPath();ctx.arc(1*u,-81*u,11.5*u,0,7);ctx.fill();ctx.stroke();
   if(T.helmStripe){ctx.strokeStyle=T.helmStripe;ctx.lineWidth=3*u;ctx.beginPath();ctx.arc(1*u,-81*u,8*u,Math.PI*1.15,Math.PI*1.85);ctx.stroke()}
