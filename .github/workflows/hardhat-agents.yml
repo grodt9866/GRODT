@@ -71,7 +71,7 @@ jobs:
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
           # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
           # or both would make and upload one. Switch it on by adding "long" to HHF_ACTIONS_JOBS or to this list.
-          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,carousel-am,tiktok-retry,long,audrey"
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,tiktok-retry,long,audrey"
         run: |
           set -eu
           if [ "$EVENT" = "workflow_dispatch" ]; then
@@ -97,8 +97,9 @@ jobs:
             if [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then
               echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
-            # Kai, Dec 15, 2026: one carousel a day. The evening carousel is off even if HHF_ACTIONS_JOBS lists it.
-            if [ "$JOB" = "carousel-pm" ]; then echo "carousel-pm is off (one carousel a day, Kai Dec 15)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # Kai, Dec 17, 2026: two AI TikTok Shop videos a day replace the carousels. Both carousel jobs are off even if
+            # HHF_ACTIONS_JOBS lists them. To bring one back: remove it from this case and add it to LIVE_JOBS above.
+            case "$JOB" in carousel-am|carousel-pm) echo "$JOB is off (replaced by shop videos, Kai Dec 17)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
             case ",${LIVE_JOBS}," in
               *",$JOB,"*) ;;
               *) echo "$JOB is not switched on in HHF_ACTIONS_JOBS; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;

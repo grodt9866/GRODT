@@ -1,1 +1,70 @@
-{"videos": [{"date": "2026-12-14", "slot": "evening", "product": "HIEHA 4-in-1 jump starter 4000A", "price": "40.84", "audrey": 5.85, "check": "no issues", "result": "posted (v3)"}, {"date": "2026-12-16", "product": "NOCO Boost X GBX155 4250A Jump Starter", "product_id": "1729754961320252226", "price": "314.46", "listing_claims": ["4250 amps", "up to 10.0L gas / 8.0L diesel", "0% to jump starting in 5 min of charge", "60W USB-C in/out power bank", "spark-proof, reverse polarity protection", "500-lumen LED flashlight with SOS/strobe", "in box: clamps, USB-C cable, storage bag"], "check": "no issues", "slot": "12AM", "audrey": 5.2, "result": "draft (Audrey under 8)"}, {"date": "2026-12-16", "product": "NOCO Boost X GBX155 4250A Jump Starter", "product_id": "1729754961320252226", "price": "314.46", "listing_claims": ["4250 amps", "up to 10.0L gas / 8.0L diesel", "0% to jump starting in 5 min of charge", "60W USB-C in/out power bank", "spark-proof, reverse polarity protection", "500-lumen LED flashlight with SOS/strobe", "in box: clamps, USB-C cable, storage bag"], "check": "no issues", "slot": "6AM", "audrey": 5.2, "result": "draft (Audrey under 8)"}]}
+{
+ "videos": [
+  {
+   "date": "2026-12-14",
+   "slot": "evening",
+   "product": "HIEHA 4-in-1 jump starter 4000A",
+   "price": "40.84",
+   "audrey": 5.85,
+   "check": "no issues",
+   "result": "posted (v3)"
+  },
+  {
+   "date": "2026-12-16",
+   "product": "NOCO Boost X GBX155 4250A Jump Starter",
+   "product_id": "1729754961320252226",
+   "price": "314.46",
+   "listing_claims": [
+    "4250 amps",
+    "up to 10.0L gas / 8.0L diesel",
+    "0% to jump starting in 5 min of charge",
+    "60W USB-C in/out power bank",
+    "spark-proof, reverse polarity protection",
+    "500-lumen LED flashlight with SOS/strobe",
+    "in box: clamps, USB-C cable, storage bag"
+   ],
+   "check": "no issues",
+   "slot": "12AM",
+   "audrey": 5.2,
+   "result": "draft (Audrey under 8)"
+  },
+  {
+   "date": "2026-12-16",
+   "product": "NOCO Boost X GBX155 4250A Jump Starter",
+   "product_id": "1729754961320252226",
+   "price": "314.46",
+   "listing_claims": [
+    "4250 amps",
+    "up to 10.0L gas / 8.0L diesel",
+    "0% to jump starting in 5 min of charge",
+    "60W USB-C in/out power bank",
+    "spark-proof, reverse polarity protection",
+    "500-lumen LED flashlight with SOS/strobe",
+    "in box: clamps, USB-C cable, storage bag"
+   ],
+   "check": "no issues",
+   "slot": "6AM",
+   "audrey": 5.2,
+   "result": "draft (Audrey under 8)"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": "none",
+   "product": "OEM Milwaukee M18 18V 5.0 Ah XC battery",
+   "product_id": "1729603657941553760",
+   "price": "79.99",
+   "scene": "snowy tailgate, framed house",
+   "motion": "push-in and weight bob",
+   "hook": "M18 tools dying before lunch?",
+   "result": "sample only, not posted (Kai: 'That's perfect')"
+  }
+ ],
+ "sellers": {
+  "1729603657941553760": {
+   "product": "OEM Milwaukee M18 18V 5.0 Ah XC battery",
+   "price": "79.99",
+   "seller_check": "NOT DONE",
+   "note": "Zoro lists it at $169; check the seller for counterfeits before posting"
+  }
+ }
+}

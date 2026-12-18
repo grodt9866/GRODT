@@ -1,3 +1,5 @@
+> OFF since Dec 17, 2026. Kai: two AI TikTok Shop videos a day "will now replace the carousels". Both carousel jobs are switched off in .github/workflows/hardhat-agents.yml. If you are running this from a schedule, post nothing and stop. Kept so it can be switched back on.
+
 # Hard Hat Facts CAROUSEL playbook (morning tip + evening humor)
 Moved here from the scheduled task "Hard Hat Facts daily carousel post" on Dec 10, 2026, so the department can improve it without rewriting the task, and to add TikTok Shop product carousels (Kai, Dec 10, 2026: "adding TikTok shop links to our carousels and making the carousels about the product"; Kai confirmed the same day he is approved as a TikTok Shop affiliate).
 
