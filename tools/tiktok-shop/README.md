@@ -18,6 +18,7 @@ TikTok day (America/Denver): 12:00 AM Short, 6:00 AM Short, **12:00 PM shop vide
 7. **Not the same video twice.** TikTok removes templated, repetitive content. Across the last 14 videos in log.json change the scene, the motion, the hook and the caption wording. Same product at most once in 72 hours; the two videos of a day are different products.
 8. Never buy anything (Flow credits or upgrades included), request samples, message sellers, or delete a published post.
 9. Any NEW terms, rights or permission dialog (Google or TikTok): don't accept it. Stop and tell Kai what it says. (Kai accepted Flow's privacy notice and its image-rights notice for the battery photo on Dec 17, 2026.)
+10. **Real motion, every video** (Kai, Dec 18, 2026: "Resume and make sure the video has enough real motion"; TikTok flagged "Still Frame Content" on Dec 15, -4 points). Something in the scene must really move from the first second to the last: the gloved hand and product, plus snow, dust, steam or the background. A push-in, pan or shake over a still picture does NOT count, and neither do captions. Each raw clip must pass `flow/motion_check.py` (step 2.5) AND look alive when you watch the frames. A fail is never scheduled: redo it within the 2 rounds, else save it as a draft and tell Kai. Never loop, freeze, slow down or pad a clip to fill time.
 
 ## 1. Pick two products
 - In Kai's Chrome, TikTok Studio → upload page → Add link → Products shows his showcase (name, ID, price, stock). It needs an uploaded video first: use a 5-second blank clip, pick nothing, then Discard it.
@@ -33,9 +34,10 @@ Free credits: 50 a day, no rollover. Stills are free (about 20 a day). An 8 s 72
    Prompt: casual vertical phone photo, a worker's point of view, one gloved hand holding this exact product, true to size (give its inches), same angle as the photo, label facing the camera and not covered, a specific job-site scene, natural light, phone grain, no other text or logos, no face.
    Pick the still whose product matches; redo stills freely, they cost nothing.
 3. **Animate** that still: 9:16, 8 s, 720p (the setting falls back to 360p each time).
-   Prompt: handheld phone video; the product stays flat to the camera the whole time, no turning, tilting or rotation; ONE simple motion (slow push-in, small weight bob, set down on a surface, snow or sawdust drifting); product rigid and unchanged; one continuous shot; no added text, people or speech; quiet job-site sound.
+   Prompt: handheld phone video; the product stays flat to the camera the whole time, no turning, tilting or rotation; the hand keeps moving gently the whole clip, start to end (pick ONE: small weight bob, carrying it at a walk, lifting it into view, setting it down and keeping the hand on it), AND something moves in the background (snow or sawdust drifting, breath steam, a swaying tarp); an optional slow push-in on top, never as the only motion; the scene never freezes; product rigid and unchanged; one continuous shot; no added text, people or speech; quiet job-site sound.
 4. Download 720p. It lands in the Mac's Downloads folder; stage it from there. If the folder isn't connected, ask for it once.
 5. **Check frames:** at least 2 a second, plus a zoomed crop of the product, next to the listing photo. Apply rule 3.
+   **Motion (rule 10):** `python3 tools/tiktok-shop/flow/motion_check.py clip.mp4` on the raw clip, before finish.py (needs opencv-python-headless and numpy). It must print PASS. If it fails, redo with bigger hand and background movement in the prompt. Tested only on synthetic clips so far: never loosen its limits yourself; if it fails a clip that clearly moves, save the clip as a draft and tell Kai the numbers.
 
 ## 3. Finish
 `python3 tools/tiktok-shop/flow/finish.py clip.mp4 out.mp4 plan.json` (see flow/example-plan.json). Three beats: hook (a problem tool people know), one listing fact, "Under $X / Tap the link below". Two short lines each. Output must be under 3.8 MB for the Chrome upload.
@@ -50,7 +52,7 @@ Audrey: one fresh reviewer agent, type short, mode quick, with the listing photo
 6. Schedule for tomorrow 12:00 PM (A) or 6:00 PM (B), America/Denver, and confirm it shows in Posts. Then close your tabs.
 
 ## 5. Log and report
-Append to log.json "videos": {date it goes live, slot "12PM" or "6PM", product, product_id, price, listing_claims, scene, motion, hook, audrey, check, result}. Commit to main ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
+Append to log.json "videos": {date it goes live, slot "12PM" or "6PM", product, product_id, price, listing_claims, scene, motion, motion_check (its last line), hook, audrey, check, result}. Commit to main ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
 Both scheduled: one line, no notification. Anything else: one short message plus a push notification with the product, the reason and the next step.
 
 ## Usage
