@@ -57,6 +57,27 @@
    "motion": "push-in and weight bob",
    "hook": "M18 tools dying before lunch?",
    "result": "sample only, not posted (Kai: 'That's perfect')"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "none",
+   "product": "NORTIV 8 Men's Steel Toe Pull On Work Boots",
+   "product_id": "1730653110608957837",
+   "price": "72.19",
+   "listing_claims": [
+    "steel toe",
+    "full grain leather",
+    "pull on",
+    "Goodyear welt",
+    "oil/non slip outsole"
+   ],
+   "scene": "snowy job site, framed house, pickup",
+   "motion": "carried at a walk, close-up on the toe",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Still fighting frozen laces?",
+   "audrey": 6.7,
+   "check": "NOT DONE",
+   "result": "sample only, not posted (Audrey 6 for v1, 6.7 for v2; v3 not scored)"
   }
  ],
  "sellers": {
@@ -65,6 +86,12 @@
    "price": "79.99",
    "seller_check": "NOT DONE",
    "note": "Zoro lists it at $169; check the seller for counterfeits before posting"
+  },
+  "1730653110608957837": {
+   "product": "NORTIV 8 steel toe pull-on boots",
+   "price": "72.19",
+   "seller_check": "NOT DONE",
+   "note": "check seller, reviews and AI-content rules before posting"
   }
  }
 }
