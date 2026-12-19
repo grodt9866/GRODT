@@ -1,0 +1,45 @@
+{"brand":"BENCHWARMER",
+"overall":"I checked v3 in frames at every spot named in my v2 review, and every v2 'Done when' test now passes. Cold open: frames every 0.1-0.2 s from 0-6 s show exactly one release, at about 3.4 s on 'it fly'. The ball reaches Higgins at about 4.8 s on 'runs / under it', and Higgins is inside the end zone when 'Touchdown' is spoken (5.6-6.4 s). The ball never returns to Burrow's hand, and TOUCHDOWN and WHICH ONE IS REAL? sit clear of Higgins. Drawn plays: in LSU (159-162 s), the debut (239-241 s), the Titans (289-292 s) and Buffalo (351-354 s), the orange carrier disc and ball are on top and fully visible in every frame from catch to score. Lists: the coaching stops (59 s) and THE COMPARISON (474-478 s) use neutral markers, with no fake ranks. Charts: at 499, 503 and 507 s all five players show their final ratings (Allen 94.0) and '#3 ALL-TIME' is shown. Games played lands at final values before 'Josh Allen has' (509.4 s). Verdict: BEST stays lit with '#1 YDS + TD THRU WK 14 / #3 ALL-TIME RATING / 2 COMEBACK AWARDS' through 'in January'. It dims only on 'Right now, he's the best when healthy' (560.7 s), so the lit card matches the sentence. Halftime 316-331 s has a caption on every word, and the two new stamps keep the card moving. Card bullets are about 44 px and the current ribbon chapter about 30 px. The Athens pin is gone from the Cincinnati map. 'The Bengals won that one, 27 to 10' is clean. Evidence: longest hold 5.9 s, -14.7 LUFS. The end card flips BEST/HEALTHY in and pops the comment stamp, and the thumbnail is clean, with the number first and no marks. What's left is polish. In the cold open the snap flies into Burrow from off the field (2.5-3.2 s). Name tags slide under the scorebug. Two stamps sit on a defender disc. A few count-ups are still visible mid-count on the spoken word, and one caption shows '3759' without its comma. None of these changes a fact or hides the hero, so every category reaches 9.",
+"scores":{"hook":9,"entertainment":9,"accuracy":9,"script":9,"pacing":9,"structure":9,"captions":9,"visual_consistency":9,"brand_consistency":9,"engagement":9,"product":null,"copyright":9},
+"problems":[
+{"where":"0.0-4.1 s","problem":"Cold-open snap: Burrow has no ball from 0 to 2.5 s. From 2.5 to 3.2 s a ball (with its shadow) flies in from the lower-left sideline, outside the field, and lands on his disc. He then throws at 3.4 s. The center is on the blue line to his right, so the ball comes from nowhere. From 2.4 to 4.1 s the HIGGINS tag, and RAMSEY at 2.6 s, slide under the SUPER BOWL LVI scorebug.","fix":"Put the ball on Burrow's disc from 0.0 s, or snap it from the center on the CIN 25 line, and delete the off-field ball. Keep the release at 'it fly'. Hide the scorebug once the camera starts to pan (about 2.2 s), or clamp name tags at least 20 px below it.","priority":"polish"},
+{"where":"5.6-11.4 s","problem":"On the TOUCHDOWN hold, the two defender discs under RAMSEY sit almost on top of each other, which reads as a doubled, glitchy disc for 6 s. Higgins also loses his name tag the moment he scores.","fix":"Offset the second defender by at least one disc diameter, or drop him. Keep the HIGGINS tag on his disc through 11.4 s. Done when no two discs overlap in any frame from 5.6-11.4 s and HIGGINS is readable on the score.","priority":"polish"},
+{"where":"239.5-241 s, 290.5-292 s, 350.8-351.6 s","problem":"The carrier is now fixed in all four plays, but the result stamps still land on a defender disc: TOUCHDOWN covers half a white disc in the debut, and 19 YARDS covers one in the Titans play. In Buffalo the CHASE tag is cut off under the scorebug just before the catch.","fix":"Put result stamps in empty field space, at least 80 px from every disc (the v2 rule), and hide the scorebug or move it down-right while tags pass under it. Done when no stamp or tag overlaps a disc or the scorebug in those windows.","priority":"polish"},
+{"where":"18.6 s, 238.7 s, 285.6-285.9 s, 354.0-354.3 s, 478.0-478.5 s","problem":"Count-ups still show wrong numbers on the spoken word, briefly: '21' as 'that count' starts (it settles at 22), CHARGERS 12 / BENGALS 1, 'Tie game' over BENGALS 16 / TITANS 15, 'The Bengals won' over 27-8, and the pass-yards bars printing 'MAHOMES105' with the label and number touching while they grow in.","fix":"Start score cards and tied scores at their final values, with no count-up. On stat count-ups, finish 0.3 s before the number or result is spoken. Hide a bar's number until the bar is wider than its label. Done when frames at each spoken score or count show the final value.","priority":"polish"},
+{"where":"483.5-484.4 s, 327 s","problem":"Caption formatting: '3759' has no comma (the card shows 3,759), and '525 yard game' has no hyphen (the card says 525-YD GAME).","fix":"Format spoken numbers in captions the way the cards do ('3,759', '525-yard game'). Done when every caption number matches its card's format.","priority":"polish"}
+],
+"improvements":[
+"Check every drawn play for where the ball comes from: it starts in the QB's or center's hand, never off the field.",
+"Treat the scorebug as a layer that can hide things: hide it during camera pans, or keep tags and stamps out of its box.",
+"No two discs overlap, attacking or defending, unless the play is a tackle.",
+"Show scores and records at their final values; save count-ups for big single numbers that land before they're spoken.",
+"Next long video: give chapters 1-3 and THE PEAK one moving diagram each (a HS season bar race, a depth-chart flip, the 2024 title chase), so no chapter is cards only."
+],
+"revised_hook":"Seventy-five yards in a Super Bowl. [ball already in Burrow's hand at 0.0] Burrow lets it fly. Tee Higgins runs under it. Touchdown. But by our count, he has missed twenty-two games. So which Joe Burrow is real?",
+"script_improvements":[
+"482.7 s: say 'thirty-seven fifty-nine' only if the caption reads '3,759'; otherwise 'three thousand seven hundred fifty-nine' so the caption and the voice match.",
+"570.8 s: add a share line before 'Follow': 'Send this to the Bengals fan who says he's already the best.'"
+],
+"panel":[
+"Clean throw and catch this time, and he's actually in the end zone on 'touchdown'. Good.",
+"Wait, where did that ball come from at 3 seconds? Someone tossed it from the sideline lol.",
+"22 games missed hits hard right after a Super Bowl TD.",
+"Bengals fan: BEST WHEN HEALTHY is fair, and it hurts.",
+"Didn't know his dad coached at four schools.",
+"63 TDs and 2 INTs as a senior is ridiculous.",
+"The Jefferson play is easy to follow now; you can see the ball the whole way.",
+"Passer-rating chart is clear: Purdy, Jackson, then Burrow at 102.4. Didn't know Allen was that low.",
+"113 games vs 90. That's the whole argument in one chart.",
+"The halftime scoreboard idea is fun, makes it feel like a game.",
+"The Heisman speech and food pantry part got me.",
+"Chiefs fan: Mahomes at 100.8 is lower than I thought.",
+"Bills fan: Allen's 94.0 is going to start fights in the comments.",
+"Verdict cards flip at the right moment, I knew where it was going.",
+"Commenting HEALTHY. Three lost seasons is too many.",
+"Commenting BEST. When he plays, nobody's better.",
+"Long, but chapters move fast and the timeline bar helps.",
+"Looks like a proper explainer, not a highlight rip.",
+"The 16-15 flashed for a split second on 'tie game', but whatever.",
+"Would send this to my brother who thinks Burrow is overrated."
+],
+"decision":"APPROVED","confidence":"high"}

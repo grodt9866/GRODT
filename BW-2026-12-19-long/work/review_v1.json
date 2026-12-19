@@ -1,0 +1,50 @@
+{"brand":"BENCHWARMER",
+"overall":"A tight, accurate, well-paced v1. Every checkable fact matches its source, and the count-up cards settle on the right numbers (70.4%, 43-36, 3,759/30/7). The longest hold is 5.9 s, there is a visual change about every 2.3 s, the drawn Super Bowl LVI throw starts at 0.0 s, the NFL career is 48% of the runtime, and the packaging lessons are met as planned: a 54-character title with the number first, a 1280x720 thumbnail, and 9 AM Denver via publish_at. It is not a 9 yet. The video asks 'best QB in football?' but never puts Burrow next to a single peer, so the verdict 'nobody's better' is asserted, not shown. That gap, more than the 8:02 runtime, is what falls short of Kai's 'in depth' format. Fixing it adds about 60-90 s and gets the video near 10 minutes without padding. Chapters 7 and 8 (2022-2025, including 'THE PEAK') have no football drawn. In 3 of the 4 drawn plays a stamp covers the ball carrier at the catch or touchdown. Several layout bugs make it look unfinished: the quote attribution is overprinted, BUCKEYE covers the map chip, and a case-card bullet spills outside its box. The YouTube description also has no chapter timestamps.",
+"scores":{"hook":8,"entertainment":7,"accuracy":9,"script":8,"pacing":9,"structure":8,"captions":8,"visual_consistency":7,"brand_consistency":9,"engagement":8,"product":null,"copyright":9},
+"problems":[
+{"where":"5.0-13.2 s, 161-163 s, 279.5-281 s","problem":"Stamps sit on top of the ball carrier at the hero moment in 3 of the 4 drawn plays. WHICH ONE IS REAL? covers Higgins from about 5 s through the Super Bowl TD at 12 s. TOUCHDOWN covers Jefferson as he crosses the goal line at 162 s. 19 YARDS covers Chase at the catch at 280 s. The tease play also loops: the throw at 1.5 s is shown again at 9.5 s while the narration only says 'lets it fly' at 9.3 s.","fix":"Move every stamp to the top third or the empty side of the field, away from the ball path, or show it after the play ends. Sync the Super Bowl play so the throw lands on 'Burrow lets it fly' and the catch on 'Higgins runs under it', with no loop.","priority":"high"},
+{"where":"343-472 s (halftime to verdict)","problem":"'Best QB in football?' is answered without any peer. No other quarterback's numbers appear, so 'When he's on the field, nobody's better' is unsupported. Kai's format asks for 'how he stacks up against the best of his era'. The halftime scoreboard comes at 71% of the runtime, not the midpoint. Chapters run 22-69 s against the format's 60-120 s.","fix":"Add a 60-90 s chapter, 'VS THE BEST', before the verdict. Use split cards with the same seasons and the same source for each player (2024 full season and 2026 through Week 14; yards, TDs, passer rating, games played) for Burrow against Purdy, Allen, Mahomes and Jackson, each card dated and sourced to Pro-Football-Reference. Move 'THE SCOREBOARD SO FAR' to about 50% (it fits after chapter 6). Let the verdict cite one peer number. Do not pad elsewhere.","priority":"high"},
+{"where":"305-437 s (chapters 7 PAID, 8 THE PEAK, 9 RIGHT NOW)","problem":"No drawn play or moving diagram for about 2 min 10 s. The 2024 passing title and the 462-yard, 5-TD overtime win of Nov 1, 2026 are told only with score and stat cards. This is lesson 2 (every chapter gets a drawn play or moving diagram) not met for the 4th time.","fix":"Draw one play in chapter 7 or 8 and one in chapter 9, for example the game-winning play of the Nov 1, 2026 overtime win, only with a play-by-play source URL added to sources. Use ≤8 discs, put a name tag on the ball carrier, and keep the END ZONE in frame at the score.","priority":"high"},
+{"where":"108-112 s, 189-197 s, 343 s, ~450 s, 451-472 s","problem":"Layout bugs. The BUCKEYE stamp covers the 'OHIO STATE · 2015' chip (108-112 s). The Heisman quote's last line 'hungry after school.' overprints the '— JOE BURROW · HEISMAN SPEECH, 2019' attribution (189-197 s). The halftime card's kicker reads THE QUESTION instead of HALFTIME (343 s). A blank BEST vs JUST HEALTHY card flashes at about 450 s. The third BEST item 'SUPER BOWL TRIP IN YEAR 2' spills below the card border because the first item wraps to 2 lines (451-472 s).","fix":"Offset the stamp so the chip stays readable. Put the attribution at least 40 px below the last quote line, or shrink the quote to fit. Show the 'HALFTIME' chip from the script. Remove the empty card frame and build straight from the filled card. Shorten the item to '2024 PASSING TITLE' (1 line) or make the card grow with its rows.","priority":"high"},
+{"where":"description + thumbnail","problem":"The caption, which becomes the YouTube description, has no chapter timestamps, although the format says chapter cards double as YouTube chapters. The thumbnail's injury icon is a red medical cross in an off-palette red (#E0-ish), close to a protected emblem, on an empty field with no football action.","fix":"Add a timestamp list to the description: 0:00 Cold open · 0:38 Born · 1:08 High School · 1:52 Ohio State · 2:14 LSU · 3:24 Draft · 4:07 The Run (2021) · 5:05 Paid (2022-23) · 5:58 The Peak (2024-25) · 6:33 Right Now (2026) · 7:17 The Verdict (recalculate after the v2 edits). Replace the cross with a brand-orange injury icon (ice pack or taped wrist) or the drawn Super Bowl throw. Commit thumbs/2026-12-19.jpg and .json {title, status: pending, post, goes_live} together.","priority":"high"},
+{"where":"150-153 s, 197 s, 224-227 s, 284.5 s","problem":"Polish. The caption shows '227 left' instead of 2:27. The Heisman quote is set up and then dropped with no payoff, the biggest human 'wait, really?' beat in the story. In the debut wide shot the BURROW tag and discs are tiny (under 1/15 of the frame height). Whisper heard 'Spangled win' for 'Bengals win' at 284.5 s, which may be a slurred TTS read.","fix":"Caption '2:27 left'. After the quote, add one sourced line on what the speech led to for the Athens County Food Pantry, with a source URL in sources. Start the debut play zoomed so the ball carrier is at least 1/4 of the frame height. Listen to 284-285.5 s and re-render the line if it is slurred.","priority":"polish"}
+],
+"improvements":[
+"A 'best X?' question needs at least one same-season peer comparison card before the verdict. Otherwise the verdict is just an opinion.",
+"No stamp may sit over the ball path or the ball carrier while a drawn play is moving. Stamps go in empty space or after the whistle.",
+"Every NFL chapter, not just the first half, gets one drawn play, and the 'peak' chapter must have football in it.",
+"Run a text-collision check on every card (quote plus attribution, stamp plus chip, list rows plus card border) before the evidence pass.",
+"The long-video description always carries chapter timestamps generated from the chapter-card times.",
+"Pay off every human-interest setup (a quote, a promise) within 10 s with a sourced outcome."
+],
+"revised_hook":"Joe Burrow: number one in touchdown passes. Twenty-two games missed. Which one is real? (spoken over the Super Bowl LVI throw, name on screen at 0.0 s, the stamp in the top-left corner away from Higgins)",
+"script_improvements":[
+"0.0 s: 'Seventy-five yards in a Super Bowl.' → 'Joe Burrow. Number one in touchdowns. Twenty-two games missed.' (his name in the first second)",
+"After the Heisman quote: add one sourced line on the food pantry outcome ('Within days, fans had sent ... to the Athens County Food Pantry.')",
+"New chapter before the verdict: 'So how does he stack up? Same season, same stats.' Then 3 split cards (Burrow vs Purdy, Allen, Mahomes/Jackson) with one sourced number each.",
+"Verdict: 'When he's on the field, nobody's better' → 'When he's on the field, the numbers say nobody's better: [one sourced peer comparison].'",
+"Chapter 7: after 'they lost by three', add one drawn play from the 2022 playoff run (with a sourced play-by-play) instead of 3 score cards in a row."
+],
+"panel":[
+"1 HS lineman: 'Nine sacks in a playoff game and they still won? Respect the line... oh wait, they didn't block anyone.'",
+"2 HS coach: 'Down and distance on the plays is right. The 3rd-and-17 setup is clean.'",
+"3 College die-hard: 'Every number checks out. But you asked best QB and never showed me Mahomes or Allen.'",
+"4 Casual fan: 'Easy to follow, the chapter cards help. 8 minutes went fast.'",
+"5 Fantasy player: 'Where's the 2026 comparison to the other top QBs? That's what I came for.'",
+"6 Youth-football mom: 'The injury timeline was clear and not gory. Good.'",
+"7 Former D-II WR: 'Couldn't even see Higgins catch it, the orange sign was on top of him.'",
+"8 Tailgate captain: 'Fun, but where's the cigar after the title game?'",
+"9 Equipment nerd: 'Nothing for me, fine.'",
+"10 History buff: 'Dates are right: Nov 22, 2020 knee, Nov 16, 2023 wrist, 21-3 comeback in KC.'",
+"11 Meme teen: 'Opened on a play, OK, but \"75 yards in a Super Bowl\" — who?'",
+"12 Rival (Steelers) fan: 'Best when healthy is the nicest way to say made of glass. Commenting HEALTHY.'",
+"13 New fan: 'The quote about hungry kids got me, then it just moved on. What happened?'",
+"14 DC: 'The play drawings are tidy but sparse. Show me one 2024 throw at least.'",
+"15 Media editor: 'Clean original look, no marks. The quote card text overlap and the spilled bullet look unfinished.'",
+"16 Recruit parent: 'Four-star, offered and committed the same day, backup, transfer — great recruiting lesson.'",
+"17 Bar owner: 'BEST or HEALTHY is an easy argument to start. I'd share it with the Bengals guy at the bar.'",
+"18 Kicker: 'McPherson's 52-yarder as time expired deserved to be drawn, not a scoreboard.'",
+"19 80s fan: 'Pennington twice, Burrow twice — nice detail.'",
+"20 Sound-off scroller: 'Captions and big cards carry it. \"227 left\" confused me for a second.'"
+],
+"decision":"NEEDS REVISION","confidence":"high"}

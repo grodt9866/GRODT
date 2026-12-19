@@ -1,0 +1,2715 @@
+{
+ "brand": "BENCHWARMER",
+ "decisions": [
+  {
+   "problem": "Stamps cover ball carrier; SB tease loops",
+   "decision": "accepted",
+   "reason": "Overlay stamps during plays moved to the low band (700px); play result stamps moved to the top with the scorebug hidden; loop removed. New line 0 puts the throw on 'lets it fly' and the catch on 'runs under it'; the 22 + WHICH ONE stamps come after the TD."
+  },
+  {
+   "problem": "No comparison to other QBs; halftime late",
+   "decision": "accepted",
+   "reason": "New chapter 10 VS THE BEST (~55 s): 2026 yds + TD (ESPN thru Wk14), career passer rating #3 all-time (PFR thru Wk13), games played since 2020 (ESPN). Halftime scoreboard moved to after the Super Bowl (5:16 of 9:31 = 55%). Video 8:02 -> 9:31."
+  },
+  {
+   "problem": "No drawn football 305-437 s",
+   "decision": "accepted",
+   "reason": "Drawn play in ch7 (2022 Divisional at BUF, 28-yd TD to Chase) and ch9 (Nov 1 2026 OT 9-yd scramble TD)."
+  },
+  {
+   "problem": "Layout bugs",
+   "decision": "accepted",
+   "reason": "BUCKEYE stamp replaced by a COMMITTED headline card; long quote shrinks to 72px with credit moved down; halftime card kick reads HALFTIME; verdict cards keep the other side visible (keepR) so no empty card; long items shrink to 42px and SUPER BOWL TRIP, YEAR 2 shortened; 4-5 bar charts get a compact layout."
+  },
+  {
+   "problem": "Packaging: description chapters; red cross on thumb",
+   "decision": "accepted",
+   "reason": "Description has 13 chapter timestamps; thumbnail cross replaced with an orange throw arc + football."
+  },
+  {
+   "problem": "Polish: 2:27 caption, food pantry payoff, tiny debut players, 'Spangled'",
+   "decision": "accepted",
+   "reason": "Line re-voiced as 'two minutes, twenty-seven seconds'; new sourced line: ~$650K to Athens County Food Pantry by Jan 31, 2020; debut play camera zoom 1.05 -> 1.7; line re-voiced as 'And Cincinnati wins.'"
+  },
+  {
+   "problem": "Verdict said 'nobody's better' though Purdy/Jackson rate higher",
+   "decision": "accepted",
+   "reason": "Now 'as good as anyone: number one in yards and touchdowns, third all-time in passer rating.'"
+  }
+ ],
+ "script": {
+  "brand": "BENCHWARMER",
+  "date": "2026-12-19",
+  "slot": "long",
+  "pillar": "KNOWLEDGE",
+  "title": "22 Games Missed, #1 in TDs: Is Joe Burrow the Best QB?",
+  "hook": "Seventy-five yards in a Super Bowl. Burrow lets it fly. Tee Higgins runs under it. Touchdown. But by our count, he has missed twenty-two games. So which Joe Burrow is real?",
+  "paras": [
+   {
+    "ch": 0,
+    "t": "Seventy-five yards in a Super Bowl. Burrow lets it fly. Tee Higgins runs under it. Touchdown. But by our count, he has missed twenty-two games. So which Joe Burrow is real?",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 3
+      }
+     ],
+     [
+      "twenty-two",
+      {
+       "k": "stamp",
+       "txt": "22 GAMES MISSED \u00b7 OUR COUNT"
+      }
+     ],
+     [
+      "which",
+      {
+       "k": "stamp",
+       "txt": "WHICH ONE IS REAL?"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "Joe Burrow leads the NFL in passing yards and touchdowns this season. He's second in the MVP odds.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "2026 \u00b7 THROUGH WEEK 14",
+       "items": [
+        [
+         3759,
+         "PASS YDS \u00b7 #1"
+        ],
+        [
+         30,
+         "TD PASSES \u00b7 #1"
+        ]
+       ],
+       "src": "BENGALS.COM, DEC 18, 2026"
+      }
+     ],
+     [
+      "second",
+      {
+       "k": "count",
+       "kick": "MVP ODDS \u00b7 DEC 14, 2026",
+       "n": 400,
+       "pre": "+",
+       "sub": "#2 BEHIND BROCK PURDY",
+       "src": "SPORTS ILLUSTRATED / DRAFTKINGS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "Here is that count. Six games in twenty twenty. Seven in twenty twenty-three. Nine in twenty twenty-five. Three of his first six seasons, derailed.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "GAMES MISSED TO INJURY \u00b7 OUR COUNT",
+       "n": 22,
+       "sub": "2020: 6 \u00b7 2023: 7 \u00b7 2025: 9",
+       "src": "BENGALS.COM \u00b7 PRO-FOOTBALL-REFERENCE"
+      }
+     ],
+     [
+      "three",
+      {
+       "k": "stamp",
+       "txt": "3 OF HIS FIRST 6 SEASONS DERAILED"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "So here's the question. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy? Stay to the end for our answer.",
+    "b": [
+     [
+      null,
+      {
+       "k": "question",
+       "q": "BEST QB IN FOOTBALL?"
+      }
+     ],
+     [
+      "or",
+      {
+       "k": "vs",
+       "l": "BEST",
+       "r": "JUST HEALTHY",
+       "li": [],
+       "ri": []
+      }
+     ],
+     [
+      "stay",
+      {
+       "k": "stamp",
+       "txt": "ANSWER AT THE END"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "This is Joe Burrow. From birth to the NFL.",
+    "b": [
+     [
+      null,
+      {
+       "k": "title",
+       "name": "JOE BURROW",
+       "sub": "FROM BIRTH TO THE NFL"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "Chapter one. Joseph Lee Burrow was born on December tenth, nineteen ninety-six, in Ames, Iowa.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 1,
+       "name": "BORN",
+       "year": "1996"
+      }
+     ],
+     [
+      "joseph",
+      {
+       "k": "map",
+       "pins": [
+        "ames"
+       ],
+       "label": "AMES, IOWA",
+       "chip": "DEC 10, 1996",
+       "zoom": [
+        531,
+        219,
+        2.4
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "Football was the family business. His dad, Jimmy, and both of his older brothers, Jamie and Dan, played at Nebraska.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "FAMILY BUSINESS",
+       "h": "DAD + 2 BROTHERS: NEBRASKA",
+       "sub": "JIMMY \u00b7 JAMIE \u00b7 DAN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "And his dad became a coach, at Iowa State, Nebraska, North Dakota State, and Ohio University.",
+    "b": [
+     [
+      null,
+      {
+       "k": "ranks",
+       "kick": "JIMMY BURROW \u00b7 COACHING STOPS",
+       "items": [
+        "IOWA STATE",
+        "NEBRASKA",
+        "NORTH DAKOTA STATE",
+        "OHIO UNIVERSITY"
+       ],
+       "src": "BENGALS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "In two thousand five, Ohio made him its defensive coordinator. So the family landed in Athens, Ohio. That's where Joe grew up.",
+    "b": [
+     [
+      null,
+      {
+       "k": "map",
+       "pins": [
+        "ames",
+        "athens"
+       ],
+       "line": [
+        "ames",
+        "athens"
+       ],
+       "label": "ATHENS, OHIO",
+       "chip": "DAD: OHIO DC, 2005\u201318",
+       "zoom": [
+        640,
+        250,
+        1.6
+       ]
+      }
+     ],
+     [
+      "that's",
+      {
+       "k": "stamp",
+       "txt": "HOME"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "Chapter two. Athens High School, in The Plains, Ohio. And he started fast. As a sophomore he threw forty-seven touchdown passes.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 2,
+       "name": "HIGH SCHOOL",
+       "year": "2012\u20132014"
+      }
+     ],
+     [
+      "as",
+      {
+       "k": "count",
+       "kick": "SOPHOMORE \u00b7 ATHENS HS \u00b7 2012",
+       "n": 47,
+       "sub": "TD PASSES",
+       "src": "MAXPREPS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "As a junior, forty-seven again. Then his senior year got silly. Four thousand four hundred forty-five yards. Sixty-three touchdown passes. Two interceptions.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "ATHENS HS \u00b7 TD PASSES BY SEASON",
+       "items": [
+        [
+         "2012",
+         47,
+         0
+        ],
+        [
+         "2013",
+         47,
+         0
+        ]
+       ],
+       "dec": 0,
+       "tag": "",
+       "src": "MAXPREPS"
+      }
+     ],
+     [
+      "then",
+      {
+       "k": "stats",
+       "kick": "SENIOR YEAR \u00b7 2014",
+       "items": [
+        [
+         4445,
+         "PASS YDS"
+        ],
+        [
+         63,
+         "TD PASSES"
+        ],
+        [
+         2,
+         "INTERCEPTIONS"
+        ]
+       ],
+       "src": "MAXPREPS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "Three seasons. A hundred fifty-seven touchdown passes. He was named Mister Ohio Football, and he took Athens to the state title game.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "ATHENS HS \u00b7 TD PASSES BY SEASON",
+       "items": [
+        [
+         "2012",
+         47,
+         0
+        ],
+        [
+         "2013",
+         47,
+         0
+        ],
+        [
+         "2014",
+         63,
+         1
+        ]
+       ],
+       "dec": 0,
+       "tag": "157 CAREER",
+       "src": "MAXPREPS"
+      }
+     ],
+     [
+      "he",
+      {
+       "k": "headline",
+       "kick": "2014",
+       "h": "MR. OHIO FOOTBALL",
+       "sub": "ATHENS: STATE RUNNER-UP"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "He could hoop, too. First-team all-state in basketball as a senior.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "ATHENS HS \u00b7 BASKETBALL",
+       "h": "FIRST-TEAM ALL-STATE",
+       "sub": "SENIOR YEAR"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "Recruiters had him as a four-star. On May twenty-seventh, twenty fourteen, Ohio State offered. He committed the same day.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stars",
+       "n": 4,
+       "sub": "247SPORTS \u00b7 DUAL-THREAT QB"
+      }
+     ],
+     [
+      "he",
+      {
+       "k": "map",
+       "pins": [
+        "athens",
+        "columbus"
+       ],
+       "line": [
+        "athens",
+        "columbus"
+       ],
+       "label": "COLUMBUS, OHIO",
+       "chip": "OHIO STATE \u00b7 2015",
+       "zoom": [
+        720,
+        258,
+        3.2
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "The hometown kid was going to the Buckeyes. And that's where it almost ended.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "MAY 27, 2014",
+       "h": "COMMITTED: OHIO STATE",
+       "sub": "THE SAME DAY IT OFFERED"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "Chapter three. Ohio State. He redshirted his first year. Then he waited. In two seasons as a backup, he threw thirty-nine passes.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 3,
+       "name": "OHIO STATE",
+       "year": "2015\u20132017"
+      }
+     ],
+     [
+      "in",
+      {
+       "k": "stats",
+       "kick": "OHIO STATE \u00b7 2016\u20132017",
+       "items": [
+        [
+         39,
+         "PASS ATT"
+        ],
+        [
+         287,
+         "PASS YDS"
+        ],
+        [
+         2,
+         "TD PASSES"
+        ]
+       ],
+       "src": "SPORTS-REFERENCE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "In the spring of twenty eighteen, he lost the starting job to Dwayne Haskins.",
+    "b": [
+     [
+      null,
+      {
+       "k": "depth",
+       "kick": "OHIO STATE QBs \u00b7 2018",
+       "rows": [
+        "DWAYNE HASKINS",
+        "JOE BURROW"
+       ],
+       "src": "BENGALS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "So he finished his degree in three years and transferred to LSU, a team he'd never played for, in a conference he'd never seen.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "MAY 2018",
+       "h": "GRAD TRANSFER: LSU",
+       "sub": "OHIO STATE DEGREE IN 3 YEARS"
+      }
+     ],
+     [
+      "transferred",
+      {
+       "k": "map",
+       "pins": [
+        "columbus",
+        "batonrouge"
+       ],
+       "line": [
+        "columbus",
+        "batonrouge"
+       ],
+       "label": "BATON ROUGE, LA",
+       "chip": "LSU \u00b7 2018",
+       "zoom": [
+        650,
+        380,
+        1.6
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Chapter four. Baton Rouge. His first year was solid, not special. Twenty-eight ninety-four yards, sixteen touchdowns, a ten and three season and a Fiesta Bowl win.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 4,
+       "name": "LSU",
+       "year": "2018\u20132019"
+      }
+     ],
+     [
+      "twenty-eight",
+      {
+       "k": "stats",
+       "kick": "LSU \u00b7 2018",
+       "items": [
+        [
+         2894,
+         "PASS YDS"
+        ],
+        [
+         16,
+         "TD PASSES"
+        ],
+        [
+         10,
+         "WINS",
+         "",
+         "",
+         "\u20133"
+        ]
+       ],
+       "src": "SPORTS-REFERENCE"
+      }
+     ],
+     [
+      "fiesta",
+      {
+       "k": "stamp",
+       "txt": "FIESTA BOWL WIN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Then came twenty nineteen. Week two, at Texas. Third and seventeen, two minutes, twenty-seven seconds left, LSU up six.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "SEPT 7, 2019 \u00b7 AUSTIN \u00b7 4TH QTR",
+       "a": [
+        "LSU",
+        37
+       ],
+       "b": [
+        "TEXAS",
+        31
+       ],
+       "note": "3RD & 17 \u00b7 2:27 LEFT"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Burrow steps up and finds Justin Jefferson. Sixty-one yards. Touchdown. LSU wins forty-five to thirty-eight.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 1
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "That season, he threw sixty touchdown passes, an FBS record at the time. Five thousand six hundred seventy-one yards, an SEC record. He completed seventy-six percent.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "LSU \u00b7 2019",
+       "items": [
+        [
+         60,
+         "TD PASSES \u00b7 THEN FBS RECORD"
+        ],
+        [
+         5671,
+         "PASS YDS \u00b7 SEC RECORD"
+        ],
+        [
+         76.3,
+         "COMP %",
+         "1"
+        ]
+       ],
+       "src": "SPORTS-REFERENCE \u00b7 BENGALS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "LSU went fifteen and oh and won the national title, beating Clemson forty-two to twenty-five.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "CFP NATIONAL CHAMPIONSHIP \u00b7 JAN 13, 2020",
+       "a": [
+        "LSU",
+        42
+       ],
+       "b": [
+        "CLEMSON",
+        25
+       ],
+       "note": "15\u20130 \u00b7 NATIONAL CHAMPIONS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "And he won the Heisman by eighteen hundred forty-six points, the biggest margin ever.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "2019 HEISMAN VOTING \u00b7 POINTS",
+       "items": [
+        [
+         "BURROW",
+         2608,
+         1
+        ],
+        [
+         "HURTS",
+         762,
+         0
+        ]
+       ],
+       "dec": 0,
+       "tag": "+1,846 \u00b7 BIGGEST EVER",
+       "src": "CBS SPORTS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Then, in his speech, he talked about home.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "DEC 14, 2019",
+       "h": "THE HEISMAN SPEECH",
+       "sub": "NEW YORK"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "I'm up here for all those kids in Athens and Athens County that go home to not a lot of food on the table, hungry after school.",
+    "b": [
+     [
+      null,
+      {
+       "k": "quote",
+       "q": "\u201cI'm up here for all those kids in Athens and Athens County that go home to not a lot of food on the table, hungry after school.\u201d",
+       "who": "JOE BURROW \u00b7 HEISMAN SPEECH, 2019"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "People listened. By the end of January, about six hundred fifty thousand dollars had poured into the Athens County Food Pantry.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "AFTER THE SPEECH \u00b7 BY JAN 31, 2020",
+       "n": 650,
+       "pre": "$",
+       "suf": "K",
+       "sub": "RAISED FOR THE ATHENS COUNTY FOOD PANTRY",
+       "src": "FOUNDATION FOR APPALACHIAN OHIO"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Two years earlier, he was a backup at Ohio State. Now there was only one question left. Where would he go first?",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "2017",
+       "r": "2019",
+       "li": [
+        "OSU BACKUP",
+        "11 PASSES"
+       ],
+       "ri": [
+        "HEISMAN",
+        "60 TD PASSES"
+       ],
+       "keep": 0
+      }
+     ],
+     [
+      "where",
+      {
+       "k": "stamp",
+       "txt": "PICK 1?"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Chapter five. The twenty twenty NFL draft. With the first pick, the Cincinnati Bengals took Joe Burrow.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 5,
+       "name": "DRAFT",
+       "year": "2020"
+      }
+     ],
+     [
+      "with",
+      {
+       "k": "draft",
+       "stage": 1
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "After him went Chase Young and Jeff Okudah. Then, at five and six, two more quarterbacks: Tua Tagovailoa and Justin Herbert.",
+    "b": [
+     [
+      null,
+      {
+       "k": "draft",
+       "stage": 2
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "And he moved about three hours from where he grew up.",
+    "b": [
+     [
+      null,
+      {
+       "k": "map",
+       "pins": [
+        "batonrouge",
+        "cincy",
+        "athens"
+       ],
+       "line": [
+        "batonrouge",
+        "cincy"
+       ],
+       "label": "CINCINNATI, OHIO",
+       "chip": "ABOUT 3 HOURS FROM ATHENS",
+       "zoom": [
+        700,
+        300,
+        2.6
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "His debut, against the Chargers. He ran one in himself from twenty-three yards out. The Bengals still lost by three.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 4
+      }
+     ],
+     [
+      "bengals",
+      {
+       "k": "score",
+       "kick": "SEPT 13, 2020 \u00b7 NFL DEBUT",
+       "a": [
+        "CHARGERS",
+        16
+       ],
+       "b": [
+        "BENGALS",
+        13
+       ],
+       "note": "FINAL"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Ten games in, he had thirteen touchdown passes. Then, at Washington, on November twenty-second, his left knee gave out.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "2020 \u00b7 FIRST 10 GAMES",
+       "items": [
+        [
+         2688,
+         "PASS YDS"
+        ],
+        [
+         13,
+         "TD PASSES"
+        ],
+        [
+         5,
+         "INTERCEPTIONS"
+        ]
+       ],
+       "src": "PRO-FOOTBALL-REFERENCE"
+      }
+     ],
+     [
+      "his",
+      {
+       "k": "injury",
+       "h": "TORN ACL + MCL",
+       "sub": "NOV 22, 2020 \u00b7 SEASON OVER"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Torn A C L. Torn M C L. Season over. And people started asking if he'd ever be the same.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "GAMES MISSED \u00b7 2020",
+       "n": 6,
+       "sub": "OF 16",
+       "src": "PRO-FOOTBALL-REFERENCE"
+      }
+     ],
+     [
+      "people",
+      {
+       "k": "stamp",
+       "txt": "THE SAME?"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "Chapter six. Twenty twenty-one. Less than ten months after surgery, he led the NFL in completion percentage. Seventy point four.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 6,
+       "name": "THE RUN",
+       "year": "2021"
+      }
+     ],
+     [
+      "less",
+      {
+       "k": "count",
+       "kick": "2021 \u00b7 COMPLETION %",
+       "n": 70.4,
+       "dec": 1,
+       "suf": "%",
+       "sub": "#1 IN THE NFL",
+       "src": "PRO-FOOTBALL-REFERENCE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "Against Baltimore, he threw for five hundred twenty-five yards. Still the Bengals' single-game record.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "DEC 26, 2021 \u00b7 VS BALTIMORE",
+       "n": 525,
+       "sub": "PASS YDS \u00b7 BENGALS RECORD",
+       "src": "BENGALS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "He finished with forty-six eleven yards and thirty-four touchdowns, and won Comeback Player of the Year.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "2021 SEASON",
+       "items": [
+        [
+         4611,
+         "PASS YDS"
+        ],
+        [
+         34,
+         "TD PASSES"
+        ],
+        [
+         10,
+         "QB RECORD",
+         "",
+         "",
+         "\u20136"
+        ]
+       ],
+       "src": "PRO-FOOTBALL-REFERENCE"
+      }
+     ],
+     [
+      "won",
+      {
+       "k": "stamp",
+       "txt": "COMEBACK PLAYER OF THE YEAR"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "In the playoffs, Tennessee sacked him nine times. Tied for the most ever in a playoff game. Tie game, twenty seconds left.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "DIVISIONAL ROUND \u00b7 AT TENNESSEE",
+       "n": 9,
+       "sub": "SACKS \u00b7 TIED POSTSEASON RECORD",
+       "src": "AP"
+      }
+     ],
+     [
+      "tie",
+      {
+       "k": "score",
+       "kick": "JAN 22, 2022 \u00b7 NASHVILLE",
+       "a": [
+        "BENGALS",
+        16
+       ],
+       "b": [
+        "TITANS",
+        16
+       ],
+       "note": "0:20 LEFT"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "Burrow fires deep right to Ja'Marr Chase. Nineteen yards. Then Evan McPherson kicks it through from fifty-two. And Cincinnati wins.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 2
+      }
+     ],
+     [
+      "then",
+      {
+       "k": "score",
+       "kick": "DIVISIONAL ROUND \u00b7 FINAL",
+       "a": [
+        "BENGALS",
+        19
+       ],
+       "b": [
+        "TITANS",
+        16
+       ],
+       "note": "52-YD FG AS TIME EXPIRES"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "In the AFC title game at Kansas City, they were down twenty-one to three. They won in overtime, twenty-seven to twenty-four.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "AFC CHAMPIONSHIP \u00b7 KANSAS CITY",
+       "a": [
+        "BENGALS",
+        3
+       ],
+       "b": [
+        "CHIEFS",
+        21
+       ],
+       "note": "2ND QUARTER"
+      }
+     ],
+     [
+      "they",
+      {
+       "k": "score",
+       "kick": "AFC CHAMPIONSHIP \u00b7 FINAL / OT",
+       "a": [
+        "BENGALS",
+        27
+       ],
+       "b": [
+        "CHIEFS",
+        24
+       ],
+       "note": "FROM 21\u20133 DOWN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "In his second season, Joe Burrow was in the Super Bowl. And that seventy-five yard touchdown gave Cincinnati the lead.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "SUPER BOWL LVI \u00b7 3RD QTR",
+       "a": [
+        "BENGALS",
+        17
+       ],
+       "b": [
+        "RAMS",
+        13
+       ],
+       "note": "AFTER THE 75-YD TD"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "But the Rams sacked him seven times, and won it twenty-three to twenty.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "SUPER BOWL LVI",
+       "n": 7,
+       "sub": "TIMES SACKED",
+       "src": "ESPN"
+      }
+     ],
+     [
+      "won",
+      {
+       "k": "score",
+       "kick": "SUPER BOWL LVI \u00b7 FINAL",
+       "a": [
+        "RAMS",
+        23
+       ],
+       "b": [
+        "BENGALS",
+        20
+       ],
+       "note": "FEB 13, 2022"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "So let's check the scoreboard at halftime.",
+    "b": [
+     [
+      null,
+      {
+       "k": "question",
+       "kick": "HALFTIME",
+       "q": "BEST, OR JUST HEALTHY?",
+       "chip": "THE SCOREBOARD SO FAR"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "The case for best: a Super Bowl trip in year two, the league's best completion rate, and a franchise-record five hundred twenty-five yard game.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "BEST",
+       "r": "JUST HEALTHY",
+       "li": [
+        "SUPER BOWL TRIP, YEAR 2",
+        "#1 COMPLETION %",
+        "525-YD GAME"
+       ],
+       "ri": []
+      }
+     ],
+     [
+      "five",
+      {
+       "k": "stamp",
+       "txt": "525 YARDS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "The case for just healthy: his rookie season ended on the turf at Washington. And the next injury was coming.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "BEST",
+       "r": "JUST HEALTHY",
+       "li": [
+        "SUPER BOWL TRIP, YEAR 2",
+        "#1 COMPLETION %",
+        "525-YD GAME"
+       ],
+       "ri": [
+        "2020: TORN ACL + MCL",
+        "6 GAMES MISSED"
+       ],
+       "keepL": 1
+      }
+     ],
+     [
+      "next",
+      {
+       "k": "stamp",
+       "txt": "MORE TO COME"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Chapter seven. Twenty twenty-two. Twelve and four. Thirty-five touchdowns. His first Pro Bowl, and fourth in the MVP vote.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 7,
+       "name": "PAID",
+       "year": "2022\u20132023"
+      }
+     ],
+     [
+      "twelve",
+      {
+       "k": "stats",
+       "kick": "2022 SEASON",
+       "items": [
+        [
+         12,
+         "WINS",
+         "",
+         "",
+         "\u20134"
+        ],
+        [
+         35,
+         "TD PASSES"
+        ],
+        [
+         4,
+         "MVP VOTE",
+         "",
+         "#"
+        ]
+       ],
+       "src": "PRO-FOOTBALL-REFERENCE"
+      }
+     ],
+     [
+      "his",
+      {
+       "k": "stamp",
+       "txt": "PRO BOWL"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "In the playoffs, they beat Baltimore twenty-four to seventeen. Then at Buffalo, on the opening drive, Burrow found Ja'Marr Chase for a twenty-eight yard touchdown. Cincinnati won, twenty-seven to ten.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2022 PLAYOFFS \u00b7 WILD CARD",
+       "a": [
+        "BENGALS",
+        24
+       ],
+       "b": [
+        "RAVENS",
+        17
+       ],
+       "note": "FINAL"
+      }
+     ],
+     [
+      "then",
+      {
+       "k": "play",
+       "id": 5
+      }
+     ],
+     [
+      "cincinnati",
+      {
+       "k": "score",
+       "kick": "2022 PLAYOFFS \u00b7 DIVISIONAL",
+       "a": [
+        "BENGALS",
+        27
+       ],
+       "b": [
+        "BILLS",
+        10
+       ],
+       "note": "AT BUFFALO"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Back to the AFC title game. Back at Kansas City. This time they lost by three.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "AFC CHAMPIONSHIP \u00b7 JAN 29, 2023",
+       "a": [
+        "CHIEFS",
+        23
+       ],
+       "b": [
+        "BENGALS",
+        20
+       ],
+       "note": "FINAL"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "That September, the Bengals paid him. Five years. Two hundred seventy-five million dollars. At the time, the highest-paid player in NFL history.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "SEPT 7, 2023 \u00b7 5-YEAR EXTENSION",
+       "n": 275,
+       "pre": "$",
+       "suf": "M",
+       "sub": "HIGHEST-PAID PLAYER EVER (AT THE TIME)",
+       "src": "CBS SPORTS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Ten weeks later, on a Thursday night at Baltimore, he hurt his right wrist. His throwing wrist. Season over, again.",
+    "b": [
+     [
+      null,
+      {
+       "k": "injury",
+       "h": "RIGHT WRIST",
+       "sub": "NOV 16, 2023 \u00b7 AT BALTIMORE"
+      }
+     ],
+     [
+      "season",
+      {
+       "k": "stamp",
+       "txt": "SEASON OVER. AGAIN."
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "Chapter eight. Twenty twenty-four. Healthy all seventeen games. He led the NFL in passing yards and touchdowns. Forty-nine eighteen yards. Forty-three touchdowns.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 8,
+       "name": "THE PEAK",
+       "year": "2024\u20132025"
+      }
+     ],
+     [
+      "he",
+      {
+       "k": "stats",
+       "kick": "2024 \u00b7 NFL LEADER",
+       "items": [
+        [
+         4918,
+         "PASS YDS \u00b7 #1"
+        ],
+        [
+         43,
+         "TD PASSES \u00b7 #1"
+        ],
+        [
+         17,
+         "GAMES"
+        ]
+       ],
+       "src": "PRO-FOOTBALL-REFERENCE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "He won Comeback Player of the Year again. Only Chad Pennington had ever won it twice.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "COMEBACK PLAYER OF THE YEAR \u00b7 2 WINS",
+       "items": [
+        [
+         "PENNINGTON",
+         2,
+         0
+        ],
+        [
+         "BURROW",
+         2,
+         1
+        ]
+       ],
+       "dec": 0,
+       "tag": "ONLY TWO EVER",
+       "src": "BENGALS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "But the Bengals went nine and eight, and missed the playoffs.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2024 \u00b7 BENGALS",
+       "a": [
+        "WINS",
+        9
+       ],
+       "b": [
+        "LOSSES",
+        8
+       ],
+       "note": "NO PLAYOFFS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "Then, twenty twenty-five. Week two, against Jacksonville, a toe injury. He missed nine games.",
+    "b": [
+     [
+      null,
+      {
+       "k": "injury",
+       "h": "TOE",
+       "sub": "SEPT 14, 2025 \u00b7 9 GAMES MISSED"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "Without him, Cincinnati went one and eight. They finished six and eleven. Three straight years with no playoffs.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2025 \u00b7 BENGALS WITHOUT BURROW",
+       "a": [
+        "WINS",
+        1
+       ],
+       "b": [
+        "LOSSES",
+        8
+       ],
+       "note": "6\u201311 OVERALL"
+      }
+     ],
+     [
+      "three",
+      {
+       "k": "stamp",
+       "txt": "3 STRAIGHT: NO PLAYOFFS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "Chapter nine. Right now. Through fourteen weeks, Burrow leads the NFL again. Thirty-seven fifty-nine yards. Thirty touchdowns. Seven interceptions.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 9,
+       "name": "RIGHT NOW",
+       "year": "2026"
+      }
+     ],
+     [
+      "through",
+      {
+       "k": "stats",
+       "kick": "2026 \u00b7 THROUGH WEEK 14",
+       "items": [
+        [
+         3759,
+         "PASS YDS \u00b7 #1"
+        ],
+        [
+         30,
+         "TD PASSES \u00b7 #1"
+        ],
+        [
+         7,
+         "INTERCEPTIONS"
+        ]
+       ],
+       "src": "BENGALS.COM, DEC 18, 2026"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "In June, after Cincinnati traded for defensive tackle Dexter Lawrence, Burrow restructured his contract to free up cap room.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "JUNE 2026",
+       "h": "BURROW RESTRUCTURES",
+       "sub": "CAP ROOM AFTER DEXTER LAWRENCE TRADE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "November first, against Tennessee. Four hundred sixty-two yards, five touchdown passes. Then in overtime, tied at thirty-six, he scrambled nine yards for the go-ahead touchdown. Bengals win, forty-three to thirty-six.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "NOV 1, 2026 \u00b7 VS TENNESSEE",
+       "items": [
+        [
+         462,
+         "PASS YDS"
+        ],
+        [
+         5,
+         "TD PASSES"
+        ],
+        [
+         38,
+         "COMPLETIONS"
+        ]
+       ],
+       "src": "ESPN"
+      }
+     ],
+     [
+      "then",
+      {
+       "k": "play",
+       "id": 6
+      }
+     ],
+     [
+      "bengals",
+      {
+       "k": "score",
+       "kick": "NOV 1, 2026 \u00b7 OVERTIME",
+       "a": [
+        "BENGALS",
+        43
+       ],
+       "b": [
+        "TITANS",
+        36
+       ],
+       "note": "FINAL / OT"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "The Bengals are nine and four, first in the AFC North. And he's four hundred thirty-one yards from twenty-five thousand for his career. That would make him the third-fastest quarterback to get there.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2026 \u00b7 AFC NORTH",
+       "a": [
+        "WINS",
+        9
+       ],
+       "b": [
+        "LOSSES",
+        4
+       ],
+       "note": "1ST IN THE DIVISION"
+      }
+     ],
+     [
+      "he's",
+      {
+       "k": "bars",
+       "kick": "CAREER PASS YDS \u00b7 THROUGH WEEK 14",
+       "items": [
+        [
+         "BURROW",
+         24569,
+         1
+        ],
+        [
+         "MILESTONE",
+         25000,
+         0
+        ]
+       ],
+       "dec": 0,
+       "tag": "431 TO GO",
+       "src": "BENGALS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "This week his ribs had him limited in practice, but he has no injury designation. Sunday, they play at Carolina.",
+    "b": [
+     [
+      null,
+      {
+       "k": "map",
+       "pins": [
+        "cincy",
+        "charlotte"
+       ],
+       "line": [
+        "cincy",
+        "charlotte"
+       ],
+       "label": "SUNDAY \u00b7 AT CAROLINA",
+       "chip": "DEC 20 \u00b7 11 AM DENVER",
+       "zoom": [
+        735,
+        315,
+        2.6
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 10,
+    "t": "Chapter ten. Versus the best. Let's put him next to the other top quarterbacks of his era: Brock Purdy, Josh Allen, Patrick Mahomes, and Lamar Jackson.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 10,
+       "name": "VS THE BEST",
+       "year": "2026"
+      }
+     ],
+     [
+      "brock",
+      {
+       "k": "ranks",
+       "kick": "THE COMPARISON",
+       "items": [
+        "BROCK PURDY",
+        "JOSH ALLEN",
+        "PATRICK MAHOMES",
+        "LAMAR JACKSON"
+       ],
+       "src": "ESPN \u00b7 PRO-FOOTBALL-REFERENCE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 10,
+    "t": "This season, through fourteen weeks, Burrow has the most passing yards of the group. Thirty-seven fifty-nine. Mahomes is next, at thirty-four forty-one.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "2026 PASS YDS \u00b7 THROUGH WEEK 14",
+       "items": [
+        [
+         "BURROW",
+         3759,
+         1
+        ],
+        [
+         "MAHOMES",
+         3441,
+         0
+        ],
+        [
+         "PURDY",
+         3149,
+         0
+        ],
+        [
+         "ALLEN",
+         3081,
+         0
+        ]
+       ],
+       "dec": 0,
+       "tag": "#1 IN THE NFL",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 10,
+    "t": "Touchdown passes? Burrow thirty. Purdy twenty-nine. Mahomes twenty-four. Allen twenty.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "2026 TD PASSES \u00b7 THROUGH WEEK 14",
+       "items": [
+        [
+         "BURROW",
+         30,
+         1
+        ],
+        [
+         "PURDY",
+         29,
+         0
+        ],
+        [
+         "MAHOMES",
+         24,
+         0
+        ],
+        [
+         "ALLEN",
+         20,
+         0
+        ]
+       ],
+       "dec": 0,
+       "tag": "#1 IN THE NFL",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 10,
+    "t": "Now career passer rating, all-time, minimum fifteen hundred attempts. Purdy is first. Jackson, second. Burrow is third, at one oh two point four. Ahead of Mahomes, and ahead of Allen.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "CAREER PASSER RATING \u00b7 ALL-TIME \u00b7 MIN. 1,500 ATT",
+       "items": [
+        [
+         "PURDY",
+         107.2,
+         0
+        ],
+        [
+         "JACKSON",
+         102.7,
+         0
+        ],
+        [
+         "BURROW",
+         102.4,
+         1
+        ],
+        [
+         "MAHOMES",
+         100.8,
+         0
+        ],
+        [
+         "ALLEN",
+         94.0,
+         0
+        ]
+       ],
+       "at": [
+        0.4,
+        1.4,
+        2.6,
+        4.2,
+        5.0
+       ],
+       "tag": "#3 ALL-TIME",
+       "src": "PRO-FOOTBALL-REFERENCE, THROUGH WEEK 13"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 10,
+    "t": "But here's the gap. Since twenty twenty, Josh Allen has played a hundred thirteen games. Mahomes, a hundred eight. Burrow, ninety. Lamar Jackson, also ninety.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "GAMES PLAYED \u00b7 2020 TO NOW",
+       "items": [
+        [
+         "ALLEN",
+         113,
+         0
+        ],
+        [
+         "MAHOMES",
+         108,
+         0
+        ],
+        [
+         "BURROW",
+         90,
+         1
+        ],
+        [
+         "JACKSON",
+         90,
+         0
+        ]
+       ],
+       "at": [
+        1.0,
+        2.6,
+        4.0,
+        5.2
+       ],
+       "dec": 0,
+       "tag": "23 FEWER THAN ALLEN",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 10,
+    "t": "So the arm is elite. The missing games are the gap.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "ARM",
+       "r": "GAMES",
+       "li": [
+        "#1 IN YDS + TD, 2026",
+        "#3 CAREER RATING"
+       ],
+       "ri": [
+        "90 GAMES SINCE 2020",
+        "ALLEN: 113"
+       ]
+      }
+     ],
+     [
+      "missing",
+      {
+       "k": "stamp",
+       "txt": "THE GAP"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 11,
+    "t": "So. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy?",
+    "b": [
+     [
+      null,
+      {
+       "k": "question",
+       "q": "BEST, OR JUST HEALTHY?",
+       "chip": "OUR TAKE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 11,
+    "t": "The case against is real. Twenty-two games missed. Three seasons derailed. And three straight years with no playoffs.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "BEST",
+       "r": "JUST HEALTHY",
+       "li": [],
+       "ri": [
+        "22 GAMES MISSED",
+        "3 SEASONS DERAILED",
+        "NO PLAYOFFS 2023\u201325"
+       ]
+      }
+     ],
+     [
+      "twenty-two",
+      {
+       "k": "stamp",
+       "txt": "22 MISSED"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 11,
+    "t": "But look at what he does when he plays. An NFL passing title, and he's leading the league again. Two Comeback Player awards. A Super Bowl trip in his second year.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "BEST",
+       "r": "JUST HEALTHY",
+       "li": [
+        "2024 PASSING TITLE",
+        "2 COMEBACK AWARDS",
+        "SUPER BOWL TRIP, YEAR 2"
+       ],
+       "ri": [
+        "22 GAMES MISSED",
+        "3 SEASONS DERAILED",
+        "NO PLAYOFFS 2023\u201325"
+       ],
+       "keepR": 1
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 11,
+    "t": "Our verdict. When he's on the field, he's as good as anyone: number one in yards and touchdowns, third all-time in passer rating. But the best quarterback in football has to be on the field in January. Right now, he's the best when healthy. One healthy playoff run changes that.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "BEST",
+       "r": "JUST HEALTHY",
+       "li": [
+        "2024 PASSING TITLE",
+        "2 COMEBACK AWARDS",
+        "SUPER BOWL TRIP, YEAR 2"
+       ],
+       "ri": [
+        "22 GAMES MISSED",
+        "3 SEASONS DERAILED",
+        "NO PLAYOFFS 2023\u201325"
+       ],
+       "win": "r",
+       "keep": 1
+      }
+     ],
+     [
+      "right",
+      {
+       "k": "stamp",
+       "txt": "OUR VERDICT: BEST WHEN HEALTHY"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 11,
+    "t": "So you tell us. Best quarterback in football, or just the best when he's healthy? Drop best or healthy in the comments.",
+    "b": [
+     [
+      null,
+      {
+       "k": "debate",
+       "a": "BEST",
+       "b": "HEALTHY"
+      }
+     ],
+     [
+      "drop",
+      {
+       "k": "stamp",
+       "txt": "COMMENT: BEST OR HEALTHY"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 11,
+    "t": "Follow for more.",
+    "b": [
+     [
+      null,
+      {
+       "k": "end"
+      }
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "Seventy-five yards in a Super Bowl. Burrow lets it fly. Tee Higgins runs under it. Touchdown. But by our count, he has missed twenty-two games. So which Joe Burrow is real?",
+   "Joe Burrow leads the NFL in passing yards and touchdowns this season. He's second in the MVP odds.",
+   "Here is that count. Six games in twenty twenty. Seven in twenty twenty-three. Nine in twenty twenty-five. Three of his first six seasons, derailed.",
+   "So here's the question. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy? Stay to the end for our answer.",
+   "This is Joe Burrow. From birth to the NFL.",
+   "Chapter one. Joseph Lee Burrow was born on December tenth, nineteen ninety-six, in Ames, Iowa.",
+   "Football was the family business. His dad, Jimmy, and both of his older brothers, Jamie and Dan, played at Nebraska.",
+   "And his dad became a coach, at Iowa State, Nebraska, North Dakota State, and Ohio University.",
+   "In two thousand five, Ohio made him its defensive coordinator. So the family landed in Athens, Ohio. That's where Joe grew up.",
+   "Chapter two. Athens High School, in The Plains, Ohio. And he started fast. As a sophomore he threw forty-seven touchdown passes.",
+   "As a junior, forty-seven again. Then his senior year got silly. Four thousand four hundred forty-five yards. Sixty-three touchdown passes. Two interceptions.",
+   "Three seasons. A hundred fifty-seven touchdown passes. He was named Mister Ohio Football, and he took Athens to the state title game.",
+   "He could hoop, too. First-team all-state in basketball as a senior.",
+   "Recruiters had him as a four-star. On May twenty-seventh, twenty fourteen, Ohio State offered. He committed the same day.",
+   "The hometown kid was going to the Buckeyes. And that's where it almost ended.",
+   "Chapter three. Ohio State. He redshirted his first year. Then he waited. In two seasons as a backup, he threw thirty-nine passes.",
+   "In the spring of twenty eighteen, he lost the starting job to Dwayne Haskins.",
+   "So he finished his degree in three years and transferred to LSU, a team he'd never played for, in a conference he'd never seen.",
+   "Chapter four. Baton Rouge. His first year was solid, not special. Twenty-eight ninety-four yards, sixteen touchdowns, a ten and three season and a Fiesta Bowl win.",
+   "Then came twenty nineteen. Week two, at Texas. Third and seventeen, two minutes, twenty-seven seconds left, LSU up six.",
+   "Burrow steps up and finds Justin Jefferson. Sixty-one yards. Touchdown. LSU wins forty-five to thirty-eight.",
+   "That season, he threw sixty touchdown passes, an FBS record at the time. Five thousand six hundred seventy-one yards, an SEC record. He completed seventy-six percent.",
+   "LSU went fifteen and oh and won the national title, beating Clemson forty-two to twenty-five.",
+   "And he won the Heisman by eighteen hundred forty-six points, the biggest margin ever.",
+   "Then, in his speech, he talked about home.",
+   "I'm up here for all those kids in Athens and Athens County that go home to not a lot of food on the table, hungry after school.",
+   "People listened. By the end of January, about six hundred fifty thousand dollars had poured into the Athens County Food Pantry.",
+   "Two years earlier, he was a backup at Ohio State. Now there was only one question left. Where would he go first?",
+   "Chapter five. The twenty twenty NFL draft. With the first pick, the Cincinnati Bengals took Joe Burrow.",
+   "After him went Chase Young and Jeff Okudah. Then, at five and six, two more quarterbacks: Tua Tagovailoa and Justin Herbert.",
+   "And he moved about three hours from where he grew up.",
+   "His debut, against the Chargers. He ran one in himself from twenty-three yards out. The Bengals still lost by three.",
+   "Ten games in, he had thirteen touchdown passes. Then, at Washington, on November twenty-second, his left knee gave out.",
+   "Torn A C L. Torn M C L. Season over. And people started asking if he'd ever be the same.",
+   "Chapter six. Twenty twenty-one. Less than ten months after surgery, he led the NFL in completion percentage. Seventy point four.",
+   "Against Baltimore, he threw for five hundred twenty-five yards. Still the Bengals' single-game record.",
+   "He finished with forty-six eleven yards and thirty-four touchdowns, and won Comeback Player of the Year.",
+   "In the playoffs, Tennessee sacked him nine times. Tied for the most ever in a playoff game. Tie game, twenty seconds left.",
+   "Burrow fires deep right to Ja'Marr Chase. Nineteen yards. Then Evan McPherson kicks it through from fifty-two. And Cincinnati wins.",
+   "In the AFC title game at Kansas City, they were down twenty-one to three. They won in overtime, twenty-seven to twenty-four.",
+   "In his second season, Joe Burrow was in the Super Bowl. And that seventy-five yard touchdown gave Cincinnati the lead.",
+   "But the Rams sacked him seven times, and won it twenty-three to twenty.",
+   "So let's check the scoreboard at halftime.",
+   "The case for best: a Super Bowl trip in year two, the league's best completion rate, and a franchise-record five hundred twenty-five yard game.",
+   "The case for just healthy: his rookie season ended on the turf at Washington. And the next injury was coming.",
+   "Chapter seven. Twenty twenty-two. Twelve and four. Thirty-five touchdowns. His first Pro Bowl, and fourth in the MVP vote.",
+   "In the playoffs, they beat Baltimore twenty-four to seventeen. Then at Buffalo, on the opening drive, Burrow found Ja'Marr Chase for a twenty-eight yard touchdown. Cincinnati won, twenty-seven to ten.",
+   "Back to the AFC title game. Back at Kansas City. This time they lost by three.",
+   "That September, the Bengals paid him. Five years. Two hundred seventy-five million dollars. At the time, the highest-paid player in NFL history.",
+   "Ten weeks later, on a Thursday night at Baltimore, he hurt his right wrist. His throwing wrist. Season over, again.",
+   "Chapter eight. Twenty twenty-four. Healthy all seventeen games. He led the NFL in passing yards and touchdowns. Forty-nine eighteen yards. Forty-three touchdowns.",
+   "He won Comeback Player of the Year again. Only Chad Pennington had ever won it twice.",
+   "But the Bengals went nine and eight, and missed the playoffs.",
+   "Then, twenty twenty-five. Week two, against Jacksonville, a toe injury. He missed nine games.",
+   "Without him, Cincinnati went one and eight. They finished six and eleven. Three straight years with no playoffs.",
+   "Chapter nine. Right now. Through fourteen weeks, Burrow leads the NFL again. Thirty-seven fifty-nine yards. Thirty touchdowns. Seven interceptions.",
+   "In June, after Cincinnati traded for defensive tackle Dexter Lawrence, Burrow restructured his contract to free up cap room.",
+   "November first, against Tennessee. Four hundred sixty-two yards, five touchdown passes. Then in overtime, tied at thirty-six, he scrambled nine yards for the go-ahead touchdown. Bengals win, forty-three to thirty-six.",
+   "The Bengals are nine and four, first in the AFC North. And he's four hundred thirty-one yards from twenty-five thousand for his career. That would make him the third-fastest quarterback to get there.",
+   "This week his ribs had him limited in practice, but he has no injury designation. Sunday, they play at Carolina.",
+   "Chapter ten. Versus the best. Let's put him next to the other top quarterbacks of his era: Brock Purdy, Josh Allen, Patrick Mahomes, and Lamar Jackson.",
+   "This season, through fourteen weeks, Burrow has the most passing yards of the group. Thirty-seven fifty-nine. Mahomes is next, at thirty-four forty-one.",
+   "Touchdown passes? Burrow thirty. Purdy twenty-nine. Mahomes twenty-four. Allen twenty.",
+   "Now career passer rating, all-time, minimum fifteen hundred attempts. Purdy is first. Jackson, second. Burrow is third, at one oh two point four. Ahead of Mahomes, and ahead of Allen.",
+   "But here's the gap. Since twenty twenty, Josh Allen has played a hundred thirteen games. Mahomes, a hundred eight. Burrow, ninety. Lamar Jackson, also ninety.",
+   "So the arm is elite. The missing games are the gap.",
+   "So. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy?",
+   "The case against is real. Twenty-two games missed. Three seasons derailed. And three straight years with no playoffs.",
+   "But look at what he does when he plays. An NFL passing title, and he's leading the league again. Two Comeback Player awards. A Super Bowl trip in his second year.",
+   "Our verdict. When he's on the field, he's as good as anyone: number one in yards and touchdowns, third all-time in passer rating. But the best quarterback in football has to be on the field in January. Right now, he's the best when healthy. One healthy playoff run changes that.",
+   "So you tell us. Best quarterback in football, or just the best when he's healthy? Drop best or healthy in the comments.",
+   "Follow for more."
+  ],
+  "narration": "Seventy-five yards in a Super Bowl. Burrow lets it fly. Tee Higgins runs under it. Touchdown. But by our count, he has missed twenty-two games. So which Joe Burrow is real? Joe Burrow leads the NFL in passing yards and touchdowns this season. He's second in the MVP odds. Here is that count. Six games in twenty twenty. Seven in twenty twenty-three. Nine in twenty twenty-five. Three of his first six seasons, derailed. So here's the question. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy? Stay to the end for our answer. This is Joe Burrow. From birth to the NFL. Chapter one. Joseph Lee Burrow was born on December tenth, nineteen ninety-six, in Ames, Iowa. Football was the family business. His dad, Jimmy, and both of his older brothers, Jamie and Dan, played at Nebraska. And his dad became a coach, at Iowa State, Nebraska, North Dakota State, and Ohio University. In two thousand five, Ohio made him its defensive coordinator. So the family landed in Athens, Ohio. That's where Joe grew up. Chapter two. Athens High School, in The Plains, Ohio. And he started fast. As a sophomore he threw forty-seven touchdown passes. As a junior, forty-seven again. Then his senior year got silly. Four thousand four hundred forty-five yards. Sixty-three touchdown passes. Two interceptions. Three seasons. A hundred fifty-seven touchdown passes. He was named Mister Ohio Football, and he took Athens to the state title game. He could hoop, too. First-team all-state in basketball as a senior. Recruiters had him as a four-star. On May twenty-seventh, twenty fourteen, Ohio State offered. He committed the same day. The hometown kid was going to the Buckeyes. And that's where it almost ended. Chapter three. Ohio State. He redshirted his first year. Then he waited. In two seasons as a backup, he threw thirty-nine passes. In the spring of twenty eighteen, he lost the starting job to Dwayne Haskins. So he finished his degree in three years and transferred to LSU, a team he'd never played for, in a conference he'd never seen. Chapter four. Baton Rouge. His first year was solid, not special. Twenty-eight ninety-four yards, sixteen touchdowns, a ten and three season and a Fiesta Bowl win. Then came twenty nineteen. Week two, at Texas. Third and seventeen, two minutes, twenty-seven seconds left, LSU up six. Burrow steps up and finds Justin Jefferson. Sixty-one yards. Touchdown. LSU wins forty-five to thirty-eight. That season, he threw sixty touchdown passes, an FBS record at the time. Five thousand six hundred seventy-one yards, an SEC record. He completed seventy-six percent. LSU went fifteen and oh and won the national title, beating Clemson forty-two to twenty-five. And he won the Heisman by eighteen hundred forty-six points, the biggest margin ever. Then, in his speech, he talked about home. I'm up here for all those kids in Athens and Athens County that go home to not a lot of food on the table, hungry after school. People listened. By the end of January, about six hundred fifty thousand dollars had poured into the Athens County Food Pantry. Two years earlier, he was a backup at Ohio State. Now there was only one question left. Where would he go first? Chapter five. The twenty twenty NFL draft. With the first pick, the Cincinnati Bengals took Joe Burrow. After him went Chase Young and Jeff Okudah. Then, at five and six, two more quarterbacks: Tua Tagovailoa and Justin Herbert. And he moved about three hours from where he grew up. His debut, against the Chargers. He ran one in himself from twenty-three yards out. The Bengals still lost by three. Ten games in, he had thirteen touchdown passes. Then, at Washington, on November twenty-second, his left knee gave out. Torn A C L. Torn M C L. Season over. And people started asking if he'd ever be the same. Chapter six. Twenty twenty-one. Less than ten months after surgery, he led the NFL in completion percentage. Seventy point four. Against Baltimore, he threw for five hundred twenty-five yards. Still the Bengals' single-game record. He finished with forty-six eleven yards and thirty-four touchdowns, and won Comeback Player of the Year. In the playoffs, Tennessee sacked him nine times. Tied for the most ever in a playoff game. Tie game, twenty seconds left. Burrow fires deep right to Ja'Marr Chase. Nineteen yards. Then Evan McPherson kicks it through from fifty-two. And Cincinnati wins. In the AFC title game at Kansas City, they were down twenty-one to three. They won in overtime, twenty-seven to twenty-four. In his second season, Joe Burrow was in the Super Bowl. And that seventy-five yard touchdown gave Cincinnati the lead. But the Rams sacked him seven times, and won it twenty-three to twenty. So let's check the scoreboard at halftime. The case for best: a Super Bowl trip in year two, the league's best completion rate, and a franchise-record five hundred twenty-five yard game. The case for just healthy: his rookie season ended on the turf at Washington. And the next injury was coming. Chapter seven. Twenty twenty-two. Twelve and four. Thirty-five touchdowns. His first Pro Bowl, and fourth in the MVP vote. In the playoffs, they beat Baltimore twenty-four to seventeen. Then at Buffalo, on the opening drive, Burrow found Ja'Marr Chase for a twenty-eight yard touchdown. Cincinnati won, twenty-seven to ten. Back to the AFC title game. Back at Kansas City. This time they lost by three. That September, the Bengals paid him. Five years. Two hundred seventy-five million dollars. At the time, the highest-paid player in NFL history. Ten weeks later, on a Thursday night at Baltimore, he hurt his right wrist. His throwing wrist. Season over, again. Chapter eight. Twenty twenty-four. Healthy all seventeen games. He led the NFL in passing yards and touchdowns. Forty-nine eighteen yards. Forty-three touchdowns. He won Comeback Player of the Year again. Only Chad Pennington had ever won it twice. But the Bengals went nine and eight, and missed the playoffs. Then, twenty twenty-five. Week two, against Jacksonville, a toe injury. He missed nine games. Without him, Cincinnati went one and eight. They finished six and eleven. Three straight years with no playoffs. Chapter nine. Right now. Through fourteen weeks, Burrow leads the NFL again. Thirty-seven fifty-nine yards. Thirty touchdowns. Seven interceptions. In June, after Cincinnati traded for defensive tackle Dexter Lawrence, Burrow restructured his contract to free up cap room. November first, against Tennessee. Four hundred sixty-two yards, five touchdown passes. Then in overtime, tied at thirty-six, he scrambled nine yards for the go-ahead touchdown. Bengals win, forty-three to thirty-six. The Bengals are nine and four, first in the AFC North. And he's four hundred thirty-one yards from twenty-five thousand for his career. That would make him the third-fastest quarterback to get there. This week his ribs had him limited in practice, but he has no injury designation. Sunday, they play at Carolina. Chapter ten. Versus the best. Let's put him next to the other top quarterbacks of his era: Brock Purdy, Josh Allen, Patrick Mahomes, and Lamar Jackson. This season, through fourteen weeks, Burrow has the most passing yards of the group. Thirty-seven fifty-nine. Mahomes is next, at thirty-four forty-one. Touchdown passes? Burrow thirty. Purdy twenty-nine. Mahomes twenty-four. Allen twenty. Now career passer rating, all-time, minimum fifteen hundred attempts. Purdy is first. Jackson, second. Burrow is third, at one oh two point four. Ahead of Mahomes, and ahead of Allen. But here's the gap. Since twenty twenty, Josh Allen has played a hundred thirteen games. Mahomes, a hundred eight. Burrow, ninety. Lamar Jackson, also ninety. So the arm is elite. The missing games are the gap. So. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy? The case against is real. Twenty-two games missed. Three seasons derailed. And three straight years with no playoffs. But look at what he does when he plays. An NFL passing title, and he's leading the league again. Two Comeback Player awards. A Super Bowl trip in his second year. Our verdict. When he's on the field, he's as good as anyone: number one in yards and touchdowns, third all-time in passer rating. But the best quarterback in football has to be on the field in January. Right now, he's the best when healthy. One healthy playoff run changes that. So you tell us. Best quarterback in football, or just the best when he's healthy? Drop best or healthy in the comments. Follow for more.",
+  "post_time": "YT 09:00",
+  "factual": true,
+  "sources": [
+   {
+    "claim": "Born Dec 10, 1996, Ames, Iowa; Joseph Lee Burrow",
+    "url": "https://web.archive.org/web/20261208144557/https://www.pro-football-reference.com/players/B/BurrJo01.htm",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Dad Jimmy + brothers Jamie and Dan played at Nebraska; dad coached Iowa State, Nebraska, NDSU, Ohio (DC 2005-18); Pro Bowls; 2023 wrist; 2024 2nd Comeback POY after Pennington; 2025 toe, 9 games; 525-yd record",
+    "url": "https://www.bengals.com/team/players-roster/joe-burrow/",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Athens HS stats 2012-2014: 47/47/63 TD, 4,445 yds, 2 INT senior, 157 career TD",
+    "url": "https://www.maxpreps.com/oh/the-plains/athens-bulldogs/athletes/joe-burrow/football/stats/?careerid=upsg3s8ro3si2",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Mr. Ohio Football, state runner-up, first-team all-state basketball",
+    "url": "https://www.bengals.com/team/players-roster/joe-burrow/",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Four-star; committed to Ohio State May 27, 2014 the day it offered",
+    "url": "https://woub.org/?p=18402",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Ohio State 2016-17: 39 att, 287 yds, 2 TD; LSU 2018 2,894 yds 16 TD; 2019 60 TD (then FBS record), 5,671 yds, 76.3%",
+    "url": "https://web.archive.org/web/20261125040146/https://www.sports-reference.com/cfb/players/joe-burrow-1.html",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "3rd-and-17, 61-yd TD to Jefferson at Texas, Sept 7 2019, LSU won 45-38",
+    "url": "https://www.espn.com/college-football/playbyplay/_/gameId/401110778",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Heisman margin 1,846, 2,608 pts vs Hurts 762",
+    "url": "https://www.cbssports.com/college-football/news/2019-heisman-trophy-winner-qb-joe-burrow-sets-records-in-capturing-lsus-first-heisman-since-1959",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Heisman speech quote",
+    "url": "https://www.wafb.com/2019/12/17/full-transcript-joe-burrow-heisman-trophy-victory-speeches/",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "2020 draft order: Burrow 1, Young 2, Okudah 3, Tua 5, Herbert 6",
+    "url": "https://web.archive.org/web/20261215215734/https://www.pro-football-reference.com/years/2020/draft.htm",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Season stats 2020-2026, playoffs 5-2, debut 23-yd TD run, SB LVI 75-yd TD to Higgins, 7 sacks",
+    "url": "https://web.archive.org/web/20261208144557/https://www.pro-football-reference.com/players/B/BurrJo01.htm",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Divisional at TEN: 9 sacks tied postseason record, 19-16 on McPherson 52-yd FG",
+    "url": "https://www.ksl.com/article/sports/nfl/mcpherson-fg-as-time-expires-lifts-bengals-past-titans-19-16/50333381",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Extension 5 yr $275M highest-paid ever (Sept 7, 2023)",
+    "url": "https://www.cbssports.com/nfl/news/joe-burrow-extension-bengals-make-star-qb-highest-paid-player-in-nfl-history-with-five-year-275m-contract/",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "2025 Bengals 6-11, 3rd straight year no playoffs",
+    "url": "https://www.foxsports.com/articles/nfl/joe-burrows-bengals-miss-playoffs-for-the-3rd-straight-year",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "June 9, 2026 restructure tied to Dexter Lawrence trade",
+    "url": "https://www.bengals.com/news/joe-burrow-contract-restructure-2026",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "2026 through Week 14: 3,759 yds, 30 TD, 7 INT; 9-4; 431 yds from 25,000, 3rd fastest; at CAR Dec 20",
+    "url": "https://www.bengals.com/news/game-preview-2026-week-15-bengals-panthers-what-to-watch-for",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "MVP odds +400, 2nd",
+    "url": "https://www.si.com/betting/nfl-mvp-odds-brock-purdy-widens-lead-over-joe-burrow-jaxon-smith-njigba-rising-after-jahmyr-gibbs-injury-2026",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Ribs, limited Thursday, no designation",
+    "url": "https://www.rotowire.com/football/headlines/joe-burrow-news-cleared-for-week-15-653877",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "2026 thru Wk14 yds/TD for Burrow, Mahomes, Allen, Purdy (Purdy = ESPN season total minus Week 15 game from ESPN game log); games played since 2020",
+    "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3915511/stats",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Career passer rating all-time min 1,500 att: Purdy 107.2, Jackson 102.7, Burrow 102.4 (#3), Mahomes 100.8, Allen 94.0 (thru Wk13)",
+    "url": "http://web.archive.org/web/20261208231043/https://www.pro-football-reference.com/leaders/pass_rating_career.htm",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "2022 Divisional at BUF: Q1 11:40, 2nd & 3 BUF 28, 28-yd TD to Chase; CIN 27-10",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401438007",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "Nov 1 2026 vs TEN: 462 yds, 5 TD passes, 38 comp; OT 7:00 1st & goal TEN 9, 9-yd scramble TD, 43-36",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873031",
+    "checked": "2026-12-19"
+   },
+   {
+    "claim": "~$650,600 raised for Athens County Food Pantry as of Jan 31, 2020",
+    "url": "https://appalachianohio.org/joe-burrow-announces-fund-to-support-hunger-relief-in-southeast-ohio/",
+    "checked": "2026-12-19"
+   }
+  ],
+  "caption": "Is Joe Burrow the best quarterback in football, or just the best when he's healthy? From Ames, Iowa to Athens, Ohio, Ohio State's bench, a 60-TD Heisman season at LSU, the No. 1 pick, a Super Bowl trip in year 2, and 22 games missed to injury (our count). Our verdict is at the end. Best or healthy? Tell us in the comments.",
+  "hashtags": [
+   "#JoeBurrow",
+   "#Bengals",
+   "#NFL",
+   "#football",
+   "#Benchwarmer"
+  ],
+  "chapters": [
+   "BORN",
+   "HIGH SCHOOL",
+   "OHIO STATE",
+   "LSU",
+   "DRAFT",
+   "THE RUN (2021)",
+   "PAID (2022\u201323)",
+   "THE PEAK (2024\u201325)",
+   "RIGHT NOW (2026)",
+   "THE VERDICT"
+  ],
+  "scenes": [
+   {
+    "t": "line 0",
+    "vo": "Seventy-five yards in a Super Bowl. Burrow lets it fly. Tee Higgins runs under it. Touchdown. But by our count, he has missed twenty-two games. So which Joe Burrow is real?",
+    "visual": "play, stamp, stamp",
+    "on_screen": " | 22 GAMES MISSED \u00b7 OUR COUNT | WHICH ONE IS REAL?"
+   },
+   {
+    "t": "line 1",
+    "vo": "Joe Burrow leads the NFL in passing yards and touchdowns this season. He's second in the MVP odds.",
+    "visual": "stats, count",
+    "on_screen": "2026 \u00b7 THROUGH WEEK 14 | MVP ODDS \u00b7 DEC 14, 2026"
+   },
+   {
+    "t": "line 2",
+    "vo": "Here is that count. Six games in twenty twenty. Seven in twenty twenty-three. Nine in twenty twenty-five. Three of his first six seasons, derailed.",
+    "visual": "count, stamp",
+    "on_screen": "GAMES MISSED TO INJURY \u00b7 OUR COUNT | 3 OF HIS FIRST 6 SEASONS DERAILED"
+   },
+   {
+    "t": "line 3",
+    "vo": "So here's the question. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy? Stay to the end for our answer.",
+    "visual": "question, vs, stamp",
+    "on_screen": "BEST QB IN FOOTBALL? |  | ANSWER AT THE END"
+   },
+   {
+    "t": "line 4",
+    "vo": "This is Joe Burrow. From birth to the NFL.",
+    "visual": "title",
+    "on_screen": ""
+   },
+   {
+    "t": "line 5",
+    "vo": "Chapter one. Joseph Lee Burrow was born on December tenth, nineteen ninety-six, in Ames, Iowa.",
+    "visual": "chapter, map",
+    "on_screen": " | "
+   },
+   {
+    "t": "line 6",
+    "vo": "Football was the family business. His dad, Jimmy, and both of his older brothers, Jamie and Dan, played at Nebraska.",
+    "visual": "headline",
+    "on_screen": "FAMILY BUSINESS"
+   },
+   {
+    "t": "line 7",
+    "vo": "And his dad became a coach, at Iowa State, Nebraska, North Dakota State, and Ohio University.",
+    "visual": "ranks",
+    "on_screen": "JIMMY BURROW \u00b7 COACHING STOPS"
+   },
+   {
+    "t": "line 8",
+    "vo": "In two thousand five, Ohio made him its defensive coordinator. So the family landed in Athens, Ohio. That's where Joe grew up.",
+    "visual": "map, stamp",
+    "on_screen": " | HOME"
+   },
+   {
+    "t": "line 9",
+    "vo": "Chapter two. Athens High School, in The Plains, Ohio. And he started fast. As a sophomore he threw forty-seven touchdown passes.",
+    "visual": "chapter, count",
+    "on_screen": " | SOPHOMORE \u00b7 ATHENS HS \u00b7 2012"
+   },
+   {
+    "t": "line 10",
+    "vo": "As a junior, forty-seven again. Then his senior year got silly. Four thousand four hundred forty-five yards. Sixty-three touchdown passes. Two interceptions.",
+    "visual": "bars, stats",
+    "on_screen": "ATHENS HS \u00b7 TD PASSES BY SEASON | SENIOR YEAR \u00b7 2014"
+   },
+   {
+    "t": "line 11",
+    "vo": "Three seasons. A hundred fifty-seven touchdown passes. He was named Mister Ohio Football, and he took Athens to the state title game.",
+    "visual": "bars, headline",
+    "on_screen": "ATHENS HS \u00b7 TD PASSES BY SEASON | 2014"
+   },
+   {
+    "t": "line 12",
+    "vo": "He could hoop, too. First-team all-state in basketball as a senior.",
+    "visual": "headline",
+    "on_screen": "ATHENS HS \u00b7 BASKETBALL"
+   },
+   {
+    "t": "line 13",
+    "vo": "Recruiters had him as a four-star. On May twenty-seventh, twenty fourteen, Ohio State offered. He committed the same day.",
+    "visual": "stars, map",
+    "on_screen": " | "
+   },
+   {
+    "t": "line 14",
+    "vo": "The hometown kid was going to the Buckeyes. And that's where it almost ended.",
+    "visual": "headline",
+    "on_screen": "MAY 27, 2014"
+   },
+   {
+    "t": "line 15",
+    "vo": "Chapter three. Ohio State. He redshirted his first year. Then he waited. In two seasons as a backup, he threw thirty-nine passes.",
+    "visual": "chapter, stats",
+    "on_screen": " | OHIO STATE \u00b7 2016\u20132017"
+   },
+   {
+    "t": "line 16",
+    "vo": "In the spring of twenty eighteen, he lost the starting job to Dwayne Haskins.",
+    "visual": "depth",
+    "on_screen": "OHIO STATE QBs \u00b7 2018"
+   },
+   {
+    "t": "line 17",
+    "vo": "So he finished his degree in three years and transferred to LSU, a team he'd never played for, in a conference he'd never seen.",
+    "visual": "headline, map",
+    "on_screen": "MAY 2018 | "
+   },
+   {
+    "t": "line 18",
+    "vo": "Chapter four. Baton Rouge. His first year was solid, not special. Twenty-eight ninety-four yards, sixteen touchdowns, a ten and three season and a Fiesta Bowl win.",
+    "visual": "chapter, stats, stamp",
+    "on_screen": " | LSU \u00b7 2018 | FIESTA BOWL WIN"
+   },
+   {
+    "t": "line 19",
+    "vo": "Then came twenty nineteen. Week two, at Texas. Third and seventeen, two minutes, twenty-seven seconds left, LSU up six.",
+    "visual": "score",
+    "on_screen": "SEPT 7, 2019 \u00b7 AUSTIN \u00b7 4TH QTR"
+   },
+   {
+    "t": "line 20",
+    "vo": "Burrow steps up and finds Justin Jefferson. Sixty-one yards. Touchdown. LSU wins forty-five to thirty-eight.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 21",
+    "vo": "That season, he threw sixty touchdown passes, an FBS record at the time. Five thousand six hundred seventy-one yards, an SEC record. He completed seventy-six percent.",
+    "visual": "stats",
+    "on_screen": "LSU \u00b7 2019"
+   },
+   {
+    "t": "line 22",
+    "vo": "LSU went fifteen and oh and won the national title, beating Clemson forty-two to twenty-five.",
+    "visual": "score",
+    "on_screen": "CFP NATIONAL CHAMPIONSHIP \u00b7 JAN 13, 2020"
+   },
+   {
+    "t": "line 23",
+    "vo": "And he won the Heisman by eighteen hundred forty-six points, the biggest margin ever.",
+    "visual": "bars",
+    "on_screen": "2019 HEISMAN VOTING \u00b7 POINTS"
+   },
+   {
+    "t": "line 24",
+    "vo": "Then, in his speech, he talked about home.",
+    "visual": "headline",
+    "on_screen": "DEC 14, 2019"
+   },
+   {
+    "t": "line 25",
+    "vo": "I'm up here for all those kids in Athens and Athens County that go home to not a lot of food on the table, hungry after school.",
+    "visual": "quote",
+    "on_screen": "\u201cI'm up here for all those kids in Athens and Athens County that go home to not a lot of food on the table, hungry after school.\u201d"
+   },
+   {
+    "t": "line 26",
+    "vo": "People listened. By the end of January, about six hundred fifty thousand dollars had poured into the Athens County Food Pantry.",
+    "visual": "count",
+    "on_screen": "AFTER THE SPEECH \u00b7 BY JAN 31, 2020"
+   },
+   {
+    "t": "line 27",
+    "vo": "Two years earlier, he was a backup at Ohio State. Now there was only one question left. Where would he go first?",
+    "visual": "vs, stamp",
+    "on_screen": " | PICK 1?"
+   },
+   {
+    "t": "line 28",
+    "vo": "Chapter five. The twenty twenty NFL draft. With the first pick, the Cincinnati Bengals took Joe Burrow.",
+    "visual": "chapter, draft",
+    "on_screen": " | "
+   },
+   {
+    "t": "line 29",
+    "vo": "After him went Chase Young and Jeff Okudah. Then, at five and six, two more quarterbacks: Tua Tagovailoa and Justin Herbert.",
+    "visual": "draft",
+    "on_screen": ""
+   },
+   {
+    "t": "line 30",
+    "vo": "And he moved about three hours from where he grew up.",
+    "visual": "map",
+    "on_screen": ""
+   },
+   {
+    "t": "line 31",
+    "vo": "His debut, against the Chargers. He ran one in himself from twenty-three yards out. The Bengals still lost by three.",
+    "visual": "play, score",
+    "on_screen": " | SEPT 13, 2020 \u00b7 NFL DEBUT"
+   },
+   {
+    "t": "line 32",
+    "vo": "Ten games in, he had thirteen touchdown passes. Then, at Washington, on November twenty-second, his left knee gave out.",
+    "visual": "stats, injury",
+    "on_screen": "2020 \u00b7 FIRST 10 GAMES | TORN ACL + MCL"
+   },
+   {
+    "t": "line 33",
+    "vo": "Torn A C L. Torn M C L. Season over. And people started asking if he'd ever be the same.",
+    "visual": "count, stamp",
+    "on_screen": "GAMES MISSED \u00b7 2020 | THE SAME?"
+   },
+   {
+    "t": "line 34",
+    "vo": "Chapter six. Twenty twenty-one. Less than ten months after surgery, he led the NFL in completion percentage. Seventy point four.",
+    "visual": "chapter, count",
+    "on_screen": " | 2021 \u00b7 COMPLETION %"
+   },
+   {
+    "t": "line 35",
+    "vo": "Against Baltimore, he threw for five hundred twenty-five yards. Still the Bengals' single-game record.",
+    "visual": "count",
+    "on_screen": "DEC 26, 2021 \u00b7 VS BALTIMORE"
+   },
+   {
+    "t": "line 36",
+    "vo": "He finished with forty-six eleven yards and thirty-four touchdowns, and won Comeback Player of the Year.",
+    "visual": "stats, stamp",
+    "on_screen": "2021 SEASON | COMEBACK PLAYER OF THE YEAR"
+   },
+   {
+    "t": "line 37",
+    "vo": "In the playoffs, Tennessee sacked him nine times. Tied for the most ever in a playoff game. Tie game, twenty seconds left.",
+    "visual": "count, score",
+    "on_screen": "DIVISIONAL ROUND \u00b7 AT TENNESSEE | JAN 22, 2022 \u00b7 NASHVILLE"
+   },
+   {
+    "t": "line 38",
+    "vo": "Burrow fires deep right to Ja'Marr Chase. Nineteen yards. Then Evan McPherson kicks it through from fifty-two. And Cincinnati wins.",
+    "visual": "play, score",
+    "on_screen": " | DIVISIONAL ROUND \u00b7 FINAL"
+   },
+   {
+    "t": "line 39",
+    "vo": "In the AFC title game at Kansas City, they were down twenty-one to three. They won in overtime, twenty-seven to twenty-four.",
+    "visual": "score, score",
+    "on_screen": "AFC CHAMPIONSHIP \u00b7 KANSAS CITY | AFC CHAMPIONSHIP \u00b7 FINAL / OT"
+   },
+   {
+    "t": "line 40",
+    "vo": "In his second season, Joe Burrow was in the Super Bowl. And that seventy-five yard touchdown gave Cincinnati the lead.",
+    "visual": "score",
+    "on_screen": "SUPER BOWL LVI \u00b7 3RD QTR"
+   },
+   {
+    "t": "line 41",
+    "vo": "But the Rams sacked him seven times, and won it twenty-three to twenty.",
+    "visual": "count, score",
+    "on_screen": "SUPER BOWL LVI | SUPER BOWL LVI \u00b7 FINAL"
+   },
+   {
+    "t": "line 42",
+    "vo": "So let's check the scoreboard at halftime.",
+    "visual": "question",
+    "on_screen": "HALFTIME"
+   },
+   {
+    "t": "line 43",
+    "vo": "The case for best: a Super Bowl trip in year two, the league's best completion rate, and a franchise-record five hundred twenty-five yard game.",
+    "visual": "vs, stamp",
+    "on_screen": " | 525 YARDS"
+   },
+   {
+    "t": "line 44",
+    "vo": "The case for just healthy: his rookie season ended on the turf at Washington. And the next injury was coming.",
+    "visual": "vs, stamp",
+    "on_screen": " | MORE TO COME"
+   },
+   {
+    "t": "line 45",
+    "vo": "Chapter seven. Twenty twenty-two. Twelve and four. Thirty-five touchdowns. His first Pro Bowl, and fourth in the MVP vote.",
+    "visual": "chapter, stats, stamp",
+    "on_screen": " | 2022 SEASON | PRO BOWL"
+   },
+   {
+    "t": "line 46",
+    "vo": "In the playoffs, they beat Baltimore twenty-four to seventeen. Then at Buffalo, on the opening drive, Burrow found Ja'Marr Chase for a twenty-eight yard touchdown. Cincinnati won, twenty-seven to ten.",
+    "visual": "score, play, score",
+    "on_screen": "2022 PLAYOFFS \u00b7 WILD CARD |  | 2022 PLAYOFFS \u00b7 DIVISIONAL"
+   },
+   {
+    "t": "line 47",
+    "vo": "Back to the AFC title game. Back at Kansas City. This time they lost by three.",
+    "visual": "score",
+    "on_screen": "AFC CHAMPIONSHIP \u00b7 JAN 29, 2023"
+   },
+   {
+    "t": "line 48",
+    "vo": "That September, the Bengals paid him. Five years. Two hundred seventy-five million dollars. At the time, the highest-paid player in NFL history.",
+    "visual": "count",
+    "on_screen": "SEPT 7, 2023 \u00b7 5-YEAR EXTENSION"
+   },
+   {
+    "t": "line 49",
+    "vo": "Ten weeks later, on a Thursday night at Baltimore, he hurt his right wrist. His throwing wrist. Season over, again.",
+    "visual": "injury, stamp",
+    "on_screen": "RIGHT WRIST | SEASON OVER. AGAIN."
+   },
+   {
+    "t": "line 50",
+    "vo": "Chapter eight. Twenty twenty-four. Healthy all seventeen games. He led the NFL in passing yards and touchdowns. Forty-nine eighteen yards. Forty-three touchdowns.",
+    "visual": "chapter, stats",
+    "on_screen": " | 2024 \u00b7 NFL LEADER"
+   },
+   {
+    "t": "line 51",
+    "vo": "He won Comeback Player of the Year again. Only Chad Pennington had ever won it twice.",
+    "visual": "bars",
+    "on_screen": "COMEBACK PLAYER OF THE YEAR \u00b7 2 WINS"
+   },
+   {
+    "t": "line 52",
+    "vo": "But the Bengals went nine and eight, and missed the playoffs.",
+    "visual": "score",
+    "on_screen": "2024 \u00b7 BENGALS"
+   },
+   {
+    "t": "line 53",
+    "vo": "Then, twenty twenty-five. Week two, against Jacksonville, a toe injury. He missed nine games.",
+    "visual": "injury",
+    "on_screen": "TOE"
+   },
+   {
+    "t": "line 54",
+    "vo": "Without him, Cincinnati went one and eight. They finished six and eleven. Three straight years with no playoffs.",
+    "visual": "score, stamp",
+    "on_screen": "2025 \u00b7 BENGALS WITHOUT BURROW | 3 STRAIGHT: NO PLAYOFFS"
+   },
+   {
+    "t": "line 55",
+    "vo": "Chapter nine. Right now. Through fourteen weeks, Burrow leads the NFL again. Thirty-seven fifty-nine yards. Thirty touchdowns. Seven interceptions.",
+    "visual": "chapter, stats",
+    "on_screen": " | 2026 \u00b7 THROUGH WEEK 14"
+   },
+   {
+    "t": "line 56",
+    "vo": "In June, after Cincinnati traded for defensive tackle Dexter Lawrence, Burrow restructured his contract to free up cap room.",
+    "visual": "headline",
+    "on_screen": "JUNE 2026"
+   },
+   {
+    "t": "line 57",
+    "vo": "November first, against Tennessee. Four hundred sixty-two yards, five touchdown passes. Then in overtime, tied at thirty-six, he scrambled nine yards for the go-ahead touchdown. Bengals win, forty-three to thirty-six.",
+    "visual": "stats, play, score",
+    "on_screen": "NOV 1, 2026 \u00b7 VS TENNESSEE |  | NOV 1, 2026 \u00b7 OVERTIME"
+   },
+   {
+    "t": "line 58",
+    "vo": "The Bengals are nine and four, first in the AFC North. And he's four hundred thirty-one yards from twenty-five thousand for his career. That would make him the third-fastest quarterback to get there.",
+    "visual": "score, bars",
+    "on_screen": "2026 \u00b7 AFC NORTH | CAREER PASS YDS \u00b7 THROUGH WEEK 14"
+   },
+   {
+    "t": "line 59",
+    "vo": "This week his ribs had him limited in practice, but he has no injury designation. Sunday, they play at Carolina.",
+    "visual": "map",
+    "on_screen": ""
+   },
+   {
+    "t": "line 60",
+    "vo": "Chapter ten. Versus the best. Let's put him next to the other top quarterbacks of his era: Brock Purdy, Josh Allen, Patrick Mahomes, and Lamar Jackson.",
+    "visual": "chapter, ranks",
+    "on_screen": " | THE COMPARISON"
+   },
+   {
+    "t": "line 61",
+    "vo": "This season, through fourteen weeks, Burrow has the most passing yards of the group. Thirty-seven fifty-nine. Mahomes is next, at thirty-four forty-one.",
+    "visual": "bars",
+    "on_screen": "2026 PASS YDS \u00b7 THROUGH WEEK 14"
+   },
+   {
+    "t": "line 62",
+    "vo": "Touchdown passes? Burrow thirty. Purdy twenty-nine. Mahomes twenty-four. Allen twenty.",
+    "visual": "bars",
+    "on_screen": "2026 TD PASSES \u00b7 THROUGH WEEK 14"
+   },
+   {
+    "t": "line 63",
+    "vo": "Now career passer rating, all-time, minimum fifteen hundred attempts. Purdy is first. Jackson, second. Burrow is third, at one oh two point four. Ahead of Mahomes, and ahead of Allen.",
+    "visual": "bars",
+    "on_screen": "CAREER PASSER RATING \u00b7 ALL-TIME \u00b7 MIN. 1,500 ATT"
+   },
+   {
+    "t": "line 64",
+    "vo": "But here's the gap. Since twenty twenty, Josh Allen has played a hundred thirteen games. Mahomes, a hundred eight. Burrow, ninety. Lamar Jackson, also ninety.",
+    "visual": "bars",
+    "on_screen": "GAMES PLAYED \u00b7 2020 TO NOW"
+   },
+   {
+    "t": "line 65",
+    "vo": "So the arm is elite. The missing games are the gap.",
+    "visual": "vs, stamp",
+    "on_screen": " | THE GAP"
+   },
+   {
+    "t": "line 66",
+    "vo": "So. Is Joe Burrow the best quarterback in football? Or just the best when he's healthy?",
+    "visual": "question",
+    "on_screen": "BEST, OR JUST HEALTHY?"
+   },
+   {
+    "t": "line 67",
+    "vo": "The case against is real. Twenty-two games missed. Three seasons derailed. And three straight years with no playoffs.",
+    "visual": "vs, stamp",
+    "on_screen": " | 22 MISSED"
+   },
+   {
+    "t": "line 68",
+    "vo": "But look at what he does when he plays. An NFL passing title, and he's leading the league again. Two Comeback Player awards. A Super Bowl trip in his second year.",
+    "visual": "vs",
+    "on_screen": ""
+   },
+   {
+    "t": "line 69",
+    "vo": "Our verdict. When he's on the field, he's as good as anyone: number one in yards and touchdowns, third all-time in passer rating. But the best quarterback in football has to be on the field in January. Right now, he's the best when healthy. One healthy playoff run changes that.",
+    "visual": "vs, stamp",
+    "on_screen": " | OUR VERDICT: BEST WHEN HEALTHY"
+   },
+   {
+    "t": "line 70",
+    "vo": "So you tell us. Best quarterback in football, or just the best when he's healthy? Drop best or healthy in the comments.",
+    "visual": "debate, stamp",
+    "on_screen": " | COMMENT: BEST OR HEALTHY"
+   },
+   {
+    "t": "line 71",
+    "vo": "Follow for more.",
+    "visual": "end",
+    "on_screen": ""
+   }
+  ],
+  "description": "Is Joe Burrow the best quarterback in football, or just the best when he's healthy? Through Week 14 of 2026 he leads the NFL in passing yards and touchdowns. By our count, he has also missed 22 games to injury.\n\nFrom Ames, Iowa to Athens, Ohio, Ohio State's bench, a 60-TD Heisman season at LSU, the No. 1 pick, a Super Bowl trip in year 2, and how he stacks up against Purdy, Allen, Mahomes and Jackson. Our verdict is at the end. Best or healthy? Tell us in the comments.\n\n0:00 Cold open: Super Bowl LVI, 75 yards\n0:39 Born in Ames, Iowa\n1:09 High school: 157 TD passes\n1:53 Ohio State: the backup\n2:15 LSU: 60 TDs and the Heisman\n3:34 No. 1 pick and the first injury\n4:17 2021: the Super Bowl run\n5:15 Halftime scoreboard\n5:34 2022\u201323: paid, then hurt again\n6:19 2024\u201325: the peak and the toe\n6:54 2026: right now\n7:46 Vs the best QBs\n8:41 Our verdict\n\nSources: Pro-Football-Reference, ESPN, Bengals.com, Sports-Reference, MaxPreps, CBS Sports, AP, Foundation for Appalachian Ohio, Sports Illustrated. Stats through Week 14 of 2026 unless noted (career passer rating: Pro-Football-Reference through Week 13). \"22 games missed\" is our count (2020: 6, 2023: 7, 2025: 9).\nAll graphics and play diagrams are our own drawings: no NFL footage, logos or player photos. Narration is AI-voiced.\n\nFollow Benchwarmer for more: every level, every angle, all football.\n\n#JoeBurrow #Bengals #NFL #football #Benchwarmer"
+ }
+}
