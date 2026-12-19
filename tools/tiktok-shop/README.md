@@ -19,6 +19,8 @@ TikTok day (America/Denver): 12:00 AM Short, 6:00 AM Short, **12:00 PM shop vide
 8. Never buy anything (Flow credits or upgrades included), request samples, message sellers, or delete a published post.
 9. Any NEW terms, rights or permission dialog (Google or TikTok): don't accept it. Stop and tell Kai what it says. (Kai accepted Flow's privacy notice and its image-rights notice for the battery photo on Dec 17, 2026.)
 10. **Real motion, every video** (Kai, Dec 18, 2026: "Resume and make sure the video has enough real motion"; TikTok flagged "Still Frame Content" on Dec 15, -4 points). Something in the scene must really move from the first second to the last: the gloved hand and product, plus snow, dust, steam or the background. A push-in, pan or shake over a still picture does NOT count, and neither do captions. Each raw clip must pass `flow/motion_check.py` (step 2.5) AND look alive when you watch the frames. A fail is never scheduled: redo it within the 2 rounds, else save it as a draft and tell Kai. Never loop, freeze, slow down or pad a clip to fill time.
+11. **The standard format** (Kai, Dec 18, 2026, after the boots v4 sample: "Using that format, continue with the shop videos like scheduled"). Every shop video: a gloved hand carries the real product and never stops moving; 3 captions (problem hook, listing facts, "Under $X / Tap the link below"); a moving close-up of the part the caption names from 2.4 to 4.8 s; cuts on the beat; original music from `flow/music.py` plus the clip's job-site sound. `finish.py` builds it from the plan. Rule 7 still applies: new scene, motion, hook, wording and music seed every time.
+12. **No voice on shop videos**, AI or recorded. News reports say TikTok Shop's May 2026 rules ban AI voices and prerecorded narration in shoppable videos, not only LIVEs (TikTok's own page not checked). Never add Edward here, and never post the boots "VOICE PREVIEW" file.
 
 ## 1. Pick two products
 - In Kai's Chrome, TikTok Studio → upload page → Add link → Products shows his showcase (name, ID, price, stock). It needs an uploaded video first: use a 5-second blank clip, pick nothing, then Discard it.
@@ -43,19 +45,19 @@ Free credits: 50 a day, no rollover. Stills are free (about 20 a day). An 8 s 72
    **Background:** keep it plain and open. A truck behind the product slowly growing out from behind it looked like AI. One unbroken framing also scored low: cut to a closer crop of the part the caption names (the toe while it says "steel toe"), then back.
 
 ## 3. Finish
-`python3 tools/tiktok-shop/flow/finish.py clip.mp4 out.mp4 plan.json` (see flow/example-plan.json). Three beats: hook (a problem tool people know), one listing fact, "Under $X / Tap the link below". Two short lines each. Output must be under 3.8 MB for the Chrome upload.
+`python3 tools/tiktok-shop/flow/finish.py clip.mp4 out.mp4 plan.json` (copy flow/example-plan.json and keep `"format":"boots"`; needs numpy and scipy). Set three beats of two short lines each: hook (a problem tool people know), listing facts, "Under $X / Tap the link below". Set `closeup` x,y to the centre of the part beat 2 names (0-1 of the frame) and check it is in view, clear of the text, at 2.5, 3.6 and 4.7 s. Use a `seed` not yet in log.json. Output must be under 3.8 MB for the Chrome upload.
 Audrey: one fresh reviewer agent, type short, mode quick, with the listing photo. Fix her top notes once.
 
 ## 4. Schedule in TikTok Studio
 1. tiktok.com/tiktokstudio/upload, file_upload on the hidden input. Confirm the account is hardhat258.
-2. Sounds: add a Commercial Music Library track, low under the job-site sound. Never a trending pop song.
+2. Sounds: the file already has its own original music, so add no TikTok sound on top. If TikTok flags the audio, save the video as a draft and tell Kai.
 3. Caption: hook, what it is, "Under $X. Price may change.", "AI-generated video.", `#ad #commissionearned` and 3 topic hashtags. Never "link in bio".
 4. Add link → Products → the exact product ID → Add. Screenshot the tag.
 5. Show more → AI-generated content ON. Wait for the content check.
 6. Schedule for tomorrow 12:00 PM (A) or 6:00 PM (B), America/Denver, and confirm it shows in Posts. Then close your tabs.
 
 ## 5. Log and report
-Append to log.json "videos": {date it goes live, slot "12PM" or "6PM", product, product_id, price, listing_claims, scene, motion, motion_check (its last line), hook, audrey, check, result}. Commit to main ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
+Append to log.json "videos": {date it goes live, slot "12PM" or "6PM", product, product_id, price, listing_claims, scene, motion, motion_check (its last line), hook, music_seed, audrey, check, result}. Commit to main ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
 Both scheduled: one line, no notification. Anything else: one short message plus a push notification with the product, the reason and the next step.
 
 ## Usage

@@ -1,1 +1,47 @@
-{"beats":[{"until":2.6,"lines":[["M18 tools dying","white"],["before lunch?","gold"]]},{"until":5.2,"lines":[["5.0 Ah battery","gold"],["Fits M18 tools","white"]]},{"lines":[["Under $80","gold"],["Tap the link below","white"]]}]}
+{
+ "format": "boots",
+ "seed": 4,
+ "closeup": {
+  "x": 0.42,
+  "y": 0.59,
+  "zoom": 1.6
+ },
+ "beats": [
+  {
+   "lines": [
+    [
+     "Still fighting",
+     "white"
+    ],
+    [
+     "frozen laces?",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    [
+     "Pull-on steel toe",
+     "gold"
+    ],
+    [
+     "Full grain leather",
+     "white"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    [
+     "Under $75",
+     "gold"
+    ],
+    [
+     "Tap the link below",
+     "white"
+    ]
+   ]
+  }
+ ]
+}

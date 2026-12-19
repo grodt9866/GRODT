@@ -2,7 +2,9 @@
 """Finish a Google Flow clip for TikTok Shop: 1080x1920, captions, #ad + AI badges, clean audio.
 Usage: finish.py clip.mp4 out.mp4 plan.json
 plan.json: {"beats":[{"until":2.6,"lines":[["M18 tools dying","white"],["before lunch?","gold"]]}, ...]}
-The last beat runs to the end. Max 2 lines, about 16 characters each, so nothing covers the product."""
+"format":"boots" (Kai's standard format, Dec 18, 2026) needs also "closeup":{"x":0.42,"y":0.59,"zoom":1.6} and "seed":<new number each video>:
+ trims the slow first half second, cuts to a moving close-up centred on x,y (0-1 of the frame) during beat 2, cuts back for beat 3, original music on the beat.
+ Beats are then always 0-2.4, 2.4-4.8, 4.8-end. The last beat runs to the end. Max 2 lines, about 16 characters each, so nothing covers the product."""
 import json,subprocess,sys,tempfile,os
 from PIL import Image,ImageDraw,ImageFont
 F="/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf"
@@ -22,12 +24,19 @@ def card(path,lines):
         f=font(34,b"SemiBold"); w=d.textlength(t,font=f)
         d.rounded_rectangle((540-w/2-20,yy,540+w/2+20,yy+50),12,fill=(0,0,0,190)); d.text((540,yy+25),t,font=f,fill="white",anchor="mm")
     im.save(path)
-src,out,plan=sys.argv[1:4]; beats=json.load(open(plan))["beats"]; tmp=tempfile.mkdtemp()
+src,out,plan=sys.argv[1:4]; P=json.load(open(plan)); beats=P["beats"]; tmp=tempfile.mkdtemp(); AF="acompressor=threshold=-24dB:ratio=4:attack=2:release=120,loudnorm=I=-18:TP=-2:LRA=9"
+if P.get("format")=="boots":
+    assert len(beats)==3,"this format has exactly 3 beats"
+    beats[0]["until"],beats[1]["until"]=2.4,4.8; c=P["closeup"]; z=c["zoom"]; cut=os.path.join(tmp,"cut.mp4"); wav=os.path.join(tmp,"m.wav"); mix=os.path.join(tmp,"mix.mov")
+    x=min(max(c["x"]-.5/z,0),1-1/z); y=min(max(c["y"]-.5/z,0),1-1/z)
+    subprocess.run(["ffmpeg","-v","error","-y","-ss","0.5","-i",src,"-filter_complex",f"[0:v]scale=1080:1920:flags=lanczos,split[a][b];[b]crop=iw/{z}:ih/{z}:iw*{x}:ih*{y},scale=1080:1920:flags=lanczos,unsharp=5:5:0.6[c];[a][c]overlay=enable='gte(t,2.399)*lt(t,4.799)'[v]","-map","[v]","-map","0:a","-c:v","libx264","-crf","12","-preset","fast","-pix_fmt","yuv420p","-c:a","pcm_s16le","-f","mov",cut],check=True)
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),"music.py"),cut,wav,str(P["seed"])],check=True)
+    subprocess.run(["ffmpeg","-v","error","-y","-i",cut,"-i",wav,"-map","0:v","-map","1:a","-c:v","copy","-c:a","pcm_s16le",mix],check=True); src=mix; AF="loudnorm=I=-15:TP=-2.5:LRA=9"
 cmd=["ffmpeg","-v","error","-y","-i",src]; g="[0:v]scale=1080:1920:flags=lanczos[v0];"; t0=0
 for i,b in enumerate(beats):
     p=os.path.join(tmp,f"{i}.png"); card(p,b["lines"]); cmd+=["-i",p]
     end=999 if i==len(beats)-1 else b["until"]
     g+=f"[v{i}][{i+1}]overlay=enable='gte(t,{t0})*lt(t,{end})'[v{i+1}];"; t0=end
-g+="[0:a]acompressor=threshold=-24dB:ratio=4:attack=2:release=120,loudnorm=I=-18:TP=-2:LRA=9[a]"
+g+=f"[0:a]{AF}[a]"
 cmd+=["-filter_complex",g,"-map",f"[v{len(beats)}]","-map","[a]","-c:v","libx264","-crf","18","-maxrate","3200k","-bufsize","6400k","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-ar","48000","-movflags","+faststart",out]
 subprocess.run(cmd,check=True)
