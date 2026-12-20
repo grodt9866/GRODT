@@ -8,10 +8,7 @@ Kai, Dec 17, 2026, after seeing the M18 battery sample: "That's perfect make two
 
 TikTok day (America/Denver): 12:00 AM Short, **6:00 AM shop video A**, 12:00 PM Short, **6:00 PM shop video B** (Kai, Dec 20, 2026: "Make the shop videos at 6 AM and 6 PM"; until then A was at 12 PM). One run each evening makes BOTH videos for TOMORROW. Do the whole job; don't hand steps back to Kai.
 
-**One-time move (do this first on the next run that reaches Chrome, then delete this paragraph and commit).** 12:00 PM is now a regular Short, so no shop video may stay scheduled there from Dec 21, 2026 on. In TikTok Studio → Posts, check what is really scheduled; log.json may be out of date.
-- Dec 21, 12 PM: if the duplicate pencil video is still scheduled, remove it (that video already posted on Dec 20).
-- Dec 23, 12 PM (SEESE blower): move it to the first free 6:00 AM slot that keeps rule 7's 72 hours from its last post (Dec 24 if the blower posted on Dec 20 at 12 PM). Edit the time; if Studio can't, save it as a draft or re-upload the same file, with the product tag and AI setting checked again.
-- Any other shop video at 12 PM: same treatment. Never delete a published post. Update the log.json dates and slots.
+**One-time check (then delete this paragraph and commit).** 12:00 PM is now a regular Short. The SEESE blower video was already re-uploaded for Dec 24, 6:00 AM on Dec 20 (Studio can't edit a scheduled post; its menu only has Delete). Two old scheduled copies are waiting for Kai's yes before they are deleted: the pencil video at Dec 21, 12 PM (already posted Dec 20) and the blower at Dec 23, 12 PM. If either is still in Posts, don't delete it yourself: send Kai one push notification naming it and asking him to delete it or tell Claude to.
 
 ## Rules that are never bent
 1. **Account safety beats sales.** Before anything, read `department/data/shop-violations.json` in grodt9866/audrey. Any unresolved violation in the last 14 days: make and post nothing, tell Kai once, stop.
