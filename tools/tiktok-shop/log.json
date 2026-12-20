@@ -86,6 +86,144 @@
    "product_id": "1730653110608957837",
    "price": "72.19",
    "result": "posted by Kai at 10:03 PM Denver, Dec 18 (TikTok video 7720876313627593997); counts for the 72-hour same-product rule, so no boots video before 10:03 PM Mon Dec 21"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "12PM",
+   "product": "SEESE Turbo Jet cordless blower",
+   "product_id": "1730265456935932567",
+   "price": "46.99",
+   "listing_claims": [
+    "cordless",
+    "rechargeable"
+   ],
+   "scene": "garage workbench",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Sawdust in every corner?",
+   "music_seed": 12,
+   "audrey": 8.0,
+   "check": "no issues",
+   "result": "scheduled in TikTok Studio, product tagged, AI label on"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "6PM",
+   "product": "Milwaukee 25 ft magnetic tape measure 48-22-1025M",
+   "product_id": "1732934753519833921",
+   "price": "18.73",
+   "listing_claims": [
+    "magnetic hook",
+    "25 ft"
+   ],
+   "scene": "house framing",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Tape keeps slipping off?",
+   "music_seed": 11,
+   "audrey": 8.3,
+   "check": "no issues",
+   "result": "scheduled in TikTok Studio, product tagged, AI label on"
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "12PM",
+   "product": "STAGEEK 3 pack carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98",
+   "listing_claims": [
+    "built-in sharpener",
+    "refills in the set"
+   ],
+   "scene": "stacked boards",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Pencil dull again already?",
+   "music_seed": 13,
+   "audrey": 8.0,
+   "check": "no issues",
+   "result": "scheduled in TikTok Studio, product tagged, AI label on"
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "12PM",
+   "product": "SEESE Turbo Jet cordless blower",
+   "product_id": "1730265456935932567",
+   "price": "46.99",
+   "listing_claims": [
+    "cordless",
+    "rechargeable"
+   ],
+   "scene": "snowy driveway, wet car",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Car still wet after the wash?",
+   "music_seed": 18,
+   "audrey": 8.1,
+   "check": "no issues",
+   "result": "scheduled in TikTok Studio, product tagged, AI label on"
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "6PM",
+   "product": "Milwaukee 25 ft magnetic tape measure 48-22-1025M",
+   "product_id": "1732934753519833921",
+   "price": "18.73",
+   "listing_claims": [
+    "magnetic",
+    "25 ft"
+   ],
+   "scene": "snowy deck frame",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Need a third hand?",
+   "music_seed": 19,
+   "audrey": 8.3,
+   "check": "no issues",
+   "result": "scheduled in TikTok Studio, product tagged, AI label on"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "none",
+   "product": "SEESE magnetic screw/bit ring",
+   "product_id": "1731614349572673866",
+   "price": "15.99",
+   "listing_claims": [
+    "magnetic",
+    "fits 1/4 in hex"
+   ],
+   "scene": "workbench, black glove",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Screws keep dropping off?",
+   "music_seed": 17,
+   "audrey": 7.5,
+   "check": "NOT DONE",
+   "result": "NOT POSTED (Audrey 7.5). Redo with the ring on a hex bit holding a screw, lighter glove"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "none",
+   "product": "FUERI tool belt",
+   "product_id": "1730719777077826238",
+   "price": "113.32",
+   "listing_claims": [],
+   "scene": "not posted",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "",
+   "music_seed": 14,
+   "audrey": 5.8,
+   "check": "NOT DONE",
+   "result": "NOT POSTED (product did not match the listing)"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "none",
+   "product": "Magnetic bit holders",
+   "product_id": "1729567314119004991",
+   "price": "12.58",
+   "listing_claims": [],
+   "scene": "not posted",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "",
+   "music_seed": 15,
+   "audrey": 6.8,
+   "check": "NOT DONE",
+   "result": "NOT POSTED (product did not match the listing)"
   }
  ],
  "sellers": {
@@ -98,8 +236,44 @@
   "1730653110608957837": {
    "product": "NORTIV 8 steel toe pull-on boots",
    "price": "72.19",
-   "seller_check": "NOT DONE",
-   "note": "check seller, reviews and AI-content rules before posting"
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.7 stars, 1.2K reviews; page price $129.99, showcase $72.19. AI garbles the heel stamp: keep the heel out of view"
+  },
+  "1730265456935932567": {
+   "product": "SEESE Turbo Jet cordless blower",
+   "price": "46.99",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: SEESE OS, brand authorized, 4.4 stars, 41.1K reviews, 481.4K sold; page price $59.88, showcase $46.99, so say Under $60"
+  },
+  "1732934753519833921": {
+   "product": "Milwaukee 25 ft magnetic tape measure 48-22-1025M",
+   "price": "18.73",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: NORTHWEST TOOLS, shop 4.6, only 4 sold, believable price (list $24.97). Stock was 14: check stock before using again"
+  },
+  "1732163448077717706": {
+   "product": "STAGEEK 3 pack carpenter pencils with sharpener",
+   "price": "13.98",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.6 stars, 326 reviews, 3.1K sold, shop 4.7"
+  },
+  "1731614349572673866": {
+   "product": "SEESE magnetic screw/bit ring",
+   "price": "15.99",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: official SEESE Store, 4.2 stars, 18.7K reviews, 252.3K sold; $7.99 shipping extra"
+  },
+  "1730719777077826238": {
+   "product": "FUERI tool belt",
+   "price": "113.32",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.8 stars, 119 reviews; page price $169.99, showcase $113.32"
+  },
+  "1729567314119004991": {
+   "product": "Magnetic bit holders",
+   "price": "12.58",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.6 stars, 153 reviews, 1.9K sold; page price $24.00, showcase $12.58"
   }
  }
 }
