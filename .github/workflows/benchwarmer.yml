@@ -179,7 +179,8 @@ jobs:
         if: steps.pick.outputs.go == 'true'
         env:
           BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
-          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          # Benchwarmer's own Windsor account (Kai, Dec 20, 2026) so it no longer shares Hard Hat's one YouTube upload a day; falls back to the shared key until BW_WINDSOR_API_KEY is added
+          WINDSOR_API_KEY: ${{ secrets.BW_WINDSOR_API_KEY || secrets.WINDSOR_API_KEY }}
           SPEKO_API_KEY: ${{ secrets.SPEKO_API_KEY }}
         run: |
           umask 077
