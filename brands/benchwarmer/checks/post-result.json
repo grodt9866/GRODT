@@ -1,65 +1,55 @@
 {
- "id": "BW-2026-12-13-carousel-pm",
- "started": "2026-12-13T23:56:19.684Z",
+ "id": "BW-2026-12-17-noon",
+ "started": "2026-12-20T19:35:06.386Z",
  "assets": [
   {
-   "id": "6b1f30a327e599f27e6845b4",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a4ee74fb26b3c2380d",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a5936793d3fd2a9be3",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a5485fe0072f211beb",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a6199b1d116ca24995",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a7485fe0072f211bec",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a78181bcd746190267",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a875ca88f1d01cef85",
-   "status": "ready"
-  },
-  {
-   "id": "6b1f30a927e599f27e6845b6",
+   "id": "6b282dea7d05501a253ca5e0",
    "status": "ready"
   }
  ],
  "posts": [
   {
-   "channelId": "6b1ecfb7ce80d47a499f5c65",
+   "channelId": "6b1ecfddce80d47a499f6484",
    "ok": true,
-   "id": "6b1f30aa409ff957989e0b76",
+   "id": "6b282ded544619e1603268f7",
    "status": "scheduled",
    "mode": "customScheduled",
-   "dueAt": "2026-12-13T18:00:00-07:00"
+   "dueAt": "2026-12-22T01:45:00.000Z"
   }
  ],
  "asset_status": [
-  "ready",
-  "ready",
-  "ready",
-  "ready",
-  "ready",
-  "ready",
-  "ready",
-  "ready",
   "ready"
  ],
+ "youtube_queue": [
+  {
+   "id": "6b281df4544619e1602b9147",
+   "status": "error",
+   "via": "buffer",
+   "at": "2026-12-20T19:00:00.000Z",
+   "text": "The Bears traded DJ Moore for a 2nd-round pick in "
+  },
+  {
+   "id": "6b26c115cdca2b4c2a2a1212",
+   "status": "sent",
+   "via": "buffer",
+   "at": "2026-12-20T01:10:08.318Z",
+   "text": "Does it count if JSN needs game 17 to pass Megatro"
+  },
+  {
+   "id": "6b26aa83a5b7f44bf4d0d45c",
+   "status": "sent",
+   "via": "network",
+   "at": "2026-12-19T16:00:20.000Z",
+   "text": "Is Joe Burrow the best quarterback in football, or"
+  },
+  {
+   "id": "6b25bb0fdf824b962d16042a",
+   "status": "error",
+   "via": "buffer",
+   "at": "2026-12-19T01:00:00.000Z",
+   "text": "Davis or Burden: whose catch was crazier? Comment "
+  }
+ ],
  "ok": true,
- "finished": "2026-12-13T23:56:26.388Z"
+ "finished": "2026-12-20T19:35:09.697Z"
 }
