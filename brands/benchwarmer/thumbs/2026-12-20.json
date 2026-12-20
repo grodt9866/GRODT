@@ -1,1 +1,10 @@
-{"title": "1,964 Yards, 9 Seasons: Calvin Johnson, Greatest WR Ever?", "status": "pending", "post": "BW-2026-12-20-long", "goes_live": null, "youtube_id": null, "version": "v6", "note": "Not uploaded yet: Windsor daily YouTube upload limit was already used on Dec 20. Video: https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-20-long/v6.mp4 ; thumb: .../BW-2026-12-20-long/thumb.jpg"}
+{
+ "title": "1,964 Yards, 9 Seasons: Calvin Johnson, Greatest WR Ever?",
+ "status": "pending",
+ "post": "BW-2026-12-20-long",
+ "goes_live": "2026-12-20T15:05:00-07:00",
+ "youtube_id": "wn69f5DPyFA",
+ "version": "v6",
+ "note": "Uploaded public through Benchwarmer's own Windsor account (Kai, Dec 20). Windsor's API refused the custom thumbnail; set it in YouTube Studio.",
+ "video_id": "wn69f5DPyFA"
+}
