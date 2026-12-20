@@ -200,6 +200,10 @@ jobs:
         env: {RAWKEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
         run: |
           # Dec 20, 2026: use the API key only if it is one clean key; otherwise fall back to Kai's plan so jobs never break.
+          # Kai, Dec 20, 2026: "use my 500 claude limit" -> run on his Claude plan, not the API key (console has no credit).
+          # To switch back to the API key later, set USE_API_KEY=yes here.
+          USE_API_KEY=no
+          [ "$USE_API_KEY" = yes ] || RAWKEY=""
           K=$(printf '%s' "$RAWKEY" | tr -d '[:space:]')
           if printf '%s' "$K" | grep -Eq '^sk-ant-[A-Za-z0-9_-]{60,200}$'; then
             echo "::add-mask::$K"; echo "CLEAN_API_KEY=$K" >> "$GITHUB_ENV"; echo "Using the API key (off Kai's weekly limit)."
