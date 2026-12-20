@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Lay a narration over a finished shop video (Kai, Dec 20, 2026: "add narration to all the videos").
-Usage: voice.py finished.mp4 voice.wav out.mp4 CUT1 CUT2
+Usage: voice.py finished.mp4 voice.wav out.mp4 CUT1 CUT2 [RAW_CLIP TRACK.mp3 START]
+With RAW_CLIP and TRACK the old music is replaced: the clip's own job-site sound (from 0.5 s, as finish.py cuts it) plus the track from START seconds (a downbeat).
 CUT1, CUT2: seconds in voice.wav, inside the pauses between the hook, the facts and the price line.
 Each part lands on its caption (0, 2.4, 4.8 s), the music drops under the voice, the picture is copied untouched. Stops if a part doesn't fit: shorten the line, never speed it up."""
 import subprocess,sys,wave,tempfile,os,numpy as np
 from scipy.signal import butter,sosfilt
 R=48000; vid,vo,out=sys.argv[1:4]; c1,c2=map(float,sys.argv[4:6])
 def load(p,ch): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",p,"-vn","-ac",str(ch),"-ar",str(R),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(float)
-bed=load(vid,2); v=load(vo,1)[:,0]; v=sosfilt(butter(2,80,"high",fs=R,output="sos"),v); v/=np.abs(v).max()
+bed=load(vid,2)
+if len(sys.argv)>6:
+    raw,trk,at=sys.argv[6],sys.argv[7],float(sys.argv[8]); N=len(bed); i=int(at*R); fit=lambda x:np.pad(x[:N],((0,max(0,N-len(x[:N]))),(0,0))); lv=lambda x:x/(np.sqrt(np.mean(x**2))+1e-9)
+    m=sosfilt(butter(2,90,"high",fs=R,output="sos"),fit(load(trk,2)[i:]),axis=0); k=int(.45*R); m[-k:]*=np.linspace(1,0,k)[:,None]; m[:96]*=np.linspace(0,1,96)[:,None]
+    bed=lv(m)+.42*lv(fit(load(raw,2)[R//2:]))
+v=load(vo,1)[:,0]; v=sosfilt(butter(2,80,"high",fs=R,output="sos"),v); v/=np.abs(v).max()
 def trim(x):
     e=np.where(np.convolve(np.abs(x),np.ones(480)/480,"same")>.008)[0]; x=x[max(e[0]-960,0):e[-1]+2400].copy(); n=480; x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); return x
 p=[trim(v[:int(c1*R)]),trim(v[int(c1*R):int(c2*R)]),trim(v[int(c2*R):])]; L=[len(x)/R for x in p]; D=len(bed)/R
