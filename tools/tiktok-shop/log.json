@@ -124,8 +124,8 @@
    "result": "scheduled in TikTok Studio, product tagged, AI label on"
   },
   {
-   "date": "2026-12-21",
-   "slot": "12PM",
+   "date": "2026-12-20",
+   "slot": "7AM (extra, Kai asked)",
    "product": "STAGEEK 3 pack carpenter pencils with sharpener",
    "product_id": "1732163448077717706",
    "price": "13.98",
@@ -139,7 +139,7 @@
    "music_seed": 13,
    "audrey": 8.0,
    "check": "no issues",
-   "result": "scheduled in TikTok Studio, product tagged, AI label on"
+   "result": "posted Dec 20 about 7:05 AM Denver, under TikTok review at first check; product tagged, AI label on. Counts for the 72-hour rule: no pencil video before Dec 23, 7:05 AM. A duplicate copy was still scheduled for Dec 21 12PM: remove it and make a different video for that slot"
   },
   {
    "date": "2026-12-23",
