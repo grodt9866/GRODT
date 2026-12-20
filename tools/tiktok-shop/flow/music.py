@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original stomp-clap and steel-guitar bed for shop videos (no outside music, no voice). 100 bpm, so cuts at 2.4 and 4.8 s land on the beat.
+"""Original stomp-clap and steel-guitar bed for shop videos (no outside music). 100 bpm, so cuts at 2.4 and 4.8 s land on the beat.
 Usage: music.py clip.mp4 out.wav seed      Mixes the bed over the clip's own job-site sound. A new seed gives a new key, riff and groove."""
 import subprocess,sys,numpy as np
 from scipy.signal import butter,sosfilt
