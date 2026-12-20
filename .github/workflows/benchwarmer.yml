@@ -193,6 +193,18 @@ jobs:
         env: {RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
         run: |
           T=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$T"; echo "BW_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
+      - name: Check the API key
+        env: {RAWKEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+        run: |
+          # Dec 20, 2026: use the API key only if it is one clean key; otherwise fall back to Kai's plan so jobs never break.
+          K=$(printf '%s' "$RAWKEY" | tr -d '[:space:]')
+          if printf '%s' "$K" | grep -Eq '^sk-ant-[A-Za-z0-9_-]{60,200}$'; then
+            echo "::add-mask::$K"; echo "CLEAN_API_KEY=$K" >> "$GITHUB_ENV"; echo "Using the API key (off Kai's weekly limit)."
+          else
+            [ -n "$RAWKEY" ] && echo "::warning::ANTHROPIC_API_KEY is not a single valid key, so this run uses Kai's plan instead."
+            echo "CLEAN_API_KEY=" >> "$GITHUB_ENV"
+          fi
+
       - name: Run Claude
         if: steps.pick.outputs.go == 'true'
         env:
@@ -200,8 +212,8 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           # ANTHROPIC_API_KEY set -> pay-as-you-go API, off Kai's weekly limit. Not set -> his plan token (uses his weekly limit).
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          claude_code_oauth_token: ${{ secrets.ANTHROPIC_API_KEY == '' && env.BW_CLAUDE_TOKEN || '' }}
+          anthropic_api_key: ${{ env.CLEAN_API_KEY }}
+          claude_code_oauth_token: ${{ env.CLEAN_API_KEY == '' && env.BW_CLAUDE_TOKEN || '' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: ${{ steps.pick.outputs.prompt }}
           claude_args: >-
