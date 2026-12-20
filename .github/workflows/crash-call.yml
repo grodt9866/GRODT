@@ -14,7 +14,7 @@ on:
       dry_run: {description: "Check only, place no call", type: boolean, default: true}
 permissions:
   contents: read
-  actions: read
+  actions: write   # restarts a job once when GitHub's own server died
 concurrency:
   group: crash-call-${{ github.run_id }}
 jobs:

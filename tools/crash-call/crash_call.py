@@ -69,9 +69,22 @@ def crash(run):
         else:
             why, kind = "it stopped with an error", "crash"
         brand = WORKFLOWS[wf]
-        return {"id": run["id"], "what": f"{brand} {JOBS.get(name, 'posting')}", "brand": brand, "job": name, "why": why,
+        tries = run.get("run_attempt", 1)
+        return {"id": run["id"] if tries == 1 else run["id"] * 10 + tries, "run": run["id"], "tries": tries, "what": f"{brand} {JOBS.get(name, 'posting')}", "brand": brand, "job": name, "why": why,
                 "kind": kind, "at": (ts(j["completed_at"]) if j.get("completed_at") else ts(run["updated_at"])).astimezone(DEN)}
     return None
+
+
+def restart(c):
+    """A GitHub server that died (not Claude's limit, not an error in the job) gets ONE automatic restart (Kai, Dec 20, 2026: "Fix what did badly")."""
+    if DRY or c["tries"] != 1 or "lost contact" not in c["why"]:
+        return False
+    age = (dt.datetime.now(DEN) - c["at"]).total_seconds()
+    if age > 5400:
+        return False
+    r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{REPO}/actions/runs/{c['run']}/rerun-failed-jobs"], capture_output=True, text=True)
+    print(f"Restart of {c['run']}:", "started" if r.returncode == 0 else r.stderr.strip()[:200])
+    return r.returncode == 0
 
 
 def save(state, msg):
@@ -118,6 +131,8 @@ def main():
         print(f"CRASH {c['id']}: {c['what']}, {c['why']}, {c['at']:%a %I:%M %p}")
     if not found:
         return print("No new crash.")
+    for c in found:
+        c["restarted"] = sys.argv[1] == "run" and restart(c)
     if night and not DRY:
         return print("10 PM to 5 AM: the 5:05 AM sweep will call about it.")
     recent = [c for c in state["calls"] if (now - ts(c["t"])).total_seconds() < 86400]
@@ -131,11 +146,14 @@ def main():
     more = f" and {len(found) - 1} more" if len(found) > 1 else ""
     facts = " ".join(f"The {c['what']} job stopped at {c['at']:%-I:%M %p on %A} because {c['why']}." for c in found)
     facts += " What it was making may not have posted."
+    back = [c["what"] for c in found if c["restarted"]]
+    if back:
+        facts += f" GitHub has already been told to restart the {' and the '.join(back)} job by itself, so it may still go out late."
     if any(c["brand"] == "Hard Hat" and c["job"] in ("long", "short-noon", "short-evening") for c in found):
         facts += " For Hard Hat Shorts and long videos, a Claude backup checks later and remakes the video, unless the usage limit is what stopped it."
-    if any(c["brand"] == "Benchwarmer" for c in found):
+    if any(c["brand"] == "Benchwarmer" and not c["restarted"] for c in found):
         facts += " Benchwarmer has no automatic backup, so nothing will remake its video unless Kai asks."
-    facts += " The one thing Kai should do is open the Claude app and tell Claude to restart it" + (
+    facts += " Kai doesn't need to do anything unless it stops again." if len(back) == len(found) else " The one thing Kai should do is open the Claude app and tell Claude to restart it" + (
         ", once his usage limit has reset." if any(c["kind"] == "limit" for c in found) else ".")
     body = {"to": cfg["to"], "agentId": cfg["agentId"], "systemPrompt": cfg["systemPrompt"] + "\n\nDETAILS FOR THIS CALL (only use these facts): " + facts,
             "firstMessage": f"Hello Kai, it's GRODT, your AI assistant. Sorry to bother you, sir: the {first['what']} job{more} stopped before finishing, because {first['why']}. Have you got a moment?",
