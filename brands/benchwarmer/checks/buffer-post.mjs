@@ -1,5 +1,7 @@
 // Publish one approved Benchwarmer post through Benchwarmer's own Buffer account (BW_BUFFER_API_KEY).
 // Input: brands/benchwarmer/checks/post-request.json
+//   A post may carry "fit":true (YouTube only): it is moved to the earliest time at/after dueAt that keeps every rolling 24 h at 2 posts or fewer
+//   (refused posts count), and is refused if its title is already scheduled or live on the channel.
 //   {"id","media":[{"url","name","type":"video|image","alt"?}], "posts":[{"channelId","dueAt"|null,"text","metadata"}]}
 // Output (stdout JSON): asset ids, each Buffer post id + status, or the error. Never prints the key.
 import { readFileSync } from 'node:fs';
@@ -39,7 +41,20 @@ try {
     if (arr.some(a => a.status === 'failed')) throw new Error('asset upload failed: ' + JSON.stringify(arr).slice(0, 300));
     await sleep(15000);
   }
+  const DAY = 864e5;
+  async function fit(p) {
+    const from = new Date(Date.now() - 2 * DAY).toISOString(), to = new Date(Date.now() + 20 * DAY).toISOString();
+    const raw = await tool('list_posts', { organizationId: ORG, channelIds: [p.channelId], dueAt: { start: from, end: to }, first: 100 });
+    const nodes = (raw.edges || raw.posts?.edges || []).map(e => e.node || e).filter(x => ['sent', 'sending', 'scheduled', 'error'].includes(x.status));
+    out.youtube_queue = nodes.map(x => ({ id: x.id, status: x.status, via: x.via, at: x.sentAt || x.dueAt, text: (x.text || '').slice(0, 50) }));
+    if (!raw.edges && !raw.posts?.edges) throw new Error('could not read the YouTube queue; nothing posted');
+    if (nodes.some(x => x.status !== 'error' && (x.text || '').slice(0, 60) === p.text.slice(0, 60))) throw new Error('already scheduled or live on this channel; not posting twice');
+    const t = nodes.map(x => +new Date(x.sentAt || x.dueAt)), ok = c => { const a = [...t, c].sort((x, y) => x - y); return !a.some((v, i) => a[i + 2] - v < DAY); };
+    const want = +new Date(p.dueAt), c = [want, ...t.map(v => v + DAY + 6e5).filter(v => v > want)].sort((x, y) => x - y).find(ok);
+    return new Date(c).toISOString();
+  }
   for (const p of req.posts) {
+    if (p.fit) p.dueAt = await fit(p);
     const assets = req.media.map((m, i) => m.type === 'image' ? { image: { id: ids[i], metadata: { altText: m.alt || req.id } } } : { video: { id: ids[i] } });
     const due = p.dueAt && new Date(p.dueAt) > new Date(Date.now() + 60000) ? p.dueAt : null;
     const args = { channelId: p.channelId, schedulingType: 'automatic', mode: due ? 'customScheduled' : 'shareNow', text: p.text, assets, metadata: p.metadata };

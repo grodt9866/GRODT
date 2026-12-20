@@ -1,69 +1,25 @@
 {
- "id": "BW-2026-12-13-carousel-pm",
+ "id": "BW-2026-12-17-noon",
  "media": [
   {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide1.jpg",
-   "name": "BW-2026-12-13-carousel-pm-1.jpg",
-   "type": "image",
-   "alt": "Only 6 wide receivers have won the Heisman"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide2.jpg",
-   "name": "BW-2026-12-13-carousel-pm-2.jpg",
-   "type": "image",
-   "alt": "1972 Johnny Rodgers, Nebraska"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide3.jpg",
-   "name": "BW-2026-12-13-carousel-pm-3.jpg",
-   "type": "image",
-   "alt": "1987 Tim Brown, Notre Dame"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide4.jpg",
-   "name": "BW-2026-12-13-carousel-pm-4.jpg",
-   "type": "image",
-   "alt": "1991 Desmond Howard, Michigan"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide5.jpg",
-   "name": "BW-2026-12-13-carousel-pm-5.jpg",
-   "type": "image",
-   "alt": "2020 DeVonta Smith, Alabama"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide6.jpg",
-   "name": "BW-2026-12-13-carousel-pm-6.jpg",
-   "type": "image",
-   "alt": "2024 Travis Hunter, Colorado"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide7.jpg",
-   "name": "BW-2026-12-13-carousel-pm-7.jpg",
-   "type": "image",
-   "alt": "2026 Jeremiah Smith, Ohio State"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide8.jpg",
-   "name": "BW-2026-12-13-carousel-pm-8.jpg",
-   "type": "image",
-   "alt": "Who's the best of the six?"
-  },
-  {
-   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-13-carousel-pm/slide9.jpg",
-   "name": "BW-2026-12-13-carousel-pm-9.jpg",
-   "type": "image",
-   "alt": "Benchwarmer: every level, every angle"
+   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/benchwarmer-media/BW-2026-12-17-noon/v6.mp4",
+   "name": "BW-2026-12-17-noon-v6.mp4",
+   "type": "video"
   }
  ],
  "posts": [
   {
-   "channelId": "6b1ecfb7ce80d47a499f5c65",
-   "dueAt": "2026-12-13T18:00:00-07:00",
-   "text": "Jeremiah Smith just made it six. \ud83c\udfc6 Every wide receiver to win the Heisman, 1972 to 2026. Who's the best of the six? Rank them 1-6 \ud83d\udc47\n\n#football #collegefootball #heisman #benchwarmer #ohiostate",
+   "channelId": "6b1ecfddce80d47a499f6484",
+   "dueAt": "2026-12-21T18:45:00-07:00",
+   "fit": true,
+   "text": "Bo Nix took Stafford's record in 33 seconds: 17 game-winning drives, the most ever in a three-season span (Stafford had 16). Denver had also won 17 straight regular-season one-score games. Clutch or lucky? Comment one word.\n\nAll stats are through the Dec 13, 2026 win over the Jets.\n\nSources: Denver7, TSN, DenverBroncos.com, theScore (ESPN Insights)\n\n#football #nfl #broncos #bonix #nflshorts",
    "metadata": {
-    "tiktok": {
-     "title": "Every WR to win the Heisman",
+    "youtube": {
+     "type": "short",
+     "title": "Bo Nix just broke Matthew Stafford's record. Clutch or lucky? #shorts",
+     "categoryId": "17",
+     "privacy": "public",
+     "madeForKids": false,
      "isAiGenerated": true
     }
    }
