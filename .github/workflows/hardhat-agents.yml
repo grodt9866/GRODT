@@ -1,6 +1,6 @@
 # Hard Hat Facts daily jobs, run headless with Claude Code in GitHub Actions.
 # Why: since June 15, 2026, Claude Code GitHub Actions runs bill to the plan's separate
-# Agent SDK credit, not to Kai's weekly Claude limit (Kai, Dec 10, 2026: "do this to save usage").
+# Kai's weekly Claude limit unless the ANTHROPIC_API_KEY secret is set (checked Dec 20, 2026: Anthropic paused the separate Agent SDK credit) (Kai, Dec 10, 2026: "do this to save usage").
 #
 # SAFE BY DEFAULT
 # - Scheduled runs do nothing until the job's name is in the repo variable HHF_ACTIONS_JOBS
@@ -201,7 +201,9 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}  # TikTok carousels with trending music (tools/zernio-post.mjs)
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.HHF_CLAUDE_TOKEN }}
+          # ANTHROPIC_API_KEY set -> pay-as-you-go API, off Kai's weekly limit. Not set -> his plan token (uses his weekly limit).
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.ANTHROPIC_API_KEY == '' && env.HHF_CLAUDE_TOKEN || '' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: ${{ steps.pick.outputs.prompt }}
           claude_args: >-

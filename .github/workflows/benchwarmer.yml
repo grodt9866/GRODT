@@ -1,4 +1,4 @@
-# BENCHWARMER scheduled jobs, run headless with Claude Code in GitHub Actions (Agent SDK credit, not Kai's weekly limit).
+# BENCHWARMER scheduled jobs, run headless with Claude Code in GitHub Actions (uses Kai's weekly Claude limit unless the ANTHROPIC_API_KEY secret is set).
 # Kai, Dec 13, 2026: "recreate all the scheduled tasks", "same scheduled posts as the Hard Hat YouTube and TikTok",
 # run on GitHub Actions, fully automatic. Completely separate from hardhat-agents.yml: own key, own data folder.
 #
@@ -199,7 +199,9 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}  # TikTok carousels with trending music (tools/zernio-post.mjs)
         uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ env.BW_CLAUDE_TOKEN }}
+          # ANTHROPIC_API_KEY set -> pay-as-you-go API, off Kai's weekly limit. Not set -> his plan token (uses his weekly limit).
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.ANTHROPIC_API_KEY == '' && env.BW_CLAUDE_TOKEN || '' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: ${{ steps.pick.outputs.prompt }}
           claude_args: >-

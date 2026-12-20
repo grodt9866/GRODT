@@ -1,5 +1,5 @@
 # BENCHWARMER playbook (GitHub Actions jobs)
-Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exactly, runs every scheduled job in GitHub Actions (Agent SDK credit, not his weekly Claude limit), FULLY AUTOMATIC (Audrey's APPROVED + the gate = publish; no waiting for Kai).
+Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exactly, runs every scheduled job in GitHub Actions (uses his weekly Claude limit unless ANTHROPIC_API_KEY is set; was thought to be separate Agent SDK credit, not his weekly Claude limit), FULLY AUTOMATIC (Audrey's APPROVED + the gate = publish; no waiting for Kai).
 
 Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.

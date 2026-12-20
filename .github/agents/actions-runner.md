@@ -1,6 +1,6 @@
 # Running a Hard Hat Facts job in GitHub Actions
 
-Kai asked on Dec 10, 2026 to move his heavy daily jobs out of his Claude weekly limit. In GitHub Actions, Claude runs headless through the Agent SDK credit instead. Read this file first. Then follow the job's playbook. Where this file and the playbook disagree about *how* to do something here (tools, paths, notifications), this file wins. On *what* to make and post, the playbook wins.
+Kai asked on Dec 10, 2026 to move his heavy daily jobs out of his Claude weekly limit. In GitHub Actions, Claude runs headless. Correction (Dec 20, 2026): Anthropic paused the separate Agent SDK credit, so these jobs use his weekly limit unless the ANTHROPIC_API_KEY secret (pay-as-you-go API) is set. Read this file first. Then follow the job's playbook. Where this file and the playbook disagree about *how* to do something here (tools, paths, notifications), this file wins. On *what* to make and post, the playbook wins.
 
 ## What is already set up for you
 - `$GRODT` is a clone of grodt9866/GRODT (main). You can push to it with the runner's token. Read the playbook from here. Never run add_repo: it doesn't exist here.
@@ -27,7 +27,7 @@ This is a test run. Do everything up to posting, with the real agents, render an
 - Copy the finished files to `$ARTIFACT_DIR`: the final mp4 or slide JPEGs, the captions for each platform, and the contact sheet. In `$SUMMARY_FILE`, write what *would* have been posted where and when, and the critique scores per round.
 
 ## Keep the credit low
-This runs on Kai's Agent SDK credit, a fixed monthly amount. Follow the playbook's WORK EFFICIENTLY rules strictly and keep its agent and round limits. Don't add rounds beyond them.
+This runs on Kai's weekly Claude limit, or on pay-as-you-go API money once ANTHROPIC_API_KEY is set. Follow the playbook's WORK EFFICIENTLY rules strictly and keep its agent and round limits. Don't add rounds beyond them.
 
 ## Finish
 End with a 3–6 line summary in `$SUMMARY_FILE`: what was made, where it posted (or would have), the scores, and anything that went wrong.
