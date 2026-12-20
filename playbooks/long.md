@@ -158,7 +158,7 @@ STEP 4 – CHECK, RENDER, CRITIQUE (the user's standing rule)
 6. ATLAS FINAL CHECK (GRODT DEPARTMENT, item 6), after STEP 4B so the thumbnail and description are included. Nothing is uploaded until Atlas has APPROVED it (or its corrections are applied).
 7. If a fact is wrong or the render is broken and can't be fixed in time, upload nothing and notify the user.
 
-STEP 4B – THUMBNAIL: per TITLES AND THUMBNAIL, in the same nail-gun art style. Reuse the episode's SVG art for the failure, render the frame with Chrome at 1280×720, add the text in HTML/CSS. No overlaps in the thumbnail either. Write the title and full YouTube description now too, so Atlas can check them.
+STEP 4B – THUMBNAIL: per TITLES AND THUMBNAIL, rendered FROM THE VIDEO ENGINE (Kai, Dec 20, 2026: "Make the custom thumbnails using the engine that makes the videos"): load the episode's own Bang Motion scene, seek it to the strongest frame (the job done right / the failure), render that frame at 1280×720 with bang/render.mjs (W=1280 H=720), then add the text in HTML/CSS on top. Never redraw the art separately for the thumbnail. No overlaps in the thumbnail either. Write the title and full YouTube description now too, so Atlas can check them.
 
 STEP 5 – HOST
 1. Two-pass libx264 encode at 1920×1080 to fit under 95 MB: video bitrate = (90*8e6/duration − 160e3) bps, -preset slow, -pix_fmt yuv420p, -movflags +faststart, aac 160k. Use -v error.

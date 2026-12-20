@@ -7,7 +7,7 @@
 // y = from the offense's goal line (0) to the far goal line (100); end zones -10..0 and 100..110. z = height.
 // Original drawings only: no logos, no photos, no real likenesses (playbook + copyright.md).
 (function(){
-const W=1080,H=1920;
+const W=(window.BW_SIZE&&window.BW_SIZE[0])||1080,H=(window.BW_SIZE&&window.BW_SIZE[1])||1920;// BW_SIZE=[1280,720] for thumbnails (Kai, Dec 20, 2026)
 const K=window.BW={W,H};
 // ---------------------------------------------------------------- palette / looks
 K.LOOKS={
