@@ -9,6 +9,7 @@
 # Secrets: CLAUDE_CODE_OAUTH_TOKEN, AUDREY_REPO_TOKEN (shared with Hard Hat's workflow),
 #          BW_BUFFER_API_KEY (Benchwarmer's own Buffer account; never Hard Hat's BUFFER_API_KEY).
 name: Benchwarmer agents
+run-name: "Benchwarmer: ${{ inputs.job || github.event.schedule || github.event_name }}"
 
 on:
   push:

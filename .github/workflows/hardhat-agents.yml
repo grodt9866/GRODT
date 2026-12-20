@@ -11,6 +11,7 @@
 # Secrets needed: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`), BUFFER_API_KEY,
 # WINDSOR_API_KEY, SPEKO_API_KEY, AUDREY_REPO_TOKEN (fine-grained token: grodt9866/audrey, Contents read/write).
 name: Hard Hat agents
+run-name: "Hard Hat: ${{ inputs.job || github.event.schedule || github.event_name }}"
 
 on:
   schedule:

@@ -1,0 +1,41 @@
+# Phones Kai when a posting job dies (Kai, Dec 20, 2026: "A crash would be something to make a call about").
+# No Claude usage. Logic: tools/crash-call/crash_call.py. Quiet hours 10 PM to 5 AM Denver: held for the 5:05 AM sweep.
+name: Crash call
+on:
+  workflow_run:
+    workflows: ["Hard Hat agents", "Benchwarmer agents"]
+    types: [completed]
+  schedule:
+    - cron: "5 12 * * *"   # 5:05 AM MST
+    - cron: "5 11 * * *"   # 5:05 AM MDT (in winter it is 4:05 AM and does nothing)
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "Run to check (blank = morning sweep)", type: string, default: ""}
+      dry_run: {description: "Check only, place no call", type: boolean, default: true}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: crash-call-${{ github.run_id }}
+jobs:
+  call:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.conclusion != 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: {group: crash-call, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {repository: grodt9866/audrey, token: "${{ secrets.AUDREY_REPO_TOKEN }}", path: .private, fetch-depth: 1}
+      - name: Check and call
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SPEKO_API_KEY: ${{ secrets.SPEKO_API_KEY }}
+          PRIVATE: ${{ github.workspace }}/.private
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        run: |
+          set -eu
+          if [ -n "$RUN_ID" ]; then python3 tools/crash-call/crash_call.py run "$RUN_ID"; else python3 tools/crash-call/crash_call.py sweep; fi
