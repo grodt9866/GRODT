@@ -215,6 +215,9 @@ jobs:
           OUT="$RUNNER_TEMP/claude-execution-output.json"
           if [ -f "$OUT" ]; then
             echo "Claude's final message:"; jq -r '[.[] | select(.type=="result")] | last | (.result // "none")' "$OUT" | head -c 1500; echo
+            # Dec 20, 2026: say so plainly when Claude's usage limit stopped the job. A finished video may be waiting in the run's files and on the media branch.
+            LIMIT=$(jq -r '[.[] | select(.type=="result")] | last | (.result // "")' "$OUT" 2>/dev/null | grep -iE "^You.ve hit your .*limit" | head -1 || true)
+            if [ -n "$LIMIT" ]; then echo "${{ steps.pick.outputs.job }} was stopped by the Claude usage limit, so this slot may be missing. If the video was finished, it is in this run's files and on the media branch. $LIMIT" >> "$NOTIFY_FILE"; fi
             jq -c '[.[] | select(.type=="system" and .subtype=="init")] | last | .mcp_servers' "$OUT" 2>/dev/null || true
           fi
           {

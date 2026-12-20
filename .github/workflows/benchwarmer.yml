@@ -210,6 +210,9 @@ jobs:
         if: always() && steps.pick.outputs.go == 'true'
         run: |
           OUT="$RUNNER_TEMP/claude-execution-output.json"; if [ -f "$OUT" ]; then echo "Claude's final message:"; jq -r '[.[] | select(.type=="result")] | last | (.result // "none")' "$OUT" | head -c 3000; echo; fi
+          # Dec 20, 2026: say so plainly when Claude's usage limit stopped the job (7 jobs died this way on Dec 19).
+          LIMIT=$(jq -r '[.[] | select(.type=="result")] | last | (.result // "")' "$OUT" 2>/dev/null | grep -iE "^You.ve hit your .*limit" | head -1 || true)
+          if [ -n "$LIMIT" ]; then echo "Benchwarmer ${{ steps.pick.outputs.job }} was stopped by the Claude usage limit, so this slot may be missing. $LIMIT" >> "$NOTIFY_FILE"; fi
           if [ ! -s "$SUMMARY_FILE" ] && [ ! -s "$NOTIFY_FILE" ]; then echo "Benchwarmer ${{ steps.pick.outputs.job }} ended without a summary: nothing confirmed made or scheduled. Check the slot." > "$NOTIFY_FILE"; fi
           { echo "## Benchwarmer ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"; cat "$SUMMARY_FILE" 2>/dev/null
             if [ -s "$NOTIFY_FILE" ]; then echo; echo "### For Kai"; cat "$NOTIFY_FILE"; fi; } >> "$GITHUB_STEP_SUMMARY"
@@ -222,5 +225,5 @@ jobs:
           os.makedirs("brands/benchwarmer/data", exist_ok=True)
           open("brands/benchwarmer/data/runs.jsonl", "a").write(json.dumps(rec) + "\n")
           PY
-          git -C "$AUD" add brands/benchwarmer/data/runs.jsonl && git -C "$AUD" commit -qm "Benchwarmer run log: $BW_JOB" && (git -C "$AUD" pull --rebase -q; git -C "$AUD" push -q) || true
+          git -C "$AUD" add brands/benchwarmer/data/runs.jsonl && git -C "$AUD" commit -qm "Benchwarmer run log: $BW_JOB" && (git -C "$AUD" pull --rebase --autostash -q; git -C "$AUD" push -q) || true
           if [ -s "$NOTIFY_FILE" ]; then exit 1; fi
