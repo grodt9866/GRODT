@@ -29,9 +29,9 @@ on:
     - cron: "17 20 * * *"   # evening carousel, 2:17 PM MDT
     - cron: "40 7 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MST
     - cron: "40 6 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MDT
-    # TikTok safety net, moved from claude.ai Dec 15, 2026 (Kai: run on GitHub to save usage). ~12:20 AM and 6:20 AM Denver.
-    - cron: "20 7,13 * * *"   # tiktok-retry MST
-    - cron: "20 6,12 * * *"   # tiktok-retry MDT
+    # TikTok safety net, moved from claude.ai Dec 15, 2026 (Kai: run on GitHub to save usage). ~12:20 AM and 12:20 PM Denver.
+    - cron: "20 7,19 * * *"   # tiktok-retry MST
+    - cron: "20 6,18 * * *"   # tiktok-retry MDT
     # Audrey midnight review + department shift, every 2nd night (odd days), moved from claude.ai Dec 15, 2026 (Kai: "Use GitHub as much as possible").
     - cron: "5 7 */2 * *"   # audrey, 12:05 AM MST
     - cron: "5 6 */2 * *"   # audrey, 12:05 AM MDT
@@ -88,8 +88,8 @@ jobs:
               "17 20 * * *") JOB=carousel-pm;   OFF=-0600 ;;
               "40 7 * * 1,3,5") JOB=long;       OFF=-0700 ;;
               "40 6 * * 1,3,5") JOB=long;       OFF=-0600 ;;
-              "20 7,13 * * *") JOB=tiktok-retry; OFF=-0700 ;;
-              "20 6,12 * * *") JOB=tiktok-retry; OFF=-0600 ;;
+              "20 7,19 * * *") JOB=tiktok-retry; OFF=-0700 ;;
+              "20 6,18 * * *") JOB=tiktok-retry; OFF=-0600 ;;
               "5 7 */2 * *") JOB=audrey;        OFF=-0700 ;;
               "5 6 */2 * *") JOB=audrey;        OFF=-0600 ;;
               *) echo "unknown schedule $SCHED"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;

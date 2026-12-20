@@ -1,12 +1,17 @@
 ---
 name: tiktok-shop-autopilot
-description: Every evening, make TWO 8-second AI product videos in Google Flow for Hard Hat Facts and schedule them in TikTok Studio for tomorrow at 12 PM and 6 PM with the product linked.
+description: Every evening, make TWO 8-second AI product videos in Google Flow for Hard Hat Facts and schedule them in TikTok Studio for tomorrow at 6 AM and 6 PM with the product linked.
 ---
 # TikTok Shop autopilot: two AI product videos a day (Hard Hat Facts, TikTok hardhat258)
 
 Kai, Dec 17, 2026, after seeing the M18 battery sample: "That's perfect make two of those a day for the products in my showcase or find a better product related to our niche they will now replace the carousels". He had already said "let's take the risk" on AI-made product clips, and picked Google Flow over Canva and Symphony. This replaces the photo-motion format (README-old-photo-videos.md, history only) and the daily carousels.
 
-TikTok day (America/Denver): 12:00 AM Short, 6:00 AM Short, **12:00 PM shop video A, 6:00 PM shop video B**. One run each evening makes BOTH videos for TOMORROW. Do the whole job; don't hand steps back to Kai.
+TikTok day (America/Denver): 12:00 AM Short, **6:00 AM shop video A**, 12:00 PM Short, **6:00 PM shop video B** (Kai, Dec 20, 2026: "Make the shop videos at 6 AM and 6 PM"; until then A was at 12 PM). One run each evening makes BOTH videos for TOMORROW. Do the whole job; don't hand steps back to Kai.
+
+**One-time move (do this first on the next run that reaches Chrome, then delete this paragraph and commit).** 12:00 PM is now a regular Short, so no shop video may stay scheduled there from Dec 21, 2026 on. In TikTok Studio → Posts, check what is really scheduled; log.json may be out of date.
+- Dec 21, 12 PM: if the duplicate pencil video is still scheduled, remove it (that video already posted on Dec 20).
+- Dec 23, 12 PM (SEESE blower): move it to the first free 6:00 AM slot that keeps rule 7's 72 hours from its last post (Dec 24 if the blower posted on Dec 20 at 12 PM). Edit the time; if Studio can't, save it as a draft or re-upload the same file, with the product tag and AI setting checked again.
+- Any other shop video at 12 PM: same treatment. Never delete a published post. Update the log.json dates and slots.
 
 ## Rules that are never bent
 1. **Account safety beats sales.** Before anything, read `department/data/shop-violations.json` in grodt9866/audrey. Any unresolved violation in the last 14 days: make and post nothing, tell Kai once, stop.
@@ -54,10 +59,10 @@ Audrey: one fresh reviewer agent, type short, mode quick, with the listing photo
 3. Caption: hook, what it is, "Under $X. Price may change.", "AI-generated video.", `#ad #commissionearned` and 3 topic hashtags. Never "link in bio".
 4. Add link → Products → the exact product ID → Add. Screenshot the tag.
 5. Show more → AI-generated content ON. Wait for the content check.
-6. Schedule for tomorrow 12:00 PM (A) or 6:00 PM (B), America/Denver, and confirm it shows in Posts. Then close your tabs.
+6. Schedule for tomorrow 6:00 AM (A) or 6:00 PM (B), America/Denver, and confirm it shows in Posts. Then close your tabs.
 
 ## 5. Log and report
-Append to log.json "videos": {date it goes live, slot "12PM" or "6PM", product, product_id, price, listing_claims, scene, motion, motion_check (its last line), hook, music_seed, audrey, check, result}. Commit to main ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
+Append to log.json "videos": {date it goes live, slot "6AM" or "6PM", product, product_id, price, listing_claims, scene, motion, motion_check (its last line), hook, music_seed, audrey, check, result}. Commit to main ending "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and push. Never log to the Obsidian vault.
 Both scheduled: one line, no notification. Anything else: one short message plus a push notification with the product, the reason and the next step.
 
 ## Usage
