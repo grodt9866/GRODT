@@ -17,8 +17,12 @@ html,body{margin:0;background:#111820}
 .cover #head{top:420px;font-size:156px}.cover #art{top:980px;height:640px}.cover #body{display:none}
 .chart #head{top:330px;font-size:96px}.chart #art{top:600px;height:1180px;align-items:flex-start}.chart #body{display:none}
 .end #head{top:520px;text-align:center;font-size:120px}.end #art{top:900px;height:300px}.end #body{top:1300px;text-align:center}.end #tag{display:none}
+.simple #grid,.simple #num,.simple #tag,.simple #body{display:none}
+.simple #head{top:230px;right:150px;font-size:136px;line-height:1.04}.simple #sub{position:absolute;left:70px;right:150px;top:540px;white-space:nowrap;font:700 46px/1.2 Inter,Lato,sans-serif;color:#b9c4ce}
+.simple #art{top:670px;height:930px;right:90px;align-items:flex-start}.simple #swipe{right:150px;bottom:250px;font-size:60px}
+.ask #head{top:620px;right:70px;text-align:center;font-size:170px}.ask #sub{top:1150px;right:70px;text-align:center;font:400 84px Anton;text-transform:uppercase;color:#F4F4F4}
 </style></head><body><div id="s"><div id="grid"></div><img id="wm" src="file:///home/claude/bwassets/watermark.png">
-<div id="num"></div><div id="tag"></div><div id="head"></div><div id="art"></div><div id="body"></div><div id="swipe"></div></div>
+<div id="num"></div><div id="tag"></div><div id="head"></div><div id="sub"></div><div id="art"></div><div id="body"></div><div id="swipe"></div></div>
 <script>
 const SLIDES=/*SLIDES*/null; const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -26,7 +30,11 @@ const mark=s=>esc(s).replace(/&lt;br&gt;/g,'<br>').replace(/\*(.+?)\*/g,'<b>$1</
 window.OPENER={ready:true,DURATION:SLIDES.length,seek:t=>{const i=Math.min(SLIDES.length-1,Math.floor(t+1e-6)),x=SLIDES[i];
  $('s').className=x.kind||(i==0?'cover':i==SLIDES.length-1?'end':'');
  $('num').textContent=`${i+1}/${SLIDES.length}`; $('tag').textContent=x.tag||''; $('tag').style.display=x.tag?'':'none';
- $('head').innerHTML=mark(x.head||''); $('body').innerHTML=mark(x.body||''); $('art').innerHTML=x.svg||(($('s').className=='end')?'<img src="file:///home/claude/bwassets/logo-transparent.png" style="width:100%">':'');
- $('swipe').textContent=i<SLIDES.length-1?(i==0?'SWIPE →':'→'):'';}};
+ $('head').innerHTML=mark(x.head||''); $('body').innerHTML=mark(x.body||''); $('sub').textContent=x.sub||''; $('art').innerHTML=x.svg||(($('s').className=='end')?'<img src="file:///home/claude/bwassets/logo-transparent.png" style="width:100%">':'');
+ $('swipe').textContent=i<SLIDES.length-1?((x.kind||'').startsWith('simple')?'→':i==0?'SWIPE →':'→'):'';
+ if($('s').className.startsWith('simple')){const h=$('head'),s=$('sub'); h.style.fontSize=s.style.fontSize=''; // hook always fits 2 lines, the stat line always fits 1
+  for(let f=parseFloat(getComputedStyle(h).fontSize);f>80&&h.offsetHeight>f*1.04*2.2;)h.style.fontSize=(f-=2)+'px';
+  for(let f=parseFloat(getComputedStyle(s).fontSize);f>34&&s.scrollWidth>s.clientWidth+1;)s.style.fontSize=(f-=1)+'px';}
+ else $('head').style.fontSize=$('sub').style.fontSize='';}};
 OPENER.seek(0);
 </script></body></html>

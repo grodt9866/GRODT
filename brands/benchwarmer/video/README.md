@@ -12,4 +12,4 @@ Setup (once per machine): `pip install soundfile faster-whisper cairocffi praat-
 6. Evidence for Audrey: `python3 <audrey>/engine/audrey.py evidence v.mp4 ev/`
 Library: commit finished videos as `<POST ID>/v<N>.mp4` on the `benchwarmer-media` branch (never `media`); public link via raw.githubusercontent.com.
 
-Carousels: `carousel/carousel.html` + `carousel/build_carousel.py` (slides.json → out.html), then `node render.mjs $PWD/out.html png snap 0 1 2 …` gives one 1080x1920 JPEG per slide. `carousel/example-slides.json` is the approved style.
+Carousels: `carousel/carousel.html` + `carousel/build_carousel.py` (slides.json → out.html), then `node render.mjs $PWD/out.html png snap 0 1 2 …` gives one 1080x1920 JPEG per slide. Since Dec 20, 2026 slides.json always comes from `carousel/simple.py` (Kai: "make it more simple"); `carousel/example-simple.json` is the approved style.
