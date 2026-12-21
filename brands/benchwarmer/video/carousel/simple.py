@@ -44,10 +44,11 @@ def near(a, b):
 
 
 def fills(players):
-    """Team colour per bar; if it nearly matches a bar already used, that team's second colour is used instead."""
+    """Team colour per bar (a near-black primary uses the team's second colour); if it nearly matches a bar already used, that team's second colour is used instead."""
     out = []
     for x in players:
         t = TEAMS[x['team']]; c = t['p']
+        if _lum(c) < .04 and _lum(t['a']) >= .04: c = t['a']  # near-black primary vanishes on the dark slide: use the team's own second colour
         same_team = next((o for q, o in zip(players, out) if q['team'] == x['team']), None)
         if same_team: c = same_team
         elif any(near(c, o) for o in out) and not any(near(t['a'], o) for o in out): c = t['a']
