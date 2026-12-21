@@ -29,7 +29,7 @@
   "PIT": {"name": "Steelers",   "p": "#FFB612", "a": "#101820"},
   "SF":  {"name": "49ers",      "p": "#AA0000", "a": "#B3995D"},
   "SEA": {"name": "Seahawks",   "p": "#002244", "a": "#69BE28"},
-  "TB":  {"name": "Buccaneers", "p": "#D50A0A", "a": "#FF7900"},
+  "TB":  {"name": "Buccaneers", "p": "#D50A0A", "a": "#34302B"},
   "TEN": {"name": "Titans",     "p": "#0C2340", "a": "#4B92DB"},
   "WAS": {"name": "Commanders", "p": "#5A1414", "a": "#FFB612"}
 }
