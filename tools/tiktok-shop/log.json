@@ -230,6 +230,30 @@
    "audrey": 6.8,
    "check": "NOT DONE",
    "result": "NOT POSTED (product did not match the listing)"
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "6AM",
+   "product": "SEESE magnetic screw ring",
+   "product_id": "1731614349572673866",
+   "price": "15.99",
+   "listing_claims": [
+    "magnetic",
+    "fits 1/4 in (6.35 mm) hex bits",
+    "removable"
+   ],
+   "scene": "workshop bench, black glove (Dec 20 Flow clip cf13a8f1, never posted, reused to save credits)",
+   "motion": "hand lifts and carries the ring, background moves; punch-in on the CTA beat",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Screws keep falling off?",
+   "seed": 23,
+   "inspiration": "TikTok search 'magnetic screw holder drill': @sagoltui8/video/7614109847595879694 (7.7M plays), @mimcent6/video/7706129651034230046 (1.1M), @homeloveconstruction/video/7699590987525491981 (502K). Took: open on the annoying problem (screws dropping), product big and close in the first second, short plain closing line. Studio Inspiration had no tools category.",
+   "script_source": "own, tool not reachable (Symphony still asks for login)",
+   "narration": "Screws keep falling off? This magnetic ring fits quarter-inch hex bits. Under sixteen bucks. Tap the link below.",
+   "music": "Write This Down (Instrumental) (SoulChef), TikTok commercial sound, -18 dB",
+   "audrey": 7.3,
+   "check": "no issues (content check and music check)",
+   "result": "scheduled Dec 21 6:00 AM Denver, product tagged and showing, AI label on. Audrey's fix 1 applied (CTA punch-in, slight contrast); her badge-position note left for Kai since it changes finish.py for every video"
   }
  ],
  "sellers": {
