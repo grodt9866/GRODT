@@ -159,7 +159,7 @@
    "music_seed": 18,
    "audrey": 8.1,
    "check": "no issues",
-   "result": "re-uploaded Dec 20 with Edward narration and a new track (Kai approved deleting the silent copy); scheduled, product tagged, AI label on, content check no issues; Dec 20 night: re-uploaded with Edward narration re-voiced, Kevin MacLeod track removed, TikTok commercial sound added in Studio (Kai: \"Pick better audio\", \"Make sure to do a voice\"); product tagged, AI label on, content check and music check no issues; old MacLeod copy deleted (Kai approved)",
+   "result": "re-uploaded Dec 20 with Edward narration and a new track (Kai approved deleting the silent copy); scheduled, product tagged, AI label on, content check no issues; Dec 20 night: re-uploaded with Edward narration re-voiced, Kevin MacLeod track removed, TikTok commercial sound added in Studio (Kai: \"Pick better audio\", \"Make sure to do a voice\"); product tagged, AI label on, content check and music check no issues; old MacLeod copy deleted (Kai approved); Dec 21 evening: Kai saw no product link on the scheduled copy, so re-uploaded again with link added LAST (after sound, no editor reopen), old copy deleted",
    "music": "So Fresh, So Clean (Instrumental) (Outkast), TikTok commercial sound, -18 dB",
    "narration": "Car still wet after the wash? This blower's cordless. Charge it and go. Under sixty bucks. Tap the link below."
   },
@@ -179,7 +179,7 @@
    "music_seed": 19,
    "audrey": 8.3,
    "check": "no issues",
-   "result": "re-uploaded Dec 20 with Edward narration and a new track (Kai approved deleting the silent copy); scheduled, product tagged, AI label on, content check no issues; music check skipped: TikTok's daily check limit was used up; Dec 20 night: re-uploaded with Edward narration re-voiced, Kevin MacLeod track removed, TikTok commercial sound added in Studio (Kai: \"Pick better audio\", \"Make sure to do a voice\"); product tagged, AI label on, content check and music check no issues; old MacLeod copy deleted (Kai approved)",
+   "result": "re-uploaded Dec 20 with Edward narration and a new track (Kai approved deleting the silent copy); scheduled, product tagged, AI label on, content check no issues; music check skipped: TikTok's daily check limit was used up; Dec 20 night: re-uploaded with Edward narration re-voiced, Kevin MacLeod track removed, TikTok commercial sound added in Studio (Kai: \"Pick better audio\", \"Make sure to do a voice\"); product tagged, AI label on, content check and music check no issues; old MacLeod copy deleted (Kai approved); Dec 21 evening: Kai saw no product link on the scheduled copy, so re-uploaded again with link added LAST (after sound, no editor reopen), old copy deleted",
    "music": "work hard play hard (Tygeronbeat), TikTok commercial sound, -18 dB",
    "narration": "Need a third hand? This twenty-five foot Milwaukee tape is magnetic. Under twenty-five bucks. Tap the link below."
   },
@@ -257,10 +257,28 @@
   },
   {
    "date": "2026-12-21",
-   "slot": "6PM",
-   "product": "Milwaukee M12 2.0 Ah battery (backup: 48-59-1812 charger)",
+   "slot": "6PM (posted 6:5x PM, late: Shop puzzle blocked the listing until Kai solved it)",
+   "product": "Milwaukee M12 12V 2.0 Ah compact battery (CP2.0)",
    "product_id": "1732717950877537210",
-   "result": "SKIPPED: TikTok Shop 'Security Check' slider puzzle on every product page at 1:20 AM and 10:15 AM, so no seller check or listing photo; puzzle left untouched, Kai notified. Seller check for both still NOT done."
+   "price": "69.00 + 4.55 shipping",
+   "listing_claims": [
+    "M12",
+    "12-volt",
+    "2.0 Ah",
+    "compact battery pack"
+   ],
+   "scene": "unfinished basement, tan leather glove, work light",
+   "motion": "worker walks, hand bobs, cord/dust in background; punch-in on opening beat",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Need a spare M12 battery?",
+   "seed": 31,
+   "inspiration": "no new search (Kai asked to post at once); followed the same problem-hook / product-big-first / short-close structure noted on the 6 AM entry",
+   "script_source": "own, tool not reachable (Symphony needs login)",
+   "narration": "Need a spare M12 battery? Compact Milwaukee pack, two amp-hours. Sixty-nine bucks. Tap the link below.",
+   "music": "Countless (Official Sound Studio), TikTok commercial sound, -18 dB",
+   "audrey": "6.5 round 1 (price wording, generic open) -> 7.0 round 2 after '$69 + shipping' and opening punch-in",
+   "check": "no issues (content check and music check)",
+   "result": "posted, product tagged and showing in preview, AI label on"
   }
  ],
  "sellers": {
@@ -311,6 +329,12 @@
    "price": "12.58",
    "seller_check": "PASS",
    "note": "Checked Dec 20, 2026: 4.6 stars, 153 reviews, 1.9K sold; page price $24.00, showcase $12.58"
+  },
+  "1732717950877537210": {
+   "product": "Milwaukee M12 2.0 Ah compact battery",
+   "price": "69.00",
+   "seller_check": "PASS",
+   "note": "Checked Dec 21, 2026: Milwaukeeinsanedeals, shop 4.9, 2807 sold, item 5.0 (5 reviews), 22 sold; $69 is at or above normal retail, no counterfeit price signal"
   }
  }
 }
