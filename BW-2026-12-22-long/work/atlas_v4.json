@@ -1,0 +1,13 @@
+{"status":"APPROVED","fixes":[],
+"verified":[
+"L25 AP POY 2015: gostanford.com/news/2015/12/22/210596692 'received 29 of 60 votes from the AP Top 25 media panel to edge the Alabama running back. Henry received 16 votes and Clemson quarterback Deshaun Watson was third with 11.' Card 29 / OF 60 / HENRY 16 / WATSON 11 and stamp match. 'Over Henry' is literal (Henry won the Heisman, not AP POY).",
+"L48 CBS Sports (2019-12-29): 'just 117 yards away from breaking Chris Johnson's record of 2,509 set in 2009.' 2,509 - 2,392 = 117. Still the NFL single-season scrimmage record today (closest since: Barkley 2024 ~2,283, Bijan Robinson 2025 under 2,509; none passed it). Bars and tag match.",
+"L50 summary restates already-verified L45 (1,000/1,000), L46 (116 catches, RB record), L49 (first-team All-Pro). Vs card lists exactly those 3, right column empty; HALFWAY: 3-0 is a framing device matching the card, not a factual claim, and the verdict is labelled 'Our take' later.",
+"Ed McCaffrey card: gostanford.com roster bio lists Giants, 49ers, Broncos; CHSAA Now: 'Ed went on to play 13 seasons in the NFL, including nine with the Denver Broncos.' '9 SEASONS' is attached to the Broncos item only; prior card shows 13 NFL seasons. OK.",
+"Valor card: CHSAA Now 'He is the first former Valor Christian player to ever be taken in the NFL Draft.' OK.",
+"Oct 30, 2022 at the Rams, 10 days after the Oct 20 trade: NFL.com hat-trick article (31-14 win over the Rams). OK.",
+"Pass/catch/rush TD: NFL.com 'first NFL player since Pro Football Hall of Famer LaDainian Tomlinson in 2005 to pull off the rare touchdown trifecta.' OK.",
+"NFC map AT PHILADELPHIA · JAN 29, 2023: matches research ESPN summary event 401438009 (verified v3). OK.",
+"Quote split: concatenation is verbatim NFL.com quote with ellipses at the split; narration reads the full quote. OK."
+],
+"notes":"v4 additions all sourced; no errors found. Heisman card note removal creates no issue."}

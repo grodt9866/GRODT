@@ -1,0 +1,32 @@
+{
+  "status": "APPROVED",
+  "fixes": [],
+  "verified": [
+    "L7 (para 7) Ed McCaffrey: CHSAA Now 'played 13 seasons in the NFL, including nine with the Denver Broncos'; GoStanford lists New York Giants, San Francisco 49ers, Denver Broncos. Card '13 · GIANTS · 49ERS · 9 WITH DENVER', src CHSAA NOW · GOSTANFORD.COM OK.",
+    "L12/14 (para 12/14) Valor Christian, Highlands Ranch, positions; 1,863 rush yds, 27 TD, 16 rec TD (Denver Post archived). Number now spoken in full; unchanged facts.",
+    "L19 (para 19) first college touch vs UC Davis, 52-yd TD (GoStanford, ESPN PBP 400548259). Chapter renumbering 2 'STANFORD 2014–2016' OK.",
+    "L20 (para 20) 2015: 2,019 rush, 645 rec, 1,070 KR (GoStanford '1,070 kickoff return yards'; Sports-Reference). 'More than a thousand' OK.",
+    "L23 (para 23) 3,864 all-purpose broke Barry Sanders' 3,250 (GoStanford Pac-12 title game story).",
+    "L27 (para 27) 2016 Big Game: ESPN box 400869166: 31 car, 284 yds, 3 TD, long 90; scoring play 'Christian McCaffrey run for 90 yds for a TD'. GoStanford: 'School-record 284 yards rushing vs. Cal'.",
+    "L30 (para 30) combine 40 = 4.48 (archived NFL.com combine profile).",
+    "L34 (para 34) CHSAA Now: 'the highest Colorado product to be drafted since Fairview alum Tony Boselli went No. 2 overall in 1995' and 'He is the first former Valor Christian player to ever be taken in the NFL Draft'. Card OK.",
+    "L35/36/38 (para 35/36/38) 'Next stop: Charlotte'; first NFL TD Week 5 2017 at DET, 6-yd pass from Newton (ESPN 400951558); 435 rush, 7 TD, 1,086 scrimmage Panthers rookie record (Panthers.com).",
+    "L39 + new para 40 (Forte): NFL.com: 'broke the NFL record for most catches made by a running back in a single season... The previous record holder was Matt Forte, who finished with 102.' Season total 107 (ESPN). Bars card 'M. FORTE · OLD RECORD 102' vs 107 OK; stamp 'RB CATCH RECORD' OK.",
+    "L43 (para 44) 1,387 / 1,005; Craig and Faulk only prior 1,000/1,000 (CBS, NFL.com).",
+    "L45 (para 46) CBS: McCaffrey 'finished third on the all-time list for yards from scrimmage in a year'; 'Only Marshall Faulk (2,429) and Johnson [2,509]' had more. 'At the time' hedge correct. 116 catches + 19 TD (15 rush + 4 rec) OK.",
+    "L46 (para 47) Panthers.com (Jan 3, 2020): 'McCaffrey is the first Panthers running back to be named a first team All-Pro' and he 'is heading to his first Pro Bowl'. Born June 7, 1996 -> 23 in Jan 2020. Card OK.",
+    "L47 (para 48) April 2020, 4 yr/$64M, highest-paid RB (NFL.com). Chapter 5 renumber OK.",
+    "L48 (para 49) ESPN 401220329: Q4 13:25, 4th & 2 at TB 7, 7-yd rushing TD; no McCaffrey plays after. 'Last carry of the day. A high ankle sprain.' does not pin the injury to a specific play, so the NFL.com/Panthers.com conflict is avoided. NFL.com: high ankle sprain, out 4-6 weeks.",
+    "L56 (para 57/58) Aiyuk 34-yd halfback pass TD; 2022 SF 11 games, 746/464 (ESPN).",
+    "L58 (para 59/60) NFC title at PHI, 23-yd TD run only SF TD, lost 31-7 (ESPN 401438009).",
+    "L60 (para 61) 26 TDs incl. playoffs breaking Rice's 23: 21 reg + 2 GB + 2 DET + 1 KC (ESPN 2023 postseason log; 49ers.com). Bars card 23 vs 26 OK.",
+    "L64 (para 65) SB LVIII: 80 rush + 80 rec = 160 scrimmage, 24-yd OT catch to KC 26, 1 fumble lost, KC 25-22 OT (ESPN 401547378).",
+    "L67/66 (para 67/68) 49ers.com: 'started all 17 games', 'rushed 311 times for 1,202 yards', 'caught a team-leading 102 passes for 924 yards', '2,126 yards from scrimmage', AP First-Team All-Pro, Comeback POY.",
+    "L72/83/84 (para 73/84/85) restated 8K/6K club (Yahoo/StatMuse); CTA lines are opinion/CTA, no claims.",
+    "Score cards: renderer adds 'WON' to the higher number. Heisman (Henry 1,832 > 1,539, Henry won), NFC title (Eagles 31), SB LVIII (Chiefs 25), Divisional (Seahawks 41): all correct winners.",
+    "Description chapters match cues2.json chapter starts: 43.97=0:43, 142.86=2:22, 223.11=3:43, 289.02=4:49, 351.69=5:51, 418.07=6:58, 489.79=8:09, 565.82=9:25; first at 0:00. Dec 17, 2026 is a Thursday. Faulk HOF 2011. 114.8/98.7/95.0/90.3 match the sources list.",
+    "Title '8,000 Rush, 6,000 Rec Yards: Is McCaffrey a Hall of Famer?' supported (8,415 / 6,053 per ESPN).",
+    "Caption and all card src labels checked against the source list; no mismatches."
+  ],
+  "notes": "lines.txt is stale: it lacks the new Forte line ('The old mark was Matt Forte's, at a hundred and two.'), which is para 40 in script.json. From line 40 on, lines.txt numbers are one lower than script.json para indices. Line numbers above give both. NFL.com's Forte article was written mid-game ('finished with 106'); the season total of 107 is from ESPN, and the spoken line is correct. Minor, not an error: the para 14 card src reads 'DENVER POST' while the other cards say 'DENVER POST (ARCHIVED)'."
+}

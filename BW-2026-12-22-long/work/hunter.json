@@ -1,0 +1,158 @@
+{
+  "hooks": [
+    {
+      "rank": 1,
+      "line": "Only two players have ever done this. The other's in the Hall of Fame.",
+      "words": 14,
+      "panel_score": "18/20",
+      "predicted_3s_skip": "10%",
+      "score_70": 62,
+      "why": "Stakes + payoff in one breath over the moving 50-yd play: casual fans (4,13) get 'Hall of Fame' instantly, no name needed. 'Done this' must be paid off by the very next line (8,000 rushing + 6,000 receiving) and on screen during the play, or the history buff (10) reads it as 'a 50-yd TD'. SWIPE: 11 'teaser, who is this guy', 20 'needs on-screen 8K/6K text'."
+    },
+    {
+      "rank": 2,
+      "line": "One catch, and McCaffrey's in a two-man club with a Hall of Famer.",
+      "words": 13,
+      "panel_score": "17/20",
+      "predicted_3s_skip": "15%",
+      "score_70": 61,
+      "why": "Names him, names the stakes, peak-first over the catch. Slightly less tension than #1, and 'one catch' undersells a career stat. SWIPE: 11 'two-man club, vague, slow', 18 'no special teams angle', 1 'skill players again, no linemen'."
+    },
+    {
+      "rank": 3,
+      "line": "Marshall Faulk had this club to himself. Until Thursday night.",
+      "words": 10,
+      "panel_score": "16/20",
+      "predicted_3s_skip": "20%",
+      "score_70": 60,
+      "why": "Rivalry/legend angle, strong for 3, 10, 19 (they know Faulk). Casuals don't know Faulk is a Hall of Famer until line 2. SWIPE: 4 'who is Marshall Faulk', 13 'don't know that name', 11 'slow, old name first', 20 'no number on screen'."
+    },
+    {
+      "rank": 4,
+      "line": "Is Christian McCaffrey already a Hall of Famer? Thursday night made the case.",
+      "words": 13,
+      "panel_score": "16/20",
+      "predicted_3s_skip": "20%",
+      "score_70": 59,
+      "why": "THE QUESTION spoken at 0.0 s, matches title/thumb exactly. Less original (question-first opens are common) and the play isn't explained yet. SWIPE: 11 'question opener, heard it', 15 'generic HOF debate framing', 1 'another RB hype video', 12 'rival fan: obviously not yet'."
+    },
+    {
+      "rank": 5,
+      "line": "Eight thousand rushing, six thousand receiving. Two players ever. One's already in Canton.",
+      "words": 13,
+      "panel_score": "15/20",
+      "predicted_3s_skip": "25%",
+      "score_70": 58,
+      "why": "Number angle; great for sound-off (20) and the stat kid (3) with 8,000 / 6,000 on screen. Two big numbers + 'Canton' slow a casual in the first second. SWIPE: 4 'too many numbers, fast', 13 'what is Canton', 11 'math in second one', 6 'not for me', 8 'stats dump, no fun'."
+    },
+    {
+      "rank": 6,
+      "line": "He missed 23 of 33 games. Now only a Hall of Famer matches him.",
+      "words": 14,
+      "panel_score": "15/20",
+      "predicted_3s_skip": "25%",
+      "score_70": 57,
+      "why": "Comeback angle (2020-21 injuries vs Thursday's club). Strong arc, but 'matches him' must be scoped to the 8,000/6,000 combo right away or the coach calls it an overclaim. SWIPE: 2 'matches him how, overclaim', 4 '23 of 33 what', 11 'starts with bad news', 13 'confusing numbers', 18 'no kicker love'."
+    },
+    {
+      "rank": 7,
+      "line": "If Marshall Faulk is a Hall of Famer, so is Christian McCaffrey.",
+      "words": 12,
+      "panel_score": "15/20",
+      "predicted_3s_skip": "25%",
+      "score_70": 56,
+      "why": "Bold debate claim, drives comments (12, 5). It's our verdict so the video pays it off, but it gives the answer before the question and one stat alone isn't a case. SWIPE: 2 'one stat isn't a case', 15 'gives away the verdict', 4 'who is Faulk', 13 'names I don't know', 11 'hot take, no play'."
+    },
+    {
+      "rank": 8,
+      "line": "Fifty yards, and a club with only one other member.",
+      "words": 10,
+      "panel_score": "14/20",
+      "predicted_3s_skip": "30%",
+      "score_70": 55,
+      "why": "Current draft line. Peak-first and moving, but 'club' and 'member' say nothing on their own; the Hall of Fame stakes arrive ~8 s later, after the play call. SWIPE: 4 'what club, confused', 13 'don't get it', 11 'vague, slow payoff', 20 'no names on screen', 15 'withholds the stakes', 19 'which play, which game'."
+    },
+    {
+      "rank": 9,
+      "line": "Thursday, Marshall Faulk's club. Sunday, the Chiefs, who beat him in a Super Bowl.",
+      "words": 14,
+      "panel_score": "14/20",
+      "predicted_3s_skip": "30%",
+      "score_70": 54,
+      "why": "Timeliness: Thursday's club + Sunday's Super Bowl LVIII rematch at KC. Good for 17 and 5 this week, but splits the hook between two stories and goes stale after Sunday. SWIPE: 4 'what club', 13 'too much at once', 11 'two stories, slow', 15 'dated, stale by Monday', 10 'Super Bowl detail first?', 19 'muddled order'."
+    },
+    {
+      "rank": 10,
+      "line": "He broke Barry Sanders' college record. Now he's chasing the Hall of Fame.",
+      "words": 13,
+      "panel_score": "13/20",
+      "predicted_3s_skip": "35%",
+      "score_70": 53,
+      "why": "Arc angle (2015 NCAA all-purpose record, 3,864). Fits birth-to-NFL, but opens on college, not the peak, and 'chasing' undersells our 'already' verdict. SWIPE: 4 'college stuff, not hooked', 11 'old footage vibe', 13 'which record', 5 'no fantasy angle', 15 'not peak-first', 17 'not shareable', 20 'no number shown'."
+    }
+  ],
+  "titles": [
+    {
+      "rank": 1,
+      "title": "8,000 Rush, 6,000 Rec Yards: Is McCaffrey a Hall of Famer?",
+      "chars": 58,
+      "why": "Both numbers + THE QUESTION; matches the spoken payoff and thumb #1's sub-line."
+    },
+    {
+      "rank": 2,
+      "title": "Only 2 Players Ever: Is Christian McCaffrey a Hall of Famer?",
+      "chars": 60,
+      "why": "Number-first scarcity + full name; casual-friendly. Description line 1 must name the 8,000/6,000 stat."
+    },
+    {
+      "rank": 3,
+      "title": "1 of 2 Ever: Is Christian McCaffrey Already a Hall of Famer?",
+      "chars": 60,
+      "why": "'Already' is the exact question wording; '1 of 2' is a little abstract without the stat."
+    },
+    {
+      "rank": 4,
+      "title": "23 Games Missed, 1 of 2 Ever: Is McCaffrey a Hall of Famer?",
+      "chars": 59,
+      "why": "Two-number tension like the Burrow title (22 missed / #1 in yards); comeback arc, but busier."
+    },
+    {
+      "rank": 5,
+      "title": "17 TDs, 13-1: Is McCaffrey Already a Hall of Famer?",
+      "chars": 51,
+      "why": "This-season angle; timely but 17 TDs / 13-1 go stale and must be re-checked the morning of posting."
+    }
+  ],
+  "thumb": [
+    {
+      "rank": 1,
+      "number": "1 OF 2",
+      "number_chars": 6,
+      "question": "HALL OF FAMER?",
+      "question_words": 3,
+      "why": "Small sub-line: 8,000 RUSH \u00b7 6,000 REC. Scarcity reads in 1 s; pairs with title #1. Art: drawn 50-yd catch-and-run, brand-colored jerseys, no real number, no real team colors (feedback Long #1)."
+    },
+    {
+      "rank": 2,
+      "number": "8K/6K",
+      "number_chars": 5,
+      "question": "ALREADY IN CANTON?",
+      "question_words": 3,
+      "why": "Stat-first; 'Canton' may lose casuals, so keep HALL OF FAMER in the title. Art: drawn 50-yd catch-and-run, brand-colored jerseys, no real number, no real team colors (feedback Long #1)."
+    },
+    {
+      "rank": 3,
+      "number": "2 EVER",
+      "number_chars": 6,
+      "question": "HALL OF FAMER?",
+      "question_words": 3,
+      "why": "Simplest read; needs the small 8K RUSH / 6K REC line to explain it. Art: drawn 50-yd catch-and-run, brand-colored jerseys, no real number, no real team colors (feedback Long #1)."
+    }
+  ],
+  "notes": [
+    "Suggested cold open: hook #1 as the first sentence over the play, then the play call and 'Touchdown.', then 'Eight thousand rushing yards, six thousand receiving. The other one is Marshall Faulk. And Marshall Faulk is in the Hall of Fame.' (say 'Hall of Fame' once in the open and once in the payoff, or move the Faulk name entirely to the payoff).",
+    "'Second and sixteen' in the draft is not in the verified facts list: Atlas should confirm the down and distance or cut it.",
+    "Hook #1's 'this' must be defined within ~3 s: show '8,000 RUSH + 6,000 REC' on screen during the play.",
+    "8,000/6,000 are thresholds he passed; write '8,000+' if exact career totals appear elsewhere."
+  ]
+}

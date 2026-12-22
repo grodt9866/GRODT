@@ -1,0 +1,48 @@
+{
+  "q1_mccaffrey_injury_2020_wk2": {
+    "game": "Carolina Panthers at Tampa Bay Buccaneers, Sept 20, 2020 (ESPN gameId 401220329)",
+    "final_score": "Buccaneers 31, Panthers 17",
+    "mccaffrey_line": "18 rushes, 59 yds, 2 rushing TDs (long 9); 4 catches, 29 yds (88 scrimmage yds)",
+    "touchdowns": [
+      {"quarter": 3, "clock": "8:36", "down_distance": "1st & Goal", "yard_line": "TB 1", "play_type": "Rush", "yards": 1, "result": "Rushing TD (Slye XP good) -> TB 21, CAR 7"},
+      {"quarter": 4, "clock": "13:25", "down_distance": "4th & 2", "yard_line": "TB 7", "play_type": "Rush (toss around left end per NFL.com)", "yards": 7, "result": "Rushing TD (Slye XP good) -> TB 21, CAR 14"}
+    ],
+    "last_carry": "Q4 13:25, 4th & 2 at TB 7, 7-yard rushing TD. No McCaffrey plays after this in ESPN play-by-play.",
+    "injury_play": {
+      "status": "SOURCES CONFLICT",
+      "nfl_com": "Says he suffered the ankle injury on the 4th-quarter TD play (4th-and-2 toss around left end) and did not return.",
+      "panthers_com": "Rhule said the injury occurred two plays prior to the touchdown when McCaffrey picked up 2 yards on a carry up the middle; he scored on 4th-and-2 with 13:25 left but walked off gingerly.",
+      "candidate_play_per_rhule": {"quarter": 4, "clock": "14:03", "down_distance": "2nd & 4", "yard_line": "TB 9", "play_type": "Rush (shotgun, up the middle)", "yards": 2, "result": "Tackled at TB 7 (J.Pierre-Paul, D.White); followed by 3rd-down incompletion, CAR timeout, then the 7-yd TD"},
+      "espn_ap_recap": "McCaffrey spent most of the fourth quarter on the sideline with a lower leg injury; left early in the 4th quarter. Later diagnosed high ankle sprain (NFL.com: out 4-6 weeks)."
+    },
+    "sources": [
+      "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401220329",
+      "https://www.nfl.com/news/panthers-rb-christian-mccaffrey-suffers-ankle-injury",
+      "https://www.panthers.com/news/christian-mccaffrey-to-miss-multiple-weeks-ankle-injury",
+      "https://www.nfl.com/news/panthers-rb-christian-mccaffrey-out-4-6-weeks-due-to-high-ankle-sprain"
+    ]
+  },
+  "q2_2017_draft_top10": {
+    "confirmed": true,
+    "order": [
+      "1 Cleveland Browns - Myles Garrett, DE",
+      "2 Chicago Bears (from SF) - Mitchell Trubisky, QB",
+      "3 San Francisco 49ers (from CHI) - Solomon Thomas, DE",
+      "4 Jacksonville Jaguars - Leonard Fournette, RB",
+      "5 Tennessee Titans (from LA Rams) - Corey Davis, WR",
+      "6 New York Jets - Jamal Adams, S",
+      "7 Los Angeles Chargers - Mike Williams, WR",
+      "8 Carolina Panthers - Christian McCaffrey, RB",
+      "9 Cincinnati Bengals - John Ross, WR",
+      "10 Kansas City Chiefs (from BUF) - Patrick Mahomes, QB"
+    ],
+    "source": "https://www.nfl.com/news/mike-mayock-s-pick-by-pick-draft-analysis-0ap3000000803412"
+  },
+  "q3_combine_2017": {
+    "confirmed": true,
+    "three_cone_sec": 6.57,
+    "vertical_in": 37.5,
+    "other_on_page": {"forty_sec": 4.48, "bench_reps": 10, "broad_in": 121.0, "short_shuttle_sec": 4.22, "sixty_shuttle_sec": 11.03, "height": "5'11\"", "weight_lbs": 202, "arm_in": 30, "grade": 5.99},
+    "source": "https://web.archive.org/web/20180111023402/http://www.nfl.com/combine/profiles/christian-mccaffrey?id=2557997"
+  }
+}

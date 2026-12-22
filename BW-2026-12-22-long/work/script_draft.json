@@ -1,0 +1,2299 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-22",
+ "slot": "long",
+ "pillar": "KNOWLEDGE",
+ "title": "8,000 Rush, 6,000 Rec Yards: Is McCaffrey a Hall of Famer?",
+ "hook": "Only two players have ever done this. The other one has a gold jacket. Thursday night, second and sixteen. The quarterback flips it short. McCaffrey catches it, and he's gone. Fifty yards. Touchdown.",
+ "paras": [
+  {
+   "ch": 0,
+   "t": "Only two players have ever done this. The other one has a gold jacket. Thursday night, second and sixteen. The quarterback flips it short. McCaffrey catches it, and he's gone. Fifty yards. Touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 1
+     }
+    ],
+    [
+     null,
+     {
+      "k": "chip",
+      "txt": "1 OF 2 EVER \u00b7 8,000 RUSH + 6,000 REC"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "By the end of that night, he was just the second player in NFL history with eight thousand rushing yards and six thousand receiving yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "CAREER \u00b7 THROUGH WEEK 15, 2026",
+      "items": [
+       [
+        8415,
+        "RUSH YDS"
+       ],
+       [
+        6053,
+        "REC YDS"
+       ]
+      ],
+      "src": "ESPN"
+     }
+    ],
+    [
+     "second",
+     {
+      "k": "stamp",
+      "txt": "ONLY 2 EVER"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "The other one is Marshall Faulk. Hall of Fame, class of twenty eleven.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "McCAFFREY",
+      "r": "M. FAULK",
+      "li": [
+       "8,415 RUSH YDS",
+       "6,053 REC YDS"
+      ],
+      "ri": [
+       "12,279 RUSH YDS",
+       "6,875 REC YDS",
+       "HALL OF FAME \u00b7 2011"
+      ],
+      "src": "ESPN \u00b7 PRO FOOTBALL HALL OF FAME"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "McCaffrey called it a huge honor. He says he's probably seen every clip of Faulk.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "ON SPORTSCENTER",
+      "h": "\u201cA HUGE HONOR\u201d",
+      "sub": "VIA BLEACHER REPORT \u00b7 DEC 18",
+      "src": "BLEACHER REPORT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "So here's the question. Is Christian McCaffrey already a Hall of Famer? Or does a running back need more than this? Stay to the end for our answer.",
+   "b": [
+    [
+     null,
+     {
+      "k": "question",
+      "q": "ALREADY A HALL OF FAMER?"
+     }
+    ],
+    [
+     "or",
+     {
+      "k": "vs",
+      "l": "HALL OF FAMER",
+      "r": "NEEDS MORE",
+      "li": [],
+      "ri": []
+     }
+    ],
+    [
+     "stay",
+     {
+      "k": "stamp",
+      "txt": "ANSWER AT THE END"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "This is Christian McCaffrey. From birth to the NFL.",
+   "b": [
+    [
+     null,
+     {
+      "k": "title",
+      "name": "CHRISTIAN McCAFFREY",
+      "sub": "FROM BIRTH TO THE NFL"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Chapter one. Christian Jackson McCaffrey was born on June seventh, nineteen ninety-six, in Denver, Colorado. He grew up just south of there, in Castle Rock.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 1,
+      "name": "BORN",
+      "year": "1996"
+     }
+    ],
+    [
+     "christian",
+     {
+      "k": "map",
+      "pins": [
+       "denver",
+       "castlerock"
+      ],
+      "label": "CASTLE ROCK, COLORADO",
+      "chip": "BORN JUNE 7, 1996 \u00b7 DENVER",
+      "zoom": [
+       333,
+       270,
+       3.0
+      ],
+      "src": "49ERS.COM \u00b7 GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Football was in the house. His dad, Ed, played thirteen seasons in the NFL. For the Giants, the Forty-Niners, and nine of them with the Denver Broncos.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "DAD \u00b7 ED McCAFFREY",
+      "n": 13,
+      "sub": "NFL SEASONS",
+      "src": "CHSAA NOW"
+     }
+    ],
+    [
+     "for",
+     {
+      "k": "ranks",
+      "kick": "ED McCAFFREY \u00b7 HIS NFL TEAMS",
+      "items": [
+       "NEW YORK GIANTS",
+       "SAN FRANCISCO 49ERS",
+       "DENVER BRONCOS \u00b7 9 SEASONS"
+      ],
+      "src": "GOSTANFORD.COM \u00b7 CHSAA NOW"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "His mom, Lisa, played soccer at Stanford. And his grandfather, Dave Sime, won Olympic silver in the hundred meters, in nineteen sixty.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "MOM \u00b7 LISA McCAFFREY",
+      "h": "STANFORD SOCCER",
+      "sub": "1987\u20131990",
+      "src": "GOSTANFORD.COM"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "headline",
+      "kick": "GRANDFATHER \u00b7 DAVE SIME",
+      "h": "1960 OLYMPIC SILVER",
+      "sub": "100 METERS",
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "In nineteen fifty-six, Sime also held the world record in the hundred-yard dash.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DAVE SIME \u00b7 1956",
+      "h": "WORLD-RECORD HOLDER",
+      "sub": "100-YARD DASH",
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Christian was the second of four boys. Speed ran in the family.",
+   "b": [
+    [
+     null,
+     {
+      "k": "ranks",
+      "kick": "THE McCAFFREY BROTHERS",
+      "items": [
+       "MAX",
+       "CHRISTIAN",
+       "DYLAN",
+       "LUKE"
+      ],
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "His older brother, Max, went on to play receiver at Duke.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "BROTHER \u00b7 MAX McCAFFREY",
+      "h": "DUKE RECEIVER",
+      "sub": "THE OLDEST OF THE FOUR",
+      "src": "GOSTANFORD.COM \u00b7 DENVER POST"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "In high school, at Valor Christian, in Highlands Ranch, he played running back, receiver, defensive back, and he punted.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "castlerock",
+       "highlands"
+      ],
+      "label": "HIGHLANDS RANCH, COLORADO",
+      "chip": "VALOR CHRISTIAN \u00b7 2010\u20132013",
+      "zoom": [
+       333,
+       232,
+       3.0
+      ],
+      "src": "GOSTANFORD.COM"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "ranks",
+      "kick": "VALOR CHRISTIAN \u00b7 HIS JOBS",
+      "items": [
+       "RUNNING BACK",
+       "RECEIVER",
+       "DEFENSIVE BACK",
+       "PUNTER"
+      ],
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "As a junior, he scored the only touchdown of the state final.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DEC 1, 2012 \u00b7 5A STATE FINAL",
+      "h": "THE ONLY TD",
+      "sub": "VALOR CHRISTIAN WINS THE TITLE",
+      "src": "DENVER POST (ARCHIVED)"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "As a senior, he ran for one thousand, eight hundred sixty-three yards and twenty-seven touchdowns. And he caught sixteen touchdown passes.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "SENIOR YEAR \u00b7 2013",
+      "items": [
+       [
+        1863,
+        "RUSH YDS"
+       ],
+       [
+        27,
+        "RUSH TD"
+       ],
+       [
+        16,
+        "REC TD"
+       ]
+      ],
+      "src": "DENVER POST"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "When he left, he owned Colorado's records for career touchdowns, a hundred forty-one, and career points, eight hundred forty-eight.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "COLORADO STATE RECORDS \u00b7 CAREER",
+      "items": [
+       [
+        141,
+        "TOUCHDOWNS"
+       ],
+       [
+        848,
+        "POINTS"
+       ]
+      ],
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Valor won four state titles with him, and he was Colorado's Gatorade Player of the Year twice.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "VALOR CHRISTIAN",
+      "h": "4 STATE TITLES",
+      "sub": "GATORADE PLAYER OF THE YEAR: 2012 + 2013",
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Before his senior-year playoffs, Valor was forty-seven and six with him. And he ran the hundred meters in ten point nine two seconds.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "VALOR CHRISTIAN \u00b7 BEFORE HIS SENIOR PLAYOFFS",
+      "items": [
+       [
+        47,
+        "WINS"
+       ],
+       [
+        6,
+        "LOSSES"
+       ],
+       [
+        10.92,
+        "100 METERS \u00b7 SEC",
+        2
+       ]
+      ],
+      "src": "DENVER POST (ARCHIVED)"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Rivals rated him a four-star. He had offers from Ohio State, Notre Dame, Oregon, and more. On May second, twenty thirteen, he picked Stanford, where both of his parents had played.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stars",
+      "n": 4,
+      "sub": "RIVALS \u00b7 NO. 77 NATIONALLY",
+      "src": "RIVALS (ARCHIVED)"
+     }
+    ],
+    [
+     "on",
+     {
+      "k": "map",
+      "pins": [
+       "castlerock",
+       "stanford"
+      ],
+      "line": [
+       "castlerock",
+       "stanford"
+      ],
+      "label": "STANFORD, CALIFORNIA",
+      "chip": "COMMITTED MAY 2, 2013",
+      "zoom": [
+       200,
+       270,
+       1.3
+      ],
+      "src": "DENVER POST (ARCHIVED)"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Chapter two. Stanford. And he didn't wait long. His first college touch, against U C Davis, went fifty-two yards for a touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 2,
+      "name": "STANFORD",
+      "year": "2014\u20132016"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "play",
+      "id": 2
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "In twenty fifteen, he ran for two thousand and nineteen yards. He caught passes for six hundred forty-five more. And he had more than a thousand on kick returns.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "STANFORD \u00b7 2015",
+      "items": [
+       [
+        2019,
+        "RUSH YDS"
+       ],
+       [
+        645,
+        "REC YDS"
+       ],
+       [
+        1070,
+        "KICK RET YDS"
+       ]
+      ],
+      "src": "SPORTS-REFERENCE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "In October, against UCLA, he ran for two hundred forty-three yards and four touchdowns, and returned a kickoff ninety-six yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "OCT 15, 2015 \u00b7 VS UCLA",
+      "items": [
+       [
+        243,
+        "RUSH YDS"
+       ],
+       [
+        4,
+        "RUSH TD"
+       ],
+       [
+        96,
+        "YD KICK RETURN"
+       ]
+      ],
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "He also ran for a hundred yards or more in ten straight games, a Stanford record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2015 \u00b7 STANFORD RECORD",
+      "n": 10,
+      "sub": "STRAIGHT 100-YD RUSHING GAMES",
+      "src": "PRO FOOTBALL HALL OF FAME"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Add it up, and it's three thousand eight hundred sixty-four all-purpose yards. That broke Barry Sanders' college record of three thousand, two hundred fifty.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "FBS ALL-PURPOSE YARDS \u00b7 ONE SEASON",
+      "items": [
+       [
+        "B. SANDERS \u00b7 1988",
+        3250,
+        0
+       ],
+       [
+        "McCAFFREY \u00b7 2015",
+        3864,
+        1
+       ]
+      ],
+      "at": [
+       0.3,
+       0.9
+      ],
+      "dec": 0,
+      "tag": "NEW NCAA RECORD",
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "He finished second in the Heisman voting, behind Derrick Henry.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "2015 HEISMAN TROPHY \u00b7 POINTS",
+      "a": [
+       "DERRICK HENRY",
+       1832
+      ],
+      "b": [
+       "C. McCAFFREY",
+       1539
+      ],
+      "note": "",
+      "src": "ABC7"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "But the A P named him national Player of the Year. Over Henry. Then he took it out on Iowa.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2015 AP PLAYER OF THE YEAR \u00b7 VOTES",
+      "n": 29,
+      "sub": "OF 60 \u00b7 HENRY 16 \u00b7 WATSON 11",
+      "src": "GOSTANFORD.COM"
+     }
+    ],
+    [
+     "over",
+     {
+      "k": "stamp",
+      "txt": "AP PLAYER OF THE YEAR"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Rose Bowl. First play from scrimmage. Hogan finds him, and he outruns everybody. Seventy-five yards. Touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 3
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "He piled up three hundred sixty-eight all-purpose yards. A Rose Bowl record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "ROSE BOWL \u00b7 JAN 1, 2016",
+      "n": 368,
+      "sub": "ALL-PURPOSE YDS \u00b7 ROSE BOWL RECORD",
+      "src": "SI.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "In twenty sixteen, he ran for two hundred eighty-four yards in the Big Game against Cal, including a ninety-yard touchdown run.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 4
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "That season, he led the nation with two hundred eleven point six all-purpose yards a game.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2016 \u00b7 NO. 1 IN THE NATION",
+      "n": 211.6,
+      "dec": 1,
+      "sub": "ALL-PURPOSE YDS PER GAME",
+      "src": "GOSTANFORD.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Then he made a big call. He skipped Stanford's bowl game to get ready for the draft.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DEC 19, 2016",
+      "h": "SKIPPING THE SUN BOWL",
+      "sub": "TO GET READY FOR THE DRAFT",
+      "src": "STANFORD DAILY"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Chapter three. The twenty seventeen draft. At the combine, he ran the forty in four point four eight.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 3,
+      "name": "THE DRAFT",
+      "year": "2017"
+     }
+    ],
+    [
+     "at",
+     {
+      "k": "play",
+      "id": 11
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "He jumped thirty-seven and a half inches, and ran the three-cone drill in six point five seven seconds.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2017 NFL COMBINE",
+      "items": [
+       [
+        37.5,
+        "VERTICAL \u00b7 INCHES",
+        1
+       ],
+       [
+        6.57,
+        "3-CONE \u00b7 SECONDS",
+        2
+       ]
+      ],
+      "src": "NFL.COM (ARCHIVED)"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Seven players went before him. Myles Garrett. Mitchell Trubisky. His Stanford teammate, Solomon Thomas. Leonard Fournette. Corey Davis. Jamal Adams. Mike Williams.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 1,
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Then, at number eight, Carolina took Christian McCaffrey. Two picks later, Kansas City took Patrick Mahomes.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 2,
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "No Colorado high school player had gone that high since Tony Boselli, in nineteen ninety-five. And he was the first Valor Christian player ever drafted.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "PICK 8 \u00b7 2017",
+      "h": "HIGHEST SINCE BOSELLI",
+      "sub": "COLORADO HIGH SCHOOL PLAYERS \u00b7 NO. 2 IN 1995",
+      "src": "CHSAA NOW"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "headline",
+      "kick": "VALOR CHRISTIAN \u00b7 2017",
+      "h": "FIRST EVER DRAFTED",
+      "sub": "FIRST VALOR CHRISTIAN PLAYER IN THE NFL DRAFT",
+      "src": "CHSAA NOW"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Next stop: Charlotte.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "stanford",
+       "charlotte"
+      ],
+      "line": [
+       "stanford",
+       "charlotte"
+      ],
+      "label": "CHARLOTTE, N.C.",
+      "chip": "PICK 8 \u00b7 CAROLINA",
+      "zoom": [
+       480,
+       300,
+       1.0
+      ],
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "In week five of his rookie year, at Detroit, he scored his first NFL touchdown. A six-yard pass from Cam Newton.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 5
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "As a rookie, he caught eighty passes. That was a Panthers rookie record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2017 \u00b7 ROOKIE SEASON",
+      "n": 80,
+      "sub": "CATCHES \u00b7 PANTHERS ROOKIE RECORD",
+      "src": "PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "He added four hundred thirty-five rushing yards and seven touchdowns. And his one thousand and eighty-six scrimmage yards were another Panthers rookie record. Then came year two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2017 \u00b7 ROOKIE",
+      "items": [
+       [
+        435,
+        "RUSH YDS"
+       ],
+       [
+        651,
+        "REC YDS"
+       ],
+       [
+        7,
+        "TOTAL TD"
+       ]
+      ],
+      "src": "PANTHERS.COM"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "count",
+      "kick": "2017 \u00b7 ROOKIE",
+      "n": 1086,
+      "sub": "SCRIMMAGE YDS \u00b7 PANTHERS ROOKIE RECORD",
+      "src": "PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Chapter four. The peak. In twenty eighteen, he ran for one thousand and ninety-eight yards, and caught a hundred and seven passes. Those hundred and seven catches broke the NFL record for a running back.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 4,
+      "name": "THE PEAK",
+      "year": "2018\u20132019"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "stats",
+      "kick": "2018 \u00b7 CAROLINA",
+      "items": [
+       [
+        1098,
+        "RUSH YDS"
+       ],
+       [
+        107,
+        "CATCHES"
+       ]
+      ],
+      "src": "ESPN \u00b7 NFL.COM"
+     }
+    ],
+    [
+     "those",
+     {
+      "k": "stamp",
+      "txt": "RB CATCH RECORD"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "The old mark was Matt Forte's, at a hundred and two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "RB CATCHES IN ONE SEASON",
+      "items": [
+       [
+        "M. FORTE \u00b7 OLD RECORD",
+        102,
+        0
+       ],
+       [
+        "McCAFFREY \u00b7 2018",
+        107,
+        1
+       ]
+      ],
+      "at": [
+       0.3,
+       1.6
+      ],
+      "dec": 0,
+      "tag": "NEW RB RECORD",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Then came twenty nineteen. In week five, against Jacksonville, he broke off an eighty-four yard touchdown run.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 6
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "That day, he had two hundred thirty-seven yards from scrimmage. A Panthers record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "OCT 6, 2019 \u00b7 VS JACKSONVILLE",
+      "n": 237,
+      "sub": "SCRIMMAGE YDS \u00b7 PANTHERS RECORD",
+      "src": "PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "By the end of that season, he had one thousand, three hundred eighty-seven rushing yards, and one thousand and five receiving.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2019 \u00b7 CAROLINA",
+      "items": [
+       [
+        1387,
+        "RUSH YDS"
+       ],
+       [
+        1005,
+        "REC YDS"
+       ]
+      ],
+      "src": "CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "A thousand and a thousand, in one season. Only Roger Craig and Marshall Faulk had done that before him.",
+   "b": [
+    [
+     null,
+     {
+      "k": "ranks",
+      "kick": "1,000 RUSH + 1,000 REC \u00b7 ONE SEASON",
+      "items": [
+       "ROGER CRAIG \u00b7 1985",
+       "MARSHALL FAULK \u00b7 1999",
+       "CHRISTIAN McCAFFREY \u00b7 2019"
+      ],
+      "src": "CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "He also caught a hundred sixteen passes, a new record for a back. And nineteen touchdowns.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2019 \u00b7 CAROLINA",
+      "items": [
+       [
+        116,
+        "CATCHES \u00b7 RB RECORD"
+       ],
+       [
+        19,
+        "TOTAL TD"
+       ]
+      ],
+      "src": "CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "His two thousand, three hundred ninety-two scrimmage yards were the third-most ever in a season, at the time.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2019 \u00b7 SCRIMMAGE YARDS",
+      "n": 2392,
+      "sub": "3RD-MOST EVER IN A SEASON (AT THE TIME)",
+      "src": "CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "A hundred seventeen yards short of Chris Johnson's record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "SCRIMMAGE YARDS \u00b7 ONE SEASON",
+      "items": [
+       [
+        "C. JOHNSON \u00b7 RECORD",
+        2509,
+        0
+       ],
+       [
+        "McCAFFREY \u00b7 2019",
+        2392,
+        1
+       ]
+      ],
+      "at": [
+       0.3,
+       1.4
+      ],
+      "dec": 0,
+      "tag": "117 SHORT",
+      "src": "CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "He became the first Panthers running back ever named first-team All-Pro. And he made his first Pro Bowl. He was twenty-three.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2019 \u00b7 AP ALL-PRO",
+      "h": "FIRST-TEAM ALL-PRO",
+      "sub": "FIRST PANTHERS RB EVER \u00b7 FIRST PRO BOWL",
+      "src": "PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "So, halfway through, here's the case for Canton. A thousand-and-thousand season. A catch record. First-team All-Pro. The other column is still empty. Not for long.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "HALL OF FAMER",
+      "r": "NEEDS MORE",
+      "li": [
+       "1,000 / 1,000 SEASON",
+       "116 CATCHES \u00b7 RB RECORD",
+       "FIRST-TEAM ALL-PRO"
+      ],
+      "ri": [],
+      "atw": [
+       "thousand-and-thousand",
+       "catch",
+       "first-team"
+      ]
+     }
+    ],
+    [
+     "other",
+     {
+      "k": "stamp",
+      "txt": "HALFWAY: 3\u20130"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Chapter five. And then it all fell apart. In April twenty twenty, Carolina made him the highest-paid running back in football. Four years, sixty-four million dollars.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 5,
+      "name": "IT FELL APART",
+      "year": "2020\u20132021"
+     }
+    ],
+    [
+     "april",
+     {
+      "k": "count",
+      "kick": "APRIL 2020 \u00b7 4 YEARS",
+      "n": 64,
+      "pre": "$",
+      "suf": "M",
+      "sub": "HIGHEST-PAID RB IN THE NFL",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "In week two of twenty twenty, at Tampa Bay, he scored on a seven-yard run on fourth down. It was his last carry of the day. A high ankle sprain.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 12
+     }
+    ],
+    [
+     "high",
+     {
+      "k": "injury",
+      "h": "HIGH ANKLE SPRAIN",
+      "sub": "2020 \u00b7 WEEK 2",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Later that year, a thigh injury. In twenty twenty-one, two more trips to injured reserve.",
+   "b": [
+    [
+     null,
+     {
+      "k": "injury",
+      "h": "THIGH",
+      "sub": "2020 \u00b7 OUT THROUGH THE FINALE",
+      "src": "PANTHERS.COM"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "injury",
+      "h": "2 IR STINTS",
+      "sub": "2021",
+      "src": "PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Across those two seasons, Carolina played thirty-three games. He missed twenty-three of them.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2020\u201321 \u00b7 OUT OF 33 GAMES",
+      "n": 23,
+      "sub": "GAMES MISSED",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "In between, he still became the fastest player ever to three thousand rushing and three thousand receiving yards. Fifty-seven games.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "FASTEST EVER TO 3,000 RUSH + 3,000 REC",
+      "n": 57,
+      "sub": "GAMES \u00b7 2021",
+      "src": "PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "On October twentieth, twenty twenty-two, Carolina traded him to San Francisco. For a second, a third, a fourth, and a fifth-round pick.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "charlotte",
+       "santaclara"
+      ],
+      "line": [
+       "charlotte",
+       "santaclara"
+      ],
+      "label": "SAN FRANCISCO 49ERS",
+      "chip": "TRADED \u00b7 OCT 20, 2022",
+      "zoom": [
+       480,
+       300,
+       1.0
+      ],
+      "src": "NFL.COM"
+     }
+    ],
+    [
+     "for",
+     {
+      "k": "headline",
+      "kick": "THE PRICE",
+      "h": "4 DRAFT PICKS",
+      "sub": "2ND \u00b7 3RD \u00b7 4TH \u00b7 5TH ROUND",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "As a Panther, he averaged a hundred thirteen point six scrimmage yards a game, the most of any NFL player over that span.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "PANTHERS CAREER \u00b7 2017\u20132022",
+      "n": 113.6,
+      "dec": 1,
+      "sub": "SCRIMMAGE YDS PER GAME \u00b7 NFL #1 IN THAT SPAN",
+      "src": "PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "On his way out, he said: I'm forever grateful for all of the people who have helped make these past five and a half years so special for me.",
+   "b": [
+    [
+     null,
+     {
+      "k": "quote",
+      "q": "I'm forever grateful for all of the people\u2026",
+      "who": "CHRISTIAN McCAFFREY \u00b7 VIA NFL.COM",
+      "src": "NFL.COM"
+     }
+    ],
+    [
+     "who",
+     {
+      "k": "quote",
+      "q": "\u2026who have helped make these past 5 1/2 years so special for me.",
+      "who": "CHRISTIAN McCAFFREY \u00b7 VIA NFL.COM",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Chapter six. San Francisco. Ten days after the trade, at the Rams, he did something nobody had done since LaDainian Tomlinson in two thousand five. He threw a touchdown, caught a touchdown, and ran for a touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 6,
+      "name": "SAN FRANCISCO",
+      "year": "2022\u20132023"
+     }
+    ],
+    [
+     "ten",
+     {
+      "k": "headline",
+      "kick": "OCT 30, 2022",
+      "h": "AT THE RAMS",
+      "sub": "10 DAYS AFTER THE TRADE",
+      "src": "NFL.COM"
+     }
+    ],
+    [
+     "nobody",
+     {
+      "k": "headline",
+      "kick": "PASS TD + CATCH TD + RUSH TD",
+      "h": "FIRST SINCE TOMLINSON",
+      "sub": "LADAINIAN TOMLINSON, 2005",
+      "src": "NFL.COM"
+     }
+    ],
+    [
+     "threw",
+     {
+      "k": "ranks",
+      "kick": "ONE GAME \u00b7 THREE WAYS",
+      "items": [
+       "THREW A TD",
+       "CAUGHT A TD",
+       "RAN FOR A TD"
+      ],
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "The throw came first. A halfback pass, thirty-four yards to Brandon Aiyuk.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 7
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "In eleven games for the Niners that year, he ran for seven hundred forty-six yards, and caught passes for four hundred sixty-four more.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2022 \u00b7 SAN FRANCISCO",
+      "items": [
+       [
+        11,
+        "GAMES"
+       ],
+       [
+        746,
+        "RUSH YDS"
+       ],
+       [
+        464,
+        "REC YDS"
+       ]
+      ],
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "That season ended in Philadelphia, in the NFC title game. He scored the Niners' only touchdown, on a twenty-three-yard run. They lost, thirty-one to seven.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "santaclara",
+       "phila"
+      ],
+      "line": [
+       "santaclara",
+       "phila"
+      ],
+      "label": "NFC CHAMPIONSHIP",
+      "chip": "AT PHILADELPHIA \u00b7 JAN 29, 2023",
+      "zoom": [
+       480,
+       300,
+       1.0
+      ],
+      "src": "ESPN"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "headline",
+      "kick": "NFC CHAMPIONSHIP \u00b7 JAN 29, 2023",
+      "h": "23-YD TD RUN",
+      "sub": "THE NINERS' ONLY TOUCHDOWN",
+      "src": "ESPN"
+     }
+    ],
+    [
+     "they",
+     {
+      "k": "score",
+      "kick": "NFC CHAMPIONSHIP \u00b7 FINAL",
+      "a": [
+       "EAGLES",
+       31
+      ],
+      "b": [
+       "49ERS",
+       7
+      ],
+      "note": "AT PHILADELPHIA",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "In twenty twenty-three, he led the NFL in rushing, with one thousand, four hundred fifty-nine yards. And twenty-one total touchdowns.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2023 \u00b7 SAN FRANCISCO",
+      "items": [
+       [
+        1459,
+        "RUSH YDS \u00b7 NFL #1"
+       ],
+       [
+        21,
+        "TOTAL TD"
+       ]
+      ],
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "He was a unanimous first-team All-Pro. And counting the playoffs, he scored twenty-six touchdowns, breaking Jerry Rice's team record of twenty-three.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2023 \u00b7 AP ALL-PRO",
+      "h": "UNANIMOUS",
+      "sub": "FIRST-TEAM RUNNING BACK",
+      "src": "49ERS.COM"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "bars",
+      "kick": "49ERS TDS IN ONE SEASON \u00b7 INCL. PLAYOFFS",
+      "items": [
+       [
+        "J. RICE \u00b7 OLD RECORD",
+        23,
+        0
+       ],
+       [
+        "McCAFFREY \u00b7 2023",
+        26,
+        1
+       ]
+      ],
+      "at": [
+       0.3,
+       0.9
+      ],
+      "dec": 0,
+      "tag": "NEW 49ERS RECORD",
+      "src": "49ERS.COM \u00b7 ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "He scored in seventeen straight games, counting the playoffs. That tied Lenny Moore's NFL record. Number seventeen came on a two-yard run against Cincinnati.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "GAMES IN A ROW WITH A TD \u00b7 INCL. PLAYOFFS",
+      "n": 17,
+      "sub": "TIED LENNY MOORE'S NFL RECORD",
+      "src": "NFL.COM"
+     }
+    ],
+    [
+     "number",
+     {
+      "k": "play",
+      "id": 8
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "He was named Offensive Player of the Year. The first Niner to win it since Jerry Rice.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2023 \u00b7 AP AWARD",
+      "h": "OFFENSIVE POY",
+      "sub": "FIRST 49ER SINCE JERRY RICE, 1993",
+      "src": "NFL.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Chapter seven. Super Bowl fifty-eight, against Kansas City. In the second quarter, receiver Jauan Jennings threw him a twenty-one-yard touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 7,
+      "name": "SUPER BOWL",
+      "year": "2024\u20132026"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "play",
+      "id": 9
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "He finished with a hundred sixty yards from scrimmage. In overtime, he caught a twenty-four-yard pass to the Kansas City twenty-six. But he had also lost a fumble. And Kansas City won it in overtime, twenty-five to twenty-two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "SUPER BOWL LVIII \u00b7 McCAFFREY",
+      "items": [
+       [
+        80,
+        "RUSH YDS"
+       ],
+       [
+        80,
+        "REC YDS"
+       ],
+       [
+        1,
+        "FUMBLE LOST"
+       ]
+      ],
+      "src": "ESPN"
+     }
+    ],
+    [
+     "overtime",
+     {
+      "k": "headline",
+      "kick": "SUPER BOWL LVIII \u00b7 OVERTIME",
+      "h": "24-YARD CATCH",
+      "sub": "TO THE KANSAS CITY 26",
+      "src": "ESPN"
+     }
+    ],
+    [
+     "lost",
+     {
+      "k": "stamp",
+      "txt": "1 FUMBLE LOST"
+     }
+    ],
+    [
+     "won",
+     {
+      "k": "score",
+      "kick": "SUPER BOWL LVIII \u00b7 FINAL (OT)",
+      "a": [
+       "CHIEFS",
+       25
+      ],
+      "b": [
+       "49ERS",
+       22
+      ],
+      "note": "LAS VEGAS \u00b7 FEB 11, 2024",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "That summer, he signed an extension that kept him the highest-paid back. Then his Achilles and calf flared up. Then a knee injury in Buffalo. He played four games all year.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "JUNE 2024 \u00b7 2 YEARS",
+      "h": "$38M EXTENSION",
+      "sub": "STILL THE HIGHEST-PAID RB",
+      "src": "ABC7 NEWS"
+     }
+    ],
+    [
+     "then",
+     {
+      "k": "injury",
+      "h": "ACHILLES + CALF",
+      "sub": "IR \u00b7 SEPT 14, 2024",
+      "src": "CBS NEWS"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "count",
+      "kick": "2024 SEASON \u00b7 KNEE (PCL) AT BUFFALO",
+      "n": 4,
+      "sub": "GAMES PLAYED",
+      "src": "ESPN \u00b7 CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "Then came the comeback. In twenty twenty-five, he started all seventeen games. One thousand, two hundred and two rushing yards. A hundred and two catches. Two thousand, one hundred twenty-six from scrimmage.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2025",
+      "h": "THE COMEBACK",
+      "sub": "ALL 17 GAMES",
+      "src": "49ERS.COM"
+     }
+    ],
+    [
+     "one",
+     {
+      "k": "stats",
+      "kick": "2025 \u00b7 ALL 17 GAMES",
+      "items": [
+       [
+        1202,
+        "RUSH YDS"
+       ],
+       [
+        102,
+        "CATCHES"
+       ],
+       [
+        2126,
+        "SCRIMMAGE YDS"
+       ]
+      ],
+      "src": "49ERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "He was named Comeback Player of the Year, and first-team All-Pro again.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2025 \u00b7 AP AWARDS",
+      "h": "COMEBACK POY",
+      "sub": "+ FIRST-TEAM ALL-PRO",
+      "src": "49ERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "In the playoffs, he caught two touchdowns in a Wild Card win at Philadelphia. A week later, Seattle beat them, forty-one to six.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "WILD CARD \u00b7 AT PHILADELPHIA",
+      "h": "2 TD CATCHES",
+      "sub": "49ERS 23, EAGLES 19",
+      "src": "ESPN"
+     }
+    ],
+    [
+     "week",
+     {
+      "k": "score",
+      "kick": "DIVISIONAL ROUND \u00b7 AT SEATTLE",
+      "a": [
+       "SEAHAWKS",
+       41
+      ],
+      "b": [
+       "49ERS",
+       6
+      ],
+      "note": "SEASON OVER",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "And this season, through fourteen games, he has seventeen touchdowns. That's third in the NFL. The Niners are thirteen and one.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2026 \u00b7 THROUGH WEEK 15",
+      "items": [
+       [
+        826,
+        "RUSH YDS"
+       ],
+       [
+        663,
+        "REC YDS"
+       ],
+       [
+        17,
+        "TOTAL TD \u00b7 NFL #3"
+       ]
+      ],
+      "src": "ESPN"
+     }
+    ],
+    [
+     "niners",
+     {
+      "k": "stamp",
+      "txt": "49ERS: 13\u20131"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 10,
+   "t": "Which brings us back to Thursday night. A fifty-yard touchdown. And, by the end of the night, a spot in a club with Marshall Faulk.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 10
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "Chapter eight. The verdict. First, the case for.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 8,
+      "name": "THE VERDICT",
+      "year": "FOR + AGAINST"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "He's one of only two players with eight thousand rushing and six thousand receiving yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "8,000 RUSH + 6,000 REC YDS",
+      "n": 2,
+      "sub": "PLAYERS EVER \u00b7 McCAFFREY + FAULK",
+      "src": "YAHOO SPORTS / STATMUSE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "One of three with a thousand-and-thousand season.",
+   "b": [
+    [
+     null,
+     {
+      "k": "ranks",
+      "kick": "1,000 RUSH + 1,000 REC \u00b7 ONE SEASON",
+      "items": [
+       "ROGER CRAIG \u00b7 1985",
+       "MARSHALL FAULK \u00b7 1999",
+       "CHRISTIAN McCAFFREY \u00b7 2019"
+      ],
+      "src": "CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "Three times first-team All-Pro. And the twenty twenty-three Offensive Player of the Year.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2019 \u00b7 2023 \u00b7 2025",
+      "h": "3 FIRST-TEAM ALL-PROS",
+      "sub": "+ 2023 OFFENSIVE PLAYER OF THE YEAR",
+      "src": "49ERS.COM \u00b7 PANTHERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "A hundred fourteen point eight scrimmage yards a game. That out-produces Saquon Barkley, at ninety-eight point seven. Derrick Henry, ninety-five. And Alvin Kamara, ninety point three.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "CAREER SCRIMMAGE YDS PER GAME",
+      "n": 114.8,
+      "dec": 1,
+      "sub": "McCAFFREY \u00b7 THROUGH WEEK 15, 2026",
+      "src": "ESPN \u00b7 OUR MATH"
+     }
+    ],
+    [
+     "that",
+     {
+      "k": "bars",
+      "kick": "CAREER SCRIMMAGE YDS PER GAME \u00b7 THRU WK 15, 2026",
+      "items": [
+       [
+        "McCAFFREY",
+        114.8,
+        1
+       ],
+       [
+        "S. BARKLEY",
+        98.7,
+        0
+       ],
+       [
+        "D. HENRY",
+        95.0,
+        0
+       ],
+       [
+        "A. KAMARA",
+        90.3,
+        0
+       ]
+      ],
+      "at": [
+       0.2,
+       1.2,
+       3.2,
+       4.6
+      ],
+      "dec": 1,
+      "tag": "",
+      "src": "ESPN CAREER TOTALS \u00b7 OUR MATH"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "Now the case against. Three of his seasons were wrecked by injuries.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "HALL OF FAMER",
+      "r": "NEEDS MORE",
+      "li": [
+       "8,000 / 6,000 CLUB",
+       "3 FIRST-TEAM ALL-PROS",
+       "2023 OFFENSIVE POY"
+      ],
+      "ri": [
+       "3 SEASONS WRECKED BY INJURY"
+      ],
+      "keepL": true,
+      "src": "ESPN \u00b7 NFL.COM \u00b7 49ERS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "His eight thousand, four hundred fifteen rushing yards trail Faulk, with over twelve thousand, and Henry, with almost fourteen thousand.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "CAREER RUSHING YARDS \u00b7 THRU WK 15, 2026",
+      "items": [
+       [
+        "McCAFFREY",
+        8415,
+        1
+       ],
+       [
+        "M. FAULK",
+        12279,
+        0
+       ],
+       [
+        "D. HENRY",
+        13960,
+        0
+       ]
+      ],
+      "at": [
+       0.3,
+       2.6,
+       4.6
+      ],
+      "dec": 0,
+      "tag": "",
+      "src": "ESPN \u00b7 PRO FOOTBALL HALL OF FAME"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "And McCaffrey still has no ring.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "HALL OF FAMER",
+      "r": "NEEDS MORE",
+      "li": [
+       "8,000 / 6,000 CLUB",
+       "3 FIRST-TEAM ALL-PROS",
+       "2023 OFFENSIVE POY"
+      ],
+      "ri": [
+       "3 SEASONS WRECKED BY INJURY",
+       "8,415 RUSH YDS \u00b7 BEHIND FAULK",
+       "NO RING"
+      ],
+      "keep": true,
+      "src": "ESPN \u00b7 NFL.COM \u00b7 49ERS.COM"
+     }
+    ],
+    [
+     "no",
+     {
+      "k": "stamp",
+      "txt": "NO RING"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "So, is he already a Hall of Famer? Our take: yes.",
+   "b": [
+    [
+     null,
+     {
+      "k": "question",
+      "q": "ALREADY A HALL OF FAMER?",
+      "kick": "THE VERDICT"
+     }
+    ],
+    [
+     "our",
+     {
+      "k": "stamp",
+      "txt": "OUR TAKE: YES"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "Two major awards. Three first-team All-Pros. And a club whose only other member is in Canton.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "THE CASE \u00b7 OUR TAKE",
+      "items": [
+       [
+        2,
+        "AP AWARDS"
+       ],
+       [
+        3,
+        "1ST-TEAM ALL-PROS"
+       ],
+       [
+        2,
+        "IN THE 8K/6K CLUB"
+       ]
+      ],
+      "src": "49ERS.COM \u00b7 PANTHERS.COM \u00b7 YAHOO SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "That's a Hall of Fame r\u00e9sum\u00e9. A ring would just make it unanimous.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "HALL OF FAMER",
+      "r": "NEEDS MORE",
+      "li": [
+       "8,000 / 6,000 CLUB",
+       "3 FIRST-TEAM ALL-PROS",
+       "OPOY + COMEBACK POY"
+      ],
+      "ri": [
+       "3 SEASONS WRECKED BY INJURY",
+       "8,415 RUSH YDS \u00b7 BEHIND FAULK",
+       "NO RING YET"
+      ],
+      "keep": true,
+      "win": "l",
+      "winDelay": 0.6
+     }
+    ],
+    [
+     "ring",
+     {
+      "k": "stamp",
+      "txt": "OUR TAKE: HALL OF FAMER"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "So what do you think? Comment Canton if he's in already, or ring if he needs one.",
+   "b": [
+    [
+     null,
+     {
+      "k": "debate",
+      "a": "CANTON",
+      "b": "RING"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "And send this to the Niners fan who still calls him injury-prone.",
+   "b": [
+    [
+     null,
+     {
+      "k": "question",
+      "kick": "SHARE IT",
+      "q": "SEND THIS TO A NINERS FAN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 11,
+   "t": "Follow for more.",
+   "b": [
+    [
+     null,
+     {
+      "k": "end"
+     }
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "Only two players have ever done this. The other one has a gold jacket. Thursday night, second and sixteen. The quarterback flips it short. McCaffrey catches it, and he's gone. Fifty yards. Touchdown.",
+  "By the end of that night, he was just the second player in NFL history with eight thousand rushing yards and six thousand receiving yards.",
+  "The other one is Marshall Faulk. Hall of Fame, class of twenty eleven.",
+  "McCaffrey called it a huge honor. He says he's probably seen every clip of Faulk.",
+  "So here's the question. Is Christian McCaffrey already a Hall of Famer? Or does a running back need more than this? Stay to the end for our answer.",
+  "This is Christian McCaffrey. From birth to the NFL.",
+  "Chapter one. Christian Jackson McCaffrey was born on June seventh, nineteen ninety-six, in Denver, Colorado. He grew up just south of there, in Castle Rock.",
+  "Football was in the house. His dad, Ed, played thirteen seasons in the NFL. For the Giants, the Forty-Niners, and nine of them with the Denver Broncos.",
+  "His mom, Lisa, played soccer at Stanford. And his grandfather, Dave Sime, won Olympic silver in the hundred meters, in nineteen sixty.",
+  "In nineteen fifty-six, Sime also held the world record in the hundred-yard dash.",
+  "Christian was the second of four boys. Speed ran in the family.",
+  "His older brother, Max, went on to play receiver at Duke.",
+  "In high school, at Valor Christian, in Highlands Ranch, he played running back, receiver, defensive back, and he punted.",
+  "As a junior, he scored the only touchdown of the state final.",
+  "As a senior, he ran for one thousand, eight hundred sixty-three yards and twenty-seven touchdowns. And he caught sixteen touchdown passes.",
+  "When he left, he owned Colorado's records for career touchdowns, a hundred forty-one, and career points, eight hundred forty-eight.",
+  "Valor won four state titles with him, and he was Colorado's Gatorade Player of the Year twice.",
+  "Before his senior-year playoffs, Valor was forty-seven and six with him. And he ran the hundred meters in ten point nine two seconds.",
+  "Rivals rated him a four-star. He had offers from Ohio State, Notre Dame, Oregon, and more. On May second, twenty thirteen, he picked Stanford, where both of his parents had played.",
+  "Chapter two. Stanford. And he didn't wait long. His first college touch, against U C Davis, went fifty-two yards for a touchdown.",
+  "In twenty fifteen, he ran for two thousand and nineteen yards. He caught passes for six hundred forty-five more. And he had more than a thousand on kick returns.",
+  "In October, against UCLA, he ran for two hundred forty-three yards and four touchdowns, and returned a kickoff ninety-six yards.",
+  "He also ran for a hundred yards or more in ten straight games, a Stanford record.",
+  "Add it up, and it's three thousand eight hundred sixty-four all-purpose yards. That broke Barry Sanders' college record of three thousand, two hundred fifty.",
+  "He finished second in the Heisman voting, behind Derrick Henry.",
+  "But the A P named him national Player of the Year. Over Henry. Then he took it out on Iowa.",
+  "Rose Bowl. First play from scrimmage. Hogan finds him, and he outruns everybody. Seventy-five yards. Touchdown.",
+  "He piled up three hundred sixty-eight all-purpose yards. A Rose Bowl record.",
+  "In twenty sixteen, he ran for two hundred eighty-four yards in the Big Game against Cal, including a ninety-yard touchdown run.",
+  "That season, he led the nation with two hundred eleven point six all-purpose yards a game.",
+  "Then he made a big call. He skipped Stanford's bowl game to get ready for the draft.",
+  "Chapter three. The twenty seventeen draft. At the combine, he ran the forty in four point four eight.",
+  "He jumped thirty-seven and a half inches, and ran the three-cone drill in six point five seven seconds.",
+  "Seven players went before him. Myles Garrett. Mitchell Trubisky. His Stanford teammate, Solomon Thomas. Leonard Fournette. Corey Davis. Jamal Adams. Mike Williams.",
+  "Then, at number eight, Carolina took Christian McCaffrey. Two picks later, Kansas City took Patrick Mahomes.",
+  "No Colorado high school player had gone that high since Tony Boselli, in nineteen ninety-five. And he was the first Valor Christian player ever drafted.",
+  "Next stop: Charlotte.",
+  "In week five of his rookie year, at Detroit, he scored his first NFL touchdown. A six-yard pass from Cam Newton.",
+  "As a rookie, he caught eighty passes. That was a Panthers rookie record.",
+  "He added four hundred thirty-five rushing yards and seven touchdowns. And his one thousand and eighty-six scrimmage yards were another Panthers rookie record. Then came year two.",
+  "Chapter four. The peak. In twenty eighteen, he ran for one thousand and ninety-eight yards, and caught a hundred and seven passes. Those hundred and seven catches broke the NFL record for a running back.",
+  "The old mark was Matt Forte's, at a hundred and two.",
+  "Then came twenty nineteen. In week five, against Jacksonville, he broke off an eighty-four yard touchdown run.",
+  "That day, he had two hundred thirty-seven yards from scrimmage. A Panthers record.",
+  "By the end of that season, he had one thousand, three hundred eighty-seven rushing yards, and one thousand and five receiving.",
+  "A thousand and a thousand, in one season. Only Roger Craig and Marshall Faulk had done that before him.",
+  "He also caught a hundred sixteen passes, a new record for a back. And nineteen touchdowns.",
+  "His two thousand, three hundred ninety-two scrimmage yards were the third-most ever in a season, at the time.",
+  "A hundred seventeen yards short of Chris Johnson's record.",
+  "He became the first Panthers running back ever named first-team All-Pro. And he made his first Pro Bowl. He was twenty-three.",
+  "So, halfway through, here's the case for Canton. A thousand-and-thousand season. A catch record. First-team All-Pro. The other column is still empty. Not for long.",
+  "Chapter five. And then it all fell apart. In April twenty twenty, Carolina made him the highest-paid running back in football. Four years, sixty-four million dollars.",
+  "In week two of twenty twenty, at Tampa Bay, he scored on a seven-yard run on fourth down. It was his last carry of the day. A high ankle sprain.",
+  "Later that year, a thigh injury. In twenty twenty-one, two more trips to injured reserve.",
+  "Across those two seasons, Carolina played thirty-three games. He missed twenty-three of them.",
+  "In between, he still became the fastest player ever to three thousand rushing and three thousand receiving yards. Fifty-seven games.",
+  "On October twentieth, twenty twenty-two, Carolina traded him to San Francisco. For a second, a third, a fourth, and a fifth-round pick.",
+  "As a Panther, he averaged a hundred thirteen point six scrimmage yards a game, the most of any NFL player over that span.",
+  "On his way out, he said: I'm forever grateful for all of the people who have helped make these past five and a half years so special for me.",
+  "Chapter six. San Francisco. Ten days after the trade, at the Rams, he did something nobody had done since LaDainian Tomlinson in two thousand five. He threw a touchdown, caught a touchdown, and ran for a touchdown.",
+  "The throw came first. A halfback pass, thirty-four yards to Brandon Aiyuk.",
+  "In eleven games for the Niners that year, he ran for seven hundred forty-six yards, and caught passes for four hundred sixty-four more.",
+  "That season ended in Philadelphia, in the NFC title game. He scored the Niners' only touchdown, on a twenty-three-yard run. They lost, thirty-one to seven.",
+  "In twenty twenty-three, he led the NFL in rushing, with one thousand, four hundred fifty-nine yards. And twenty-one total touchdowns.",
+  "He was a unanimous first-team All-Pro. And counting the playoffs, he scored twenty-six touchdowns, breaking Jerry Rice's team record of twenty-three.",
+  "He scored in seventeen straight games, counting the playoffs. That tied Lenny Moore's NFL record. Number seventeen came on a two-yard run against Cincinnati.",
+  "He was named Offensive Player of the Year. The first Niner to win it since Jerry Rice.",
+  "Chapter seven. Super Bowl fifty-eight, against Kansas City. In the second quarter, receiver Jauan Jennings threw him a twenty-one-yard touchdown.",
+  "He finished with a hundred sixty yards from scrimmage. In overtime, he caught a twenty-four-yard pass to the Kansas City twenty-six. But he had also lost a fumble. And Kansas City won it in overtime, twenty-five to twenty-two.",
+  "That summer, he signed an extension that kept him the highest-paid back. Then his Achilles and calf flared up. Then a knee injury in Buffalo. He played four games all year.",
+  "Then came the comeback. In twenty twenty-five, he started all seventeen games. One thousand, two hundred and two rushing yards. A hundred and two catches. Two thousand, one hundred twenty-six from scrimmage.",
+  "He was named Comeback Player of the Year, and first-team All-Pro again.",
+  "In the playoffs, he caught two touchdowns in a Wild Card win at Philadelphia. A week later, Seattle beat them, forty-one to six.",
+  "And this season, through fourteen games, he has seventeen touchdowns. That's third in the NFL. The Niners are thirteen and one.",
+  "Which brings us back to Thursday night. A fifty-yard touchdown. And, by the end of the night, a spot in a club with Marshall Faulk.",
+  "Chapter eight. The verdict. First, the case for.",
+  "He's one of only two players with eight thousand rushing and six thousand receiving yards.",
+  "One of three with a thousand-and-thousand season.",
+  "Three times first-team All-Pro. And the twenty twenty-three Offensive Player of the Year.",
+  "A hundred fourteen point eight scrimmage yards a game. That out-produces Saquon Barkley, at ninety-eight point seven. Derrick Henry, ninety-five. And Alvin Kamara, ninety point three.",
+  "Now the case against. Three of his seasons were wrecked by injuries.",
+  "His eight thousand, four hundred fifteen rushing yards trail Faulk, with over twelve thousand, and Henry, with almost fourteen thousand.",
+  "And McCaffrey still has no ring.",
+  "So, is he already a Hall of Famer? Our take: yes.",
+  "Two major awards. Three first-team All-Pros. And a club whose only other member is in Canton.",
+  "That's a Hall of Fame r\u00e9sum\u00e9. A ring would just make it unanimous.",
+  "So what do you think? Comment Canton if he's in already, or ring if he needs one.",
+  "And send this to the Niners fan who still calls him injury-prone.",
+  "Follow for more."
+ ],
+ "narration": "Only two players have ever done this. The other one has a gold jacket. Thursday night, second and sixteen. The quarterback flips it short. McCaffrey catches it, and he's gone. Fifty yards. Touchdown. By the end of that night, he was just the second player in NFL history with eight thousand rushing yards and six thousand receiving yards. The other one is Marshall Faulk. Hall of Fame, class of twenty eleven. McCaffrey called it a huge honor. He says he's probably seen every clip of Faulk. So here's the question. Is Christian McCaffrey already a Hall of Famer? Or does a running back need more than this? Stay to the end for our answer. This is Christian McCaffrey. From birth to the NFL. Chapter one. Christian Jackson McCaffrey was born on June seventh, nineteen ninety-six, in Denver, Colorado. He grew up just south of there, in Castle Rock. Football was in the house. His dad, Ed, played thirteen seasons in the NFL. For the Giants, the Forty-Niners, and nine of them with the Denver Broncos. His mom, Lisa, played soccer at Stanford. And his grandfather, Dave Sime, won Olympic silver in the hundred meters, in nineteen sixty. In nineteen fifty-six, Sime also held the world record in the hundred-yard dash. Christian was the second of four boys. Speed ran in the family. His older brother, Max, went on to play receiver at Duke. In high school, at Valor Christian, in Highlands Ranch, he played running back, receiver, defensive back, and he punted. As a junior, he scored the only touchdown of the state final. As a senior, he ran for one thousand, eight hundred sixty-three yards and twenty-seven touchdowns. And he caught sixteen touchdown passes. When he left, he owned Colorado's records for career touchdowns, a hundred forty-one, and career points, eight hundred forty-eight. Valor won four state titles with him, and he was Colorado's Gatorade Player of the Year twice. Before his senior-year playoffs, Valor was forty-seven and six with him. And he ran the hundred meters in ten point nine two seconds. Rivals rated him a four-star. He had offers from Ohio State, Notre Dame, Oregon, and more. On May second, twenty thirteen, he picked Stanford, where both of his parents had played. Chapter two. Stanford. And he didn't wait long. His first college touch, against U C Davis, went fifty-two yards for a touchdown. In twenty fifteen, he ran for two thousand and nineteen yards. He caught passes for six hundred forty-five more. And he had more than a thousand on kick returns. In October, against UCLA, he ran for two hundred forty-three yards and four touchdowns, and returned a kickoff ninety-six yards. He also ran for a hundred yards or more in ten straight games, a Stanford record. Add it up, and it's three thousand eight hundred sixty-four all-purpose yards. That broke Barry Sanders' college record of three thousand, two hundred fifty. He finished second in the Heisman voting, behind Derrick Henry. But the A P named him national Player of the Year. Over Henry. Then he took it out on Iowa. Rose Bowl. First play from scrimmage. Hogan finds him, and he outruns everybody. Seventy-five yards. Touchdown. He piled up three hundred sixty-eight all-purpose yards. A Rose Bowl record. In twenty sixteen, he ran for two hundred eighty-four yards in the Big Game against Cal, including a ninety-yard touchdown run. That season, he led the nation with two hundred eleven point six all-purpose yards a game. Then he made a big call. He skipped Stanford's bowl game to get ready for the draft. Chapter three. The twenty seventeen draft. At the combine, he ran the forty in four point four eight. He jumped thirty-seven and a half inches, and ran the three-cone drill in six point five seven seconds. Seven players went before him. Myles Garrett. Mitchell Trubisky. His Stanford teammate, Solomon Thomas. Leonard Fournette. Corey Davis. Jamal Adams. Mike Williams. Then, at number eight, Carolina took Christian McCaffrey. Two picks later, Kansas City took Patrick Mahomes. No Colorado high school player had gone that high since Tony Boselli, in nineteen ninety-five. And he was the first Valor Christian player ever drafted. Next stop: Charlotte. In week five of his rookie year, at Detroit, he scored his first NFL touchdown. A six-yard pass from Cam Newton. As a rookie, he caught eighty passes. That was a Panthers rookie record. He added four hundred thirty-five rushing yards and seven touchdowns. And his one thousand and eighty-six scrimmage yards were another Panthers rookie record. Then came year two. Chapter four. The peak. In twenty eighteen, he ran for one thousand and ninety-eight yards, and caught a hundred and seven passes. Those hundred and seven catches broke the NFL record for a running back. The old mark was Matt Forte's, at a hundred and two. Then came twenty nineteen. In week five, against Jacksonville, he broke off an eighty-four yard touchdown run. That day, he had two hundred thirty-seven yards from scrimmage. A Panthers record. By the end of that season, he had one thousand, three hundred eighty-seven rushing yards, and one thousand and five receiving. A thousand and a thousand, in one season. Only Roger Craig and Marshall Faulk had done that before him. He also caught a hundred sixteen passes, a new record for a back. And nineteen touchdowns. His two thousand, three hundred ninety-two scrimmage yards were the third-most ever in a season, at the time. A hundred seventeen yards short of Chris Johnson's record. He became the first Panthers running back ever named first-team All-Pro. And he made his first Pro Bowl. He was twenty-three. So, halfway through, here's the case for Canton. A thousand-and-thousand season. A catch record. First-team All-Pro. The other column is still empty. Not for long. Chapter five. And then it all fell apart. In April twenty twenty, Carolina made him the highest-paid running back in football. Four years, sixty-four million dollars. In week two of twenty twenty, at Tampa Bay, he scored on a seven-yard run on fourth down. It was his last carry of the day. A high ankle sprain. Later that year, a thigh injury. In twenty twenty-one, two more trips to injured reserve. Across those two seasons, Carolina played thirty-three games. He missed twenty-three of them. In between, he still became the fastest player ever to three thousand rushing and three thousand receiving yards. Fifty-seven games. On October twentieth, twenty twenty-two, Carolina traded him to San Francisco. For a second, a third, a fourth, and a fifth-round pick. As a Panther, he averaged a hundred thirteen point six scrimmage yards a game, the most of any NFL player over that span. On his way out, he said: I'm forever grateful for all of the people who have helped make these past five and a half years so special for me. Chapter six. San Francisco. Ten days after the trade, at the Rams, he did something nobody had done since LaDainian Tomlinson in two thousand five. He threw a touchdown, caught a touchdown, and ran for a touchdown. The throw came first. A halfback pass, thirty-four yards to Brandon Aiyuk. In eleven games for the Niners that year, he ran for seven hundred forty-six yards, and caught passes for four hundred sixty-four more. That season ended in Philadelphia, in the NFC title game. He scored the Niners' only touchdown, on a twenty-three-yard run. They lost, thirty-one to seven. In twenty twenty-three, he led the NFL in rushing, with one thousand, four hundred fifty-nine yards. And twenty-one total touchdowns. He was a unanimous first-team All-Pro. And counting the playoffs, he scored twenty-six touchdowns, breaking Jerry Rice's team record of twenty-three. He scored in seventeen straight games, counting the playoffs. That tied Lenny Moore's NFL record. Number seventeen came on a two-yard run against Cincinnati. He was named Offensive Player of the Year. The first Niner to win it since Jerry Rice. Chapter seven. Super Bowl fifty-eight, against Kansas City. In the second quarter, receiver Jauan Jennings threw him a twenty-one-yard touchdown. He finished with a hundred sixty yards from scrimmage. In overtime, he caught a twenty-four-yard pass to the Kansas City twenty-six. But he had also lost a fumble. And Kansas City won it in overtime, twenty-five to twenty-two. That summer, he signed an extension that kept him the highest-paid back. Then his Achilles and calf flared up. Then a knee injury in Buffalo. He played four games all year. Then came the comeback. In twenty twenty-five, he started all seventeen games. One thousand, two hundred and two rushing yards. A hundred and two catches. Two thousand, one hundred twenty-six from scrimmage. He was named Comeback Player of the Year, and first-team All-Pro again. In the playoffs, he caught two touchdowns in a Wild Card win at Philadelphia. A week later, Seattle beat them, forty-one to six. And this season, through fourteen games, he has seventeen touchdowns. That's third in the NFL. The Niners are thirteen and one. Which brings us back to Thursday night. A fifty-yard touchdown. And, by the end of the night, a spot in a club with Marshall Faulk. Chapter eight. The verdict. First, the case for. He's one of only two players with eight thousand rushing and six thousand receiving yards. One of three with a thousand-and-thousand season. Three times first-team All-Pro. And the twenty twenty-three Offensive Player of the Year. A hundred fourteen point eight scrimmage yards a game. That out-produces Saquon Barkley, at ninety-eight point seven. Derrick Henry, ninety-five. And Alvin Kamara, ninety point three. Now the case against. Three of his seasons were wrecked by injuries. His eight thousand, four hundred fifteen rushing yards trail Faulk, with over twelve thousand, and Henry, with almost fourteen thousand. And McCaffrey still has no ring. So, is he already a Hall of Famer? Our take: yes. Two major awards. Three first-team All-Pros. And a club whose only other member is in Canton. That's a Hall of Fame r\u00e9sum\u00e9. A ring would just make it unanimous. So what do you think? Comment Canton if he's in already, or ring if he needs one. And send this to the Niners fan who still calls him injury-prone. Follow for more."
+}

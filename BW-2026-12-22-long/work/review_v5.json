@@ -1,0 +1,44 @@
+{"brand":"BENCHWARMER",
+"overall":"v5 (10:57, 1920x1080, -15.2 LUFS) fixes the one real blocker from round 4. The Stanford sequence now runs in the right order in both the transcript and the burned-in captions: 185.7 'He finished second in the Heisman voting behind Derrick Henry' (Heisman points card, Henry 1,832 / McCaffrey 1,539), then 189.2 'but the AP named him National Player of the Year over Henry' (29 OF 60 card, AP PLAYER OF THE YEAR stamp about 192 s), then 194.0 'Then he took it out on Iowa.', then 196.0 'Rose Bowl, first play from scrimmage' on the drawn 75-yard play. The 'But' now answers the Heisman loss, and the Iowa line leads straight into the play it sets up, so script goes to 9. The four polish fixes also landed. (1) On the midpoint vs card, the items appear on their words: 1,000/1,000 at about 363.5 s, 116 CATCHES on 'catch', and FIRST-TEAM ALL-PRO at about 366.2 s on 'First-team'. HALFWAY: 3-0 slams only once all three are up (368 s, on 'other'). (2) 1 FUMBLE LOST slams onto the Super Bowl OT card at about 525.9 s, so the card changes 5.4 s in and the fumble is visible. (3) Map titles are clear. HIGHLANDS RANCH, COLORADO sits above the pin, and STANFORD, CALIFORNIA is clear of the watermark and the source tag at 141.5 s. (4) The verdict card at 643 s keeps all three NEEDS MORE items, dimmed under OUR TAKE: HALL OF FAMER, so the verdict is fair to the case against. The transcript now hears 'Canton' at 646.5 s. No facts changed. The facts I re-checked on screen (Heisman points, AP 29 of 60, 116 catches, Castle Rock home vs Valor Christian in Highlands Ranch) match script.json and atlas_v4/atlas_final. The description chapters are unchanged and the thumbnail is brand-safe (orange #0, no real number or team colors, built from THE QUESTION). What's left is small: the Iowa line plays about 2 s over the AP card instead of the Rose Bowl field, the fumble stamp lands about 0.4 s before 'lost' with a full-frame grey flash, and I could not listen to the new splice. None of these stops a viewer or hurts the story, so I score every category 9. Method: I pulled about 45 frames of my own (186-199, 359-369.5, 521-527, 87-88.5, 141.5, 641-643 s), cropped one at full resolution to check label size (the midpoint items are about 36 px cap height), and ran silencedetect (no gaps of 0.8 s or more; the music bed runs under the splice). I read the transcript, revision5.json, description.txt, script.json and the thumbnail plus its spec. I could not listen to the audio.",
+"scores":{"hook":9,"entertainment":9,"accuracy":9,"script":9,"pacing":9,"structure":9,"captions":9,"visual_consistency":9,"brand_consistency":9,"engagement":9,"product":null,"copyright":9},
+"problems":[
+{"where":"194.0-196.0 s (AP card to Rose Bowl play)","problem":"The order is fixed, but 'Then he took it out on Iowa.' still plays over the 29 OF 60 AP card. The field only appears at 196.0 s on 'Rose Bowl'. My round-4 fix asked for the play to start on 'Then'. So the AP card holds 6.8 s (189.2-196.0, with the stamp at about 192 s), and the turn to Iowa has no visual of its own.","fix":"In beats.json, start play 3 at 194.0 s on 'Then': the field establishing shot with the score bug 'ROSE BOWL · vs IOWA · Q1 14:49'. Keep the snap at about 196.4 s, after 'first play from scrimmage', and the breakaway on 'Seventy-five'. Re-render this beat only.","priority":"polish"},
+{"where":"525.9-526.3 s (Super Bowl LVIII OT card)","problem":"The 1 FUMBLE LOST stamp slams about 0.4 s before Edward says 'lost' (the caption still reads 'But he had'). Its slam flash also washes the whole frame grey for about 2 frames, which is heavier than the stamp flashes elsewhere (HALFWAY at 368 s has none).","fix":"Re-cue the stamp to the word time of 'lost' (about 526.3 s from the caption alignment), not to the clause start. Limit the flash to the stamp's own box (or 30% opacity) to match the NO RING / HALFWAY stamps.","priority":"polish"},
+{"where":"about 193.8-194.2 s (splice before 'Then')","problem":"The Iowa line is a cut of the existing Edward clip. The transcript reads it cleanly as its own sentence, but I cannot listen, so a click, a clipped breath or an odd pitch reset at the join is unverified.","fix":"Before publishing, listen once to 192-197 s at full volume on headphones. If there is a click, add a 10 ms crossfade on both edges of the spliced clip with about 0.25 s of room tone before 'Then'.","priority":"polish"},
+{"where":"packaging (thumbnail, title, description 'Stats through Week 15')","problem":"From the files I can't confirm the open feedback/latest.md Long items: thumbnail set before 9:00 AM and compared live, ref recorded on upload by one route, and a follow-up plan for live numbers. The video uses live, active-player numbers ('Henry with almost 14,000', the 1-of-2 club, 'no ring yet'), and the description dates them to Week 15.","fix":"At go-live, record the YouTube id with E golive --ref, set the thumbnail by API and compare the live one with thumbs/2026-12-22.jpg. Note in the run summary the date the season ends (or the next Week 16 stat update) and the description line 'Stats through Week 15 of the 2026 season' to update then.","priority":"polish"}
+],
+"improvements":[
+"When you move a line between beats, move the visual cue with it: the beat start should follow the first word of the sentence that introduces the next scene, not the scene's title word.",
+"Cue stamps and reveals to word times from the caption alignment, never to clause starts or the first match of a common word.",
+"Keep one flash style for every stamp component so slams feel the same across the video.",
+"After any audio splice, have a human listen to the 5 s around it once and log it in the revision notes."
+],
+"revised_hook":"Only two players have ever done this. The other one has a gold jacket.",
+"script_improvements":[
+"Para 68 (optional, only if re-voicing): '... to the Kansas City twenty-six. But back in the first quarter, he'd lost a fumble.' This makes it clear when the fumble happened.",
+"No other line changes needed: paras 24-26 now read 'He finished second in the Heisman voting, behind Derrick Henry. But the AP named him national Player of the Year. Over Henry. Then he took it out on Iowa. Rose Bowl. First play from scrimmage...'"
+],
+"panel":[
+"1 HS lineman: Fine, it's a running back video, but the Stanford line is clear and quick. Kept watching.",
+"2 HS coach: The Rose Bowl play is drawn properly. First play, outruns everybody. I believe it.",
+"3 College die-hard: Heisman 1,832 to 1,539, AP 29 of 60. Those are the real numbers, and now they're in the right order.",
+"4 Casual fan: Lost the Heisman, won the AP, then smoked Iowa. Easy to follow.",
+"5 Fantasy player: 1,000/1,000 and the 116-catch record on the halfway card. That's my guy.",
+"6 Youth-football mom: The injury years are on the final card too. Glad they didn't hide them.",
+"7 Former D-II WR: The 24-yard catch in OT with the fumble stamp right there. Honest.",
+"8 Tailgate captain: 'Comment Canton or ring'. I'm sending this to the group chat.",
+"9 Equipment nerd: Nothing for me, but it looks clean and there's no fake product stuff.",
+"10 History buff: Faulk, class of 2011, and only two ever. Dates check out.",
+"11 Meme teen: The HALFWAY 3-0 stamp hits right when he says it. The fumble stamp felt a tiny bit early.",
+"12 Rival fan: At least the verdict still shows 8,415 rush yards behind Faulk and no ring. I'm arguing in the comments anyway.",
+"13 New fan: The vs card with the boxes made the whole Hall of Fame thing make sense.",
+"14 DC: The Rose Bowl play needed a beat of pre-snap when he says Iowa, but fine.",
+"15 Media editor: Original graphics, no logos, brand colors, sources tagged. Publishable.",
+"16 Recruit parent: Valor Christian in Highlands Ranch, committed May 2, 2013. Good detail.",
+"17 Bar owner: Ten minutes I'd actually put on the TV.",
+"18 Kicker: 25-22 in overtime and nobody mentions the kick. Classic.",
+"19 80s fan: Comparing him to Faulk is fair. Not Walter Payton, but fair.",
+"20 Sound-off scroller: Captions carried it, including the Heisman-AP-Iowa part."
+],
+"decision":"APPROVED",
+"confidence":"high"}

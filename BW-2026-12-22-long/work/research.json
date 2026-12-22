@@ -1,0 +1,1206 @@
+{
+ "slot": "Long YouTube, Tue 2026-12-22, FROM BIRTH TO THE NFL",
+ "checked": "2026-12-22",
+ "exclusions_checked": [
+  "Purdy",
+  "Burrow",
+  "Calvin Johnson",
+  "JSN",
+  "Nix",
+  "Allen",
+  "DJ Moore",
+  "Ertz",
+  "Cook",
+  "Franco Harris",
+  "Gibbs",
+  "Barry Sanders (subject of the Dec 16 carousel-am, within 7 days; he appears only as the 1988 record CMC broke)"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "scores": [
+    {
+     "player": "Christian McCaffrey",
+     "question": "Is Christian McCaffrey already a Hall of Famer?",
+     "score": 8,
+     "evidence": "Joined Marshall Faulk as the only players with 8,000 rush + 6,000 rec yards on TNF Dec 17 (7-113-1, 50-yd TD; StatMuse via Yahoo; Bleacher Report Dec 18). 49ers 13-1 (ESPN). Held at 8: the milestone is 5 days old and a combo stat, and the angle needs a fresh hook."
+    },
+    {
+     "player": "Reggie White",
+     "question": "Was Reggie White the greatest defensive player ever?",
+     "score": 7,
+     "evidence": "Retired legend, non-QB. HOF Class of 2006, 198 sacks (retired as all-time leader), 13 straight Pro Bowls, 10x first-team All-Pro (profootballhof.com). Week hook: his death anniversary is Dec 26 (Wikipedia, DEVELOPING). But nothing in Week 15 ties to him, and the angle is evergreen."
+    },
+    {
+     "player": "Travis Kelce",
+     "question": "Is Travis Kelce the greatest tight end ever?",
+     "score": 7,
+     "evidence": "MNF Dec 21: 5 catches for 62 yds in a 23-20 loss to NE on a DeVito-to-Henry TD with 8 seconds left; KC falls to 9-5 (ESPN). Big fan base, but the MNF moment belongs to the Patriots, and Kelce has no statistical event this week."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "note": "Reworked the best two. CMC gets a sharper question, a Hall of Fame twin in line 1, and a next-game tie-in; White gets the anniversary framing.",
+   "scores": [
+    {
+     "player": "Christian McCaffrey",
+     "question": "Only two players in NFL history have 8,000 rushing and 6,000 receiving yards. One is in Canton. Is the other one already a Hall of Famer?",
+     "score": 9,
+     "evidence": "Named HOF twin (Faulk, Class of 2011: 12,279/6,875 per profootballhof.com) vs CMC 8,415/6,053 (ESPN, through Week 15). The debate is live: CMC reacted on SportsCenter ('huge honor', Bleacher Report, Dec 18, 2026). He is 3rd in the NFL in total TDs (17, ESPN leaders). His 13-1 49ers play at KC on Dec 27, the Super Bowl LVIII rematch where he scored a TD (ESPN), which keeps the video timely all week. Both sides are strong: three-time first-team All-Pro, 2023 OPOY, 2025 CPOY, RB catch record, vs. he missed 23 of 33 games in 2020-21 (NFL.com) and has no ring. Non-QB, which fixes the QB/QB/WR rotation."
+    },
+    {
+     "player": "Reggie White",
+     "question": "The Minister of Defense: was he the greatest defender ever? (anniversary week)",
+     "score": 8,
+     "evidence": "The Dec 26 anniversary helps, but there's no live debate this week and he's harder to sell to younger viewers. Held at 8."
+    }
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "player": "Christian McCaffrey",
+   "question": "Only two players have 8,000 rushing and 6,000 receiving yards. One is in Canton. Is Christian McCaffrey already a Hall of Famer?",
+   "score": 9,
+   "evidence": "Faulk club entry Dec 17, 2026 (Yahoo/StatMuse; Bleacher Report). 7-113-1 and a 50-yd TD in the 31-21 win at LAC (ESPN). SF 13-1; next game at KC Dec 27, a Super Bowl LVIII rematch. 3rd in NFL total TDs (17). Career: 3x first-team All-Pro, 2023 OPOY, 2025 CPOY. Non-QB."
+  },
+  {
+   "player": "Reggie White",
+   "question": "Was Reggie White the greatest defensive player ever?",
+   "score": 8,
+   "evidence": "Hall of Fame bio: 198 sacks, 13 straight Pro Bowls, 10x first-team All-Pro, Class of 2006. Dec 26 death anniversary (DEVELOPING). No Week 15 tie-in."
+  },
+  {
+   "player": "Travis Kelce",
+   "question": "Is Travis Kelce the greatest tight end ever?",
+   "score": 7,
+   "evidence": "5-62 in Monday's 23-20 loss to NE (ESPN); KC 9-5. Big name, but no stat event of his own this week."
+  }
+ ],
+ "winner": {
+  "player": "Christian McCaffrey",
+  "position": "RB, San Francisco 49ers (active)",
+  "question": "Only two players in NFL history have 8,000 rushing and 6,000 receiving yards. One is in the Hall of Fame. Is Christian McCaffrey already a Hall of Famer?",
+  "score": 9,
+  "title_ideas": [
+   "Christian McCaffrey: From Birth to the NFL. Is He Already a Hall of Famer?",
+   "Only 2 Players Ever Did This. One's in Canton.",
+   "The Son of a Bronco Who Broke Barry Sanders' Record: Hall of Famer or Not?",
+   "Is Christian McCaffrey a Hall of Famer RIGHT NOW?"
+  ],
+  "why_now": "On Thursday Dec 17 he became the second player ever (with Faulk) at 8,000/6,000 (7-113-1, 50-yd TD), and he talked about it on SportsCenter on Dec 18. The 49ers are 13-1 and play at KC on Dec 27 in a Super Bowl LVIII rematch. He is 3rd in the NFL with 17 TDs. Non-QB after QB, QB, WR.",
+  "status_notes": [
+   "Pro-Football-Reference and live sports-reference return 403 to our fetcher today, and PFR has no archive capture. Season lines use ESPN's athlete stats API (checked today), with Panthers/49ers/NFL.com/Stanford pages and a 2020 archive.org copy of Sports-Reference CFB.",
+   "On screen, say 'born in Denver, grew up in Castle Rock' (Stanford wording).",
+   "Brock Purdy is excluded as a subject. In the 2026 TNF and SB OT plays, draw him as #13 with no name card. Calvin Johnson and Jahmyr Gibbs appear only as numbers (Gibbs as the 2026 TD and OPOY leader).",
+   "Faulk receiving yards: use 6,875 (HOF body and table)."
+  ],
+  "chapters": [
+   {
+    "name": "BORN",
+    "years": "1996",
+    "facts": [
+     {
+      "claim": "Born Christian Jackson McCaffrey on 6/7/96 in Denver, CO",
+      "url": "https://www.49ers.com/team/players-roster/christian-mccaffrey/",
+      "publisher": "San Francisco 49ers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Stanford bio: born in Denver, Colo.; hometown Castle Rock, Colo.",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Wikipedia lists his birthplace as Castle Rock, which conflicts with Stanford and the 49ers (Denver). On screen: 'born in Denver, grew up in Castle Rock'.",
+      "url": "https://en.wikipedia.org/wiki/Christian_McCaffrey",
+      "publisher": "Wikipedia",
+      "checked": "2026-12-22",
+      "type": "DEVELOPING"
+     },
+     {
+      "claim": "Parents: Ed McCaffrey (Stanford football 1986-91; NFL with the Giants, 49ers and Broncos) and Lisa McCaffrey (Stanford soccer 1987-90)",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Ed McCaffrey played 13 NFL seasons, nine with the Denver Broncos",
+      "url": "http://chsaanow.com/2017-04-27/christian-mccaffrey-valor-christian-grad-selected-first-round-nfl-draft/",
+      "publisher": "CHSAANow",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Christian is the second of four sons",
+      "url": "https://web.archive.org/web/20160419020639/http://www.denverpost.com/preps/ci_24491435/mcca-8800-rey-makes-run-into-record-book",
+      "publisher": "The Denver Post",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Brothers: Max (receiver at Duke), Dylan and Luke",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Grandfather David Sime ran track at Duke, won silver in the 100m at the 1960 Olympics and set a world record in the 100-yard dash in 1956",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": null
+   },
+   {
+    "name": "HIGH SCHOOL: VALOR CHRISTIAN",
+    "years": "2010-2013",
+    "facts": [
+     {
+      "claim": "Played RB, WR, DB and punter at Valor Christian (Highlands Ranch, Colo.) under coach Rod Sherman",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Season stats (MaxPreps): freshman 934 rush yds, 25-462 rec, 21 TDs; sophomore 1,153 rush, 25-657 rec, 32 TDs; junior 1,390 rush, 55-675 rec, 27 TDs",
+      "url": "https://www.maxpreps.com/news/Om3HU7sjTkiOLTK6Q8mPjQ/reebok-top-25-most-dynamic-athletes-christian-mccaffrey.htm?page=3",
+      "publisher": "MaxPreps",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Senior season (2013): 1,863 rush yds and 27 TDs, plus 39 catches for 721 yds and 16 TDs. Valor won its fifth straight state title. He left as Colorado's all-time 11-man leader in TDs (141) and points (848).",
+      "url": "https://web.archive.org/web/20161024010350/http://blogs.denverpost.com/preps/2013/12/11/christian-mccaffrey-wins-2013-gatorade-football-player-of-the-year/11323/",
+      "publisher": "The Denver Post",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Colorado records: 848 career points, 141 career TDs, 8,845 career all-purpose yards, 3,032 single-season all-purpose yards. Led his team to four state titles.",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Valor went 47-6 in his career. He ran 10.92 in the 100m.",
+      "url": "https://web.archive.org/web/20160419020639/http://www.denverpost.com/preps/ci_24491435/mcca-8800-rey-makes-run-into-record-book",
+      "publisher": "The Denver Post",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Honors: Colorado Gatorade POY in 2012 and 2013 (the first two-time winner since Darnell McDonald, 1996-97), and the 2013 Denver Post Gold Helmet",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Rivals: 4 stars, No. 77 nationally, No. 3 all-purpose back, No. 1 in Colorado",
+      "url": "https://web.archive.org/web/20200401232814/https://n.rivals.com/content/prospects/2014/christian-mccaffrey-10143",
+      "publisher": "Rivals.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "247Sports Composite 0.9556: No. 91 nationally, No. 2 all-purpose back, No. 1 in Colorado",
+      "url": "https://web.archive.org/web/20170915034407/https://247sports.com/Player/Christian-McCaffrey-20462",
+      "publisher": "247Sports",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Committed to Stanford on May 2, 2013, announcing it on Twitter. He had at least 22 offers, including Florida State, Michigan, Nebraska, Notre Dame, Ohio State, Oregon and Wisconsin.",
+      "url": "https://web.archive.org/web/20171014083523/http://www.denverpost.com/ci_23155123/christian-mccaffrey-valor-christian-commits-stanford",
+      "publisher": "The Denver Post",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Junior year: scored the only TD in the 5A state final vs Cherokee Trail (Dec 1, 2012)",
+      "url": "https://web.archive.org/web/20171014083523/http://www.denverpost.com/ci_23155123/christian-mccaffrey-valor-christian-commits-stanford",
+      "publisher": "The Denver Post",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Wikipedia says his freshman year was at Regis Jesuit. MaxPreps instead lists freshman stats and a title at Valor. Unverified: leave it out.",
+      "url": "https://en.wikipedia.org/wiki/Christian_McCaffrey",
+      "publisher": "Wikipedia",
+      "checked": "2026-12-22",
+      "type": "DEVELOPING"
+     }
+    ],
+    "play": {
+     "date": "2012-12-01",
+     "opponent": "Cherokee Trail (Colorado 5A state final)",
+     "description": "McCaffrey scored the only TD of the title game. No source gives play details (down, distance, yards), so stage it only as a headline card, not a drawn play.",
+     "result": "Valor Christian won the 5A title",
+     "url": "https://web.archive.org/web/20171014083523/http://www.denverpost.com/ci_23155123/christian-mccaffrey-valor-christian-commits-stanford"
+    }
+   },
+   {
+    "name": "STANFORD 2014: FIRST TOUCH",
+    "years": "2014",
+    "facts": [
+     {
+      "claim": "2014: 42 rushes for 300 yds; 17 catches for 251 yds and 2 TD; 9 punt returns for 154 yds; 5 kick returns for 91 yds",
+      "url": "https://web.archive.org/web/20201211195734/https://www.sports-reference.com/cfb/players/christian-mccaffrey-1.html",
+      "publisher": "Sports-Reference (archived)",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "796 all-purpose yards as a freshman. His first career touch was a 52-yd TD catch.",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2014-08-30",
+     "opponent": "UC Davis",
+     "quarter": "2",
+     "clock": "5:53",
+     "down_distance": "2nd & 8 at STAN 48",
+     "yards": 52,
+     "passer": "Kevin Hogan",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "Hogan pass to McCaffrey, 52 yds for a TD, on his first career touch",
+     "result": "TD; Stanford won 45-0",
+     "url": "https://www.espn.com/college-football/playbyplay/_/gameId/400548259"
+    }
+   },
+   {
+    "name": "STANFORD 2015: BREAKING BARRY'S RECORD",
+    "years": "2015",
+    "facts": [
+     {
+      "claim": "2015: 337 rushes for 2,019 yds and 8 TD; 45 catches for 645 yds and 5 TD; 37 kick returns for 1,070 yds and 1 TD; 15 punt returns for 130 yds and 1 TD. That totals 3,864 all-purpose yards.",
+      "url": "https://web.archive.org/web/20201211195734/https://www.sports-reference.com/cfb/players/christian-mccaffrey-1.html",
+      "publisher": "Sports-Reference (archived)",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Set the NCAA single-season all-purpose record (3,864) and the school record of 2,019 rush yds. He was the only FBS player to lead his team in both rushing and receiving.",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Broke Barry Sanders' 1988 FBS all-purpose record (3,250) in the Pac-12 title game",
+      "url": "https://gostanford.com/news/2015/12/5/210548897.aspx",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Pac-12 title game (Dec 5, 2015), Stanford 41, USC 22: 461 all-purpose yds and game MVP",
+      "url": "https://gostanford.com/news/2015/12/5/210548897.aspx",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Heisman 2015: Derrick Henry won with 1,832 points; McCaffrey was 2nd with 1,539 and Deshaun Watson 3rd with 1,165",
+      "url": "https://abc7.com/post/alabamas-derrick-henry-wins-heisman;-christian-mccaffrey-2nd/1120715/",
+      "publisher": "ABC7 / AP",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "AP Player of the Year with 29 of 60 votes (Henry 16, Watson 11). First Stanford winner.",
+      "url": "https://gostanford.com/news/2015/12/22/210596692",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Won the 2015 Paul Hornung Award. Set a Stanford record with 10 straight 100-yd rushing games.",
+      "url": "https://www.profootballhof.com/news/hall-of-fame-and-paul-hornung-honor-christian-mccaffrey",
+      "publisher": "Pro Football Hall of Fame",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Oct 15, 2015 vs UCLA: 25 rushes for 243 yds and 4 TD, plus a 96-yd kickoff return",
+      "url": "https://www.espn.com/college-football/game/_/gameId/400757050",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Rose Bowl (Jan 1, 2016), Stanford 45, Iowa 16: 18-172 rush and 4-105 rec. His Rose Bowl-record 368 all-purpose yds made him the first player there with 100+ both rushing and receiving.",
+      "url": "https://www.si.com/college/2016/01/02/stanford-cardinal-christian-mccaffrey-rose-bowl-record-iowa",
+      "publisher": "Sports Illustrated / AP",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2016-01-01",
+     "opponent": "Iowa (Rose Bowl)",
+     "quarter": "1",
+     "clock": "14:49",
+     "down_distance": "1st & 10 at STAN 25",
+     "yards": 75,
+     "passer": "Kevin Hogan",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "First play from scrimmage: Hogan to McCaffrey, 75-yd TD",
+     "result": "TD; Stanford won 45-16",
+     "url": "https://www.espn.com/college-football/playbyplay/_/gameId/400852737"
+    },
+    "extra_play": {
+     "date": "2015-12-05",
+     "opponent": "USC (Pac-12 Championship, Levi's Stadium)",
+     "quarter": "2",
+     "clock": "14:54",
+     "down_distance": "2nd & 9 at USC 11",
+     "yards": 11,
+     "passer": "Christian McCaffrey",
+     "receiver_or_runner": "Kevin Hogan (QB)",
+     "description": "RB McCaffrey throws an 11-yd TD to his own QB, Hogan (Hogan's first career catch)",
+     "result": "TD, Stanford led 10-0; won 41-22",
+     "url": "https://www.espn.com/college-football/playbyplay/_/gameId/400852677"
+    }
+   },
+   {
+    "name": "STANFORD 2016: SKIPPING THE BOWL",
+    "years": "2016",
+    "facts": [
+     {
+      "claim": "2016: 253 rushes for 1,603 yds and 13 TD; 37 catches for 310 yds and 3 TD in 11 games. College career: 3,922 rush yds, 1,206 rec yds.",
+      "url": "https://web.archive.org/web/20201211195734/https://www.sports-reference.com/cfb/players/christian-mccaffrey-1.html",
+      "publisher": "Sports-Reference (archived)",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Led the nation with 211.6 all-purpose yds/game. Finished with 6,987 career all-purpose yds. Named CoSIDA Academic All-American of the Year.",
+      "url": "https://gostanford.com/sports/football/roster/christian-mccaffrey/7734",
+      "publisher": "Stanford Athletics",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Big Game at Cal (Nov 19, 2016), Stanford won 45-31: 31 rushes for 284 yds and 3 TD, a Stanford record and the most in Big Game history",
+      "url": "https://www.espn.com/college-football/game/_/gameId/400869166",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Announced on Dec 19, 2016 that he would skip the Sun Bowl to prepare for the draft",
+      "url": "https://stanforddaily.com/2016/12/19/mccaffrey-to-sit-out-sun-bowl/",
+      "publisher": "The Stanford Daily",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2016-11-19",
+     "opponent": "California (Big Game, Berkeley)",
+     "quarter": "3",
+     "clock": "12:27",
+     "down_distance": "2nd & 8 at STAN 10",
+     "yards": 90,
+     "passer": "",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "90-yd TD run on the way to a school-record 284 yds",
+     "result": "TD; Stanford won 45-31",
+     "url": "https://www.espn.com/college-football/playbyplay/_/gameId/400869166"
+    }
+   },
+   {
+    "name": "COMBINE & DRAFT",
+    "years": "2017",
+    "facts": [
+     {
+      "claim": "2017 Combine: 40-yd 4.48; bench 10 reps; vertical 37.5 in; broad 10'1\"; 3-cone 6.57; 20-yd shuttle 4.22; 60-yd shuttle 11.03; 5'11\", 202 lbs",
+      "url": "https://web.archive.org/web/20180111023402/http://www.nfl.com/combine/profiles/christian-mccaffrey?id=2557997",
+      "publisher": "NFL.com (archived)",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Taken 8th overall in round 1 by Carolina. He was the highest-drafted Colorado high school product since Tony Boselli (No. 2, 1995) and the first Valor Christian player ever drafted.",
+      "url": "http://chsaanow.com/2017-04-27/christian-mccaffrey-valor-christian-grad-selected-first-round-nfl-draft/",
+      "publisher": "CHSAANow",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Picks 1-7: Myles Garrett, Mitchell Trubisky, Solomon Thomas (his Stanford teammate), Leonard Fournette, Corey Davis, Jamal Adams, Mike Williams. After him: John Ross at 9, Patrick Mahomes at 10, Deshaun Watson at 12.",
+      "url": "https://en.wikipedia.org/wiki/2017_NFL_draft",
+      "publisher": "Wikipedia",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "The draft was held April 27-29, 2017, in Philadelphia (Philadelphia Museum of Art)",
+      "url": "https://en.wikipedia.org/wiki/2017_NFL_draft",
+      "publisher": "Wikipedia",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": null
+   },
+   {
+    "name": "CAROLINA ROOKIE",
+    "years": "2017",
+    "facts": [
+     {
+      "claim": "2017: 117 rushes for 435 yds, 80 catches for 651 yds, 1,086 scrimmage yds, 7 TDs. Set Panthers rookie records for receptions and scrimmage yards.",
+      "url": "https://www.panthers.com/news/christian-mccaffrey-statistics-rankings-records-panthers-career",
+      "publisher": "Carolina Panthers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "First NFL TD: Oct 8, 2017 at Detroit, a 6-yd pass from Cam Newton; Carolina won 27-24",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=400951558",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2017-10-08",
+     "opponent": "at Detroit Lions",
+     "quarter": "2",
+     "clock": "11:04",
+     "down_distance": "2nd & Goal at DET 6",
+     "yards": 6,
+     "passer": "Cam Newton",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "Newton to McCaffrey, 6-yd TD (a shovel pass per Wikipedia), his first NFL TD",
+     "result": "TD; Carolina won 27-24",
+     "url": "https://www.espn.com/nfl/game/_/gameId/400951558"
+    }
+   },
+   {
+    "name": "THE 1,000/1,000 PEAK",
+    "years": "2018-2019",
+    "facts": [
+     {
+      "claim": "2018: 219 rushes for 1,098 yds and 7 TD; 107 catches for 867 yds and 6 TD (ESPN totals)",
+      "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/stats",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Dec 2018: broke Matt Forte's RB single-season receptions record (102)",
+      "url": "https://www.nfl.com/news/christian-mccaffrey-sets-record-for-most-rb-catches-0ap3000001003524",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2019: 1,387 rush yds (2nd in NFL) and 1,005 rec yds, making him the 3rd player ever with 1,000/1,000 after Roger Craig (1985) and Marshall Faulk (1999)",
+      "url": "https://www.cbssports.com/nfl/news/panthers-christian-mccaffrey-becomes-third-player-in-nfl-history-with-at-least-1000-rushing-1000-receiving",
+      "publisher": "CBS Sports",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2019: 2,392 scrimmage yds (3rd-most ever in a season at the time, 117 behind Chris Johnson's 2,509), 19 total TDs, and 116 catches, the most ever by an RB",
+      "url": "https://www.cbssports.com/nfl/news/panthers-christian-mccaffrey-becomes-third-player-in-nfl-history-with-at-least-1000-rushing-1000-receiving",
+      "publisher": "CBS Sports",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "NFL.com: 'only the third player in NFL history to have 1,000-plus rushing and receiving yards in a single season'",
+      "url": "https://www.nfl.com/news/panthers-rb-christian-mccaffrey-joins-1k-1k-club-0ap3000001092445",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2019 AP first-team All-Pro at RB and flex, the first Panthers RB named first-team. 2019 also brought his first Pro Bowl.",
+      "url": "https://panthers.com/news/christian-mccaffrey-earns-first-team-all-pro-honor",
+      "publisher": "Carolina Panthers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "237 scrimmage yds vs Jacksonville (10/6/19) is the Panthers single-game record",
+      "url": "https://www.panthers.com/news/christian-mccaffrey-statistics-rankings-records-panthers-career",
+      "publisher": "Carolina Panthers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Oct 6, 2019 vs JAX: 19-176 rushing with 2 TD (long 84) and 6-61 receiving with 1 TD; Panthers won 34-27",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401127932",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2019-10-06",
+     "opponent": "vs Jacksonville Jaguars",
+     "quarter": "3",
+     "clock": "13:49",
+     "down_distance": "1st & 10 at CAR 16",
+     "yards": 84,
+     "passer": "",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "84-yd TD run (Wikipedia: longest run in Panthers history)",
+     "result": "TD; Panthers won 34-27",
+     "url": "https://www.espn.com/nfl/game/_/gameId/401127932"
+    }
+   },
+   {
+    "name": "THE PAYDAY, THEN IT ALL FELL APART",
+    "years": "2020-2021",
+    "facts": [
+     {
+      "claim": "April 2020 extension: 4 years, $64M, which made him the highest-paid RB per year (passing Ezekiel Elliott)",
+      "url": "https://www.nfl.com/news/panthers-rb-christian-mccaffrey-signs-64m-extension-0ap3000001109260",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "$16M per year average and a $21.5M signing bonus",
+      "url": "https://www.cbssports.com/nfl/news/panthers-make-christian-mccaffrey-the-highest-paid-rb-in-nfl-history-per-report",
+      "publisher": "CBS Sports",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2020: an ankle injury in Week 2 vs Tampa Bay put him on IR",
+      "url": "https://www.foxsports.com/articles/nfl/panthers-put-mccaffrey-on-injured-reserve-with-ankle-injury",
+      "publisher": "Fox Sports / AP",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2020: played parts of three games, and a thigh injury from Week 14 kept him out through the finale",
+      "url": "https://www.panthers.com/news/christian-mccaffrey-ruled-out-for-finale",
+      "publisher": "Carolina Panthers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2021: an ankle injury at Miami ended his season (his second IR stint of the year); 7 games, 442 rush yds, 343 rec yds",
+      "url": "https://www.panthers.com/news/christian-mccaffrey-out-for-season",
+      "publisher": "Carolina Panthers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "He missed 23 of Carolina's 33 regular-season games across 2020 and 2021",
+      "url": "https://www.nfl.com/news/panthers-trading-rb-christian-mccaffrey-to-49ers-in-exchange-for-host-of-draft-p",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "In 2021 he became the fastest player to 3,000 rushing and 3,000 receiving yards (57 games)",
+      "url": "https://www.panthers.com/news/christian-mccaffrey-statistics-rankings-records-panthers-career",
+      "publisher": "Carolina Panthers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": null
+   },
+   {
+    "name": "THE TRADE",
+    "years": "2022",
+    "facts": [
+     {
+      "claim": "Traded to San Francisco on Oct 20, 2022 for 2023 2nd-, 3rd- and 4th-round picks plus a 2024 5th",
+      "url": "https://www.nfl.com/news/panthers-trading-rb-christian-mccaffrey-to-49ers-in-exchange-for-host-of-draft-p",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Panthers career: 3,980 rush yds and 3,292 rec yds, 50 TDs. His 113.6 scrimmage yds/game since 2017 were the most of any NFL player over that span.",
+      "url": "https://www.panthers.com/news/christian-mccaffrey-statistics-rankings-records-panthers-career",
+      "publisher": "Carolina Panthers",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Quote on leaving: \"I'm forever grateful for all of the people who have helped make these past 5 1/2 years so special for me.\"",
+      "url": "https://www.nfl.com/news/panthers-trading-rb-christian-mccaffrey-to-49ers-in-exchange-for-host-of-draft-p",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Oct 30, 2022 at the Rams: threw, ran and caught a TD, the first player to do that since LaDainian Tomlinson (2005)",
+      "url": "https://www.nfl.com/news/niners-rb-christian-mccaffrey-tallies-rare-touchdown-hat-trick-in-comeback-win",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2022 SF: 746 rush yds, 464 rec yds in 11 games. NFC Championship at PHI (Jan 29, 2023): SF lost 31-7, and McCaffrey scored SF's only TD on a 23-yd run.",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401438009",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2022-10-30",
+     "opponent": "at Los Angeles Rams",
+     "quarter": "2",
+     "clock": "12:10",
+     "down_distance": "2nd & 8 at LAR 34",
+     "yards": 34,
+     "passer": "Christian McCaffrey",
+     "receiver_or_runner": "Brandon Aiyuk",
+     "description": "RB McCaffrey throws deep right to Aiyuk for a 34-yd TD (shotgun), his first TD as a 49er. He later caught a 9-yd TD and ran 1 yd for another.",
+     "result": "TD; 49ers won 31-14",
+     "url": "https://www.espn.com/nfl/game/_/gameId/401437815"
+    }
+   },
+   {
+    "name": "2023: OFFENSIVE PLAYER OF THE YEAR",
+    "years": "2023",
+    "facts": [
+     {
+      "claim": "2023 AP Offensive Player of the Year: 39 first-place votes, 222 points (Tyreek Hill 2nd, 139). He was the first 49er to win it since Jerry Rice in 1993.",
+      "url": "https://www.nfl.com/news/niners-rb-christian-mccaffrey-named-ap-2023-nfl-offensive-player-of-the-year",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2023: led the NFL with 1,459 rush yds and 14 rush TDs; 2,023 scrimmage yds and 21 total TDs",
+      "url": "https://www.nfl.com/news/niners-rb-christian-mccaffrey-named-ap-2023-nfl-offensive-player-of-the-year",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Unanimous All-Pro, third Pro Bowl and a top-five MVP finalist. His 25 TDs including playoffs broke Jerry Rice's 49ers mark of 23.",
+      "url": "https://49ers.com/news/christian-mccaffrey-announced-as-ap-offensive-player-of-the-year",
+      "publisher": "49ers.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Scored a TD in 17 straight games (3 of them playoff games), tying Lenny Moore's NFL record",
+      "url": "https://www.nfl.com/news/niners-rb-christian-mccaffrey-s-record-tying-scoring-streak-snapped-at-17-games",
+      "publisher": "NFL.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2023-10-29",
+     "opponent": "vs Cincinnati Bengals",
+     "quarter": "1",
+     "clock": "3:19",
+     "down_distance": "1st & Goal at CIN 2",
+     "yards": 2,
+     "passer": "",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "2-yd TD run up the middle out of the shotgun, the 17th straight game with a TD, tying Lenny Moore",
+     "result": "TD; SF lost 31-17",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401547503"
+    }
+   },
+   {
+    "name": "SUPER BOWL LVIII",
+    "years": "Feb 2024",
+    "facts": [
+     {
+      "claim": "Super Bowl LVIII (Las Vegas): Chiefs 25, 49ers 22 in OT",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401547378",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "McCaffrey: 22 rushes for 80 yds, 8 catches for 80 yds and 1 TD, 1 fumble lost",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401547378",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "In OT he caught a 24-yd pass from Purdy to the KC 26",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401547378",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": {
+     "date": "2024-02-11",
+     "opponent": "Kansas City Chiefs (Super Bowl LVIII)",
+     "quarter": "2",
+     "clock": "4:23",
+     "down_distance": "2nd & 10 at KC 21",
+     "yards": 21,
+     "passer": "Jauan Jennings (WR)",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "WR Jennings throws short right to McCaffrey for a 21-yd TD out of the shotgun",
+     "result": "TD; KC won 25-22 in OT",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401547378"
+    }
+   },
+   {
+    "name": "2024: THE LOST SEASON",
+    "years": "2024",
+    "facts": [
+     {
+      "claim": "June 2024: 2-year, $38M extension ($19M/yr, $24M added guarantees), keeping him the highest-paid RB",
+      "url": "https://abc7news.com/post/sources-49ers-give-christian-mccaffrey-2-year-38m/14910463/",
+      "publisher": "ABC7 News / ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Calf and Achilles problems sent him to IR on Sept 14, 2024",
+      "url": "https://www.cbsnews.com/amp/sacramento/news/49ers-christian-mccaffrey-injured-reserve-will-miss-4-more-games",
+      "publisher": "CBS News Sacramento (AP)",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "A PCL knee injury at Buffalo (Week 13) put him back on IR in his fourth game of the season",
+      "url": "https://www.cbssports.com/nfl/news/christian-mccaffrey-knee-injury-update-49ers-rb-expected-to-miss-six-weeks-after-being-placed-on-ir/",
+      "publisher": "CBS Sports",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2024: 4 games, 202 rush yds, 0 rush TD, 146 rec yds",
+      "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/stats",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": null
+   },
+   {
+    "name": "2025: THE COMEBACK",
+    "years": "2025",
+    "facts": [
+     {
+      "claim": "2025 AP Comeback Player of the Year, announced Feb 5, 2026; he started all 17 games",
+      "url": "https://www.49ers.com/news/christian-mccaffrey-named-ap-2025-nfl-comeback-player-of-the-year",
+      "publisher": "49ers.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2025: 1,202 rush yds and 10 TD; 102 catches for 924 yds and 7 TD; 2,126 scrimmage yds (2nd in the NFL)",
+      "url": "https://www.49ers.com/news/christian-mccaffrey-named-ap-2025-nfl-comeback-player-of-the-year",
+      "publisher": "49ers.com",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "49ers.com says he was the 'first player in NFL history to record at least five rushing touchdowns and five receiving touchdowns in the same season'. That is likely mis-worded, since other backs have done 5/5 (e.g. Faulk 1999, from memory and not verified today). Do NOT use it until a second source gives the exact record. AP first-team All-Pro and Pro Bowl in 2025 (FACT, same page).",
+      "url": "https://www.49ers.com/news/christian-mccaffrey-named-ap-2025-nfl-comeback-player-of-the-year",
+      "publisher": "49ers.com",
+      "checked": "2026-12-22",
+      "type": "DEVELOPING"
+     },
+     {
+      "claim": "He was reportedly also an MVP and OPOY finalist. Not confirmed on an opened page.",
+      "url": "https://bleacherreport.com/articles/25352760-christian-mccaffrey-wins-2025-26-comeback-player-year-award-full-voting-results",
+      "publisher": "Bleacher Report",
+      "checked": "2026-12-22",
+      "type": "DEVELOPING"
+     },
+     {
+      "claim": "2025 playoffs: Wild Card win at PHI 23-19 (6-66, 2 rec TD), then a 41-6 Divisional loss at Seattle",
+      "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/gamelog?season=2025&seasontype=3",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     }
+    ],
+    "play": null
+   },
+   {
+    "name": "2026: THE FAULK CLUB",
+    "years": "2026",
+    "facts": [
+     {
+      "claim": "Dec 17, 2026 (TNF at LAC): 7 catches for 113 yds and 1 TD, 15 rushes for 39 yds; SF won 31-21 to go 13-1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Joined Marshall Faulk as the only players with 8,000 rushing and 6,000 receiving yards (StatMuse)",
+      "url": "https://sports.yahoo.com/nfl/articles/49ers-christian-mccaffrey-completes-stunning-054604710.html",
+      "publisher": "Yahoo Sports / ClutchPoints",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "McCaffrey on SportsCenter: a 'huge honor'; said he has 'probably seen every clip' of Faulk",
+      "url": "https://bleacherreport.com/articles/25546619-49ers-christian-mccaffrey-reacts-joining-marshall-faulk-exclusive-nfl-club-rare-stats",
+      "publisher": "Bleacher Report",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Career through Week 15: 126 games, 8,415 rush yds, 73 rush TD, 688 catches, 6,053 rec yds, 42 rec TD, 115 total TD",
+      "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/stats",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "2026 (14 games): 826 rush yds, 11 rush TD; 62 catches for 663 yds, 6 rec TD; 17 total TD",
+      "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/stats",
+      "publisher": "ESPN",
+      "checked": "2026-12-22",
+      "type": "FACT"
+     },
+     {
+      "claim": "Search summaries say this was his 7th career 100-yd receiving game, 3rd-most by an RB (Faulk and Timmy Brown have 8)",
+      "url": "https://bleacherreport.com/articles/25546619-49ers-christian-mccaffrey-reacts-joining-marshall-faulk-exclusive-nfl-club-rare-stats",
+      "publisher": "Bleacher Report",
+      "checked": "2026-12-22",
+      "type": "DEVELOPING"
+     }
+    ],
+    "play": {
+     "date": "2026-12-17",
+     "opponent": "at Los Angeles Chargers (TNF, SoFi Stadium)",
+     "quarter": "1",
+     "clock": "10:36",
+     "down_distance": "2nd & 16 at the 50",
+     "yards": 50,
+     "passer": "Brock Purdy (draw as #13, no name card; Purdy is excluded as a subject)",
+     "receiver_or_runner": "Christian McCaffrey",
+     "description": "Short pass right out of the shotgun, then a 50-yd catch-and-run TD",
+     "result": "TD, SF 7-0; won 31-21",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+    }
+   }
+  ],
+  "this_week": [
+   {
+    "claim": "SF is 13-1, the NFC's best record; this was its 7th straight win and third 13-1 start in franchise history",
+    "url": "http://www.espn.com/nfl/recap?gameId=401873124",
+    "publisher": "ESPN (AP recap)",
+    "checked": "2026-12-22",
+    "type": "FACT"
+   },
+   {
+    "claim": "Next: at Kansas City, Sun Dec 27, 4:25 PM ET, a Super Bowl LVIII rematch",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/sf/schedule?season=2026",
+    "publisher": "ESPN",
+    "checked": "2026-12-22",
+    "type": "FACT"
+   },
+   {
+    "claim": "3rd in the NFL in total TDs with 17 (Gibbs 21, Hubbard 19)",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/leaders",
+    "publisher": "ESPN",
+    "checked": "2026-12-22",
+    "type": "FACT"
+   },
+   {
+    "claim": "KC lost 23-20 to NE on Monday night and is 9-5",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15",
+    "publisher": "ESPN",
+    "checked": "2026-12-22",
+    "type": "FACT"
+   },
+   {
+    "claim": "PFN Award Tracker (through Week 14): CMC 8th in the OPOY race at 1% (Gibbs leads at 59%) and 6th in MVP at <1% (Purdy 87%)",
+    "url": "https://www.profootballnetwork.com/nfl-hq/award-tracker",
+    "publisher": "Pro Football Network",
+    "checked": "2026-12-22",
+    "type": "FACT"
+   },
+   {
+    "claim": "OPOY odds around +7500 to +8000 (pre-Week 15, not opened)",
+    "url": "https://betfanatics.com/sportsbook/nfl/futures/awards/offensive-player-of-the-year-odds",
+    "publisher": "Fanatics Sportsbook",
+    "checked": "2026-12-22",
+    "type": "DEVELOPING"
+   }
+  ],
+  "both_sides": {
+   "for": [
+    {
+     "claim": "Only he and Marshall Faulk (HOF 2011) have 8,000 rushing and 6,000 receiving yards",
+     "url": "https://sports.yahoo.com/nfl/articles/49ers-christian-mccaffrey-completes-stunning-054604710.html",
+     "publisher": "Yahoo Sports / ClutchPoints",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "3rd player ever with 1,000 rushing and 1,000 receiving yards in a season (Craig, Faulk, McCaffrey), and the RB record of 116 catches",
+     "url": "https://www.cbssports.com/nfl/news/panthers-christian-mccaffrey-becomes-third-player-in-nfl-history-with-at-least-1000-rushing-1000-receiving",
+     "publisher": "CBS Sports",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "Three AP first-team All-Pros: 2019 (panthers.com), 2023 unanimous (49ers.com) and 2025 (49ers.com)",
+     "url": "https://www.49ers.com/news/christian-mccaffrey-named-ap-2025-nfl-comeback-player-of-the-year",
+     "publisher": "49ers.com",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "2023 OPOY and NFL rushing leader (1,459), then 2025 Comeback Player of the Year",
+     "url": "https://49ers.com/news/christian-mccaffrey-announced-as-ap-offensive-player-of-the-year",
+     "publisher": "49ers.com",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "Tied Lenny Moore's record with a TD in 17 straight games",
+     "url": "https://www.nfl.com/news/niners-rb-christian-mccaffrey-s-record-tying-scoring-streak-snapped-at-17-games",
+     "publisher": "NFL.com",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "Fastest player ever to 3,000 rushing and 3,000 receiving yards (57 games)",
+     "url": "https://www.panthers.com/news/christian-mccaffrey-statistics-rankings-records-panthers-career",
+     "publisher": "Carolina Panthers",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "114.8 scrimmage yds/game for his career (14,468 in 126 games), more than Barkley 98.7, Henry 95.0 and Kamara 90.3 (our math from ESPN totals)",
+     "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/stats",
+     "publisher": "ESPN",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    }
+   ],
+   "against": [
+    {
+     "claim": "Missed 23 of 33 games in 2020-21",
+     "url": "https://www.nfl.com/news/panthers-trading-rb-christian-mccaffrey-to-49ers-in-exchange-for-host-of-draft-p",
+     "publisher": "NFL.com",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "Played 4 games in 2024 (Achilles tendinitis, then PCL)",
+     "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/stats",
+     "publisher": "ESPN",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "8,415 career rush yds trails Faulk (12,279) by 3,864 and Derrick Henry (13,960) by 5,545",
+     "url": "https://www.profootballhof.com/players/marshall-faulk/",
+     "publisher": "Pro Football Hall of Fame / ESPN",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "No ring: lost Super Bowl LVIII in OT with a lost fumble, lost the NFC title game 31-7 in Jan 2023, and lost 41-6 in the Jan 2026 Divisional round",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401547378",
+     "publisher": "ESPN",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "Only 126 games in 10 seasons. Faulk played 12 seasons and has 136 TDs and 19,154 scrimmage yds.",
+     "url": "https://www.profootballhof.com/players/marshall-faulk/",
+     "publisher": "Pro Football Hall of Fame",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    },
+    {
+     "claim": "2026: 4.4 yds/carry, 8th in the OPOY tracker at 1%; Gibbs is the year's top back",
+     "url": "https://www.profootballnetwork.com/nfl-hq/award-tracker",
+     "publisher": "Pro Football Network",
+     "checked": "2026-12-22",
+     "type": "FACT"
+    }
+   ]
+  },
+  "peers": [
+   {
+    "player": "Christian McCaffrey",
+    "seasons": "2017-2026 (thru Wk 15)",
+    "games": 126,
+    "rush_yds": 8415,
+    "rec_yds": 6053,
+    "total_td": 115,
+    "scrimmage_per_game": 114.8,
+    "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3117251/stats",
+    "publisher": "ESPN",
+    "checked": "2026-12-22"
+   },
+   {
+    "player": "Alvin Kamara (same 2017 draft class)",
+    "seasons": "2017-2026",
+    "games": 139,
+    "rush_yds": 7415,
+    "rec_yds": 5138,
+    "total_td": 93,
+    "scrimmage_per_game": 90.3,
+    "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3054850/stats",
+    "publisher": "ESPN",
+    "checked": "2026-12-22"
+   },
+   {
+    "player": "Derrick Henry",
+    "seasons": "2016-2026",
+    "games": 167,
+    "rush_yds": 13960,
+    "rec_yds": 1910,
+    "total_td": 141,
+    "scrimmage_per_game": 95.0,
+    "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3043078/stats",
+    "publisher": "ESPN",
+    "checked": "2026-12-22"
+   },
+   {
+    "player": "Saquon Barkley",
+    "seasons": "2018-2026",
+    "games": 118,
+    "rush_yds": 8914,
+    "rec_yds": 2727,
+    "total_td": 77,
+    "scrimmage_per_game": 98.7,
+    "url": "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/3929630/stats",
+    "publisher": "ESPN",
+    "checked": "2026-12-22"
+   },
+   {
+    "player": "Marshall Faulk (HOF 2011)",
+    "seasons": "1994-2005",
+    "rush_yds": 12279,
+    "rec_yds": 6875,
+    "total_td": 136,
+    "scrimmage_yds": 19154,
+    "note": "HOF page header says 6,874 rec yds; body and table say 6,875. MVP 2000, three straight OPOYs.",
+    "url": "https://www.profootballhof.com/players/marshall-faulk/",
+    "publisher": "Pro Football Hall of Fame",
+    "checked": "2026-12-22"
+   },
+   {
+    "note": "Per-game figures are our math: (rush+rec)/games, from ESPN career totals. Henry entered in 2016 and Barkley in 2018, so career spans differ; compare per game, not totals. Henry's TD total includes 4 passing TDs per ESPN scoring."
+   }
+  ],
+  "places": [
+   {
+    "city": "Denver",
+    "state": "CO",
+    "lat": 39.7392,
+    "lon": -104.9903,
+    "why": "Birthplace (Stanford, 49ers.com)"
+   },
+   {
+    "city": "Castle Rock",
+    "state": "CO",
+    "lat": 39.3722,
+    "lon": -104.8561,
+    "why": "Hometown (Stanford)"
+   },
+   {
+    "city": "Highlands Ranch",
+    "state": "CO",
+    "lat": 39.5539,
+    "lon": -104.9694,
+    "why": "Valor Christian HS"
+   },
+   {
+    "city": "Stanford",
+    "state": "CA",
+    "lat": 37.4275,
+    "lon": -122.1697,
+    "why": "Stanford University 2014-16"
+   },
+   {
+    "city": "Pasadena",
+    "state": "CA",
+    "lat": 34.1613,
+    "lon": -118.1676,
+    "why": "Rose Bowl, Jan 1, 2016"
+   },
+   {
+    "city": "Philadelphia",
+    "state": "PA",
+    "lat": 39.9656,
+    "lon": -75.181,
+    "why": "2017 NFL Draft; 2023 NFC title game"
+   },
+   {
+    "city": "Charlotte",
+    "state": "NC",
+    "lat": 35.2258,
+    "lon": -80.8528,
+    "why": "Carolina Panthers 2017-22"
+   },
+   {
+    "city": "Santa Clara",
+    "state": "CA",
+    "lat": 37.403,
+    "lon": -121.97,
+    "why": "49ers (Levi's Stadium) 2022-"
+   },
+   {
+    "city": "Las Vegas",
+    "state": "NV",
+    "lat": 36.0909,
+    "lon": -115.1833,
+    "why": "Super Bowl LVIII"
+   },
+   {
+    "city": "Inglewood",
+    "state": "CA",
+    "lat": 33.9535,
+    "lon": -118.3392,
+    "why": "Dec 17, 2026: joined the Faulk club"
+   },
+   {
+    "city": "Kansas City",
+    "state": "MO",
+    "lat": 39.0489,
+    "lon": -94.4839,
+    "why": "Next game Dec 27 (SB LVIII rematch)"
+   },
+   {
+    "city": "Canton",
+    "state": "OH",
+    "lat": 40.8209,
+    "lon": -81.3983,
+    "why": "Pro Football Hall of Fame (THE QUESTION)"
+   }
+  ]
+ },
+ "counts": {
+  "chapter_facts": 82,
+  "all_fact_entries": 101,
+  "drawable_plays": 10,
+  "developing": 6
+ }
+}
