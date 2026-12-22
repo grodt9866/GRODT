@@ -15,14 +15,14 @@ def font(size,w):
         return ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf",size)
 COL={"white":"white","gold":(255,196,0,255)}
 def card(path,lines):
-    im=Image.new("RGBA",(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(im); y=270
+    im=Image.new("RGBA",(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(im); y=420
     for t,c in lines:
         s=84
         while d.textlength(t,font=font(s,b"ExtraBold"))>940: s-=4
         d.text((540,y),t,font=font(s,b"ExtraBold"),fill=COL[c],anchor="ma",stroke_width=9,stroke_fill=(0,0,0,255)); y+=104
-    for t,yy in(("#ad · I earn a commission if you buy",150),("AI-generated video",206)):
-        f=font(34,b"SemiBold"); w=d.textlength(t,font=f)
-        d.rounded_rectangle((540-w/2-20,yy,540+w/2+20,yy+50),12,fill=(0,0,0,190)); d.text((540,yy+25),t,font=f,fill="white",anchor="mm")
+    for t,yy in(("#ad · I earn a commission if you buy",272),("AI-generated video",340)):
+        f=font(42,b"SemiBold"); w=d.textlength(t,font=f)
+        d.rounded_rectangle((540-w/2-22,yy,540+w/2+22,yy+58),14,fill=(0,0,0,190)); d.text((540,yy+29),t,font=f,fill="white",anchor="mm")
     im.save(path)
 src,out,plan=sys.argv[1:4]; P=json.load(open(plan)); beats=P["beats"]; tmp=tempfile.mkdtemp(); AF="acompressor=threshold=-24dB:ratio=4:attack=2:release=120,loudnorm=I=-18:TP=-2:LRA=9"
 if P.get("format")=="boots":
