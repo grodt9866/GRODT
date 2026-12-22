@@ -279,6 +279,58 @@
    "audrey": "6.5 round 1 (price wording, generic open) -> 7.0 round 2 after '$69 + shipping' and opening punch-in",
    "check": "no issues (content check and music check)",
    "result": "posted, product tagged and showing in preview, AI label on"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "6PM (planned)",
+   "product": "Milwaukee M18 HACKZALL reciprocating saw 2625-20 (tool only)",
+   "product_id": "1732939729691185750",
+   "price": "149.00 + 11.18 shipping",
+   "listing_claims": [
+    "M18",
+    "Hackzall",
+    "one-handed design",
+    "compact and lightweight",
+    "tool only, battery not included",
+    "7 in length"
+   ],
+   "scene": "under a kitchen sink cabinet mid-remodel, PVC drain, yellow work light, grey/black nitrile glove",
+   "motion": "hand lifts saw into view and bobs; light and dust in background (Omni 1.2 Flash 720p 8s, 24 credits)",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Saw too big for tight spots?",
+   "seed": 37,
+   "inspiration": "TikTok search 'milwaukee hackzall' (likes as shown): @dima54r/video/6921394933370834178 (18K), @pns.colada/video/7691151942852152606 (10.3K), @handydandyandydiy/video/7594519051641081101 (5126). Took: tool big in a gloved hand in the first second, POV framing, relatable 'too lazy for the handsaw' style hook, short close. Studio Inspiration still has no tools category.",
+   "script_source": "own, tool not reachable (Symphony at ads.tiktok.com still asks for login)",
+   "narration": "Saw too big for tight spots? The one-handed M18 Hackzall. One forty-nine. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "4.4 round 1: hard fail, Flow garbled the 'M18' badge to 'M10' in every frame (confirmed by zoom); no credits left to regenerate",
+   "check": "not run to completion (draft)",
+   "result": "DRAFT (not scheduled): label mismatch M10 vs M18. Saved as TikTok draft with product link and AI label on. Fix: regenerate with the badge side not readable / new still."
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "6AM (planned)",
+   "product": "NORTIV 8 steel toe pull-on western work boots",
+   "product_id": "1730653110608957837",
+   "price": "129.99 on the page (showcase shows 72.19)",
+   "listing_claims": [
+    "steel toe",
+    "pull-on with pull tabs",
+    "full-grain leather",
+    "Goodyear welt"
+   ],
+   "scene": "job-site trailer wooden steps at dawn, frosty gravel, cones far behind, tan suede glove",
+   "motion": "carried at a walk down the steps, breath steam (Veo 3.1 Lite 720p 8s, 10 credits)",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Done tying laces at 5 AM?",
+   "seed": 41,
+   "inspiration": "TikTok search 'steel toe pull on work boots': top results were paid-partnership boot videos (gift angle, boot held close in hand, Christmas setting). Took: boot big and close from frame one, problem hook, plain price close.",
+   "script_source": "own, tool not reachable (Symphony at ads.tiktok.com still asks for login)",
+   "narration": "Done tying laces at five AM? Steel toe pull-ons, Goodyear welt. Under a hundred thirty. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "5.5 round 1 (claimed missing tab in last shot; checked, tab and piping visible) -> 6.6 round 2 after narration fix: steam haze 4.5-6.5 s washes vamp leather, smeared wordmark at 7.2 s",
+   "check": "content check lite: no issues found",
+   "result": "DRAFT (not scheduled): Audrey 6.6 < 7 after 2 rounds. Saved as TikTok draft with product link and AI label on. Fix: regenerate without steam."
   }
  ],
  "sellers": {
@@ -335,6 +387,12 @@
    "price": "69.00",
    "seller_check": "PASS",
    "note": "Checked Dec 21, 2026: Milwaukeeinsanedeals, shop 4.9, 2807 sold, item 5.0 (5 reviews), 22 sold; $69 is at or above normal retail, no counterfeit price signal"
+  },
+  "1732939729691185750": {
+   "product": "Milwaukee M18 HACKZALL 2625-20 tool only",
+   "price": "149.00",
+   "seller_check": "PASS",
+   "note": "Checked Dec 21, 2026: Tool Empire OG (Tampa Tool Empire, Clearwater FL), shop 4.9, 4698 sold, 95% positive; item 1 sold, no reviews; $149 is normal retail, no counterfeit price signal; $11.18 shipping"
   }
  }
 }
