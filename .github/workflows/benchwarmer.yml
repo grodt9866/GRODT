@@ -143,9 +143,9 @@ jobs:
             esac
             if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
             case ",${OFF_JOBS}," in *",all,"*|*",$JOB,"*) echo "$JOB is switched off (BW_ACTIONS_OFF)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
-            # Kai, Dec 23, 2026 ("All four" weekly-limit cuts): both daily carousels are off, as Hard Hat's have been since Dec 17.
-            # To bring them back, delete this line.
-            case "$JOB" in carousel-am|carousel-pm) echo "$JOB is off (weekly-limit cut, Kai Dec 23)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+            # Kai, Dec 23, 2026: the 6 PM carousel is back ("Yes turn them back on") and takes the place of the midnight history Short.
+            # The 6 AM carousel stays off (weekly-limit cut). To bring a job back, take it out of this line.
+            case "$JOB" in carousel-am|short-evening) echo "$JOB is off (Kai Dec 23)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
             DRY=false
           fi
           {
