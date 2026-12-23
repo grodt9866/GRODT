@@ -3,55 +3,65 @@
   {
    "i": 0,
    "text": "It's the Music City Miracle.",
-   "start": 23.3,
-   "end": 24.838
+   "start": 14.15,
+   "end": 15.69
   },
   {
    "i": 1,
-   "text": "Follow for more.",
-   "start": 27.95,
-   "end": 28.782
+   "text": "Follow for the next play.",
+   "start": 16.65,
+   "end": 18.0
   }
  ],
  "words": [
   {
    "w": "It's",
-   "t": 23.3,
+   "t": 14.15,
    "line": 0
   },
   {
    "w": "the",
-   "t": 23.608,
+   "t": 14.458,
    "line": 0
   },
   {
    "w": "Music",
-   "t": 23.915,
+   "t": 14.766,
    "line": 0
   },
   {
    "w": "City",
-   "t": 24.223,
+   "t": 15.074,
    "line": 0
   },
   {
    "w": "Miracle.",
-   "t": 24.53,
+   "t": 15.382,
    "line": 0
   },
   {
    "w": "Follow",
-   "t": 27.95,
+   "t": 16.65,
    "line": 1
   },
   {
    "w": "for",
-   "t": 28.227,
+   "t": 16.92,
    "line": 1
   },
   {
-   "w": "more.",
-   "t": 28.505,
+   "w": "the",
+   "t": 17.19,
+   "line": 1
+  },
+  {
+   "w": "next",
+   "t": 17.46,
+   "line": 1
+  },
+  {
+   "w": "play.",
+   "t": 17.73,
    "line": 1
   }
  ]
