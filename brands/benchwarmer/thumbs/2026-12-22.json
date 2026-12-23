@@ -1,1 +1,11 @@
-{"title": "8,000 Rush, 6,000 Rec Yards: Is McCaffrey a Hall of Famer?", "status": "pending", "post": "BW-2026-12-22-long", "goes_live": "2026-12-22T09:00:00-07:00", "youtube_id": "UvyUx9MCHVU", "version": "v5", "note": "Windsor update_video_thumbnail refused (channel not verified); set in YouTube Studio", "studio_attempt": "2026-12-22T08:35-07:00: Chrome/Studio upload failed (file_upload, DataTransfer, reload+retry); no preview, Save stayed disabled. Kai notified for manual upload."}
+{
+ "title": "8,000 Rush, 6,000 Rec Yards: Is McCaffrey a Hall of Famer?",
+ "status": "accepted",
+ "post": "BW-2026-12-22-long",
+ "goes_live": "2026-12-22T09:00:00-07:00",
+ "youtube_id": "UvyUx9MCHVU",
+ "version": "v5",
+ "note": "Windsor update_video_thumbnail refused (channel not verified); set in YouTube Studio",
+ "studio_attempt": "2026-12-22T08:35-07:00: Chrome/Studio upload failed (file_upload, DataTransfer, reload+retry); no preview, Save stayed disabled. Kai notified for manual upload.",
+ "video_id": "UvyUx9MCHVU"
+}
