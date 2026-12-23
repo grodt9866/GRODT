@@ -48,7 +48,9 @@ class Windsor:
     def call(self, name, args):
         r = self.rpc("tools/call", {"name": name, "arguments": args})
         text = " ".join(c.get("text", "") for c in r.get("content", []))
-        if r.get("isError"): raise RuntimeError(text)
+        # Windsor reports a failed action as a normal answer that contains the error, so read the text too
+        if r.get("isError") or any(k in text.lower() for k in ("error calling tool", "refused", '"error": "', '"error":"', '"succeeded":false', '"success":false', '"success": false')):
+            raise RuntimeError(text)
         return text
 
     def set_thumb(self, account, video, url):
@@ -105,11 +107,12 @@ def main():
                     video = w.find(account, d.get("title", ""))
                     if not video: print("no video on YouTube with this title, skipped:", tag); continue
                     if is_live(video, jpg): print("live  ", tag); save("done"); continue
-                w.set_thumb(account, video, RAW + jpg)
+                print("windsor says:", w.set_thumb(account, video, RAW + jpg)[:200])
                 for _ in range(6):
                     time.sleep(10); live = is_live(video, jpg)
                     if live: break
-                # YouTube accepted it; its image servers can lag, so the next run re-checks anything not showing yet
+                if not live and d.get("status") == "accepted": raise RuntimeError("accepted twice but the video still shows another picture")
+                # YouTube's image servers can lag, so the next run re-checks anything not showing yet
                 print("SET   ", tag, "(showing)" if live else "(accepted, not showing yet)"); save("done" if live else "accepted")
             except Exception as e:
                 msg = str(e)[:400]
