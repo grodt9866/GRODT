@@ -21,9 +21,9 @@ on:
     - cron: "52 14 * * *"   # short-noon (MDT)
     - cron: "47 19 * * *"   # short-evening (MST)
     - cron: "47 18 * * *"   # short-evening (MDT)
-    # Long video once a week, Sunday (Kai, Dec 23, 2026: 0-60 views each), was Sun/Tue/Thu. To bring days back, change "* * 0" here and in the pick step.
-    - cron: "40 8 * * 0"   # long (MST)
-    - cron: "40 7 * * 0"   # long (MDT)
+    # Long video 3 a week (Sun/Tue/Thu), was 4 with Sat (Kai, Dec 23, 2026: "All four" usage cuts).
+    - cron: "40 8 * * 0,2,4"   # long (MST)
+    - cron: "40 7 * * 0,2,4"   # long (MDT)
     - cron: "20 7,13,19 * * *"   # tiktok-retry (MST)
     - cron: "20 1 * * *"   # tiktok-retry (MST)
     - cron: "20 6,12,18 * * *"   # tiktok-retry (MDT)
@@ -117,8 +117,8 @@ jobs:
               "52 14 * * *") JOB=short-noon; OFF=-0600 ;;
               "47 19 * * *") JOB=short-evening; OFF=-0700 ;;
               "47 18 * * *") JOB=short-evening; OFF=-0600 ;;
-              "40 8 * * 0") JOB=long; OFF=-0700 ;;
-              "40 7 * * 0") JOB=long; OFF=-0600 ;;
+              "40 8 * * 0,2,4") JOB=long; OFF=-0700 ;;
+              "40 7 * * 0,2,4") JOB=long; OFF=-0600 ;;
               "20 7,13,19 * * *") JOB=tiktok-retry; OFF=-0700 ;;
               "20 1 * * *") JOB=tiktok-retry; OFF=-0700 ;;
               "20 6,12,18 * * *") JOB=tiktok-retry; OFF=-0600 ;;
