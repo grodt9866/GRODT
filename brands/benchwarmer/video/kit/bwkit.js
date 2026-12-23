@@ -13,8 +13,11 @@ const K=window.BW={W,H};
 K.LOOKS={
   night:{sky:['#05080d','#0f1a26'],grassA:'#1f5a37',grassB:'#246640',line:'#F4F4F4',ez:'#173f2a',crowd:'#0b1118',fog:'rgba(8,14,22,',accent:'#FF762E'},
   day:{sky:['#7a9cbc','#c9d8e4'],grassA:'#3e8a4a',grassB:'#47984f',line:'#FFFFFF',ez:'#2f6d3b',crowd:'#5b6470',fog:'rgba(190,205,220,',accent:'#FF762E'},
-  film:{sky:['#1b140c','#3a2c1a'],grassA:'#4d5a2e',grassB:'#566535',line:'#efe6cf',ez:'#3e4a24',crowd:'#241b12',fog:'rgba(40,30,18,',accent:'#FF762E'}
+  film:{sky:['#1b140c','#3a2c1a'],grassA:'#4d5a2e',grassB:'#566535',line:'#efe6cf',ez:'#3e4a24',crowd:'#241b12',fog:'rgba(40,30,18,',accent:'#FF762E'},
+  // mystery (Dec 23, 2026, GUESS THE PLAY): dark board, outlined players, only K.heroes filled in orange. No crowd, no team colors.
+  mystery:{sky:['#0d131a','#111820'],grassA:'#111820',grassB:'#131c26',line:'#3d4c5c',ez:'#0e151d',crowd:'#0d131a',fog:'rgba(17,24,32,',accent:'#FF762E',mystery:true}
 };
+K.heroes=[]; // mystery look: ids of the players to fill in
 K.look=K.LOOKS.night;
 // ---------------------------------------------------------------- camera (GSAP tweens these numbers)
 // pos (cx,cy,cz) looks at (tx,ty,tz); fov = focal length in px; shake = px; roll in deg
@@ -55,13 +58,14 @@ K.drawStadium=function(ctx,t){const L=K.look;
     poly(ctx,[[53.33-a,-14,z0],[53.33-a,124,z0],[53.33-b,124,z1],[53.33-b,-14,z1]],L.crowd);
     poly(ctx,[[-14,124+(-a-6),z0],[67,124+(-a-6),z0],[67,124+(-b-6),z1],[-14,124+(-b-6),z1]],L.crowd)}
   ctx.save();let s=7;
-  for(let i=0;i<900;i++){s=(s*16807)%2147483647;const r1=s/2147483647;s=(s*16807)%2147483647;const r2=s/2147483647;s=(s*16807)%2147483647;const r3=s/2147483647;
+  for(let i=0;i<(L.mystery?0:900);i++){s=(s*16807)%2147483647;const r1=s/2147483647;s=(s*16807)%2147483647;const r2=s/2147483647;s=(s*16807)%2147483647;const r3=s/2147483647;
     const side=i%3;let x,y,z;const d=6+r1*16,zz=4+r1*14;
     if(side==0){x=-d;y=-12+r2*134;z=zz}else if(side==1){x=53.33+d;y=-12+r2*134;z=zz}else{x=-12+r2*77;y=118+d;z=zz}
     const q=P(x,y,z);if(!q||q[2]<0.5)continue;const fl=(Math.sin(t*3+i)*.5+.5);
     ctx.fillStyle=r3<.1?'rgba(255,190,90,'+(.35+.4*fl)+')':(r3<.55?'rgba(220,228,240,.22)':'rgba(120,135,150,.25)');
     const sz=Math.max(1.5,q[2]*.55);ctx.fillRect(q[0],q[1],sz,sz)}
   ctx.restore();
+  if(L.mystery)return;
   // light towers: soft cones from the top corners (not text halos)
   for(const [x,y] of [[-18,-8],[71,-8],[-18,118],[71,118]]){const q=P(x,y,42);if(!q||K.noGlow)continue;
     const R_=Math.min(q[2]*28,520),A_=Math.min(1,260/R_);const rg=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],R_);rg.addColorStop(0,'rgba(255,248,225,'+(.55*A_)+')');rg.addColorStop(.25,'rgba(255,240,200,'+(.12*A_)+')');rg.addColorStop(1,'rgba(255,240,200,0)');
@@ -119,14 +123,17 @@ function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);i
   const q2=P(x+Math.cos(dir)*.5,y+Math.sin(dir)*.5,0);let face=o.face||1;if(spd>.3&&q2)face=q2[0]>=q[0]?1:-1;
   // running phase stepped "on twos" (12 fps feel) for a hand-made look
   const pp=Math.floor(p*12)/12;const ph=(o.dist0||0)+pp*Math.min(spd,9)*1.9;const run=Math.min(1,spd/2.5);
-  const T=o.team;ctx.save();ctx.translate(q[0],q[1]);
+  const MY=K.look.mystery,HERO=MY&&K.heroes.includes(o.id);
+  const T=!MY?o.team:(HERO?{jersey:'#FF762E',num:'#FF762E',helm:'#FF762E',pants:'#FF762E',sock:'#FF762E',glove:'#FF762E',mask:'#FF762E'}
+    :{jersey:'#111820',num:'#111820',helm:'#111820',pants:'#111820',sock:'#111820',glove:'#111820',mask:'#b9c4ce'});
+  ctx.save();ctx.translate(q[0],q[1]);
   // shadow
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,0,s*.55,s*.16,0,0,7);ctx.fill();
   // leap: o.jump=[p0,p1,heightYards] lifts the player on a parabola; the shadow stays on the grass
   if(o.jump&&p>o.jump[0]&&p<o.jump[1]){const u=(p-o.jump[0])/(o.jump[1]-o.jump[0]);const qz=P(x,y,4*o.jump[2]*u*(1-u));if(qz)ctx.translate(qz[0]-q[0],qz[1]-q[1])}
   ctx.rotate(lean);ctx.scale(face,1);
   const u=s/40;// design grid: player ~ 2.1 yd tall = 84 units
-  ctx.lineJoin='round';ctx.lineCap='round';const OL='#0b0f14';
+  ctx.lineJoin='round';ctx.lineCap='round';const OL=MY?(HERO?'#ffb48c':'#b9c4ce'):'#0b0f14';
   // legs
   const lg=(a,c)=>{ctx.save();ctx.translate(0,-36*u);ctx.rotate(a);ctx.fillStyle=c;rr(ctx,-5.5*u,0,11*u,22*u,5*u);ctx.fill();ctx.lineWidth=2.2*u;ctx.strokeStyle=OL;ctx.stroke();
     ctx.translate(0,20*u);ctx.rotate(-Math.abs(a)*.6);ctx.fillStyle=T.sock||'#F4F4F4';rr(ctx,-5*u,0,10*u,17*u,4.5*u);ctx.fill();ctx.stroke();ctx.fillStyle=OL;rr(ctx,-6*u,14*u,15*u,6*u,3*u);ctx.fill();ctx.restore()};

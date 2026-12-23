@@ -6,7 +6,8 @@ const K=BW;
 const PLAY_NO=1;                 // series number: the next one in data/guess-the-play.json
 const END0=16.6, DURATION=18.2;  // 15-20 s, always (Kai, Dec 21, 2026)
 $('end').src='file:///home/claude/bwassets/endcard-play-1080x1920.png'; // FOLLOW FOR THE NEXT PLAY
-K.look=K.LOOKS.day; K.field.hashes='nfl';
+K.look=K.LOOKS.mystery; K.heroes=['wy','dy']; // only the two key players are filled in; the reveal switches to K.LOOKS.day (full colors)
+ K.field.hashes='nfl';
 const TEN={jersey:'#F4F4F4',num:'#0C2340',helm:'#0C2340',helmStripe:'#4B92DB',pants:'#4B92DB',sock:'#0C2340',glove:'#e9e2d0'};
 const BUF={jersey:'#00338D',num:'#F4F4F4',helm:'#F4F4F4',helmStripe:'#C60C30',pants:'#F4F4F4',sock:'#00338D',glove:'#e9e2d0'};
 const pl=(id,num,team,keys,extra)=>K.player(Object.assign({id,num,team,keys},extra||{}));
@@ -28,7 +29,7 @@ K.ball.keys=[[0,26.7,70,0.25],[3.2,26.4,25.9,1.4,17,'tumble'],[5.6,36.2,25.8,1.5
 K.trail=[{p0:0,p1:3.2},{p0:5.6,p1:6.6}];
 K.lines.los=null;K.lines.fd=null;
 // ---------------------------------------------------------------- overlays
-H('h0','GUESS THE PLAY<br><b>#'+PLAY_NO+'</b>',132);
+H('h0','NAME THIS PLAY<br><b>#'+PLAY_NO+' · EASY</b>',132); // level: EASY, MEDIUM or HARD
 H('h1','CLUE 1<br><b>16 SECONDS LEFT</b>',118);
 H('h2','CLUE 2<br><b>DOWN BY 1</b>',130);
 H('h3','CLUE 3<br><b>PLAYOFFS</b>',130);
@@ -48,8 +49,8 @@ gsap.ticker.lagSmoothing(0);
 // ---------------------------------------------------------------- timeline (18.2 s)
 // 0  COLD OPEN, peak first: the cross-field throw already in the air, low cam behind #89, series number on screen
 head('h0',0); gsap.set(heads.h0,{opacity:1});
-play(5.75,0); play(6.45,0,1.5,'none');
-cam({cx:40,cy:13,cz:12,tx:29,ty:26,tz:3.5,f:2500},0); tl.to(BW.cam,{cx:30,tx:13,ty:26.5,duration:1.5,ease:'sine.inOut'},0);
+play(5.45,0); play(6.65,0,1.5,'none'); // the orange thrower is in frame 0, then the camera follows the ball to the orange catcher
+cam({cx:41,cy:12,cz:7,tx:35.2,ty:26,tz:2.6,f:2300},0); tl.to(BW.cam,{cx:20,cy:12,tx:8.5,ty:25.6,tz:2.4,f:2100,duration:1.3,ease:'sine.inOut'},0.15);
 // 1.5  VHS rewind to the kickoff
 head(null,1.5); tl.set(K.fx,{rewind:1},1.5).set(K.fx,{rewind:0},2.0);
 play(-0.5,1.5,0.5,'power1.inOut');
@@ -87,7 +88,7 @@ cam({cx:3,cy:37,cz:7,tx:24,ty:26,tz:1,f:1500},12.1); tl.to(BW.cam,{cx:0,cy:35,du
 ['3','2','1'].forEach((n,i)=>stamp(n,12.15+i*0.65,12.15+i*0.65+0.55));
 tl.set('#bug',{opacity:0},14.05);
 // 14.05 REVEAL: flash, the answer card over a sepia freeze of the throw
-head('h9',14.05); tl.set(K.fx,{flash:.8},14.05).to(K.fx,{flash:0,duration:.35},14.07);
+head('h9',14.05); tl.to({},{duration:.01,onStart:()=>{K.look=K.LOOKS.day},onReverseComplete:()=>{K.look=K.LOOKS.mystery}},14.05); tl.set(K.fx,{flash:.8},14.05).to(K.fx,{flash:0,duration:.35},14.07);
 play(6.0,14.05); cam({cx:66,cy:25.5,cz:24,tx:22,ty:25.5,tz:0,f:1150},14.05); tl.to(BW.cam,{f:1250,duration:2.5,ease:'none'},14.05);
 tl.set(K.fx,{sepia:.45},14.05).set(K.fx,{sepia:0},16.6);
 tl.fromTo('#case',{opacity:1,y:900,rotation:4},{opacity:1,y:60,rotation:-1.5,duration:.25,ease:'power3.out',immediateRender:false},14.15);
