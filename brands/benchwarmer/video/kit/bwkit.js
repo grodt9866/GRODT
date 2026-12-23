@@ -141,16 +141,18 @@ function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);i
   ctx.fillStyle=T.num;ctx.font=`${17*u}px Anton`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.save();ctx.scale(face,1);ctx.fillText(String(o.num),0,-52*u);ctx.restore();
   // arms (swing opposite legs; reach up when catching)
   let reach=0;if(o.reach){const [a,b]=o.reach;if(p>a&&p<b+0.5)reach=Math.min(1,(p-a)/.25)*Math.min(1,(b+0.5-p)/.25)}
+  // o.stiff=[p0,p1]: one arm locked straight out (stiff-arm), the other keeps swinging (Dec 23, 2026)
+  let stiff=0;if(o.stiff){const [a,b]=o.stiff;if(p>a&&p<b+0.2)stiff=Math.min(1,(p-a)/.1)*Math.min(1,(b+0.2-p)/.1)}
   const arm=(a)=>{ctx.save();ctx.translate(0,-64*u);ctx.rotate(a);ctx.fillStyle=T.jersey;rr(ctx,-4.5*u,0,9*u,22*u,4.5*u);ctx.fill();ctx.stroke();ctx.fillStyle=T.glove||'#e9e2d0';ctx.beginPath();ctx.arc(0,24*u,5*u,0,7);ctx.fill();ctx.stroke();ctx.restore()};
   // o.hideArms(p,frame) -> true skips the kit arms (scene draws its own)
-  if(!(o.hideArms&&o.hideArms(p,frame))){arm(sw*0.9*(1-reach)+reach*-2.6);arm(-sw*0.9*(1-reach)+reach*-2.2)}
+  if(!(o.hideArms&&o.hideArms(p,frame))){arm(sw*0.9*(1-reach)+reach*-2.6);arm((-sw*0.9*(1-reach)+reach*-2.2)*(1-stiff)+stiff*(o.stiffA||-1.45))}
   // helmet
   ctx.fillStyle=T.helm;ctx.beginPath();ctx.arc(1*u,-81*u,11.5*u,0,7);ctx.fill();ctx.stroke();
   if(T.helmStripe){ctx.strokeStyle=T.helmStripe;ctx.lineWidth=3*u;ctx.beginPath();ctx.arc(1*u,-81*u,8*u,Math.PI*1.15,Math.PI*1.85);ctx.stroke()}
   ctx.strokeStyle=T.mask||'#cfd6dc';ctx.lineWidth=2.4*u;ctx.beginPath();ctx.moveTo(8*u,-84*u);ctx.lineTo(14*u,-80*u);ctx.lineTo(13*u,-73*u);ctx.lineTo(6*u,-72*u);ctx.stroke();
   ctx.restore();
   // name tag
-  if(o.tag&&o.tagOn&&o.tagOn(p,frame)){let jdy=0;if(o.jump&&p>o.jump[0]&&p<o.jump[1]){const u=(p-o.jump[0])/(o.jump[1]-o.jump[0]);const qz=P(x,y,4*o.jump[2]*u*(1-u));if(qz)jdy=qz[1]-q[1]}const ty=q[1]-s*2.55-34+jdy;ctx.save();ctx.font='46px Anton';const w=ctx.measureText(o.tag).width+44;const tx=Math.max(w/2+50,Math.min(W-w/2-50,q[0]));
+  if(o.tag&&o.tagOn&&o.tagOn(p,frame)){let jdy=0;if(o.jump&&p>o.jump[0]&&p<o.jump[1]){const u=(p-o.jump[0])/(o.jump[1]-o.jump[0]);const qz=P(x,y,4*o.jump[2]*u*(1-u));if(qz)jdy=qz[1]-q[1]}const ty=q[1]-s*2.55-34+jdy+(o.tagDy||0);/* o.tagDy: px nudge toward the helmet on close shots (Dec 23, 2026) */ctx.save();ctx.font='46px Anton';const w=ctx.measureText(o.tag).width+44;const tx=Math.max(w/2+90,Math.min(W-w/2-90,q[0]));
     ctx.fillStyle=o.tagBg||'#F4F4F4';rr(ctx,tx-w/2,ty-40,w,62,14);ctx.fill();ctx.fillStyle=o.tagFg||'#111820';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.tag,tx,ty-9);
     ctx.beginPath();ctx.moveTo(tx-12,ty+22);ctx.lineTo(tx+12,ty+22);ctx.lineTo(tx,ty+36);ctx.closePath();ctx.fillStyle=o.tagBg||'#F4F4F4';ctx.fill();ctx.restore()}
   o._screen=q}
