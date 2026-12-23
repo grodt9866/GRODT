@@ -6,7 +6,7 @@ Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md 
 
 ## FOLLOWER TEST, from Dec 24, 2026 (Kai, Dec 23, 2026: "Fix it cus we only have 5 followers"). WINS OVER EVERY OTHER SHORT RULE HERE AND IN $AUD
 Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok views, viewers left after 5–13 s, nobody shared, and every video looked the same. Judged on new followers per 1,000 views. Stays until Kai changes it. (A version of this approved Dec 21 was never pushed.)
-1. **NOON SHORT ALTERNATES two formats** (Denver weekday): **Tue/Thu/Sat = GUESS THE PLAY #N**, **Sun/Mon/Wed/Fri = ONE PLAYER, ONE STORY**.
+1. **NOON SHORT ROTATES three formats** (Denver weekday): **Tue/Thu/Sat = GUESS THE PLAY #N**, **Wed = DIVISION CHECK**, **Sun/Mon/Fri = ONE PLAYER, ONE STORY**.
 2. **EVERY SHORT IS 15–20 SECONDS**, 50 spoken words or fewer. The engine refuses anything else. Cut content, never speed up the voice. Same file on TikTok and YouTube.
 3. **FRAME 0 = THE TURNING POINT, ALREADY MOVING, WITH ONE HEADLINE AND NOTHING ELSE** (max 5 words; the small watermark is fine). No stat bars, scorebug, name tag, caption box or source line before 1.5 s, and never more than one text block plus the caption at a time after that.
 4. **A HOOK FOR SOMEONE WHO DOESN'T FOLLOW FOOTBALL.** It must raise a "wait, why?" ("This leap got banned." got 1,119 views). A record or number alone is not a hook ("Kelce 13. Rice 12." is the example of what not to do); the record can be the payoff. Hunter's panel: at least half the viewers are casual or non-fans.
@@ -18,7 +18,14 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
    - Plays most fans know but need a clue or two for; change era, team and play type each time.
    - **#1 (Thu Dec 24) is the Music City Miracle:** the template already is that video. Voice the two lines, re-time to the real clips, re-check the facts, make the players bigger, then the normal Atlas, Audrey and gate steps.
 7. **ONE PLAYER, ONE STORY**: a current or famous player and one surprising thing that happened to him, told as a story, ending on the stat. Favor "what happened to him?" stories (a star who vanished, a shock retirement, a fall or a comeback): on a similar page those got 35K and 13K views against about 3K for opinion takes. Title starts with his name ("Michael Thomas: What Happened to Him?"). No "X is about to break out" or "X is top 3" takes. Ends "Follow for more."
-8. No other experiment runs during this test.
+8. **DIVISION CHECK** (Wednesdays, first one Dec 30, 2026; Kai, Dec 23, 2026: "Make the fixes"): one joke about one division after the week's games ("NFC North after Week 16"). Why: a video in this shape got 1M views in 19 hours (`$AUD/brands/benchwarmer/knowledge/similar-pages-2026-12-23.md`); a plain cartoon recap got 953.
+   - ONE scene, ONE joke. Four helmeted characters in the four teams' colors, each acting out how his team's week and season are going (celebrating on a couch, bailing out a sinking boat, packing for vacation). Never a score-by-score recap.
+   - Pick the division with the biggest swing or argument that week, a different one each week. Frame 0: all four characters already in the scene, headline "NFC NORTH AFTER WEEK 16" and nothing else.
+   - The joke has to rest on true, sourced results and standings (Atlas checks them after Monday night's game). Joke about the team's season, never injuries, arrests, families or anyone's looks. No made-up quotes from real people: no named players or coaches talking.
+   - Our own drawings, colors only: no logos, mascots, likenesses, or copying another page's joke or scene.
+   - Script `name` = the division ("NFC North"), title "NFC North after Week 16", pillar ENTERTAINMENT. Caption ends "Which division next?" Spoken end "Follow for more."
+   - Audrey: is it funny to a casual fan with the sound off? If not, hook and entertainment cap at 6.
+9. No other experiment runs during this test.
 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
 | Job | Starts | Hard Hat twin | Does |
