@@ -1,0 +1,18 @@
+{
+  "about": "Benchwarmer slideshow songs (Kai, Dec 23, 2026: 'Stop using the same audio for the slideshows. It's creepy and it's not relevant'). Upbeat hip-hop/electronic instrumentals from TikTok's trending Commercial Music Library charts, screened by measuring the audio: loud, steady drums, real bass, starts right away, no lyrics. tools/zernio-post.mjs always uses the one that has gone longest without being used. To add a song: soundId = the track's clip.id, and measure it first (bass share >= 0.2, 3+ hits a second, rms > -14.5 dB, percussive share >= 0.15). Never add from the title alone.",
+  "songs": [
+    {"soundId": "7413003105330448385", "name": "Double Apple", "artist": "David Cutter Music", "chart": "US"},
+    {"soundId": "7420802677498513424", "name": "LENS FLARE", "artist": "Louis La Roche", "chart": "US"},
+    {"soundId": "6902470349854623746", "name": "Gotta Be", "artist": "Seemann", "chart": "US"},
+    {"soundId": "7023375770634422273", "name": "Presentation", "artist": "FlyFlyMusic", "chart": "US"},
+    {"soundId": "6754273423007942658", "name": "Liquid Subway", "artist": "GurtyBeats", "chart": "CA"},
+    {"soundId": "7658496861292759057", "name": "All Day, All Week (Extended Instrumental)", "artist": "Soul Heads", "chart": "GB"},
+    {"soundId": "7661367695598585873", "name": "olim - Instrumental", "artist": "Daily Twitch Stream Beats", "chart": "CA"},
+    {"soundId": "7226472010817046530", "name": "Hack Me", "artist": "Bruno Boe", "chart": "CA"},
+    {"soundId": "7613443362659600400", "name": "Golden Temptation", "artist": "ZKFocus", "chart": "CA"}
+  ],
+  "banned": [
+    {"soundId": "7315927291699595266", "name": "禁止区 - shimtone", "why": "Kai: creepy, not relevant (a beatless drone)"},
+    {"soundId": "7189760045599426562", "name": "final wish - dreem", "why": "dark, and used five slideshows in a row"}
+  ]
+}

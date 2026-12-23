@@ -13,6 +13,10 @@
 // run `music`, pick ONE of the top 5 that fits the topic and is upbeat, and put its "soundId" in request.json as
 // "musicSoundId". post refuses a sound that isn't in the current top 5 or looks sad/slow. TikTok's random
 // auto_add_music is only used if the music library is unavailable for the account (the post then says so).
+// BENCHWARMER (Kai, Dec 23, 2026: "Stop using the same audio for the slideshows. It's creepy and it's not relevant"):
+// the live top 5 held one usable song, so the same eerie track ran four slideshows in a row. Now this script picks
+// the song itself from brands/benchwarmer/carousel-music.json: the one that has gone longest without being used.
+// Any "musicSoundId" or "allowRandomMusic" in a Benchwarmer request is ignored.
 // request.json: {"brand": "hardhat"|"benchwarmer", "caption": "...", "title": "<=90 chars, optional",
 //                "images": ["https://...jpg", ...], "scheduledFor": "2026-12-14T06:00:00-07:00", "dryRun": false,
 //                "aiImages": false}
@@ -65,6 +69,27 @@ async function topTracks(accountId) {
   }));
 }
 
+// Benchwarmer: least recently used song from the screened list, read from the account's own post history.
+async function rotationPick(accountId) {
+  const { songs, banned } = JSON.parse(readFileSync(new URL("../brands/benchwarmer/carousel-music.json", import.meta.url), "utf8"));
+  const no = new Set(banned.map((b) => b.soundId));
+  const pool = songs.filter((s) => !no.has(s.soundId));
+  let recent;
+  try {
+    const r = await fetch(`${BASE}/posts?limit=100&platform=tiktok`, { headers: { Authorization: `Bearer ${KEY}` } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    recent = ((await r.json()).posts || [])
+      .flatMap((p) => (p.platforms || []).filter((x) => String(x.accountId?._id || x.accountId) === String(accountId))
+        .map((x) => ({ at: Date.parse(p.scheduledFor || p.createdAt) || 0, id: String(x.platformSpecificData?.tiktokSettings?.musicSoundInfo?.musicSoundId || "") })))
+      .filter((x) => x.id).sort((a, b) => b.at - a.at);
+  } catch (e) { // history unavailable: step through the list by half-day so posts still go out and still change song
+    return { pick: pool[Math.floor(Date.now() / 432e5) % pool.length], recent: [], note: `history unavailable (${e.message})` };
+  }
+  const last = (s) => recent.find((x) => x.id === s.soundId)?.at ?? -1;
+  const pick = pool.slice().sort((a, b) => last(a) - last(b))[0]; // stable: never-used songs go in list order
+  return { pick, recent: recent.slice(0, 10).map((x) => songs.concat(banned).find((s) => s.soundId === x.id)?.name || x.id) };
+}
+
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === "accounts") {
   const { accounts = [] } = await api("/accounts");
@@ -72,6 +97,7 @@ if (cmd === "accounts") {
 } else if (cmd === "music") {
   if (!PROFILE[arg]) die("music needs a brand: hardhat or benchwarmer");
   const acct = await findAccount(arg);
+  if (arg === "benchwarmer") { console.log(JSON.stringify({ ok: true, account: acct.username, ...(await rotationPick(acct.accountId)) }, null, 1)); process.exit(0); }
   const tracks = await topTracks(acct.accountId);
   if (!tracks.length) die("TikTok returned no trending tracks for this account", 5);
   console.log(JSON.stringify({ ok: true, account: acct.username, top: tracks.slice(0, 10) }, null, 1));
@@ -90,7 +116,10 @@ if (cmd === "accounts") {
   if (req.aiImages === true) die("aiImages: a slide has a realistic AI-made image, so it needs TikTok's AI label, which TikTok's API refuses on photo posts. Nothing was created; use the Buffer fallback with the AI label.", 4);
   const acct = await findAccount(req.brand);
   let music = { auto_add_music: true }, track = null;
-  if (req.musicSoundId) {
+  if (req.brand === "benchwarmer") {
+    track = (await rotationPick(acct.accountId)).pick;
+    music = { auto_add_music: false, musicSoundInfo: { musicSoundId: track.soundId } };
+  } else if (req.musicSoundId) {
     const top = await topTracks(acct.accountId);
     const i = top.findIndex((t) => String(t.soundId) === String(req.musicSoundId));
     if (i < 0 || i > 4) die(`musicSoundId ${req.musicSoundId} is not in TikTok's current top 5 trending tracks; run "music ${req.brand}" and pick again`, 6);
@@ -98,9 +127,7 @@ if (cmd === "accounts") {
     if (track.notASong) die(`"${track.name}" is a sound effect, not a song; pick a real track`, 7);
     if (track.looksSad) die(`"${track.name}" looks sad or slow (${track.genres.join(", ")}); pick an upbeat one`, 7);
     music = { auto_add_music: false, musicSoundInfo: { musicSoundId: String(track.soundId) } };
-  } else if (req.brand === "benchwarmer" && !req.allowRandomMusic) { // Hard Hat keeps TikTok's pick for now
-    die('no musicSoundId: run "music <brand>" and pick one of the top 5 (set allowRandomMusic only if the music library is unavailable)', 8);
-  }
+  } // no musicSoundId: Hard Hat keeps TikTok's pick for now
   const body = {
     content: req.caption,
     profileId: acct.profileId,
@@ -108,7 +135,7 @@ if (cmd === "accounts") {
     mediaItems: req.images.map((url) => ({ type: "image", url })),
     tiktokSettings: {
       media_type: "photo",
-      ...music, // a chosen top-5 trending track; TikTok's random pick only when allowRandomMusic is set
+      ...music, // Benchwarmer: screened rotation; Hard Hat: a chosen top-5 track or TikTok's pick
       privacy_level: "PUBLIC_TO_EVERYONE",
       allow_comment: true, allow_duet: true, allow_stitch: true,
       commercial_content_type: "none",

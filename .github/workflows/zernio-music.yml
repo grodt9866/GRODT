@@ -1,5 +1,5 @@
 name: zernio-music
-# Lists TikTok's top trending Commercial Music Library tracks for a brand (read-only; posts nothing).
+# Benchwarmer: shows the next slideshow song and the recent ones, plus a dry-run post. Hard Hat: TikTok's top trending tracks. Posts nothing.
 on:
   workflow_dispatch:
     inputs:
@@ -12,5 +12,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node tools/zernio-post.mjs music "${{ inputs.brand }}"
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      - if: inputs.brand == 'benchwarmer'
+        run: |
+          jq -n --arg t "$(date -u -d '+6 hours' +%FT%TZ)" '{brand:"benchwarmer",caption:"test",images:["https://example.com/1.jpg","https://example.com/2.jpg"],scheduledFor:$t,dryRun:true}' > /tmp/r.json
+          node tools/zernio-post.mjs post /tmp/r.json
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
