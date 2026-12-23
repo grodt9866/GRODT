@@ -4,6 +4,7 @@ Usage: finish.py clip.mp4 out.mp4 plan.json
 plan.json: {"beats":[{"until":2.6,"lines":[["M18 tools dying","white"],["before lunch?","gold"]]}, ...]}
 "format":"boots" (Kai's standard format, Dec 18, 2026) needs also "closeup":{"x":0.42,"y":0.59,"zoom":1.6} and "seed":<new number each video>:
  trims the slow first half second, cuts to a moving close-up centred on x,y (0-1 of the frame) during beat 2, cuts back for beat 3, original music on the beat.
+ Optional "caption_size" (default 84): use 70 when big text would cover the top of the product.
  Beats are then always 0-2.4, 2.4-4.8, 4.8-end. The last beat runs to the end. Max 2 lines, about 16 characters each, so nothing covers the product."""
 import json,subprocess,sys,tempfile,os
 from PIL import Image,ImageDraw,ImageFont
@@ -15,11 +16,11 @@ def font(size,w):
         return ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf",size)
 COL={"white":"white","gold":(255,196,0,255)}
 def card(path,lines):
-    im=Image.new("RGBA",(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(im); y=420
+    im=Image.new("RGBA",(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(im); y=420; S=P.get("caption_size",84); step=round(S*1.24)
     for t,c in lines:
-        s=84
+        s=S
         while d.textlength(t,font=font(s,b"ExtraBold"))>940: s-=4
-        d.text((540,y),t,font=font(s,b"ExtraBold"),fill=COL[c],anchor="ma",stroke_width=9,stroke_fill=(0,0,0,255)); y+=104
+        d.text((540,y),t,font=font(s,b"ExtraBold"),fill=COL[c],anchor="ma",stroke_width=9,stroke_fill=(0,0,0,255)); y+=step
     for t,yy in(("#ad · I earn a commission if you buy",272),("AI-generated video",340)):
         f=font(42,b"SemiBold"); w=d.textlength(t,font=f)
         d.rounded_rectangle((540-w/2-22,yy,540+w/2+22,yy+58),14,fill=(0,0,0,190)); d.text((540,yy+29),t,font=f,fill="white",anchor="mm")
