@@ -1,18 +1,123 @@
 {
-  "about": "Benchwarmer slideshow songs (Kai, Dec 23, 2026: 'Stop using the same audio for the slideshows. It's creepy and it's not relevant'). Upbeat hip-hop/electronic instrumentals from TikTok's trending Commercial Music Library charts, screened by measuring the audio: loud, steady drums, real bass, starts right away, no lyrics. tools/zernio-post.mjs always uses the one that has gone longest without being used. To add a song: soundId = the track's clip.id, and measure it first (bass share >= 0.2, 3+ hits a second, rms > -14.5 dB, percussive share >= 0.15). Never add from the title alone.",
+  "about": "Benchwarmer slideshow songs. Kai, Dec 23, 2026: 'Stop using the same audio for the slideshows. It's creepy and it's not relevant', then 'Use a sound commonly used for NFL slideshows, or look on ESPN and see what they use'. Every song here was seen on the TikTok sound page being used by the NFL/ESPN/team accounts in usedBy, is open in the US, is in TikTok's Commercial Music Library (so the tool can post it) and is a hip-hop/sports beat with no lyrics. tools/zernio-post.mjs always uses the one that has gone longest without being used. To add one: open tiktok.com/music/x-<soundId> (must not say it isn't available), confirm NFL or ESPN accounts use it, and take soundId = clip.id from a commercial-music chart. Never add from the title alone.",
   "songs": [
-    {"soundId": "7413003105330448385", "name": "Double Apple", "artist": "David Cutter Music", "chart": "US"},
-    {"soundId": "7420802677498513424", "name": "LENS FLARE", "artist": "Louis La Roche", "chart": "US"},
-    {"soundId": "6902470349854623746", "name": "Gotta Be", "artist": "Seemann", "chart": "US"},
-    {"soundId": "7023375770634422273", "name": "Presentation", "artist": "FlyFlyMusic", "chart": "US"},
-    {"soundId": "6754273423007942658", "name": "Liquid Subway", "artist": "GurtyBeats", "chart": "CA"},
-    {"soundId": "7658496861292759057", "name": "All Day, All Week (Extended Instrumental)", "artist": "Soul Heads", "chart": "GB"},
-    {"soundId": "7661367695598585873", "name": "olim - Instrumental", "artist": "Daily Twitch Stream Beats", "chart": "CA"},
-    {"soundId": "7226472010817046530", "name": "Hack Me", "artist": "Bruno Boe", "chart": "CA"},
-    {"soundId": "7613443362659600400", "name": "Golden Temptation", "artist": "ZKFocus", "chart": "CA"}
+    {
+      "soundId": "7408617010957305872",
+      "name": "Beat Football",
+      "artist": "Prodbyecho",
+      "usedBy": [
+        "dallascowboys",
+        "buffalobills",
+        "chicagobears",
+        "nflonfox",
+        "barstoolsports"
+      ]
+    },
+    {
+      "soundId": "7488409312633620481",
+      "name": "Beat Only Up",
+      "artist": "Type Beats Trap",
+      "usedBy": [
+        "espn",
+        "dallascowboys",
+        "wnba",
+        "yahoosports"
+      ]
+    },
+    {
+      "soundId": "7291363788900861953",
+      "name": "Drake style/HIPHOP beat(1491552)",
+      "artist": "Burning Man",
+      "usedBy": [
+        "nfloncbs (NFL stats slideshow)",
+        "ufconparamount"
+      ]
+    },
+    {
+      "soundId": "7467171429919148048",
+      "name": "Unboxing",
+      "artist": "Nevoa Beats",
+      "usedBy": [
+        "chicagobears",
+        "eamaddennfl"
+      ]
+    },
+    {
+      "soundId": "7496578190397130769",
+      "name": "LUXURY",
+      "artist": "Baby thug",
+      "usedBy": [
+        "espn",
+        "chiefs",
+        "ufc"
+      ]
+    },
+    {
+      "soundId": "7661367695598585873",
+      "name": "olim - Instrumental",
+      "artist": "Daily Twitch Stream Beats",
+      "usedBy": [
+        "nfloncbs",
+        "nflonfox",
+        "foxsports"
+      ]
+    },
+    {
+      "soundId": "7370750144620890113",
+      "name": "Trap",
+      "artist": "Sp No Beat",
+      "usedBy": [
+        "espn",
+        "nba"
+      ]
+    },
+    {
+      "soundId": "7516076559561459729",
+      "name": "Sport Motivation",
+      "artist": "FASSounds",
+      "usedBy": [
+        "nflonfox"
+      ]
+    },
+    {
+      "soundId": "7369308454891931665",
+      "name": "Drake style・Life Is Good style(1547997)",
+      "artist": "Burning Man",
+      "usedBy": [
+        "espn",
+        "premierleague"
+      ]
+    },
+    {
+      "soundId": "7413003105330448385",
+      "name": "Double Apple",
+      "artist": "David Cutter Music",
+      "usedBy": [
+        "nfloncbs",
+        "nhl"
+      ]
+    }
   ],
   "banned": [
-    {"soundId": "7315927291699595266", "name": "禁止区 - shimtone", "why": "Kai: creepy, not relevant (a beatless drone)"},
-    {"soundId": "7189760045599426562", "name": "final wish - dreem", "why": "dark, and used five slideshows in a row"}
+    {
+      "soundId": "7315927291699595266",
+      "name": "禁止区 - shimtone",
+      "why": "Kai: creepy, not relevant (a beatless drone)"
+    },
+    {
+      "soundId": "7189760045599426562",
+      "name": "final wish - dreem",
+      "why": "dark, and used five slideshows in a row"
+    },
+    {
+      "soundId": "7347758257412573186",
+      "name": "Beat Way Up",
+      "why": "not available in the US"
+    },
+    {
+      "soundId": "7649044264924940304",
+      "name": "Sports Rocker",
+      "why": "not available in the US"
+    }
   ]
 }
