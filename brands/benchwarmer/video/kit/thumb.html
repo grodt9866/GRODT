@@ -7,7 +7,7 @@
 @font-face{font-family:Anton;src:url(file:///root/.fonts/Anton-Regular.ttf)}
 html,body{margin:0;background:#000;overflow:hidden}
 #t{position:relative;width:1280px;height:720px;overflow:hidden;background:#05080d;font-family:Anton}
-#world{position:absolute;left:0;top:0}
+#world,#back,#front{position:absolute;left:0;top:0;width:1280px;height:720px}
 #shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,13,.93) 0%,rgba(5,8,13,.82) 34%,rgba(5,8,13,.25) 56%,rgba(5,8,13,0) 70%)}
 #txt{position:absolute;left:46px;top:34px;width:720px}
 #kick{font-size:56px;color:#FF762E;letter-spacing:2px;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.6)}
@@ -19,8 +19,10 @@ html,body{margin:0;background:#000;overflow:hidden}
 #logo{position:absolute;right:28px;bottom:22px;height:46px;opacity:.9}
 </style></head><body>
 <div id="t">
+<div id="back"></div>
 <canvas id="world" width="1280" height="720"></canvas>
 <div id="shade"></div>
+<div id="front"></div>
 <div id="txt"><div id="kick"></div><div id="big"></div><div id="pill"></div><div id="q"></div></div>
 <div id="chip"></div>
 <img id="logo" src="file:///home/claude/bwassets/watermark.png">
@@ -39,6 +41,11 @@ if(SPEC.ball){K.ball.keys=SPEC.ball.keys||[];K.trail=SPEC.ball.trail||[];K.carri
 if(SPEC.lines)Object.assign(K.lines,SPEC.lines);
 for(const m of SPEC.marks||[])K.marks.push(Object.assign({},m,{on:()=>1}));
 if(SPEC.fx)Object.assign(K.fx,SPEC.fx);
+// Custom layouts (Kai, Dec 23, 2026: "custom make each thumbnail"): SPEC.custom = {css, back, front}: own scene behind and in front of the
+// engine-drawn hero. SPEC.noField = draw only the players and ball, so a custom background shows through.
+if(SPEC.noField){K.drawStadium=()=>{};K.drawField=()=>{};K.fx.grain=0;K.noVig=true}
+if(SPEC.custom){const st=document.createElement('style');st.textContent=SPEC.custom.css||'';document.head.appendChild(st);
+  $('back').innerHTML=SPEC.custom.back||'';$('front').innerHTML=SPEC.custom.front||'';$('txt').style.display=$('shade').style.display='none'}
 const tx=SPEC.text||{};
 $('kick').innerHTML=tx.kicker||'';$('big').innerHTML=tx.big||'';$('q').innerHTML=tx.question||'';
 if(tx.pill)$('pill').innerHTML=tx.pill;else $('pill').style.display='none';

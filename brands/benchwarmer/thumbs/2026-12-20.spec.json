@@ -1,1 +1,70 @@
-{"look": "night", "cam": {"cx": 24, "cy": 49, "cz": 2.0, "tx": 30.2, "ty": 66, "tz": 2.3, "f": 1750}, "teams": {"DET": {"jersey": "#0076B6", "num": "#F4F4F4", "helm": "#B0B7BC", "helmStripe": "#0076B6", "pants": "#B0B7BC", "sock": "#0076B6", "glove": "#e9e2d0"}, "ATL": {"jersey": "#16181b", "num": "#F4F4F4", "helm": "#16181b", "helmStripe": "#A71930", "pants": "#f1f1ee", "sock": "#16181b", "glove": "#e9e2d0"}}, "players": [{"id": "cj", "num": 81, "team": "DET", "keys": [[0, 31.5, 64]], "face": -1, "jump": [0.5, 1.5, 1.0], "reach": [0.7, 1.2]}, {"id": "db", "num": 23, "team": "ATL", "keys": [[0, 34.2, 67.6]], "face": -1, "reach": [0.8, 1.2], "jump": [0.7, 1.3, 0.45]}], "ball": {"keys": [[0, 27, 42, 2], [1.0, 31.2, 63.6, 3.55, 6]], "trail": [{"p0": 0, "p1": 1.0}]}, "p": 0.99, "t": 0, "text": {"kicker": "CALVIN JOHNSON \u00b7 2012", "big": "1,964", "pill": "STILL THE RECORD", "question": "GREATEST <b>EVER?</b>", "chip": "9 SEASONS", "chipPos": {"right": "60px", "top": "52px"}}}
+{
+ "noField": true,
+ "cam": {
+  "cx": 28.05,
+  "cy": 53.3,
+  "cz": 1.4,
+  "tx": 28.05,
+  "ty": 60,
+  "tz": 1.72,
+  "f": 1500
+ },
+ "teams": {
+  "A": {
+   "jersey": "#0076B6",
+   "num": "#F4F4F4",
+   "helm": "#B0B7BC",
+   "helmStripe": "#0076B6",
+   "pants": "#B0B7BC",
+   "sock": "#0076B6",
+   "glove": "#e9e2d0"
+  }
+ },
+ "players": [
+  {
+   "id": "h",
+   "num": 81,
+   "team": "A",
+   "keys": [
+    [
+     0,
+     30,
+     60
+    ]
+   ],
+   "face": -1,
+   "jump": [
+    -1,
+    1,
+    0.45
+   ],
+   "reach": [
+    -1,
+    1
+   ]
+  }
+ ],
+ "ball": {
+  "keys": [
+   [
+    0,
+    29.72,
+    59.8,
+    2.98
+   ],
+   [
+    1,
+    29.7,
+    59.8,
+    3
+   ]
+  ],
+  "trail": []
+ },
+ "p": 0,
+ "custom": {
+  "css": ".t{position:absolute;white-space:nowrap;line-height:.92;font-family:Anton}#t{background:linear-gradient(180deg,#06141f 0,#0b3a59 60%,#06141f 100%)}#logo{display:none}",
+  "back": "<div class=\"t\" style=\"left:30px;top:176px;font-size:400px;letter-spacing:2px;color:#fff;text-shadow:0 14px 0 #04101a\">1,964</div>",
+  "front": "<div class=\"t\" style=\"left:40px;top:30px;font-size:138px;color:#FF762E;text-shadow:0 8px 0 #000\">CALVIN JOHNSON</div><div class=\"t\" style=\"left:44px;top:572px;font-size:96px;color:#111820;background:#fff;padding:8px 24px 14px;border-radius:14px;transform:rotate(-1.5deg)\">NOBODY’S TOUCHED IT</div>"
+ }
+}

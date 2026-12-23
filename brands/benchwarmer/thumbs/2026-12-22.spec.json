@@ -1,1 +1,67 @@
-{"look": "day", "cam": {"cx": 23.5, "cy": 50, "cz": 2.1, "tx": 27.6, "ty": 66, "tz": 2.2, "f": 1500}, "teams": {"BW": {"jersey": "#FF762E", "num": "#111820", "helm": "#111820", "helmStripe": "#FF762E", "pants": "#F4F4F4", "sock": "#111820", "glove": "#e9e2d0"}, "OPP": {"jersey": "#F4F4F4", "num": "#2a3a4d", "helm": "#2a3a4d", "helmStripe": "#8fa1b5", "pants": "#2a3a4d", "sock": "#2a3a4d", "glove": "#e9e2d0"}}, "players": [{"id": "hero", "num": 0, "team": "BW", "keys": [[0, 31.5, 64]], "face": -1, "jump": [0.5, 1.5, 1.0], "reach": [0.7, 1.2]}, {"id": "db", "num": 0, "team": "OPP", "keys": [[0, 35.2, 66.3]], "face": -1, "reach": [0.8, 1.2], "jump": [0.7, 1.3, 0.4]}], "ball": {"keys": [[0, 27, 42, 2], [1.0, 31.2, 63.6, 3.55, 6]], "trail": [{"p0": 0, "p1": 1.0}]}, "p": 0.99, "t": 0, "text": {"kicker": "CHRISTIAN McCAFFREY \u00b7 2026", "big": "1 OF 2", "pill": "8,000 RUSH + 6,000 REC YDS", "question": "HALL OF <b>FAMER?</b>", "chip": "ONLY 2 EVER", "chipPos": {"right": "60px", "top": "52px"}}}
+{
+ "noField": true,
+ "cam": {
+  "cx": 28.45,
+  "cy": 53.6,
+  "cz": 1.3,
+  "tx": 28.45,
+  "ty": 60,
+  "tz": 1.3,
+  "f": 1500
+ },
+ "teams": {
+  "A": {
+   "jersey": "#AA0000",
+   "num": "#F4F4F4",
+   "helm": "#B3995D",
+   "helmStripe": "#AA0000",
+   "pants": "#B3995D",
+   "sock": "#AA0000",
+   "glove": "#e9e2d0"
+  }
+ },
+ "players": [
+  {
+   "id": "h",
+   "num": 23,
+   "team": "A",
+   "keys": [
+    [
+     0,
+     28,
+     60
+    ],
+    [
+     1,
+     32,
+     60,
+     "lin"
+    ]
+   ],
+   "face": 1
+  }
+ ],
+ "ball": {
+  "keys": [
+   [
+    0,
+    28.45,
+    59.7,
+    1.25
+   ],
+   [
+    1,
+    32.45,
+    59.7,
+    1.25
+   ]
+  ],
+  "trail": []
+ },
+ "p": 0.55,
+ "custom": {
+  "css": ".t{position:absolute;white-space:nowrap;line-height:.92;font-family:Anton}#t{background:radial-gradient(circle at 82% 50%,#d9b45a 0,#6e5418 34%,#14100a 68%)}.f{position:absolute;top:300px;width:330px;height:372px;border:16px solid #d9b45a;border-radius:16px;background:radial-gradient(circle at 50% 40%,#4a3a17,#1b150a)}\n .f .t{left:0;width:100%;text-align:center}#logo{display:none}",
+  "back": "<div class=\"f\" style=\"left:44px\"><div class=\"t\" style=\"top:36px;font-size:190px;color:#d9b45a\">✓</div><div class=\"t\" style=\"top:262px;font-size:76px;color:#d9b45a\">FAULK</div></div><div class=\"f\" style=\"left:440px;border-style:dashed\"><div class=\"t\" style=\"top:22px;font-size:290px;color:#fff\">?</div></div>",
+  "front": "<div class=\"t\" style=\"left:44px;top:28px;font-size:118px;color:#fff;text-shadow:0 8px 0 #000\">CHRISTIAN McCAFFREY</div><div class=\"t\" style=\"left:44px;top:158px;font-size:112px;color:#f0c963;text-shadow:0 8px 0 #000\">HALL OF FAMER?</div>"
+ }
+}

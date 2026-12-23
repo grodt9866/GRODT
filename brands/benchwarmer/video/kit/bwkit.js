@@ -210,7 +210,7 @@ K.render=function(ctx,p,t){const frame=Math.round(t*30);basis();
   if(K.fx.sepia>0){ctx.save();ctx.globalCompositeOperation='color';ctx.globalAlpha=K.fx.sepia;ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,W,H);ctx.restore()}
   if(K.fx.rewind>0){ctx.save();ctx.globalAlpha=K.fx.rewind;for(let i=0;i<9;i++){const y=((frame*137+i*211)%H);ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(0,y,W,6+(i%3)*5)}
     ctx.fillStyle='rgba(20,30,45,.25)';ctx.fillRect(0,0,W,H);ctx.restore()}
-  ctx.drawImage(vig,0,0);
+  if(!K.noVig)ctx.drawImage(vig,0,0);
   if(K.fx.grain)ctx.drawImage(grains[frame%4],0,0,W,H);
   if(K.fx.flash>0){ctx.fillStyle=`rgba(255,255,255,${K.fx.flash})`;ctx.fillRect(0,0,W,H)}
 };

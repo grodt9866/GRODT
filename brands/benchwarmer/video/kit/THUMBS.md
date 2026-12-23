@@ -2,6 +2,14 @@
 Kai: "Make the custom thumbnails using the engine that makes the videos."
 Every long-video thumbnail is rendered by `bwkit.js` (the same stadium, broadcast camera, illustrated players, ball and chalk marks as the videos), at 1280x720, with the title text on top. No separately drawn pictures (the old flat field-and-number thumbnails are retired).
 
+## EVERY THUMBNAIL IS CUSTOM (Kai, Dec 23, 2026: "custom make each thumbnail"; wins over anything below)
+- Each video gets its own scene, built from ITS story: Burrow = 22 crossed-out games, Calvin Johnson = the giant 1,964, McCaffrey = Faulk's gold frame next to an empty one, Purdy = the last card on the draft board. See `../../thumbs/2026-12-16|19|20|22.spec.json`.
+- Never reuse the last four thumbnails' layout, background or idea. If you could swap the name and use it for another player, it isn't custom: start again.
+- Always: the player's full name big, one idea, 8 words at most besides the name, and the hero drawn LARGE by the engine (at least 70% of the height, whole helmet clear of text) in his team's colors.
+- How: spec `"noField": true` + `"custom": {"css","back","front"}` (HTML behind and in front of the hero). Close camera: cy = player y minus 5.5 to 6.5, cz and tz about 1.3, f 1500; lower `cx`/`tx` together to move the hero right.
+- Check it at 1280x720 and 320x180, next to the last four, before committing.
+- SHORTS: the cover is a custom frame too. Frame 0 (or the clearest later frame) must read as a poster; on TikTok set it with the Buffer video asset's `metadata.thumbnailOffset` (milliseconds). GUESS THE PLAY never uses a frame that shows the answer. YouTube picks from the Short itself, so frame 0 has to work. Carousels: slide 1 is the cover.
+
 ## Make one
 1. Write `spec.json` (copy `../../thumbs/2026-12-20.spec.json`):
    - `look` night|day|film, `cam` {cx,cy,cz,tx,ty,tz,f}, `teams` (team colors only, no logos), `players` [{id,num,team,keys:[[0,x,y]],face,jump,reach,stance}],
