@@ -331,6 +331,31 @@
    "audrey": "5.5 round 1 (claimed missing tab in last shot; checked, tab and piping visible) -> 6.6 round 2 after narration fix: steam haze 4.5-6.5 s washes vamp leather, smeared wordmark at 7.2 s",
    "check": "content check lite: no issues found",
    "result": "DRAFT (not scheduled): Audrey 6.6 < 7 after 2 rounds. Saved as TikTok draft with product link and AI label on. Fix: regenerate without steam."
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "6AM (planned)",
+   "product": "NORTIV 8 steel toe pull-on western work boots",
+   "product_id": "1730653110608957837",
+   "price": "129.99 on the page, no crossed-out price (showcase shows 68.58)",
+   "listing_claims": [
+    "steel toe",
+    "pull-on with pull tabs",
+    "Goodyear welt",
+    "oil/non-slip outsole (title)"
+   ],
+   "scene": "unfinished warehouse, bare concrete floor, blue tarp over an open bay door, dark gray nitrile-dipped glove",
+   "motion": "carried by the pull tab at a slow walk, tarp rippling (Omni 1.2 Flash 720p 8s, 24 credits; 28 credits left); round 2 added a 112-118% slow push-in on shot 1",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Tired of tying laces?",
+   "seed": 47,
+   "inspiration": "TikTok Studio Inspiration showed only topic trends, no product posts; TikTok search 'steel toe work boots tiktok shop' (view counts not shown on the cards): paid-partnership boot videos by Techno, PNW Dad and Lindsey Ann, boot held big and close to the camera from frame one, workshop/outdoor setting, plain value close. The listing's own creator videos run up to 7.3K views (Tim/MeatHogBBQ). Took: boot big from frame one, one problem hook, plain price close.",
+   "script_source": "own, tool not reachable (Symphony at ads.tiktok.com still asks for login)",
+   "narration": "Tired of tying laces? Skip 'em. Steel toe pull-ons, Goodyear welt. Under a hundred thirty. Tap the link below. (round 1: 'Muddy laces again? Skip 'em. Steel toe pull-ons, slip-resistant sole. ...')",
+   "music": "none (draft)",
+   "audrey": "6.5 round 1 (slip-resistant claim over a toe shot that never shows the tread; hook didn't fit a laceless boot; opening and ending framed the same) -> 6.8 round 2 (product accuracy PASS, no haze, logo crisp; 'welt' heard as 'well' by two speech-to-text models)",
+   "check": "content check lite: no issues found; music copyright check: no issues found",
+   "result": "DRAFT (not scheduled): Audrey 6.8 < 7 after 2 rounds, and 'welt' isn't clearly audible. Saved as TikTok draft with product link and AI label on. Fix: re-voice the facts line so 'welt' lands (e.g. 'Goodyear welt.' with a full stop), then re-score; the clip itself passed product accuracy."
   }
  ],
  "sellers": {
@@ -344,7 +369,7 @@
    "product": "NORTIV 8 steel toe pull-on boots",
    "price": "72.19",
    "seller_check": "PASS",
-   "note": "Checked Dec 20, 2026: 4.7 stars, 1.2K reviews; page price $129.99, showcase $72.19. AI garbles the heel stamp: keep the heel out of view"
+   "note": "Checked Dec 20, 2026: 4.7 stars, 1.2K reviews; page price $129.99, showcase $72.19. AI garbles the heel stamp: keep the heel out of view; Dec 22, 2026: still $129.99, 4.7 stars, 8.8K sold, showcase now $68.58"
   },
   "1730265456935932567": {
    "product": "SEESE Turbo Jet cordless blower",
