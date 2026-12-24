@@ -1,0 +1,3095 @@
+{
+ "brand": "BENCHWARMER",
+ "decisions": [
+  {
+   "problem": "THE QUESTION card lines overlap and HALL is cut at the left edge",
+   "decision": "accepted",
+   "reason": "card text now breaks as 'HALL OF FAMER,' / 'OR TWO GREAT NIGHTS?' at 132 px with line-height 1.08; still-checked at 18, 20 and 22.7 s: two clean lines, fully inside the frame"
+  },
+  {
+   "problem": "map chips not on the right pin; NY map 1.7 s with the line cut mid-draw",
+   "decision": "accepted",
+   "reason": "map chips now follow the last pin's screen position (OLE MISS sits under the Oxford pin; EAST RUTHERFORD, N.J. sits by the NJ pin); the trade map now starts at 'picks' and runs 3.3 s so the travel line finishes; still-checked 91.5, 93.5, 172.5, 174 s"
+  },
+  {
+   "problem": "Born still has nothing moving on a field",
+   "decision": "accepted",
+   "reason": "the Newman record card is now a moving field graphic: a ball travels the field with a dashed trail while 7,000+ CAREER PASSING YARDS counts up (sourced SI + Mississippi Encyclopedia); no play is invented"
+  },
+  {
+   "problem": "lines with no matching claim (Merriman, Warner week 1, dad's school, same school as brothers, Nelson, 2007 road card tag)",
+   "decision": "accepted",
+   "reason": "added SI 2019 (Merriman No. 12 with the Giants' 2005 first), ESPN week 1 2004 box score (Warner 16/28 203; Eli 3/9 66), Mississippi Encyclopedia (Elisha Nelson Manning; Archie a record-setting QB at Ole Miss; Eli at Newman; Arch passed his records in 2022); Merriman card retagged SPORTS ILLUSTRATED, Oxford map retagged MISSISSIPPI ENCYCLOPEDIA, 2007 card PROFOOTBALLHOF.COM \u00b7 ESPN. 'Same school as his brothers' could not be sourced, so it was cut from the line and re-voiced. Also added PFHOF Class of 2026 finalists page + SI 'finalist in each of his first two years' for 'passed on him twice', and the PFHOF 2027 page wording (13 players, results in about three weeks from Dec 8; announced Sat Feb 13 at NFL Honors)."
+  },
+  {
+   "problem": "cold open camera too tight, Eli unlabelled until ~9 s, a one-word 'to' caption",
+   "decision": "accepted",
+   "reason": "cold-open camera pulled back (zoom ~1.05 vs 1.55) and lowered, so the ELI MANNING tag shows from 0.0 s (still-checked at 0, 1.5, 3, 6 s); one-word short caption chunks now merge forward ('to a .500 quarterback')"
+  },
+  {
+   "problem": "description sources line incomplete",
+   "decision": "accepted",
+   "reason": "added Fox Sports, NBC Sports/ProFootballTalk, Mississippi Encyclopedia, News4Jax and Patriots.com; chapters regenerated from v5 beats"
+  }
+ ],
+ "script": {
+  "brand": "BENCHWARMER",
+  "date": "2026-12-24",
+  "slot": "long",
+  "pillar": "HISTORY",
+  "name": "Eli Manning",
+  "title": "Eli Manning: Beat Brady Twice, Went 117-117. Hall of Famer?",
+  "hook": "Brady's Patriots lost twice to a five hundred quarterback. Third and five, a minute fifteen left in the Super Bowl. Eli Manning slips out of a collapsing pocket, and throws it deep. David Tyree catches it against his helmet.",
+  "paras": [
+   {
+    "ch": 0,
+    "t": "Brady's Patriots lost twice to a five hundred quarterback. Third and five, a minute fifteen left in the Super Bowl. Eli Manning slips out of a collapsing pocket, and throws it deep. David Tyree catches it against his helmet.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 10
+      }
+     ],
+     [
+      null,
+      {
+       "k": "chip",
+       "txt": "BEAT BRADY TWICE \u00b7 117-117 AS A STARTER"
+      }
+     ],
+     [
+      "third",
+      {
+       "k": "chip",
+       "txt": "SUPER BOWL XLII \u00b7 FEB 3, 2008"
+      }
+     ],
+     [
+      "helmet",
+      {
+       "k": "chip",
+       "txt": "THE HELMET CATCH"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "Four plays later, the Giants win. And eighteen and oh is gone.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "SUPER BOWL XLII \u00b7 FINAL",
+       "a": [
+        "GIANTS",
+        17
+       ],
+       "b": [
+        "PATRIOTS",
+        14
+       ],
+       "note": "GLENDALE, ARIZONA \u00b7 FEB 3, 2008",
+       "src": "NFL.COM"
+      }
+     ],
+     [
+      "eighteen",
+      {
+       "k": "stamp",
+       "txt": "18-0 \u2192 18-1"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "Is Eli Manning a Hall of Famer? Or was he a coin flip quarterback with two great nights?",
+    "b": [
+     [
+      null,
+      {
+       "k": "question",
+       "q": "HALL OF FAMER,<br>OR TWO GREAT NIGHTS?"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "Eli Manning was the MVP of both of those Super Bowls. He also threw two hundred forty-four interceptions. And his record as a starter? A hundred seventeen wins, a hundred seventeen losses.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "ELI MANNING \u00b7 SUPER BOWL MVP",
+       "n": 2,
+       "sub": "XLII + XLVI",
+       "src": "NFL.COM"
+      }
+     ],
+     [
+      "he",
+      {
+       "k": "count",
+       "kick": "CAREER INTERCEPTIONS",
+       "n": 244,
+       "sub": "16 SEASONS \u00b7 ALL WITH THE GIANTS",
+       "src": "GIANTS.COM"
+      }
+     ],
+     [
+      "record",
+      {
+       "k": "score",
+       "kick": "RECORD AS A STARTER",
+       "a": [
+        "WINS",
+        117
+       ],
+       "b": [
+        "LOSSES",
+        117
+       ],
+       "note": "REGULAR SEASON \u00b7 2004\u20132019",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "Hall of Fame voters have already passed on him twice. And in the next few days, the list gets cut again.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "HALL OF FAME \u00b7 CLASS OF 2027",
+       "h": "25 LEFT. 13 NEXT.",
+       "sub": "ELI IS STILL IN",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "Stay to the end for our answer.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "HALL OF FAMER",
+       "r": "TWO GREAT NIGHTS",
+       "li": [],
+       "ri": []
+      }
+     ],
+     [
+      "stay",
+      {
+       "k": "stamp",
+       "txt": "ANSWER AT THE END"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 0,
+    "t": "This is Eli Manning. From birth to the NFL.",
+    "b": [
+     [
+      null,
+      {
+       "k": "title",
+       "name": "ELI MANNING",
+       "sub": "FROM BIRTH TO THE NFL"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "Chapter one. Elisha Nelson Manning was born on January third, nineteen eighty-one, in New Orleans.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 1,
+       "name": "BORN",
+       "year": "1981"
+      }
+     ],
+     [
+      "elisha",
+      {
+       "k": "map",
+       "pins": [
+        "neworleans"
+       ],
+       "label": "NEW ORLEANS, LOUISIANA",
+       "chip": "BORN JAN 3, 1981",
+       "zoom": [
+        609,
+        498,
+        3.0
+       ],
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "He was the youngest of three boys. His dad, Archie, was the quarterback of the New Orleans Saints.",
+    "b": [
+     [
+      null,
+      {
+       "k": "ranks",
+       "kick": "THE MANNING BROTHERS",
+       "items": [
+        "COOPER",
+        "PEYTON",
+        "ELI \u00b7 THE YOUNGEST"
+       ],
+       "src": "EBSCO RESEARCH STARTERS"
+      }
+     ],
+     [
+      "his",
+      {
+       "k": "headline",
+       "kick": "DAD \u00b7 ARCHIE MANNING",
+       "h": "SAINTS QUARTERBACK",
+       "sub": "NEW ORLEANS \u00b7 1971\u20131982",
+       "src": "SAINTS HALL OF FAME"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "His big brother, Peyton, was the first pick of the nineteen ninety-eight draft. So Eli grew up as the little brother. Of everybody.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "BROTHER \u00b7 PEYTON MANNING",
+       "h": "NO. 1 PICK \u00b7 1998",
+       "sub": "INDIANAPOLIS COLTS",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ],
+     [
+      "little",
+      {
+       "k": "stamp",
+       "txt": "THE LITTLE BROTHER"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "Peyton is already in the Hall of Fame. He got in on his first try, in twenty twenty-one. Eli is still waiting.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "PEYTON MANNING \u00b7 CLASS OF 2021",
+       "h": "HALL OF FAME \u00b7 FIRST BALLOT",
+       "sub": "ELI: STILL WAITING",
+       "src": "PROFOOTBALLHOF.COM \u00b7 YAHOO SPORTS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "He played high school football at Isidore Newman, in New Orleans.",
+    "b": [
+     [
+      null,
+      {
+       "k": "map",
+       "pins": [
+        "neworleans"
+       ],
+       "label": "ISIDORE NEWMAN SCHOOL",
+       "chip": "NEW ORLEANS",
+       "zoom": [
+        609,
+        498,
+        4.0
+       ],
+       "src": "EBSCO RESEARCH STARTERS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "He left with the school record for career passing yards. More than seven thousand.",
+    "b": [
+     [
+      null,
+      {
+       "k": "fieldyds",
+       "kick": "ISIDORE NEWMAN \u00b7 SCHOOL RECORD",
+       "n": 7000,
+       "suf": "+",
+       "sub": "CAREER PASSING YARDS",
+       "src": "SPORTS ILLUSTRATED"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "That yardage record stood for more than twenty years, until his nephew, Arch Manning, broke it.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "2022",
+       "h": "ARCH BREAKS IT",
+       "sub": "ELI'S NEPHEW",
+       "src": "SPORTS ILLUSTRATED"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 1,
+    "t": "And for college, he picked his dad's school. Ole Miss.",
+    "b": [
+     [
+      null,
+      {
+       "k": "map",
+       "pins": [
+        "neworleans",
+        "oxford"
+       ],
+       "line": [
+        "neworleans",
+        "oxford"
+       ],
+       "label": "OXFORD, MISSISSIPPI",
+       "chip": "OLE MISS",
+       "zoom": [
+        611,
+        446,
+        2.4
+       ],
+       "src": "MISSISSIPPI ENCYCLOPEDIA"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "Chapter two. Ole Miss. In two thousand one, his first year as the starter, he threw for nearly three thousand yards and thirty-one touchdowns.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 2,
+       "name": "OLE MISS",
+       "year": "2000\u20132003"
+      }
+     ],
+     [
+      "in",
+      {
+       "k": "stats",
+       "kick": "OLE MISS \u00b7 2001",
+       "items": [
+        [
+         2948,
+         "PASS YDS"
+        ],
+        [
+         31,
+         "PASS TD"
+        ],
+        [
+         9,
+         "INT"
+        ]
+       ],
+       "src": "SPORTS-REFERENCE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "That year, against Arkansas, he threw six touchdowns. And still lost, fifty-eight to fifty-six. In seven overtimes.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "ARKANSAS AT OLE MISS \u00b7 2001",
+       "n": 6,
+       "sub": "TOUCHDOWN PASSES",
+       "src": "OLEMISSSPORTS.COM"
+      }
+     ],
+     [
+      "still",
+      {
+       "k": "score",
+       "kick": "FINAL \u00b7 7 OVERTIMES",
+       "a": [
+        "ARKANSAS",
+        58
+       ],
+       "b": [
+        "OLE MISS",
+        56
+       ],
+       "note": "OXFORD, MISS. \u00b7 NOV 3, 2001",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "The next year, he led Ole Miss to a bowl win over Nebraska. Twenty-seven to twenty-three, in the Independence Bowl.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2002 INDEPENDENCE BOWL",
+       "a": [
+        "OLE MISS",
+        27
+       ],
+       "b": [
+        "NEBRASKA",
+        23
+       ],
+       "note": "DEC 27, 2002",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "In two thousand three, his senior year, Ole Miss went ten and three, and beat Oklahoma State in the Cotton Bowl.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "OLE MISS \u00b7 2003",
+       "h": "10\u20133",
+       "sub": "HIS SENIOR SEASON",
+       "src": "OLEMISSSPORTS.COM"
+      }
+     ],
+     [
+      "beat",
+      {
+       "k": "score",
+       "kick": "2004 COTTON BOWL",
+       "a": [
+        "OLE MISS",
+        31
+       ],
+       "b": [
+        "OKLAHOMA ST",
+        28
+       ],
+       "note": "ELI: 2 TD PASSES + 1 TD RUN",
+       "src": "OLEMISSSPORTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "His first touchdown that day: first and ten from the Oklahoma State sixteen. Eli fires it across the middle to Tremaine Turner. Touchdown.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 5
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "He won the Maxwell Award, as the best player in college football. And he finished third for the Heisman.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "2003 \u00b7 MAXWELL AWARD",
+       "h": "COLLEGE FOOTBALL'S BEST",
+       "sub": "+ JOHNNY UNITAS GOLDEN ARM",
+       "src": "OLEMISSSPORTS.COM"
+      }
+     ],
+     [
+      "third",
+      {
+       "k": "ranks",
+       "nums": true,
+       "kick": "2003 HEISMAN TROPHY",
+       "items": [
+        "JASON WHITE \u00b7 OKLAHOMA",
+        "LARRY FITZGERALD \u00b7 PITT",
+        "ELI MANNING \u00b7 OLE MISS"
+       ],
+       "src": "HEISMAN.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 2,
+    "t": "He left Ole Miss with more than ten thousand passing yards. And everybody knew where he'd go in the draft. First.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "OLE MISS \u00b7 CAREER",
+       "items": [
+        [
+         10119,
+         "PASS YDS"
+        ],
+        [
+         81,
+         "PASS TD"
+        ]
+       ],
+       "src": "OLEMISSSPORTS.COM"
+      }
+     ],
+     [
+      "first",
+      {
+       "k": "stamp",
+       "txt": "NO. 1 PICK?"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "Chapter three. The draft. There was one problem. The team with the first pick was San Diego. And Eli did not want to play there.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 3,
+       "name": "THE DRAFT",
+       "year": "APRIL 24, 2004"
+      }
+     ],
+     [
+      "san",
+      {
+       "k": "map",
+       "pins": [
+        "oxford",
+        "sandiego"
+       ],
+       "line": [
+        "oxford",
+        "sandiego"
+       ],
+       "label": "SAN DIEGO CHARGERS",
+       "chip": "OWNED THE NO. 1 PICK",
+       "zoom": [
+        350,
+        390,
+        1.3
+       ],
+       "src": "CBS SPORTSLINE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "His camp told the Chargers, if you pick him, he'll sit out the season and go back into the next draft.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "BEFORE THE DRAFT",
+       "h": "HE'D SIT OUT",
+       "sub": "THE MESSAGE TO SAN DIEGO, PER CBS",
+       "src": "CBS SPORTSLINE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "San Diego took him first anyway.",
+    "b": [
+     [
+      null,
+      {
+       "k": "ranks",
+       "nums": true,
+       "kick": "2004 NFL DRAFT \u00b7 ROUND 1",
+       "items": [
+        "ELI MANNING \u00b7 SAN DIEGO",
+        "ROBERT GALLERY \u00b7 OAKLAND",
+        "LARRY FITZGERALD \u00b7 ARIZONA",
+        "PHILIP RIVERS \u00b7 NY GIANTS"
+       ],
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "Later that day, the trade. The Giants sent the fourth pick, Philip Rivers, plus three more draft picks to San Diego. And Eli was a Giant.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "THE TRADE \u00b7 GIANTS SEND SAN DIEGO",
+       "h": "RIVERS + 3 PICKS",
+       "sub": "2004 3RD \u00b7 2005 1ST \u00b7 2005 5TH",
+       "src": "CBS SPORTSLINE"
+      }
+     ],
+     [
+      "picks",
+      {
+       "k": "map",
+       "pins": [
+        "sandiego",
+        "eastrutherford"
+       ],
+       "line": [
+        "sandiego",
+        "eastrutherford"
+       ],
+       "label": "NEW YORK GIANTS",
+       "chip": "EAST RUTHERFORD, N.J.",
+       "zoom": [
+        480,
+        300,
+        1.0
+       ],
+       "src": "CBS SPORTSLINE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 3,
+    "t": "San Diego used one of those picks on pass rusher Shawne Merriman. And Rivers became a star. So the Giants needed Eli to be great.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "THE OTHER SIDE OF THE TRADE",
+       "h": "RIVERS + MERRIMAN",
+       "sub": "MERRIMAN: THE 2005 FIRST-ROUND PICK",
+       "src": "SPORTS ILLUSTRATED"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Chapter four. He wasn't great. Not at first. He made his first start in November of his rookie year, against Atlanta.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 4,
+       "name": "ROOKIE",
+       "year": "2004\u20132006"
+      }
+     ],
+     [
+      "he",
+      {
+       "k": "headline",
+       "kick": "NOV 21, 2004 \u00b7 VS ATLANTA",
+       "h": "FIRST START",
+       "sub": "GIANTS STADIUM",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "The Giants opened his rookie season with Kurt Warner at quarterback. Eli came off the bench in week one, and went three for nine.",
+    "b": [
+     [
+      null,
+      {
+       "k": "depth",
+       "kick": "GIANTS QB \u00b7 WEEK 1, 2004",
+       "rows": [
+        "KURT WARNER",
+        "ELI MANNING"
+       ],
+       "src": "ESPN"
+      }
+     ],
+     [
+      "three",
+      {
+       "k": "stats",
+       "kick": "WEEK 1, 2004 \u00b7 ELI OFF THE BENCH",
+       "items": [
+        [
+         3,
+         "COMPLETIONS"
+        ],
+        [
+         9,
+         "ATTEMPTS"
+        ],
+        [
+         66,
+         "PASS YDS"
+        ]
+       ],
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "As a rookie starter, he won one game and lost six. Six touchdowns. Nine interceptions.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2004 \u00b7 ELI AS A STARTER",
+       "a": [
+        "WINS",
+        1
+       ],
+       "b": [
+        "LOSSES",
+        6
+       ],
+       "note": "6 TD \u00b7 9 INT",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "In two thousand five, his first full season as the starter, the Giants went eleven and five.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "2005 GIANTS",
+       "h": "11\u20135",
+       "sub": "ELI'S FIRST FULL SEASON",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "That October, Denver led by thirteen early in the fourth quarter. Then Eli brought them back. Third and goal from the two. Ten seconds on the clock. Amani Toomer, cutting across the end zone. Touchdown.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 6
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Giants twenty-four, Broncos twenty-three.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "OCT 23, 2005 \u00b7 GIANTS STADIUM",
+       "a": [
+        "GIANTS",
+        24
+       ],
+       "b": [
+        "BRONCOS",
+        23
+       ],
+       "note": "TD WITH 5 SECONDS LEFT",
+       "src": "NFL.COM \u00b7 UPI"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "But his first playoff game, that season, was a twenty-three to nothing loss to Carolina. He threw three interceptions.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2005 WILD CARD \u00b7 JAN 8, 2006",
+       "a": [
+        "PANTHERS",
+        23
+       ],
+       "b": [
+        "GIANTS",
+        0
+       ],
+       "note": "ELI: 3 INTERCEPTIONS",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 4,
+    "t": "Through all of it, he started every single week. That streak would not end for thirteen years.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "CONSECUTIVE STARTS \u00b7 BEGAN NOV 21, 2004",
+       "n": 210,
+       "sub": "IN A ROW \u00b7 REGULAR SEASON",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Chapter five. Twenty oh seven. The Giants went ten and six, and got in as a wild card. Few gave them a chance.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 5,
+       "name": "THE RUN",
+       "year": "2007"
+      }
+     ],
+     [
+      "giants",
+      {
+       "k": "headline",
+       "kick": "2007 GIANTS",
+       "h": "10\u20136 \u00b7 WILD CARD",
+       "sub": "EVERY PLAYOFF GAME ON THE ROAD",
+       "src": "PROFOOTBALLHOF.COM \u00b7 ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "They beat Tampa Bay on the road. They won at Dallas. Then they won at Green Bay, in overtime, in the cold.",
+    "b": [
+     [
+      null,
+      {
+       "k": "ranks",
+       "kick": "2007 PLAYOFFS \u00b7 ALL ON THE ROAD",
+       "items": [
+        "WON AT TAMPA BAY \u00b7 24\u201314",
+        "WON AT DALLAS \u00b7 21\u201317",
+        "WON AT GREEN BAY \u00b7 23\u201320 OT"
+       ],
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "At Dallas, he completed twelve of eighteen passes, with two touchdowns and no interceptions.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "2007 DIVISIONAL \u00b7 AT DALLAS \u00b7 ELI",
+       "items": [
+        [
+         12,
+         "COMPLETIONS"
+        ],
+        [
+         18,
+         "ATTEMPTS"
+        ],
+        [
+         2,
+         "PASS TD"
+        ]
+       ],
+       "src": "ESPN"
+      }
+     ],
+     [
+      "no",
+      {
+       "k": "stamp",
+       "txt": "0 INTERCEPTIONS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Which set up the Super Bowl against New England. The Patriots were eighteen and oh.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "NEW ENGLAND \u00b7 2007",
+       "n": 18,
+       "sub": "WINS \u00b7 ZERO LOSSES",
+       "suf": "-0",
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "With under three minutes left, Randy Moss scored, and New England led fourteen to ten. The Giants got the ball at their own seventeen.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "SUPER BOWL XLII \u00b7 Q4 \u00b7 2:42 LEFT",
+       "a": [
+        "PATRIOTS",
+        14
+       ],
+       "b": [
+        "GIANTS",
+        10
+       ],
+       "note": "GIANTS BALL AT THEIR OWN 17",
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "They needed eighty-three yards, with two minutes and thirty-nine seconds to go.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "SUPER BOWL XLII \u00b7 THE FINAL DRIVE",
+       "n": 83,
+       "sub": "YARDS TO GO \u00b7 2:39 LEFT",
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Then, on third and five, the escape. And the Helmet Catch. Thirty-two yards.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 1
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Four plays later, Eli found Plaxico Burress. Thirteen yards. Touchdown, with thirty-five seconds left.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 2
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 5,
+    "t": "Giants seventeen, Patriots fourteen. Eli was the Super Bowl MVP.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "SUPER BOWL XLII \u00b7 ELI MANNING \u00b7 MVP",
+       "items": [
+        [
+         255,
+         "PASS YDS"
+        ],
+        [
+         2,
+         "PASS TD"
+        ],
+        [
+         1,
+         "INT"
+        ]
+       ],
+       "src": "PRO-FOOTBALL-REFERENCE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "Chapter six. The peak. The next year, the Giants went twelve and four. Then they lost their first playoff game, at home, to Philadelphia.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 6,
+       "name": "THE PEAK",
+       "year": "2008\u20132011"
+      }
+     ],
+     [
+      "next",
+      {
+       "k": "headline",
+       "kick": "2008 GIANTS",
+       "h": "12\u20134",
+       "sub": "ELI: 3,238 YDS \u00b7 21 TD \u00b7 10 INT",
+       "src": "NFL.COM \u00b7 ESPN"
+      }
+     ],
+     [
+      "lost",
+      {
+       "k": "score",
+       "kick": "2008 DIVISIONAL \u00b7 JAN 11, 2009",
+       "a": [
+        "EAGLES",
+        23
+       ],
+       "b": [
+        "GIANTS",
+        11
+       ],
+       "note": "AT GIANTS STADIUM",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "In two thousand nine, they went eight and eight. In two thousand ten, ten and six, and no playoffs either year. Eli threw for over four thousand yards both times.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "GIANTS WINS \u00b7 REGULAR SEASON",
+       "items": [
+        [
+         "2008 \u00b7 PLAYOFFS",
+         12,
+         1
+        ],
+        [
+         "2009 \u00b7 NO PLAYOFFS",
+         8
+        ],
+        [
+         "2010 \u00b7 NO PLAYOFFS",
+         10
+        ]
+       ],
+       "dec": 0,
+       "src": "ESPN"
+      }
+     ],
+     [
+      "eli",
+      {
+       "k": "stats",
+       "kick": "ELI MANNING \u00b7 PASSING YARDS",
+       "items": [
+        [
+         4021,
+         "2009"
+        ],
+        [
+         4002,
+         "2010"
+        ]
+       ],
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "Then came twenty eleven. Arguably his best season. Four thousand, nine hundred thirty-three passing yards, a Giants record.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "2011 \u00b7 GIANTS FRANCHISE RECORD",
+       "n": 4933,
+       "sub": "PASSING YARDS",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "And fifteen touchdown passes in fourth quarters. At the time, an NFL record.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "MOST 4TH-QUARTER TD PASSES \u00b7 ONE SEASON",
+       "items": [
+        [
+         "ELI MANNING \u00b7 2011",
+         15,
+         1
+        ],
+        [
+         "PEYTON MANNING \u00b7 2002",
+         14
+        ],
+        [
+         "JOHNNY UNITAS \u00b7 1959",
+         14
+        ]
+       ],
+       "dec": 0,
+       "tag": "NFL RECORD AT THE TIME",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "The Giants went just nine and seven. And again, they got hot. And again, the Super Bowl was against New England.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "2011 GIANTS",
+       "h": "9\u20137",
+       "sub": "THEN A SUPER BOWL REMATCH",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "They beat Atlanta at home. They won at Green Bay, against the fifteen and one Packers. And they won at San Francisco, in overtime.",
+    "b": [
+     [
+      null,
+      {
+       "k": "ranks",
+       "kick": "2011 PLAYOFFS",
+       "items": [
+        "BEAT ATLANTA \u00b7 24\u20132",
+        "WON AT GREEN BAY \u00b7 37\u201320",
+        "WON AT SAN FRANCISCO \u00b7 20\u201317 OT"
+       ],
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "Down seventeen to fifteen, late in the fourth quarter, the Giants were backed up at their own twelve. First play of the drive. Eli drops it right over Mario Manningham's shoulder, on the sideline. Thirty-eight yards.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 3
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "The drive ended with Ahmad Bradshaw scoring from six yards out, with fifty-seven seconds left.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 4
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "Giants twenty-one, Patriots seventeen. Eli completed thirty of forty passes, for two hundred ninety-six yards. No interceptions. And his second Super Bowl MVP.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "SUPER BOWL XLVI \u00b7 FINAL",
+       "a": [
+        "GIANTS",
+        21
+       ],
+       "b": [
+        "PATRIOTS",
+        17
+       ],
+       "note": "INDIANAPOLIS \u00b7 FEB 5, 2012",
+       "src": "NFL.COM"
+      }
+     ],
+     [
+      "thirty",
+      {
+       "k": "stats",
+       "kick": "SUPER BOWL XLVI \u00b7 ELI MANNING",
+       "items": [
+        [
+         30,
+         "COMPLETIONS"
+        ],
+        [
+         296,
+         "PASS YDS"
+        ],
+        [
+         0,
+         "INT"
+        ]
+       ],
+       "src": "NFL.COM"
+      }
+     ],
+     [
+      "second",
+      {
+       "k": "stamp",
+       "txt": "2\u00d7 SUPER BOWL MVP"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "He also completed his first nine passes of that game. No quarterback had ever done that in a Super Bowl.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "SUPER BOWL XLVI \u00b7 TO START THE GAME",
+       "n": 9,
+       "sub": "STRAIGHT COMPLETIONS \u00b7 A SUPER BOWL FIRST",
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 6,
+    "t": "So, halfway through his story, here's the case for Hall of Famer. Two title runs. Two MVPs. And a franchise record season. But that's only half of Eli Manning.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "HALL OF FAMER",
+       "r": "TWO GREAT NIGHTS",
+       "li": [
+        "2 SUPER BOWL TITLES",
+        "2 SUPER BOWL MVPS",
+        "4,933 YDS \u00b7 GIANTS RECORD"
+       ],
+       "ri": []
+      }
+     ],
+     [
+      "only",
+      {
+       "k": "stamp",
+       "txt": "HALFTIME SCORE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Chapter seven. The other Eli. Here's where the case gets harder.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 7,
+       "name": "THE OTHER ELI",
+       "year": "2010\u20132017"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "In twenty ten, he threw twenty-five interceptions. In twenty thirteen, twenty-seven.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "ELI MANNING \u00b7 INTERCEPTIONS",
+       "items": [
+        [
+         "2010",
+         25
+        ],
+        [
+         "2013",
+         27,
+         1
+        ]
+       ],
+       "dec": 0,
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Both times, the most of any quarterback.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stamp",
+       "txt": "MOST OF ANY QB \u00b7 TWICE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Like this one, against Dallas, in twenty ten. Third and goal from the two. Eli throws it short to the left. Intercepted. And returned a hundred and one yards, the other way.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 7
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "From twenty twelve through twenty fifteen, the Giants missed the playoffs four years in a row. Even in twenty fifteen, when Eli threw a career-best thirty-five touchdowns.",
+    "b": [
+     [
+      null,
+      {
+       "k": "bars",
+       "kick": "GIANTS WINS \u00b7 NO PLAYOFFS",
+       "items": [
+        [
+         "2012",
+         9
+        ],
+        [
+         "2013",
+         7
+        ],
+        [
+         "2014",
+         6
+        ],
+        [
+         "2015",
+         6
+        ]
+       ],
+       "dec": 0,
+       "src": "ESPN"
+      }
+     ],
+     [
+      "even",
+      {
+       "k": "count",
+       "kick": "2015 \u00b7 CAREER HIGH",
+       "n": 35,
+       "sub": "TOUCHDOWN PASSES",
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "In twenty sixteen, they went eleven and five. And lost the wild card game at Green Bay, thirty-eight to thirteen.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "2016 WILD CARD \u00b7 JAN 8, 2017",
+       "a": [
+        "PACKERS",
+        38
+       ],
+       "b": [
+        "GIANTS",
+        13
+       ],
+       "note": "AT GREEN BAY",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "He made four Pro Bowls in sixteen seasons. He was never named first-team All-Pro.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "ELI MANNING \u00b7 CAREER HONORS",
+       "items": [
+        [
+         4,
+         "PRO BOWLS"
+        ],
+        [
+         0,
+         "FIRST-TEAM ALL-PROS"
+        ],
+        [
+         2,
+         "SUPER BOWL MVPS"
+        ]
+       ],
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Outside of the two title runs, the Giants made the playoffs four other times. They lost every one of those first games.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "ELI'S PLAYOFF RECORD",
+       "a": [
+        "WINS",
+        8
+       ],
+       "b": [
+        "LOSSES",
+        4
+       ],
+       "note": "ALL 8 WINS: 2007 + 2011",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "And by the end, his record as a starter was exactly even. A hundred seventeen and a hundred seventeen.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "RECORD AS A STARTER",
+       "a": [
+        "WINS",
+        117
+       ],
+       "b": [
+        "LOSSES",
+        117
+       ],
+       "note": "REGULAR SEASON \u00b7 2004\u20132019",
+       "src": "GIANTS.COM"
+      }
+     ],
+     [
+      "even",
+      {
+       "k": "stamp",
+       "txt": "117\u2013117"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "But in that same stretch, he never missed a start. Not one, from twenty oh four into twenty seventeen.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "CONSECUTIVE REGULAR-SEASON STARTS",
+       "n": 210,
+       "sub": "NOV 21, 2004 \u2013 NOV 23, 2017",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 7,
+    "t": "Including the playoffs, it was two hundred twenty-two straight starts. And over his career, he was sacked four hundred eleven times.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "ELI MANNING \u00b7 DURABILITY",
+       "items": [
+        [
+         222,
+         "STRAIGHT STARTS INCL. PLAYOFFS"
+        ],
+        [
+         411,
+         "TIMES SACKED"
+        ]
+       ],
+       "src": "PROFOOTBALLHOF.COM \u00b7 GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "Chapter eight. The end. In late twenty seventeen, the Giants chose Geno Smith over him. The streak ended at two hundred ten.",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 8,
+       "name": "THE END",
+       "year": "2017\u20132020"
+      }
+     ],
+     [
+      "in",
+      {
+       "k": "depth",
+       "kick": "GIANTS QB \u00b7 WEEK 13, 2017",
+       "rows": [
+        "GENO SMITH",
+        "ELI MANNING"
+       ],
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "In twenty nineteen, they drafted Daniel Jones. Two weeks into the season, Jones took over the job.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "SEPTEMBER 2019",
+       "h": "THE JONES ERA",
+       "sub": "ROOKIE DANIEL JONES TAKES OVER",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "He got one last home start, in December twenty nineteen, against Miami. First and goal from the five. Eli to Darius Slayton. Touchdown.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 8
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "The Giants won, thirty-six to twenty. It was the last game he ever played.",
+    "b": [
+     [
+      null,
+      {
+       "k": "score",
+       "kick": "DEC 15, 2019 \u00b7 ELI'S LAST START",
+       "a": [
+        "GIANTS",
+        36
+       ],
+       "b": [
+        "DOLPHINS",
+        20
+       ],
+       "note": "ELI: 283 YDS \u00b7 2 TD",
+       "src": "ESPN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "Off the field, he was named the Walter Payton NFL Man of the Year, for the two thousand sixteen season.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "2016 \u00b7 WALTER PAYTON AWARD",
+       "h": "MAN OF THE YEAR",
+       "sub": "THE NFL'S TOP OFF-FIELD HONOR",
+       "src": "NFL.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "In January twenty twenty, after sixteen seasons, all with the Giants, he retired.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "JANUARY 2020",
+       "h": "ELI RETIRES",
+       "sub": "16 SEASONS \u00b7 ALL WITH THE GIANTS",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "He finished with fifty-seven thousand and twenty-three passing yards, and three hundred sixty-six touchdowns.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stats",
+       "kick": "ELI MANNING \u00b7 CAREER",
+       "items": [
+        [
+         57023,
+         "PASS YDS"
+        ],
+        [
+         366,
+         "PASS TD"
+        ],
+        [
+         244,
+         "INT"
+        ]
+       ],
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "When he retired, both numbers ranked seventh all time.",
+    "b": [
+     [
+      null,
+      {
+       "k": "stamp",
+       "txt": "7TH ALL TIME \u00b7 YDS + TD"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "He also had fifty-one games with three hundred passing yards.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "ELI MANNING \u00b7 CAREER",
+       "n": 51,
+       "sub": "300-YARD PASSING GAMES",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 8,
+    "t": "In twenty twenty-one, the Giants retired his number ten, and put him in their Ring of Honor.",
+    "b": [
+     [
+      null,
+      {
+       "k": "count",
+       "kick": "SEPT 26, 2021 \u00b7 RETIRED BY THE GIANTS",
+       "n": 10,
+       "sub": "+ RING OF HONOR",
+       "pre": "NO. ",
+       "src": "GIANTS.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "Chapter nine. The verdict. So, is Eli Manning a Hall of Famer?",
+    "b": [
+     [
+      null,
+      {
+       "k": "chapter",
+       "n": 9,
+       "name": "THE VERDICT",
+       "year": "2027 CLASS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "The case against him is simple. Two hundred forty-four interceptions. A record of one seventeen and one seventeen. No first-team All-Pros.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "HALL OF FAMER",
+       "r": "TWO GREAT NIGHTS",
+       "li": [],
+       "ri": [
+        "244 INTERCEPTIONS",
+        "117\u2013117 AS A STARTER",
+        "0 FIRST-TEAM ALL-PROS"
+       ],
+       "keepL": true
+      }
+     ],
+     [
+      "no",
+      {
+       "k": "stamp",
+       "txt": "NO ALL-PRO TEAMS"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "The case for him? Two Super Bowl wins over New England. Two MVPs. And when he retired, he was seventh all time in yards and touchdowns.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "HALL OF FAMER",
+       "r": "TWO GREAT NIGHTS",
+       "li": [
+        "2 SUPER BOWL WINS",
+        "2 SUPER BOWL MVPS",
+        "7TH ALL TIME \u00b7 YDS + TD"
+       ],
+       "ri": [
+        "244 INTERCEPTIONS",
+        "117\u2013117 AS A STARTER",
+        "0 FIRST-TEAM ALL-PROS"
+       ],
+       "keepR": true
+      }
+     ],
+     [
+      "seventh",
+      {
+       "k": "stamp",
+       "txt": "7TH ALL TIME"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "The voters who say no have a point. Those Giants teams won with defense, too. Michael Strahan, from the first title team, is already in the Hall of Fame.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "THE CASE AGAINST",
+       "h": "GREAT DEFENSES",
+       "sub": "MICHAEL STRAHAN \u00b7 HALL OF FAME 2014",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ],
+     [
+      "michael",
+      {
+       "k": "stamp",
+       "txt": "STRAHAN: IN CANTON"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "The voters who say yes point to who he beat. Twice, the Patriots had Tom Brady and Bill Belichick. Twice, Eli beat them.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "THE CASE FOR",
+       "h": "BEAT BRADY TWICE",
+       "sub": "AND BELICHICK \u00b7 XLII + XLVI",
+       "src": "NFL.COM"
+      }
+     ],
+     [
+      "eli",
+      {
+       "k": "stamp",
+       "txt": "2\u20130"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "Six quarterbacks have won two or more Super Bowl MVPs. Three are in the Hall of Fame. Two aren't eligible yet. Eli is the only eligible one who isn't in.",
+    "b": [
+     [
+      null,
+      {
+       "k": "ranks",
+       "kick": "2+ SUPER BOWL MVPS \u00b7 QUARTERBACKS",
+       "items": [
+        "STARR \u00b7 BRADSHAW \u00b7 MONTANA: IN",
+        "BRADY: NOT ELIGIBLE YET",
+        "MAHOMES: STILL PLAYING",
+        "ELI MANNING: ELIGIBLE, NOT IN"
+       ],
+       "src": "FOX SPORTS \u00b7 PROFOOTBALLHOF.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "Here's our take. The Hall of Fame is about the moments that defined the sport. And twice, on the biggest stage, against an eighteen and oh team and against Tom Brady, Eli made the plays.",
+    "b": [
+     [
+      null,
+      {
+       "k": "play",
+       "id": 11
+      }
+     ],
+     [
+      "our",
+      {
+       "k": "chip",
+       "txt": "OUR TAKE"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "Our verdict: he's a Hall of Famer. Two great nights were enough, because nobody else could win them.",
+    "b": [
+     [
+      null,
+      {
+       "k": "vs",
+       "l": "HALL OF FAMER",
+       "r": "TWO GREAT NIGHTS",
+       "li": [
+        "2 SUPER BOWL WINS",
+        "2 SUPER BOWL MVPS",
+        "7TH ALL TIME \u00b7 YDS + TD"
+       ],
+       "ri": [
+        "244 INTERCEPTIONS",
+        "117\u2013117 AS A STARTER",
+        "0 FIRST-TEAM ALL-PROS"
+       ],
+       "keep": true,
+       "win": "l",
+       "winDelay": 0.6
+      }
+     ],
+     [
+      "verdict",
+      {
+       "k": "stamp",
+       "txt": "OUR TAKE: HALL OF FAMER"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "The voters cut the list to thirteen players in the next few days. The class is announced on February thirteenth.",
+    "b": [
+     [
+      null,
+      {
+       "k": "headline",
+       "kick": "HALL OF FAME \u00b7 CLASS OF 2027",
+       "h": "25 \u2192 13 \u2192 CLASS",
+       "sub": "CLASS ANNOUNCED FEB 13",
+       "src": "PROFOOTBALLHOF.COM"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "So what do you think? Comment Canton if he's in. Or not yet, if he isn't.",
+    "b": [
+     [
+      null,
+      {
+       "k": "debate",
+       "a": "CANTON",
+       "b": "NOT YET"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "And send this to the Patriots fan who still can't watch the Helmet Catch.",
+    "b": [
+     [
+      null,
+      {
+       "k": "question",
+       "kick": "SHARE IT",
+       "q": "SEND THIS TO A PATRIOTS FAN"
+      }
+     ]
+    ]
+   },
+   {
+    "ch": 9,
+    "t": "Follow for more.",
+    "b": [
+     [
+      null,
+      {
+       "k": "end"
+      }
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "Brady's Patriots lost twice to a five hundred quarterback. Third and five, a minute fifteen left in the Super Bowl. Eli Manning slips out of a collapsing pocket, and throws it deep. David Tyree catches it against his helmet.",
+   "Four plays later, the Giants win. And eighteen and oh is gone.",
+   "Is Eli Manning a Hall of Famer? Or was he a coin flip quarterback with two great nights?",
+   "Eli Manning was the MVP of both of those Super Bowls. He also threw two hundred forty-four interceptions. And his record as a starter? A hundred seventeen wins, a hundred seventeen losses.",
+   "Hall of Fame voters have already passed on him twice. And in the next few days, the list gets cut again.",
+   "Stay to the end for our answer.",
+   "This is Eli Manning. From birth to the NFL.",
+   "Chapter one. Elisha Nelson Manning was born on January third, nineteen eighty-one, in New Orleans.",
+   "He was the youngest of three boys. His dad, Archie, was the quarterback of the New Orleans Saints.",
+   "His big brother, Peyton, was the first pick of the nineteen ninety-eight draft. So Eli grew up as the little brother. Of everybody.",
+   "Peyton is already in the Hall of Fame. He got in on his first try, in twenty twenty-one. Eli is still waiting.",
+   "He played high school football at Isidore Newman, in New Orleans.",
+   "He left with the school record for career passing yards. More than seven thousand.",
+   "That yardage record stood for more than twenty years, until his nephew, Arch Manning, broke it.",
+   "And for college, he picked his dad's school. Ole Miss.",
+   "Chapter two. Ole Miss. In two thousand one, his first year as the starter, he threw for nearly three thousand yards and thirty-one touchdowns.",
+   "That year, against Arkansas, he threw six touchdowns. And still lost, fifty-eight to fifty-six. In seven overtimes.",
+   "The next year, he led Ole Miss to a bowl win over Nebraska. Twenty-seven to twenty-three, in the Independence Bowl.",
+   "In two thousand three, his senior year, Ole Miss went ten and three, and beat Oklahoma State in the Cotton Bowl.",
+   "His first touchdown that day: first and ten from the Oklahoma State sixteen. Eli fires it across the middle to Tremaine Turner. Touchdown.",
+   "He won the Maxwell Award, as the best player in college football. And he finished third for the Heisman.",
+   "He left Ole Miss with more than ten thousand passing yards. And everybody knew where he'd go in the draft. First.",
+   "Chapter three. The draft. There was one problem. The team with the first pick was San Diego. And Eli did not want to play there.",
+   "His camp told the Chargers, if you pick him, he'll sit out the season and go back into the next draft.",
+   "San Diego took him first anyway.",
+   "Later that day, the trade. The Giants sent the fourth pick, Philip Rivers, plus three more draft picks to San Diego. And Eli was a Giant.",
+   "San Diego used one of those picks on pass rusher Shawne Merriman. And Rivers became a star. So the Giants needed Eli to be great.",
+   "Chapter four. He wasn't great. Not at first. He made his first start in November of his rookie year, against Atlanta.",
+   "The Giants opened his rookie season with Kurt Warner at quarterback. Eli came off the bench in week one, and went three for nine.",
+   "As a rookie starter, he won one game and lost six. Six touchdowns. Nine interceptions.",
+   "In two thousand five, his first full season as the starter, the Giants went eleven and five.",
+   "That October, Denver led by thirteen early in the fourth quarter. Then Eli brought them back. Third and goal from the two. Ten seconds on the clock. Amani Toomer, cutting across the end zone. Touchdown.",
+   "Giants twenty-four, Broncos twenty-three.",
+   "But his first playoff game, that season, was a twenty-three to nothing loss to Carolina. He threw three interceptions.",
+   "Through all of it, he started every single week. That streak would not end for thirteen years.",
+   "Chapter five. Twenty oh seven. The Giants went ten and six, and got in as a wild card. Few gave them a chance.",
+   "They beat Tampa Bay on the road. They won at Dallas. Then they won at Green Bay, in overtime, in the cold.",
+   "At Dallas, he completed twelve of eighteen passes, with two touchdowns and no interceptions.",
+   "Which set up the Super Bowl against New England. The Patriots were eighteen and oh.",
+   "With under three minutes left, Randy Moss scored, and New England led fourteen to ten. The Giants got the ball at their own seventeen.",
+   "They needed eighty-three yards, with two minutes and thirty-nine seconds to go.",
+   "Then, on third and five, the escape. And the Helmet Catch. Thirty-two yards.",
+   "Four plays later, Eli found Plaxico Burress. Thirteen yards. Touchdown, with thirty-five seconds left.",
+   "Giants seventeen, Patriots fourteen. Eli was the Super Bowl MVP.",
+   "Chapter six. The peak. The next year, the Giants went twelve and four. Then they lost their first playoff game, at home, to Philadelphia.",
+   "In two thousand nine, they went eight and eight. In two thousand ten, ten and six, and no playoffs either year. Eli threw for over four thousand yards both times.",
+   "Then came twenty eleven. Arguably his best season. Four thousand, nine hundred thirty-three passing yards, a Giants record.",
+   "And fifteen touchdown passes in fourth quarters. At the time, an NFL record.",
+   "The Giants went just nine and seven. And again, they got hot. And again, the Super Bowl was against New England.",
+   "They beat Atlanta at home. They won at Green Bay, against the fifteen and one Packers. And they won at San Francisco, in overtime.",
+   "Down seventeen to fifteen, late in the fourth quarter, the Giants were backed up at their own twelve. First play of the drive. Eli drops it right over Mario Manningham's shoulder, on the sideline. Thirty-eight yards.",
+   "The drive ended with Ahmad Bradshaw scoring from six yards out, with fifty-seven seconds left.",
+   "Giants twenty-one, Patriots seventeen. Eli completed thirty of forty passes, for two hundred ninety-six yards. No interceptions. And his second Super Bowl MVP.",
+   "He also completed his first nine passes of that game. No quarterback had ever done that in a Super Bowl.",
+   "So, halfway through his story, here's the case for Hall of Famer. Two title runs. Two MVPs. And a franchise record season. But that's only half of Eli Manning.",
+   "Chapter seven. The other Eli. Here's where the case gets harder.",
+   "In twenty ten, he threw twenty-five interceptions. In twenty thirteen, twenty-seven.",
+   "Both times, the most of any quarterback.",
+   "Like this one, against Dallas, in twenty ten. Third and goal from the two. Eli throws it short to the left. Intercepted. And returned a hundred and one yards, the other way.",
+   "From twenty twelve through twenty fifteen, the Giants missed the playoffs four years in a row. Even in twenty fifteen, when Eli threw a career-best thirty-five touchdowns.",
+   "In twenty sixteen, they went eleven and five. And lost the wild card game at Green Bay, thirty-eight to thirteen.",
+   "He made four Pro Bowls in sixteen seasons. He was never named first-team All-Pro.",
+   "Outside of the two title runs, the Giants made the playoffs four other times. They lost every one of those first games.",
+   "And by the end, his record as a starter was exactly even. A hundred seventeen and a hundred seventeen.",
+   "But in that same stretch, he never missed a start. Not one, from twenty oh four into twenty seventeen.",
+   "Including the playoffs, it was two hundred twenty-two straight starts. And over his career, he was sacked four hundred eleven times.",
+   "Chapter eight. The end. In late twenty seventeen, the Giants chose Geno Smith over him. The streak ended at two hundred ten.",
+   "In twenty nineteen, they drafted Daniel Jones. Two weeks into the season, Jones took over the job.",
+   "He got one last home start, in December twenty nineteen, against Miami. First and goal from the five. Eli to Darius Slayton. Touchdown.",
+   "The Giants won, thirty-six to twenty. It was the last game he ever played.",
+   "Off the field, he was named the Walter Payton NFL Man of the Year, for the two thousand sixteen season.",
+   "In January twenty twenty, after sixteen seasons, all with the Giants, he retired.",
+   "He finished with fifty-seven thousand and twenty-three passing yards, and three hundred sixty-six touchdowns.",
+   "When he retired, both numbers ranked seventh all time.",
+   "He also had fifty-one games with three hundred passing yards.",
+   "In twenty twenty-one, the Giants retired his number ten, and put him in their Ring of Honor.",
+   "Chapter nine. The verdict. So, is Eli Manning a Hall of Famer?",
+   "The case against him is simple. Two hundred forty-four interceptions. A record of one seventeen and one seventeen. No first-team All-Pros.",
+   "The case for him? Two Super Bowl wins over New England. Two MVPs. And when he retired, he was seventh all time in yards and touchdowns.",
+   "The voters who say no have a point. Those Giants teams won with defense, too. Michael Strahan, from the first title team, is already in the Hall of Fame.",
+   "The voters who say yes point to who he beat. Twice, the Patriots had Tom Brady and Bill Belichick. Twice, Eli beat them.",
+   "Six quarterbacks have won two or more Super Bowl MVPs. Three are in the Hall of Fame. Two aren't eligible yet. Eli is the only eligible one who isn't in.",
+   "Here's our take. The Hall of Fame is about the moments that defined the sport. And twice, on the biggest stage, against an eighteen and oh team and against Tom Brady, Eli made the plays.",
+   "Our verdict: he's a Hall of Famer. Two great nights were enough, because nobody else could win them.",
+   "The voters cut the list to thirteen players in the next few days. The class is announced on February thirteenth.",
+   "So what do you think? Comment Canton if he's in. Or not yet, if he isn't.",
+   "And send this to the Patriots fan who still can't watch the Helmet Catch.",
+   "Follow for more."
+  ],
+  "narration": "Brady's Patriots lost twice to a five hundred quarterback. Third and five, a minute fifteen left in the Super Bowl. Eli Manning slips out of a collapsing pocket, and throws it deep. David Tyree catches it against his helmet. Four plays later, the Giants win. And eighteen and oh is gone. Is Eli Manning a Hall of Famer? Or was he a coin flip quarterback with two great nights? Eli Manning was the MVP of both of those Super Bowls. He also threw two hundred forty-four interceptions. And his record as a starter? A hundred seventeen wins, a hundred seventeen losses. Hall of Fame voters have already passed on him twice. And in the next few days, the list gets cut again. Stay to the end for our answer. This is Eli Manning. From birth to the NFL. Chapter one. Elisha Nelson Manning was born on January third, nineteen eighty-one, in New Orleans. He was the youngest of three boys. His dad, Archie, was the quarterback of the New Orleans Saints. His big brother, Peyton, was the first pick of the nineteen ninety-eight draft. So Eli grew up as the little brother. Of everybody. Peyton is already in the Hall of Fame. He got in on his first try, in twenty twenty-one. Eli is still waiting. He played high school football at Isidore Newman, in New Orleans. He left with the school record for career passing yards. More than seven thousand. That yardage record stood for more than twenty years, until his nephew, Arch Manning, broke it. And for college, he picked his dad's school. Ole Miss. Chapter two. Ole Miss. In two thousand one, his first year as the starter, he threw for nearly three thousand yards and thirty-one touchdowns. That year, against Arkansas, he threw six touchdowns. And still lost, fifty-eight to fifty-six. In seven overtimes. The next year, he led Ole Miss to a bowl win over Nebraska. Twenty-seven to twenty-three, in the Independence Bowl. In two thousand three, his senior year, Ole Miss went ten and three, and beat Oklahoma State in the Cotton Bowl. His first touchdown that day: first and ten from the Oklahoma State sixteen. Eli fires it across the middle to Tremaine Turner. Touchdown. He won the Maxwell Award, as the best player in college football. And he finished third for the Heisman. He left Ole Miss with more than ten thousand passing yards. And everybody knew where he'd go in the draft. First. Chapter three. The draft. There was one problem. The team with the first pick was San Diego. And Eli did not want to play there. His camp told the Chargers, if you pick him, he'll sit out the season and go back into the next draft. San Diego took him first anyway. Later that day, the trade. The Giants sent the fourth pick, Philip Rivers, plus three more draft picks to San Diego. And Eli was a Giant. San Diego used one of those picks on pass rusher Shawne Merriman. And Rivers became a star. So the Giants needed Eli to be great. Chapter four. He wasn't great. Not at first. He made his first start in November of his rookie year, against Atlanta. The Giants opened his rookie season with Kurt Warner at quarterback. Eli came off the bench in week one, and went three for nine. As a rookie starter, he won one game and lost six. Six touchdowns. Nine interceptions. In two thousand five, his first full season as the starter, the Giants went eleven and five. That October, Denver led by thirteen early in the fourth quarter. Then Eli brought them back. Third and goal from the two. Ten seconds on the clock. Amani Toomer, cutting across the end zone. Touchdown. Giants twenty-four, Broncos twenty-three. But his first playoff game, that season, was a twenty-three to nothing loss to Carolina. He threw three interceptions. Through all of it, he started every single week. That streak would not end for thirteen years. Chapter five. Twenty oh seven. The Giants went ten and six, and got in as a wild card. Few gave them a chance. They beat Tampa Bay on the road. They won at Dallas. Then they won at Green Bay, in overtime, in the cold. At Dallas, he completed twelve of eighteen passes, with two touchdowns and no interceptions. Which set up the Super Bowl against New England. The Patriots were eighteen and oh. With under three minutes left, Randy Moss scored, and New England led fourteen to ten. The Giants got the ball at their own seventeen. They needed eighty-three yards, with two minutes and thirty-nine seconds to go. Then, on third and five, the escape. And the Helmet Catch. Thirty-two yards. Four plays later, Eli found Plaxico Burress. Thirteen yards. Touchdown, with thirty-five seconds left. Giants seventeen, Patriots fourteen. Eli was the Super Bowl MVP. Chapter six. The peak. The next year, the Giants went twelve and four. Then they lost their first playoff game, at home, to Philadelphia. In two thousand nine, they went eight and eight. In two thousand ten, ten and six, and no playoffs either year. Eli threw for over four thousand yards both times. Then came twenty eleven. Arguably his best season. Four thousand, nine hundred thirty-three passing yards, a Giants record. And fifteen touchdown passes in fourth quarters. At the time, an NFL record. The Giants went just nine and seven. And again, they got hot. And again, the Super Bowl was against New England. They beat Atlanta at home. They won at Green Bay, against the fifteen and one Packers. And they won at San Francisco, in overtime. Down seventeen to fifteen, late in the fourth quarter, the Giants were backed up at their own twelve. First play of the drive. Eli drops it right over Mario Manningham's shoulder, on the sideline. Thirty-eight yards. The drive ended with Ahmad Bradshaw scoring from six yards out, with fifty-seven seconds left. Giants twenty-one, Patriots seventeen. Eli completed thirty of forty passes, for two hundred ninety-six yards. No interceptions. And his second Super Bowl MVP. He also completed his first nine passes of that game. No quarterback had ever done that in a Super Bowl. So, halfway through his story, here's the case for Hall of Famer. Two title runs. Two MVPs. And a franchise record season. But that's only half of Eli Manning. Chapter seven. The other Eli. Here's where the case gets harder. In twenty ten, he threw twenty-five interceptions. In twenty thirteen, twenty-seven. Both times, the most of any quarterback. Like this one, against Dallas, in twenty ten. Third and goal from the two. Eli throws it short to the left. Intercepted. And returned a hundred and one yards, the other way. From twenty twelve through twenty fifteen, the Giants missed the playoffs four years in a row. Even in twenty fifteen, when Eli threw a career-best thirty-five touchdowns. In twenty sixteen, they went eleven and five. And lost the wild card game at Green Bay, thirty-eight to thirteen. He made four Pro Bowls in sixteen seasons. He was never named first-team All-Pro. Outside of the two title runs, the Giants made the playoffs four other times. They lost every one of those first games. And by the end, his record as a starter was exactly even. A hundred seventeen and a hundred seventeen. But in that same stretch, he never missed a start. Not one, from twenty oh four into twenty seventeen. Including the playoffs, it was two hundred twenty-two straight starts. And over his career, he was sacked four hundred eleven times. Chapter eight. The end. In late twenty seventeen, the Giants chose Geno Smith over him. The streak ended at two hundred ten. In twenty nineteen, they drafted Daniel Jones. Two weeks into the season, Jones took over the job. He got one last home start, in December twenty nineteen, against Miami. First and goal from the five. Eli to Darius Slayton. Touchdown. The Giants won, thirty-six to twenty. It was the last game he ever played. Off the field, he was named the Walter Payton NFL Man of the Year, for the two thousand sixteen season. In January twenty twenty, after sixteen seasons, all with the Giants, he retired. He finished with fifty-seven thousand and twenty-three passing yards, and three hundred sixty-six touchdowns. When he retired, both numbers ranked seventh all time. He also had fifty-one games with three hundred passing yards. In twenty twenty-one, the Giants retired his number ten, and put him in their Ring of Honor. Chapter nine. The verdict. So, is Eli Manning a Hall of Famer? The case against him is simple. Two hundred forty-four interceptions. A record of one seventeen and one seventeen. No first-team All-Pros. The case for him? Two Super Bowl wins over New England. Two MVPs. And when he retired, he was seventh all time in yards and touchdowns. The voters who say no have a point. Those Giants teams won with defense, too. Michael Strahan, from the first title team, is already in the Hall of Fame. The voters who say yes point to who he beat. Twice, the Patriots had Tom Brady and Bill Belichick. Twice, Eli beat them. Six quarterbacks have won two or more Super Bowl MVPs. Three are in the Hall of Fame. Two aren't eligible yet. Eli is the only eligible one who isn't in. Here's our take. The Hall of Fame is about the moments that defined the sport. And twice, on the biggest stage, against an eighteen and oh team and against Tom Brady, Eli made the plays. Our verdict: he's a Hall of Famer. Two great nights were enough, because nobody else could win them. The voters cut the list to thirteen players in the next few days. The class is announced on February thirteenth. So what do you think? Comment Canton if he's in. Or not yet, if he isn't. And send this to the Patriots fan who still can't watch the Helmet Catch. Follow for more.",
+  "post_time": "YT 09:00",
+  "factual": true,
+  "sources": [
+   {
+    "claim": "Shawne Merriman taken No. 12 in 2005 with the first-round pick San Diego got from the Giants in the Rivers/Manning trade",
+    "url": "https://www.si.com/nfl/2019/04/16/eli-manning-philip-rivers-trade-giants-chargers-aj-smith-most-satisfying-moment",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Week 1 2004 at Philadelphia box score: Kurt Warner 16/28, 203 yds (the starter); Eli Manning 3/9, 66 yds off the bench",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=240912021",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Elisha Nelson Manning, born in New Orleans Jan 3, 1981, youngest son of Archie and Olivia; Archie a record-setting QB at Ole Miss, where his parents met; Eli attended Isidore Newman and enrolled at Ole Miss in 1999; his Newman passing records stood until nephew Arch passed them in 2022",
+    "url": "https://mississippiencyclopedia.org/entries/manning-eli/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Class of 2026: Eli Manning a finalist, not elected",
+    "url": "https://www.profootballhof.com/news/pro-football-hall-of-fame-to-enshrine-five-in-class-of-2026",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli was a Hall of Fame finalist in each of his first two years of eligibility; 2027 semifinalist",
+    "url": "https://www.si.com/nfl/giants/onsi/giants-eli-manning-hall-of-fame-semifinalist-class-of-2027-01m9bd3gm7p7",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Class of 2027 (Dec 8, 2026): 25 players; selectors reduce to 13, results in about three weeks (i.e. late December, a few days from Dec 24); class announced at NFL Honors in Los Angeles on Saturday, Feb. 13",
+    "url": "https://www.profootballhof.com/news/25-players-advance-in-voting-process-for-pro-football-hall-of-fame-class-of-2027/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Super Bowl XLII play-by-play: 3rd & 5 at NYG 44 completion with 1:15 left (Helmet Catch); then sack at NE 24, incomplete, 3rd & 11 completion, and on the 4th play Manning to Burress 13-yd TD (0:39 snap); 2:39 drive start at NYG 17",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/280203017/competitions/280203017/plays?limit=400",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Arkansas 58, Ole Miss 56 in seven overtimes (Nov 3, 2001, Oxford); Manning threw 6 touchdown passes",
+    "url": "https://olemisssports.com/news/2001/11/3/Rebels_Lose_Mississippi_Marathon_In_Seventh_OT_58_56.aspx",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2001 Arkansas at Ole Miss box score: home game at Vaught-Hemingway Stadium, Oxford; six Ole Miss passing touchdowns (4, 11, 22, 12, 15, 4 yds)",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=213070145",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli Manning 2003 Johnny Unitas Golden Arm Award",
+    "url": "https://olemisssports.com/news/2003/12/4/Manning_Selected_As_2003_Johnny_Unitas_Golden_Arm_Award_Winner",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli Manning 2004 regular season: 6 passing TD, 9 INT",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2004/types/2/athletes/5526/statistics",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2004 results from Eli's first start (Nov 21) on: L ATL, L PHI, L WSH, L BAL, L PIT, L CIN, W DAL = 1-6",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/19/schedule?season=2004&seasontype=2",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Super Bowl XLII: Burress 13-yard TD with 35 seconds to play",
+    "url": "https://www.patriots.com/press-room/super-bowl-xlii",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Michael Strahan: Pro Football Hall of Fame Class of 2014",
+    "url": "https://www.profootballhof.com/players/michael-strahan/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "25 players advance for the Class of 2027 (Dec 8, 2026), incl. Eli Manning; cut to 13 in about three weeks; class announced Feb 13 at NFL Honors",
+    "url": "https://www.profootballhof.com/news/25-players-advance-in-voting-process-for-pro-football-hall-of-fame-class-of-2027",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Manning not inducted for a second straight year (Class of 2026, finalist); first-year finalist for 2025 not elected",
+    "url": "https://www.si.com/nfl/report-eli-manning-not-inducted-pro-football-hall-of-fame-this-year",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Retirement after 16 seasons, all with the Giants; 2007 10-6 wild card; 2011 9-7; 4,933 yards in 2011; 4 Pro Bowls; benched for Daniel Jones in 2019",
+    "url": "https://www.profootballhof.com/news/2020/01/giants-qb-eli-manning-retiring-after-16-seasons",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Career 57,023 yds, 366 TD, 244 INT; 117-117 starter; 8-4 playoffs; 210 straight starts Nov 21, 2004 - Nov 23, 2017; 15 fourth-quarter TD passes in 2011 (record at the time; prior 14 by Unitas 1959 and Peyton Manning 2002); 7th all-time in yards and TD at retirement",
+    "url": "https://giants.com/news/every-eli-manning-stat-you-didnt-know-you-needed",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli Manning date of birth 1981-01-03, birthplace New Orleans, LA",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/5526",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Isidore Newman career passing-yards record (7,268 per SI) held by Eli; Arch Manning broke the yardage record in 2022",
+    "url": "https://www.si.com/extra-mustard/2022/10/01/arch-manning-breaks-records-peyton-eli-response-isidore-newman",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2004 draft: Chargers took Manning No. 1; his camp said he'd sit out and re-enter; trade for Philip Rivers (No. 4) + 2004 3rd, 2005 1st and 5th; Fitzgerald No. 3",
+    "url": "https://www.sportsline.com/insiders/april-24-2004-chargers-take-eli-manning-first-in-nfl-draft-trade-him-to-giants-for-philip-rivers/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Super Bowl XLII: Moss TD with 2:42 left gave NE 14-10; Giants from own 17; Tyree catch on 3rd & 5 from NYG 44 with 1:15 left; Burress 13-yd TD with 35 s left; Giants 17-14",
+    "url": "https://www.nfl.com/news/tyree-s-catch-goes-down-as-best-play-in-super-bowl-history-09000d5d8068bd17",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Super Bowl XLII box score: Manning 19/34, 255 yds, 2 TD, 1 INT",
+    "url": "https://www.pro-football-reference.com/boxscores/200802030nwe.htm",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Super Bowl XLVI: Giants 21-17; Manning 30 of 40, 296 yds, 1 TD, 0 INT; first nine completions, a Super Bowl first; MVP",
+    "url": "https://nfl.com/news/manning-wins-super-bowl-mvp-with-another-comeback-vs-pats-09000d5d826ad0bf",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Manningham 38-yard sideline catch on the first play of the final drive from the Giants 12, trailing 17-15; Bradshaw 6-yd TD with 57 s left",
+    "url": "https://www.nfl.com/news/giants-manningham-makes-catch-to-rival-tyree-s-miracle-09000d5d826ad16e",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants announce Geno Smith will start over Manning (Week 13, 2017)",
+    "url": "https://www.nfl.com/news/giants-to-start-geno-smith-over-eli-manning-vs-raiders-0ap3000000884762",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants retire No. 10, Ring of Honor, Sept 26, 2021",
+    "url": "https://www.giants.com/news/eli-manning-jersey-retirement-ring-of-honor-induction-halftime-ceremony-week-3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Multiple Super Bowl MVPs: Brady 5, Montana 3, Mahomes 3, Starr 2, Bradshaw 2, Manning 2",
+    "url": "https://www.foxsports.com/nfl-super-bowl-mvps",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Archie Manning: Saints 1971-1982",
+    "url": "https://www.saintshalloffame.com/archie-manning",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli: youngest of three boys; played at Isidore Newman High School in New Orleans",
+    "url": "https://ebsco.com/research-starters/sports-and-leisure/eli-manning",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Peyton Manning: Class of 2021; drafted first overall in 1998 by the Colts",
+    "url": "https://www.profootballhof.com/players/peyton-manning/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Peyton Manning made the Hall on the first ballot (2021)",
+    "url": "https://sports.yahoo.com/pro-football-hall-of-fame-2021-class-announced-022916459.html",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Ole Miss: school-record 10,119 career passing yards and 81 TD passes; third in 2003 Heisman; 10-3 and a win over Oklahoma State",
+    "url": "https://olemisssports.com/news/2020/6/22/football-to-retire-eli-mannings-jersey-number",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2003 Maxwell Award",
+    "url": "https://olemisssports.com/news/2003/12/11/Manning_Earns_2003_Maxwell_Award",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2003 Heisman voting: 1 Jason White, 2 Larry Fitzgerald, 3 Eli Manning",
+    "url": "https://www.heisman.com/heisman-winners/jason-white/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli 2001 season: 2,948 yds, 31 TD, 9 INT",
+    "url": "https://www.sports-reference.com/cfb/players/eli-manning-1/gamelog/2001",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Arkansas 58, Ole Miss 56, 7 OT (2001)",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/145/schedule?season=2001&seasontype=2",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Ole Miss 27, Nebraska 23, Dec 27, 2002 (Independence Bowl)",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/145/schedule?season=2002&seasontype=2",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Cotton Bowl: Eli threw two TDs in the first half and ran one in; Ole Miss 31-28",
+    "url": "https://olemisssports.com/news/2022/12/31/football-eli-manning-to-be-inducted-into-cotton-bowl-classic-hall-of-fame",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "PLAY: 2004 Cotton Bowl Q1 5:06, 1st & 10 at OKST 16, Manning pass to Tremaine Turner, 16-yd TD (ESPN play-by-play event 240020197)",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/events/240020197/competitions/240020197/plays?limit=400",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Week 1 2004 at PHI: Eli 3 of 9, 66 yds (off the bench)",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/240912021/competitions/240912021/competitors/19/roster/5526/statistics/0",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2005 regular season: 11-5",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2005/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2008 regular season: 12-4",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2008/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2009 regular season: 8-8",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2009/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2010 regular season: 10-6",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2010/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2012 regular season: 9-7",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2012/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2013 regular season: 7-9",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2013/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2014 regular season: 6-10",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2014/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2015 regular season: 6-10",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2015/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Giants 2016 regular season: 11-5",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2016/types/2/teams/19/record",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli year-by-year passing: 2008 3,238/21/10; 2009 4,021; 2010 4,002/31/25; 2013 3,818/18/27; 2015 35 TD (career high in the table)",
+    "url": "https://www.nfl.com/players/eli-manning/stats/career",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2005 wild card (Jan 8, 2006): Carolina 23, Giants 0",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/19/schedule?season=2005&seasontype=3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2007 playoffs: Giants 24-14 at TB, 21-17 at DAL, 23-20 OT at GB; Super Bowl XLII 17-14",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/19/schedule?season=2007&seasontype=3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2008 divisional (Jan 11, 2009): Eagles 23, Giants 11",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/19/schedule?season=2008&seasontype=3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2011 playoffs: Giants 24, Falcons 2; 37-20 at GB; 20-17 OT at SF; Super Bowl XLVI 21-17",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/19/schedule?season=2011&seasontype=3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2016 wild card (Jan 8, 2017): Packers 38, Giants 13",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/19/schedule?season=2016&seasontype=3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Playoff details (Eli 3 INT vs CAR; Eli 12/18, 2 TD, 0 INT at DAL): 2005 WC CAR 23-0 (Eli 3 INT), 2007 at TB 24-14, at DAL 21-17 (Eli 12/18, 2 TD, 0 INT), at GB 23-20 OT; 2008 DIV PHI 23-11; 2011 ATL 24-2, at GB 37-20, at SF 20-17 OT; 2016 WC at GB 38-13",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/19/schedule?season=2007&seasontype=3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "PLAY: Oct 23, 2005 vs Denver: 3rd & goal at the 2, Eli to Amani Toomer cutting across the front of the end zone; Giants 24-23",
+    "url": "https://www.nfl.com/news/giants-beat-broncos-in-final-seconds-09000d5d8005f429",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Toomer 2-yd TD pass with five seconds left; Giants had trailed 23-10",
+    "url": "https://www.upi.com/Sports_News/2005/10/23/NFL-NY-Giants-24-Denver-23/UPI-19581130118245/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "PLAY: Nov 14, 2010 vs Dallas Q2 7:50, 3rd & goal at DAL 2, pass short left to Nicks intercepted by McCann, returned 101 yds for TD (ESPN play-by-play event 301114019)",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/301114019/competitions/301114019/plays?limit=400",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "210 consecutive regular-season starts, 222 including playoffs",
+    "url": "https://profootballhof.com/news/2020/01/giants-qb-eli-manning-retiring-after-16-seasons",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Sacked 411 times; 51 300-yard games",
+    "url": "https://www.giants.com/news/every-eli-manning-stat-you-didnt-know-you-needed",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Four-time Pro Bowl; 2016 Walter Payton Man of the Year",
+    "url": "https://www.nfl.com/news/end-of-an-era-eli-manning-retiring-after-16-seasons-0ap3000001098557",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Michael Strahan: Class of 2014",
+    "url": "https://www.profootballhof.com/players/michael-strahan/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Class of 2027: selectors reduce the list to 13 players; class announced at NFL Honors on Saturday, Feb. 13",
+    "url": "https://www.profootballhof.com/hall-of-famers/selection-process",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2010: Eli 25 INT, most by a quarterback",
+    "url": "https://www.statmuse.com/nfl/ask/most-interception-leaders-2010-qbs",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2013: Eli 27 INT, most by a quarterback",
+    "url": "https://www.statmuse.com/nfl/ask/most-interception-leaders-2013-qbs",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "2004 draft round 1: 1 Manning (SD), 2 Robert Gallery (OAK), 3 Larry Fitzgerald (ARI), 4 Philip Rivers (NYG)",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2004/draft/rounds?limit=3",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Dec 15, 2019: Giants 36, Dolphins 20; Eli 283 yds, 2 TD in his final start (Jones started the rest; Eli did not play again)",
+    "url": "http://www.espn.com/nfl/recap?gameId=401128060",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "PLAY: Dec 15, 2019 Q3 11:53, 1st & goal at MIA 5, Eli to Darius Slayton 5-yd TD",
+    "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/401128060/competitions/401128060/plays?limit=400",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Daniel Jones returns as Giants starter, Eli back on bench (Dec 20, 2019)",
+    "url": "https://www.news4jax.com/sports/2019/12/20/daniel-jones-returns-as-giants-starter-eli-back-on-bench/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Brady eligible for the Hall of Fame in 2028",
+    "url": "https://bleacherreport.com/articles/10063816-tom-brady-jj-watt-eligible-for-pro-football-hall-of-fame-in-2028-after-retirements",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Bart Starr: Pro Football Hall of Fame Class of 1977",
+    "url": "https://www.profootballhof.com/players/bart-starr/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Terry Bradshaw: Pro Football Hall of Fame Class of 1989",
+    "url": "https://www.profootballhof.com/players/terry-bradshaw/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Joe Montana: Pro Football Hall of Fame Class of 2000",
+    "url": "https://www.profootballhof.com/players/joe-montana/",
+    "checked": "2026-12-24"
+   },
+   {
+    "claim": "Eli completed his first nine passes in Super Bowl XLVI, a Super Bowl record",
+    "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/eli-brady-coughlin-weatherford-set-super-bowl-records",
+    "checked": "2026-12-24"
+   }
+  ],
+  "caption": "Eli Manning beat New England in two Super Bowls and was MVP of both. He also threw 244 interceptions and finished 117-117 as a starter. From New Orleans and Ole Miss to the draft-day trade, the Helmet Catch, the Manningham throw and the benching. He's one of 25 left for the Hall of Fame Class of 2027. Our verdict is at the end. Hall of Famer or two great nights? Comment CANTON or NOT YET.",
+  "hashtags": [
+   "#EliManning",
+   "#Giants",
+   "#NFL",
+   "#football",
+   "#Benchwarmer"
+  ],
+  "scenes": [
+   {
+    "t": "line 0",
+    "vo": "Brady's Patriots lost twice to a five hundred quarterback. Third and five, a minute fifteen left in the Super Bowl. Eli Manning slips out of a collapsing pocket, and throws it deep. David Tyree catches it against his helmet.",
+    "visual": "play, chip, chip, chip",
+    "on_screen": " | BEAT BRADY TWICE \u00b7 117-117 AS A STARTER | SUPER BOWL XLII \u00b7 FEB 3, 2008 | THE HELMET CATCH"
+   },
+   {
+    "t": "line 1",
+    "vo": "Four plays later, the Giants win. And eighteen and oh is gone.",
+    "visual": "score, stamp",
+    "on_screen": "SUPER BOWL XLII \u00b7 FINAL | 18-0 \u2192 18-1"
+   },
+   {
+    "t": "line 2",
+    "vo": "Is Eli Manning a Hall of Famer? Or was he a coin flip quarterback with two great nights?",
+    "visual": "question",
+    "on_screen": "HALL OF FAMER,<br>OR TWO GREAT NIGHTS?"
+   },
+   {
+    "t": "line 3",
+    "vo": "Eli Manning was the MVP of both of those Super Bowls. He also threw two hundred forty-four interceptions. And his record as a starter? A hundred seventeen wins, a hundred seventeen losses.",
+    "visual": "count, count, score",
+    "on_screen": "ELI MANNING \u00b7 SUPER BOWL MVP | CAREER INTERCEPTIONS | RECORD AS A STARTER"
+   },
+   {
+    "t": "line 4",
+    "vo": "Hall of Fame voters have already passed on him twice. And in the next few days, the list gets cut again.",
+    "visual": "headline",
+    "on_screen": "HALL OF FAME \u00b7 CLASS OF 2027"
+   },
+   {
+    "t": "line 5",
+    "vo": "Stay to the end for our answer.",
+    "visual": "vs, stamp",
+    "on_screen": " | ANSWER AT THE END"
+   },
+   {
+    "t": "line 6",
+    "vo": "This is Eli Manning. From birth to the NFL.",
+    "visual": "title",
+    "on_screen": "ELI MANNING"
+   },
+   {
+    "t": "line 7",
+    "vo": "Chapter one. Elisha Nelson Manning was born on January third, nineteen eighty-one, in New Orleans.",
+    "visual": "chapter, map",
+    "on_screen": "BORN | "
+   },
+   {
+    "t": "line 8",
+    "vo": "He was the youngest of three boys. His dad, Archie, was the quarterback of the New Orleans Saints.",
+    "visual": "ranks, headline",
+    "on_screen": "THE MANNING BROTHERS | DAD \u00b7 ARCHIE MANNING"
+   },
+   {
+    "t": "line 9",
+    "vo": "His big brother, Peyton, was the first pick of the nineteen ninety-eight draft. So Eli grew up as the little brother. Of everybody.",
+    "visual": "headline, stamp",
+    "on_screen": "BROTHER \u00b7 PEYTON MANNING | THE LITTLE BROTHER"
+   },
+   {
+    "t": "line 10",
+    "vo": "Peyton is already in the Hall of Fame. He got in on his first try, in twenty twenty-one. Eli is still waiting.",
+    "visual": "headline",
+    "on_screen": "PEYTON MANNING \u00b7 CLASS OF 2021"
+   },
+   {
+    "t": "line 11",
+    "vo": "He played high school football at Isidore Newman, in New Orleans.",
+    "visual": "map",
+    "on_screen": ""
+   },
+   {
+    "t": "line 12",
+    "vo": "He left with the school record for career passing yards. More than seven thousand.",
+    "visual": "fieldyds",
+    "on_screen": "ISIDORE NEWMAN \u00b7 SCHOOL RECORD"
+   },
+   {
+    "t": "line 13",
+    "vo": "That yardage record stood for more than twenty years, until his nephew, Arch Manning, broke it.",
+    "visual": "headline",
+    "on_screen": "2022"
+   },
+   {
+    "t": "line 14",
+    "vo": "And for college, he picked his dad's school. Ole Miss.",
+    "visual": "map",
+    "on_screen": ""
+   },
+   {
+    "t": "line 15",
+    "vo": "Chapter two. Ole Miss. In two thousand one, his first year as the starter, he threw for nearly three thousand yards and thirty-one touchdowns.",
+    "visual": "chapter, stats",
+    "on_screen": "OLE MISS | OLE MISS \u00b7 2001"
+   },
+   {
+    "t": "line 16",
+    "vo": "That year, against Arkansas, he threw six touchdowns. And still lost, fifty-eight to fifty-six. In seven overtimes.",
+    "visual": "count, score",
+    "on_screen": "ARKANSAS AT OLE MISS \u00b7 2001 | FINAL \u00b7 7 OVERTIMES"
+   },
+   {
+    "t": "line 17",
+    "vo": "The next year, he led Ole Miss to a bowl win over Nebraska. Twenty-seven to twenty-three, in the Independence Bowl.",
+    "visual": "score",
+    "on_screen": "2002 INDEPENDENCE BOWL"
+   },
+   {
+    "t": "line 18",
+    "vo": "In two thousand three, his senior year, Ole Miss went ten and three, and beat Oklahoma State in the Cotton Bowl.",
+    "visual": "headline, score",
+    "on_screen": "OLE MISS \u00b7 2003 | 2004 COTTON BOWL"
+   },
+   {
+    "t": "line 19",
+    "vo": "His first touchdown that day: first and ten from the Oklahoma State sixteen. Eli fires it across the middle to Tremaine Turner. Touchdown.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 20",
+    "vo": "He won the Maxwell Award, as the best player in college football. And he finished third for the Heisman.",
+    "visual": "headline, ranks",
+    "on_screen": "2003 \u00b7 MAXWELL AWARD | 2003 HEISMAN TROPHY"
+   },
+   {
+    "t": "line 21",
+    "vo": "He left Ole Miss with more than ten thousand passing yards. And everybody knew where he'd go in the draft. First.",
+    "visual": "stats, stamp",
+    "on_screen": "OLE MISS \u00b7 CAREER | NO. 1 PICK?"
+   },
+   {
+    "t": "line 22",
+    "vo": "Chapter three. The draft. There was one problem. The team with the first pick was San Diego. And Eli did not want to play there.",
+    "visual": "chapter, map",
+    "on_screen": "THE DRAFT | "
+   },
+   {
+    "t": "line 23",
+    "vo": "His camp told the Chargers, if you pick him, he'll sit out the season and go back into the next draft.",
+    "visual": "headline",
+    "on_screen": "BEFORE THE DRAFT"
+   },
+   {
+    "t": "line 24",
+    "vo": "San Diego took him first anyway.",
+    "visual": "ranks",
+    "on_screen": "2004 NFL DRAFT \u00b7 ROUND 1"
+   },
+   {
+    "t": "line 25",
+    "vo": "Later that day, the trade. The Giants sent the fourth pick, Philip Rivers, plus three more draft picks to San Diego. And Eli was a Giant.",
+    "visual": "headline, map",
+    "on_screen": "THE TRADE \u00b7 GIANTS SEND SAN DIEGO | "
+   },
+   {
+    "t": "line 26",
+    "vo": "San Diego used one of those picks on pass rusher Shawne Merriman. And Rivers became a star. So the Giants needed Eli to be great.",
+    "visual": "headline",
+    "on_screen": "THE OTHER SIDE OF THE TRADE"
+   },
+   {
+    "t": "line 27",
+    "vo": "Chapter four. He wasn't great. Not at first. He made his first start in November of his rookie year, against Atlanta.",
+    "visual": "chapter, headline",
+    "on_screen": "ROOKIE | NOV 21, 2004 \u00b7 VS ATLANTA"
+   },
+   {
+    "t": "line 28",
+    "vo": "The Giants opened his rookie season with Kurt Warner at quarterback. Eli came off the bench in week one, and went three for nine.",
+    "visual": "depth, stats",
+    "on_screen": "GIANTS QB \u00b7 WEEK 1, 2004 | WEEK 1, 2004 \u00b7 ELI OFF THE BENCH"
+   },
+   {
+    "t": "line 29",
+    "vo": "As a rookie starter, he won one game and lost six. Six touchdowns. Nine interceptions.",
+    "visual": "score",
+    "on_screen": "2004 \u00b7 ELI AS A STARTER"
+   },
+   {
+    "t": "line 30",
+    "vo": "In two thousand five, his first full season as the starter, the Giants went eleven and five.",
+    "visual": "headline",
+    "on_screen": "2005 GIANTS"
+   },
+   {
+    "t": "line 31",
+    "vo": "That October, Denver led by thirteen early in the fourth quarter. Then Eli brought them back. Third and goal from the two. Ten seconds on the clock. Amani Toomer, cutting across the end zone. Touchdown.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 32",
+    "vo": "Giants twenty-four, Broncos twenty-three.",
+    "visual": "score",
+    "on_screen": "OCT 23, 2005 \u00b7 GIANTS STADIUM"
+   },
+   {
+    "t": "line 33",
+    "vo": "But his first playoff game, that season, was a twenty-three to nothing loss to Carolina. He threw three interceptions.",
+    "visual": "score",
+    "on_screen": "2005 WILD CARD \u00b7 JAN 8, 2006"
+   },
+   {
+    "t": "line 34",
+    "vo": "Through all of it, he started every single week. That streak would not end for thirteen years.",
+    "visual": "count",
+    "on_screen": "CONSECUTIVE STARTS \u00b7 BEGAN NOV 21, 2004"
+   },
+   {
+    "t": "line 35",
+    "vo": "Chapter five. Twenty oh seven. The Giants went ten and six, and got in as a wild card. Few gave them a chance.",
+    "visual": "chapter, headline",
+    "on_screen": "THE RUN | 2007 GIANTS"
+   },
+   {
+    "t": "line 36",
+    "vo": "They beat Tampa Bay on the road. They won at Dallas. Then they won at Green Bay, in overtime, in the cold.",
+    "visual": "ranks",
+    "on_screen": "2007 PLAYOFFS \u00b7 ALL ON THE ROAD"
+   },
+   {
+    "t": "line 37",
+    "vo": "At Dallas, he completed twelve of eighteen passes, with two touchdowns and no interceptions.",
+    "visual": "stats, stamp",
+    "on_screen": "2007 DIVISIONAL \u00b7 AT DALLAS \u00b7 ELI | 0 INTERCEPTIONS"
+   },
+   {
+    "t": "line 38",
+    "vo": "Which set up the Super Bowl against New England. The Patriots were eighteen and oh.",
+    "visual": "count",
+    "on_screen": "NEW ENGLAND \u00b7 2007"
+   },
+   {
+    "t": "line 39",
+    "vo": "With under three minutes left, Randy Moss scored, and New England led fourteen to ten. The Giants got the ball at their own seventeen.",
+    "visual": "score",
+    "on_screen": "SUPER BOWL XLII \u00b7 Q4 \u00b7 2:42 LEFT"
+   },
+   {
+    "t": "line 40",
+    "vo": "They needed eighty-three yards, with two minutes and thirty-nine seconds to go.",
+    "visual": "count",
+    "on_screen": "SUPER BOWL XLII \u00b7 THE FINAL DRIVE"
+   },
+   {
+    "t": "line 41",
+    "vo": "Then, on third and five, the escape. And the Helmet Catch. Thirty-two yards.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 42",
+    "vo": "Four plays later, Eli found Plaxico Burress. Thirteen yards. Touchdown, with thirty-five seconds left.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 43",
+    "vo": "Giants seventeen, Patriots fourteen. Eli was the Super Bowl MVP.",
+    "visual": "stats",
+    "on_screen": "SUPER BOWL XLII \u00b7 ELI MANNING \u00b7 MVP"
+   },
+   {
+    "t": "line 44",
+    "vo": "Chapter six. The peak. The next year, the Giants went twelve and four. Then they lost their first playoff game, at home, to Philadelphia.",
+    "visual": "chapter, headline, score",
+    "on_screen": "THE PEAK | 2008 GIANTS | 2008 DIVISIONAL \u00b7 JAN 11, 2009"
+   },
+   {
+    "t": "line 45",
+    "vo": "In two thousand nine, they went eight and eight. In two thousand ten, ten and six, and no playoffs either year. Eli threw for over four thousand yards both times.",
+    "visual": "bars, stats",
+    "on_screen": "GIANTS WINS \u00b7 REGULAR SEASON | ELI MANNING \u00b7 PASSING YARDS"
+   },
+   {
+    "t": "line 46",
+    "vo": "Then came twenty eleven. Arguably his best season. Four thousand, nine hundred thirty-three passing yards, a Giants record.",
+    "visual": "count",
+    "on_screen": "2011 \u00b7 GIANTS FRANCHISE RECORD"
+   },
+   {
+    "t": "line 47",
+    "vo": "And fifteen touchdown passes in fourth quarters. At the time, an NFL record.",
+    "visual": "bars",
+    "on_screen": "MOST 4TH-QUARTER TD PASSES \u00b7 ONE SEASON"
+   },
+   {
+    "t": "line 48",
+    "vo": "The Giants went just nine and seven. And again, they got hot. And again, the Super Bowl was against New England.",
+    "visual": "headline",
+    "on_screen": "2011 GIANTS"
+   },
+   {
+    "t": "line 49",
+    "vo": "They beat Atlanta at home. They won at Green Bay, against the fifteen and one Packers. And they won at San Francisco, in overtime.",
+    "visual": "ranks",
+    "on_screen": "2011 PLAYOFFS"
+   },
+   {
+    "t": "line 50",
+    "vo": "Down seventeen to fifteen, late in the fourth quarter, the Giants were backed up at their own twelve. First play of the drive. Eli drops it right over Mario Manningham's shoulder, on the sideline. Thirty-eight yards.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 51",
+    "vo": "The drive ended with Ahmad Bradshaw scoring from six yards out, with fifty-seven seconds left.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 52",
+    "vo": "Giants twenty-one, Patriots seventeen. Eli completed thirty of forty passes, for two hundred ninety-six yards. No interceptions. And his second Super Bowl MVP.",
+    "visual": "score, stats, stamp",
+    "on_screen": "SUPER BOWL XLVI \u00b7 FINAL | SUPER BOWL XLVI \u00b7 ELI MANNING | 2\u00d7 SUPER BOWL MVP"
+   },
+   {
+    "t": "line 53",
+    "vo": "He also completed his first nine passes of that game. No quarterback had ever done that in a Super Bowl.",
+    "visual": "count",
+    "on_screen": "SUPER BOWL XLVI \u00b7 TO START THE GAME"
+   },
+   {
+    "t": "line 54",
+    "vo": "So, halfway through his story, here's the case for Hall of Famer. Two title runs. Two MVPs. And a franchise record season. But that's only half of Eli Manning.",
+    "visual": "vs, stamp",
+    "on_screen": " | HALFTIME SCORE"
+   },
+   {
+    "t": "line 55",
+    "vo": "Chapter seven. The other Eli. Here's where the case gets harder.",
+    "visual": "chapter",
+    "on_screen": "THE OTHER ELI"
+   },
+   {
+    "t": "line 56",
+    "vo": "In twenty ten, he threw twenty-five interceptions. In twenty thirteen, twenty-seven.",
+    "visual": "bars",
+    "on_screen": "ELI MANNING \u00b7 INTERCEPTIONS"
+   },
+   {
+    "t": "line 57",
+    "vo": "Both times, the most of any quarterback.",
+    "visual": "stamp",
+    "on_screen": "MOST OF ANY QB \u00b7 TWICE"
+   },
+   {
+    "t": "line 58",
+    "vo": "Like this one, against Dallas, in twenty ten. Third and goal from the two. Eli throws it short to the left. Intercepted. And returned a hundred and one yards, the other way.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 59",
+    "vo": "From twenty twelve through twenty fifteen, the Giants missed the playoffs four years in a row. Even in twenty fifteen, when Eli threw a career-best thirty-five touchdowns.",
+    "visual": "bars, count",
+    "on_screen": "GIANTS WINS \u00b7 NO PLAYOFFS | 2015 \u00b7 CAREER HIGH"
+   },
+   {
+    "t": "line 60",
+    "vo": "In twenty sixteen, they went eleven and five. And lost the wild card game at Green Bay, thirty-eight to thirteen.",
+    "visual": "score",
+    "on_screen": "2016 WILD CARD \u00b7 JAN 8, 2017"
+   },
+   {
+    "t": "line 61",
+    "vo": "He made four Pro Bowls in sixteen seasons. He was never named first-team All-Pro.",
+    "visual": "stats",
+    "on_screen": "ELI MANNING \u00b7 CAREER HONORS"
+   },
+   {
+    "t": "line 62",
+    "vo": "Outside of the two title runs, the Giants made the playoffs four other times. They lost every one of those first games.",
+    "visual": "score",
+    "on_screen": "ELI'S PLAYOFF RECORD"
+   },
+   {
+    "t": "line 63",
+    "vo": "And by the end, his record as a starter was exactly even. A hundred seventeen and a hundred seventeen.",
+    "visual": "score, stamp",
+    "on_screen": "RECORD AS A STARTER | 117\u2013117"
+   },
+   {
+    "t": "line 64",
+    "vo": "But in that same stretch, he never missed a start. Not one, from twenty oh four into twenty seventeen.",
+    "visual": "count",
+    "on_screen": "CONSECUTIVE REGULAR-SEASON STARTS"
+   },
+   {
+    "t": "line 65",
+    "vo": "Including the playoffs, it was two hundred twenty-two straight starts. And over his career, he was sacked four hundred eleven times.",
+    "visual": "stats",
+    "on_screen": "ELI MANNING \u00b7 DURABILITY"
+   },
+   {
+    "t": "line 66",
+    "vo": "Chapter eight. The end. In late twenty seventeen, the Giants chose Geno Smith over him. The streak ended at two hundred ten.",
+    "visual": "chapter, depth",
+    "on_screen": "THE END | GIANTS QB \u00b7 WEEK 13, 2017"
+   },
+   {
+    "t": "line 67",
+    "vo": "In twenty nineteen, they drafted Daniel Jones. Two weeks into the season, Jones took over the job.",
+    "visual": "headline",
+    "on_screen": "SEPTEMBER 2019"
+   },
+   {
+    "t": "line 68",
+    "vo": "He got one last home start, in December twenty nineteen, against Miami. First and goal from the five. Eli to Darius Slayton. Touchdown.",
+    "visual": "play",
+    "on_screen": ""
+   },
+   {
+    "t": "line 69",
+    "vo": "The Giants won, thirty-six to twenty. It was the last game he ever played.",
+    "visual": "score",
+    "on_screen": "DEC 15, 2019 \u00b7 ELI'S LAST START"
+   },
+   {
+    "t": "line 70",
+    "vo": "Off the field, he was named the Walter Payton NFL Man of the Year, for the two thousand sixteen season.",
+    "visual": "headline",
+    "on_screen": "2016 \u00b7 WALTER PAYTON AWARD"
+   },
+   {
+    "t": "line 71",
+    "vo": "In January twenty twenty, after sixteen seasons, all with the Giants, he retired.",
+    "visual": "headline",
+    "on_screen": "JANUARY 2020"
+   },
+   {
+    "t": "line 72",
+    "vo": "He finished with fifty-seven thousand and twenty-three passing yards, and three hundred sixty-six touchdowns.",
+    "visual": "stats",
+    "on_screen": "ELI MANNING \u00b7 CAREER"
+   },
+   {
+    "t": "line 73",
+    "vo": "When he retired, both numbers ranked seventh all time.",
+    "visual": "stamp",
+    "on_screen": "7TH ALL TIME \u00b7 YDS + TD"
+   },
+   {
+    "t": "line 74",
+    "vo": "He also had fifty-one games with three hundred passing yards.",
+    "visual": "count",
+    "on_screen": "ELI MANNING \u00b7 CAREER"
+   },
+   {
+    "t": "line 75",
+    "vo": "In twenty twenty-one, the Giants retired his number ten, and put him in their Ring of Honor.",
+    "visual": "count",
+    "on_screen": "SEPT 26, 2021 \u00b7 RETIRED BY THE GIANTS"
+   },
+   {
+    "t": "line 76",
+    "vo": "Chapter nine. The verdict. So, is Eli Manning a Hall of Famer?",
+    "visual": "chapter",
+    "on_screen": "THE VERDICT"
+   },
+   {
+    "t": "line 77",
+    "vo": "The case against him is simple. Two hundred forty-four interceptions. A record of one seventeen and one seventeen. No first-team All-Pros.",
+    "visual": "vs, stamp",
+    "on_screen": " | NO ALL-PRO TEAMS"
+   },
+   {
+    "t": "line 78",
+    "vo": "The case for him? Two Super Bowl wins over New England. Two MVPs. And when he retired, he was seventh all time in yards and touchdowns.",
+    "visual": "vs, stamp",
+    "on_screen": " | 7TH ALL TIME"
+   },
+   {
+    "t": "line 79",
+    "vo": "The voters who say no have a point. Those Giants teams won with defense, too. Michael Strahan, from the first title team, is already in the Hall of Fame.",
+    "visual": "headline, stamp",
+    "on_screen": "THE CASE AGAINST | STRAHAN: IN CANTON"
+   },
+   {
+    "t": "line 80",
+    "vo": "The voters who say yes point to who he beat. Twice, the Patriots had Tom Brady and Bill Belichick. Twice, Eli beat them.",
+    "visual": "headline, stamp",
+    "on_screen": "THE CASE FOR | 2\u20130"
+   },
+   {
+    "t": "line 81",
+    "vo": "Six quarterbacks have won two or more Super Bowl MVPs. Three are in the Hall of Fame. Two aren't eligible yet. Eli is the only eligible one who isn't in.",
+    "visual": "ranks",
+    "on_screen": "2+ SUPER BOWL MVPS \u00b7 QUARTERBACKS"
+   },
+   {
+    "t": "line 82",
+    "vo": "Here's our take. The Hall of Fame is about the moments that defined the sport. And twice, on the biggest stage, against an eighteen and oh team and against Tom Brady, Eli made the plays.",
+    "visual": "play, chip",
+    "on_screen": " | OUR TAKE"
+   },
+   {
+    "t": "line 83",
+    "vo": "Our verdict: he's a Hall of Famer. Two great nights were enough, because nobody else could win them.",
+    "visual": "vs, stamp",
+    "on_screen": " | OUR TAKE: HALL OF FAMER"
+   },
+   {
+    "t": "line 84",
+    "vo": "The voters cut the list to thirteen players in the next few days. The class is announced on February thirteenth.",
+    "visual": "headline",
+    "on_screen": "HALL OF FAME \u00b7 CLASS OF 2027"
+   },
+   {
+    "t": "line 85",
+    "vo": "So what do you think? Comment Canton if he's in. Or not yet, if he isn't.",
+    "visual": "debate",
+    "on_screen": ""
+   },
+   {
+    "t": "line 86",
+    "vo": "And send this to the Patriots fan who still can't watch the Helmet Catch.",
+    "visual": "question",
+    "on_screen": "SHARE IT"
+   },
+   {
+    "t": "line 87",
+    "vo": "Follow for more.",
+    "visual": "end",
+    "on_screen": ""
+   }
+  ]
+ }
+}
