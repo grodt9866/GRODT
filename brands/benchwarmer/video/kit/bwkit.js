@@ -116,7 +116,7 @@ K.carriers=[]; // [{id,from,to}] ball sits in that player's hands for from<=p<to
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 K.rr=rr;
 function drawPlayer(ctx,o,p,frame){const [x,y,spd,dir]=o.f(p);const q=P(x,y,0);if(!q)return;
-  const s=q[2]*0.98;// px per yard
+  const s=q[2]*0.98*(K.pscale||1);// px per yard (K.pscale: bigger players, Dec 24, 2026)
   if(s<2)return;
   let lean=0,down=0;if(o.fall&&p>o.fall[0]){const u=Math.min(1,(p-o.fall[0])/(o.fall[1]-o.fall[0]));lean=sm(u)*(o.fallDir||1)*1.35;down=sm(u)}
   // facing from screen motion
@@ -171,7 +171,7 @@ function drawBall(ctx,p){if(!K.ball.visible)return;const b=K.ballPos(p);if(!b)re
     ctx.globalAlpha=Math.max(0,1-(p-tw.p1)/0.6)*.9;ctx.lineWidth=7;ctx.beginPath();let st=false;
     for(let pp=tw.p0;pp<=Math.min(p,tw.p1);pp+=.02){const c=K.ballAt(pp);const q=P(c[0],c[1],c[2]);if(!q)continue;st?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);st=true}ctx.stroke();ctx.restore()}
   const sh=P(b[0],b[1],0),q=P(b[0],b[1],b[2]);if(!q||!sh)return;
-  const s=q[2]*.32;ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(sh[0],sh[1],s*.9,s*.3,0,0,7);ctx.fill();
+  const s=q[2]*.32*(K.bscale||1);ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(sh[0],sh[1],s*.9,s*.3,0,0,7);ctx.fill();
   ctx.save();ctx.translate(q[0],q[1]);const ang=b[4]=='tumble'?p*22:(b[4]=='held'?-.4:-.5+Math.sin(p*40)*.05);ctx.rotate(ang);
   const rx=Math.max(9,s*1.05),ry=Math.max(5.5,s*.62)*(b[4]=='tumble'?(.55+.45*Math.abs(Math.cos(p*22))):1);
   ctx.fillStyle='#8a4a22';ctx.strokeStyle='#2a160a';ctx.lineWidth=Math.max(2,rx*.12);ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,7);ctx.fill();ctx.stroke();
