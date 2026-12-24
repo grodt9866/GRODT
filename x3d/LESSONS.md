@@ -100,3 +100,6 @@ One line per video: date | what held the score back | what to do instead.
 2026-12-06 patch-drywall | a shot sat empty while the narrator set up the mistake | have the subject on screen when the line starts
 2026-12-06 patch-drywall | a faint shadow of the patch showed on the "good as new" wall | swap in a clean object for the finished shot
 2026-12-06 patch-drywall | Edward is a premium AI voice, the main thing keeping human-not-AI below 10 | only a real recorded voice fixes it; don't score around it
+2026-12-24 plank-floor (bang) | labels had CSS translate(-50%) and gsap xPercent:-50 at once, so they shifted twice and ran off the frame edge | centre labels with gsap xPercent/yPercent only, never a CSS transform on the same element
+2026-12-24 plank-floor (bang) | Audrey read faded pops as ghosting, and captions under the hook title cluttered frame 0 | pop and stamp with tl.set opacity (no fades), hide captions while the hook title is up, and hold tools with sleeve arms so they don't float
+2026-12-24 plank-floor (bang) | whisper heard "grind" as "brine" and human stuck at 6 across five rounds | re-voice only the misread chapter (cheap); Edward's ~159 wpm TTS cadence still caps human near 6, so spend rounds on visuals, not more re-voices
