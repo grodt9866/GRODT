@@ -356,6 +356,55 @@
    "audrey": "Earlier run: 6.5, 6.8. Redone Dec 22 night: 6.4 (invalid, wrong reference photo) -> 6.9 -> 7.0 after even site noise, one-line hook, full toe in frame. Product accuracy PASS",
    "check": "content check and music check: no issues found",
    "result": "SCHEDULED Dec 23 6:00 AM Denver (badge read in Posts), product tagged and showing, AI label on. First try with sound \"Future\" failed to publish twice; that failed entry is still in Posts and will not post by itself"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "6PM (planned)",
+   "product": "STAGEEK 3 pack mechanical carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98 (Studio showcase; listing page blocked by TikTok puzzle, no sale line used)",
+   "listing_claims": [
+    "3 pack",
+    "mechanical carpenter pencils",
+    "57 refills"
+   ],
+   "scene": "garage workshop, pine 2x4 on sawhorses, open garage door, tan leather glove",
+   "motion": "carried toward the sawhorses at a slow walk with a bob, workshop slides past, dust motes in door light (Veo 3.1 Lite 720p 8s, 10 credits; a first Omni take on a stud wall, 24 credits, failed accuracy: short black neck and flat clips). Picture shifted down 180 px with a feathered blurred top band so captions clear the caps; caption gradient in shots 2-3",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Done knife-sharpening your pencil?",
+   "seed": 61,
+   "inspiration": "TikTok search 'carpenter pencil tiktok shop' (likes as shown on cards): hammerhand01 'NO WAY this is real' 57.1K, wickedwayne777 Nicpro pencil 58.6K, Dustin Kuntz StaGeek set 7286. Took: pencils big and close in a hand from frame one, a curiosity/problem hook, short plain close. Studio Inspiration not used (no tools category before).",
+   "script_source": "own, tool not checked (Symphony at ads.tiktok.com asked for login on every earlier run)",
+   "narration": "Done knife-sharpening your pencil? Three pencils, fifty-seven refills. Under fourteen bucks. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "Omni take: 3.0 (accuracy FAIL). New Lite take: 6.5 -> 6.7 (captions cleared) -> 6.9 (close-up reframed, seam feathered) -> raw 6.97 shown as 7.0 after caption gradient; product accuracy PASS. Not posted: 6.97 is under 7 (never round up)",
+   "check": "content check lite and music check: no issues found",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 24 6PM empty."
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6AM (planned)",
+   "product": "Milwaukee M12 12V 2.0 Ah compact battery (CP2.0)",
+   "product_id": "1732717950877537210",
+   "price": "69.00 (Studio showcase; listing page blocked by TikTok puzzle)",
+   "listing_claims": [
+    "Milwaukee M12",
+    "12-volt",
+    "2.0 Ah",
+    "compact battery pack"
+   ],
+   "scene": "backyard deck build in winter, snow-dusted joists, fence far behind, black/orange winter glove",
+   "motion": "held out and walked along the joists with a bob, snow drifting behind (Veo 3.1 Lite 720p 8s, 10 credits)",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "A spare for your M12 tools?",
+   "seed": 59,
+   "inspiration": "Dec 21 M12 entry and Dec 22 Hackzall search (Milwaukee tool big in a gloved hand from the first second, POV, short close); no new search to stay within limits",
+   "script_source": "own, tool not checked (Symphony asked for login on earlier runs)",
+   "narration": "A spare for your M12 tools? Milwaukee M12, two amp hour. Under seventy bucks. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "6.5 round 1 (hook implied 2.0 Ah fixes dying batteries; 'amp-hours' transcribed as 'air powers'; captions on the stem) -> 6.6 round 2 after new hook and clear 'amp hour', but product accuracy FAIL: Veo added a horizontal seam ring across the red housing in every frame (the listing photo is one piece). No credits left to regenerate (8 of 50 left)",
+   "check": "content check and music check: no issues found",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 25 6AM empty. Fix: regenerate with one-piece housing, battery lower in frame."
   }
  ],
  "sellers": {
