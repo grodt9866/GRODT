@@ -22,6 +22,25 @@ Kai, Dec 17, 2026, after seeing the M18 battery sample: "That's perfect make two
 
 TikTok day (America/Denver): 12:00 AM Short, 12:00 PM Short, **6:00 PM shop video**. One run each evening makes ONE video. Do the whole job; don't hand steps back to Kai.
 
+## NEW FORMAT (Kai, Dec 24, 2026: "Make the videos better then"). WINS over rule 11, step 2's one-clip method and step 3's finish.py
+Old shop videos got 100 to 363 views and were watched about 2 s: all of them were one 8 s glove shot, two big badges and a "Tired of...?" question. Now each video is **about 11 to 13 s, 6 to 8 shots from THREE different clips**, a cut every 1 to 2.5 s.
+1. **Clips: three Veo 3.1 Lite takes (about 10 credits each; read the cost), each from its own free still.** Leaves about 20 of the daily 50 for redos. This replaces "first take on Omni".
+   - **Clip A, the hook, shows the thing the first line talks about, WITHOUT the product** (a gallon of milk lifted off a tailgate; a dead truck in an empty snowy lot; a screw bouncing off a bench). No product in it, so no accuracy risk.
+   - **Clip B:** the product held close to camera, label readable, hand moving.
+   - **Clip C:** the product doing something different: set down on a tailgate with the hand still on it, or carried at a walk. Never working, never giving a result. Never cut from the hook problem straight to the product "solving" it.
+   Same glove, same light and same place in all three stills. No dust, snow or steam in front of the product. Each clip passes motion_check.py. If the script names two items or colours, both must be on screen.
+2. **Script:** first line is a surprising statement, never a question. By 5 s the voice AND the captions have said what the product is and does, in the listing's words. Then one or two listing facts, the price, "I earn a commission. Tap the link." End on "Tap the link."
+3. **Re-read the price for the exact version shown.** The ring's $15.99 was for one green ring; the black one only comes in the $17.90 two-pack. Say "plus shipping" when shipping isn't free.
+4. **Build:** `python3 tools/tiktok-shop/flow/words.py voice.wav "script" words.json`, then `shots.py plan.json voice.trim.wav words.json out.mp4` (example: flow/example-shots.json). Join a price into one words.json entry ("Under $18 + shipping.") so it stays on one caption. Headline and captions sit at the top, product below them, nothing covers it. Don't crop past 2.0x. shots.py stops if a shot runs out of footage: move its "in" earlier, never loop or freeze. It writes files under 3.8 MB for videos up to about 13 s; check the size, and that peaks are below -1 dB.
+5. **One disclosure line** on screen throughout ("#ad · I earn a commission · AI-generated video"), replacing rule 4's two badges; also spoken, "#ad" first in the caption, TikTok's AI setting ON.
+6. **Gate unchanged: a fresh Audrey 7+ raw.** Lesson from the first try (ring, Dec 24): 6.7, then 6.2 after free fixes, NOT scheduled. Product accuracy passed; it failed because all three clips were a hand holding one ring and the hook showed no problem. Editing can't fix samey footage: plan three different actions BEFORE spending credits.
+
+**Hooks and scripts (Hunter's picks, Dec 24). Re-read every price and fact on the listing before voicing:**
+- **AeroPro nailer:** "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Not a fridge. Under two thirty. I earn a commission. Tap the link." Headline: MILK WEIGHS MORE. Clip A: the milk jug.
+- **Rhino bed straps:** "Three thousand pounds. You only get one thousand. That's break strength versus working load. These Rhino straps mount in the bed and wind themselves up. Check your truck's year. Under one seventy. I earn a commission. Tap the link." Headline: 3,033 LB? NOT QUITE.
+- **NOCO:** "Dead truck, empty lot, and no second vehicle. NOCO lists this jump starter at forty-two fifty amps. That's for gas engines up to ten liters. Big truck territory. Under three twenty-five. I earn a commission. Tap the link." Headline: DEAD TRUCK. EMPTY LOT.
+- **Rhino 1 in straps:** "This ratchet strap eats its own tail. Push the button, and the extra winds back in. Working load, four hundred three pounds. Comes as a two-pack, so nobody eats alone. Under sixty. I earn a commission. Tap the link." Headline: IT EATS ITS TAIL. Never show it retracting.
+
 ## START HERE: never miss a slot (Kai, Dec 22, 2026: "Solve any issues that will prevent you from posting a shop video at 6 AM and 6 PM make no mistakes")
 On Dec 22 both slots were empty because both videos sat as drafts. Where it differs from the steps below or an older task prompt, this section wins; "Rules that are never bent" always hold.
 1. **Look first.** Open TikTok Studio → Posts and list what is really scheduled. A log.json entry is not proof. The job is to fill the EARLIEST EMPTY 6 PM slot.
