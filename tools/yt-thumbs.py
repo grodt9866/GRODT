@@ -9,10 +9,11 @@ YouTube refuses custom thumbnails until a channel is phone-verified (youtube.com
 tried per run, and the rest are filled in by themselves once the channel is verified.
 YouTube also caps how many thumbnails a channel can upload in about a day, and Windsor's daily YouTube quota can run out.
 Both clear by themselves, so that brand just waits for the next run. Kai is emailed only if a video from today or yesterday
-is held up, or if one has waited over WAIT_HOURS. Test: python3 tools/test_yt_thumbs.py
+is held up, or if one has waited over WAIT_HOURS. A scheduled video shows no public picture until it goes live, so before
+then its thumbnail is sent once (again only if the .jpg changes) and checked after go-live. Test: python3 tools/test_yt_thumbs.py
 Usage: yt-thumbs.py [--dry]      Env: WINDSOR_API_KEY, BW_WINDSOR_API_KEY
 """
-import datetime, glob, io, json, os, subprocess, sys, time, urllib.request
+import datetime, glob, hashlib, io, json, os, subprocess, sys, time, urllib.request, zoneinfo
 from PIL import Image
 
 DRY = "--dry" in sys.argv
@@ -85,6 +86,16 @@ def is_live(video, jpg):
     return d > 0 and sum(x * y for x, y in zip(a, b)) / d > .93
 
 
+def go_live(d, date):
+    """When the video goes public: "09:00 America/Denver" (Hard Hat) or a full time (Benchwarmer). None if not given."""
+    try:
+        if d.get("goes_live"): return datetime.datetime.fromisoformat(d["goes_live"]).astimezone(zoneinfo.ZoneInfo("America/Denver"))
+        clock, zone = d["go_live"].split()
+        return datetime.datetime.fromisoformat(f"{date}T{clock}").replace(tzinfo=zoneinfo.ZoneInfo(zone))
+    except (AttributeError, KeyError, TypeError, ValueError, zoneinfo.ZoneInfoNotFoundError):
+        return None
+
+
 def main():
     bad = []
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -99,8 +110,12 @@ def main():
             d = json.load(open(f)); video = d.get("video_id") or d.get("youtube_id")
             tag = f"{brand} {date} {d.get('title', '')!r}"
 
-            def save(status):
-                if d.get("status") != status and not DRY:
+            pic = hashlib.sha1(open(jpg, "rb").read()).hexdigest()[:12]
+            at = go_live(d, date); scheduled = at is not None and now < at + datetime.timedelta(minutes=10)
+
+            def save(status, sent=None):
+                if (d.get("status") != status or (sent and d.get("sent") != sent)) and not DRY:
+                    if sent: d["sent"] = sent
                     d["status"] = status; d["video_id"] = video
                     if status.startswith("waiting: limit"): d.setdefault("waiting_since", now.isoformat(timespec="seconds"))
                     else: d.pop("waiting_since", None)
@@ -108,6 +123,8 @@ def main():
 
             live = is_live(video, jpg) if video else None
             if live and not (brand == "Hard Hat" and date == RESET): print("live  ", tag); save("done"); continue
+            if scheduled and video and d.get("status") == "accepted" and d.get("sent") == pic:
+                print("sent   ", tag, "(checked after it goes live)"); continue
             if DRY: print("NOT SET", tag, video); continue
             try:
                 if not w:
@@ -118,6 +135,8 @@ def main():
                     if not video: print("no video on YouTube with this title, skipped:", tag); continue
                     if is_live(video, jpg): print("live  ", tag); save("done"); continue
                 print("windsor says:", w.set_thumb(account, video, raw + jpg)[:200])
+                if scheduled:
+                    print("SENT   ", tag, "(checked after it goes live)"); save("accepted", pic); continue
                 for _ in range(6):
                     time.sleep(10); live = is_live(video, jpg)
                     if live: break
