@@ -8,6 +8,12 @@ description: Every evening, make ONE 8-second AI product video in Google Flow fo
 - Each run makes ONE video for the EARLIEST EMPTY 6:00 PM slot. Keep at least 2 days of 6 PM slots filled ahead; if they already are, end silently.
 - The run that started Dec 24 at 8:23 PM may still have scheduled two for Dec 25: leave those. Leave any other video that is already scheduled at 6 AM; just don't add more.
 - Flow credits: first take on Omni (24), and keep the rest for redos of that same video. Every quality, safety and product-link rule still applies.
+- **PRODUCT ORDER (Kai, Dec 24, 2026: "If we're not posting twice a day find the best products on the market"). Try these before the old showcase list, still with 72 hours between repeats of a product. They count as the "better niche product" that the rules allow:**
+  1. AeroPro CN45N roofing nailer, ID 1732058412575068186 (about $20 a sale). Small print on the magazine: frame it so that label is out of view, and check the big AEROPRO badge at full zoom on the free still. Never show it firing. Say it needs an air compressor.
+  2. Rhino USA 1 in x 10 ft retractable ratchet straps, ID 1729405110248771668 (about $4.50 to $8 a sale; the easiest sell).
+  3. Rhino USA 2 in x 9 ft bed-mounted retractable straps (about $8 a sale). Fits only some truck beds: say "check your truck". SELLER CHECK of the item page still to do.
+  4. NOCO Boost Plus GB40 jump starter (about $8.60 a sale, cold-weather pick). SELLER CHECK and NOCO's AI terms still to do; if NOCO bans AI content, drop it.
+  When tagging, read the commission TikTok shows and log it as "commission". If it is under 8%, or the terms ban AI content, use the next product and say so in the final line. Dropped: Milwaukee M18 batteries (buyers report fakes on TikTok Shop), propane torches (open flame), anything paying under about $3 a sale.
 - Why: TikTok Shorts fell from about 5,560 median views to about 375 after Dec 20, when the shop videos went to two a day (watched about 2 s each) and the Shorts changed format. This tests the first of those. Don't change the Shorts' format for this test before Jan 1, 2027.
 
 Kai, Dec 17, 2026, after seeing the M18 battery sample: "That's perfect make two of those a day for the products in my showcase or find a better product related to our niche they will now replace the carousels". He had already said "let's take the risk" on AI-made product clips, and picked Google Flow over Canva and Symphony. This replaces the photo-motion format (README-old-photo-videos.md, history only) and the daily carousels.
