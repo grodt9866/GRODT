@@ -7,15 +7,20 @@ The long-video jobs save <dir>/<date>.jpg + <date>.json ({"title", "video_id" or
 Windsor if it differs, checks again, and writes "status": "done" in the .json. Anything missed is picked up on the next run.
 YouTube refuses custom thumbnails until a channel is phone-verified (youtube.com/verify): then only the newest video is
 tried per run, and the rest are filled in by themselves once the channel is verified.
+YouTube also caps how many thumbnails a channel can upload in about a day, and Windsor's daily YouTube quota can run out.
+Both clear by themselves, so that brand just waits for the next run. Kai is emailed only if a video from today or yesterday
+is held up, or if one has waited over WAIT_HOURS. Test: python3 tools/test_yt_thumbs.py
 Usage: yt-thumbs.py [--dry]      Env: WINDSOR_API_KEY, BW_WINDSOR_API_KEY
 """
-import datetime, glob, io, json, os, sys, time, urllib.request
+import datetime, glob, io, json, os, subprocess, sys, time, urllib.request
 from PIL import Image
 
 DRY = "--dry" in sys.argv
 RESET = os.environ.get("RESET", "")  # a Hard Hat date whose thumbnail to set again, for testing or after a redesign
 DAYS = 21
-RAW = "https://raw.githubusercontent.com/grodt9866/GRODT/main/"
+WAIT_HOURS = 48
+LIMITS = ("uploaded too many thumbnails", "daily youtube api quota")
+RAW = "https://raw.githubusercontent.com/grodt9866/GRODT/"
 BRANDS = [("Hard Hat", "thumbs", "144256", "WINDSOR_API_KEY"),
           ("Benchwarmer", "brands/benchwarmer/thumbs", "237429", "BW_WINDSOR_API_KEY")]
 
@@ -82,6 +87,9 @@ def is_live(video, jpg):
 
 def main():
     bad = []
+    now = datetime.datetime.now(datetime.timezone.utc)
+    # Link to this exact commit: the /main/ link can serve the previous picture for 5 minutes after a redesign (Dec 23, 2026)
+    raw = RAW + subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip() + "/"
     since = (datetime.date.today() - datetime.timedelta(days=DAYS)).isoformat()
     for brand, folder, account, env in BRANDS:
         w = None
@@ -94,6 +102,8 @@ def main():
             def save(status):
                 if d.get("status") != status and not DRY:
                     d["status"] = status; d["video_id"] = video
+                    if status.startswith("waiting: limit"): d.setdefault("waiting_since", now.isoformat(timespec="seconds"))
+                    else: d.pop("waiting_since", None)
                     open(f, "w").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
 
             live = is_live(video, jpg) if video else None
@@ -107,7 +117,7 @@ def main():
                     video = w.find(account, d.get("title", ""))
                     if not video: print("no video on YouTube with this title, skipped:", tag); continue
                     if is_live(video, jpg): print("live  ", tag); save("done"); continue
-                print("windsor says:", w.set_thumb(account, video, RAW + jpg)[:200])
+                print("windsor says:", w.set_thumb(account, video, raw + jpg)[:200])
                 for _ in range(6):
                     time.sleep(10); live = is_live(video, jpg)
                     if live: break
@@ -119,8 +129,16 @@ def main():
                 if "have permissions to upload and set custom video thumbnails" in msg:
                     print(f"::warning::{brand}: YouTube refuses custom thumbnails until the channel is phone-verified at youtube.com/verify. The rest fill in by themselves after that.")
                     save("waiting: channel not verified"); break
+                if any(k in msg.lower() for k in LIMITS):
+                    waited = now - datetime.datetime.fromisoformat(d.get("waiting_since") or now.isoformat())
+                    new = date >= (now.date() - datetime.timedelta(days=1)).isoformat()
+                    if video: save("waiting: limit")
+                    if video and (new or waited > datetime.timedelta(hours=WAIT_HOURS)):
+                        print(f"::error::{tag}: still waiting on a limit: {msg}"); bad.append(tag)
+                    else: print(f"::warning::{tag}: waiting on a limit, the next run tries again: {msg}")
+                    break
                 print(f"::error::{tag}: {msg}"); bad.append(tag)
     if bad: sys.exit(1)  # GitHub emails Kai; the next run tries again
 
 
-main()
+if __name__ == "__main__": main()
