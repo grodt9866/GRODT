@@ -96,7 +96,11 @@ Same crew and order as Hard Hat's playbooks, Benchwarmer versions of each agent 
 7. Host, schedule, then append Hunter's winning hook and Audrey's final scores to `knowledge/hook-patterns.md`.
 
 ## short-noon / short-evening
-**DEC 25, 2026 NOON IS ALREADY FILLED (Kai, Dec 24: "Make one like this tomorrow").** "Cover 2, Cover 3, Cover 4: Where's the Hole?" is scheduled in Buffer: TikTok 12:00 PM (6b2dc1ed2b0a8710749f2ffe) and YouTube 6:45 PM (6b2dc1ed1444d0e1aa185937). On Dec 25 `short-noon` makes, schedules, edits and replaces NOTHING: confirm both posts are still there and stop. Made outside `E`, so posts.json has no BW-2026-12-25-noon entry; that is expected. If either post is missing or failed, notify Kai, don't build a substitute. Template: `video/kit/example-coverage-board/` (top-down board: numbered color zones, the open spot glows orange, the throw goes there). Audrey: approved, 7-9s, so under the usual 9+ bar.
+**DEC 25 AND DEC 27, 2026 NOON ARE ALREADY FILLED (Kai, Dec 24: "Make one like this tomorrow", then "No just make it the next post").** On both days `short-noon` makes, schedules, edits and replaces NOTHING: confirm the two posts are still there and stop. If one is missing or failed, notify Kai, don't build a substitute. Made outside `E`, so posts.json has no BW-2026-12-25-noon or BW-2026-12-27-noon entry; that is expected.
+- **Dec 25: "The Highest-Scoring Minute in the NFL Isn't the Last One"** (skyline). TikTok 12:00 PM (6b2de23b9150bd720a169ef6), YouTube 6:45 PM (6b2de23c1444d0e1aa220d0f). Template: `video/kit/example-scoring-skyline/`.
+- **Dec 27: "Cover 2, Cover 3, Cover 4: Where's the Hole?"** TikTok 12:00 PM (6b2dc1ed2b0a8710749f2ffe), YouTube 6:45 PM (6b2dc1ed1444d0e1aa185937). Template: `video/kit/example-coverage-board/`.
+- Dec 26 (Saturday) is a normal day: Guess the Play #2.
+**FRAME 0 (from Audrey's Dec 24 review):** one headline, 5 words at most, and nothing else until 1.5 s: no caption, no source line. Something must already be moving. Never let a caption or source line cross a bright object; put a dark band behind it.
 
 1. Slot = `noon` or `evening`. Today = Denver date (a dry run may name a post id instead). Post = `BW-<today>-<slot>` from `E list`. If it doesn't exist (queue ran out), pick a topic in the slot's format (formats.md) as Claude (claude.md steps 2–4, scout.md: real sources, checked today) and `E new` it; if that fails, skip and notify.
 2. Read `$AUD/brands/benchwarmer/feedback/latest.md` (Audrey's lessons) and the newest `reports/analytics/` note; apply them.

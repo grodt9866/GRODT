@@ -17,7 +17,7 @@ const theta=t=>at(t)+AN.reduce((s,[a,b],i)=>s+EA[i]*ss((t-a)/(b-a)),0);
 // a pawl may only swing out as far as the gap in front of it allows, so it never passes through a tooth
 const gapU=d=>{const R=2.55+.4*Math.sin(cl(1-d/(24.3*D))*Math.PI/2)-.07,sn=cl((R*R-4.66-.32)/4.64,-1,1);return cl((Math.asin(sn)/D+17)/65)};
 const IDLE=.36;const pawlU=t=>{for(const h of[HIT0,HIT,HIT2]){if(t<h&&t>h-.9){const d=theta(t)-theta(h);if(d<24*D)return Math.max(IDLE,Math.min(1,gapU(d)+(1-gapU(0))*ss(1-d/(5*D))))}}
-  if(t<HIT0)return IDLE;if(t<L[1]-.05)return 1;if(t<15.6)return 0;if(t<HIT)return IDLE*ss((t-15.8)/2.6);if(t<29.55)return 1;if(t<31.75)return 0;if(t<HIT2)return IDLE*ss((t-31.75)/.2);if(t<32.8)return 1;if(t<34.35)return 0;return IDLE*ss((t-34.35)/.9)};
+  if(t<HIT0)return IDLE;if(t<L[1]-.05)return 1;if(t<15.6)return 0;if(t<HIT)return IDLE*ss((t-17.6)/1.35);if(t<29.55)return 1;if(t<31.75)return 0;if(t<HIT2)return IDLE*ss((t-31.75)/.2);if(t<32.8)return 1;if(t<34.35)return 0;return IDLE*ss((t-34.35)/.9)};
 // cameras: [t0,t1, from{p,l,f}, to{p,l,f}, ease]
 const C=[
  [0,2.5,{p:[4.4,1.0,19.5],l:[.35,-.3,-.7],f:33},{p:[1.9,3.5,6.0],l:[.6,1.75,0],f:33},'h'],
@@ -26,8 +26,8 @@ const C=[
  [6.9,9.95,{p:[8.8,-3.2,1.6],l:[1.8,-1.2,-1.3],f:34},{p:[8.6,.6,2.6],l:[1.8,-.5,-1.3],f:34}],
  [9.95,12.9,{p:[-1.4,3.7,5.6],l:[.55,1.55,0],f:34},{p:[1.9,3.3,4.3],l:[.75,1.45,0],f:34}],
  [12.9,15.0,{p:[-1.1,.1,3.5],l:[.75,1.15,.1],f:32},{p:[-.3,-.1,3.0],l:[.8,1.2,.1],f:32}],
- [15.0,18.1,{p:[-2.2,-1.2,10.5],l:[0,.1,0],f:34},{p:[-.6,.6,8.6],l:[0,.3,0],f:34}],
- [18.1,19.7,{p:[.3,3.9,5.3],l:[.7,1.8,0],f:32},{p:[.6,3.8,4.6],l:[.85,1.95,0],f:32}],
+ [15.0,17.35,{p:[-2.2,-1.2,10.5],l:[0,.1,0],f:34},{p:[-.6,.6,8.6],l:[0,.3,0],f:34}],
+ [17.35,19.7,{p:[.5,.9,6.6],l:[.75,1.6,0],f:32},{p:[.6,1.2,5.6],l:[.85,1.75,0],f:32},'r'],
  [19.7,21.7,{p:[.2,2.7,3.3],l:[1.15,2.5,.05],f:32},{p:[.5,2.5,2.9],l:[1.2,2.55,.05],f:32}],
  [21.7,23.35,{p:[1.6,1.2,7.0],l:[.2,.7,0],f:34},{p:[1.0,.6,10.6],l:[0,.1,0],f:34}],
  [23.35,25.4,{p:[-3.0,-1.6,11.5],l:[0,-.1,0],f:34},{p:[-4.2,-.6,9.5],l:[-.8,0,0],f:34}],
@@ -37,13 +37,13 @@ const C=[
  [32.8,34.3,{p:[-1.6,.6,10.4],l:[0,.15,0],f:34},{p:[-.7,.9,9.2],l:[0,.15,0],f:34}],
  [34.3,DUR+.1,{p:[2.2,1.0,14],l:[.2,-.1,-.4],f:33},{p:[4.4,1.0,19.5],l:[.35,-.3,-.7],f:33},'s']];
 let TC=null;function pose(t){rear.clippingPlanes=t>=4&&t<9.95?cut:[];const k=C.find(c=>t>=c[0]&&t<c[1])||C[C.length-1],u0=(t-k[0])/(k[1]-k[0]),u=k[4]=='q'?ss(cl(u0*1.8)):k[4]=='h'?ss((u0-.12)/.66):k[4]=='s'?ss(u0):lp(u0,ss(u0),.5),m=(a,b)=>a.map((v,i)=>lp(v,b[i],u));const p=m(k[2].p,k[3].p),l=m(k[2].l,k[3].l);let sh=0;for(const[h,a]of[[HIT0,.11],[HIT,.05],[HIT2,.05]])if(t>=h&&t<h+.55)sh+=a*Math.exp(-(t-h)*8);
-  if(t<HIT0)sh+=.012;p[0]+=Math.sin(t*113)*sh;p[1]+=Math.cos(t*97)*sh;l[1]+=Math.sin(t*131)*sh*.6;cam.position.set(...p);cam.lookAt(...l);cam.fov=lp(k[2].f,k[3].f,u);cam.updateProjectionMatrix()}
+  if(t<HIT0)sh+=.012;p[0]+=Math.sin(t*113)*sh;p[1]+=Math.cos(t*97)*sh;l[1]+=Math.sin(t*131)*sh*.6;if(k[4]=='r'){const a=theta(t),c=Math.cos(a),s=Math.sin(a);for(const v of[p,l]){const x=v[0],y=v[1];v[0]=x*c-y*s;v[1]=x*s+y*c}cam.up.set(-s,c,0)}else cam.up.set(0,1,0);cam.position.set(...p);cam.lookAt(...l);cam.fov=lp(k[2].f,k[3].f,u);cam.updateProjectionMatrix()}
 function state(t){const th=theta(t),u=pawlU(t);rot.rotation.z=th;drum.rotation.z=th;ring.rotation.z=ringSlip(t);setPawl(u);scroll(-th*2.2/.55);
   lineX.x=2.2+(t<HIT0?Math.sin(t*61)*.03:0)+[HIT0,HIT2].reduce((a,h)=>a+(t>h&&t<h+.8?Math.sin((t-h)*70)*.09*Math.exp(-(t-h)*5):0),0);
   let f=-1;for(const h of[HIT0,HIT,HIT2])if(t>=h)f=(t-h)*(h==HIT?.55:1);flecks(f);
   const g1=t>11.4&&t<13.0?.5+.5*Math.sin((t-11.4)*7):0,g2=t>13.2&&t<15?.5+.5*Math.sin((t-13.2)*7):0;pawls.forEach(p=>{p.mat.emissive.set('#ff7a1e');p.mat.emissiveIntensity=.38*g1});springs.forEach(p=>{p.mat.emissive.set('#ff7a1e');p.mat.emissiveIntensity=.7*g2});
   const heat=t>25.2&&t<29.6?ss((t-25.4)/2.6):0;pads.forEach(p=>{p.m.emissive.set('#ff3b00');p.m.emissiveIntensity=1.5*heat});ringMat.emissive.set('#ff3b00');ringMat.emissiveIntensity=.04*heat;
-  if(heat){hot.position.set(-2.62,-.75,.62);hot.intensity=5*heat}else if(f>=0&&f<.5){hot.position.set(1.4,2.6,1.2);hot.intensity=7*(1-f*2)}else hot.intensity=0;pose(TC==null?t:TC)}
+  if(heat){hot.position.set(-2.62,-.75,.62);hot.intensity=5*heat}else if(f>=0&&f<.5){hot.position.set(1.4,2.6,1.2);hot.intensity=7*(1-f*2)}else hot.intensity=0;pose(TC==null||(t>=17.36&&t<19.69)?t:TC)}
 // ---- overlay
 const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');document.body.appendChild(cv);const acc=document.createElement('canvas');acc.width=W;acc.height=H;const ag=acc.getContext('2d');
 const OR='#ff8a2a';function tx(s,x,y,z,c,al='left',it=0,wt=800){g.font=`${it?'italic ':''}${wt} ${z}px Inter,'Liberation Sans',sans-serif`;g.textAlign=al;g.textBaseline='alphabetic';g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=14;g.shadowOffsetY=3;g.fillStyle=c;g.fillText(s,x,y);g.shadowBlur=0;g.shadowOffsetY=0}
@@ -64,7 +64,7 @@ function over(t){
   stat(t,26.1,29.4,'BRAKE','SLIPS','');
   stat(t,32.2,32.8,'TUG TEST','LOCKS','');stat(t,32.95,34.4,'NO LOCK','DON’T USE','');
   let c=null;for(const x of CAP)if(t>=x[0]-.02&&t<x[1])c=x;if(c)tx(c[2],W/2,1452,66,'#fff','center',0,800)}
-export function seek(t){t=((t%DUR)+DUR)%DUR;const spd=Math.abs(wSpd(t)),n=spd>12?8:spd>3?5:1,sh=1/30*.55;ag.globalAlpha=1;
-  TC=t;for(let i=0;i<n;i++){state(t+(n>1?(i/(n-1)-.5)*sh:0));if(window.FAST&&n>1)cam.setViewOffset(W,H,[-.375,.125,-.125,.375,-.25,.25,0,.44][i],[.125,.375,-.375,-.125,-.44,0,.25,-.25][i],W,H);else cam.clearViewOffset();draw();ag.globalAlpha=1/(i+1);ag.drawImage(r.domElement,0,0)}
+export function seek(t){t=((t%DUR)+DUR)%DUR;const spd=Math.abs(wSpd(t)),n=t>=17.35&&t<19.7?16:spd>12?8:spd>3?5:1,sh=1/30*.55;ag.globalAlpha=1;
+  TC=t;for(let i=0;i<n;i++){state(t+(n>1?(i/(n-1)-.5)*sh:0));if(window.FAST&&n>1)cam.setViewOffset(W,H,[-.375,.125,-.125,.375,-.25,.25,0,.44][i%8],[.125,.375,-.375,-.125,-.44,0,.25,-.25][i%8],W,H);else cam.clearViewOffset();draw();ag.globalAlpha=1/(i+1);ag.drawImage(r.domElement,0,0)}
   state(t);g.globalAlpha=1;g.drawImage(acc,0,0);const v=g.createRadialGradient(W/2,H*.48,H*.3,W/2,H*.5,H*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);over(t)}
 window.isBlur=t=>Math.abs(wSpd(t))>3;window.OPENER={DURATION:DUR,seek,setCaps,jpg:()=>cv.toDataURL('image/jpeg',.93),ready:true};
