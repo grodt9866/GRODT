@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Anton;src:url(file:///root/.fonts/Anton-Regular.ttf)}html,body{margin:0;background:#0b1118}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
 // SCORING SKYLINE (Benchwarmer, Dec 24, 2026): every game minute is a building, as tall as the points the league scored in it.
-const P=/*PTS*/,DURATION=34.2,W=1080,H=1920,c=document.getElementById('c').getContext('2d'),OR='#FF762E',WH='#F4F4F4';
+const P=/*PTS*/,DURATION=33.3,W=1080,H=1920,c=document.getElementById('c').getContext('2d'),OR='#FF762E',WH='#F4F4F4';
 const wm=new Image();wm.src='file:///home/claude/bwassets/watermark.png';const end=new Image();end.src='file:///home/claude/bwassets/endcard-1080x1920.png';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},ex=x=>1-Math.pow(1-cl(x),4),lp=(a,b,u)=>a+(b-a)*u,back=x=>{x=cl(x);return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
 let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const lit=[...Array(4000)].map(()=>rnd()),stars=[...Array(160)].map(()=>[rnd()*W,rnd()*1500,rnd()]);
@@ -67,10 +67,13 @@ function shotclock(t){if(t<17.12){facade(0,'on',1+.05*cl((t-14.25)/3),.5);const 
  sky();for(const[x,y,k]of stars){c.fillStyle=`rgba(255,255,255,${.1+.4*k})`;c.fillRect(x,y,3,3)}const u=ex((t-17.15)/.9),w=ex((t-17.6)/.7),z=1+.03*cl((t-17.1)/2.3);tx('TIMEOUTS CALLED',540,250,132,WH,14);c.save();c.translate(540,900);c.scale(z,z);c.translate(-540,-900);
  c.fillStyle='#1a2838';c.fillRect(90,610,900,190);c.fillRect(90,1050,900,190);c.fillStyle=OR;c.fillRect(90,610,900*u,190);c.fillStyle='#4f7fb5';c.fillRect(90,1050,900*163/461*w,190);
  tx('RIGHT BEFORE HALFTIME',90,545,72,OR,12,'left');tx(String(Math.round(461*u)),960,712,170,WH,18,'right');tx('LAST MINUTE OF THE GAME',90,985,72,WH,12,'left');tx(String(Math.round(163*w)),960,1152,170,WH,18,'right');c.restore()}
-function cash(t){sky();for(const[x,y,k]of stars){c.fillStyle=`rgba(255,255,255,${.1+.4*k})`;c.fillRect(x,y,3,3)}const u=t-29.65,k=back(u/.35);const x=540+30*Math.sin(u*2.6),y=940+26*Math.sin(u*4.2);
- for(const d of[-1,1]){c.save();c.translate(x+d*300*k,y-40);c.scale(d*k,k);c.rotate(-.35-.45*Math.sin(t*15));c.fillStyle=WH;c.strokeStyle='#0a0e13';c.lineWidth=9;for(const[a,b]of[[0,190],[44,150],[86,104]]){c.beginPath();c.ellipse(b*.55,a-20,b*.62,34,-.12,0,7);c.fill();c.stroke()}c.restore()}
- c.save();c.translate(x,y);c.rotate(-.06+.05*Math.sin(u*3));c.scale(k,k);c.fillStyle='#5f9e6e';c.strokeStyle='#0a0e13';c.lineWidth=12;c.beginPath();c.roundRect(-340,-165,680,330,22);c.fill();c.stroke();c.strokeStyle='#cfe8d3';c.lineWidth=7;c.strokeRect(-305,-130,610,260);tx('20 BUCKS',0,10,150,WH,14);c.restore();
- tx('SEND THIS TO SOMEONE',540,330,108,WH,14);if(t>30.45)tx('WHO STILL OWES YOU $20',540,470,100,OR,14)}
+function cash(t){sky();for(const[x,y,k]of stars){c.fillStyle=`rgba(255,255,255,${.1+.4*k})`;c.fillRect(x,y,3,3)}const u=t-29.65,k=back(u/.35);
+ // a generic wedge of cheese, bouncing
+ c.save();c.translate(540,960-34*Math.abs(Math.sin(u*6.5)));c.rotate(.07*Math.sin(u*6.5));c.scale(1.25*k,1.25*k);c.lineJoin='round';c.strokeStyle='#0a0e13';c.lineWidth=13;
+ c.fillStyle='#ffdf6b';c.beginPath();c.moveTo(-330,20);c.lineTo(250,-190);c.quadraticCurveTo(350,-110,330,20);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#ffc62e';c.beginPath();c.rect(-330,20,660,190);c.fill();c.stroke();c.fillStyle='#d99a14';for(const[x,y,a,b]of[[-215,100,44,36],[-70,160,30,24],[50,90,54,42],[215,140,46,38]]){c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()}
+ for(const[x,y,a,b]of[[90,-60,40,20],[230,-70,30,20],[-60,-20,30,13]]){c.beginPath();c.ellipse(x,y,a,b,-.2,0,7);c.fill()}c.restore();
+ tx('SEND THIS TO',540,330,140,WH,14);if(t>30.2)tx('A PACKERS FAN',540,490,150,'#ffc62e',16)}
 function seek(t){CO=HOT=null;
  if(t<9.95)old(t<6?t:t+.12);
  else if(t<14.2){const n=152*ss((t-10.75)/2.2);facade(n,'off',1.02+.05*cl((t-10)/4));
@@ -78,11 +81,11 @@ function seek(t){CO=HOT=null;
    const g=c.createLinearGradient(0,900,0,1420);g.addColorStop(0,'rgba(7,12,20,0)');g.addColorStop(1,'rgba(7,12,20,.95)');if(t>11.7){const a=ex((t-11.7)/.35);c.globalAlpha=a;c.fillStyle=g;c.fillRect(0,900,W,1020);c.globalAlpha=1;kneel(lp(-250,500,a),1425,1.45,ss((t-12.55)/.4))}}
  else if(t<19.4)shotclock(t);else if(t<20.85)kicks(t);else if(t<23.5)tds(t);
  else if(t<25.6){const u=ss((t-23.5)/1.7),z=Math.exp(lp(Math.log(.2),Math.log(.52),u));CO=[lp(cx(29),cx(27.6),u),lp(1400,820,u),z];HOT=28;const{PX,PY}=scene(9.99);tx('SECOND PLACE',540,215,136,WH,14);if(t>24.1){const k=back((t-24.1)/.3);tx('369',PX(cx(28))-190,PY(P[28]*S)-60,200*k,WH,20);tx('POINTS',PX(cx(28))-190,PY(P[28]*S)+70,64*k,OR,12)}}
- else if(t<29.65){if(t<26.35){HOT=0;CO=[cx(0),lp(130,90,ss((t-25.6)/.75)),lp(1.7,2.5,ss((t-25.6)/.75))]}old(t-15.24)}else if(t<32.42)cash(t);
+ else if(t<29.65){if(t<26.35){HOT=0;CO=[cx(0),lp(130,90,ss((t-25.6)/.75)),lp(1.7,2.5,ss((t-25.6)/.75))]}old(t-15.24)}else if(t<31.6)cash(t);
  if(t>=1.5&&t<29.65){const b=c.createLinearGradient(0,1455,0,1720);b.addColorStop(0,'rgba(7,12,20,0)');b.addColorStop(.2,'rgba(7,12,20,.86)');b.addColorStop(.35,'#0a0f17');c.fillStyle=b;c.fillRect(0,1455,W,H-1455);
   for(const[a,e,x]of CAP)if(t>=a&&t<e){const k=t<a+.09?1+.14*(1-(t-a)/.09):1;tx(x,540,1552,84*k,WH,18)}
   tx('Points by game minute, regulation. 2026 season, Weeks 1–15. Data: nflverse play-by-play',540,1652,26,'#c3d0dc',8)}
  c.globalAlpha=.75;c.drawImage(wm,40,50,46*wm.width/wm.height,46);c.globalAlpha=1;
- if(t>=32.42){const k=1+.06*(1-ss((t-32.42)/.25));c.save();c.translate(540,960);c.scale(k,k);c.drawImage(end,-540,-960,1080,1920);c.restore()}}
+ if(t>=31.6){const k=1+.06*(1-ss((t-31.6)/.25));c.save();c.translate(540,960);c.scale(k,k);c.drawImage(end,-540,-960,1080,1920);c.restore()}}
 window.OPENER={DURATION,seek,ready:false};Promise.all([document.fonts.load('40px Anton'),wm.decode(),end.decode()]).then(()=>{seek(0);OPENER.ready=true});
 </script></body></html>
