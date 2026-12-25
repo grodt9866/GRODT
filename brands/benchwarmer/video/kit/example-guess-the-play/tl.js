@@ -80,14 +80,14 @@ cam(TV(31,33,2450),4.92,4.3,'sine.inOut');
 // 9.55 THE HAND-BACK: same camera, zoomed in; beat on the exchange
 head('h4',10.3); play(3.85,9.55,1.0,'none'); play(3.95,10.55,0.5,'none');
 cam(TV(27.5,26.5,3800),9.3,0.7,'power2.inOut'); tl.set('#dd',{innerHTML:'<b>RETURN</b>'},9.55);
-K.marks.push({type:'ring',follow:'wy',z:1.4,r:130,on:(p,t)=>t>10.35&&t<11.0?Math.min(1,(t-10.35)/.2):0});
+K.marks.push({type:'ring',follow:'wy',z:1.4,r:130,on:(p,T,t=warp(T))=>t>10.35&&t<11.0?Math.min(1,(t-10.35)/.2):0});
 tl.set(K,{pscale:2.0,bscale:2.1},1.95).to(K,{pscale:1.5,bscale:1.7,duration:1.6,ease:'sine.inOut'},8.0); // bigger players while the shot is wide
 // 11.05 THE DRIFT: pan with #89 while the Bills pile in
 head('h5',11.9); play(5.5,11.05,2.3,'none'); cam(TV(28.5,27,3400),11.05,2.2,'sine.inOut');
 // 13.35 THE THROW across the field, slow; blue line at the throw spot; ring on the catch
 head('h6',13.35); play(5.6,13.35,0.4,'none'); play(6.6,13.75,2.0,'none'); cam(TV(26,26,3800),13.2,0.6,'power2.inOut');
 tl.set(K.lines,{los:25.8},13.35).set(K.lines,{los:null},16.1);
-K.marks.push({type:'ring',x:7.3,y:25.2,z:1,r:120,on:(p,t)=>t>15.6&&t<16.1?Math.min(1,(t-15.6)/.2):0});
+K.marks.push({type:'ring',x:7.3,y:25.2,z:1,r:120,on:(p,T,t=warp(T))=>t>15.6&&t<16.1?Math.min(1,(t-15.6)/.2):0});
 // 15.75 THE RUN down the far sideline: the TV camera pans with him, yard counter, TOUCHDOWN at 20.9
 const R0=16.0, TD=20.9;
 play(6.75,15.75,0.25,'none'); head(null,16.1); play(15.2,R0,TD-R0,'none'); play(15.9,TD,0.7,'power2.out');
