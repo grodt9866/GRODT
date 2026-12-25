@@ -143,9 +143,7 @@ jobs:
             esac
             if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
             case ",${OFF_JOBS}," in *",all,"*|*",$JOB,"*) echo "$JOB is switched off (BW_ACTIONS_OFF)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
-            # Kai, Dec 25, 2026: the midnight history Short (short-evening) is back on ("Put it back to normal"); the 6 PM carousel stays on too.
-            # The 6 AM carousel stays off (Dec 23 weekly-limit cut). To bring it back, delete this line.
-            case "$JOB" in carousel-am) echo "$JOB is off (Kai Dec 23)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+            # Kai, Dec 25, 2026: a TikTok every 6 hours (12 AM, 6 AM, 12 PM, 6 PM), so no posting job is switched off here.
             DRY=false
           fi
           {
