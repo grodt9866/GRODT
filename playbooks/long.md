@@ -149,6 +149,8 @@ STEP 3 – VOICE (EDWARD ONLY)
 2. Run prep.py and align.py (README) to get word timings, then build.py to inject them.
 3. If Speko refuses for lack of credit partway: upload nothing, send the "credit" notification from STEP 0, and stop. Never use any other voice, never top up, never use ElevenLabs.
 
+**VOICE ALWAYS WINS (Kai, Dec 24, 2026, about the Dec 23 chimney video: "the opening scene the rain is too loud to hear the voiceover").** Measured: rain in 0-7 s sat about 15 dB above the background of the rest of the video, almost level with Edward. Rain, wind, saws, crowd and any other continuous sound stay at least 22 dB below the voice while he talks (at least 26 dB below in the first 15 s), high-passed at 250 Hz and cut above 5 kHz, and ducked under every word; they may rise only in gaps with no speech. CHECK BEFORE RENDERING, AND AGAIN ON THE FINISHED FILE: in the first 15 s, the quietest 10% of 20 ms frames must be at least 12 dB under the overall level (the chimney opening was only 1-3 dB under; the rest of it was 14 or more). If it fails, lower the effect, never raise the voice.
+
 STEP 4 – CHECK, RENDER, CRITIQUE (the user's standing rule)
 1. Check frames: render about 30 stills across the whole video (shot.mjs or render.mjs at chosen times) into contact sheets. Fix layout, overlaps, floating/self-operating tools, label collisions, static stretches. Compare the first 15 s with the hook reference sheet.
 2. Make the mix (BACKGROUND MUSIC), then render v1 (render.mjs range at 30 fps; ffmpeg mux with the mix).
