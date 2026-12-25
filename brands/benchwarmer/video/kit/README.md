@@ -19,7 +19,7 @@ What the kit gives you (`bwkit.js`, `base.html`):
 Rules (Hard Hat lessons, EDITING.md, Audrey's feedback):
 1. Peak first: frame 0–1.5 s shows the payoff moving (the catch, the hit, the result) with the headline stating it.
 2. Stage the actual play. Every line points at something moving on screen; no talking over a still diagram.
-3. A camera change every ≤3 s; a hold up to ~6 s only if something moves inside it. Big jolts (flash, shake, stamp, music drop) on 1–3 moments only.
+3. (Not GUESS THE PLAY: that series uses ONE TV sideline camera, see the playbook.) A camera change every ≤3 s; a hold up to ~6 s only if something moves inside it. Big jolts (flash, shake, stamp, music drop) on 1–3 moments only.
 4. FOLLOWER TEST (playbook, Dec 24, 2026) decides Short length (15–20 s), frame 0 and the four looks to rotate. FRESHNESS (sameness rule): no two posts in a row with the same look. Rotate the opening shot (sideline / all-22 / coach cam / chase),
    the look (`BW.LOOKS.night|day|film`), the music seed/bpm/key, and the graphic type (case file, scorebug story, tale of the tape, rule cards).
    Check the last 3 posts in `E list` before choosing.

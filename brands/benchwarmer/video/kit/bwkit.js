@@ -202,7 +202,8 @@ K.render=function(ctx,p,t){const frame=Math.round(t*30);basis();
   K.drawStadium(ctx,t);K.drawField(ctx);K.drawBands(ctx);drawMarks(ctx,p,t);
   // depth sort players + ball by camera distance (far first)
   const items=K.players.map(o=>{const [x,y]=o.f(p);const q=P(x,y,0);return {o,d:q?q[3]:-1}}).filter(i=>i.d>0).sort((a,b)=>b.d-a.d);
-  const bq=(()=>{const b=K.ballPos(p);if(!b)return null;const q=P(b[0],b[1],0);return q?q[3]:null})();
+  const bq=(()=>{const b=K.ballPos(p);if(!b)return null;const q=P(b[0],b[1],0);return q?q[3]-(K.heroTop?1000:0):null})();
+  if(K.heroTop){for(const i of items)if(K.heroes.includes(i.o.id))i.d-=1000;items.sort((a,b)=>b.d-a.d)} // K.heroTop: the filled-in players and the ball are never hidden behind the crowd (Dec 24, 2026)
   let ballDrawn=false;for(const it of items){if(!ballDrawn&&bq!=null&&bq>it.d){drawBall(ctx,p);ballDrawn=true}drawPlayer(ctx,it.o,p,frame)}
   if(!ballDrawn&&K.ball.visible)drawBall(ctx,p);
   ctx.restore();
