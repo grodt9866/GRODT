@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------- GUESS THE PLAY: MUSIC CITY MIRACLE (Benchwarmer, no-narration guess format)
 // v5, Dec 24, 2026. Kai: "The pacing of the video and hints are too fast, also match the camera angle with how the play was shown."
-// PACING: each clue holds 4 s, the hand-back 1.6 s, the throw 2.4 s. CAMERA: ONE TV camera, high on the sideline (K.TV), that only
+// PACING: each clue holds 6 s, the hand-back 1.6 s, the throw 2.4 s. CAMERA: ONE TV camera, high on the sideline (K.TV), that only
 // pans and zooms like the broadcast; never a behind-the-play, chase or low corner shot.
 // Facts: Jan 8, 2000, AFC Wild Card, Nashville. Bills 16-15 with 16 s left after Christie's FG. High, short kick fielded by
 // FB Lorenzo Neal (#41) at the TEN 25, handed back to TE Frank Wycheck (#89), who drifted right and threw across the field
@@ -8,12 +8,12 @@
 // Uniforms: Titans dark blue jerseys, white helmets; Bills white jerseys, red helmets (game photos).
 const K=BW;
 const PLAY_NO=1;                 // series number: the next one in data/guess-the-play.json
-// CLUE SPEED (Kai, Dec 24, 2026, about 2.4 s a clue: "The clues still come too fast"): 4 s a clue. WARP = [seconds on screen, seconds in the
+// CLUE SPEED (Kai, Dec 24, 2026, about 2.4 s a clue: "The clues still come too fast", then "The clues still come way to fast"): 6 s a clue. WARP = [seconds on screen, seconds in the
 // timeline below]; it slows only the clue section (the kick floats up in slow motion under it), so every time written below stays as is.
-const WARP=[[0,0],[2.3,2.3],[6.35,4.75],[10.35,7.15],[14.35,10.3],[33.95,29.9]];
-const warp=t=>{for(let i=1;i<WARP.length;i++)if(t<=WARP[i][0]){const a=WARP[i-1],b=WARP[i];return a[1]+(t-a[0])*(b[1]-a[1])/(b[0]-a[0])}return t-4.05};
+const WARP=[[0,0],[2.3,2.3],[8.35,4.75],[14.35,7.15],[20.35,10.3],[39.95,29.9]];
+const warp=t=>{for(let i=1;i<WARP.length;i++)if(t<=WARP[i][0]){const a=WARP[i-1],b=WARP[i];return a[1]+(t-a[0])*(b[1]-a[1])/(b[0]-a[0])}return t-10.05};
 const _seek=tl.seek.bind(tl);tl.seek=(t,q)=>_seek(warp(t),q);
-const END0=31.95, DURATION=33.95;  // GUESS THE PLAY runs 30-36 s
+const END0=37.95, DURATION=39.95;  // GUESS THE PLAY runs 36-42 s
 $('end').src='file:///home/claude/bwassets/endcard-play-1080x1920.png'; // FOLLOW FOR THE NEXT PLAY
 K.look=K.LOOKS.mystery; Object.defineProperty(K,'heroes',{get:()=>S.p<3.94?['neal','wy','dy']:['wy','dy']}); // only the players who touch the ball are filled in; the reveal switches to K.LOOKS.day
 K.field.hashes='nfl'; K.pscale=1.5; K.bscale=1.7; K.heroTop=true;
