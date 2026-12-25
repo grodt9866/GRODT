@@ -1,19 +1,25 @@
 ---
 name: tiktok-shop-autopilot
-description: Every evening, make TWO 8-second AI product videos in Google Flow for Hard Hat Facts and schedule them in TikTok Studio for tomorrow at 6 AM and 6 PM with the product linked.
+description: Every evening, make ONE 8-second AI product video in Google Flow for Hard Hat Facts and schedule it in TikTok Studio for the next empty 6 PM slot with the product linked.
 ---
-# TikTok Shop autopilot: two AI product videos a day (Hard Hat Facts, TikTok hardhat258)
+# TikTok Shop autopilot: ONE AI product video a day at 6 PM (Hard Hat Facts, TikTok hardhat258)
+
+**ONE SHOP VIDEO A DAY, 6:00 PM ONLY (Kai, Dec 24, 2026: "Let's do one video a day"). THIS WINS over the task prompt and over every line below that says two videos, both videos, video A, or 6 AM.** There is no 6 AM shop slot any more: an empty 6 AM is correct, never fill it and never notify about it.
+- Each run makes ONE video for the EARLIEST EMPTY 6:00 PM slot. Keep at least 2 days of 6 PM slots filled ahead; if they already are, end silently.
+- The run that started Dec 24 at 8:23 PM may still have scheduled two for Dec 25: leave those. Leave any other video that is already scheduled at 6 AM; just don't add more.
+- Flow credits: first take on Omni (24), and keep the rest for redos of that same video. Every quality, safety and product-link rule still applies.
+- Why: TikTok Shorts fell from about 5,560 median views to about 375 after Dec 20, when the shop videos went to two a day (watched about 2 s each) and the Shorts changed format. This tests the first of those. Don't change the Shorts' format for this test before Jan 1, 2027.
 
 Kai, Dec 17, 2026, after seeing the M18 battery sample: "That's perfect make two of those a day for the products in my showcase or find a better product related to our niche they will now replace the carousels". He had already said "let's take the risk" on AI-made product clips, and picked Google Flow over Canva and Symphony. This replaces the photo-motion format (README-old-photo-videos.md, history only) and the daily carousels.
 
-TikTok day (America/Denver): 12:00 AM Short, **6:00 AM shop video A**, 12:00 PM Short, **6:00 PM shop video B** (Kai, Dec 20, 2026: "Make the shop videos at 6 AM and 6 PM"; until then A was at 12 PM). One run each evening makes BOTH videos for TOMORROW. Do the whole job; don't hand steps back to Kai.
+TikTok day (America/Denver): 12:00 AM Short, 12:00 PM Short, **6:00 PM shop video**. One run each evening makes ONE video. Do the whole job; don't hand steps back to Kai.
 
 ## START HERE: never miss a slot (Kai, Dec 22, 2026: "Solve any issues that will prevent you from posting a shop video at 6 AM and 6 PM make no mistakes")
 On Dec 22 both slots were empty because both videos sat as drafts. Where it differs from the steps below or an older task prompt, this section wins; "Rules that are never bent" always hold.
 0. **One-time job (Dec 24, 2026 run):** first redo the pencils video as `redo/2026-12-23-pencils.md` says, for Fri Dec 25, 6:00 AM, then one new video for Fri Dec 25, 6:00 PM. Skip this line if log.json already has the redo.
-1. **Look first.** Open TikTok Studio → Posts and list what is really scheduled. A log.json entry is not proof. The job is to fill the EARLIEST EMPTY 6 AM / 6 PM slots, not just "tomorrow's two".
-2. **Stay ahead.** Two new videos a night keep up; whenever tomorrow is already full, make the next day's. Aim to always have at least 3 slots filled. Different product rules (rule 7) still apply.
-3. **Spend the 50 daily Flow credits so a redo is always possible (until Jan 17, 2027):** first take of ONE video on Omni (24), first take of the other on Veo 3.1 Lite (10), and keep the last 16 for one Lite redo. Read each cost on screen. Never start two Omni takes on one night.
+1. **Look first.** Open TikTok Studio → Posts and list what is really scheduled. A log.json entry is not proof. The job is to fill the EARLIEST EMPTY 6 PM slot.
+2. **Stay ahead.** One new video a night keeps up; whenever tomorrow's 6 PM is already full, make the next day's. Aim to always have at least 2 filled. Different product rules (rule 7) still apply.
+3. **Spend the 50 daily Flow credits so a redo is always possible (until Jan 17, 2027):** first take on Omni (24), and keep the last 26 for redos on Veo 3.1 Lite (10 each). Read each cost on screen. Never start two Omni takes on one night.
 4. **Pick products AI draws well.** No product whose badge or model number must be read (the Hackzall's M18 became "M10"). Check the free still at full zoom: garbled lettering on the still means another still or another product BEFORE any credits are spent.
 5. **A good clip is never thrown away for a free fix.** If product accuracy PASSES and the score is under 7 only for things that cost nothing (voice line, sound level, captions, framing, cut), fix those and re-score, up to 2 extra rounds. Real fixes only: never re-roll reviewers for a better number, never round 6.9 up to 7. Then try the newest saved drafts in log.json that passed product accuracy.
 6. **Give Audrey the REAL product photo.** Open the image and look at it first: on Dec 22 the first image on the page was only the brand logo, and the review was worthless.
@@ -73,7 +79,7 @@ Audrey: one fresh reviewer agent, type short, mode quick, with the listing photo
 **Order matters (Dec 21, 2026, Kai saw two scheduled posts without links):** add the sound in the editor FIRST, then caption, then the product link LAST, and never reopen the Sounds/Edit editor after the link is added: saving the editor again dropped the link on the Dec 23/24 posts. Scheduled posts can't be edited or checked for links in Studio, so get the order right before scheduling.
 
 5. Show more → AI-generated content ON. Wait for the content check.
-6. Schedule for tomorrow 6:00 AM (A) or 6:00 PM (B), America/Denver, and confirm it shows in Posts. Then close your tabs.
+6. Schedule for the earliest empty 6:00 PM, America/Denver, and confirm it shows in Posts. Then close your tabs.
 
 ### 4b. Link check (Kai, Dec 20, 2026: "Make sure we post them with the link")
 Before scheduling, the product chip must show under Add link and in the phone preview. TikTok can take a while to attach the link after a post goes live, so at the START of every nightly run, before making anything, check the last 2 shop posts that went live: fetch each video page in the browser (`fetch('/@hardhat258/video/<id>')`) and look for `"anchors"` in the HTML (the desktop page itself doesn't show the link, and a signed-out browser can't see it). A post live for more than 2 hours with no anchors: one short message plus a push notification to Kai with the video link, and log it as "no link". Never delete it yourself.
