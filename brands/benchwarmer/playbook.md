@@ -28,7 +28,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
    - Audrey: is it funny to a casual fan with the sound off? If not, hook and entertainment cap at 6.
 9. No other experiment runs during this test.
 
-**COMMENT LINE (Kai, Dec 24, 2026: "the comment question should be something irrelevant"): every Short's caption swaps the on-topic question for one random line that has nothing to do with the video, e.g. "Send this to someone who still owes you $20", "Send this to the friend who says he's 5 minutes away", "Tag someone who claps when the plane lands". A new one each time, silly and harmless: the joke is never someone's sexuality, race, religion, gender, body or disability (it hurts people and gets posts limited). Guess the Play keeps "Name it before the answer" and adds the random line after it.**
+**COMMENT LINE: captions keep their normal on-topic question. The off-topic line ("Send this to someone who still owes you $20") is a one-time test on the Dec 25 skyline video only (Kai, Dec 24, 2026: "keep them how they were but just the next video"). Compare its comments and shares with the usual before using it again.**
 
 **HOOK + PACE (Kai, Dec 24, 2026, about a "could you stop a dam leak with duct tape" clip: "The voice and fast paced video and very good hook, they are all things we need to add to our videos"). What that clip does, measured; do the same in every Benchwarmer Short except where a format rule says slower:**
 - HOOK: a "what if YOU had to..." situation with a surprising limit, in one breath, action already moving in frame 0 ("a dam springs a leak and all you have is duct tape"). Something the viewer wants to argue with or solve. Never a definition or "did you know".
