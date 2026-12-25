@@ -1,0 +1,18 @@
+# mech3d: realistic 3D "how this tool works" cutaways (Kai, Dec 25, 2026: "I like them ... let's try more tool videos like that of how they work")
+Templates: `lifeline/` (self-retracting lifeline) and `saw-brake/` (table saw that stops on skin; the newer and more complete one). Copy one, never edit it in place.
+
+1. `cp -r <clone>/mech3d/saw-brake /home/claude/saw/three && cd /home/claude/saw/three && npm i three esbuild puppeteer-core` (rend.mjs has this path written in it; change both if you move it). `script.json` and `words.py` live one folder up, in /home/claude/saw.
+2. Voice: one Speko Edward clip per line into raw/raw_N.wav, then brands/benchwarmer/video/voice.py and place.py (sets each line's start), then `words.py vot.wav words.json` and `caps.py` for the captions.
+3. `scene.js` = parts, materials, lights, flying bits. `main.js` = timeline (key moments at the top), cameras, labels. Build parts to the real layout, and check which way everything turns and what pushes what.
+4. Look before rendering: `npx esbuild main.js --bundle --format=iife --outfile=bundle.js && PREVIEW=1 node rend.mjs s snap 0 1.5 3 ...` (about 1.6 s a still). Fix everything on stills.
+5. Sound: cues.json + `kitmix.py` (music bed at .2, not the kit's .55), then `mixfx.py` (tool sounds). The VOICE ALWAYS WINS check in short.md applies.
+6. Render: `FAST=1 node rend.mjs fr range 0 N 1 & node rend.mjs fr range 0 N 1; wait` (FAST does the blurred frames, the other the still ones; finished frames are skipped, so delete only the changed ones to redo them). Allow 45-75 minutes on 2 cores.
+
+What made these work:
+- The tool does its most surprising thing in the first 3 seconds, then we go back and explain it.
+- One part per shot, a new shot every 2-4 s, always moving in. Orange body, steel parts, brass for the part that matters.
+- Cut the front away, paint the cut edge orange. Nothing floats: hinge it, bolt it or push it with something.
+- Slow the key moment right down and put the SUPER SLOW-MO tag on it when the voice gives a real speed.
+- Show the cause and the effect in the SAME shot (wire burns, spring moves).
+- One dry joke, one safety line, then a last line that runs back into the first.
+- No real brand names or logos on the tool or in the voice.
