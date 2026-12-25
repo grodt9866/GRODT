@@ -35,7 +35,7 @@ G.append(g)
 def outline(d,xy,t,f,c,anchor): d.text(xy,t,font=f,fill=c,anchor=anchor,stroke_width=10,stroke_fill=(0,0,0,255))
 def frame(t):
     im=Image.new("RGBA",(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(im)
-    f=font(40,b"SemiBold"); s=P.get("disclosure","#ad · I earn a commission · AI-generated video"); w=d.textlength(s,font=f); d.rounded_rectangle((540-w/2-20,274,540+w/2+20,328),14,fill=(0,0,0,175)); d.text((540,301),s,font=f,fill="white",anchor="mm")
+    f=font(40,b"SemiBold"); s=P.get("disclosure","#ad · AI-generated video"); w=d.textlength(s,font=f); d.rounded_rectangle((540-w/2-20,274,540+w/2+20,328),14,fill=(0,0,0,175)); d.text((540,301),s,font=f,fill="white",anchor="mm")
     if t<P.get("headline_until",1.5):
         y=P.get("headline_y",350)
         for l,c in P["headline"]:

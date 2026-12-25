@@ -26,7 +26,7 @@ def card(path,lines,shade=0):
         s=S
         while d.textlength(t,font=font(s,b"ExtraBold"))>940: s-=4
         d.text((540,y),t,font=font(s,b"ExtraBold"),fill=COL[c],anchor="ma",stroke_width=9,stroke_fill=(0,0,0,255)); y+=step
-    for t,yy in(("#ad · I earn a commission if you buy",272),("AI-generated video",340)):
+    for t,yy in(("#ad",272),("AI-generated video",340)):
         f=font(42,b"SemiBold"); w=d.textlength(t,font=f)
         d.rounded_rectangle((540-w/2-22,yy,540+w/2+22,yy+58),14,fill=(0,0,0,190)); d.text((540,yy+29),t,font=f,fill="white",anchor="mm")
     im.save(path)
