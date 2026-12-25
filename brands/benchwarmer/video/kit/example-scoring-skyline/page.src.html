@@ -66,7 +66,7 @@ function tds(t){sky();const n=62*cl((t-20.88)/.9),k=1+.04*cl((t-20.9)/2.5);c.sav
 function shotclock(t){if(t<17.12){facade(0,'on',1+.05*cl((t-14.25)/3),.5);const pl=1+.05*Math.max(0,Math.sin(t*14));c.save();c.translate(540,900);c.scale(pl,pl);c.fillStyle='#0a0e13';c.strokeStyle=OR;c.lineWidth=14;c.beginPath();c.roundRect(-400,-210,800,420,40);c.fill();c.stroke();tx('0:'+String(Math.floor(t<16.05?59-(t-14.25)*26:12-(t-16.05)*4)).padStart(2,'0'),0,28,330,OR);c.restore();tx('BEFORE HALFTIME',540,300,124,WH,14);return}
  sky();for(const[x,y,k]of stars){c.fillStyle=`rgba(255,255,255,${.1+.4*k})`;c.fillRect(x,y,3,3)}const u=ex((t-17.15)/.9),w=ex((t-17.6)/.7),z=1+.03*cl((t-17.1)/2.3);tx('TIMEOUTS CALLED',540,250,132,WH,14);c.save();c.translate(540,900);c.scale(z,z);c.translate(-540,-900);
  c.fillStyle='#1a2838';c.fillRect(90,610,900,190);c.fillRect(90,1050,900,190);c.fillStyle=OR;c.fillRect(90,610,900*u,190);c.fillStyle='#4f7fb5';c.fillRect(90,1050,900*163/461*w,190);
- tx('RIGHT BEFORE HALFTIME',90,545,72,OR,12,'left');tx(String(Math.round(461*u)),960,712,170,WH,18,'right');tx('THE LAST MINUTE',90,985,72,WH,12,'left');tx(String(Math.round(163*w)),960,1152,170,WH,18,'right');c.restore()}
+ tx('RIGHT BEFORE HALFTIME',90,545,72,OR,12,'left');tx(String(Math.round(461*u)),960,712,170,WH,18,'right');tx('LAST MINUTE OF THE GAME',90,985,72,WH,12,'left');tx(String(Math.round(163*w)),960,1152,170,WH,18,'right');c.restore()}
 function cash(t){sky();for(const[x,y,k]of stars){c.fillStyle=`rgba(255,255,255,${.1+.4*k})`;c.fillRect(x,y,3,3)}const u=t-29.65,k=back(u/.35);const x=540+30*Math.sin(u*2.6),y=940+26*Math.sin(u*4.2);
  for(const d of[-1,1]){c.save();c.translate(x+d*300*k,y-40);c.scale(d*k,k);c.rotate(-.35-.45*Math.sin(t*15));c.fillStyle=WH;c.strokeStyle='#0a0e13';c.lineWidth=9;for(const[a,b]of[[0,190],[44,150],[86,104]]){c.beginPath();c.ellipse(b*.55,a-20,b*.62,34,-.12,0,7);c.fill();c.stroke()}c.restore()}
  c.save();c.translate(x,y);c.rotate(-.06+.05*Math.sin(u*3));c.scale(k,k);c.fillStyle='#5f9e6e';c.strokeStyle='#0a0e13';c.lineWidth=12;c.beginPath();c.roundRect(-340,-165,680,330,22);c.fill();c.stroke();c.strokeStyle='#cfe8d3';c.lineWidth=7;c.strokeRect(-305,-130,610,260);tx('20 BUCKS',0,10,150,WH,14);c.restore();
@@ -74,11 +74,11 @@ function cash(t){sky();for(const[x,y,k]of stars){c.fillStyle=`rgba(255,255,255,$
 function seek(t){CO=HOT=null;
  if(t<9.95)old(t<6?t:t+.12);
  else if(t<14.2){const n=152*ss((t-10.75)/2.2);facade(n,'off',1.02+.05*cl((t-10)/4));
-   if(t<10.7)tx('THE LAST MINUTE',540,250,132,WH,14);else{tx(Math.round(n)+' OF 224',540,215,150,WH,16);tx('GAMES HAD A KNEEL-DOWN',540,362,92,OR,14)}
+   if(t<10.7)tx('LAST MINUTE OF THE GAME',540,250,104,WH,14);else{tx(Math.round(n)+' OF 224',540,215,150,WH,16);tx('GAMES HAD A KNEEL-DOWN',540,362,92,OR,14)}
    const g=c.createLinearGradient(0,900,0,1420);g.addColorStop(0,'rgba(7,12,20,0)');g.addColorStop(1,'rgba(7,12,20,.95)');if(t>11.7){const a=ex((t-11.7)/.35);c.globalAlpha=a;c.fillStyle=g;c.fillRect(0,900,W,1020);c.globalAlpha=1;kneel(lp(-250,500,a),1425,1.45,ss((t-12.55)/.4))}}
  else if(t<19.4)shotclock(t);else if(t<20.85)kicks(t);else if(t<23.5)tds(t);
  else if(t<25.6){const u=ss((t-23.5)/1.7),z=Math.exp(lp(Math.log(.2),Math.log(.52),u));CO=[lp(cx(29),cx(27.6),u),lp(1400,820,u),z];HOT=28;const{PX,PY}=scene(9.99);tx('SECOND PLACE',540,215,136,WH,14);if(t>24.1){const k=back((t-24.1)/.3);tx('369',PX(cx(28))-190,PY(P[28]*S)-60,200*k,WH,20);tx('POINTS',PX(cx(28))-190,PY(P[28]*S)+70,64*k,OR,12)}}
- else if(t<29.65)old(t-15.24);else if(t<32.42)cash(t);
+ else if(t<29.65){if(t<26.35){HOT=0;CO=[cx(0),lp(130,90,ss((t-25.6)/.75)),lp(1.7,2.5,ss((t-25.6)/.75))]}old(t-15.24)}else if(t<32.42)cash(t);
  if(t>=1.5&&t<29.65){const b=c.createLinearGradient(0,1455,0,1720);b.addColorStop(0,'rgba(7,12,20,0)');b.addColorStop(.2,'rgba(7,12,20,.86)');b.addColorStop(.35,'#0a0f17');c.fillStyle=b;c.fillRect(0,1455,W,H-1455);
   for(const[a,e,x]of CAP)if(t>=a&&t<e){const k=t<a+.09?1+.14*(1-(t-a)/.09):1;tx(x,540,1552,84*k,WH,18)}
   tx('Points by game minute, regulation. 2026 season, Weeks 1–15. Data: nflverse play-by-play',540,1652,26,'#c3d0dc',8)}
