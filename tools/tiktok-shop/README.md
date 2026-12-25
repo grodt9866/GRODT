@@ -22,7 +22,6 @@ TikTok day (America/Denver): 12:00 AM Short, 12:00 PM Short, **6:00 PM shop vide
 
 ## START HERE: never miss a slot (Kai, Dec 22, 2026: "Solve any issues that will prevent you from posting a shop video at 6 AM and 6 PM make no mistakes")
 On Dec 22 both slots were empty because both videos sat as drafts. Where it differs from the steps below or an older task prompt, this section wins; "Rules that are never bent" always hold.
-0. **One-time job (Dec 24, 2026 run):** first redo the pencils video as `redo/2026-12-23-pencils.md` says, for Fri Dec 25, 6:00 AM, then one new video for Fri Dec 25, 6:00 PM. Skip this line if log.json already has the redo.
 1. **Look first.** Open TikTok Studio → Posts and list what is really scheduled. A log.json entry is not proof. The job is to fill the EARLIEST EMPTY 6 PM slot.
 2. **Stay ahead.** One new video a night keeps up; whenever tomorrow's 6 PM is already full, make the next day's. Aim to always have at least 2 filled. Different product rules (rule 7) still apply.
 3. **Spend the 50 daily Flow credits so a redo is always possible (until Jan 17, 2027):** first take on Omni (24), and keep the last 26 for redos on Veo 3.1 Lite (10 each). Read each cost on screen. Never start two Omni takes on one night.

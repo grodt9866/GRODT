@@ -405,6 +405,78 @@
    "audrey": "6.5 round 1 (hook implied 2.0 Ah fixes dying batteries; 'amp-hours' transcribed as 'air powers'; captions on the stem) -> 6.6 round 2 after new hook and clear 'amp hour', but product accuracy FAIL: Veo added a horizontal seam ring across the red housing in every frame (the listing photo is one piece). No credits left to regenerate (8 of 50 left)",
    "check": "content check and music check: no issues found",
    "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 25 6AM empty. Fix: regenerate with one-piece housing, battery lower in frame."
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6AM (planned, redo)",
+   "product": "STAGEEK 3 pack carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98 (Studio showcase; listing page behind TikTok puzzle)",
+   "listing_claims": [
+    "3 mechanical pencils",
+    "57 refills"
+   ],
+   "scene": "Dec 23 Lite clip b069dc17, picture lowered 180 px, caption shade 0.68 then darkened top band",
+   "motion": "gloved hand carries pencils",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Done knife-sharpening your pencil?",
+   "narration": "Done knife-sharpening your pencil? Three pencils, fifty-seven refills. Under fourteen bucks. Tap the link below.",
+   "seed": 61,
+   "music": "none (draft)",
+   "inspiration": "reused Dec 23 structure (one-time redo)",
+   "script_source": "Kai-approved redo lines (redo/2026-12-23-pencils.md)",
+   "audrey": "v6 raw 6.975 (top blur band read as haze) -> v7 raw 6.975 after darkening the band; product accuracy PASS. Under 7, not rounded",
+   "check": "not reached",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Redo note says below 7 -> leave draft and use a new video for the slot"
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6AM",
+   "product": "Milwaukee M12 12V REDLITHIUM CP2.0 2.0 Ah compact battery",
+   "product_id": "1732717950877537210",
+   "price": "69.00 + shipping (Studio showcase; listing page behind TikTok puzzle)",
+   "listing_claims": [
+    "M12 REDLITHIUM",
+    "2.0 Ah compact"
+   ],
+   "scene": "fenced lumber yard, blue tarp, light snow",
+   "motion": "gloved hand carries battery at a walk, snow and tarp move",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Down to one M12 battery?",
+   "narration": "Down to one M12 battery? Milwaukee RedLithium, two amp hours. Under seventy plus shipping. Tap the link, I earn a commission.",
+   "seed": 67,
+   "music": "Keys to the City (Peculiar Pete), TikTok Unlimited tab, -18 dB",
+   "inspiration": "Studio Inspiration had only news trends; TikTok search 'milwaukee m12 battery tiktok shop' (likes shown, not views): 602 'Anyone else constantly swapping batteries?' battery held close in the first second; 391 title-card hook over a row of batteries; 159 two batteries in hand. Used: problem-question hook, product big in frame from frame 1, short CTA",
+   "script_source": "script tool not reachable (Symphony / Creative Center not signed in); written by Claude",
+   "audrey": "v3 6.975 (caption touched stem in close-up; commission not spoken) -> v4 7.10 after reframing close-up and spoken commission line; product accuracy PASS (one-piece housing, lettering crisp)",
+   "check": "No issues found (content check lite and music copyright check)",
+   "flow": "Omni 1.2 Flash 8 s 720p, 24 credits",
+   "result": "SCHEDULED Dec 25 6:00 AM (GMT-7) Denver, badge read in Posts; product link tagged and showing in preview; AI label on"
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6PM (planned)",
+   "product": "SEESE magnetic screw ring",
+   "product_id": "1731614349572673866",
+   "price": "showcase $1.88 tonight ($1.98 an hour earlier; page was $15.99 + $7.99 shipping Dec 20-21). Likely a new-customer/flash price, not confirmable behind the puzzle, so video says Under $16 + shipping",
+   "listing_claims": [
+    "magnetic",
+    "fits 1/4 in (6.35 mm) hex bits",
+    "removable"
+   ],
+   "scene": "framed room, sawdust floor, grey suede glove, black + green rings",
+   "motion": "take 1 (lift) FAIL motion_check 40%; take 2 walking carry",
+   "motion_check": "PASS: real motion in 87% of the clip",
+   "hook": "Screw won't stay on the bit?",
+   "narration": "Screw won't stay on the bit? Magnetic ring, fits quarter-inch hex bits. Under sixteen plus shipping. Tap the link, I earn a commission.",
+   "seed": 71,
+   "music": "none (draft)",
+   "inspiration": "same search notes as the M12 entry; no ring videos looked at",
+   "script_source": "script tool not reachable (Symphony / Creative Center not signed in); written by Claude",
+   "audrey": "6.0 (raw 6.28, ai_giveaway cap): product accuracy FAIL, lime green ring opening is a figure-8 / round hole and its body has no waist; black ring matches",
+   "check": "not reached",
+   "flow": "two Veo 3.1 Lite takes, 10 credits each; 8 credits left",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 25 6PM empty. Fix: new still with only the black ring, or the green ring as an exact twin of the black one"
   }
  ],
  "sellers": {
