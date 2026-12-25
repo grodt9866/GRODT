@@ -54,7 +54,7 @@ export const pawl=new THREE.Group();pawl.position.set(Q[0],Q[1],0);cart.add(pawl
 {const s=new THREE.Shape(),q=(x,y)=>[x-Q[0],y-Q[1]];s.absarc(0,0,.3,Math.PI*.15,Math.PI*1.05,false);s.lineTo(...q(-3.22,-.75));s.lineTo(...q(-2.98,-1.42));s.lineTo(...q(-2.6,-1.62));s.lineTo(...q(...pol(2.36,210*D)));for(let a=209;a>=192;a--)s.lineTo(...q(...pol(2.36,a*D)));s.lineTo(...q(...pol(2.62,185*D)));s.closePath();const h=new THREE.Path();h.absarc(0,0,.1,0,7);
  add(pawl,ext(s,.56,.035),M.alu,0,0,-.28);cyl(pawl,M.bolt,.15,.1,0,0,.31,6);cyl(cart,M.dark,.1,.5,Q[0],Q[1],-.4,20)}
 // torn aluminum burrs where the teeth went in
-export const burr=new THREE.Group();cart.add(burr);for(let i=0;i<34;i++){const a=(192.5+rnd()*17)*D,[x,y]=pol(2.36-rnd()*.03,a);const o=add(burr,new THREE.TetrahedronGeometry(.02+rnd()*.032),M.alu,x,y,(rnd()<.5?-1:1)*(.1+rnd()*.17));o.rotation.set(rnd()*6,rnd()*6,rnd()*6);o.scale.set(1,1+rnd()*1.4,.7)}
+export const burr=new THREE.Group();cart.add(burr);for(let i=0;i<34;i++){const a=(192.5+rnd()*17)*D,[x,y]=pol(2.366+rnd()*.012,a);const o=add(burr,new THREE.TetrahedronGeometry(.018+rnd()*.02),M.alu,x,y,(rnd()<.5?-1:1)*(.1+rnd()*.17));o.rotation.set(rnd()*6,rnd()*6,rnd()*6);o.scale.set(1,1,1);rnd()}
 // ---- spring between the cartridge wall and the block
 class Hx extends THREE.Curve{getPoint(t){const e=.045,u=Math.max(0,Math.min(1,(t-e)/(1-2*e))),a=t*Math.PI*2*8.5;return new THREE.Vector3(u,.29*Math.cos(a),.29*Math.sin(a))}}
 export const spr=add(cart,new THREE.BufferGeometry(),M.spring);const sprG=[];export const SF=[-4.68,-.98];cyl(cart,M.bolt,.36,.0,0,0,0);{const o=add(cart,new THREE.CylinderGeometry(.36,.36,.08,32),M.dark,-4.7,-.98,0);o.rotation.z=Math.PI/2}

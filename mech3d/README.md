@@ -16,3 +16,9 @@ What made these work:
 - Show the cause and the effect in the SAME shot (wire burns, spring moves).
 - One dry joke, one safety line, then a last line that runs back into the first.
 - No real brand names or logos on the tool or in the voice.
+
+Audrey's notes from the saw video (7.4 before its last fixes):
+- The trigger moment must be unmistakable: visible gap, contact, flash, then the reaction.
+- A stopped part must look stopped. Long streaky reflections read as spinning; keep turned-metal lines faint.
+- Every fragment is attached, resting or falling. Guards and covers sit on something.
+- Compare the last and first frames side by side; try to keep the same objects in both.

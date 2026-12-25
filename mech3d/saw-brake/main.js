@@ -37,7 +37,7 @@ function pose(t){const k=C.find(c=>t>=c[0]&&t<c[1])||C[C.length-1],u0=(t-k[0])/(
 const touched=t=>(t>=HIT0&&t<CUT1)||(t>=TOUCH&&t<RESET);
 function state(t){arm.rotation.z=-36*D*drop(t);blade.rotation.z=theta(t);const u=brakeU(t),bk=broke(t);setBrake(u,bk);burr.visible=u>.74;burr.scale.setScalar(1);burr.children.forEach((o,i)=>o.visible=(u-.72)/.28>i/36);
  dog.position.set(dogX(t),DY,0);nick.visible=(t>HIT0+.1&&t<CUT1)||(t>20&&t<RESET);dog.visible=dogX(t)<8;board.position.x=boardX(t);board.visible=boardX(t)<9;const wet=t>30;woodM.color.set(wet?'#5a3d28':'#ffffff');woodM.roughness=wet?.12:.8;woodM.clearcoat=wet?1:0;drops.forEach(d=>d.visible=wet);
- guard.visible=t>=RESET;guard.position.set(0,TOP+.72+3.2*(1-out((t-RESET-.05)/.55)),0);
+ guard.visible=t>=RESET;guard.position.set(0,TOP+.05+3.2*(1-out((t-RESET-.05)/.55))+.66*ss((3.25-boardX(t))/.6),0);
  const heat=t>=15.05&&t<BURN+.5?(t<BURN?ss((t-15.05)/.8):1-(t-BURN)/.5):0;wireM.emissiveIntensity=5*heat;hot.intensity=0;if(heat){hot.position.set(-3.83,-1.45,.55);hot.color.set('#ff6a1e');hot.intensity=3.5*heat}
  const red=touched(t);led.emissive.set(red?'#ff2a10':'#2bff7a');led.color.set(red?'#a10':'#0a4');
  const on=t<HIT0?.0:t>=4.6&&t<7.95?1:t>=7.95&&t<TOUCH?.75:0;sig.forEach((o,i)=>{const q=((t*.75+i/3)%1);o.scale.setScalar(.65+q*1.5);o.material.opacity=on*.75*Math.sin(q*Math.PI)});
@@ -58,6 +58,7 @@ function over(t){
  stat(t,HIT0+.12,CUT1,'BLADE','GONE');
  wave(t,4.7,7.9,1,'','#62d2ff');wave(t,7.95,9.83,.93+.05*Math.sin(t*19),'DRY WOOD: NO CHANGE','#62d2ff');
  const dr=ss((t-14.0)/.35);wave(t,11.7,14.95,1-.82*dr,t>14.2?'READS AS SKIN!':'',t>14.15?'#ff5a3a':'#62d2ff');
+ if(t>=TOUCH+.04&&t<TOUCH+.75){const q=new THREE.Vector3(2.03,1.45,.12).project(cam),x=(q.x+1)*W/2,y=(1-q.y)*H/2,u=(t-TOUCH-.04)/.71,R=60+230*out(u);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=1-u;const z=g.createRadialGradient(x,y,0,x,y,R);z.addColorStop(0,'#fff');z.addColorStop(.2,'rgba(140,220,255,.9)');z.addColorStop(1,'rgba(60,150,255,0)');g.fillStyle=z;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle='#d8f4ff';g.lineWidth=7;for(let i=0;i<7;i++){const a=i*.9+.3,k=(i*37%11)/11;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a+.18)*R*.45,y+Math.sin(a+.18)*R*.45);g.lineTo(x+Math.cos(a-.08)*R*(.65+.4*k),y+Math.sin(a-.08)*R*(.65+.4*k));g.stroke()}g.restore()}
  tag(t,15.1,16.1,'FUSE WIRE',[-3.83,-1.58,.2],-30,-560);
  tag(t,17.6,19.25,'SPRING',[-3.95,-.72,.3],70,-330);
  tag(t,20.3,22.6,'ALUMINUM',[-2.95,-.55,.3],-20,-470);
