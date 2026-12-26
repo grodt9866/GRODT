@@ -1,0 +1,101 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-26",
+ "slot": "noon",
+ "pillar": "HISTORY",
+ "name": "Guess the Play",
+ "title": "Guess the Play #2",
+ "answer": "The Catch",
+ "look": "mystery",
+ "series": "Guess the Play",
+ "hook": "NAME THIS PLAY / #2 · MEDIUM on screen at 0.0 s over orange #87 leaping at the back of the end zone with the ball in the air; Edward: 'Your dad knows this one.' (Hunter #1, panel 16-17/20 stay)",
+ "lines": [
+  "Your dad knows this one.",
+  "Clue one. Fifty-eight seconds left.",
+  "Clue two. Down by six. Third down.",
+  "Clue three. January, nineteen eighty-two. Super Bowl trip on the line.",
+  "Name it in the comments.",
+  "This one is called The Catch.",
+  "Send this to a Cowboys fan.",
+  "Follow for the next play."
+ ],
+ "narration": "Your dad knows this one. Clue one. Fifty-eight seconds left. Clue two. Down by six. Third down. Clue three. January, nineteen eighty-two. Super Bowl trip on the line. Name it in the comments. This one is called The Catch. Send this to a Cowboys fan. Follow for the next play.",
+ "scenes": [
+  {
+   "t": "0-1.75",
+   "vo": "L0",
+   "visual": "mystery board, ONE high TV sideline camera; orange #87 big (~1/3 frame) in the air at the top of the leap, arms up, ball arriving just above his hands, #24 reaching; slow motion",
+   "on_screen": "NAME THIS PLAY / #2 · MEDIUM"
+  },
+  {
+   "t": "1.75-2.3",
+   "vo": "",
+   "visual": "VHS rewind to the snap at the 6",
+   "on_screen": ""
+  },
+  {
+   "t": "2.3-20.3",
+   "vo": "L1-L3",
+   "visual": "slow motion: snap, #16 drops and rolls right with three defenders chasing, pump fake, #87 cuts left across the back of the end zone then reverses; grey scorebug DAL 27 SF 21, 3RD & 3, 0:58; each clue holds 6 s",
+   "on_screen": "CLUE 1 58 SECONDS LEFT / CLUE 2 DOWN 6 · 3RD DOWN / CLUE 3 JAN. 1982 · SUPER BOWL TRIP ON THE LINE"
+  },
+  {
+   "t": "20.3-26.5",
+   "vo": "",
+   "visual": "same TV camera: the high throw off balance; 23.0-24.8 the leap at 0.25x, #87 about one body-height up, catch above #24, hit on the catch, lands holding the ball at his chest; TOUCHDOWN 25.3",
+   "on_screen": "NOWHERE TO GO / TOO HIGH? / TOUCHDOWN"
+  },
+  {
+   "t": "26.5-30.5",
+   "vo": "L4",
+   "visual": "slow replay of the leap with 3-2-1",
+   "on_screen": "NAME IT IN THE COMMENTS"
+  },
+  {
+   "t": "30.5-33.6",
+   "vo": "L5",
+   "visual": "flash to full team colors (SF red/gold, DAL white/silver), answer card",
+   "on_screen": "THE CATCH · JAN. 10, 1982 · 49ERS WIN 28-27"
+  },
+  {
+   "t": "33.6-36.4",
+   "vo": "L6",
+   "visual": "the catch held in team colors",
+   "on_screen": "SEND THIS TO A COWBOYS FAN"
+  },
+  {
+   "t": "36.4-39",
+   "vo": "L7",
+   "visual": "end card FOLLOW FOR THE NEXT PLAY",
+   "on_screen": "FOLLOW FOR THE NEXT PLAY"
+  }
+ ],
+ "caption": "Clue 1: 58 seconds left. Clue 2: down by six, third down. Clue 3: January 1982, Super Bowl trip on the line.\nName it before the answer 👇\nNew play every Tuesday, Thursday and Saturday.",
+ "hashtags": [
+  "#guesstheplay",
+  "#nfl",
+  "#football",
+  "#nflhistory",
+  "#footballtrivia"
+ ],
+ "post_time": "TT 12:00 / YT 18:45",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "Jan 10, 1982 NFC Championship at Candlestick Park; 3rd-and-3 at the Dallas 6 with 58 s left, Cowboys led 27-21; Montana rolled right chased by Too Tall Jones, Larry Bethea and D.D. Lewis, pump-faked, threw high to the back of the end zone; Clark cut left, stopped, reversed and caught it over Everson Walls in the back of the end zone; TD tied it with 51 s left, Wersching PAT 28-27; 49ers went on to win Super Bowl XVI",
+   "url": "https://en.wikipedia.org/wiki/The_Catch_(American_football)",
+   "checked": "2026-12-26"
+  },
+  {
+   "claim": "Clark #87, Walls #24, 6-yard TD with 51 seconds left, 28-27, Jan 10 1982, Candlestick Park",
+   "url": "https://www.gettyimages.fi/detail/news-photo/everson-walls-of-the-dallas-cowboys-is-caught-out-of-news-photo/147211532",
+   "checked": "2026-12-26"
+  },
+  {
+   "claim": "1981 NFC Championship recap, CBS broadcast",
+   "url": "https://www.49ers.com/news/faithful-time-machine-relieving-the-1981-nfc-championship-game",
+   "checked": "2026-12-26"
+  }
+ ],
+ "product": null
+}
