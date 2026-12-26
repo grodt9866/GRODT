@@ -505,6 +505,26 @@
    "commission": "not read: AeroPro is NOT in Kai's showcase (searched by ID and name), so it can't be tagged",
    "flow_credits": "52 at start: 3 Veo 3.1 Lite takes + 2 redos = 50; milk redo was charged but never appeared in the project; 2 left",
    "result": "DRAFT (not scheduled), no product link (AeroPro not in showcase), AI label on. Slot Dec 26 6PM empty. Fix: add AeroPro (and the Rhino straps) to the showcase; redo clips A and C with real camera movement, or have Kai decide whether motion_check should count a moving hand on a locked camera"
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "6PM (planned, remake run)",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "listing 229.95, free shipping, no crossed-out price (read 11:10 AM Dec 26); showcase shows 174.75 (not the price everyone sees), so 'Under $230'",
+   "showcase": "AeroPro is now in the showcase (found by ID in Studio Add link, Active, stock 1091); test tag added on a blank upload, then discarded",
+   "commission": "not shown anywhere in Studio's Add link flow; not read",
+   "scene": "same tailgate/driveway stills as Dec 25",
+   "motion": "remakes on Veo 3.1 Lite x1 (10 credits each, read on screen): A milk jug with the camera orbiting the tailgate; C nailer picked up and carried down the driveway, first-person walk",
+   "motion_check": "not run: the clips could not reach the checker (Downloads folder not connected to this run; Flow video URLs are IP-locked to the Mac)",
+   "hook": "A gallon of milk outweighs this roofing nailer. (headline MILK WEIGHS MORE)",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Not a fridge. Under two thirty. Tap the link. (Edward, Speko inworld-tts-2, speed 1.05, 11.15 s after trim; voiced again because the Dec 25 file was not in the repo)",
+   "flow_credits": "52 at start, 2 remakes = 20, about 32 left",
+   "note": "Flow project 'Dec 25 - 20:25' also has the Dec 25 walking milk redo the last log said never appeared: it is there, untested",
+   "music": "none",
+   "audrey": "not run",
+   "check": "not run",
+   "result": "NOT SCHEDULED. Slot Dec 26 6PM empty. Blocker: Kai's Downloads folder was not connected to the run; the access prompt went unanswered for 2 hours. Both new clips were downloaded to the Mac's Downloads folder. Fix: connect Downloads to the scheduled task (Allow on the Mac), then rerun from the motion check."
   }
  ],
  "sellers": {
