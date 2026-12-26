@@ -34,30 +34,31 @@ const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.
 const NAVY='#0B2240',ROYAL='#1E4FA0',SILVER='#A5ACAF',OR='#FF762E',WHITE='#F4F4F4',SKIN='#e2ad83',SKIN2='#c98f66',HAIR='#5a3a22';
 // ---------------------------------------------------------------- the fan (original design: round skin-tone face, real hair, full body, navy tee)
 function mixc(a,b,u){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')'}
-function finger(x,y,ang,sz,dmg,t){// the foam finger, held at (x,y), pointing along ang (0 = up)
-  c.save();c.translate(x,y);c.rotate(ang);const s=sz/300;c.scale(s,s);
-  const col=mixc(ROYAL,'#8796b0',cl(dmg*0.7));c.lineJoin='round';c.strokeStyle='#0b0f14';c.lineWidth=7;
-  // mitt
-  c.fillStyle=col;rr(-80,-150,160,190,40);c.fill();c.stroke();
-  // index finger (bends over as it wears out)
-  c.save();c.translate(-20,-140);c.rotate(-cl((dmg-0.45)*2)*0.55);c.fillStyle=col;rr(-34,-200,68,215,34);c.fill();c.stroke();
-  if(dmg>0.3){c.strokeStyle='#5e6c86';c.lineWidth=6;c.beginPath();c.moveTo(-30,-120);c.lineTo(-12,-110);c.lineTo(-26,-96);c.stroke()}
-  if(dmg>0.55){c.fillStyle='#c9c4b5';c.save();c.rotate(.5);c.fillRect(-48,-150,96,30);c.restore()}// tape on the finger
+function flag(x,y,ang,sz,dmg,t,flip){// flip = cloth flies back toward the body, keeps it in frame
+  // the keepsake: a plain team pennant on a stick, held at (x,y), stick along ang (0 = up). NO foam fingers, NO drawn fingers (Kai, Dec 26, 2026)
+  c.save();c.translate(x,y);c.rotate(ang);const s=sz/300;c.scale(flip?-s:s,s);c.lineJoin='round';c.lineCap='round';
+  const OL='#0b0f14',col=mixc(ROYAL,'#8796b0',cl(dmg*0.7)),tape='#c9c4b5';
+  // stick (cracks and leans as it wears out)
+  const bend=cl((dmg-0.45)*2)*0.3;
+  c.strokeStyle=OL;c.lineWidth=24;c.beginPath();c.moveTo(0,46);c.lineTo(0,-130);c.stroke();c.strokeStyle='#b98a55';c.lineWidth=12;c.stroke();
+  c.translate(0,-130);c.rotate(-bend);
+  c.strokeStyle=OL;c.lineWidth=24;c.beginPath();c.moveTo(0,0);c.lineTo(0,-215);c.stroke();c.strokeStyle='#b98a55';c.lineWidth=12;c.stroke();
+  // cloth: a triangle that ripples; the tip frays shorter with every loss
+  const W=250-70*cl((dmg-0.3)*1.6),top=-208,H=150,N=14,wv=u=>Math.sin(t*6-u*5)*13*u;
+  const edge=(u,d)=>[8+W*u,top+H/2+d*(H/2)*(1-u*(W/250)*0.92)+wv(u)];
+  const path=()=>{c.beginPath();for(let k=0;k<=N;k++){const q=edge(k/N,-1);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}
+    if(dmg>0.3){const a=edge(1,-1),b=edge(1,1);c.lineTo(a[0]-30,(a[1]*2+b[1])/3);c.lineTo(a[0]+8,(a[1]+b[1])/2);c.lineTo(a[0]-26,(a[1]+2*b[1])/3)}
+    for(let k=N;k>=0;k--){if(dmg>0.12&&k==9){const q=edge(9/N,1),r=edge(8.5/N,0.2),v=edge(8/N,1);c.lineTo(q[0],q[1]);c.lineTo(r[0],r[1]);c.lineTo(v[0],v[1]);k=8;continue}const q=edge(k/N,1);c.lineTo(q[0],q[1])}c.closePath()};
+  path();c.fillStyle=col;c.fill();
+  c.save();path();c.clip();c.fillStyle=mixc(WHITE,'#c7ccd6',cl(dmg));c.fillRect(8,top-30,36,H+60);
+  c.strokeStyle=c.fillStyle;c.lineWidth=18;c.beginPath();for(let k=2;k<=N;k++){const q=edge(k/N,0);k==2?c.moveTo(q[0],q[1]):c.lineTo(q[0],q[1])}c.stroke();
+  if(dmg>0.5){c.fillStyle=tape;c.save();c.translate(105,top+H/2);c.rotate(.35);c.fillRect(-16,-90,30,180);c.restore()}
   c.restore();
-  // thumb
-  c.fillStyle=col;c.strokeStyle='#0b0f14';c.lineWidth=7;rr(60,-110,58,100,28);c.fill();c.stroke();
-  // #1 (generic foam-finger text, no logo)
-  c.fillStyle=mixc(WHITE,'#c7ccd6',cl(dmg));c.font='110px Anton';if(c.getTransform().a<0){c.save();c.scale(-1,1);c.textAlign='center';c.textBaseline='middle';c.fillText('#1',0,-50);c.restore();c.fillStyle='rgba(0,0,0,0)'}c.textAlign='center';c.textBaseline='middle';c.fillText('#1',0,-50);
-  // wear: rips, tape, holes
-  c.strokeStyle='#0b0f14';c.lineWidth=6;
-  if(dmg>0.12){c.beginPath();c.moveTo(-80,-30);c.lineTo(-52,-18);c.lineTo(-74,0);c.lineTo(-48,12);c.stroke()}
-  if(dmg>0.25){c.fillStyle='#c9c4b5';c.save();c.rotate(-.35);c.fillRect(-95,-95,90,28);c.restore()}
-  if(dmg>0.4){c.beginPath();c.moveTo(80,-120);c.lineTo(58,-104);c.lineTo(76,-86);c.stroke();c.fillStyle='#0b0f14';c.beginPath();c.ellipse(30,10,14,9,0,0,7);c.fill()}
-  if(dmg>0.5){c.fillStyle='#c9c4b5';c.save();c.rotate(.3);c.fillRect(-20,-10,110,28);c.restore()}
-  if(dmg>0.65){c.fillStyle='#c9c4b5';c.save();c.rotate(-.8);c.fillRect(-60,10,100,26);c.restore();c.fillStyle='#0b0f14';c.beginPath();c.ellipse(-30,-110,11,7,0,0,7);c.fill()}
-  if(dmg>0.8){c.strokeStyle='#0b0f14';c.beginPath();c.moveTo(-10,40);c.lineTo(0,18);c.lineTo(12,40);c.stroke();c.fillStyle='#c9c4b5';c.save();c.rotate(1.2);c.fillRect(-40,-60,90,24);c.restore()}
+  path();c.strokeStyle=OL;c.lineWidth=7;c.stroke();
+  if(dmg>0.4){const q=edge(.4,-.35);c.fillStyle=OL;c.beginPath();c.ellipse(q[0],q[1],12,8,0,0,7);c.fill()}
+  if(dmg>0.55){c.fillStyle=tape;c.strokeStyle=OL;c.lineWidth=4;c.fillRect(-17,-24,34,46);c.strokeRect(-17,-24,34,46)}// tape on the cracked stick
   c.restore()}
-function person(o,t){// o:{x,y,age,s,sit,lean,slump,jump,la,lb,ra,rb,m,open,tear,wide,closed,gray,dad,ref,finger:{dmg,sz},three,shirt}
+function person(o,t){// o:{x,y,age,s,sit,lean,slump,jump,la,lb,ra,rb,m,open,tear,wide,closed,gray,dad,ref,flag:{dmg,sz},shirt}
   const age=o.age,s=o.s||1,k=cl((age-1)/19),baby=age<2;
   const Ht=760*s*(baby?0.42:0.44+0.56*k), hr=Ht*(baby?0.2:0.15-0.062*k), tw=Ht*(baby?0.36:0.27+0.02*k);
   const tl=Ht*(baby?0.26:0.3), ll=Ht*(baby?0.2:0.4), al=Ht*(baby?0.26:0.33);
@@ -83,9 +84,7 @@ function person(o,t){// o:{x,y,age,s,sit,lean,slump,jump,la,lb,ra,rb,m,open,tear
     c.lineWidth=tw*0.2-Math.max(5,Ht*0.012);c.strokeStyle=shirt==='#f4f4f4'&&o.ref?'#f4f4f4':shirt;c.beginPath();c.moveTo(sx,sy);c.lineTo(x1,y1);c.stroke();
     c.strokeStyle=SKIN;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
     c.fillStyle=SKIN;c.strokeStyle=OL;c.lineWidth=Math.max(3,Ht*0.008);c.beginPath();c.arc(x2,y2,tw*0.12,0,7);c.fill();c.stroke();
-    hands[d]={x:x2,y:y2,ang:d*(Math.PI-(a+b))};
-    if(d<0&&o.three){// dad holds up three fingers
-      c.save();c.translate(x2,y2);c.rotate(d*(Math.PI-(a+b)));for(let i=-1;i<=1;i++){c.fillStyle=SKIN;rr(i*tw*0.075-tw*0.03,-tw*0.32,tw*0.06,tw*0.26,tw*0.03);c.fill();c.stroke()}c.restore()}}
+    hands[d]={x:x2,y:y2,ang:d*(Math.PI-(a+b))};}
   if(o.hood){c.fillStyle='#4d5b70';c.beginPath();c.ellipse(0,shY+tw*0.02,tw*0.36,tw*0.16,0,Math.PI,0);c.fill();c.stroke();c.strokeStyle='#e9e9e9';c.lineWidth=tw*0.025;c.beginPath();c.moveTo(-tw*0.08,shY+tw*0.05);c.lineTo(-tw*0.1,shY+tl*0.4);c.moveTo(tw*0.08,shY+tw*0.05);c.lineTo(tw*0.1,shY+tl*0.4);c.stroke();c.strokeStyle=OL;c.lineWidth=Math.max(3,Ht*0.008)}
   // head
   const hx=Math.sin(o.lean||0)*0+sl*hr*0.15, hy=shY-hr*0.92+sl*hr*0.35;
@@ -118,8 +117,8 @@ function person(o,t){// o:{x,y,age,s,sit,lean,slump,jump,la,lb,ra,rb,m,open,tear
   else{c.beginPath();c.moveTo(-hr*0.3,hr*0.48);c.quadraticCurveTo(0,hr*0.48+m*hr*0.34,hr*0.3,hr*0.48);c.stroke()}
   if(o.tear){c.fillStyle='#5fb4ff';for(const d of [-1,1])for(let i=0;i<2;i++){const ph=((t*1.3+i*0.5+(d>0?.25:0))%1);c.globalAlpha=o.tear*(1-ph);c.beginPath();c.ellipse(d*ex,ey+hr*0.15+ph*hr*0.75,hr*0.06,hr*0.09,0,0,7);c.fill()}c.globalAlpha=1}
   c.restore();
-  // foam finger in the right hand
-  if(o.finger){const h=hands[1];finger(h.x,h.y,h.ang,(o.finger.sz||300)*s,o.finger.dmg||0,t)}
+  // pennant in the right hand
+  if(o.flag){const h=hands[1];flag(h.x,h.y,h.ang,(o.flag.sz||300)*s*0.72,o.flag.dmg||0,t,1)}
   c.restore()}
 // ---------------------------------------------------------------- sets
 function camT(fx,fy,z){c.translate(540,900);c.scale(z,z);c.translate(-fx,-fy)}
@@ -234,19 +233,19 @@ const camL=(a,b,u)=>{const o={};for(const k in a)o[k]=lerp(a[k],b[k]==null?a[k]:
 // ---------------------------------------------------------------- scenes [t0,t1,age,year,draw(u,t)]
 const wT=(li,w,n)=>K.wordT(TIMING,li,w,n);
 const SC=[];const S=(t0,t1,age,year,f)=>SC.push({t0,t1,age,year,f});
-// 0: hook. Dad proud (3 fingers), the son (30) slumps, the foam finger sags.
-const DAD={x:500,y:1720,age:58,s:1.25,dad:1,shirt:'#f4f4f4',la:2.55,lb:0.15,ra:0.4,rb:0.6,m:0.8,three:1};
+// 0: hook. Dad proud (fist up), the son (30) slumps, the pennant sags.
+const DAD={x:500,y:1720,age:58,s:1.25,dad:1,shirt:'#f4f4f4',la:2.55,lb:0.15,ra:0.4,rb:0.6,m:0.8};
 function rail(){for(let i=0;i<3;i++)trophy(300+i*120,1330,0.85)}
-const SON=(u,ex)=>Object.assign({x:730,y:1720,age:30,s:1.25,beard:1,recede:1,slump:lerp(0.7,1,sm(u/0.8)),lean:0.06,la:0.3,lb:0.4,ra:0.45,rb:lerp(2.3,0.6,sm(u/2.4)),m:-1,tear:1,gray:0.6,finger:{dmg:0.85,sz:300}},ex||{});
+const SON=(u,ex)=>Object.assign({x:730,y:1720,age:30,s:1.25,beard:1,recede:1,slump:lerp(0.7,1,sm(u/0.8)),lean:0.06,la:0.3,lb:0.4,ra:0.45,rb:lerp(2.3,0.6,sm(u/2.4)),m:-1,tear:1,gray:0.6,flag:{dmg:0.85,sz:300}},ex||{});
 S(0,1.32,30,2026,(u,t)=>{c.save();camT(640,1130,0.97+u*0.06);stands({gap:[640,1450]},t);person(Object.assign({},DAD,{jump:Math.abs(Math.sin(t*7))*22}),t);person(SON(u),t);rail();c.restore()});
 S(1.32,2.65,30,2026,(u,t)=>{c.save();camT(420,lerp(1000,980,u),1.75+u*0.1);stands({gap:[640,1450]},t);person(Object.assign({},DAD,{jump:Math.abs(Math.sin(t*7))*22}),t);person(SON(u+1.32),t);rail();c.restore()});
 S(2.65,3.68,30,2026,(u,t)=>{c.save();camT(840,1060,2.1+u*0.15);stands({gap:[640,1450]},t);person(DAD,t);person(SON(u+2.65,{tilt:Math.sin(t*5)*0.08}),t);c.restore()});
-S(3.68,4.227,30,2026,(u,t)=>{c.save();camT(540,980,1.0+u*0.12);stands({gap:[2000,0]},t);c.fillStyle='rgba(220,230,245,.35)';c.fillRect(-600,-600,2280,3120);finger(560,1380,lerp(0.1,0.7,sm(u/0.5)),760,0.85,t);c.restore()});
-// 1: 1996, born months after the last one. Three trophies on the shelf, the baby in a tiny jersey with a brand-new finger.
+S(3.68,4.227,30,2026,(u,t)=>{c.save();camT(540,980,1.0+u*0.12);stands({gap:[2000,0]},t);c.fillStyle='rgba(220,230,245,.35)';c.fillRect(-600,-600,2280,3120);flag(560,1380,lerp(0.1,0.7,sm(u/0.5)),760,0.85,t);c.restore()});
+// 1: 1996, born months after the last one. Three trophies on the shelf, the baby in a tiny jersey with a brand-new pennant.
 S(4.1,6.45,0,1996,(u,t)=>{c.save();camT(lerp(470,520,u/2.3),lerp(900,980,u/2.3),lerp(1.12,1.28,u/2.3));room({couch:false,shelf:1,wall:'#e3ecf7'},t);
   // crib
   c.fillStyle='#f6f1e7';rr(180,1000,600,40,12);c.fill();rr(180,1300,600,40,12);c.fill();
-  person({x:480,y:1210,age:0,s:1.15,sit:1,la:0.6,lb:0.5,ra:2.4,rb:0.3,m:0.7,finger:{dmg:0,sz:240}},t);
+  person({x:480,y:1210,age:0,s:1.15,sit:1,la:0.6,lb:0.5,ra:2.4,rb:0.3,m:0.7,flag:{dmg:0,sz:240}},t);
   c.fillStyle='#f6f1e7';for(let i=0;i<11;i++){rr(195+i*56,1030,18,280,8);c.fill()}
   // mobile with little footballs
   c.strokeStyle='#7a6a5a';c.lineWidth=4;c.beginPath();c.moveTo(480,700);c.lineTo(480,760);c.stroke();
@@ -255,32 +254,32 @@ S(4.1,6.45,0,1996,(u,t)=>{c.save();camT(lerp(470,520,u/2.3),lerp(900,980,u/2.3),
 // 2: ages 4, 5, 6: three straight 5-11 seasons. He grows a little each cut.
 const kidTV=(yr,sz)=>tvText([[yr,sz*0.55,SILVER],['5-11',sz,WHITE]]);
 S(6.45,7.3,4,2000,(u,t)=>{c.save();camT(520,1110,1.0+u*0.06);room({tv:{x:90,y:640,w:520,h:330,draw:kidTV('2000',170)},couchX:560},t);
-  person({x:700,y:1480,age:4,s:1.1,sit:1,la:0.5,lb:0.6,ra:0.5,rb:0.6,m:-0.5,finger:{dmg:0,sz:250}},t);c.restore()});
+  person({x:700,y:1480,age:4,s:1.1,sit:1,la:0.5,lb:0.6,ra:0.5,rb:0.6,m:-0.5,flag:{dmg:0,sz:250}},t);c.restore()});
 S(7.3,7.84,5,2001,(u,t)=>{c.save();camT(560,1100,1.25-u*0.05);c.translate(1080,0);c.scale(-1,1);room({tv:{x:90,y:640,w:520,h:330,draw:(x,y,w,h)=>{c.save();c.translate(x+w/2,0);c.scale(-1,1);c.translate(-(x+w/2),0);kidTV('2001',170)(x,y,w,h);c.restore()}},couchX:560},t);
-  person({x:720,y:1480,age:5,s:1.1,sit:1,la:0.4,lb:1.6,ra:0.5,rb:0.4,m:-0.8,finger:{dmg:0,sz:250}},t);c.restore()});
+  person({x:720,y:1480,age:5,s:1.1,sit:1,la:0.4,lb:1.6,ra:0.5,rb:0.4,m:-0.8,flag:{dmg:0,sz:250}},t);c.restore()});
 S(7.84,8.75,6,2002,(u,t)=>{c.save();camT(600,1150,1.4+u*0.1);room({tv:{x:90,y:640,w:520,h:330,draw:kidTV('2002',170)},couchX:560},t);
-  person({x:720,y:1480,age:6,s:1.1,sit:1,slump:0.6,la:0.4,lb:2.4,ra:0.3,rb:0.3,m:-1,finger:{dmg:0.05,sz:250}},t);c.restore()});
+  person({x:720,y:1480,age:6,s:1.1,sit:1,slump:0.6,la:0.4,lb:2.4,ra:0.3,rb:0.3,m:-1,flag:{dmg:0.05,sz:250}},t);c.restore()});
 S(8.75,11.1,6,2002,(u,t)=>{c.save();camT(lerp(380,350,u/2.3),lerp(800,820,u/2.3),lerp(1.3,1.55,u/2.3));
   room({tv:{x:90,y:560,w:560,h:460,draw:tvText([['2000  5-11',96,SILVER],['2001  5-11',96,SILVER],['2002  5-11',96,OR]])},couchX:620},t);
-  person({x:560,y:1380,age:6,s:1.0,sit:1,slump:1,la:2.6,lb:0.9,ra:0.2,rb:0.2,m:-1,closed:1,finger:{dmg:0.05,sz:220}},t);c.restore()});
+  person({x:560,y:1380,age:6,s:1.0,sit:1,slump:1,la:2.6,lb:0.9,ra:0.2,rb:0.2,m:-1,closed:1,flag:{dmg:0.05,sz:220}},t);c.restore()});
 // 3: age 10, the dropped hold.
 const pA=t=>t-11.72;
 S(11.1,13.75,10,2007,(u,t)=>{const p=pA(t);kit(WA,p,t,camL({cx:20,cy:83,cz:3.4,tx:27.5,ty:93,tz:0.8,f:2000},{cx:26,cy:86,cz:3,tx:35,ty:95.5,tz:0.8,f:2200},(p-0.6)/1.4))});
 S(13.75,15.05,10,2007,(u,t)=>{c.save();camT(560,1060,1.2+u*0.12);c.translate(1080,0);c.scale(-1,1);room({wall:'#a07850',panel:1,winX:-900,tv:{x:90,y:640,w:520,h:330,draw:flipTV(tvText([['SEA 21',110,WHITE],['DAL 20',110,SILVER]]))},couchX:560},t);
-  person({x:760,y:1330,age:10,s:1.1,cap:1,jump:u<0.25?u*160:40-u*20,la:2.7,lb:0.9,ra:2.7,rb:0.9,m:-1,open:1,wide:1,finger:{dmg:cl(u/0.2)*0.15,sz:270}},t);c.restore()});
+  person({x:760,y:1330,age:10,s:1.1,cap:1,jump:u<0.25?u*160:40-u*20,la:2.7,lb:0.9,ra:2.7,rb:0.9,m:-1,open:1,wide:1,flag:{dmg:cl(u/0.2)*0.15,sz:270}},t);c.restore()});
 // 4: age 11, the No. 1 seed loses at home.
 S(15.05,16.95,11,2007,(u,t)=>{c.save();camT(560,1000,1.08+u*0.08);room({wall:'#d4def0',couch:false,bed:540,poster:740,winX:-900,tv:{x:60,y:640,w:440,h:320,draw:tvText([['NFC',80,SILVER],['#1 SEED',130,OR],['13-3',80,WHITE]])}},t);
-  person({x:800,y:1350,age:11,s:1.12,cap:1,jump:Math.abs(Math.sin(t*8))*30,la:0.6,lb:0.5,ra:2.9,rb:0.1,m:1,open:0.6,finger:{dmg:0.15,sz:280}},t);c.restore()});
+  person({x:800,y:1350,age:11,s:1.12,cap:1,jump:Math.abs(Math.sin(t*8))*30,la:0.6,lb:0.5,ra:2.9,rb:0.1,m:1,open:0.6,flag:{dmg:0.15,sz:280}},t);c.restore()});
 const pB=t=>(t-16.95)*1.25;
 S(16.95,18.6,11,2008,(u,t)=>{const p=pB(t);kit(WB,p,t,camL({cx:26.67,cy:62,cz:8,tx:30,ty:84,tz:0,f:1900},{cx:33,cy:88,cz:4.5,tx:38.5,ty:102,tz:1,f:2000},(p-0.8)/1.2));stamp('PICKED OFF',700,17.85,t,130)});
 // 5: age 13, finally a playoff win... eight days later, 34-3.
 S(18.6,21.7,13,2010,(u,t)=>{c.save();camT(560,960,1.0+u*0.05);c.translate(1080,0);c.scale(-1,1);room({wall:'#d4def0',couch:false,bed:480,poster:780,winX:-900,tv:{x:60,y:600,w:440,h:340,draw:flipTV(tvText([['PLAYOFF WIN!',80,OR],['34-14',140,WHITE]]))}},t);c.setTransform(1,0,0,1,0,0);camT(560,960,1.0+u*0.05);
   for(let i=0;i<90;i++){c.fillStyle=[NAVY,SILVER,'#fff',OR,ROYAL][i%5];const x=rnd(i)*1180-50,y=((rnd(i+99)*2000+t*(300+rnd(i+7)*300))%2000)-50;c.save();c.translate(x,y);c.rotate(t*3+i);c.fillRect(-12,-7,24,14);c.restore()}
-  person({x:330,y:1180,age:13,s:1.12,cap:1,jump:Math.abs(Math.sin(t*6))*140,la:2.8,lb:0.1,ra:2.9,rb:0.05,m:1,open:0.9,finger:{dmg:0.15,sz:290}},t);c.restore()});
+  person({x:330,y:1180,age:13,s:1.12,cap:1,jump:Math.abs(Math.sin(t*6))*140,la:2.8,lb:0.1,ra:2.9,rb:0.05,m:1,open:0.9,flag:{dmg:0.15,sz:290}},t);c.restore()});
 S(21.7,24.45,13,2010,(u,t)=>{c.save();camT(lerp(470,430,u/2.7),lerp(900,860,u/2.7),lerp(1.1,1.3,u/2.7));
   const fin=t>=22.75;
   room({rain:1,wall:'#9fb0c6',couch:false,bed:560,poster:-900,winX:640,tv:{x:60,y:600,w:520,h:380,draw:tvText(fin?[['FINAL',66,SILVER],['MIN 34',120,WHITE],['DAL 3',120,SILVER]]:[['8 DAYS LATER',90,SILVER],['AT MINNESOTA',90,WHITE]])}},t);
-  person({x:700,y:1280,age:13,s:1.12,cap:1,sit:1,slump:sm(u/1.2),la:0.3,lb:0.4,ra:lerp(2.6,0.7,sm(u/1.5)),rb:0.8,m:-1,tear:cl(u-1.2),finger:{dmg:0.15+0.12*cl((u-2)*2),sz:290}},t);c.restore();
+  person({x:700,y:1280,age:13,s:1.12,cap:1,sit:1,slump:sm(u/1.2),la:0.3,lb:0.4,ra:lerp(2.6,0.7,sm(u/1.5)),rb:0.8,m:-1,tear:cl(u-1.2),flag:{dmg:0.15+0.12*cl((u-2)*2),sz:290}},t);c.restore();
   c.fillStyle='rgba(30,40,60,.18)';c.fillRect(0,0,1080,1920)});
 // 6: age 18, the catch replay took away.
 const pC=t=>1.95+(t-24.45)*0.55;
@@ -294,10 +293,10 @@ S(26.92,27.7,18,2015,(u,t)=>{c.save();camT(540,900,1.1+u*0.1);stands({},t);
   const sw=Math.sin(t*9);person({x:540,y:1500,age:40,s:1.35,ref:1,la:1.55+sw*0.35,lb:0.25,ra:1.55-sw*0.35,rb:0.25,m:0},t);c.restore();
   scoreCard([['REPLAY:',80,SILVER],['NO CATCH',140,OR]],560,26.95,t)});
 S(27.7,28.45,18,2015,(u,t)=>{c.save();camT(560,960,1.35+u*0.1);room({},t);
-  person({x:640,y:1380,age:18,s:1.25,hood:1,spread:0.2,la:2.3,lb:0.6,ra:2.3,rb:0.6,m:-1,open:1,wide:1,finger:{dmg:0.3+0.1*cl(u*3),sz:300}},t);c.restore()});
+  person({x:640,y:1380,age:18,s:1.25,hood:1,spread:0.2,la:2.3,lb:0.6,ra:2.3,rb:0.6,m:-1,open:1,wide:1,flag:{dmg:0.3+0.1*cl(u*3),sz:300}},t);c.restore()});
 // 7: age 20, the No. 1 seed again; beaten by a kick as time runs out.
 S(28.45,30.85,20,2016,(u,t)=>{c.save();camT(540,lerp(980,940,u/2.4),lerp(1.0,1.12,u/2.4));stands({cheer:1,gap:[540,1350]},t);
-  person({x:540,y:1700,age:20,s:1.3,jump:Math.abs(Math.sin(t*7))*30,la:0.5,lb:0.4,ra:2.9,rb:0.1,m:1,open:0.6,finger:{dmg:0.4,sz:300}},t);c.restore();
+  person({x:540,y:1700,age:20,s:1.3,jump:Math.abs(Math.sin(t*7))*30,la:0.5,lb:0.4,ra:2.9,rb:0.1,m:1,open:0.6,flag:{dmg:0.4,sz:300}},t);c.restore();
   scoreCard([['#1 SEED',150,OR],['AGAIN',90,WHITE]],560,29.4,t)});
 const pD=t=>t-30.84;
 S(30.85,33.25,20,2017,(u,t)=>{const p=pD(t);kit(WD,p,t,camL({cx:26.67,cy:49,cz:3.2,tx:26.67,ty:80,tz:3,f:1650},{cx:26.67,cy:86,cz:5.5,tx:26.67,ty:112,tz:8,f:1300},(p-0.8)/1.3),posts);
@@ -305,7 +304,7 @@ S(30.85,33.25,20,2017,(u,t)=>{const p=pD(t);kit(WD,p,t,camL({cx:26.67,cy:49,cz:3
 // 8: and it gets worse.
 S(33.25,35.0,20,2017,(u,t)=>{c.fillStyle='#1b2433';c.fillRect(0,0,1080,1920);c.strokeStyle='rgba(200,215,240,.45)';c.lineWidth=4;
   for(let i=0;i<70;i++){const x=rnd(i)*1080,y=(rnd(i+5)*1920+t*1700)%1920;c.beginPath();c.moveTo(x,y);c.lineTo(x-12,y+50);c.stroke()}
-  c.save();camT(540,980,1.0+u*0.25);finger(560,1250,Math.sin(t*3)*0.05-0.15,720,lerp(0.42,0.58,sm((u-0.4)*3)),t);c.restore();
+  c.save();camT(540,980,1.0+u*0.25);flag(560,1250,Math.sin(t*3)*0.05-0.15,720,lerp(0.42,0.58,sm((u-0.4)*3)),t);c.restore();
   if(u>0.15&&u<0.3){c.fillStyle='rgba(255,255,255,.7)';c.fillRect(0,0,1080,1920)}
   stamp('IT GETS WORSE',560,33.5,t,120)});
 // 9: age 25, the clock runs out before one more play.
@@ -314,11 +313,11 @@ S(35.0,36.9,25,2022,(u,t)=>{const p=pE(t);kit(WE,p,t,camL({cx:-8,cy:62,cz:9,tx:2
 S(36.9,39.2,25,2022,(u,t)=>{const p=pE(t);kit(WE,p,t,camL({cx:9,cy:63,cz:3,tx:27,ty:74,tz:1,f:1450},{cx:12,cy:66,cz:2.6,tx:27,ty:74,tz:1,f:1650},u/2.3));
   scoreCard([['0:00',190,'#ff4d3d']],600,36.9,t,{bg:'#111820',border:'#ff4d3d'})});
 S(38.1,39.2,25,2022,(u,t)=>{c.save();camT(560,900,1.6+u*0.1);room({wall:'#e6dccb',couch:false,winX:640},t);
-  person({x:560,y:1420,age:25,s:1.15,la:2.3,lb:1.3,ra:2.3,rb:1.3,m:-1,open:0.8,wide:1,finger:{dmg:0.5,sz:290}},t);c.restore();
+  person({x:560,y:1420,age:25,s:1.15,la:2.3,lb:1.3,ra:2.3,rb:1.3,m:-1,open:0.8,wide:1,flag:{dmg:0.5,sz:290}},t);c.restore();
   scoreCard([['0:00',150,'#ff4d3d']],1180,38.1,t,{bg:'#111820',border:'#ff4d3d'})});
 // 10: age 27, 12 wins, the No. 2 seed, and the No. 7 seed scores 48.
 S(39.2,42.15,27,2023,(u,t)=>{c.save();camT(540,lerp(1000,960,u/3),lerp(1.0,1.1,u/3));stands({cheer:1,gap:[540,1350]},t);
-  person({x:540,y:1700,age:27,s:1.3,beard:0,la:0.5,lb:0.4,ra:2.8,rb:0.1,m:0.8,open:0.4,finger:{dmg:0.58,sz:300}},t);c.restore();
+  person({x:540,y:1700,age:27,s:1.3,beard:0,la:0.5,lb:0.4,ra:2.8,rb:0.1,m:0.8,open:0.4,flag:{dmg:0.58,sz:300}},t);c.restore();
   scoreCard([['12 WINS',130,WHITE],['#2 SEED',130,OR]],560,40.3,t)});
 S(42.15,45.1,27,2024,(u,t)=>{c.save();camT(540,920,1.0+u*0.06);stands({gap:[540,1350]},t);
   // giant scoreboard
@@ -326,7 +325,7 @@ S(42.15,45.1,27,2024,(u,t)=>{c.save();camT(540,920,1.0+u*0.06);stands({gap:[540,
   c.textAlign='center';c.textBaseline='middle';
   c.font='70px Anton';c.fillStyle='#FFB612';c.fillText('#7 SEED  GB',330,390);c.fillStyle=SILVER;c.fillText('#2 SEED  DAL',750,390);
   c.font='150px Anton';c.fillStyle='#ffd84d';c.fillText('#7',330,590);c.fillStyle=SILVER;c.fillText('VS',540,590);c.fillStyle='#ffd84d';c.fillText('#2',750,590);
-  person({x:540,y:1700,age:27,s:1.3,beard:0,slump:1,la:2.5,lb:1.2,ra:0.4,rb:0.6,m:-1,closed:1,tear:1,finger:{dmg:0.6+0.08*cl(u-2),sz:300}},t);c.restore()});
+  person({x:540,y:1700,age:27,s:1.3,beard:0,slump:1,la:2.5,lb:1.2,ra:0.4,rb:0.6,m:-1,closed:1,tear:1,flag:{dmg:0.6+0.08*cl(u-2),sz:300}},t);c.restore()});
 const WF=world((w,pl)=>{
   pl('rb',GB,[[0,30,84],[0.6,31,92],[1.2,32.5,101],[1.6,33,104]],{tag:'GB',tagOn:()=>false});
   pl('d1',DAL,[[0,27,86],[0.6,28.6,92.5],[1.15,30.6,99.4]],{fall:[1.0,1.35],fallDir:1});pl('d2',DAL,[[0,36,88],[0.8,34.6,95],[1.3,34,100.5]]);
@@ -338,29 +337,29 @@ S(44.4,45.1,27,2024,(u,t)=>{c.save();camT(540,640,1.12+u*0.08);stands({gap:[540,
   c.font='70px Anton';c.fillStyle='#FFB612';c.fillText('FINAL  GB',330,390);c.fillStyle=SILVER;c.fillText('DAL',750,390);c.font='250px Anton';c.fillStyle='#ffd84d';c.fillText('48',330,590);c.fillText('32',750,590);c.restore()});
 // 11: age 30, 5-9, out of the playoffs, third year in a row.
 S(45.1,47.2,30,2026,(u,t)=>{c.save();camT(820,900,lerp(1.5,1.62,u/2.1));room({},t);
-  person({x:860,y:1180,age:30,s:1.05,beard:1,recede:1,sit:1,slump:0.7,la:0.9,lb:1.9,ra:0.45,rb:2.2,m:-1,gray:0.6,finger:{dmg:0.85,sz:300}},t);
+  person({x:860,y:1180,age:30,s:1.05,beard:1,recede:1,sit:1,slump:0.7,la:0.9,lb:1.9,ra:0.45,rb:2.2,m:-1,gray:0.6,flag:{dmg:0.85,sz:300}},t);
   // phone in his left hand
   c.save();c.translate(700,860);c.rotate(-0.15);c.fillStyle='#111';rr(-80,-140,160,280,22);c.fill();c.fillStyle=NAVY;rr(-68,-124,136,248,14);c.fill();
   c.fillStyle=WHITE;c.font='80px Anton';c.textAlign='center';c.textBaseline='middle';c.fillText('5-9',0,-10);c.font='30px Anton';c.fillStyle=SILVER;c.fillText('DAL 2026',0,-80);c.restore();
   c.restore()});
 S(47.2,48.5,30,2026,(u,t)=>{c.save();camT(lerp(760,780,u),lerp(900,880,u),lerp(1.2,1.4,u/2.6));room({rain:1,wall:'#c3cfdc'},t);
-  person({x:860,y:1180,age:30,s:1.05,beard:1,recede:1,sit:1,slump:1,la:0.3,lb:0.3,ra:0.45,rb:2.2,m:-1,tear:0.8,gray:0.7,finger:{dmg:0.85,sz:300}},t);c.restore();
+  person({x:860,y:1180,age:30,s:1.05,beard:1,recede:1,sit:1,slump:1,la:0.3,lb:0.3,ra:0.45,rb:2.2,m:-1,tear:0.8,gray:0.7,flag:{dmg:0.85,sz:300}},t);c.restore();
   const xs=['2024','2025','2026'];scoreCard([['OUT OF THE',90,SILVER],['PLAYOFFS',150,OR],['2024 · 2025 · 2026',70,WHITE]],560,47.3,t)});
 S(48.5,49.85,30,2026,(u,t)=>{c.save();camT(lerp(860,865,u),lerp(880,870,u),lerp(2.3,2.5,u/1.35));room({rain:1,wall:'#c3cfdc'},t);
-  person({x:860,y:1180,age:30,s:1.05,beard:1,recede:1,sit:1,slump:1,la:0.3,lb:0.3,ra:0.45,rb:2.2,m:-1,tear:1,closed:1,gray:0.7,finger:{dmg:0.85,sz:300}},t);c.restore()});
-// 12: callback. Same foam finger (now / then), Dad: 3, him: still 0.
-S(49.85,50.75,30,2026,(u,t)=>{c.fillStyle='#dfe9f3';c.fillRect(0,0,1080,1920);c.save();camT(540,980,1.0+u*0.15);finger(560,1300,-0.1,820,0.88,t);c.restore()});
-S(50.75,51.5,30,2026,(u,t)=>{c.fillStyle='#dfe9f3';c.fillRect(0,0,1080,1920);c.save();camT(560,1050,1.35+u*0.2);finger(560,1300,0.25,820,0.88,t);c.restore()});
+  person({x:860,y:1180,age:30,s:1.05,beard:1,recede:1,sit:1,slump:1,la:0.3,lb:0.3,ra:0.45,rb:2.2,m:-1,tear:1,closed:1,gray:0.7,flag:{dmg:0.85,sz:300}},t);c.restore()});
+// 12: callback. Same old pennant (now / then), Dad: 3, him: still 0.
+S(49.85,50.75,30,2026,(u,t)=>{c.fillStyle='#dfe9f3';c.fillRect(0,0,1080,1920);c.save();camT(540,980,1.0+u*0.15);flag(560,1300,-0.1,820,0.88,t);c.restore()});
+S(50.75,51.5,30,2026,(u,t)=>{c.fillStyle='#dfe9f3';c.fillRect(0,0,1080,1920);c.save();camT(560,1050,1.35+u*0.2);flag(560,1300,0.25,820,0.88,t);c.restore()});
 S(51.5,54.3,30,2026,(u,t)=>{c.save();camT(lerp(645,640,u/2.8),1120,lerp(1.0,1.08,u/2.8));stands({gap:[640,1450]},t);
-  person({x:500,y:1720,age:58,s:1.25,dad:1,shirt:'#f4f4f4',la:2.55,lb:0.15,ra:0.4,rb:0.6,m:0.6,three:1},t);
-  person({x:730,y:1720,age:30,s:1.25,beard:1,recede:1,slump:0.8,la:0.3,lb:0.4,ra:0.45,rb:2.3,m:-0.7,gray:0.7,finger:{dmg:0.88,sz:300}},t);c.restore();
+  person({x:500,y:1720,age:58,s:1.25,dad:1,shirt:'#f4f4f4',la:2.55,lb:0.15,ra:0.4,rb:0.6,m:0.6},t);
+  person({x:730,y:1720,age:30,s:1.25,beard:1,recede:1,slump:0.8,la:0.3,lb:0.4,ra:0.45,rb:2.3,m:-0.7,gray:0.7,flag:{dmg:0.88,sz:300}},t);c.restore();
   scoreCard([['COWBOYS NFC TITLE GAMES',70,SILVER],['HE\'S SEEN: 0',140,OR]],420,52.35,t)});
-// 13: share line. He passes the taped finger to his own baby (echo of the 1996 crib).
+// 13: share line. He passes the taped pennant to his own baby (echo of the 1996 crib).
 S(54.3,99,30,2026,(u,t)=>{c.save();camT(540,950,lerp(1.08,1.14,u/2.2));room({couch:false,wall:'#e3ecf7'},t);
   c.fillStyle='#f6f1e7';rr(470,1040,560,40,12);c.fill();rr(470,1320,560,40,12);c.fill();
   person({x:750,y:1250,age:0,s:1.1,sit:1,la:0.6,lb:0.5,ra:0.5,rb:0.6,m:-0.6,wide:1},t);
   c.fillStyle='#f6f1e7';for(let i=0;i<10;i++){rr(485+i*56,1070,18,280,8);c.fill()}
-  const k=sm(u/0.8);person({x:300,y:1560,age:30,s:1.2,beard:1,recede:1,gray:0.7,la:0.2,lb:0.2,ra:lerp(0.8,1.3,k),rb:lerp(1.6,0.7,k),m:0.2,finger:{dmg:0.88,sz:280}},t);
+  const k=sm(u/0.8);person({x:300,y:1560,age:30,s:1.2,beard:1,recede:1,gray:0.7,la:0.2,lb:0.2,ra:lerp(0.8,1.3,k),rb:lerp(1.6,0.7,k),m:0.2,flag:{dmg:0.88,sz:280}},t);
   c.restore();scoreCard([['SEND THIS TO A',90,WHITE],['COWBOYS FAN',150,OR]],300,54.45,t)});
 // ---------------------------------------------------------------- overlays: headline (0-3.9 s), age timeline (from 2 s)
 function headline(t){if(t>=LE[0]+0.1)return;c.save();c.textAlign='center';c.textBaseline='middle';c.font='128px Anton';c.lineWidth=14;c.strokeStyle='rgba(0,0,0,.6)';c.lineJoin='round';
