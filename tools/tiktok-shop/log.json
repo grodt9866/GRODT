@@ -478,6 +478,33 @@
    "check": "not reached",
    "flow": "two Veo 3.1 Lite takes, 10 credits each; 8 credits left",
    "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 25 6PM empty. Fix: new still with only the black ring, or the green ring as an exact twin of the black one"
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "6PM (planned)",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "229.95 (free shipping, no crossed-out price; 10% TikTok coupon not counted)",
+   "listing_claims": [
+    "air compressor required",
+    "5.5 lb",
+    "120-nail side-load magazine",
+    "70-120 PSI",
+    "up to 3 nails per second"
+   ],
+   "scene": "gray pickup tailgate in a driveway, shingle bundles, overcast winter, tan leather glove",
+   "motion": "A milk jug lifted off tailgate; B nailer held and bobbed by the grip; C hand patting nailer standing on tailgate (redo C2 with walking prompt)",
+   "motion_check": "A FAIL (real 0%), B PASS (100%), C FAIL (0%), C2 FAIL (27%): the hand clearly moves but the camera stayed locked, so most of the frame is static",
+   "hook": "A gallon of milk outweighs this roofing nailer. (headline MILK WEIGHS MORE)",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Not a fridge. Under two thirty. Tap the link. (Edward, Speko inworld-tts-2; transcribed clean)",
+   "inspiration": "TikTok Studio Inspiration had nothing on-topic. TikTok search 'roofing nailer': top results by Your Favorite Contractor (comparison hook, 'comparing the two cordless roofing nailers'), Literally Unbound (contrast hook 'I'll always grab an air nailer if I can, but...'), Tool Review Zone ('New Milwaukee M18 Roofing Nailer is here!'). View counts not shown in the search grid. Took: one-line contrast hook, product named in the first 2 s.",
+   "script_source": "script tool not reachable (Symphony Creative Center signed out); README hook used, checked against the listing",
+   "music": "none (draft)",
+   "audrey": "not run: motion gate already failed",
+   "check": "music and content check lite: No issues found",
+   "commission": "not read: AeroPro is NOT in Kai's showcase (searched by ID and name), so it can't be tagged",
+   "flow_credits": "52 at start: 3 Veo 3.1 Lite takes + 2 redos = 50; milk redo was charged but never appeared in the project; 2 left",
+   "result": "DRAFT (not scheduled), no product link (AeroPro not in showcase), AI label on. Slot Dec 26 6PM empty. Fix: add AeroPro (and the Rhino straps) to the showcase; redo clips A and C with real camera movement, or have Kai decide whether motion_check should count a moving hand on a locked camera"
   }
  ],
  "sellers": {
