@@ -525,6 +525,32 @@
    "audrey": "not run",
    "check": "not run",
    "result": "NOT SCHEDULED. Slot Dec 26 6PM empty. Blocker: Kai's Downloads folder was not connected to the run; the access prompt went unanswered for 2 hours. Both new clips were downloaded to the Mac's Downloads folder. Fix: connect Downloads to the scheduled task (Allow on the Mac), then rerun from the motion check."
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "6PM (planned)",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "229.95 on the live listing Dec 26 8:30 PM (free shipping, no crossed-out price); showcase shows 169.51 (not the price everyone sees), so 'Under $230'",
+   "listing_claims": [
+    "5.5 lb",
+    "120-nail magazine",
+    "air compressor required"
+   ],
+   "scene": "gray pickup tailgate in a driveway, shingle bundles, overcast winter, tan leather glove",
+   "motion": "v4 cut: D milk jug + nailer side by side (new Veo 3.1 Lite clip, 0-0.9 s only), B held by the grip, C picked up from tailgate, B coil close-up, C carried down the driveway",
+   "motion_check": "A PASS 100%, B PASS 100%, C PASS 93%, D (new) PASS 93%",
+   "hook": "A gallon of milk outweighs this roofing nailer. (headline MILK WEIGHS MORE)",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Under two thirty. Tap the link. (Edward, Speko inworld-tts-2, speed 0.97, 10.5 s, 2.66 words/s, transcribed clean)",
+   "inspiration": "Reused the Dec 26 search for this same product (TikTok search 'roofing nailer': comparison and contrast hooks, product named in the first 2 s); Studio Inspiration had nothing on-topic",
+   "script_source": "script tool not reachable (Symphony Creative Center signed out, Dec 26 8:40 PM); README hook, 'Not a fridge' dropped to slow the pace",
+   "music": "none (draft)",
+   "audrey": "R1 6.8 (pace, one hold shot reused x3; her 'say I earn a commission' fix skipped per Kai's rule) -> free fix 6.7 (milk and nailer never in one frame; carried by top cap) -> R2 with new clip D 6.0 (ai_giveaway cap: extra lever behind trigger in D's last second) -> free fix v4 6.65 raw, product accuracy PASS. Under 7, not rounded",
+   "check": "music copyright check and content check lite: No issues found",
+   "commission": "not shown in Studio's Add link flow; not read",
+   "flow_credits": "32 at start, 1 Veo 3.1 Lite take = 10 (read on screen), 22 left",
+   "result": "DRAFT (not scheduled), product link tagged (AeroPro Coil Roofing Nailer), AI label on, saved Dec 26 8:51 PM. Slot Dec 27 6PM empty; no saved draft has passed 7. Fix: new clip with the glove on the handle the whole time and a new set-down angle (e.g. on a shingle bundle), on fresh daily credits",
+   "link_check": "Dec 25 6AM M12 post 7723120073438661901: anchors present"
   }
  ],
  "sellers": {
