@@ -1,0 +1,84 @@
+{
+ "status": "REVISION",
+ "items": [
+  {
+   "where": "plays.js PLAYS[7] (para 58, Baltimore draw)",
+   "claim": "Stamp '-5 YARDS' pops on catchW:'one' = the word 'one' in 'minus one' (last carry). Picture says -5 while voice says -1.",
+   "verdict": "FIX",
+   "fix": "Change catchW:'one' to catchW:'five' (keep gain:'\u22125 YARDS') so the stamp lands on 'minus five'. Alternative: gain:'\u22121 YARD' but the drawn play shows a 5-yard loss (LOS 40 to 35), so re-time instead."
+  },
+  {
+   "where": "script.json caption + description.txt line 1 (and para 73 spoken)",
+   "claim": "'one year after a 2,053-yard season' / 'one year after a two thousand yard season'",
+   "verdict": "FIX",
+   "fix": "Caption/description: 'Barry Sanders walked away 1,457 yards from Walter Payton's record, a year and a half after a 2,053-yard season.' Spoken para 73 (if cheap to re-voice): 'And a year and a half after a two thousand yard season.' If not re-voiced, accept spoken as 'the season after' (1998: 1,491 yds in between) but caption must be fixed. 2,053 was 1997; he quit July 1999."
+  },
+  {
+   "where": "script.json sources[] (internal, not public)",
+   "claim": "Source note still says 'OU and Nebraska never saw his tape'",
+   "verdict": "FIX (housekeeping)",
+   "fix": "Replace with 'Only Iowa State and Tulsa pursued him; Nebraska assistant watched ~2 min; OU 'didn't show much interest''. Not on screen or in description."
+  },
+  {
+   "where": "audio spot-check (not verifiable from Whisper)",
+   "claim": "Whisper heard 'Berry' (repeatedly after ch.6), 'Derek Thomas', 'Dion', 'Tony Manderich', 'John Mayer Gibbs', 'Thurmond'",
+   "verdict": "ADVISORY",
+   "fix": "Listen once to: 'Barry' (should be BARE-ee), 'Jahmyr Gibbs' (Jah-MEER), Derrick Thomas, Deion Sanders (dee-ON), Mandarich, Thurman. If TTS says 'Berry' or 'John Mayer', re-take with phonetic spelling. Not a factual error if it is the right name on screen."
+  },
+  {
+   "where": "para 10-11",
+   "claim": "Iowa State/Tulsa; OSU assistant tip from old coaching buddy in Wichita; on-screen ONLY IOWA STATE AND TULSA CHASED HIM / OKLAHOMA AND NEBRASKA PASSED",
+   "verdict": "OK (pre-check fix landed)",
+   "fix": ""
+  },
+  {
+   "where": "para 19",
+   "claim": "MOST EVER ALLOWED BY AN OSBORNE TEAM",
+   "verdict": "OK (landed)",
+   "fix": ""
+  },
+  {
+   "where": "para 29 + draft.js",
+   "claim": "Four future HoFers in first five; badges on 1,3,4,5",
+   "verdict": "OK (landed). DR array flags 1,0,1,1,1. Picks: 1 Aikman DAL, 2 Mandarich GB, 3 Sanders DET, 4 Derrick Thomas KC, 5 Deion Sanders ATL, 6 Broderick Thomas TB, 7 Tim Worley PIT, 8 Burt Grossman SD, 9 Sammie Smith MIA, 10 Eric Hill PHX all correct",
+   "fix": ""
+  },
+  {
+   "where": "para 41",
+   "claim": "vs Tampa Bay, NOV 13, 1994 VS TAMPA BAY",
+   "verdict": "OK (landed; Wikipedia: Nov 13 home, W 14-9)",
+   "fix": ""
+  },
+  {
+   "where": "para 50-52",
+   "claim": "114 yds/10 carries moved after 53-yd run; 'In 1997, only the third man'; THIRD EVER... IN 1997",
+   "verdict": "OK (landed; 23+47+114=184 consistent with 23 carries). Transcript '2005 three yards' = Whisper for 'Two thousand fifty-three yards'",
+   "fix": ""
+  },
+  {
+   "where": "para 55, 64, 69, 72",
+   "claim": "Roberts quote, 'Slammed me harder... entire career' card, fourth on list with Jamal Lewis 2,066 bar, Payton over thirteen seasons",
+   "verdict": "OK (all landed spoken and on screen; scout row 'now 3rd' gone)",
+   "fix": ""
+  },
+  {
+   "where": "plays.js",
+   "claim": "Bugs/tags: Thompson (OU safety Kevin Thompson, ESPN), Barnett/Guyton (Wikipedia 1994 Lions), SEPT 25, 1994 VS NEW ENGLAND (home, Wk4), DEC 21 1997 VS JETS, JAN 5 1992 VS DALLAS, SEPT 10 1989, 53 YARDS, 18 YARDS",
+   "verdict": "OK",
+   "fix": ""
+  },
+  {
+   "where": "Title, thumbnail, description timestamps",
+   "claim": "Title and thumb text; chapter times within ~3s of transcript",
+   "verdict": "OK (1,457 per Wikipedia/PFH math; thumb has no logos)",
+   "fix": ""
+  },
+  {
+   "where": "nothing new/unsourced",
+   "claim": "Chip 'LIONS 13 - JETS 10' at 2nd & 8 is correct (15-yd TD preceded the 53-yd run; kneels followed). Gibbs line still in (Bleacher Report, Dec 2026) - producer call per pre-check",
+   "verdict": "OK",
+   "fix": ""
+  }
+ ],
+ "notes": "Every pre-check fix landed spoken and on screen. Two required fixes: (1) Baltimore draw stamp -5 YARDS fires on the word 'one' (minus one): set catchW:'five' and re-render that segment; (2) 'one year after' 2,053 season in caption/description (and spoken para 73): 2,053 was 1997, quit July 1999, use 'a year and a half after'. Advisory: listen for TTS pronunciation of Barry/Jahmyr/Deion/Mandarich (Whisper wrote Berry, John Mayer Gibbs, Dion). Housekeeping: stale source line in script.json."
+}

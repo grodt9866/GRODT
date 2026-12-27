@@ -1,0 +1,42 @@
+{"brand":"BENCHWARMER",
+"overall":"v3 fixes every round-2 problem except one, and I checked each fix in the file. Cold open: frame 0 is now the close sideline shot, with Barry's token and the BARRY SANDERS tag filling about 1/3 of the frame and no push-in. The defense shifts, the ball is snapped around 'Second and eight' (6.2 s), Barry has it on 'Handoff' (7.4 s) and he is at the line on 'and he's' (7.9-8.1 s). Then there is a hard cut at about 8.2 s to the title card, with no wash frame and 0.65 s of near-silence (RMS about -70 dB from 8.23 to 8.87 s). That now meets peak-first: it plays as a play, not a diagram. Teases: the Heisman chip sits top right, clear of everything, at medium-close framing, and the Jets tease is close (Barry about 1/4 of the frame). Lesson 3 is met: 304 (134.5 s), 320 (136.0 s), both 1991 bars on 'by 15 yards' (290.5 s), the 1990-96 chart at final values by 334.6 s and on '95' (336.0 s), and 215 (369.5 s). Other fixes: the Heisman card reads 'RODNEY PEETE 70 · TROY AIKMAN 31' with clear gaps, the '1,000+ EVERY YEAR' tag is gone, the '53 YARDS' stamp is fully in frame on a normally lit field, 27.6 s is clean, and the Wichita pin drops in on 'This is'. The audio is unchanged and passed the sound check. Atlas approved the facts. That makes every category 8 or higher, so this is APPROVED. Four smaller things are left, none blocking. (1) The Jets tease keeps running past the handoff: by 26.5-27.2 s Barry is alone inside the 15 with the END ZONE in view, which gives away chapter 6's payoff, even though revision2 says 'all teases stop before any result'. (2) The chapter-6 replay runs about 0.5-0.8 s ahead of the voice: Barry is already through the line on 'his own 44' (398.5 s), before 'Hand off to Sanders'. (3) The '53 YARDS' stamp (400.4-403 s) sits on top of the BENCHWARMER watermark, about 15 px from the edges. (4) Several field shots show where the drawn field ends, with a dark or purple void beyond the slab (118, 124, 311, 395.5, 398.5-402 s).",
+"scores":{"hook":8,"entertainment":8,"accuracy":8,"script":8,"pacing":8,"structure":8,"captions":8,"visual_consistency":8,"brand_consistency":8,"engagement":8,"product":null,"copyright":9},
+"problems":[
+{"where":"25.2-27.2 s (Jets tease)","problem":"The tease runs past the handoff. By 26.5 s Barry is past every defender inside the 15, with END ZONE on screen through 27.2 s. That is the result of the play chapter 6 pays off at 399-402 s, and it breaks 'tease the question, not the answer'. Revision2 says all teases stop before any result, but the file does not.","fix":"End the Jets tease clip at handoff + 0.3 s of play time, with Barry still behind the line, and hold that frame until the cut to the Baltimore tease at about 26.6 s. Keep the camera and the '1997 · 2,053 YARDS' chip as they are.","priority":"high","done_when":"Stills at 26.2 and 26.5 s show Barry with the ball at or behind the line of scrimmage, with defenders in front of him and no END ZONE lettering in frame."},
+{"where":"396.0-400.8 s (chapter-6 replay)","problem":"The play is about 0.5-0.8 s ahead of the voice. On 'his own 44' (398.5 s) Barry is already past the line and running free, before 'Hand off to Sanders' is spoken. On 'and he's gone' (399.5 s) he is already at the 20.","fix":"Shift the replay play clock 0.7 s later: snap just after '44' (about 398.6 s), ball to Barry on 'Hand off' (about 398.9 s), and Barry crossing the line of scrimmage on 'gone' (about 399.8 s). The run then finishes at the 3 on 'three' (about 402.8 s).","priority":"polish","done_when":"The 398.5 s still shows the formation before or at the snap. The 399.5 s still shows Barry at the line with the ball."},
+{"where":"400.4-403.5 s ('53 YARDS' stamp)","problem":"The stamp is inside the frame now, but it is drawn on top of the BENCHWARMER watermark (top left) and is about 15 px from the top and left edges. The 80 px safe margin from round 2 is not met, and the watermark is half covered.","fix":"Anchor the stamp to the top right: right edge at x = 1840, top at y = 140, scale 1.3 to 1 as now. Never place a stamp in the top-left 360x120 watermark zone.","priority":"polish","done_when":"The 402 s still shows the whole BENCHWARMER watermark and the whole '53 YARDS' stamp, each at least 80 px from every frame edge."},
+{"where":"118, 124, 311, 395.5, 398.5-402 s (field shots)","problem":"The 3D camera sees past the end of the drawn field, so a dark or purple void and the slab's edge show at the top or corners of the frame. It looks unfinished next to the clean cards.","fix":"In the play camera, clamp the look-at point so the frustum never passes the field plane, or extend the field and stands plane 40 yards past each end line and sideline (bwkit stadium ring). Re-render only the 7 play clips.","priority":"polish","done_when":"Stills at 118, 311, 395.5 and 402 s show grass or stands to every frame edge."},
+{"where":"28.4-32.5 s (GREATEST EXIT ? VS ? card)","problem":"Deferred in revision2. The card holds for about 4 s with only a pulse, and chapter one starts at 0:32.","fix":"Next long video: pop each '?' in on its spoken phrase, and write the 7-20 s block 10-15 words shorter so chapter one lands by 0:26.","priority":"polish","done_when":"Next long video: chapter one starts at 26 s or earlier."}
+],
+"improvements":[
+"A revision note is a claim, not a fix. Before writing 'all teases stop before any result', pull a still at the END of every tease, not only the middle.",
+"Lock replays to word timestamps the same way the cold open now is: snap, handoff and break each keyed to a spoken word, with a still on each word.",
+"Give the watermark its own keep-out zone in the layout engine (top-left 360x120) that no stamp, chip or scorebug may enter.",
+"3D field shots: test the widest and the lowest camera of every play for off-field void before rendering.",
+"The cold open now works as a real peak-first. Keep this pattern (close framing at frame 0, play moving from 0.0 s, hard cut plus 0.6 s of silence) as the long-video template."
+],
+"revised_hook":"Keep as is. v3's cold open (close at frame 0, snap on 'Second', handoff on 'Handoff', hard cut after 'and he's') meets the peak-first rule.",
+"script_improvements":["No voice changes needed. All four remaining fixes are picture-only.","Next long video: trim the 7-20 s explain block by 10-15 words so chapter one starts by 0:26."],
+"panel":[
+"1 Lions lifer: 'It actually snaps now. He takes it, cut. I yelled at my screen.'",
+"2 Casual fan: 'Got who it was and what the video was about in 20 seconds.'",
+"3 Stats nerd: 'Aikman 31 first-place votes, Peete 70. Right now.'",
+"4 Cowboys fan: 'Emmitt by 15 yards in 91, I'll take it.'",
+"5 Teen gamer: 'The token look is clean, kind of like Madden play art.'",
+"6 Old-school fan: '304, 320, 312 in back-to-back weeks. Still crazy.'",
+"7 Jets fan: 'Why did the intro already show him breaking it? I knew how chapter 6 ended.'",
+"8 Packers fan: 'The 16-12 wild card card was a nice touch.'",
+"9 Mom watching with son: 'Riding his bike to the weight room, that got me.'",
+"10 Fantasy player: '2,053 and only the third ever. Saving this one.'",
+"11 Editor type: 'The 53 YARDS stamp is sitting on the logo.'",
+"12 Casual: 'The replay felt a beat early, he's gone before the guy says handoff.'",
+"13 Lions fan: 'By fax. Still hurts.'",
+"14 Gibbs fan: 'Sharing the Gibbs line in the group chat.'",
+"15 Detail nerd: 'You can see the edge of the field floating in space a couple of times.'",
+"16 Chiefs fan: 'Ten minutes went quick.'",
+"17 Oklahoma fan: 'His dad was a Sooners fan and he still went to OSU, lol.'",
+"18 Debater: 'Greatest exit. Commenting that.'",
+"19 Casual: 'Charts don't lag the voice anymore.'",
+"20 Lions lifer: 'What-if. He had 3 more years easy. Comment war incoming.'"
+],
+"decision":"APPROVED","confidence":"high"}

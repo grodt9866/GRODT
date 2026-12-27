@@ -1,0 +1,2145 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-27",
+ "slot": "long",
+ "pillar": "HISTORY",
+ "name": "Barry Sanders",
+ "title": "Barry Sanders: 1,457 Yards From the Record, He Quit. Greatest Exit or Biggest What-If?",
+ "hook": "Fourth quarter, 1997. Barry Sanders already has 2,000 yards this season. Second and eight... handoff to Sanders, and he's",
+ "paras": [
+  {
+   "ch": 0,
+   "t": "Nineteen ninety-seven. Barry Sanders just became the third man ever to run for two thousand. Next play. Second and eight. Handoff, and he's",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "Barry Sanders, Detroit Lions running back. Ten seasons, ten Pro Bowls. Then, at thirty-one, he quit by fax, fourteen hundred fifty-seven yards short of Walter Payton's record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "title",
+      "name": "BARRY SANDERS",
+      "sub": "FROM BIRTH TO THE NFL"
+     }
+    ],
+    [
+     "ten",
+     {
+      "k": "stats",
+      "kick": "DETROIT LIONS \u00b7 1989\u20131998",
+      "items": [
+       [
+        10,
+        "SEASONS"
+       ],
+       [
+        10,
+        "PRO BOWLS"
+       ],
+       [
+        15269,
+        "RUSH YDS"
+       ]
+      ],
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ],
+    [
+     "then",
+     {
+      "k": "headline",
+      "kick": "JULY 1999 \u00b7 AGE 31",
+      "h": "HE QUIT. BY FAX.",
+      "sub": "TO THE WICHITA EAGLE",
+      "src": "WIKIPEDIA \u00b7 CBS NEWS"
+     }
+    ],
+    [
+     "fourteen",
+     {
+      "k": "bars",
+      "kick": "NFL CAREER RUSHING RECORD \u00b7 1999",
+      "items": [
+       [
+        "WALTER PAYTON",
+        16726
+       ],
+       [
+        "BARRY SANDERS",
+        15269,
+        1
+       ]
+      ],
+      "dec": 0,
+      "tag": "1,457 YARDS SHORT",
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "This is the whole story, from Wichita to that fax. The Heisman season, the two thousand yard year, the last game. And at the end, we settle it. Greatest exit in football, or the biggest what-if?",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "wichita"
+      ],
+      "label": "WICHITA, KANSAS",
+      "chip": "WHERE IT STARTS",
+      "zoom": [
+       466,
+       319,
+       2.6
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "heisman",
+     {
+      "k": "play",
+      "id": 2,
+      "tease": 1
+     }
+    ],
+    [
+     "season",
+     {
+      "k": "chip",
+      "txt": "1988 \u00b7 THE HEISMAN SEASON",
+      "big": 1
+     }
+    ],
+    [
+     "the",
+     {
+      "k": "play",
+      "id": 6,
+      "tease": 1
+     }
+    ],
+    [
+     "thousand",
+     {
+      "k": "chip",
+      "txt": "1997 \u00b7 2,053 YARDS",
+      "big": 1
+     }
+    ],
+    [
+     "last",
+     {
+      "k": "play",
+      "id": 7,
+      "tease": 1
+     }
+    ],
+    [
+     "game",
+     {
+      "k": "chip",
+      "txt": "1998 \u00b7 THE LAST GAME",
+      "big": 1
+     }
+    ],
+    [
+     "end",
+     {
+      "k": "vs",
+      "l": "GREATEST EXIT",
+      "r": "BIGGEST WHAT-IF",
+      "li": [],
+      "ri": []
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Chapter one. Barry Sanders was born on July sixteenth, nineteen sixty-eight, in Wichita, Kansas.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 1,
+      "name": "WICHITA",
+      "year": "1968"
+     }
+    ],
+    [
+     "barry",
+     {
+      "k": "map",
+      "pins": [
+       "wichita"
+      ],
+      "label": "WICHITA, KANSAS",
+      "chip": "BORN JULY 16, 1968",
+      "zoom": [
+       466,
+       319,
+       3.0
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "He was the seventh of eleven kids. His dad, William, was an Oklahoma Sooners fan.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "THE SANDERS FAMILY",
+      "n": 11,
+      "sub": "KIDS \u00b7 BARRY WAS NO. 7",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "headline",
+      "kick": "DAD \u00b7 WILLIAM SANDERS",
+      "h": "A SOONERS FAN",
+      "sub": "REMEMBER THAT",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "In high school, at Wichita North, Barry rode his bike three miles each way to summer weightlifting.",
+   "b": [
+    [
+     null,
+     {
+      "k": "fieldyds",
+      "kick": "WICHITA NORTH \u00b7 SUMMER LIFTING",
+      "n": 3,
+      "suf": " MILES",
+      "sub": "EACH WAY \u00b7 ON A BIKE",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "And as a senior, he wasn't even the running back. He opened the year at wingback, and scored four touchdowns in the opener anyway.",
+   "b": [
+    [
+     null,
+     {
+      "k": "depth",
+      "kick": "WICHITA NORTH \u00b7 SENIOR YEAR",
+      "labels": [
+       "RB",
+       "WB"
+      ],
+      "rows": [
+       "SOMEBODY ELSE",
+       "BARRY SANDERS"
+      ],
+      "src": "ESPN"
+     }
+    ],
+    [
+     "scored",
+     {
+      "k": "count",
+      "kick": "THE OPENER \u00b7 AT WINGBACK",
+      "n": 4,
+      "sub": "TOUCHDOWNS",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "A few games later, they finally gave him the ball. In his first start at running back, he ran for two hundred seventy-four yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "FIRST START AT RUNNING BACK",
+      "n": 274,
+      "sub": "RUSHING YARDS \u00b7 4 TD",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Over his last seven games, he ran for fourteen hundred seventeen yards. More than ten yards a carry.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "SENIOR YEAR \u00b7 7 GAMES",
+      "items": [
+       [
+        1417,
+        "RUSH YDS"
+       ],
+       [
+        10.2,
+        "PER CARRY",
+        1
+       ],
+       [
+        17,
+        "TOUCHDOWNS"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "And the big schools didn't care. Only Iowa State and Tulsa really came after him.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "RECRUITING \u00b7 1986",
+      "h": "ONLY IOWA STATE<br>AND TULSA CHASED HIM",
+      "sub": "OKLAHOMA AND NEBRASKA PASSED",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Then an Oklahoma State assistant got a tip from an old coaching buddy in Wichita. When their assistant came to the house, Barry's dad, the Sooners fan, wouldn't shake his hand at first. Barry went anyway.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "wichita",
+       "stillwater"
+      ],
+      "line": [
+       "wichita",
+       "stillwater"
+      ],
+      "label": "STILLWATER, OKLAHOMA",
+      "chip": "OKLAHOMA STATE",
+      "zoom": [
+       468,
+       338,
+       3.0
+      ],
+      "src": "ESPN"
+     }
+    ],
+    [
+     "barry's",
+     {
+      "k": "headline",
+      "kick": "THE RECRUITING VISIT",
+      "h": "NO HANDSHAKE",
+      "sub": "DAD WAS A SOONERS FAN",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Chapter two. Oklahoma State. And there was a problem. The starting running back was Thurman Thomas, another future Hall of Famer.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 2,
+      "name": "OKLAHOMA STATE",
+      "year": "1986\u20131988"
+     }
+    ],
+    [
+     "there",
+     {
+      "k": "depth",
+      "kick": "OKLAHOMA STATE \u00b7 RUNNING BACKS",
+      "labels": [
+       "RB1",
+       "RB2"
+      ],
+      "rows": [
+       "THURMAN THOMAS \u00b7 FUTURE HALL OF FAMER",
+       "BARRY SANDERS \u00b7 EVERY THIRD SERIES"
+      ],
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "So for two years, Barry waited. He got about every third series, and he returned kicks. In nineteen eighty-seven, he led the whole country in kickoff return average.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "BARRY'S FIRST TWO YEARS",
+      "items": [
+       [
+        325,
+        "1986 YDS"
+       ],
+       [
+        603,
+        "1987 YDS"
+       ],
+       [
+        11,
+        "RUSH TD"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "count",
+      "kick": "1987 \u00b7 NO. 1 IN THE NATION",
+      "n": 31.6,
+      "dec": 1,
+      "sub": "YARDS PER KICKOFF RETURN",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "In nineteen eighty-seven at Nebraska, Oklahoma State lost thirty-five to nothing. Thomas ran for seven yards. Barry came in late and ran for sixty.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "1987 \u00b7 AT NEBRASKA \u00b7 LOST 35\u20130",
+      "items": [
+       [
+        "THURMAN THOMAS",
+        7
+       ],
+       [
+        "BARRY SANDERS",
+        60,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Then Thomas left for the NFL. Nineteen eighty-eight, first game. Barry takes the opening kickoff, and goes a hundred and one yards. Touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 3
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "He ran for a hundred seventy-eight yards that day, too. And then it got silly.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "1988 OPENER \u00b7 VS MIAMI (OHIO)",
+      "n": 178,
+      "sub": "RUSH YDS \u00b7 + A KICK RETURN TD",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "He never ran for fewer than a hundred fifty-four yards in a game all season.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "1988 \u00b7 HIS WORST GAME",
+      "n": 154,
+      "sub": "RUSHING YARDS \u00b7 VS MISSOURI",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Three hundred four against Tulsa. Three hundred twenty at Kansas State. Three hundred twelve against Kansas.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "1988 \u00b7 RUSHING YARDS IN ONE GAME",
+      "items": [
+       [
+        "VS TULSA",
+        304,
+        1
+       ],
+       [
+        "AT KANSAS STATE",
+        320,
+        1
+       ],
+       [
+        "VS KANSAS",
+        312,
+        1
+       ]
+      ],
+      "atw": [
+       "three",
+       "three",
+       "three"
+      ],
+      "dec": 0,
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "At Nebraska, he ran for a hundred eighty-nine yards and four touchdowns. Oklahoma State scored forty-two points, the most any Tom Osborne team ever gave up. They still lost, sixty-three to forty-two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "1988 \u00b7 AT NEBRASKA",
+      "items": [
+       [
+        189,
+        "BARRY YDS"
+       ],
+       [
+        4,
+        "BARRY TD"
+       ],
+       [
+        42,
+        "OSU POINTS"
+       ]
+      ],
+      "src": "ESPN"
+     }
+    ],
+    [
+     "they",
+     {
+      "k": "score",
+      "kick": "1988 \u00b7 AT NEBRASKA",
+      "a": [
+       "NEBRASKA",
+       63
+      ],
+      "b": [
+       "OKLAHOMA ST",
+       42
+      ],
+      "note": "MOST EVER ALLOWED BY AN OSBORNE TEAM",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Against Oklahoma, his dad's team, he made a defender miss and went sixty-seven yards for a touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 2
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Oklahoma State still lost, thirty-one to twenty-eight. A potential winning touchdown pass got dropped with forty-three seconds left.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "1988 \u00b7 OKLAHOMA AT OKLAHOMA STATE",
+      "a": [
+       "OKLAHOMA",
+       31
+      ],
+      "b": [
+       "OKLAHOMA ST",
+       28
+      ],
+      "note": "BARRY: 215 YDS \u00b7 2 TD",
+      "src": "ESPN \u00b7 WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "The last regular season game was in Tokyo, Japan, against Texas Tech. Barry ran for three hundred thirty-two yards, and broke Marcus Allen's NCAA record for rushing yards in a season.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "VS TEXAS TECH \u00b7 TOKYO, JAPAN",
+      "n": 332,
+      "sub": "RUSHING YARDS",
+      "src": "ESPN"
+     }
+    ],
+    [
+     "broke",
+     {
+      "k": "headline",
+      "kick": "NCAA RECORD",
+      "h": "BETTER THAN<br>MARCUS ALLEN",
+      "sub": "MOST RUSHING YARDS IN A SEASON",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Final count: two thousand six hundred twenty-eight yards, and thirty-seven touchdowns. Four games over three hundred.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "1988 \u00b7 OFFICIAL NCAA SEASON",
+      "items": [
+       [
+        2628,
+        "RUSH YDS"
+       ],
+       [
+        37,
+        "RUSH TD"
+       ],
+       [
+        4,
+        "300-YD GAMES"
+       ]
+      ],
+      "src": "WIKIPEDIA \u00b7 ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "He won the Heisman Trophy with five hundred fifty-nine first-place votes. Second place got seventy.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "1988 HEISMAN \u00b7 FIRST-PLACE VOTES",
+      "items": [
+       [
+        "BARRY SANDERS",
+        559,
+        1
+       ],
+       [
+        "RODNEY PEETE",
+        70
+       ],
+       [
+        "TROY AIKMAN",
+        31
+       ]
+      ],
+      "dec": 0,
+      "src": "WIKIPEDIA \u00b7 ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Then in the Holiday Bowl, against Wyoming, he added two hundred twenty-two yards and five touchdowns. In three quarters.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "HOLIDAY BOWL \u00b7 DEC 30, 1988",
+      "a": [
+       "OKLAHOMA ST",
+       62
+      ],
+      "b": [
+       "WYOMING",
+       14
+      ],
+      "note": "BARRY: 222 YDS \u00b7 5 TD \u00b7 3 QUARTERS",
+      "src": "WIKIPEDIA \u00b7 ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Oklahoma State finished ten and two, eleventh in the country. And Barry was a unanimous All-American.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "1988 OKLAHOMA STATE",
+      "a": [
+       "WINS",
+       10
+      ],
+      "b": [
+       "LOSSES",
+       2
+      ],
+      "note": "NO. 11 IN THE AP POLL",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "barry",
+     {
+      "k": "stamp",
+      "txt": "UNANIMOUS ALL-AMERICAN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Chapter three. The draft. Oklahoma State was put on NCAA probation, so Barry left school a year early.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 3,
+      "name": "THE DRAFT",
+      "year": "1989"
+     }
+    ],
+    [
+     "oklahoma",
+     {
+      "k": "headline",
+      "kick": "JANUARY 1989",
+      "h": "OKLAHOMA STATE:<br>PROBATION",
+      "sub": "BARRY TURNS PRO AS A JUNIOR",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "April, nineteen eighty-nine. Dallas takes Troy Aikman first. Green Bay takes Tony Mandarich second. And with the third pick, Detroit takes Barry Sanders.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Right after him came Derrick Thomas, and Deion Sanders. Four future Hall of Famers in the first five picks.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 2
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Then he held out all summer. He signed two days before the first game.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "SEPTEMBER 8, 1989",
+      "h": "SIGNED",
+      "sub": "TWO DAYS BEFORE THE OPENER",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Chapter four. Rookie year. Week one, against the Phoenix Cardinals. His first NFL carry goes for eighteen yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 4,
+      "name": "ROOKIE",
+      "year": "1989"
+     }
+    ],
+    [
+     "week",
+     {
+      "k": "play",
+      "id": 4
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "He only got nine carries that day, for seventy-one yards and a touchdown. The Lions started two and nine.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "NFL DEBUT \u00b7 VS PHOENIX",
+      "items": [
+       [
+        9,
+        "CARRIES"
+       ],
+       [
+        71,
+        "YARDS"
+       ],
+       [
+        1,
+        "TD"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "lions",
+     {
+      "k": "score",
+      "kick": "1989 LIONS \u00b7 AFTER 11 GAMES",
+      "a": [
+       "WINS",
+       2
+      ],
+      "b": [
+       "LOSSES",
+       9
+      ],
+      "note": "THEN THEY WON THE LAST FIVE",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Later that year, at Green Bay, he carried it thirty times for a hundred eighty-four yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "1989 \u00b7 AT GREEN BAY",
+      "n": 184,
+      "sub": "YARDS ON 30 CARRIES",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Then they won their last five. Barry finished with fourteen hundred seventy yards. That was ten yards short of the rushing title.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "1989 \u00b7 NFL RUSHING LEADERS",
+      "items": [
+       [
+        "CHRISTIAN OKOYE",
+        1480
+       ],
+       [
+        "BARRY SANDERS",
+        1470,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "He was Rookie of the Year anyway. And the next season, he won that rushing title, with thirteen hundred four yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "1989",
+      "h": "ROOKIE OF<br>THE YEAR",
+      "sub": "DETROIT LIONS \u00b7 NO. 20",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "next",
+     {
+      "k": "count",
+      "kick": "1990 \u00b7 NO. 1 IN THE NFL",
+      "n": 1304,
+      "sub": "RUSHING YARDS",
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Chapter five. The Lions. In nineteen ninety-one, Detroit went twelve and four, and won the division.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 5,
+      "name": "THE LIONS",
+      "year": "1990\u20131996"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "score",
+      "kick": "1991 DETROIT LIONS",
+      "a": [
+       "WINS",
+       12
+      ],
+      "b": [
+       "LOSSES",
+       4
+      ],
+      "note": "NFC CENTRAL CHAMPIONS",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "In the playoffs, they crushed Dallas. Fourth quarter, Barry takes it forty-seven yards. Touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 5
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Thirty-eight to six. It's the only playoff win of his career. A week later, Washington beat them forty-one to ten.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "DIVISIONAL ROUND \u00b7 JAN 5, 1992",
+      "a": [
+       "LIONS",
+       38
+      ],
+      "b": [
+       "COWBOYS",
+       6
+      ],
+      "note": "HIS ONLY PLAYOFF WIN",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "week",
+     {
+      "k": "score",
+      "kick": "NFC CHAMPIONSHIP \u00b7 JAN 12, 1992",
+      "a": [
+       "WASHINGTON",
+       41
+      ],
+      "b": [
+       "LIONS",
+       10
+      ],
+      "note": "BARRY: 11 CARRIES \u00b7 44 YDS",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "He also lost the ninety-one rushing title by fifteen yards. Emmitt Smith had fifteen sixty-three. Barry had fifteen forty-eight.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "1991 \u00b7 NFL RUSHING LEADERS",
+      "items": [
+       [
+        "EMMITT SMITH",
+        1563
+       ],
+       [
+        "BARRY SANDERS",
+        1548,
+        1
+       ]
+      ],
+      "at": [
+       0,
+       0.1
+      ],
+      "dec": 0,
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "In ninety-three he played only eleven games, and the Lions still won the division. Then they lost a wild card game to Green Bay, twenty-eight to twenty-four.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "WILD CARD \u00b7 1993 SEASON",
+      "a": [
+       "PACKERS",
+       28
+      ],
+      "b": [
+       "LIONS",
+       24
+      ],
+      "note": "BARRY PLAYED 11 GAMES THAT YEAR",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Barry was the whole show. In nineteen ninety-four, against New England, he spun past two defenders on a thirty-nine yard touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 8
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "That year he ran for eighteen hundred eighty-three yards, the most in the NFL. Two hundred thirty-seven of them came in one game, against Tampa Bay. A Lions record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "1994 \u00b7 NO. 1 IN THE NFL",
+      "n": 1883,
+      "sub": "RUSHING YARDS",
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ],
+    [
+     "two",
+     {
+      "k": "count",
+      "kick": "NOV 13, 1994 \u00b7 VS TAMPA BAY",
+      "n": 237,
+      "sub": "YARDS \u00b7 A LIONS RECORD",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "He was named Offensive Player of the Year for that season.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "1994",
+      "h": "OFFENSIVE PLAYER<br>OF THE YEAR",
+      "sub": "1,883 RUSHING YARDS",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Then in the playoffs, at Green Bay, the Packers held him to minus one yard. The Lions lost, sixteen to twelve.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "WILD CARD \u00b7 AT GREEN BAY",
+      "n": -1,
+      "sub": "RUSHING YARDS",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "lions",
+     {
+      "k": "score",
+      "kick": "WILD CARD \u00b7 1994 SEASON",
+      "a": [
+       "PACKERS",
+       16
+      ],
+      "b": [
+       "LIONS",
+       12
+      ],
+      "note": "AT GREEN BAY",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Fifteen hundred yards in ninety-five. Fifteen fifty-three, and another rushing title, in ninety-six. Every season, a thousand yards and a Pro Bowl.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "BARRY SANDERS \u00b7 RUSHING YARDS",
+      "items": [
+       [
+        "1990",
+        1304
+       ],
+       [
+        "1991",
+        1548
+       ],
+       [
+        "1992",
+        1352
+       ],
+       [
+        "1993",
+        1115
+       ],
+       [
+        "1994",
+        1883,
+        1
+       ],
+       [
+        "1995",
+        1500
+       ],
+       [
+        "1996",
+        1553,
+        1
+       ]
+      ],
+      "at": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "dec": 0,
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "From ninety-four to ninety-seven he ran for fifteen hundred yards or more four years in a row. No other back has done that. And in the playoffs? In ninety-five, they lost at Philadelphia, fifty-eight to thirty-seven.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "1994\u20131997 \u00b7 ONLY BACK TO DO IT",
+      "n": 4,
+      "sub": "STRAIGHT 1,500-YARD SEASONS",
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "score",
+      "kick": "WILD CARD \u00b7 1995 SEASON",
+      "a": [
+       "EAGLES",
+       58
+      ],
+      "b": [
+       "LIONS",
+       37
+      ],
+      "note": "AT PHILADELPHIA",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Chapter six. Nineteen ninety-seven. And it started badly. Thirty-three yards in the opener. Twenty in week two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 6,
+      "name": "2,053",
+      "year": "1997"
+     }
+    ],
+    [
+     "thirty-three",
+     {
+      "k": "bars",
+      "kick": "1997 \u00b7 FIRST TWO GAMES",
+      "items": [
+       [
+        "WEEK 1",
+        33
+       ],
+       [
+        "WEEK 2",
+        20
+       ]
+      ],
+      "dec": 0,
+      "src": "DETROITLIONS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Then he ran for over a hundred yards in fourteen straight games. That's an NFL record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "1997 \u00b7 NFL RECORD",
+      "n": 14,
+      "sub": "STRAIGHT 100-YARD GAMES",
+      "src": "DETROITLIONS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Two hundred fifteen against Tampa Bay. Two hundred sixteen against Indianapolis. And three runs of eighty yards or more in one season. No running back had ever done that.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "1997 \u00b7 HIS BIGGEST GAMES",
+      "items": [
+       [
+        "VS TAMPA BAY",
+        215,
+        1
+       ],
+       [
+        "VS INDIANAPOLIS",
+        216,
+        1
+       ]
+      ],
+      "atw": [
+       "two",
+       "two"
+      ],
+      "dec": 0,
+      "src": "DETROITLIONS.COM"
+     }
+    ],
+    [
+     "three",
+     {
+      "k": "count",
+      "kick": "1997 \u00b7 A FIRST FOR A RUNNING BACK",
+      "n": 3,
+      "sub": "RUNS OF 80+ YARDS",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Last game, against the Jets. He needs one hundred thirty-one yards for two thousand. After twelve carries, he has twenty-three.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DEC 21, 1997 \u00b7 VS JETS",
+      "h": "NEEDS 131",
+      "sub": "FOR 2,000 YARDS",
+      "src": "DETROITLIONS.COM"
+     }
+    ],
+    [
+     "after",
+     {
+      "k": "count",
+      "kick": "FIRST 12 CARRIES",
+      "n": 23,
+      "sub": "YARDS",
+      "src": "DETROITLIONS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Then a forty-seven yard run, on the last play of the third quarter. Then he gets to two thousand, on a two yard run, with about two minutes left.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "LAST PLAY OF THE 3RD QUARTER",
+      "n": 47,
+      "sub": "YARD RUN",
+      "src": "DETROITLIONS.COM"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "fieldyds",
+      "kick": "4TH QUARTER \u00b7 ABOUT 2 MINUTES LEFT",
+      "n": 2000,
+      "sub": "SEASON RUSHING YARDS",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Next play. Second and eight, from his own forty-four. Handoff to Sanders, and he's gone. Fifty-three yards, down to the Jets' three.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 6
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "By the end of the fourth quarter alone, he had run for a hundred fourteen yards on ten carries, including the fifteen yard touchdown that put the Lions up.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "VS JETS \u00b7 4TH QUARTER ONLY",
+      "items": [
+       [
+        114,
+        "YARDS"
+       ],
+       [
+        10,
+        "CARRIES"
+       ],
+       [
+        15,
+        "YD TD RUN"
+       ]
+      ],
+      "src": "DETROITLIONS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Two thousand fifty-three yards. In nineteen ninety-seven, only the third man ever to run for two thousand in a season.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "1997 \u00b7 RUSHING YARDS",
+      "n": 2053,
+      "sub": "THIRD EVER TO RUN FOR 2,000 \u00b7 IN 1997",
+      "src": "PROFOOTBALLHOF.COM \u00b7 WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Barry said it was thrilling, exciting, and kind of humbling. And Eric Dickerson told him, welcome to the club.",
+   "b": [
+    [
+     null,
+     {
+      "k": "quote",
+      "q": "Thrilling, exciting, kind of humbling.",
+      "who": "BARRY SANDERS, DEC 21, 1997",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Then the Lions just knelt on it three times. Thirteen to ten, and a playoff spot.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "DEC 21, 1997 \u00b7 FINAL",
+      "a": [
+       "LIONS",
+       13
+      ],
+      "b": [
+       "JETS",
+       10
+      ],
+      "note": "BARRY: 23 CARRIES \u00b7 184 YDS",
+      "src": "ESPN \u00b7 DETROITLIONS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "His linemen carried him off on their shoulders. And tackle Ray Roberts said of that fifty-three yarder, it was the most non-Barry run ever.",
+   "b": [
+    [
+     null,
+     {
+      "k": "quote",
+      "q": "The most non-Barry run ever.",
+      "who": "RAY ROBERTS, LIONS OFFENSIVE TACKLE",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "He shared the MVP with Brett Favre. Then the Lions lost in the first round of the playoffs again, at Tampa Bay.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "1997 NFL MVP",
+      "h": "SHARED WITH<br>BRETT FAVRE",
+      "sub": "LOST THE WILD CARD AT TAMPA BAY, 20\u201310",
+      "src": "PROFOOTBALLHOF.COM \u00b7 WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Chapter seven. The exit. In ninety-eight, Barry ran for fourteen hundred ninety-one yards. The Lions went five and eleven.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 7,
+      "name": "THE EXIT",
+      "year": "1998\u20131999"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "score",
+      "kick": "1998 DETROIT LIONS",
+      "a": [
+       "WINS",
+       5
+      ],
+      "b": [
+       "LOSSES",
+       11
+      ],
+      "note": "BARRY: 1,491 RUSHING YARDS",
+      "src": "PROFOOTBALLHOF.COM \u00b7 WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "His last game was at Baltimore, on December twenty-seventh, nineteen ninety-eight. Twenty-eight years ago today. His last three carries went for minus two, minus five, and minus one.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DEC 27, 1998 \u00b7 AT BALTIMORE",
+      "h": "THE LAST GAME",
+      "sub": "28 YEARS AGO TODAY",
+      "src": "YAHOO SPORTS"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "play",
+      "id": 7
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "He later said he cried on the sideline that day, because he knew it was over.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "RAVENS 19 \u00b7 LIONS 10",
+      "h": "HE KNEW",
+      "sub": "19 CARRIES \u00b7 41 YARDS",
+      "src": "ESPN \u00b7 YAHOO SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "The Lions had gone five and eleven in two of his last three seasons.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "LIONS WINS \u00b7 HIS LAST 3 SEASONS",
+      "items": [
+       [
+        5,
+        "1996"
+       ],
+       [
+        9,
+        "1997"
+       ],
+       [
+        5,
+        "1998"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "In late July, nineteen ninety-nine, the day before training camp, he faxed a statement to his hometown paper, the Wichita Eagle. He was retiring. He was thirty-one.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "wichita",
+       "detroit"
+      ],
+      "line": [
+       "detroit",
+       "wichita"
+      ],
+      "label": "THE WICHITA EAGLE",
+      "chip": "RETIRED BY FAX \u00b7 JULY 1999",
+      "zoom": [
+       590,
+       260,
+       1.6
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "When a reporter found him at home, he said it plainly. That is it. I am done. His statement didn't blame anyone. He said he didn't want to take shots at people as he left.",
+   "b": [
+    [
+     null,
+     {
+      "k": "quote",
+      "q": "That is it. I am done.",
+      "who": "BARRY SANDERS, 1999",
+      "src": "CBS NEWS"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "headline",
+      "kick": "THE STATEMENT",
+      "h": "NO SHOTS",
+      "sub": "HE BLAMED NO ONE \u00b7 THEN",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "He was fourteen hundred fifty-seven yards behind Walter Payton's career record. That is less than he averaged in a season.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "NFL CAREER RUSHING RECORD \u00b7 1999",
+      "items": [
+       [
+        "WALTER PAYTON",
+        16726
+       ],
+       [
+        "BARRY SANDERS",
+        15269,
+        1
+       ]
+      ],
+      "dec": 0,
+      "tag": "1,457 YARDS SHORT",
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ],
+    [
+     "less",
+     {
+      "k": "count",
+      "kick": "BARRY'S AVERAGE SEASON",
+      "n": 1527,
+      "sub": "15,269 YARDS \u00f7 10 SEASONS",
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Why? In his book, he wrote that the front office letting good players go, and not caring about winning, slammed him harder than any linebacker ever hit him.",
+   "b": [
+    [
+     null,
+     {
+      "k": "quote",
+      "q": "Slammed me harder than any linebacker had ever hit me in my entire career.",
+      "who": "BARRY SANDERS, \"NOW YOU SEE HIM\" (2003)",
+      "src": "ESPN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Chapter eight. After. He went into the Pro Football Hall of Fame in two thousand four. The Lions retired number twenty.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 8,
+      "name": "AFTER",
+      "year": "2004\u2013TODAY"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "headline",
+      "kick": "CLASS OF 2004",
+      "h": "HALL OF FAME",
+      "sub": "LIONS RETIRE NO. 20",
+      "src": "PROFOOTBALLHOF.COM \u00b7 WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "In twenty seventeen, he came back to the Lions as a team ambassador. And in twenty twenty-three, they put up a bronze statue of him outside Ford Field.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "FORD FIELD \u00b7 2023",
+      "h": "THE STATUE",
+      "sub": "TEAM AMBASSADOR SINCE 2017",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Final numbers: fifteen thousand two hundred sixty-nine yards. Ninety-nine rushing touchdowns. Five yards a carry. A thousand yards in all ten seasons, the first running back ever to do that.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "BARRY SANDERS \u00b7 CAREER",
+      "items": [
+       [
+        15269,
+        "RUSH YDS"
+       ],
+       [
+        99,
+        "RUSH TD"
+       ],
+       [
+        5.0,
+        "PER CARRY",
+        1
+       ]
+      ],
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ],
+    [
+     "a",
+     {
+      "k": "count",
+      "kick": "FIRST RB EVER",
+      "n": 10,
+      "sub": "1,000-YARD SEASONS IN 10 SEASONS",
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "In twenty thirteen, fans voted him onto the cover of Madden. And in twenty twenty-three, a documentary about his walk-away came out, called Bye Bye Barry.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "2013",
+      "h": "MADDEN COVER",
+      "sub": "VOTED IN BY FANS",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "headline",
+      "kick": "PRIME VIDEO \u00b7 2023",
+      "h": "BYE BYE BARRY",
+      "sub": "THE DOCUMENTARY",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "His two thousand fifty-three is still fourth on the all-time list, behind Eric Dickerson, Adrian Peterson, and Jamal Lewis.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "MOST RUSHING YARDS IN A SEASON",
+      "items": [
+       [
+        "ERIC DICKERSON \u00b7 1984",
+        2105
+       ],
+       [
+        "ADRIAN PETERSON \u00b7 2012",
+        2097
+       ],
+       [
+        "JAMAL LEWIS \u00b7 2003",
+        2066
+       ],
+       [
+        "BARRY SANDERS \u00b7 1997",
+        2053,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "And this month, Jahmyr Gibbs became only the second Lion ever with two thousand yards from scrimmage in a season. The other one is Barry.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DECEMBER 2026",
+      "h": "2,000 FROM SCRIMMAGE",
+      "sub": "LIONS EVER: BARRY SANDERS \u00b7 JAHMYR GIBBS",
+      "src": "BLEACHER REPORT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Chapter nine. The verdict. The case for the greatest exit: ten seasons, ten Pro Bowls, a thousand yards in all ten seasons. Four rushing titles. He left healthy, and on top.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 9,
+      "name": "THE VERDICT",
+      "year": "EXIT OR WHAT-IF?"
+     }
+    ],
+    [
+     "the",
+     {
+      "k": "vs",
+      "l": "GREATEST EXIT",
+      "r": "BIGGEST WHAT-IF",
+      "li": [
+       "10 SEASONS",
+       "10 PRO BOWLS",
+       "10 \u00d7 1,000 YARDS",
+       "4 RUSHING TITLES"
+      ],
+      "ri": [],
+      "keepR": 0
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Walter Payton piled up his sixteen thousand seven hundred twenty-six over thirteen seasons. Barry played ten.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "SEASONS PLAYED",
+      "items": [
+       [
+        "WALTER PAYTON",
+        13
+       ],
+       [
+        "BARRY SANDERS",
+        10,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "PROFOOTBALLHOF.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "The case for the what-if: one playoff win. Fourteen hundred fifty-seven yards from the record. And a year and a half after a two thousand yard season.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "GREATEST EXIT",
+      "r": "BIGGEST WHAT-IF",
+      "li": [
+       "10 SEASONS",
+       "10 PRO BOWLS",
+       "10 \u00d7 1,000 YARDS",
+       "4 RUSHING TITLES"
+      ],
+      "ri": [
+       "1 PLAYOFF WIN",
+       "1,457 YDS SHORT",
+       "18 MONTHS AFTER 2,053"
+      ],
+      "keepL": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Our take: greatest exit. He didn't need Payton's record to be the best runner most of us have ever seen.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "GREATEST EXIT",
+      "r": "BIGGEST WHAT-IF",
+      "li": [
+       "10 SEASONS",
+       "10 PRO BOWLS",
+       "10 \u00d7 1,000 YARDS",
+       "4 RUSHING TITLES"
+      ],
+      "ri": [
+       "1 PLAYOFF WIN",
+       "1,457 YDS SHORT",
+       "18 MONTHS AFTER 2,053"
+      ],
+      "keep": 1,
+      "win": "l",
+      "winDelay": 0.6
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "stamp",
+      "txt": "OUR TAKE: GREATEST EXIT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "So, was Barry right to walk away? Comment exit, or what-if.",
+   "b": [
+    [
+     null,
+     {
+      "k": "debate",
+      "a": "EXIT",
+      "b": "WHAT-IF"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Follow for more.",
+   "b": [
+    [
+     null,
+     {
+      "k": "end"
+     }
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "Nineteen ninety-seven. Barry Sanders just became the third man ever to run for two thousand. Next play. Second and eight. Handoff, and he's",
+  "Barry Sanders, Detroit Lions running back. Ten seasons, ten Pro Bowls. Then, at thirty-one, he quit by fax, fourteen hundred fifty-seven yards short of Walter Payton's record.",
+  "This is the whole story, from Wichita to that fax. The Heisman season, the two thousand yard year, the last game. And at the end, we settle it. Greatest exit in football, or the biggest what-if?",
+  "Chapter one. Barry Sanders was born on July sixteenth, nineteen sixty-eight, in Wichita, Kansas.",
+  "He was the seventh of eleven kids. His dad, William, was an Oklahoma Sooners fan.",
+  "In high school, at Wichita North, Barry rode his bike three miles each way to summer weightlifting.",
+  "And as a senior, he wasn't even the running back. He opened the year at wingback, and scored four touchdowns in the opener anyway.",
+  "A few games later, they finally gave him the ball. In his first start at running back, he ran for two hundred seventy-four yards.",
+  "Over his last seven games, he ran for fourteen hundred seventeen yards. More than ten yards a carry.",
+  "And the big schools didn't care. Only Iowa State and Tulsa really came after him.",
+  "Then an Oklahoma State assistant got a tip from an old coaching buddy in Wichita. When their assistant came to the house, Barry's dad, the Sooners fan, wouldn't shake his hand at first. Barry went anyway.",
+  "Chapter two. Oklahoma State. And there was a problem. The starting running back was Thurman Thomas, another future Hall of Famer.",
+  "So for two years, Barry waited. He got about every third series, and he returned kicks. In nineteen eighty-seven, he led the whole country in kickoff return average.",
+  "In nineteen eighty-seven at Nebraska, Oklahoma State lost thirty-five to nothing. Thomas ran for seven yards. Barry came in late and ran for sixty.",
+  "Then Thomas left for the NFL. Nineteen eighty-eight, first game. Barry takes the opening kickoff, and goes a hundred and one yards. Touchdown.",
+  "He ran for a hundred seventy-eight yards that day, too. And then it got silly.",
+  "He never ran for fewer than a hundred fifty-four yards in a game all season.",
+  "Three hundred four against Tulsa. Three hundred twenty at Kansas State. Three hundred twelve against Kansas.",
+  "At Nebraska, he ran for a hundred eighty-nine yards and four touchdowns. Oklahoma State scored forty-two points, the most any Tom Osborne team ever gave up. They still lost, sixty-three to forty-two.",
+  "Against Oklahoma, his dad's team, he made a defender miss and went sixty-seven yards for a touchdown.",
+  "Oklahoma State still lost, thirty-one to twenty-eight. A potential winning touchdown pass got dropped with forty-three seconds left.",
+  "The last regular season game was in Tokyo, Japan, against Texas Tech. Barry ran for three hundred thirty-two yards, and broke Marcus Allen's NCAA record for rushing yards in a season.",
+  "Final count: two thousand six hundred twenty-eight yards, and thirty-seven touchdowns. Four games over three hundred.",
+  "He won the Heisman Trophy with five hundred fifty-nine first-place votes. Second place got seventy.",
+  "Then in the Holiday Bowl, against Wyoming, he added two hundred twenty-two yards and five touchdowns. In three quarters.",
+  "Oklahoma State finished ten and two, eleventh in the country. And Barry was a unanimous All-American.",
+  "Chapter three. The draft. Oklahoma State was put on NCAA probation, so Barry left school a year early.",
+  "April, nineteen eighty-nine. Dallas takes Troy Aikman first. Green Bay takes Tony Mandarich second. And with the third pick, Detroit takes Barry Sanders.",
+  "Right after him came Derrick Thomas, and Deion Sanders. Four future Hall of Famers in the first five picks.",
+  "Then he held out all summer. He signed two days before the first game.",
+  "Chapter four. Rookie year. Week one, against the Phoenix Cardinals. His first NFL carry goes for eighteen yards.",
+  "He only got nine carries that day, for seventy-one yards and a touchdown. The Lions started two and nine.",
+  "Later that year, at Green Bay, he carried it thirty times for a hundred eighty-four yards.",
+  "Then they won their last five. Barry finished with fourteen hundred seventy yards. That was ten yards short of the rushing title.",
+  "He was Rookie of the Year anyway. And the next season, he won that rushing title, with thirteen hundred four yards.",
+  "Chapter five. The Lions. In nineteen ninety-one, Detroit went twelve and four, and won the division.",
+  "In the playoffs, they crushed Dallas. Fourth quarter, Barry takes it forty-seven yards. Touchdown.",
+  "Thirty-eight to six. It's the only playoff win of his career. A week later, Washington beat them forty-one to ten.",
+  "He also lost the ninety-one rushing title by fifteen yards. Emmitt Smith had fifteen sixty-three. Barry had fifteen forty-eight.",
+  "In ninety-three he played only eleven games, and the Lions still won the division. Then they lost a wild card game to Green Bay, twenty-eight to twenty-four.",
+  "Barry was the whole show. In nineteen ninety-four, against New England, he spun past two defenders on a thirty-nine yard touchdown.",
+  "That year he ran for eighteen hundred eighty-three yards, the most in the NFL. Two hundred thirty-seven of them came in one game, against Tampa Bay. A Lions record.",
+  "He was named Offensive Player of the Year for that season.",
+  "Then in the playoffs, at Green Bay, the Packers held him to minus one yard. The Lions lost, sixteen to twelve.",
+  "Fifteen hundred yards in ninety-five. Fifteen fifty-three, and another rushing title, in ninety-six. Every season, a thousand yards and a Pro Bowl.",
+  "From ninety-four to ninety-seven he ran for fifteen hundred yards or more four years in a row. No other back has done that. And in the playoffs? In ninety-five, they lost at Philadelphia, fifty-eight to thirty-seven.",
+  "Chapter six. Nineteen ninety-seven. And it started badly. Thirty-three yards in the opener. Twenty in week two.",
+  "Then he ran for over a hundred yards in fourteen straight games. That's an NFL record.",
+  "Two hundred fifteen against Tampa Bay. Two hundred sixteen against Indianapolis. And three runs of eighty yards or more in one season. No running back had ever done that.",
+  "Last game, against the Jets. He needs one hundred thirty-one yards for two thousand. After twelve carries, he has twenty-three.",
+  "Then a forty-seven yard run, on the last play of the third quarter. Then he gets to two thousand, on a two yard run, with about two minutes left.",
+  "Next play. Second and eight, from his own forty-four. Handoff to Sanders, and he's gone. Fifty-three yards, down to the Jets' three.",
+  "By the end of the fourth quarter alone, he had run for a hundred fourteen yards on ten carries, including the fifteen yard touchdown that put the Lions up.",
+  "Two thousand fifty-three yards. In nineteen ninety-seven, only the third man ever to run for two thousand in a season.",
+  "Barry said it was thrilling, exciting, and kind of humbling. And Eric Dickerson told him, welcome to the club.",
+  "Then the Lions just knelt on it three times. Thirteen to ten, and a playoff spot.",
+  "His linemen carried him off on their shoulders. And tackle Ray Roberts said of that fifty-three yarder, it was the most non-Barry run ever.",
+  "He shared the MVP with Brett Favre. Then the Lions lost in the first round of the playoffs again, at Tampa Bay.",
+  "Chapter seven. The exit. In ninety-eight, Barry ran for fourteen hundred ninety-one yards. The Lions went five and eleven.",
+  "His last game was at Baltimore, on December twenty-seventh, nineteen ninety-eight. Twenty-eight years ago today. His last three carries went for minus two, minus five, and minus one.",
+  "He later said he cried on the sideline that day, because he knew it was over.",
+  "The Lions had gone five and eleven in two of his last three seasons.",
+  "In late July, nineteen ninety-nine, the day before training camp, he faxed a statement to his hometown paper, the Wichita Eagle. He was retiring. He was thirty-one.",
+  "When a reporter found him at home, he said it plainly. That is it. I am done. His statement didn't blame anyone. He said he didn't want to take shots at people as he left.",
+  "He was fourteen hundred fifty-seven yards behind Walter Payton's career record. That is less than he averaged in a season.",
+  "Why? In his book, he wrote that the front office letting good players go, and not caring about winning, slammed him harder than any linebacker ever hit him.",
+  "Chapter eight. After. He went into the Pro Football Hall of Fame in two thousand four. The Lions retired number twenty.",
+  "In twenty seventeen, he came back to the Lions as a team ambassador. And in twenty twenty-three, they put up a bronze statue of him outside Ford Field.",
+  "Final numbers: fifteen thousand two hundred sixty-nine yards. Ninety-nine rushing touchdowns. Five yards a carry. A thousand yards in all ten seasons, the first running back ever to do that.",
+  "In twenty thirteen, fans voted him onto the cover of Madden. And in twenty twenty-three, a documentary about his walk-away came out, called Bye Bye Barry.",
+  "His two thousand fifty-three is still fourth on the all-time list, behind Eric Dickerson, Adrian Peterson, and Jamal Lewis.",
+  "And this month, Jahmyr Gibbs became only the second Lion ever with two thousand yards from scrimmage in a season. The other one is Barry.",
+  "Chapter nine. The verdict. The case for the greatest exit: ten seasons, ten Pro Bowls, a thousand yards in all ten seasons. Four rushing titles. He left healthy, and on top.",
+  "Walter Payton piled up his sixteen thousand seven hundred twenty-six over thirteen seasons. Barry played ten.",
+  "The case for the what-if: one playoff win. Fourteen hundred fifty-seven yards from the record. And a year and a half after a two thousand yard season.",
+  "Our take: greatest exit. He didn't need Payton's record to be the best runner most of us have ever seen.",
+  "So, was Barry right to walk away? Comment exit, or what-if.",
+  "Follow for more."
+ ],
+ "narration": "Nineteen ninety-seven. Barry Sanders just became the third man ever to run for two thousand. Next play. Second and eight. Handoff, and he's Barry Sanders, Detroit Lions running back. Ten seasons, ten Pro Bowls. Then, at thirty-one, he quit by fax, fourteen hundred fifty-seven yards short of Walter Payton's record. This is the whole story, from Wichita to that fax. The Heisman season, the two thousand yard year, the last game. And at the end, we settle it. Greatest exit in football, or the biggest what-if? Chapter one. Barry Sanders was born on July sixteenth, nineteen sixty-eight, in Wichita, Kansas. He was the seventh of eleven kids. His dad, William, was an Oklahoma Sooners fan. In high school, at Wichita North, Barry rode his bike three miles each way to summer weightlifting. And as a senior, he wasn't even the running back. He opened the year at wingback, and scored four touchdowns in the opener anyway. A few games later, they finally gave him the ball. In his first start at running back, he ran for two hundred seventy-four yards. Over his last seven games, he ran for fourteen hundred seventeen yards. More than ten yards a carry. And the big schools didn't care. Only Iowa State and Tulsa really came after him. Then an Oklahoma State assistant got a tip from an old coaching buddy in Wichita. When their assistant came to the house, Barry's dad, the Sooners fan, wouldn't shake his hand at first. Barry went anyway. Chapter two. Oklahoma State. And there was a problem. The starting running back was Thurman Thomas, another future Hall of Famer. So for two years, Barry waited. He got about every third series, and he returned kicks. In nineteen eighty-seven, he led the whole country in kickoff return average. In nineteen eighty-seven at Nebraska, Oklahoma State lost thirty-five to nothing. Thomas ran for seven yards. Barry came in late and ran for sixty. Then Thomas left for the NFL. Nineteen eighty-eight, first game. Barry takes the opening kickoff, and goes a hundred and one yards. Touchdown. He ran for a hundred seventy-eight yards that day, too. And then it got silly. He never ran for fewer than a hundred fifty-four yards in a game all season. Three hundred four against Tulsa. Three hundred twenty at Kansas State. Three hundred twelve against Kansas. At Nebraska, he ran for a hundred eighty-nine yards and four touchdowns. Oklahoma State scored forty-two points, the most any Tom Osborne team ever gave up. They still lost, sixty-three to forty-two. Against Oklahoma, his dad's team, he made a defender miss and went sixty-seven yards for a touchdown. Oklahoma State still lost, thirty-one to twenty-eight. A potential winning touchdown pass got dropped with forty-three seconds left. The last regular season game was in Tokyo, Japan, against Texas Tech. Barry ran for three hundred thirty-two yards, and broke Marcus Allen's NCAA record for rushing yards in a season. Final count: two thousand six hundred twenty-eight yards, and thirty-seven touchdowns. Four games over three hundred. He won the Heisman Trophy with five hundred fifty-nine first-place votes. Second place got seventy. Then in the Holiday Bowl, against Wyoming, he added two hundred twenty-two yards and five touchdowns. In three quarters. Oklahoma State finished ten and two, eleventh in the country. And Barry was a unanimous All-American. Chapter three. The draft. Oklahoma State was put on NCAA probation, so Barry left school a year early. April, nineteen eighty-nine. Dallas takes Troy Aikman first. Green Bay takes Tony Mandarich second. And with the third pick, Detroit takes Barry Sanders. Right after him came Derrick Thomas, and Deion Sanders. Four future Hall of Famers in the first five picks. Then he held out all summer. He signed two days before the first game. Chapter four. Rookie year. Week one, against the Phoenix Cardinals. His first NFL carry goes for eighteen yards. He only got nine carries that day, for seventy-one yards and a touchdown. The Lions started two and nine. Later that year, at Green Bay, he carried it thirty times for a hundred eighty-four yards. Then they won their last five. Barry finished with fourteen hundred seventy yards. That was ten yards short of the rushing title. He was Rookie of the Year anyway. And the next season, he won that rushing title, with thirteen hundred four yards. Chapter five. The Lions. In nineteen ninety-one, Detroit went twelve and four, and won the division. In the playoffs, they crushed Dallas. Fourth quarter, Barry takes it forty-seven yards. Touchdown. Thirty-eight to six. It's the only playoff win of his career. A week later, Washington beat them forty-one to ten. He also lost the ninety-one rushing title by fifteen yards. Emmitt Smith had fifteen sixty-three. Barry had fifteen forty-eight. In ninety-three he played only eleven games, and the Lions still won the division. Then they lost a wild card game to Green Bay, twenty-eight to twenty-four. Barry was the whole show. In nineteen ninety-four, against New England, he spun past two defenders on a thirty-nine yard touchdown. That year he ran for eighteen hundred eighty-three yards, the most in the NFL. Two hundred thirty-seven of them came in one game, against Tampa Bay. A Lions record. He was named Offensive Player of the Year for that season. Then in the playoffs, at Green Bay, the Packers held him to minus one yard. The Lions lost, sixteen to twelve. Fifteen hundred yards in ninety-five. Fifteen fifty-three, and another rushing title, in ninety-six. Every season, a thousand yards and a Pro Bowl. From ninety-four to ninety-seven he ran for fifteen hundred yards or more four years in a row. No other back has done that. And in the playoffs? In ninety-five, they lost at Philadelphia, fifty-eight to thirty-seven. Chapter six. Nineteen ninety-seven. And it started badly. Thirty-three yards in the opener. Twenty in week two. Then he ran for over a hundred yards in fourteen straight games. That's an NFL record. Two hundred fifteen against Tampa Bay. Two hundred sixteen against Indianapolis. And three runs of eighty yards or more in one season. No running back had ever done that. Last game, against the Jets. He needs one hundred thirty-one yards for two thousand. After twelve carries, he has twenty-three. Then a forty-seven yard run, on the last play of the third quarter. Then he gets to two thousand, on a two yard run, with about two minutes left. Next play. Second and eight, from his own forty-four. Handoff to Sanders, and he's gone. Fifty-three yards, down to the Jets' three. By the end of the fourth quarter alone, he had run for a hundred fourteen yards on ten carries, including the fifteen yard touchdown that put the Lions up. Two thousand fifty-three yards. In nineteen ninety-seven, only the third man ever to run for two thousand in a season. Barry said it was thrilling, exciting, and kind of humbling. And Eric Dickerson told him, welcome to the club. Then the Lions just knelt on it three times. Thirteen to ten, and a playoff spot. His linemen carried him off on their shoulders. And tackle Ray Roberts said of that fifty-three yarder, it was the most non-Barry run ever. He shared the MVP with Brett Favre. Then the Lions lost in the first round of the playoffs again, at Tampa Bay. Chapter seven. The exit. In ninety-eight, Barry ran for fourteen hundred ninety-one yards. The Lions went five and eleven. His last game was at Baltimore, on December twenty-seventh, nineteen ninety-eight. Twenty-eight years ago today. His last three carries went for minus two, minus five, and minus one. He later said he cried on the sideline that day, because he knew it was over. The Lions had gone five and eleven in two of his last three seasons. In late July, nineteen ninety-nine, the day before training camp, he faxed a statement to his hometown paper, the Wichita Eagle. He was retiring. He was thirty-one. When a reporter found him at home, he said it plainly. That is it. I am done. His statement didn't blame anyone. He said he didn't want to take shots at people as he left. He was fourteen hundred fifty-seven yards behind Walter Payton's career record. That is less than he averaged in a season. Why? In his book, he wrote that the front office letting good players go, and not caring about winning, slammed him harder than any linebacker ever hit him. Chapter eight. After. He went into the Pro Football Hall of Fame in two thousand four. The Lions retired number twenty. In twenty seventeen, he came back to the Lions as a team ambassador. And in twenty twenty-three, they put up a bronze statue of him outside Ford Field. Final numbers: fifteen thousand two hundred sixty-nine yards. Ninety-nine rushing touchdowns. Five yards a carry. A thousand yards in all ten seasons, the first running back ever to do that. In twenty thirteen, fans voted him onto the cover of Madden. And in twenty twenty-three, a documentary about his walk-away came out, called Bye Bye Barry. His two thousand fifty-three is still fourth on the all-time list, behind Eric Dickerson, Adrian Peterson, and Jamal Lewis. And this month, Jahmyr Gibbs became only the second Lion ever with two thousand yards from scrimmage in a season. The other one is Barry. Chapter nine. The verdict. The case for the greatest exit: ten seasons, ten Pro Bowls, a thousand yards in all ten seasons. Four rushing titles. He left healthy, and on top. Walter Payton piled up his sixteen thousand seven hundred twenty-six over thirteen seasons. Barry played ten. The case for the what-if: one playoff win. Fourteen hundred fifty-seven yards from the record. And a year and a half after a two thousand yard season. Our take: greatest exit. He didn't need Payton's record to be the best runner most of us have ever seen. So, was Barry right to walk away? Comment exit, or what-if. Follow for more."
+}

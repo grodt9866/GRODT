@@ -1,0 +1,387 @@
+[
+{
+"i": 0,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Nineteen ninety-seven. Only two men have ever run for two thousand yards. Barry Sanders just became the THIRD. Second and eight, his own forty-four. Handoff, and he's gone.",
+"clean": "Nineteen ninety-seven. Only two men have ever run for two thousand yards. Barry Sanders just became the third. Second and eight, his own forty-four. Handoff, and he's"
+},
+{
+"i": 1,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Barry Sanders was a running back for the Detroit Lions. Ten seasons, ten Pro Bowls. Then, at thirty-one, he quit... by FAX, fourteen hundred fifty-seven yards short of Walter Payton's record.",
+"clean": "Barry Sanders was a running back for the Detroit Lions. Ten seasons, ten Pro Bowls. Then, at thirty-one, he quit by fax, fourteen hundred fifty-seven yards short of Walter Payton's record."
+},
+{
+"i": 2,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] This is the whole story, from Wichita to that fax. The Heisman season, the two thousand yard year, the last game.",
+"clean": "This is the whole story, from Wichita to that fax. The Heisman season, the two thousand yard year, the last game."
+},
+{
+"i": 3,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] And at the end, we settle it. Greatest exit in football, or the biggest what-if?",
+"clean": "And at the end, we settle it. Greatest exit in football, or the biggest what-if?"
+},
+{
+"i": 4,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter one. Barry Sanders was born on July sixteenth, nineteen sixty-eight, in Wichita, Kansas.",
+"clean": "Chapter one. Barry Sanders was born on July sixteenth, nineteen sixty-eight, in Wichita, Kansas."
+},
+{
+"i": 5,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He was the seventh of eleven kids. His dad, William, was an Oklahoma Sooners fan.",
+"clean": "He was the seventh of eleven kids. His dad, William, was an Oklahoma Sooners fan."
+},
+{
+"i": 6,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] In high school, at Wichita North, Barry rode his bike THREE miles each way to summer weightlifting.",
+"clean": "In high school, at Wichita North, Barry rode his bike three miles each way to summer weightlifting."
+},
+{
+"i": 7,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] And as a senior, he wasn't EVEN the running back. He opened the year at wingback, and scored four touchdowns in the opener anyway.",
+"clean": "And as a senior, he wasn't even the running back. He opened the year at wingback, and scored four touchdowns in the opener anyway."
+},
+{
+"i": 8,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] A few games later, they finally gave him the ball. In his first start at running back, he ran for two hundred seventy-four yards.",
+"clean": "A few games later, they finally gave him the ball. In his first start at running back, he ran for two hundred seventy-four yards."
+},
+{
+"i": 9,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Over his last seven games, he ran for fourteen hundred seventeen yards. More than ten yards a carry.",
+"clean": "Over his last seven games, he ran for fourteen hundred seventeen yards. More than ten yards a carry."
+},
+{
+"i": 10,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] And the big schools didn't care. Only Iowa State and Tulsa really came after HIM.",
+"clean": "And the big schools didn't care. Only Iowa State and Tulsa really came after him."
+},
+{
+"i": 11,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then an Oklahoma State assistant got a tip from an old coaching buddy in Wichita. When their assistant came to the house, Barry's dad, the Sooners fan, wouldn't shake his hand at first. Barry went anyway.",
+"clean": "Then an Oklahoma State assistant got a tip from an old coaching buddy in Wichita. When their assistant came to the house, Barry's dad, the Sooners fan, wouldn't shake his hand at first. Barry went anyway."
+},
+{
+"i": 12,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter two. Oklahoma State. And there was a problem. The starting running back was Thurman Thomas, another future Hall of Famer.",
+"clean": "Chapter two. Oklahoma State. And there was a problem. The starting running back was Thurman Thomas, another future Hall of Famer."
+},
+{
+"i": 13,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] So for two years, Barry waited. He got about every third series, and he returned kicks. In nineteen eighty-seven, he led the whole country in kickoff return average.",
+"clean": "So for two years, Barry waited. He got about every third series, and he returned kicks. In nineteen eighty-seven, he led the whole country in kickoff return average."
+},
+{
+"i": 14,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] In nineteen eighty-seven at Nebraska, Oklahoma State lost thirty-five to nothing. Thomas ran for seven yards. Barry came in late and ran for sixty.",
+"clean": "In nineteen eighty-seven at Nebraska, Oklahoma State lost thirty-five to nothing. Thomas ran for seven yards. Barry came in late and ran for sixty."
+},
+{
+"i": 15,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then Thomas left for the NFL. Nineteen eighty-eight, first game. Barry takes the opening kickoff..., and goes a hundred and one yards. Touchdown.",
+"clean": "Then Thomas left for the NFL. Nineteen eighty-eight, first game. Barry takes the opening kickoff, and goes a hundred and one yards. Touchdown."
+},
+{
+"i": 16,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He ran for a hundred seventy-eight yards that day, too. And then it got SILLY.",
+"clean": "He ran for a hundred seventy-eight yards that day, too. And then it got silly."
+},
+{
+"i": 17,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He never ran for fewer than a hundred fifty-four yards in a game all season.",
+"clean": "He never ran for fewer than a hundred fifty-four yards in a game all season."
+},
+{
+"i": 18,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Three hundred four against Tulsa. Three hundred twenty at Kansas State. Three hundred twelve against Kansas.",
+"clean": "Three hundred four against Tulsa. Three hundred twenty at Kansas State. Three hundred twelve against Kansas."
+},
+{
+"i": 19,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] At Nebraska, he ran for a hundred eighty-nine yards and four touchdowns. Oklahoma State scored forty-two points, the most any Tom Osborne team ever gave up. They still lost, sixty-three to forty-two.",
+"clean": "At Nebraska, he ran for a hundred eighty-nine yards and four touchdowns. Oklahoma State scored forty-two points, the most any Tom Osborne team ever gave up. They still lost, sixty-three to forty-two."
+},
+{
+"i": 20,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Against Oklahoma, his dad's team, he made a defender miss and went sixty-seven yards for a touchdown.",
+"clean": "Against Oklahoma, his dad's team, he made a defender miss and went sixty-seven yards for a touchdown."
+},
+{
+"i": 21,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Oklahoma State still lost, thirty-one to twenty-eight. A potential winning touchdown pass got dropped with forty-three seconds left.",
+"clean": "Oklahoma State still lost, thirty-one to twenty-eight. A potential winning touchdown pass got dropped with forty-three seconds left."
+},
+{
+"i": 22,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] The last regular season game was in Tokyo, Japan, against Texas Tech. Barry ran for three hundred thirty-two yards, and broke Marcus Allen's NCAA record for rushing yards in a season.",
+"clean": "The last regular season game was in Tokyo, Japan, against Texas Tech. Barry ran for three hundred thirty-two yards, and broke Marcus Allen's NCAA record for rushing yards in a season."
+},
+{
+"i": 23,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Final count: two thousand six hundred twenty-eight yards, and thirty-seven touchdowns. Four games over three hundred.",
+"clean": "Final count: two thousand six hundred twenty-eight yards, and thirty-seven touchdowns. Four games over three hundred."
+},
+{
+"i": 24,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He won the Heisman Trophy with five hundred fifty-nine first-place votes. Second place got SEVENTY.",
+"clean": "He won the Heisman Trophy with five hundred fifty-nine first-place votes. Second place got seventy."
+},
+{
+"i": 25,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then in the Holiday Bowl, against Wyoming, he added two hundred twenty-two yards and five touchdowns. In three quarters.",
+"clean": "Then in the Holiday Bowl, against Wyoming, he added two hundred twenty-two yards and five touchdowns. In three quarters."
+},
+{
+"i": 26,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Oklahoma State finished ten and two, eleventh in the country. And Barry was a unanimous All-American.",
+"clean": "Oklahoma State finished ten and two, eleventh in the country. And Barry was a unanimous All-American."
+},
+{
+"i": 27,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter three. The draft. Oklahoma State was put on NCAA probation, so Barry left school a year early.",
+"clean": "Chapter three. The draft. Oklahoma State was put on NCAA probation, so Barry left school a year early."
+},
+{
+"i": 28,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] April, nineteen eighty-nine. Dallas takes Troy Aikman first. Green Bay takes Tony Mandarich second. And with the third pick, Detroit takes Barry Sanders.",
+"clean": "April, nineteen eighty-nine. Dallas takes Troy Aikman first. Green Bay takes Tony Mandarich second. And with the third pick, Detroit takes Barry Sanders."
+},
+{
+"i": 29,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Right after him came Derrick Thomas, and Deion Sanders. Four future Hall of Famers in the first five picks.",
+"clean": "Right after him came Derrick Thomas, and Deion Sanders. Four future Hall of Famers in the first five picks."
+},
+{
+"i": 30,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then he held out all summer. He signed two days before the first game.",
+"clean": "Then he held out all summer. He signed two days before the first game."
+},
+{
+"i": 31,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter four. Rookie year. Week one, against the Phoenix Cardinals. His first NFL carry goes for eighteen yards.",
+"clean": "Chapter four. Rookie year. Week one, against the Phoenix Cardinals. His first NFL carry goes for eighteen yards."
+},
+{
+"i": 32,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He only got nine carries that day, for seventy-one yards and a touchdown. The Lions started two and nine.",
+"clean": "He only got nine carries that day, for seventy-one yards and a touchdown. The Lions started two and nine."
+},
+{
+"i": 33,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Later that year, at Green Bay, he carried it thirty times for a hundred eighty-four yards.",
+"clean": "Later that year, at Green Bay, he carried it thirty times for a hundred eighty-four yards."
+},
+{
+"i": 34,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then they won their last five. Barry finished with fourteen hundred seventy yards. That was ten yards short of the rushing title.",
+"clean": "Then they won their last five. Barry finished with fourteen hundred seventy yards. That was ten yards short of the rushing title."
+},
+{
+"i": 35,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He was Rookie of the Year anyway. And the next season, he won that rushing title, with thirteen hundred four yards.",
+"clean": "He was Rookie of the Year anyway. And the next season, he won that rushing title, with thirteen hundred four yards."
+},
+{
+"i": 36,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter five. The Lions. In nineteen ninety-one, Detroit went twelve and four, and won the division.",
+"clean": "Chapter five. The Lions. In nineteen ninety-one, Detroit went twelve and four, and won the division."
+},
+{
+"i": 37,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] In the playoffs, they crushed Dallas. Fourth quarter, Barry takes it forty-seven yards. Touchdown.",
+"clean": "In the playoffs, they crushed Dallas. Fourth quarter, Barry takes it forty-seven yards. Touchdown."
+},
+{
+"i": 38,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Thirty-eight to six. It's the only playoff win of his career. A week later, Washington beat them forty-one to ten.",
+"clean": "Thirty-eight to six. It's the only playoff win of his career. A week later, Washington beat them forty-one to ten."
+},
+{
+"i": 39,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] In ninety-three he played only eleven games, and the Lions still won the division. Then they lost a wild card game to Green Bay, twenty-eight to twenty-four.",
+"clean": "In ninety-three he played only eleven games, and the Lions still won the division. Then they lost a wild card game to Green Bay, twenty-eight to twenty-four."
+},
+{
+"i": 40,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Barry was the whole show. In nineteen ninety-four, against New England, he spun past two defenders on a thirty-nine yard touchdown.",
+"clean": "Barry was the whole show. In nineteen ninety-four, against New England, he spun past two defenders on a thirty-nine yard touchdown."
+},
+{
+"i": 41,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] That year he ran for eighteen hundred eighty-three yards, the most in the NFL. Two hundred thirty-seven of them came in one game, against Tampa Bay. A Lions record.",
+"clean": "That year he ran for eighteen hundred eighty-three yards, the most in the NFL. Two hundred thirty-seven of them came in one game, against Tampa Bay. A Lions record."
+},
+{
+"i": 42,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then in the playoffs, at Green Bay, the Packers held him to MINUS one yard. The Lions lost, sixteen to twelve.",
+"clean": "Then in the playoffs, at Green Bay, the Packers held him to minus one yard. The Lions lost, sixteen to twelve."
+},
+{
+"i": 43,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Fifteen hundred yards in ninety-five. Fifteen fifty-three, and another rushing title, in ninety-six. Every season, a thousand yards and a Pro Bowl.",
+"clean": "Fifteen hundred yards in ninety-five. Fifteen fifty-three, and another rushing title, in ninety-six. Every season, a thousand yards and a Pro Bowl."
+},
+{
+"i": 44,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] From ninety-four to ninety-seven he ran for fifteen hundred yards or more four years in a row. No other back has done that. And in the playoffs? In ninety-five, they lost at Philadelphia, fifty-eight to thirty-seven.",
+"clean": "From ninety-four to ninety-seven he ran for fifteen hundred yards or more four years in a row. No other back has done that. And in the playoffs? In ninety-five, they lost at Philadelphia, fifty-eight to thirty-seven."
+},
+{
+"i": 45,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter six. Nineteen ninety-seven. And it started badly. Thirty-three yards in the opener. Twenty in week two.",
+"clean": "Chapter six. Nineteen ninety-seven. And it started badly. Thirty-three yards in the opener. Twenty in week two."
+},
+{
+"i": 46,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then he ran for over a hundred yards in FOURTEEN straight games. That's an NFL record.",
+"clean": "Then he ran for over a hundred yards in fourteen straight games. That's an NFL record."
+},
+{
+"i": 47,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Two hundred fifteen against Tampa Bay. Two hundred sixteen against Indianapolis. And three runs of eighty yards or more in one season. No running back had ever done that.",
+"clean": "Two hundred fifteen against Tampa Bay. Two hundred sixteen against Indianapolis. And three runs of eighty yards or more in one season. No running back had ever done that."
+},
+{
+"i": 48,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Last game, against the Jets. He needs one hundred thirty-one yards for two thousand. After twelve carries, he has twenty-three.",
+"clean": "Last game, against the Jets. He needs one hundred thirty-one yards for two thousand. After twelve carries, he has twenty-three."
+},
+{
+"i": 49,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then a forty-seven yard run, on the last play of the third quarter. Then he gets to two thousand, on a two yard run, with about two minutes left.",
+"clean": "Then a forty-seven yard run, on the last play of the third quarter. Then he gets to two thousand, on a two yard run, with about two minutes left."
+},
+{
+"i": 50,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Next play. Second and eight, from his own forty-four. Handoff to Sanders, and he's gone. FIFTY-THREE yards, down to the Jets' three.",
+"clean": "Next play. Second and eight, from his own forty-four. Handoff to Sanders, and he's gone. Fifty-three yards, down to the Jets' three."
+},
+{
+"i": 51,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] By the end of the fourth quarter alone, he had run for a hundred fourteen yards on ten carries, including the fifteen yard touchdown that put the Lions up.",
+"clean": "By the end of the fourth quarter alone, he had run for a hundred fourteen yards on ten carries, including the fifteen yard touchdown that put the Lions up."
+},
+{
+"i": 52,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Two thousand fifty-three yards. In nineteen ninety-seven, only the third man ever to run for two thousand in a season.",
+"clean": "Two thousand fifty-three yards. In nineteen ninety-seven, only the third man ever to run for two thousand in a season."
+},
+{
+"i": 53,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Barry said it was thrilling, exciting, and kind of humbling. And Eric Dickerson told him, welcome to the club.",
+"clean": "Barry said it was thrilling, exciting, and kind of humbling. And Eric Dickerson told him, welcome to the club."
+},
+{
+"i": 54,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Then the Lions just knelt on it three times. Thirteen to ten, and a playoff spot.",
+"clean": "Then the Lions just knelt on it three times. Thirteen to ten, and a playoff spot."
+},
+{
+"i": 55,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] His linemen carried him off on their shoulders. And tackle Ray Roberts said of that fifty-three yarder, it was the most non-Barry run ever.",
+"clean": "His linemen carried him off on their shoulders. And tackle Ray Roberts said of that fifty-three yarder, it was the most non-Barry run ever."
+},
+{
+"i": 56,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He shared the MVP with Brett Favre. Then the Lions lost in the first round of the playoffs again, at Tampa Bay.",
+"clean": "He shared the MVP with Brett Favre. Then the Lions lost in the first round of the playoffs again, at Tampa Bay."
+},
+{
+"i": 57,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter seven. The exit. In ninety-eight, Barry ran for fourteen hundred ninety-one yards. The Lions went five and eleven.",
+"clean": "Chapter seven. The exit. In ninety-eight, Barry ran for fourteen hundred ninety-one yards. The Lions went five and eleven."
+},
+{
+"i": 58,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] His last game was at Baltimore, on December twenty-seventh, nineteen ninety-eight. Twenty-eight years ago today. His last three carries went for minus two, minus five, and minus one.",
+"clean": "His last game was at Baltimore, on December twenty-seventh, nineteen ninety-eight. Twenty-eight years ago today. His last three carries went for minus two, minus five, and minus one."
+},
+{
+"i": 59,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He later said he CRIED on the sideline that day, because he knew it was over.",
+"clean": "He later said he cried on the sideline that day, because he knew it was over."
+},
+{
+"i": 60,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] The Lions had gone five and eleven in two of his last three seasons.",
+"clean": "The Lions had gone five and eleven in two of his last three seasons."
+},
+{
+"i": 61,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] In late July, nineteen ninety-nine, the day before training camp, he faxed a statement to his hometown paper, the Wichita Eagle. He was retiring. He was thirty-one.",
+"clean": "In late July, nineteen ninety-nine, the day before training camp, he faxed a statement to his hometown paper, the Wichita Eagle. He was retiring. He was thirty-one."
+},
+{
+"i": 62,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] When a reporter found him at home, he said it plainly. That is it. I am DONE. His statement didn't blame anyone. He said he didn't want to take shots at people as he left.",
+"clean": "When a reporter found him at home, he said it plainly. That is it. I am done. His statement didn't blame anyone. He said he didn't want to take shots at people as he left."
+},
+{
+"i": 63,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He was fourteen hundred fifty-seven yards behind Walter Payton's career record. That is less than he averaged in a season.",
+"clean": "He was fourteen hundred fifty-seven yards behind Walter Payton's career record. That is less than he averaged in a season."
+},
+{
+"i": 64,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Why? In his book, he wrote that the front office letting good players go, and not caring about winning, slammed him harder than any linebacker ever hit him.",
+"clean": "Why? In his book, he wrote that the front office letting good players go, and not caring about winning, slammed him harder than any linebacker ever hit him."
+},
+{
+"i": 65,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter eight. After. He went into the Pro Football Hall of Fame in two thousand four. The Lions retired number twenty.",
+"clean": "Chapter eight. After. He went into the Pro Football Hall of Fame in two thousand four. The Lions retired number twenty."
+},
+{
+"i": 66,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] In twenty seventeen, he came back to the Lions as a team ambassador. And in twenty twenty-three, they put up a bronze statue of him outside Ford Field.",
+"clean": "In twenty seventeen, he came back to the Lions as a team ambassador. And in twenty twenty-three, they put up a bronze statue of him outside Ford Field."
+},
+{
+"i": 67,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Final numbers: fifteen thousand two hundred sixty-nine yards. Ninety-nine rushing touchdowns. Five yards a carry. A thousand yards in all ten seasons, the first running back ever to do that.",
+"clean": "Final numbers: fifteen thousand two hundred sixty-nine yards. Ninety-nine rushing touchdowns. Five yards a carry. A thousand yards in all ten seasons, the first running back ever to do that."
+},
+{
+"i": 68,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] In twenty thirteen, fans voted him onto the cover of Madden. And in twenty twenty-three, a documentary about his walk-away came out, called Bye Bye Barry.",
+"clean": "In twenty thirteen, fans voted him onto the cover of Madden. And in twenty twenty-three, a documentary about his walk-away came out, called Bye Bye Barry."
+},
+{
+"i": 69,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] His two thousand fifty-three is still fourth on the all-time list, behind Eric Dickerson, Adrian Peterson, and Jamal Lewis.",
+"clean": "His two thousand fifty-three is still fourth on the all-time list, behind Eric Dickerson, Adrian Peterson, and Jamal Lewis."
+},
+{
+"i": 70,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] And this month, Jahmyr Gibbs became only the second Lion with two thousand yards from scrimmage in a season. The first was Barry, in ninety-seven.",
+"clean": "And this month, Jahmyr Gibbs became only the second Lion with two thousand yards from scrimmage in a season. The first was Barry, in ninety-seven."
+},
+{
+"i": 71,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter nine. The verdict. The case for the greatest exit: ten seasons, ten Pro Bowls, ten thousand-yard seasons. Four rushing titles. He left healthy, and on top.",
+"clean": "Chapter nine. The verdict. The case for the greatest exit: ten seasons, ten Pro Bowls, ten thousand-yard seasons. Four rushing titles. He left healthy, and on top."
+},
+{
+"i": 72,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Walter Payton piled up his sixteen thousand seven hundred twenty-six over thirteen seasons. Barry played TEN.",
+"clean": "Walter Payton piled up his sixteen thousand seven hundred twenty-six over thirteen seasons. Barry played ten."
+},
+{
+"i": 73,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] The case for the what-if: one playoff win. Fourteen hundred fifty-seven yards from the record. And one year after a two thousand yard season.",
+"clean": "The case for the what-if: one playoff win. Fourteen hundred fifty-seven yards from the record. And one year after a two thousand yard season."
+},
+{
+"i": 74,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Our take... GREATEST exit. He didn't NEED Payton's record to be the best runner most of us have ever seen.",
+"clean": "Our take: greatest exit. He didn't need Payton's record to be the best runner most of us have ever seen."
+},
+{
+"i": 75,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] So, was Barry right to walk away? Comment exit, or what-if.",
+"clean": "So, was Barry right to walk away? Comment exit, or what-if."
+},
+{
+"i": 76,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Follow for more.",
+"clean": "Follow for more."
+}
+]

@@ -1,0 +1,47 @@
+[
+{
+"i": 0,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Nineteen ninety-seven. Barry Sanders just became the third man ever to run for two thousand. Next play. Second and eight. Handoff, and he's gone.",
+"clean": "Nineteen ninety-seven. Barry Sanders just became the third man ever to run for two thousand. Next play. Second and eight. Handoff, and he's"
+},
+{
+"i": 1,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Barry Sanders, Detroit Lions running back. Ten seasons, ten Pro Bowls. Then, at thirty-one, he quit... by FAX, fourteen hundred fifty-seven yards short of Walter Payton's record.",
+"clean": "Barry Sanders, Detroit Lions running back. Ten seasons, ten Pro Bowls. Then, at thirty-one, he quit by fax, fourteen hundred fifty-seven yards short of Walter Payton's record."
+},
+{
+"i": 2,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] This is the whole story, from Wichita to that fax. The Heisman season, the two thousand yard year, the last game. And at the end, we settle it. Greatest exit in football, or the biggest what-if?",
+"clean": "This is the whole story, from Wichita to that fax. The Heisman season, the two thousand yard year, the last game. And at the end, we settle it. Greatest exit in football, or the biggest what-if?"
+},
+{
+"i": 38,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He also lost the ninety-one rushing title by FIFTEEN yards. Emmitt Smith had fifteen sixty-three. Barry had fifteen forty-eight.",
+"clean": "He also lost the ninety-one rushing title by fifteen yards. Emmitt Smith had fifteen sixty-three. Barry had fifteen forty-eight."
+},
+{
+"i": 42,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He was named Offensive Player of the Year for that season.",
+"clean": "He was named Offensive Player of the Year for that season."
+},
+{
+"i": 71,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] And this month, Juh-MEER Gibbs became only the second Lion ever with two thousand yards from scrimmage in a season. The other one is Barry.",
+"clean": "And this month, Jahmyr Gibbs became only the second Lion ever with two thousand yards from scrimmage in a season. The other one is Barry."
+},
+{
+"i": 72,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] Chapter nine. The verdict. The case for the greatest exit: ten seasons, ten Pro Bowls, a thousand yards in all ten seasons. Four rushing titles. He left healthy, and on top.",
+"clean": "Chapter nine. The verdict. The case for the greatest exit: ten seasons, ten Pro Bowls, a thousand yards in all ten seasons. Four rushing titles. He left healthy, and on top."
+},
+{
+"i": 74,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] The case for the what-if: one playoff win. Fourteen hundred fifty-seven yards from the record. And a year and a half after a two thousand yard season.",
+"clean": "The case for the what-if: one playoff win. Fourteen hundred fifty-seven yards from the record. And a year and a half after a two thousand yard season."
+},
+{
+"i": 34,
+"text": "[speak in a low, relaxed, conversational voice, like a guy telling his buddy about a football game] He was Rookie of the Year anyway. And the next season, he won that rushing title, with thirteen hundred four yards.",
+"clean": "He was Rookie of the Year anyway. And the next season, he won that rushing title, with thirteen hundred four yards."
+}
+]

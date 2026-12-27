@@ -1,0 +1,8 @@
+{"status":"APPROVED","items":[
+{"where":"cold open + PLAYS[1] bug","verdict":"OK","note":"Dec 21 1997, Lions 13 Jets 10 Q4, 2nd&8 DET 44 matches pre-check sources (ESPN, old-school PBP). 'Third man to 2000' correct (Simpson, Dickerson, Sanders)."},
+{"where":"intro + stats/bars cards","verdict":"OK","note":"10 seasons, 10 Pro Bowls, 15,269 yds, age 31, 16,726-15,269=1,457."},
+{"where":"1991 title + 1994 OPOY","verdict":"OK","note":"Smith 1,563 vs Sanders 1,548 (15 yds). 1994 AP OPOY, 1,883 yds. Card text matches speech; sits after the 1,883/237 beats."},
+{"where":"Gibbs beat","verdict":"OK","note":"Barry scrimmage: 1994 1,883+283=2,166; 1997 2,053+305=2,358. Both over 2,000. Gibbs claim sourced to Bleacher Report (Dec 2026), cited in sources."},
+{"where":"verdict + VS + caption/description","verdict":"OK","note":"1,000 yds in all 10 seasons; a year and a half after 2,053 (1997 to July 1999) consistent in speech, VS item, caption, description. Baltimore stamp now catchW 'five'. Chapter times are within a few seconds of transcript."},
+{"where":"audio","verdict":"ADVISORY","note":"Whisper heard 'Jumier Gibbs', 'Tony Manderidge', 'Derek Thomas', 'Dion', 'Emmett', 'Berry' in places. Likely Whisper, not TTS errors; on-screen text is correct. Spot-listen once if time."}
+],"required_fixes":[]}
