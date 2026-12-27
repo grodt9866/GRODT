@@ -551,6 +551,22 @@
    "flow_credits": "32 at start, 1 Veo 3.1 Lite take = 10 (read on screen), 22 left",
    "result": "DRAFT (not scheduled), product link tagged (AeroPro Coil Roofing Nailer), AI label on, saved Dec 26 8:51 PM. Slot Dec 27 6PM empty; no saved draft has passed 7. Fix: new clip with the glove on the handle the whole time and a new set-down angle (e.g. on a shingle bundle), on fresh daily credits",
    "link_check": "Dec 25 6AM M12 post 7723120073438661901: anchors present"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "6PM (planned, retry after Kai's 'Fix')",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "229.95 on the live listing Dec 26 9:05 PM, free shipping, no crossed-out price -> 'Under $230'",
+   "fix": "Downloads folder connected to this task (Kai allowed it Dec 26 ~9 PM)",
+   "motion": "new clip E (Veo 3.1 Lite, 10 credits read on screen): first-person walk to the tailgate, glove on the handle the whole clip, set down on a shingle bundle; cut with A (milk, camera arc) and B (held by grip, 0-1.5 and 4-8 s only)",
+   "motion_check": "A PASS 100%, B PASS 100%, E PASS 100%",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Under two thirty. Tap the link. (Edward, speed 1.0, 10.7 s)",
+   "audrey": "R1 6.05 (product accuracy pass; jug swaps from full to clear in clip D, nose pressed on shingle reads as working, finger on trigger, one held framing repeated) -> free fix (dropped D and the set-down, tighter crops) 5.75 raw with ai_giveaway cap, product accuracy FAIL (badge letters warp ~4.5 s and ~9 s, garbled magazine label, top cap comes and goes). Not rounded",
+   "flow_credits": "22 at start, 1 take = 10, about 12 left",
+   "music": "none",
+   "check": "not run (gate failed first)",
+   "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Slot Dec 27 6PM empty. Cut saved on the Mac as Downloads/AeroPro_Dec27_v2_not_posted.mp4. Fix: AeroPro has failed 6 Audrey rounds in 2 nights, all on the same three stills and the held-nailer framing; move to the next product (Rhino truck-bed straps) for Dec 27 6PM"
   }
  ],
  "sellers": {
