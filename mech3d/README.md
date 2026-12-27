@@ -2,7 +2,7 @@
 Templates: `lifeline/` (self-retracting lifeline) and `saw-brake/` (table saw that stops on skin; the newer and more complete one). Copy one, never edit it in place.
 
 1. `cp -r <clone>/mech3d/saw-brake /home/claude/saw/three && cd /home/claude/saw/three && npm i three esbuild puppeteer-core` (rend.mjs has this path written in it; change both if you move it). `script.json` and `words.py` live one folder up, in /home/claude/saw.
-2. Voice: one Speko Edward clip per line into raw/raw_N.wav, then brands/benchwarmer/video/voice.py and place.py (sets each line's start), then `words.py vot.wav words.json` and `caps.py` for the captions.
+2. Voice: one Speko Edward clip per line (EDWARD'S DELIVERY, playbooks/short.md) into raw/raw_N.wav, then brands/benchwarmer/video/voice.py and place.py (sets each line's start), then `words.py vot.wav words.json` and `caps.py` for the captions.
 3. `scene.js` = parts, materials, lights, flying bits. `main.js` = timeline (key moments at the top), cameras, labels. Build parts to the real layout, and check which way everything turns and what pushes what.
 4. Look before rendering: `npx esbuild main.js --bundle --format=iife --outfile=bundle.js && PREVIEW=1 node rend.mjs s snap 0 1.5 3 ...` (about 1.6 s a still). Fix everything on stills.
 5. Sound: cues.json + `kitmix.py` (music bed at .2, not the kit's .55), then `mixfx.py` (tool sounds). The VOICE ALWAYS WINS check in short.md applies.
