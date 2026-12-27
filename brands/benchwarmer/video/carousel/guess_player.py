@@ -14,6 +14,8 @@ data.json: see example-guess-player.json
   hook     {"text": max 8 words, the strangest true thing about him, "icon"}: the cover. Never repeat it as a clue
   pose     optional per clue and for the answer: carry, low, hug, show, punch, stand (a different one on every slide)
   ask      last-slide question, max 6 words
+  level    optional cover difficulty: EASY, MEDIUM or HARD, rated honestly (Scout, Dec 27, 2026: every top guess-the-player
+           cover shows one; knowledge/similar-pages-2026-12-23.md)
 """
 import json, re, sys
 
@@ -165,7 +167,7 @@ def slides(d):
     add = lambda svg, txt, vis: out.append({'kind': 'gtp', 'svg': svg, 'text': plain(txt), 'visual': vis})
     top = lambda t: f'<text x="70" y="236" font-family="Anton" font-size="52" fill="{OR}" letter-spacing="2">{t}</text>'
     h = d['hook']
-    add(page(f'<rect x="70" y="186" width="{500 + 22 * len(str(d["n"]))}" height="78" rx="12" fill="{OR}"/><text x="94" y="246" font-family="Anton" font-size="58" fill="{INK}">GUESS THE PLAYER #{d["n"]}</text>' + text(h['text'], 70, 414, 146, 880, most=2)
+    add(page(f'<rect x="70" y="186" width="{500 + 22 * len(str(d["n"])) + (27 * (len(d["level"]) + 3) if d.get("level") else 0)}" height="78" rx="12" fill="{OR}"/><text x="94" y="246" font-family="Anton" font-size="58" fill="{INK}">GUESS THE PLAYER #{d["n"]}{" · " + esc(d["level"].upper()) if d.get("level") else ""}</text>' + text(h['text'], 70, 414, 146, 880, most=2)
              + f'<text x="70" y="662" font-family="Anton" font-size="46" fill="#c3ccd4">KNOW IT ALREADY? COMMENT YOUR SLIDE NUMBER</text>',
              figure(c, 0, pose=h.get('pose', 'show'), prop=art(h)), 740, 1.14, 480),
         f'Guess the player #{d["n"]}. {h["text"]}', 'black outline of a player holding the hook object, question mark on his chest')
