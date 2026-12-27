@@ -567,6 +567,17 @@
    "music": "none",
    "check": "not run (gate failed first)",
    "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Slot Dec 27 6PM empty. Cut saved on the Mac as Downloads/AeroPro_Dec27_v2_not_posted.mp4. Fix: AeroPro has failed 6 Audrey rounds in 2 nights, all on the same three stills and the held-nailer framing; move to the next product (Rhino truck-bed straps) for Dec 27 6PM"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "6PM",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "video": "aeropro-nailer-v4.mp4 (the Dec 26 8:51 PM draft)",
+   "audrey": "6.65, product accuracy PASS. Under 7: scheduled anyway because Kai asked on Dec 26, 10:20 PM: \"get the nailer video out\". One-time exception, the 7+ gate is unchanged",
+   "music": "Quick Slice (Muspace Lofi), TikTok Unlimited tab, -15 dB",
+   "check": "music copyright check and content check lite: No issues found",
+   "result": "SCHEDULED Dec 27 6:00 PM (GMT-7) Denver, badge read in Posts; product link re-tagged after the sound edit and showing in the preview, AI label on"
   }
  ],
  "sellers": {
