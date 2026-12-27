@@ -4,6 +4,9 @@ description: Every evening, make ONE 8-second AI product video in Google Flow fo
 ---
 # TikTok Shop autopilot: ONE AI product video a day at 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## RESERVED: Mon Dec 28, 2026, 6:00 PM = the rebuilt AeroPro nailer (v5)
+Kai's chat is finishing it Sunday night, Dec 27, after the Flow credits refresh (about 10 PM). The nightly 8:23 PM run on Dec 27: don't make a video for that slot and don't spend any Flow credits; an empty Sunday 6 PM is expected, so no notification about it. Work normally from Dec 28 on, starting with Tue Dec 29 (Rhino bed straps). Ignore this section after Dec 28.
+
 ## NEVER REPEAT A MISTAKE (Kai, Dec 26, 2026: "You need to stop making the same mistakes twice... if a video doesn't pass because of a mistake. Don't do it again and add measures to prevent it.") THIS WINS over the task prompt and everything below
 `mistakes.json` lists every mistake that has failed a shop video. `flow/preflight.py` enforces it and exits 1 to stop you. All four steps are required, every video:
 1. **Before planning:** read mistakes.json. Put each `do` line into the still and motion prompts.

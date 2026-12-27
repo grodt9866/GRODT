@@ -21,10 +21,10 @@
   {
    "id": "garbled-lettering",
    "stage": "both",
-   "times": 9,
+   "times": 10,
    "last": "2026-12-26",
    "what": "Brand badge, model number or label text warps or turns to gibberish",
-   "do": "Brand badge spelled right in every frame at full zoom; turn small print away from camera or crop it out"
+   "do": "Brand badge spelled right in every frame at full zoom; turn small print away from camera or crop it out. On the finished cut, zoom the badge about 5 times a second while the product moves: a smear of half a second got past the review on Dec 26"
   },
   {
    "id": "caption-on-product",

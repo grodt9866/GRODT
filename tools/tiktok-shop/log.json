@@ -577,17 +577,17 @@
    "audrey": "6.65, product accuracy PASS. Under 7: scheduled anyway because Kai asked on Dec 26, 10:20 PM: \"get the nailer video out\". One-time exception, the 7+ gate is unchanged",
    "music": "Quick Slice (Muspace Lofi), TikTok Unlimited tab, -15 dB",
    "check": "music copyright check and content check lite: No issues found",
-   "result": "SCHEDULED Dec 27 6:00 PM (GMT-7) Denver, badge read in Posts; product link re-tagged after the sound edit and showing in the preview, AI label on"
+   "result": "PULLED Dec 26 about 11:10 PM at Kai's request ('Fix it'): it never posted. Backup: the Mac's Downloads/nailer-v5/aeropro-nailer-v4-backup.mp4 (576x1024). Zoomed frames show the badge letters smear about 3.5-4.0 s, so product accuracy was NOT a clean pass: never repost it"
   },
   {
    "date": "2026-12-26",
-   "slot": "none (v5 rebuild, Kai: \"Fix them\")",
+   "slot": "2026-12-28 6PM (reserved for v5)",
    "product": "AeroPro CN45N 15-degree coil roofing nailer",
    "product_id": "1732058412575068186",
    "price": "229.95, free shipping, read on the listing Dec 26 about 10:35 PM",
    "stills": "FOUR GOOD STILLS, all passed preflight still, reuse them: Flow project 'Dec 25 - 20:25', and the Mac's Downloads: Edit_nailer_canister_label_67a12525.jpg (full jug + nailer), nailer_carry_fixed.jpg (Flow uploads only; correct grip), Roofing_nailer_on_plywood_sheet_cc69efef.jpg (coil), Editing_nailer_photo_instructions_95326238.jpg (compressor)",
-   "clips": "Downloads/nailer-v5. N1 and N4 fail motion (locked camera); N2 passes motion but grows a second red piece by the fingers; N1b (hook) moves well about 1.5-5 s but freezes at both ends, so the raw clip fails the motion check. Coil clip failed on Google's side (refunded)",
-   "flow_credits": "52 at 10:32 PM although 12 were left about 9:30 PM, so the daily 50 seems to refresh around 10 PM Denver, not midnight (one observation). 12 left",
+   "clips": "Downloads/nailer-v5. N1 and N4 fail motion (locked camera); N2 passes motion but grows a second red piece by the fingers; N1b (hook) moves well about 1.5-5 s but freezes at both ends, so the raw clip fails the motion check. Coil clip failed on Google's side (refunded). N1c.mp4 (hook, 'physically orbits' wording) PASSES motion 80%: use only about 0-1.2 s and 5.8-7.9 s, the nailer fades in like a ghost near 5 s",
+   "flow_credits": "52 at 10:32 PM although 12 were left about 9:30 PM, so the daily 50 seems to refresh around 10 PM Denver, not midnight (one observation). 12 left, then 2 left after N1c",
    "audrey": "not run",
    "result": "NOT SCHEDULED: stopped at the motion and accuracy checks. Next: with fresh credits, animate the four stills with the 'physically orbits in a wide arc' wording, one clip first, then the rest",
    "script": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. You'll need a compressor. Under two hundred thirty dollars. Tap the link."
