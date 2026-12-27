@@ -1,0 +1,953 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "Won by twenty-one on Sunday. Eliminated Monday night. How much can one Jets fan take?",
+   "start": 0.0,
+   "end": 4.54
+  },
+  {
+   "i": 1,
+   "text": "His dad watched Joe Namath guarantee a Super Bowl, and win it. They've never been back.",
+   "start": 4.69,
+   "end": 8.696
+  },
+  {
+   "i": 2,
+   "text": "At eight, his Jets are up ten to nothing in the AFC title game. Then six turnovers. Denver wins.",
+   "start": 8.846,
+   "end": 14.454
+  },
+  {
+   "i": 3,
+   "text": "At twelve, a forty-one to nothing playoff win! The next week, they lose by twenty.",
+   "start": 14.604,
+   "end": 18.957
+  },
+  {
+   "i": 4,
+   "text": "At fourteen, their kicker misses two go-ahead kicks late in the game. They lose in overtime.",
+   "start": 19.107,
+   "end": 23.788
+  },
+  {
+   "i": 5,
+   "text": "At nineteen, they lead at halftime of the AFC title game. They lose by thirteen.",
+   "start": 23.938,
+   "end": 28.512
+  },
+  {
+   "i": 6,
+   "text": "At twenty, they beat Peyton, they beat Brady, and lose the AFC title game again. Their last playoff game.",
+   "start": 28.662,
+   "end": 34.406
+  },
+  {
+   "i": 7,
+   "text": "At twenty-two, on Thanksgiving, the quarterback runs into his own lineman's butt. Fumble. Touchdown, Patriots.",
+   "start": 34.556,
+   "end": 40.087
+  },
+  {
+   "i": 8,
+   "text": "At thirty-five, his defense goes a whole season without one interception.",
+   "start": 40.237,
+   "end": 43.848
+  },
+  {
+   "i": 9,
+   "text": "At thirty-six, that win by twenty-one, and still out. Sixteen straight years.",
+   "start": 43.998,
+   "end": 48.472
+  },
+  {
+   "i": 10,
+   "text": "Dad got a guarantee. He got next year.",
+   "start": 48.622,
+   "end": 50.513
+  },
+  {
+   "i": 11,
+   "text": "Send this to a Jets fan who still says next year. Follow for more.",
+   "start": 50.663,
+   "end": 53.826
+  }
+ ],
+ "words": [
+  {
+   "w": "Won",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "by",
+   "t": 0.12,
+   "line": 0
+  },
+  {
+   "w": "twenty-one",
+   "t": 0.28,
+   "line": 0
+  },
+  {
+   "w": "on",
+   "t": 0.6,
+   "line": 0
+  },
+  {
+   "w": "Sunday.",
+   "t": 0.96,
+   "line": 0
+  },
+  {
+   "w": "Eliminated",
+   "t": 1.52,
+   "line": 0
+  },
+  {
+   "w": "Monday",
+   "t": 1.94,
+   "line": 0
+  },
+  {
+   "w": "night.",
+   "t": 2.24,
+   "line": 0
+  },
+  {
+   "w": "How",
+   "t": 2.92,
+   "line": 0
+  },
+  {
+   "w": "much",
+   "t": 3.0,
+   "line": 0
+  },
+  {
+   "w": "can",
+   "t": 3.14,
+   "line": 0
+  },
+  {
+   "w": "one",
+   "t": 3.34,
+   "line": 0
+  },
+  {
+   "w": "Jets",
+   "t": 3.5,
+   "line": 0
+  },
+  {
+   "w": "fan",
+   "t": 3.7,
+   "line": 0
+  },
+  {
+   "w": "take?",
+   "t": 4.02,
+   "line": 0
+  },
+  {
+   "w": "His",
+   "t": 4.69,
+   "line": 1
+  },
+  {
+   "w": "dad",
+   "t": 4.76,
+   "line": 1
+  },
+  {
+   "w": "watched",
+   "t": 4.98,
+   "line": 1
+  },
+  {
+   "w": "Joe",
+   "t": 5.26,
+   "line": 1
+  },
+  {
+   "w": "Namath",
+   "t": 5.58,
+   "line": 1
+  },
+  {
+   "w": "guarantee",
+   "t": 5.94,
+   "line": 1
+  },
+  {
+   "w": "a",
+   "t": 6.14,
+   "line": 1
+  },
+  {
+   "w": "Super",
+   "t": 6.54,
+   "line": 1
+  },
+  {
+   "w": "Bowl,",
+   "t": 6.72,
+   "line": 1
+  },
+  {
+   "w": "and",
+   "t": 7.0,
+   "line": 1
+  },
+  {
+   "w": "win",
+   "t": 7.3,
+   "line": 1
+  },
+  {
+   "w": "it.",
+   "t": 7.52,
+   "line": 1
+  },
+  {
+   "w": "They've",
+   "t": 7.8,
+   "line": 1
+  },
+  {
+   "w": "never",
+   "t": 7.86,
+   "line": 1
+  },
+  {
+   "w": "been",
+   "t": 8.06,
+   "line": 1
+  },
+  {
+   "w": "back.",
+   "t": 8.24,
+   "line": 1
+  },
+  {
+   "w": "At",
+   "t": 8.88,
+   "line": 2
+  },
+  {
+   "w": "eight,",
+   "t": 8.92,
+   "line": 2
+  },
+  {
+   "w": "his",
+   "t": 9.42,
+   "line": 2
+  },
+  {
+   "w": "Jets",
+   "t": 9.48,
+   "line": 2
+  },
+  {
+   "w": "are",
+   "t": 9.7,
+   "line": 2
+  },
+  {
+   "w": "up",
+   "t": 9.94,
+   "line": 2
+  },
+  {
+   "w": "ten",
+   "t": 10.04,
+   "line": 2
+  },
+  {
+   "w": "to",
+   "t": 10.26,
+   "line": 2
+  },
+  {
+   "w": "nothing",
+   "t": 10.42,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 10.74,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 10.88,
+   "line": 2
+  },
+  {
+   "w": "AFC",
+   "t": 10.98,
+   "line": 2
+  },
+  {
+   "w": "title",
+   "t": 11.22,
+   "line": 2
+  },
+  {
+   "w": "game.",
+   "t": 11.66,
+   "line": 2
+  },
+  {
+   "w": "Then",
+   "t": 12.24,
+   "line": 2
+  },
+  {
+   "w": "six",
+   "t": 12.28,
+   "line": 2
+  },
+  {
+   "w": "turnovers.",
+   "t": 12.8,
+   "line": 2
+  },
+  {
+   "w": "Denver",
+   "t": 13.68,
+   "line": 2
+  },
+  {
+   "w": "wins.",
+   "t": 13.78,
+   "line": 2
+  },
+  {
+   "w": "At",
+   "t": 14.68,
+   "line": 3
+  },
+  {
+   "w": "twelve,",
+   "t": 14.68,
+   "line": 3
+  },
+  {
+   "w": "a",
+   "t": 15.26,
+   "line": 3
+  },
+  {
+   "w": "forty-one",
+   "t": 15.34,
+   "line": 3
+  },
+  {
+   "w": "to",
+   "t": 15.6,
+   "line": 3
+  },
+  {
+   "w": "nothing",
+   "t": 15.96,
+   "line": 3
+  },
+  {
+   "w": "playoff",
+   "t": 16.28,
+   "line": 3
+  },
+  {
+   "w": "win!",
+   "t": 16.52,
+   "line": 3
+  },
+  {
+   "w": "The",
+   "t": 17.28,
+   "line": 3
+  },
+  {
+   "w": "next",
+   "t": 17.28,
+   "line": 3
+  },
+  {
+   "w": "week,",
+   "t": 17.46,
+   "line": 3
+  },
+  {
+   "w": "they",
+   "t": 17.76,
+   "line": 3
+  },
+  {
+   "w": "lose",
+   "t": 17.98,
+   "line": 3
+  },
+  {
+   "w": "by",
+   "t": 18.16,
+   "line": 3
+  },
+  {
+   "w": "twenty.",
+   "t": 18.4,
+   "line": 3
+  },
+  {
+   "w": "At",
+   "t": 19.14,
+   "line": 4
+  },
+  {
+   "w": "fourteen,",
+   "t": 19.16,
+   "line": 4
+  },
+  {
+   "w": "their",
+   "t": 19.9,
+   "line": 4
+  },
+  {
+   "w": "kicker",
+   "t": 19.98,
+   "line": 4
+  },
+  {
+   "w": "misses",
+   "t": 20.18,
+   "line": 4
+  },
+  {
+   "w": "two",
+   "t": 20.54,
+   "line": 4
+  },
+  {
+   "w": "go-ahead",
+   "t": 20.9,
+   "line": 4
+  },
+  {
+   "w": "kicks",
+   "t": 21.14,
+   "line": 4
+  },
+  {
+   "w": "late",
+   "t": 21.68,
+   "line": 4
+  },
+  {
+   "w": "in",
+   "t": 22.0,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 22.2,
+   "line": 4
+  },
+  {
+   "w": "game.",
+   "t": 22.28,
+   "line": 4
+  },
+  {
+   "w": "They",
+   "t": 22.78,
+   "line": 4
+  },
+  {
+   "w": "lose",
+   "t": 22.8,
+   "line": 4
+  },
+  {
+   "w": "in",
+   "t": 22.98,
+   "line": 4
+  },
+  {
+   "w": "overtime.",
+   "t": 23.22,
+   "line": 4
+  },
+  {
+   "w": "At",
+   "t": 23.96,
+   "line": 5
+  },
+  {
+   "w": "nineteen,",
+   "t": 24.04,
+   "line": 5
+  },
+  {
+   "w": "they",
+   "t": 24.76,
+   "line": 5
+  },
+  {
+   "w": "lead",
+   "t": 24.9,
+   "line": 5
+  },
+  {
+   "w": "at",
+   "t": 25.14,
+   "line": 5
+  },
+  {
+   "w": "halftime",
+   "t": 25.38,
+   "line": 5
+  },
+  {
+   "w": "of",
+   "t": 25.7,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "t": 26.14,
+   "line": 5
+  },
+  {
+   "w": "AFC",
+   "t": 26.36,
+   "line": 5
+  },
+  {
+   "w": "title",
+   "t": 26.88,
+   "line": 5
+  },
+  {
+   "w": "game.",
+   "t": 27.36,
+   "line": 5
+  },
+  {
+   "w": "They",
+   "t": 27.4,
+   "line": 5
+  },
+  {
+   "w": "lose",
+   "t": 27.56,
+   "line": 5
+  },
+  {
+   "w": "by",
+   "t": 27.8,
+   "line": 5
+  },
+  {
+   "w": "thirteen.",
+   "t": 28.48,
+   "line": 5
+  },
+  {
+   "w": "At",
+   "t": 28.72,
+   "line": 6
+  },
+  {
+   "w": "twenty,",
+   "t": 29.28,
+   "line": 6
+  },
+  {
+   "w": "they",
+   "t": 29.36,
+   "line": 6
+  },
+  {
+   "w": "beat",
+   "t": 29.52,
+   "line": 6
+  },
+  {
+   "w": "Peyton,",
+   "t": 30.16,
+   "line": 6
+  },
+  {
+   "w": "they",
+   "t": 30.22,
+   "line": 6
+  },
+  {
+   "w": "beat",
+   "t": 30.4,
+   "line": 6
+  },
+  {
+   "w": "Brady,",
+   "t": 30.62,
+   "line": 6
+  },
+  {
+   "w": "and",
+   "t": 31.06,
+   "line": 6
+  },
+  {
+   "w": "lose",
+   "t": 31.06,
+   "line": 6
+  },
+  {
+   "w": "the",
+   "t": 31.22,
+   "line": 6
+  },
+  {
+   "w": "AFC",
+   "t": 31.42,
+   "line": 6
+  },
+  {
+   "w": "title",
+   "t": 31.7,
+   "line": 6
+  },
+  {
+   "w": "game",
+   "t": 32.14,
+   "line": 6
+  },
+  {
+   "w": "again.",
+   "t": 32.44,
+   "line": 6
+  },
+  {
+   "w": "Their",
+   "t": 33.22,
+   "line": 6
+  },
+  {
+   "w": "last",
+   "t": 33.3,
+   "line": 6
+  },
+  {
+   "w": "playoff",
+   "t": 33.5,
+   "line": 6
+  },
+  {
+   "w": "game.",
+   "t": 33.86,
+   "line": 6
+  },
+  {
+   "w": "At",
+   "t": 34.58,
+   "line": 7
+  },
+  {
+   "w": "twenty-two,",
+   "t": 34.62,
+   "line": 7
+  },
+  {
+   "w": "on",
+   "t": 34.92,
+   "line": 7
+  },
+  {
+   "w": "Thanksgiving,",
+   "t": 35.54,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "t": 36.34,
+   "line": 7
+  },
+  {
+   "w": "quarterback",
+   "t": 36.38,
+   "line": 7
+  },
+  {
+   "w": "runs",
+   "t": 36.62,
+   "line": 7
+  },
+  {
+   "w": "into",
+   "t": 37.08,
+   "line": 7
+  },
+  {
+   "w": "his",
+   "t": 37.28,
+   "line": 7
+  },
+  {
+   "w": "own",
+   "t": 37.44,
+   "line": 7
+  },
+  {
+   "w": "lineman's",
+   "t": 37.58,
+   "line": 7
+  },
+  {
+   "w": "butt.",
+   "t": 38.12,
+   "line": 7
+  },
+  {
+   "w": "Fumble.",
+   "t": 38.48,
+   "line": 7
+  },
+  {
+   "w": "Touchdown,",
+   "t": 38.9,
+   "line": 7
+  },
+  {
+   "w": "Patriots.",
+   "t": 39.06,
+   "line": 7
+  },
+  {
+   "w": "At",
+   "t": 40.24,
+   "line": 8
+  },
+  {
+   "w": "thirty-five,",
+   "t": 40.28,
+   "line": 8
+  },
+  {
+   "w": "his",
+   "t": 41.08,
+   "line": 8
+  },
+  {
+   "w": "defense",
+   "t": 41.16,
+   "line": 8
+  },
+  {
+   "w": "goes",
+   "t": 41.38,
+   "line": 8
+  },
+  {
+   "w": "a",
+   "t": 41.68,
+   "line": 8
+  },
+  {
+   "w": "whole",
+   "t": 41.84,
+   "line": 8
+  },
+  {
+   "w": "season",
+   "t": 42.0,
+   "line": 8
+  },
+  {
+   "w": "without",
+   "t": 42.42,
+   "line": 8
+  },
+  {
+   "w": "one",
+   "t": 42.64,
+   "line": 8
+  },
+  {
+   "w": "interception.",
+   "t": 43.08,
+   "line": 8
+  },
+  {
+   "w": "At",
+   "t": 44.04,
+   "line": 9
+  },
+  {
+   "w": "thirty-six,",
+   "t": 44.06,
+   "line": 9
+  },
+  {
+   "w": "that",
+   "t": 44.8,
+   "line": 9
+  },
+  {
+   "w": "win",
+   "t": 44.88,
+   "line": 9
+  },
+  {
+   "w": "by",
+   "t": 45.06,
+   "line": 9
+  },
+  {
+   "w": "twenty-one,",
+   "t": 45.26,
+   "line": 9
+  },
+  {
+   "w": "and",
+   "t": 45.56,
+   "line": 9
+  },
+  {
+   "w": "still",
+   "t": 46.14,
+   "line": 9
+  },
+  {
+   "w": "out.",
+   "t": 46.44,
+   "line": 9
+  },
+  {
+   "w": "Sixteen",
+   "t": 47.18,
+   "line": 9
+  },
+  {
+   "w": "straight",
+   "t": 47.38,
+   "line": 9
+  },
+  {
+   "w": "years.",
+   "t": 47.82,
+   "line": 9
+  },
+  {
+   "w": "Dad",
+   "t": 48.66,
+   "line": 10
+  },
+  {
+   "w": "got",
+   "t": 48.7,
+   "line": 10
+  },
+  {
+   "w": "a",
+   "t": 48.92,
+   "line": 10
+  },
+  {
+   "w": "guarantee.",
+   "t": 49.0,
+   "line": 10
+  },
+  {
+   "w": "He",
+   "t": 49.72,
+   "line": 10
+  },
+  {
+   "w": "got",
+   "t": 49.74,
+   "line": 10
+  },
+  {
+   "w": "next",
+   "t": 49.86,
+   "line": 10
+  },
+  {
+   "w": "year.",
+   "t": 50.04,
+   "line": 10
+  },
+  {
+   "w": "Send",
+   "t": 50.72,
+   "line": 11
+  },
+  {
+   "w": "this",
+   "t": 50.8,
+   "line": 11
+  },
+  {
+   "w": "to",
+   "t": 51.0,
+   "line": 11
+  },
+  {
+   "w": "a",
+   "t": 51.14,
+   "line": 11
+  },
+  {
+   "w": "Jets",
+   "t": 51.22,
+   "line": 11
+  },
+  {
+   "w": "fan",
+   "t": 51.36,
+   "line": 11
+  },
+  {
+   "w": "who",
+   "t": 51.72,
+   "line": 11
+  },
+  {
+   "w": "still",
+   "t": 51.9,
+   "line": 11
+  },
+  {
+   "w": "says",
+   "t": 52.08,
+   "line": 11
+  },
+  {
+   "w": "next",
+   "t": 52.38,
+   "line": 11
+  },
+  {
+   "w": "year.",
+   "t": 52.58,
+   "line": 11
+  },
+  {
+   "w": "Follow",
+   "t": 53.16,
+   "line": 11
+  },
+  {
+   "w": "for",
+   "t": 53.24,
+   "line": 11
+  },
+  {
+   "w": "more.",
+   "t": 53.44,
+   "line": 11
+  }
+ ]
+}
