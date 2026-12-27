@@ -6,7 +6,7 @@
  "pillar": "KNOWLEDGE",
  "name": "One Yard to Go",
  "title": "One Yard to Go: Teams Keep Calling the Wrong Play",
- "look": "split field",
+ "look": "split field, sunny stadium, jumbotron, bench duo",
  "hook": "NFL teams keep calling the wrong play with one yard to go.",
  "narration": "NFL teams keep calling the wrong play with one yard to go. Their favorite call is the handoff. It works 69 percent of the time. But let the quarterback run it up the middle himself, and it works 84 percent of the time. Here's why. On a handoff, the ball goes backward first, so the defense gets a head start. The quarterback just falls forward. And teams still hand it off three times as often. Look at Denver. Handoffs, eight for fifteen. Bo Nix up the middle, seven for eight. That's like having the key in your hand and climbing through the window. Send this to a Broncos fan. Follow for more.",
  "scenes": [
@@ -16,7 +16,7 @@
   },
   {
    "t": "3.6-12.1",
-   "visual": "each play in turn, 69% and 84% cards"
+   "visual": "each play in turn; the QB leaps the pile; 69% and 84% painted on the grass; the bench reacts"
   },
   {
    "t": "12.1-19.4",
@@ -36,7 +36,7 @@
   },
   {
    "t": "30.3-34",
-   "visual": "send this to a Broncos fan, end card"
+   "visual": "the bench subs turn round and hold up phones, send this to a Broncos fan, end card"
   }
  ],
  "caption": "3rd or 4th down, one yard to go, weeks 1-15: handoffs got it 324 of 468 times (69%), quarterbacks running up the middle 132 of 158 (84%). Yes, QBs often get the shortest ones. Still, 3 to 1?\nSend this to a Broncos fan.\nPlays are original drawings. Voice is AI-generated.",

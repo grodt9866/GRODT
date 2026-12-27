@@ -76,14 +76,17 @@ POSES = {'stand': (REST, ((382, 330), (360, 440)), None),
          'low': (((44, 340), (24, 460)), ((430, 320), (470, 400)), (520, 330, 250)),
          'punch': (((20, 300), (104, 336)), ((410, 236), (490, 222)), (584, 178, 165))}
 
+HEAD = {'stand': 0, 'carry': 7, 'show': 9, 'hug': -9, 'low': 11, 'punch': 6}  # degrees: he looks at the thing he is holding
+STEP = {'stand': (0, 0), 'carry': (-14, 26), 'show': (-20, 8), 'hug': (0, 0), 'low': (-24, 14), 'punch': (-34, 44)}  # weight shift: where each foot goes
+
 def figure(c, reveal, num=None, pose='stand', prop=''):
     """player, 420x800 box, feet at y=800. reveal 0..1 = how much of the uniform is filled in, from the socks up"""
-    left, right, spot = POSES[pose]; wide = 22 if pose == 'punch' else 0
+    left, right, spot = POSES[pose]
     def body(j, p, h, s, t, skin, shoe, glove, bar):
         L = lambda pts, w, col: f'<path d="M{" L".join(f"{a} {b}" for a, b in pts)}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
         o = ''
-        for m in (-1, 1):
-            x = lambda v: 210 + m * v
+        for m, sh in zip((-1, 1), STEP[pose]):
+            wide = m * sh / 2; x = lambda v: 210 + m * v
             o += L([(x(48), 470), (x(62 + wide), 610)], 92, p) + L([(x(62 + wide), 610), (x(70 + wide * 2), 742)], 62, s) + L([(x(62 + wide), 600), (x(64 + wide * 1.3), 642)], 76, p)
             o += f'<rect x="{x(76 + wide * 2) - 48}" y="748" width="96" height="48" rx="20" fill="{shoe}"/>'
         def arm(m, el, ha):
@@ -93,8 +96,8 @@ def figure(c, reveal, num=None, pose='stand', prop=''):
         o += '' if pose == 'hug' else a
         o += f'<path d="M62 246Q66 168 150 160H270Q354 168 358 246L322 306 304 478Q210 500 116 478L98 306Z" fill="{j}"/><path d="M116 462Q210 484 304 462V486Q210 508 116 486Z" fill="{t}"/>'
         o += a if pose == 'hug' else ''
-        o += f'<rect x="182" y="138" width="56" height="34" fill="{skin}"/><path d="M128 92Q128 4 210 4T292 92Q292 150 262 158H158Q128 150 128 92Z" fill="{h}"/><path d="M200 5h20v52h-20z" fill="{t}"/>'
-        o += f'<path d="M150 84q60-22 120 0v40q-10 30-60 30t-60-30z" fill="{INK}"/><path d="M142 112H278M150 138H270M210 104V156" stroke="{bar}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+        o += f'<g transform="rotate({HEAD[pose]} 210 150)"><rect x="182" y="138" width="56" height="34" fill="{skin}"/><path d="M128 92Q128 4 210 4T292 92Q292 150 262 158H158Q128 150 128 92Z" fill="{h}"/><path d="M200 5h20v52h-20z" fill="{t}"/>'
+        o += f'<path d="M150 84q60-22 120 0v40q-10 30-60 30t-60-30z" fill="{INK}"/><path d="M142 112H278M150 138H270M210 104V156" stroke="{bar}" stroke-width="9" fill="none" stroke-linecap="round"/></g>'
         return o
     d = '#05080C'
     dark = body(d, d, d, d, d, d, d, d, '#1b2530')
@@ -102,7 +105,7 @@ def figure(c, reveal, num=None, pose='stand', prop=''):
     y = 800 * (1 - reveal)
     o = f'<g filter="url(#rim)">{dark}</g>'
     if reveal > 0: o += f'<clipPath id="rv"><rect x="-300" y="{-300 if reveal >= 1 else round(y)}" width="1200" height="1300"/></clipPath><g clip-path="url(#rv)">{lit}</g>'
-    if 0 < reveal < 1: o += f'<path d="M-10 {y:.0f}H430" stroke="{OR}" stroke-width="6" stroke-dasharray="22 14"/>'
+    if 0 < reveal < 1: o += f'<path d="M-6 {y + 5:.0f}Q60 {y - 7:.0f} 130 {y + 3:.0f}T270 {y - 1:.0f}T428 {y + 4:.0f}" stroke="{OR}" stroke-width="9" stroke-linecap="round" opacity=".95"/>'
     if num is not None: o += f'<text x="210" y="400" text-anchor="middle" font-family="Anton" font-size="170" fill="{c["n"]}" stroke="{c["t"]}" stroke-width="5" paint-order="stroke">{num}</text>'
     elif pose != 'hug': o += f'<text x="210" y="398" text-anchor="middle" font-family="Anton" font-size="170" fill="{OR}">?</text>'
     if prop and spot: o += f'<g transform="translate({spot[0] - spot[2] / 2} {spot[1] - spot[2] / 2}) scale({spot[2] / 200})">{prop}</g>'
@@ -114,8 +117,7 @@ PUNCHED = BURST + ball(100, 100, 74, -30)
 def art(c): return c.get('art') or ICONS[c['icon']]
 def prop(c, pose): return PUNCHED if pose == 'punch' and c.get('icon') == 'punch' else art(c)
 
-def lines(t, size, maxw):
-    """wrap *orange* text for Anton (about .46 em a letter)"""
+def wrap(t, size, maxw):
     out, cur, w, hot = [], [], 0, False
     for word in t.upper().split():
         on = hot or word.startswith('*'); hot = on and not re.search(r'\*\W*$', word); s = word.replace('*', '')
@@ -123,6 +125,15 @@ def lines(t, size, maxw):
         if cur and w + ww > maxw: out.append(cur); cur, w = [], 0
         cur.append((s, on)); w += ww + .2 * size
     return out + [cur]
+
+def lines(t, size, maxw):
+    """wrap *orange* text for Anton (about .46 em a letter), then even the lines out so no word sits alone at the end"""
+    best = wrap(t, size, maxw); n = len(best); m = maxw
+    while m > 200:
+        m -= 15; w = wrap(t, size, m)
+        if len(w) != n: break
+        best = w
+    return best
 
 def text(t, x, y, size, maxw=900, anchor='start', most=3):
     while len(lines(t, size, maxw)) > most: size -= 4
@@ -135,25 +146,34 @@ def chip(i, c):
     return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#1b2530" stroke="#5b6873" stroke-width="5"/><g transform="translate({x - 45} {y - 45}) scale(.45)">{art(c)}</g>'
             f'<text x="{x}" y="{y + r + 40}" text-anchor="middle" font-family="Anton" font-size="34" fill="#c3ccd4">{esc(c["label"].upper())}</text>')
 
+def lockers(floor):
+    """a dim locker room behind him: one place for the whole series, so the slides feel like a set, not a template"""
+    o = f'<rect y="{floor - 40}" width="1080" height="{1960 - floor}" fill="#0f1820"/>'
+    for i in range(7):
+        x = -30 + i * 166
+        o += f'<rect x="{x}" y="640" width="154" height="{floor - 680}" fill="#22394c" stroke="#14202b" stroke-width="6"/>' + ''.join(f'<rect x="{x + 44}" y="{690 + k * 24}" width="66" height="9" rx="4" fill="#121b24"/>' for k in range(4)) + f'<rect x="{x + 126}" y="{(640 + floor) // 2 - 60}" width="11" height="52" rx="5" fill="#3b4b5a"/>'
+    return o + f'<rect y="{floor - 40}" width="1080" height="10" fill="#2b3a47"/>'
+
 def page(inner, fig, fy=700, fs=1.12, cx=560):
     return (f'<svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sp" cx="{cx / 1080:.2f}" cy=".58" r=".52"><stop offset="0" stop-color="#4a5d6e"/><stop offset=".55" stop-color="#202d38"/><stop offset="1" stop-color="{BG}"/></radialGradient>'
-            f'<filter id="rim" x="-30%" y="-15%" width="160%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#8ea0b0"/><feComposite operator="in" in2="d"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
-            f'<rect width="1080" height="1920" fill="{BG}"/><rect width="1080" height="1920" fill="url(#sp)"/><ellipse cx="{cx}" cy="{fy + 795 * fs:.0f}" rx="{290 * fs:.0f}" ry="{36 * fs:.0f}" fill="#000" opacity=".5"/>'
-            f'<g transform="translate({cx - 210 * fs:.0f} {fy}) scale({fs})">{fig}</g>{inner}</svg>')
+            f'<filter id="cut" x="-25%" y="-15%" width="150%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.27"/></filter><filter id="rim" x="-30%" y="-15%" width="160%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#8ea0b0"/><feComposite operator="in" in2="d"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+            f'<rect width="1080" height="1920" fill="{BG}"/>{lockers(fy + 795 * fs)}<rect width="1080" height="1920" fill="url(#sp)" opacity=".5"/><ellipse cx="{cx}" cy="{fy + 795 * fs:.0f}" rx="{290 * fs:.0f}" ry="{36 * fs:.0f}" fill="#000" opacity=".5"/>'
+            f'<g transform="translate({cx - 210 * fs:.0f} {fy}) scale({fs})" filter="url(#cut)">{fig}</g><rect width="1080" height="1920" filter="url(#paper)" opacity=".16"/>{inner}</svg>')
 
 def slides(d):
     c, cl = d['colors'], d['clues']; out = []
     add = lambda svg, txt, vis: out.append({'kind': 'gtp', 'svg': svg, 'text': plain(txt), 'visual': vis})
     top = lambda t: f'<text x="70" y="236" font-family="Anton" font-size="52" fill="{OR}" letter-spacing="2">{t}</text>'
     h = d['hook']
-    add(page(f'<rect x="70" y="186" width="{500 + 22 * len(str(d["n"]))}" height="78" rx="12" fill="{OR}"/><text x="94" y="246" font-family="Anton" font-size="58" fill="{INK}">GUESS THE PLAYER #{d["n"]}</text>' + text(h['text'], 70, 430, 160, 880, most=3),
-             figure(c, 0, pose=h.get('pose', 'show'), prop=art(h)), 870, .9, 500),
+    add(page(f'<rect x="70" y="186" width="{500 + 22 * len(str(d["n"]))}" height="78" rx="12" fill="{OR}"/><text x="94" y="246" font-family="Anton" font-size="58" fill="{INK}">GUESS THE PLAYER #{d["n"]}</text>' + text(h['text'], 70, 414, 146, 880, most=2)
+             + f'<text x="70" y="662" font-family="Anton" font-size="46" fill="#c3ccd4">KNOW IT ALREADY? COMMENT YOUR SLIDE NUMBER</text>',
+             figure(c, 0, pose=h.get('pose', 'show'), prop=art(h)), 740, 1.14, 480),
         f'Guess the player #{d["n"]}. {h["text"]}', 'black outline of a player holding the hook object, question mark on his chest')
     for i, x in enumerate(cl):
         pips = ''.join(f'<rect x="{610 + j * 62}" y="198" width="50" height="16" rx="8" fill="{OR if j <= i else "#3a4651"}"/>' for j in range(5))
         ps = x.get('pose') or ['carry', 'low', 'hug', 'show', 'show'][i]
         fig = figure(c, [.0, .145, .27, .39, .582][i], pose=ps, prop=prop(x, ps))
-        add(page(top(f'CLUE {i + 1} OF 5') + pips + text(x['text'], 70, 380, 124, 850) + ''.join(chip(j, cl[j]) for j in range(i)), fig, 720, 1.08, {'punch': 470, 'low': 465}.get(ps, 545)),
+        add(page(top(f'CLUE {i + 1} OF 5') + pips + text(x['text'], 70, 380, 124, 850) + ''.join(chip(j, cl[j]) for j in range(i)), fig, 705, 1.06 if ps == 'punch' else 1.17, {'punch': 476, 'low': 470}.get(ps, 550)),
             x['text'], f'player with {x["label"]} prop, uniform fills in one step, earlier clues small on the left')
     nm = d['name'].upper().split(' ', 1); size = min(180, int(860 / (.47 * max(map(len, nm)))))
     nick = f'<text x="70" y="250" font-family="Anton" font-size="62" fill="{OR}">“{esc(d["nickname"].upper())}”</text>' if d.get('nickname') else top('THE ANSWER')

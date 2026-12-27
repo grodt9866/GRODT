@@ -97,6 +97,12 @@ v=np.interp(t,np.arange(len(voice))/vsr,voice,right=0)
 env=np.convolve(np.abs(v),np.ones(int(.08*SR))/int(.08*SR),'same'); duck=1-0.62*np.clip(env/0.04,0,1); duck=np.convolve(duck,np.ones(int(.12*SR))/int(.12*SR),'same')
 # Kai, Dec 15, 2026: "remove the fuzzy audio": the noise crowd bed and roar hissed under the voice. Off; set "crowd_on": true to bring it back.
 if not C.get('crowd_on'): amb*=0
-mix=bed*duck*.55+amb*duck**.5+sfx*.55+v
+sfxd=sfx*(.45+.55*duck)  # effects dip under words too (Dec 26, 2026)
+under=bed*duck*.55*C.get('bed',1.0)+amb*duck**.5+sfxd*.55
+# AUTO BALANCE (Dec 26, 2026): music + effects always end up 10 dB under Edward while he talks; before this they sat about 4 dB under
+_w=int(.05*SR); _r=lambda x:np.sqrt(np.convolve(x*x,np.ones(_w)/_w,'same')[::_w]+1e-12); _v=_r(v); _on=_v>.03
+def over(): return 20*np.log10(np.sqrt(np.mean(_v[_on]**2))/np.sqrt(np.mean(_r(under)[_on]**2)))
+under*=min(1.0,10**((over()-10)/20)); print(f'VOICE OVER MUSIC {over():.1f} dB (want 9 or more)')
+mix=under+v
 mix/=max(1.0,np.max(np.abs(mix))/0.95)
 sf.write(sys.argv[3],np.stack([mix,mix],1),SR); print('ok',round(dur,2))
