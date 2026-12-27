@@ -20,7 +20,7 @@ try:
         if len(p) > 20 and np.median(p) > MAX_F0: bad.append((i, int(np.median(p)), lines[i]))
     if bad and '--force' not in sys.argv:
         for i, f0, l in bad: print(f'PITCH DRIFT raw_{i}.wav median {f0} Hz (max {MAX_F0}): "{l}"')
-        sys.exit('Re-voice only those lines with Speko Edward, the playbook's EDWARD'S DELIVERY tag, no "instructions" field, speed 1.0, then rerun.')
+        sys.exit('Re-voice only those lines with Speko Edward, the EDWARD DELIVERY tag from playbook.md, no "instructions" field, speed 1.0, then rerun.')
 except ImportError:
     print('warning: pip install praat-parselmouth for the pitch guard')
 pauses = s.get('pauses') or [0.32,0.48,0.40,0.55,0.36,0.62,0.44,0.38,0.70,0.42]   # varied, a little longer before key points
