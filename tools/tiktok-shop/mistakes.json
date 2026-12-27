@@ -13,10 +13,10 @@
   {
    "id": "product-mismatch",
    "stage": "both",
-   "times": 9,
+   "times": 10,
    "last": "2026-12-26",
    "what": "Extra, missing or changed part versus the seller photo (extra lever, seam ring, wrong clamps, wrong ring shape)",
-   "do": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second"
+   "do": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second. Hands near a red trigger can grow a second red piece: crop the hand and trigger at 2 frames a second"
   },
   {
    "id": "garbled-lettering",
@@ -111,10 +111,10 @@
    "id": "no-real-motion",
    "stage": "cut",
    "auto": true,
-   "times": 5,
+   "times": 8,
    "last": "2026-12-26",
    "what": "Still or locked-camera footage",
-   "do": "motion_check.py passes on every raw clip; the prompt moves the camera and the hand"
+   "do": "motion_check.py passes on every raw clip; the prompt moves the camera and the hand. When the product just stands there, Veo Lite locks the camera: 'walks sideways' and 'steps in an arc' still froze at the start and end. The wording that passed 100%: 'Camera move is the main instruction: a handheld phone camera that physically orbits in a wide arc ... for the whole 8 seconds, never stopping'. Make ONE clip with new wording and check it before generating the rest"
   },
   {
    "id": "reused-failed-clip",
@@ -140,6 +140,22 @@
    "last": "2026-12-22",
    "what": "Checked against a logo or the wrong photo",
    "do": "Open the seller photo and look at it before using it"
+  },
+  {
+   "id": "missing-label",
+   "stage": "still",
+   "times": 1,
+   "last": "2026-12-26",
+   "what": "Asking for the small print to be 'turned away' made the AI leave the seller's label off",
+   "do": "Keep the seller's label, same place and layout; make it small in frame instead of removing it"
+  },
+  {
+   "id": "unseen-side",
+   "stage": "still",
+   "times": 1,
+   "last": "2026-12-26",
+   "what": "A top or back view the seller never photographed, so the AI invented parts",
+   "do": "Only angles the seller's photos show"
   }
  ],
  "banned_clips": [
@@ -172,6 +188,21 @@
    "sha256": "1d9e1008ffca3a143b4fd9513bfa12357414ddefab1e03cfd28340d087ba9834",
    "clip": "A0.mp4",
    "why": "locked camera, no real motion"
+  },
+  {
+   "sha256": "69d0442dae81c1c7cef9622380a1b55b937aff8aa76b3f17752450211f39afee",
+   "clip": "N2.mp4",
+   "why": "second red piece appears between the fingers from about 1 s"
+  },
+  {
+   "sha256": "c8a2980926d6b6d351b1dac0f515b0da0ce2a38eada6a1b47066c56b978018bb",
+   "clip": "N4.mp4",
+   "why": "camera locked, hose touches the fitting"
+  },
+  {
+   "sha256": "d46ad61755e69e1d7dbd248ee3750085ea66ac510980c5b4f6bd3e46792a0b88",
+   "clip": "N1.mp4",
+   "why": "camera locked"
   }
  ]
 }
