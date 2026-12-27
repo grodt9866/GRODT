@@ -43,8 +43,9 @@ on:
     - cron: "22 1 * * *"   # milestones (MDT)
     - cron: "32 9 * * *"   # carousel-am (MST)
     - cron: "32 8 * * *"   # carousel-am (MDT)
-    - cron: "17 21 * * *"   # carousel-pm (MST)
-    - cron: "17 20 * * *"   # carousel-pm (MDT)
+    # 6 PM carousel moved from 2:17 PM to 11:07 AM (Kai, Dec 27, 2026: "start them earlier if you have to")
+    - cron: "7 18 * * *"   # carousel-pm (MST)
+    - cron: "7 17 * * *"   # carousel-pm (MDT)
   workflow_dispatch:
     inputs:
       job:
@@ -143,8 +144,8 @@ jobs:
               "22 1 * * *") JOB=milestones; OFF=-0600 ;;
               "32 9 * * *") JOB=carousel-am; OFF=-0700 ;;
               "32 8 * * *") JOB=carousel-am; OFF=-0600 ;;
-              "17 21 * * *") JOB=carousel-pm; OFF=-0700 ;;
-              "17 20 * * *") JOB=carousel-pm; OFF=-0600 ;;
+              "7 18 * * *") JOB=carousel-pm; OFF=-0700 ;;
+              "7 17 * * *") JOB=carousel-pm; OFF=-0600 ;;
               *) echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
