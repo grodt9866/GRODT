@@ -1,0 +1,30 @@
+# Keeps working on a missed post until it goes out (Kai, Dec 27, 2026: "if they miss the time keep working on them till they post").
+# No Claude usage here: tools/catch-up/catch_up.py starts the normal job again only when its slot is unfinished.
+name: Catch-up
+on:
+  schedule:
+    - cron: "38 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "Check only, start nothing", type: boolean, default: true}
+permissions:
+  contents: write   # frees a dead run's claim file
+  actions: write    # starts the job again
+concurrency: {group: catch-up, cancel-in-progress: false}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {repository: grodt9866/audrey, token: "${{ secrets.AUDREY_REPO_TOKEN }}", path: .private, fetch-depth: 1}
+      - name: Restart unfinished slots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PRIVATE: ${{ github.workspace }}/.private
+          BW_OFF: ${{ vars.BW_ACTIONS_OFF }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: python3 tools/catch-up/catch_up.py

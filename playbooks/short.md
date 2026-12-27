@@ -3,7 +3,7 @@ Moved here from the two scheduled tasks on Dec 10, 2026 (Kai: "I need improvemen
 
 | | NOON | EVENING |
 |---|---|---|
-| Task starts | ~8:52 AM Denver | ~12:47 PM Denver |
+| Task starts | ~6:17 AM Denver | ~9:47 AM Denver |
 | Format | 3D TOOL CUTAWAY (see NOON TOOL VIDEOS) | BUILD-ALONG (see FORMAT) |
 | Atlas final check starts by | 11:35 AM | 5:35 PM |
 | No new render after | 11:20 AM | 5:15 PM |
@@ -14,9 +14,20 @@ Moved here from the two scheduled tasks on Dec 10, 2026 (Kai: "I need improvemen
 
 Make and publish today's Short for Kai's construction page "Hard Hat Facts", live at the slot's time on: an Instagram Reel (@hardhat9956), a Facebook Reel (Hard Hat Facts Page), a YouTube Short and a TikTok. FULLY AUTOMATIC: make and post it without waiting for approval, and never ask the user to do anything on their phone. Only post to the Hard Hat Facts accounts below; never touch any other account, including the user's Christmas lights business. Never pay for, top up or upgrade anything.
 
+## START SOONER, AND NEVER LEAVE A SLOT EMPTY (Kai, Dec 27, 2026: "From now on start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post"). WINS OVER EVERY CLOCK LINE BELOW
+- The noon run now starts about 6:17 AM and the evening run about 9:47 AM (GitHub is often 30 to 95 min late). Use the extra time for more of Audrey's rounds, not a slower first version.
+- RUN CLOCK: note the time when the run starts. GitHub kills it 5 h 58 min later. Start no new render after 4 h 30 min or after the table's time, whichever comes first, and have the video hosted by 5 h. Save after EVERY finished render: copy the mp4, script, scene source, captions and Audrey's notes to `$ARTIFACT_DIR`, so a catch-up run can continue from it.
+- READY BEFORE THE SLOT'S TIME: don't sleep for hours. If the slot is more than 40 minutes away, schedule instead of waiting:
+  - Instagram: Buffer mode "customScheduled", dueAt = the slot's time. Log "IG: buffer <id> scheduled <time>".
+  - YouTube, Windsor route: `privacy_status` "private" with `publish_at` = the slot's time. Buffer route: as in STEP 8.
+  - TikTok: as in STEP 8 (always scheduled).
+  - Facebook Reels can't be scheduled. If the slot's time falls inside this run's first 5 h 40 min, finish everything else first, then wait and post it at the slot's time. Otherwise post it now; a few hours early is fine.
+  - Then write the topics.md line and finish.
+- MISSED THE TIME: keep fixing and post as soon as it is ready. If this run dies, the Catch-up workflow starts it again (playbooks/catch-up.md).
+
 TOP PRIORITY (the user, Dec 3, 2026): getting the video posted matters more than anything else. If one route fails, use the next route in STEP 8 rather than skipping a platform, but never post the same video to the same platform twice. Never delay or skip a post because a department file, the experiment file or an agent is missing: carry on with the BUILD-ALONG and what exists.
 
-EVENING ONLY: the noon Short may still be posting or logging when this run starts: read its topics.md line in STEP 0 (pull again before picking if it isn't there yet), never touch the noon video's posts, and pick a different topic and topic family from it.
+EVENING ONLY: the noon Short is usually still being made when this run starts, so its topics.md line may be missing: don't wait for it. Noon is always a tool cutaway and evening a build-along, so avoid tools as the topic, never touch the noon video's posts, and pick a different topic and topic family from it.
 
 ## NOON TOOL VIDEOS (Kai, Dec 25, 2026, after the 3D lifeline video: "Last two videos were good I like them for the hard hat account let's try more tool videos like that of how they work")
 NOON ONLY, every day, starting Dec 27, 2026 (Dec 26 noon is already made). The noon Short is a realistic 3D cutaway of how one tool or piece of jobsite gear works. It is made with `mech3d/`, not Bang. Read `mech3d/README.md` first and start from `mech3d/saw-brake/`. For the noon slot this section wins over FORMAT, BANG ENGINE, ART STYLE, the BUILD-ALONG TEST, THIS WEEK'S PRIORITIES, and every note that calls tool cutaways weak. Facts, safety, voice, claims, captions, posting times and Atlas/Audrey checks still apply.
@@ -181,7 +192,7 @@ It encodes under 20 MB, commits reel-YYYYMMDD-<slot>-<slug>.mp4 to the media bra
 - Then apply LINK IN BIO to all four, and the music credit.
 
 ## STEP 8 – PUBLISH AT THE SLOT'S TIME (DENVER)
-1. If it's before the slot's time in America/Denver, wait with bash sleep in chunks of 9 minutes.
+1. If the slot is more than 40 minutes away, schedule as in START SOONER. Otherwise wait for the slot's time with bash sleep in chunks of 9 minutes.
 2. SETUP AND DUPLICATE CHECK: first `git pull -q origin main` and make sure today's claim file for this slot still names this run and topics.md has no line for today's slot; if either fails, post nothing and stop as in STEP 0 item 0. Then load Buffer (ToolSearch "+Buffer"), list_channels with organizationId "6b10adf8999eacb414486037"; use only IDs it returns (never guess). Expected: Instagram "hardhat9956", YouTube "HardHat", TikTok "hardhat258". Then list_posts for those channels (sent, sending, scheduled; last 24 hours). If a platform already has this topic, skip it and log "skipped, already posted". Load Windsor (ToolSearch "+Windsor"). Wherever a Buffer tool asks for an asset id instead of a URL, upload the URL once with upload_asset (check list_assets until ready) and attach that id.
 3. INSTAGRAM, route 1 = Buffer: create_post ONCE: channelId <Instagram id>, schedulingType "automatic", mode "shareNow", text <IG caption>, assets [{"video":{"url":<URL>,"metadata":{"thumbnailOffset":400}}}], metadata {"instagram":{"type":"reel","shouldShareToFeed":true,"isAiGenerated":true}}. Check get_post every 2 minutes for up to 10 minutes until "sent" or "error". "sent": log "IG: buffer <post id>" (and the reel link if get_post gives one).
    - Route 2 = Windsor, ONLY if there is no Buffer Instagram channel, the create call clearly created nothing, or status is "error" (if the video couldn't be fetched, first try Buffer once more with the raw URL): execute_action, connector "instagram", account "17841439136614585", action "create_video_post", ONCE, params {"video_url": <URL>, "caption": <IG caption>, "share_to_feed": true, "thumb_offset": 400}. Log "IG: windsor <id>".

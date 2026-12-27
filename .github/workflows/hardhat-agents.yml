@@ -20,10 +20,11 @@ on:
     # GitHub starts scheduled runs 50-95 min late (Dec 11-15, 2026), so the Shorts start early enough to
     # be running before the backup routines' cutoffs (9:45 AM / 1:40 PM) and inside their look-up windows
     # (runs created after 8:30 AM / 12:30 PM). Posting times stay 12 PM / 6 PM.
-    - cron: "42 14 * * *"   # noon Short, 7:42 AM MST
-    - cron: "42 13 * * *"   # noon Short, 7:42 AM MDT
-    - cron: "47 18 * * *"   # evening Short, 11:47 AM MST
-    - cron: "47 17 * * *"   # evening Short, 11:47 AM MDT
+    # Dec 27, 2026 (Kai: "start sooner so that we can make sure the videos don't get stopped by Audrey"): noon was 7:42 AM, evening 11:47 AM.
+    - cron: "17 13 * * *"   # noon Short, 6:17 AM MST
+    - cron: "17 12 * * *"   # noon Short, 6:17 AM MDT
+    - cron: "47 16 * * *"   # evening Short, 9:47 AM MST
+    - cron: "47 15 * * *"   # evening Short, 9:47 AM MDT
     - cron: "32 9 * * *"   # morning carousel, 2:32 AM MST
     - cron: "32 8 * * *"   # morning carousel, 2:32 AM MDT
     - cron: "17 21 * * *"   # evening carousel, 2:17 PM MST
@@ -47,9 +48,14 @@ on:
         description: Dry run (make it, post nothing)
         type: boolean
         default: true
+      catch_up:
+        description: Slot date to catch up (YYYY-MM-DD; set by the Catch-up workflow, normally blank)
+        type: string
+        default: ""
 
 permissions:
   contents: write
+  actions: read   # catch-up runs download the last run's saved files
   id-token: write
 
 concurrency:
@@ -69,6 +75,7 @@ jobs:
           SCHED: ${{ github.event.schedule }}
           INPUT_JOB: ${{ inputs.job }}
           INPUT_DRY: ${{ inputs.dry_run }}
+          CATCH_UP: ${{ inputs.catch_up }}
           # Dec 15, 2026 (Kai: "if we can run it on GitHub, we should"): the long video runs here now; its claude.ai task and the claude.ai Short backups are off.
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
           # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
@@ -80,10 +87,10 @@ jobs:
             JOB="$INPUT_JOB"; DRY="$INPUT_DRY"
           else
             case "$SCHED" in
-              "42 14 * * *") JOB=short-noon;    OFF=-0700 ;;
-              "42 13 * * *") JOB=short-noon;    OFF=-0600 ;;
-              "47 18 * * *") JOB=short-evening; OFF=-0700 ;;
-              "47 17 * * *") JOB=short-evening; OFF=-0600 ;;
+              "17 13 * * *") JOB=short-noon;    OFF=-0700 ;;
+              "17 12 * * *") JOB=short-noon;    OFF=-0600 ;;
+              "47 16 * * *") JOB=short-evening; OFF=-0700 ;;
+              "47 15 * * *") JOB=short-evening; OFF=-0600 ;;
               "32 9 * * *") JOB=carousel-am;   OFF=-0700 ;;
               "32 8 * * *") JOB=carousel-am;   OFF=-0600 ;;
               "17 21 * * *") JOB=carousel-pm;   OFF=-0700 ;;
@@ -136,6 +143,9 @@ jobs:
             echo "0. HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with \"waiting on …\" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written."
             echo "1. Read \$GRODT/.github/agents/actions-runner.md in full and follow it."
             echo "2. Then read \$GRODT/$BOOK in full and follow it exactly as this job's instructions. You are running $SLOT."
+            if printf '%s' "$CATCH_UP" | grep -Eq '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'; then
+              echo "CATCH-UP RUN for $CATCH_UP: an earlier run of this slot ended without finishing it. Treat $CATCH_UP as today's date for the claim, the topics.md line and file names, and follow \$GRODT/playbooks/catch-up.md before anything else."
+            fi
             if [ "$DRY" = "true" ]; then
               echo "3. This is a DRY RUN: never wait for a posting time, and post nothing anywhere (see the runner file)."
             fi
@@ -216,6 +226,7 @@ jobs:
       - name: Run Claude
         if: steps.pick.outputs.go == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}  # TikTok carousels with trending music (tools/zernio-post.mjs)
         uses: anthropics/claude-code-action@v1
         with:

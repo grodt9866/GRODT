@@ -4,6 +4,12 @@ Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exact
 Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.
 
+## CATCH-UP: START SOONER, KEEP GOING TILL IT POSTS (Kai, Dec 27, 2026: "From now on start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post")
+- `short-noon` now starts at 6:52 AM. The extra two hours are for Audrey's rounds; the 8+ bar is unchanged.
+- Save every reviewed version (`E revise`, and the mp4 or slides on `benchwarmer-media`) so another run can continue from it.
+- If a slot is still unscheduled, `.github/workflows/catch-up.yml` starts the job again, up to 3 times, naming the post id. In that run: read the post's saved versions and Audrey's last review, fix exactly what she named, get a fresh review, post. First check Buffer and Zernio: if it is already live or scheduled, only record it (`E schedule`) and stop. For an old date, keep the post id's date but re-check any "today" or "tonight" wording.
+- LATE TIKTOK TIME: post now if nothing sent or scheduled is within 5 hours. If not, a late VIDEO takes the next 6 AM or 6 PM carousel slot, and that carousel moves to its next day's slot (the video wins, Kai's own rule). A late CAROUSEL takes the next 6 AM or 6 PM slot that is empty. Schedule with `E schedule ID tiktok <ISO time> --ref <id>`. At most 2 videos a day still holds: if that day is full, take the next day that isn't.
+
 ## KAI'S UPDATE, DEC 26, 2026 (10:34 PM). WINS OVER EVERY OTHER FORMAT LINE HERE AND IN $AUD
 His words: "no more guess the play they don't work with our animation. The stats video did well keep up with that the series where you analyze different teams history from the perspective of a fan did well, but I want to try some slideshows of guess the player and then add in some clues every slide until eventually you get it they should be niche and not stat entirely based also using this video, I would like you to try to use this animation style" (a prove.it.football Reel).
 1. **GUESS THE PLAY IS OVER** (not paused). Never make, number, tease or re-post one. `E new` refuses it.
@@ -70,7 +76,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
 | Job | Starts | Hard Hat twin | Does |
 |---|---|---|---|
-| `short-noon` | 8:52 AM | noon Short | Make today's `noon` post → schedule TikTok 12:00 PM + YouTube 6:45 PM (see ONE YOUTUBE SHORT A DAY) |
+| `short-noon` | 6:52 AM | noon Short | Make today's `noon` post → schedule TikTok 12:00 PM + YouTube 6:45 PM (see ONE YOUTUBE SHORT A DAY) |
 | `short-evening` | 12:47 PM | evening Short | Make today's `evening` history post → schedule TikTok 12:00 AM that night (back on: Kai, Dec 25, 2026) |
 | `long` | 1:40 AM Sun/Tue/Thu | long YouTube explainer | ~10 min 16:9 video → schedule YouTube 9:00 AM |
 | `carousel-am` | 2:32 AM | morning carousel | Make today's `carousel-am` TikTok photo carousel → schedule TikTok 6:00 AM |

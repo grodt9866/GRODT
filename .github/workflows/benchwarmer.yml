@@ -17,8 +17,9 @@ on:
     paths: ["brands/benchwarmer/checks/request.txt", "brands/benchwarmer/checks/dryrun.txt"]
   schedule:
     # Denver winter (MST) / summer (MDT) pairs; the pick step keeps only the one matching today.
-    - cron: "52 15 * * *"   # short-noon (MST)
-    - cron: "52 14 * * *"   # short-noon (MDT)
+    # Noon moved from 8:52 to 6:52 AM (Kai, Dec 27, 2026: "start sooner so that ... the videos don't get stopped by Audrey")
+    - cron: "52 13 * * *"   # short-noon (MST)
+    - cron: "52 12 * * *"   # short-noon (MDT)
     - cron: "47 19 * * *"   # short-evening (MST)
     - cron: "47 18 * * *"   # short-evening (MDT)
     # Long video 3 a week (Sun/Tue/Thu), was 4 with Sat (Kai, Dec 23, 2026: "All four" usage cuts).
@@ -52,9 +53,13 @@ on:
         options: [comments, carousel-am, carousel-pm, short-noon, short-evening, long, tiktok-retry, watchdog, audrey, metric, hunter, milestones, check]
         default: short-noon
       post:
-        description: Optional post id (dry runs)
+        description: Optional post id (dry runs and catch-ups)
         type: string
         default: ""
+      catch_up:
+        description: Set by the Catch-up workflow when a slot was missed
+        type: boolean
+        default: false
       dry_run:
         description: Dry run (make it, publish nothing)
         type: boolean
@@ -105,6 +110,7 @@ jobs:
           INPUT_JOB: ${{ inputs.job }}
           INPUT_POST: ${{ inputs.post }}
           INPUT_DRY: ${{ inputs.dry_run }}
+          CATCH_UP: ${{ inputs.catch_up }}
           OFF_JOBS: ${{ vars.BW_ACTIONS_OFF }}
         run: |
           set -eu
@@ -113,8 +119,8 @@ jobs:
           elif [ "$EVENT" = "push" ]; then JOB=$(sed -n 1p brands/benchwarmer/checks/dryrun.txt | tr -d '[:space:]'); POST=$(sed -n 2p brands/benchwarmer/checks/dryrun.txt | tr -d '[:space:]'); DRY=true
           else
             case "$SCHED" in
-              "52 15 * * *") JOB=short-noon; OFF=-0700 ;;
-              "52 14 * * *") JOB=short-noon; OFF=-0600 ;;
+              "52 13 * * *") JOB=short-noon; OFF=-0700 ;;
+              "52 12 * * *") JOB=short-noon; OFF=-0600 ;;
               "47 19 * * *") JOB=short-evening; OFF=-0700 ;;
               "47 18 * * *") JOB=short-evening; OFF=-0600 ;;
               "40 8 * * 0,2,4") JOB=long; OFF=-0700 ;;
@@ -159,6 +165,7 @@ jobs:
             echo "HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with \"waiting on …\" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written."
             echo "Read \$GITHUB_WORKSPACE/brands/benchwarmer/playbook.md in full and follow its rules and the \"$JOB\" section. Brand data and agent files: \$AUD/brands/benchwarmer/."
             if [ -n "$POST" ]; then echo "Work on post $POST."; fi
+            if [ "$CATCH_UP" = "true" ]; then echo "CATCH-UP RUN: an earlier run ended without getting this post out. Follow the CATCH-UP section of the playbook: continue from the saved version, never start over if one exists, and never post anything already live."; fi
             echo "Kai's rule (Dec 13, 2026): get the posts out no matter what. If a step fails, try another way before giving up. Before you stop for ANY reason, write a one-line summary to \$SUMMARY_FILE, and if this slot's post was not made and scheduled, write why to \$NOTIFY_FILE."
             if [ "$DRY" = "true" ]; then echo "DRY RUN: publish, upload and schedule nothing anywhere; never wait for a posting time; make and review only."; fi
             echo "BW_EOF"

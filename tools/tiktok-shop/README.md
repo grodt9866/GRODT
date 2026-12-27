@@ -7,6 +7,13 @@ description: Every evening, make ONE 8-second AI product video in Google Flow fo
 ## RESERVED: Mon Dec 28, 2026, 6:00 PM = the rebuilt AeroPro nailer (v5)
 Kai's chat is finishing it Sunday night, Dec 27, after the Flow credits refresh (about 10 PM). The nightly 8:23 PM run on Dec 27: don't make a video for that slot and don't spend any Flow credits; an empty Sunday 6 PM is expected, so no notification about it. Work normally from Dec 28 on, starting with Tue Dec 29 (Rhino bed straps). Ignore this section after Dec 28.
 
+## START SOONER, KEEP GOING TILL IT POSTS (Kai, Dec 27, 2026: "start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post"). WINS over the task prompt and any older line below about when to stop
+The task now runs TWICE a day, about 10:23 AM and 8:23 PM.
+- **Evening run:** as before, but work on the EARLIEST EMPTY 6 PM slot and aim to have the next 2 days filled, so a failed review costs a day of lead and not the slot.
+- **Morning run:** if today's 6 PM is filled in TikTok Studio, end silently and spend nothing. If it is empty, this is the second chance: read last night's log entry and Audrey's notes, fix exactly what failed (free fixes first, then the credits that are left), re-score, schedule for today 6 PM. Mon Dec 28 too: if the nailer v5 didn't pass Sunday night, continue it.
+- **Missed 6 PM:** a video that passes by 6:55 PM posts right away (TikTok needs 5 hours before the midnight Short). After that it takes the next empty 6 PM slot. Never drop a video that passed product accuracy: keep improving it in the next run, unless the "two failed cuts from the same stills" rule says to change product.
+- **The gates don't move:** product accuracy, preflight, Audrey 7+ raw, both TikTok checks, product link. More time to pass, never a lower bar.
+
 ## NEVER REPEAT A MISTAKE (Kai, Dec 26, 2026: "You need to stop making the same mistakes twice... if a video doesn't pass because of a mistake. Don't do it again and add measures to prevent it.") THIS WINS over the task prompt and everything below
 `mistakes.json` lists every mistake that has failed a shop video. `flow/preflight.py` enforces it and exits 1 to stop you. All four steps are required, every video:
 1. **Before planning:** read mistakes.json. Put each `do` line into the still and motion prompts.
