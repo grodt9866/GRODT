@@ -1,4 +1,5 @@
 # example-fan-life — "Cowboys Fan: A Life Story" (BW-2026-12-25-evening, v8)
+RETIRED Dec 26, 2026: use `../example-fan-life-3d/` (Kai: change the style). Kept for the facts and age arithmetic only.
 
 The first Fan Life Short. TikTok, scheduled 2026-12-26 00:00 MST. 56.4 s. Audrey r8 APPROVED, all 8s.
 

@@ -1,0 +1,834 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "Dad saw the Cowboys win three Super Bowls in four years. His son has seen zero.",
+   "start": 0.0,
+   "end": 4.819
+  },
+  {
+   "i": 1,
+   "text": "He was born months after the last one.",
+   "start": 4.979,
+   "end": 6.85
+  },
+  {
+   "i": 2,
+   "text": "At four, five and six, eleven losses. Every single year.",
+   "start": 6.99,
+   "end": 10.771
+  },
+  {
+   "i": 3,
+   "text": "At ten, Romo drops the hold on the go-ahead kick.",
+   "start": 10.951,
+   "end": 13.831
+  },
+  {
+   "i": 4,
+   "text": "At eleven, they're the best team in the conference. They lose their first playoff game, at home.",
+   "start": 13.991,
+   "end": 18.808
+  },
+  {
+   "i": 5,
+   "text": "At thirteen, finally, a playoff win! Eight days later, they lose thirty-four to three.",
+   "start": 18.988,
+   "end": 23.834
+  },
+  {
+   "i": 6,
+   "text": "At eighteen, Dez makes the catch. The refs say he didn't.",
+   "start": 23.994,
+   "end": 27.404
+  },
+  {
+   "i": 7,
+   "text": "At twenty, thirteen wins. Then a field goal beats them as time runs out.",
+   "start": 27.604,
+   "end": 31.71
+  },
+  {
+   "i": 8,
+   "text": "At twenty-five, the clock hits zero before they can run one more play.",
+   "start": 31.87,
+   "end": 35.478
+  },
+  {
+   "i": 9,
+   "text": "At twenty-seven, the lowest seed in the playoffs drops forty-eight on them.",
+   "start": 35.638,
+   "end": 39.276
+  },
+  {
+   "i": 10,
+   "text": "At thirty, eliminated before Christmas. Three straight years without the playoffs.",
+   "start": 39.456,
+   "end": 44.009
+  },
+  {
+   "i": 11,
+   "text": "Same old flag. Still zero.",
+   "start": 44.249,
+   "end": 46.27
+  },
+  {
+   "i": 12,
+   "text": "Send this to a Cowboys fan. Follow for more.",
+   "start": 46.47,
+   "end": 49.211
+  }
+ ],
+ "words": [
+  {
+   "w": "Dad",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "saw",
+   "t": 0.1,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 0.32,
+   "line": 0
+  },
+  {
+   "w": "Cowboys",
+   "t": 0.44,
+   "line": 0
+  },
+  {
+   "w": "win",
+   "t": 0.7,
+   "line": 0
+  },
+  {
+   "w": "three",
+   "t": 1.14,
+   "line": 0
+  },
+  {
+   "w": "Super",
+   "t": 1.44,
+   "line": 0
+  },
+  {
+   "w": "Bowls",
+   "t": 1.78,
+   "line": 0
+  },
+  {
+   "w": "in",
+   "t": 2.16,
+   "line": 0
+  },
+  {
+   "w": "four",
+   "t": 2.24,
+   "line": 0
+  },
+  {
+   "w": "years.",
+   "t": 2.46,
+   "line": 0
+  },
+  {
+   "w": "His",
+   "t": 3.52,
+   "line": 0
+  },
+  {
+   "w": "son",
+   "t": 3.62,
+   "line": 0
+  },
+  {
+   "w": "has",
+   "t": 3.88,
+   "line": 0
+  },
+  {
+   "w": "seen",
+   "t": 4.06,
+   "line": 0
+  },
+  {
+   "w": "zero.",
+   "t": 4.24,
+   "line": 0
+  },
+  {
+   "w": "He",
+   "t": 4.979,
+   "line": 1
+  },
+  {
+   "w": "was",
+   "t": 5.02,
+   "line": 1
+  },
+  {
+   "w": "born",
+   "t": 5.12,
+   "line": 1
+  },
+  {
+   "w": "months",
+   "t": 5.36,
+   "line": 1
+  },
+  {
+   "w": "after",
+   "t": 5.66,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 5.98,
+   "line": 1
+  },
+  {
+   "w": "last",
+   "t": 6.2,
+   "line": 1
+  },
+  {
+   "w": "one.",
+   "t": 6.38,
+   "line": 1
+  },
+  {
+   "w": "At",
+   "t": 7.0,
+   "line": 2
+  },
+  {
+   "w": "four,",
+   "t": 7.06,
+   "line": 2
+  },
+  {
+   "w": "five",
+   "t": 7.64,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "t": 7.94,
+   "line": 2
+  },
+  {
+   "w": "six,",
+   "t": 8.1,
+   "line": 2
+  },
+  {
+   "w": "eleven",
+   "t": 8.64,
+   "line": 2
+  },
+  {
+   "w": "losses.",
+   "t": 8.88,
+   "line": 2
+  },
+  {
+   "w": "Every",
+   "t": 9.3,
+   "line": 2
+  },
+  {
+   "w": "single",
+   "t": 9.9,
+   "line": 2
+  },
+  {
+   "w": "year.",
+   "t": 10.26,
+   "line": 2
+  },
+  {
+   "w": "At",
+   "t": 10.951,
+   "line": 3
+  },
+  {
+   "w": "ten,",
+   "t": 11.02,
+   "line": 3
+  },
+  {
+   "w": "Romo",
+   "t": 11.7,
+   "line": 3
+  },
+  {
+   "w": "drops",
+   "t": 11.94,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 12.32,
+   "line": 3
+  },
+  {
+   "w": "hold",
+   "t": 12.72,
+   "line": 3
+  },
+  {
+   "w": "on",
+   "t": 12.94,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 13.02,
+   "line": 3
+  },
+  {
+   "w": "go-ahead",
+   "t": 13.18,
+   "line": 3
+  },
+  {
+   "w": "kick.",
+   "t": 13.38,
+   "line": 3
+  },
+  {
+   "w": "At",
+   "t": 13.991,
+   "line": 4
+  },
+  {
+   "w": "eleven,",
+   "t": 14.06,
+   "line": 4
+  },
+  {
+   "w": "they're",
+   "t": 14.66,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 14.9,
+   "line": 4
+  },
+  {
+   "w": "best",
+   "t": 14.98,
+   "line": 4
+  },
+  {
+   "w": "team",
+   "t": 15.18,
+   "line": 4
+  },
+  {
+   "w": "in",
+   "t": 15.42,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 15.56,
+   "line": 4
+  },
+  {
+   "w": "conference.",
+   "t": 15.64,
+   "line": 4
+  },
+  {
+   "w": "They",
+   "t": 16.54,
+   "line": 4
+  },
+  {
+   "w": "lose",
+   "t": 16.68,
+   "line": 4
+  },
+  {
+   "w": "their",
+   "t": 16.84,
+   "line": 4
+  },
+  {
+   "w": "first",
+   "t": 17.02,
+   "line": 4
+  },
+  {
+   "w": "playoff",
+   "t": 17.32,
+   "line": 4
+  },
+  {
+   "w": "game,",
+   "t": 17.56,
+   "line": 4
+  },
+  {
+   "w": "at",
+   "t": 17.92,
+   "line": 4
+  },
+  {
+   "w": "home.",
+   "t": 18.4,
+   "line": 4
+  },
+  {
+   "w": "At",
+   "t": 19.04,
+   "line": 5
+  },
+  {
+   "w": "thirteen,",
+   "t": 19.06,
+   "line": 5
+  },
+  {
+   "w": "finally,",
+   "t": 19.54,
+   "line": 5
+  },
+  {
+   "w": "a",
+   "t": 20.34,
+   "line": 5
+  },
+  {
+   "w": "playoff",
+   "t": 20.36,
+   "line": 5
+  },
+  {
+   "w": "win!",
+   "t": 20.64,
+   "line": 5
+  },
+  {
+   "w": "Eight",
+   "t": 21.68,
+   "line": 5
+  },
+  {
+   "w": "days",
+   "t": 21.76,
+   "line": 5
+  },
+  {
+   "w": "later,",
+   "t": 21.98,
+   "line": 5
+  },
+  {
+   "w": "they",
+   "t": 22.28,
+   "line": 5
+  },
+  {
+   "w": "lose",
+   "t": 22.52,
+   "line": 5
+  },
+  {
+   "w": "thirty-four",
+   "t": 22.68,
+   "line": 5
+  },
+  {
+   "w": "to",
+   "t": 23.06,
+   "line": 5
+  },
+  {
+   "w": "three.",
+   "t": 23.44,
+   "line": 5
+  },
+  {
+   "w": "At",
+   "t": 24.04,
+   "line": 6
+  },
+  {
+   "w": "eighteen,",
+   "t": 24.06,
+   "line": 6
+  },
+  {
+   "w": "Dez",
+   "t": 24.84,
+   "line": 6
+  },
+  {
+   "w": "makes",
+   "t": 25.06,
+   "line": 6
+  },
+  {
+   "w": "the",
+   "t": 25.26,
+   "line": 6
+  },
+  {
+   "w": "catch.",
+   "t": 26.32,
+   "line": 6
+  },
+  {
+   "w": "The",
+   "t": 26.34,
+   "line": 6
+  },
+  {
+   "w": "refs",
+   "t": 26.6,
+   "line": 6
+  },
+  {
+   "w": "say",
+   "t": 26.76,
+   "line": 6
+  },
+  {
+   "w": "he",
+   "t": 26.9,
+   "line": 6
+  },
+  {
+   "w": "didn't.",
+   "t": 27.32,
+   "line": 6
+  },
+  {
+   "w": "At",
+   "t": 27.66,
+   "line": 7
+  },
+  {
+   "w": "twenty,",
+   "t": 28.3,
+   "line": 7
+  },
+  {
+   "w": "thirteen",
+   "t": 28.56,
+   "line": 7
+  },
+  {
+   "w": "wins.",
+   "t": 29.64,
+   "line": 7
+  },
+  {
+   "w": "Then",
+   "t": 29.66,
+   "line": 7
+  },
+  {
+   "w": "a",
+   "t": 29.74,
+   "line": 7
+  },
+  {
+   "w": "field",
+   "t": 29.94,
+   "line": 7
+  },
+  {
+   "w": "goal",
+   "t": 29.94,
+   "line": 7
+  },
+  {
+   "w": "beats",
+   "t": 30.14,
+   "line": 7
+  },
+  {
+   "w": "them",
+   "t": 30.4,
+   "line": 7
+  },
+  {
+   "w": "as",
+   "t": 30.62,
+   "line": 7
+  },
+  {
+   "w": "time",
+   "t": 30.76,
+   "line": 7
+  },
+  {
+   "w": "runs",
+   "t": 30.94,
+   "line": 7
+  },
+  {
+   "w": "out.",
+   "t": 31.3,
+   "line": 7
+  },
+  {
+   "w": "At",
+   "t": 31.88,
+   "line": 8
+  },
+  {
+   "w": "twenty-five,",
+   "t": 31.94,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "t": 32.94,
+   "line": 8
+  },
+  {
+   "w": "clock",
+   "t": 33.06,
+   "line": 8
+  },
+  {
+   "w": "hits",
+   "t": 33.22,
+   "line": 8
+  },
+  {
+   "w": "zero",
+   "t": 33.46,
+   "line": 8
+  },
+  {
+   "w": "before",
+   "t": 33.82,
+   "line": 8
+  },
+  {
+   "w": "they",
+   "t": 34.06,
+   "line": 8
+  },
+  {
+   "w": "can",
+   "t": 34.32,
+   "line": 8
+  },
+  {
+   "w": "run",
+   "t": 34.44,
+   "line": 8
+  },
+  {
+   "w": "one",
+   "t": 34.62,
+   "line": 8
+  },
+  {
+   "w": "more",
+   "t": 34.86,
+   "line": 8
+  },
+  {
+   "w": "play.",
+   "t": 35.06,
+   "line": 8
+  },
+  {
+   "w": "At",
+   "t": 35.638,
+   "line": 9
+  },
+  {
+   "w": "twenty-seven,",
+   "t": 35.72,
+   "line": 9
+  },
+  {
+   "w": "the",
+   "t": 36.64,
+   "line": 9
+  },
+  {
+   "w": "lowest",
+   "t": 36.84,
+   "line": 9
+  },
+  {
+   "w": "seed",
+   "t": 37.08,
+   "line": 9
+  },
+  {
+   "w": "in",
+   "t": 37.34,
+   "line": 9
+  },
+  {
+   "w": "the",
+   "t": 37.48,
+   "line": 9
+  },
+  {
+   "w": "playoffs",
+   "t": 37.56,
+   "line": 9
+  },
+  {
+   "w": "drops",
+   "t": 37.84,
+   "line": 9
+  },
+  {
+   "w": "forty-eight",
+   "t": 38.2,
+   "line": 9
+  },
+  {
+   "w": "on",
+   "t": 38.66,
+   "line": 9
+  },
+  {
+   "w": "them.",
+   "t": 39.02,
+   "line": 9
+  },
+  {
+   "w": "At",
+   "t": 39.456,
+   "line": 10
+  },
+  {
+   "w": "thirty,",
+   "t": 39.52,
+   "line": 10
+  },
+  {
+   "w": "eliminated",
+   "t": 40.22,
+   "line": 10
+  },
+  {
+   "w": "before",
+   "t": 40.58,
+   "line": 10
+  },
+  {
+   "w": "Christmas.",
+   "t": 41.0,
+   "line": 10
+  },
+  {
+   "w": "Three",
+   "t": 42.24,
+   "line": 10
+  },
+  {
+   "w": "straight",
+   "t": 42.32,
+   "line": 10
+  },
+  {
+   "w": "years",
+   "t": 42.6,
+   "line": 10
+  },
+  {
+   "w": "without",
+   "t": 42.86,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "t": 43.18,
+   "line": 10
+  },
+  {
+   "w": "playoffs.",
+   "t": 43.36,
+   "line": 10
+  },
+  {
+   "w": "Same",
+   "t": 44.44,
+   "line": 11
+  },
+  {
+   "w": "old",
+   "t": 44.44,
+   "line": 11
+  },
+  {
+   "w": "flag.",
+   "t": 44.66,
+   "line": 11
+  },
+  {
+   "w": "Still",
+   "t": 45.34,
+   "line": 11
+  },
+  {
+   "w": "zero.",
+   "t": 45.64,
+   "line": 11
+  },
+  {
+   "w": "Send",
+   "t": 46.62,
+   "line": 12
+  },
+  {
+   "w": "this",
+   "t": 46.64,
+   "line": 12
+  },
+  {
+   "w": "to",
+   "t": 46.86,
+   "line": 12
+  },
+  {
+   "w": "a",
+   "t": 46.98,
+   "line": 12
+  },
+  {
+   "w": "Cowboys",
+   "t": 47.08,
+   "line": 12
+  },
+  {
+   "w": "fan.",
+   "t": 47.3,
+   "line": 12
+  },
+  {
+   "w": "Follow",
+   "t": 48.62,
+   "line": 12
+  },
+  {
+   "w": "for",
+   "t": 48.62,
+   "line": 12
+  },
+  {
+   "w": "more.",
+   "t": 48.8,
+   "line": 12
+  }
+ ]
+}
