@@ -21,7 +21,8 @@ html,body{margin:0;background:#111820}
 .simple #head{top:230px;right:150px;font-size:136px;line-height:1.04}.simple #sub{position:absolute;left:70px;right:150px;top:540px;white-space:nowrap;font:700 46px/1.2 Inter,Lato,sans-serif;color:#b9c4ce}
 .simple #art{top:670px;height:930px;right:90px;align-items:flex-start}.simple #swipe{right:150px;bottom:250px;font-size:60px}
 .ask #head{top:620px;right:70px;text-align:center;font-size:170px}.ask #sub{top:1150px;right:70px;text-align:center;font:400 84px Anton;text-transform:uppercase;color:#F4F4F4}
-</style></head><body><div id="s"><div id="grid"></div><img id="wm" src="file:///home/claude/bwassets/watermark.png">
+.gtp>*{display:none}.gtp #art{display:block;inset:0;width:1080px;height:1920px}.gtp #wm{display:block;left:70px;top:112px;height:44px;opacity:.7}
+</style></head><body><div id="s"><div id="grid"></div><img id="wm" style="z-index:2" src="file:///home/claude/bwassets/watermark.png">
 <div id="num"></div><div id="tag"></div><div id="head"></div><div id="sub"></div><div id="art"></div><div id="body"></div><div id="swipe"></div></div>
 <script>
 const SLIDES=/*SLIDES*/null; const $=id=>document.getElementById(id);

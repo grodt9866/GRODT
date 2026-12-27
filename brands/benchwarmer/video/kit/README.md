@@ -3,6 +3,8 @@ Kai, Dec 15, 2026: "All the videos for Benchwarmer look the same. Use Bang Motio
 Use everything you've learned from Hard Hat to make the videos better."
 The old `example-hash-marks/` page (flat top-down field in a box, dots, same layout every time) is retired as the style reference.
 
+**STAT VIDEOS since Dec 26, 2026 use the split-field look: `example-split-field/README.md`** (Kai sent a Reel as the style to try). The 3D camera kit below stays for everything else.
+
 What the kit gives you (`bwkit.js`, `base.html`):
 - A real 3D broadcast camera over a full-bleed night stadium (`BW.cam`: cx,cy,cz position, tx,ty,tz target, f zoom, shake).
   Shots: sideline low cam, all-22 behind the offense, chase cam on a runner, top-down coach cam, high stadium orbit.

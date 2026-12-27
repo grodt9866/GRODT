@@ -175,8 +175,8 @@ jobs:
           pip install -q --break-system-packages soundfile faster-whisper cairocffi praat-parselmouth
           sudo mkdir -p /home/claude/bw /home/claude/bwassets && sudo chown -R "$USER" /home/claude
           (cd /home/claude/bw && npm init -y >/dev/null && npm i -s puppeteer-core gsap >/dev/null)
-          cp brands/benchwarmer/video/render.mjs /home/claude/bw/; cp brands/benchwarmer/assets/*.png /home/claude/bwassets/
-          mkdir -p ~/.fonts && cp brands/benchwarmer/assets/Anton-Regular.ttf ~/.fonts/ && fc-cache -f >/dev/null
+          cp brands/benchwarmer/video/render.mjs brands/benchwarmer/video/kit/splitfield_render.mjs /home/claude/bw/; cp brands/benchwarmer/assets/*.png /home/claude/bwassets/
+          mkdir -p ~/.fonts && cp brands/benchwarmer/assets/*.ttf brands/benchwarmer/assets/*.otf ~/.fonts/ && fc-cache -f >/dev/null
           echo ".bw-audrey/" >> .git/info/exclude
           for d in . .bw-audrey; do git -C "$d" config user.name "Benchwarmer agents"; git -C "$d" config user.email "noreply@anthropic.com"; done
       - name: Write MCP config (Benchwarmer's own Buffer key; Speko for Edward on video jobs)

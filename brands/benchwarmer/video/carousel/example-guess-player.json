@@ -1,0 +1,79 @@
+{
+ "n": 1,
+ "name": "Charles Tillman",
+ "nickname": "Peanut",
+ "number": 33,
+ "line": "Cornerback, Chicago Bears, 2003–2014",
+ "colors": {
+  "j": "#10203F",
+  "p": "#F3F1EC",
+  "h": "#10203F",
+  "s": "#10203F",
+  "t": "#E2591B",
+  "n": "#F6F4EE",
+  "skin": "#5b3826"
+ },
+ "ask": "Which clue gave it away?",
+ "clues": [
+  {
+   "text": "My dad's Army job put me in *over 10 schools*",
+   "icon": "suitcase",
+   "label": "Army kid"
+  },
+  {
+   "text": "In college, I was a *Ragin' Cajun*",
+   "icon": "gumbo",
+   "label": "Louisiana"
+  },
+  {
+   "text": "In 2013, I was the NFL's *Man of the Year*",
+   "icon": "trophy",
+   "label": "2013 award",
+   "pose": "hug"
+  },
+  {
+   "text": "I *punched out* 4 fumbles in one game",
+   "icon": "punch",
+   "label": "4 punches",
+   "stat": true,
+   "pose": "punch"
+  },
+  {
+   "text": "My aunt nicknamed me after *a snack*",
+   "icon": "peanut",
+   "label": "The nickname",
+   "pose": "show"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "11 schools, Army father",
+   "url": "https://www.policemag.com/news/retired-nfl-star-training-to-become-fbi-agent"
+  },
+  {
+   "claim": "12 schools (another count, so the slide says over 10)",
+   "url": "https://www.dailyherald.com/?p=1339401"
+  },
+  {
+   "claim": "Louisiana-Lafayette Ragin' Cajuns; FBI agent 2018-2025; Bears 2003-2014; Walter Payton NFL Man of the Year 2013",
+   "url": "https://en.wikipedia.org/wiki/Charles_Tillman"
+  },
+  {
+   "claim": "4 forced fumbles vs Titans, Nov 4, 2012",
+   "url": "https://nfl.com/videos/nfl-throwback-charles-tillman-forces-four-fumbles-vs-titans"
+  },
+  {
+   "claim": "all four were punches",
+   "url": "https://www.cbsnews.com/chicago/news/photo-charles-tillmans-punch-out"
+  },
+  {
+   "claim": "Aunt Renee named him Peanut",
+   "url": "https://sportskeeda.com/nfl/news-is-peanut-tillman-fbi-agent-exploring-former-bears-cb-s-post-nfl-career"
+  }
+ ],
+ "hook": {
+  "text": "This NFL star became *an FBI agent*",
+  "icon": "badge"
+ },
+ "pose": "punch"
+}

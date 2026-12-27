@@ -23,7 +23,7 @@ try:
         sys.exit('Re-voice only those lines with Speko Edward, NO "instructions" field, speed 1.0, then rerun. Edward must sound like Hard Hat.')
 except ImportError:
     print('warning: pip install praat-parselmouth for the pitch guard')
-pauses = [0.32,0.48,0.40,0.55,0.36,0.62,0.44,0.38,0.70,0.42]   # varied, a little longer before key points
+pauses = s.get('pauses') or [0.32,0.48,0.40,0.55,0.36,0.62,0.44,0.38,0.70,0.42]   # varied, a little longer before key points
 seg=[]; audio=[]; t=0.0
 for i,(l,f) in enumerate(zip(lines, files)):
     tmp = f + '.24k.wav'
