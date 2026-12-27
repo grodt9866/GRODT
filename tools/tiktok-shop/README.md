@@ -4,6 +4,15 @@ description: Every evening, make ONE 8-second AI product video in Google Flow fo
 ---
 # TikTok Shop autopilot: ONE AI product video a day at 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## NEVER REPEAT A MISTAKE (Kai, Dec 26, 2026: "You need to stop making the same mistakes twice... if a video doesn't pass because of a mistake. Don't do it again and add measures to prevent it.") THIS WINS over the task prompt and everything below
+`mistakes.json` lists every mistake that has failed a shop video. `flow/preflight.py` enforces it and exits 1 to stop you. All four steps are required, every video:
+1. **Before planning:** read mistakes.json. Put each `do` line into the still and motion prompts.
+2. **Before spending credits, on every still:** `preflight.py list still > a.json`, fill it from the zoomed picture beside the seller photo, then `preflight.py still a.json still.jpg`. STOP = new still (free), never a video.
+3. **Before Audrey:** `preflight.py list cut > b.json`, fill it from real frames, then `preflight.py cut b.json plan.json words.json out.mp4`. It also finds repeated shots, a voice over 2.6 words a second, still footage and clips that already failed. STOP = fix it first; Audrey never sees a cut that fails.
+4. **Before Schedule:** `preflight.py schedule out.mp4 RAWSCORE pass|fail`. No GO, no Schedule. Only Kai, in chat, can waive this, for that one video.
+**After any failed or under-7 review, in the same commit as the log entry:** add every critical and high problem to mistakes.json (raise `times` and `last`, or add a new line), and `preflight.py ban clip.mp4 "why"` each clip that caused it. A run that logs a failure without doing this is not finished.
+**Two failed cuts from the same stills = stop editing.** Make new stills or move to the next product. Never answer a check from the prompt or memory, never reword an answer to get a GO, never loosen a limit.
+
 **ONE SHOP VIDEO A DAY, 6:00 PM ONLY (Kai, Dec 24, 2026: "Let's do one video a day"). THIS WINS over the task prompt and over every line below that says two videos, both videos, video A, or 6 AM.** There is no 6 AM shop slot any more: an empty 6 AM is correct, never fill it and never notify about it.
 - Each run makes ONE video for the EARLIEST EMPTY 6:00 PM slot. Keep at least 2 days of 6 PM slots filled ahead; if they already are, end silently.
 - The run that started Dec 24 at 8:23 PM may still have scheduled two for Dec 25: leave those. Leave any other video that is already scheduled at 6 AM; just don't add more.
