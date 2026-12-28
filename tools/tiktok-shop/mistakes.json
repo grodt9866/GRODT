@@ -13,16 +13,16 @@
   {
    "id": "product-mismatch",
    "stage": "both",
-   "times": 10,
-   "last": "2026-12-26",
+   "times": 14,
+   "last": "2026-12-28",
    "what": "Extra, missing or changed part versus the seller photo (extra lever, seam ring, wrong clamps, wrong ring shape)",
    "do": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second. Hands near a red trigger can grow a second red piece: crop the hand and trigger at 2 frames a second"
   },
   {
    "id": "garbled-lettering",
    "stage": "both",
-   "times": 10,
-   "last": "2026-12-26",
+   "times": 12,
+   "last": "2026-12-28",
    "what": "Brand badge, model number or label text warps or turns to gibberish",
    "do": "Brand badge spelled right in every frame at full zoom; turn small print away from camera or crop it out. On the finished cut, zoom the badge about 5 times a second while the product moves: a smear of half a second got past the review on Dec 26"
   },
@@ -111,10 +111,10 @@
    "id": "no-real-motion",
    "stage": "cut",
    "auto": true,
-   "times": 8,
-   "last": "2026-12-26",
+   "times": 11,
+   "last": "2026-12-28",
    "what": "Still or locked-camera footage",
-   "do": "motion_check.py passes on every raw clip; the prompt moves the camera and the hand. When the product just stands there, Veo Lite locks the camera: 'walks sideways' and 'steps in an arc' still froze at the start and end. The wording that passed 100%: 'Camera move is the main instruction: a handheld phone camera that physically orbits in a wide arc ... for the whole 8 seconds, never stopping'. Make ONE clip with new wording and check it before generating the rest"
+   "do": "motion_check.py passes on every raw clip; the prompt moves the camera and the hand. When the product just stands there, Veo Lite locks the camera: 'walks sideways' and 'steps in an arc' still froze at the start and end. The wording that passed 100%: 'Camera move is the main instruction: a handheld phone camera that physically orbits in a wide arc ... for the whole 8 seconds, never stopping'. Make ONE clip with new wording and check it before generating the rest. Flow (Dec 27): 'walking forward toward' a bench worked once and locked once; 'walking sideways past', 'orbits' and 'tool centered' around a standing tool lock the camera. A hand carrying the tool while walking always moved"
   },
   {
    "id": "reused-failed-clip",
@@ -156,6 +156,30 @@
    "last": "2026-12-26",
    "what": "A top or back view the seller never photographed, so the AI invented parts",
    "do": "Only angles the seller's photos show"
+  },
+  {
+   "id": "never-used",
+   "stage": "both",
+   "times": 4,
+   "last": "2026-12-28",
+   "what": "The product only stands there: four reviews in a row (nailer v5: 5.77, 6.70, 6.07, 5.85) said a tool that is never picked up, loaded or used doesn't sell",
+   "do": "Before spending anything, name the shot where the product does its job in someone's hand. If Flow can't show that accurately, pick another product. Camera moves over still pictures don't count as use"
+  },
+  {
+   "id": "patched-product",
+   "stage": "both",
+   "times": 3,
+   "last": "2026-12-28",
+   "what": "Repairing parts of an AI-drawn product (trigger, label, bracket) left seams, halos and floating pieces",
+   "do": "One small fix at most. More than one wrong part: redo the still, or use the seller's own photo cut out (flow/scene.py), and compare the whole outline at 300% with the seller photo, foot and tabs included"
+  },
+  {
+   "id": "mirrored-edge",
+   "stage": "cut",
+   "times": 1,
+   "last": "2026-12-28",
+   "what": "The moving camera ran past the picture's edge: a dark line with the ceiling mirrored above it (7.5-9.1 s)",
+   "do": "Look at the outer 100 px on all four sides in the first and last frame of every moving-still shot"
   }
  ],
  "banned_clips": [
@@ -202,6 +226,31 @@
   {
    "sha256": "d46ad61755e69e1d7dbd248ee3750085ea66ac510980c5b4f6bd3e46792a0b88",
    "clip": "N1.mp4",
+   "why": "camera locked"
+  },
+  {
+   "sha256": "7f780fab987a6992d46b53d5711a4c0aec27e73a0d3565a979ec80736e2d20bf",
+   "clip": "N2b.mp4",
+   "why": "grows a second red piece early, foot dissolves; needed heavy repair"
+  },
+  {
+   "sha256": "507f828838bd5011d0d0e3ef91a8b278b3dda5e28f7df2f68cd64f7b551aa0ee",
+   "clip": "N3.mp4",
+   "why": "camera locked, bare hand appears"
+  },
+  {
+   "sha256": "4e38fa1153aafc0c3fc12abf67bfbd954e988911c1ae365ffe6cedf2782ed626",
+   "clip": "N5.mp4",
+   "why": "coil logo garbled, glove smears, hose fitting changes shape"
+  },
+  {
+   "sha256": "53c5e5d7a0ffa340ed8d121411b89104bcb9614b9f41e27470c5e63421c33e99",
+   "clip": "N6.mp4",
+   "why": "camera locked"
+  },
+  {
+   "sha256": "8f037d6bd4365b14b2aea1f04063bdaac6783c84fcf1a6dec1246876e7302d7c",
+   "clip": "N7.mp4",
    "why": "camera locked"
   }
  ]
