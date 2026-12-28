@@ -1,0 +1,223 @@
+{
+ "brand": "BENCHWARMER",
+ "decisions": [
+  {
+   "problem": 0,
+   "decision": "accepted",
+   "reason": "Hook question is one card: 'HOW MUCH CAN ONE BROWNS FAN TAKE?' (2.95-4.7 s); every card re-linted"
+  },
+  {
+   "problem": 1,
+   "decision": "accepted",
+   "reason": "BALTIMORE sign raised on tall legs above the truck's helmet and goalpost, so nothing passes in front of it"
+  },
+  {
+   "problem": 2,
+   "decision": "accepted",
+   "reason": "Tape close-up panned left and pulled back so the whole roll is in frame"
+  },
+  {
+   "problem": 3,
+   "decision": "accepted",
+   "reason": "GONE shot pulled back and shifted so the fan's whole head and reaction are in frame"
+  }
+ ],
+ "script": {
+  "brand": "BENCHWARMER",
+  "date": "2026-12-28",
+  "slot": "evening",
+  "series": "Fan Life",
+  "pillar": "HISTORY",
+  "look": "3D toy-block life path: floating islands, one per age, Browns orange and brown",
+  "name": "Browns Fan",
+  "title": "Browns Fan: A Life Story",
+  "hook": "Lost in overtime to Baltimore, the city that took his team. How much can one Browns fan take?",
+  "lines": [
+   "Lost in overtime to Baltimore, the city that took his team. How much can one Browns fan take?",
+   "His parents got to see a Browns title, back in 1964. He's still waiting for his.",
+   "At three months old, John Elway marches ninety-eight yards on them. The Drive.",
+   "At eight, a home playoff win! Dad hands him the pennant.",
+   "At nine, the owner moves the team to Baltimore. The pennant gets its first rip.",
+   "At twelve, the Browns come back. First game: forty-three to nothing.",
+   "At sixteen, up seventeen in a playoff game in Pittsburgh. They lose by three.",
+   "At twenty-one, ten wins, six losses, and they still miss the playoffs.",
+   "At thirty-one, zero and sixteen. Not one win.",
+   "At thirty-four, their first playoff win in twenty-six years! One week later, gone.",
+   "At thirty-five, they trade three first-round picks for one quarterback.",
+   "At forty, it's Baltimore again, in overtime. Same pennant. More tape.",
+   "His parents got a title. He got a roll of tape.",
+   "Send this to a Browns fan. Follow for more."
+  ],
+  "pauses": [
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12,
+   0.12
+  ],
+  "notes": "Fan born Sep 30 1986. Ages: The Drive Jan 11 1987 = 3 months; Jan 1 1995 wild card = 8; Nov 6 1995 move announced = 9; Sep 12 1999 = 12; Jan 5 2003 = 16; 2007 season ending Dec 30 2007 = 21; 2017 season ending Dec 31 2017 = 31; Jan 10/17 2021 = 34; Mar 18 2022 = 35; Dec 27 2026 = 40. Parents saw 1964 NFL title (Dec 27 1964). Ravens = new franchise legally; script only says the team was moved to Baltimore. Hook adapted from Hunter #1 (17/20) with Atlas's wording fix (no 'old team'). v3: line 4 re-voiced ('the owner moves the team to Baltimore'); 0.2 s pause after 'The Drive.'; video 54.07 s. v4: hook caption one card, BALTIMORE sign raised above the truck, tape close-up and GONE shot reframed.",
+  "caption": "Sunday: Ravens 23, Browns 20 in overtime, in Baltimore, where the owner moved the team in 1996. His parents saw the 1964 NFL title. He got The Drive at three months old, the move at nine, 43-0 in the 1999 return, a blown 24-7 playoff lead, 10-6 and no playoffs, 0-16, and three first-round picks for one quarterback.\nSend this to a Browns fan.\nWorst one: The Drive, the move or 0-16?\nA new record or football story every day.\nPlays are original drawings. Voice is AI-generated.",
+  "hashtags": [
+   "#browns",
+   "#clevelandbrowns",
+   "#nfl",
+   "#football",
+   "#fanlife"
+  ],
+  "post_time": "TT 00:00 (Dec 29)",
+  "factual": true,
+  "sources": [
+   {
+    "claim": "Dec 27 2026: Ravens 23, Browns 20 (OT) at M&T Bank Stadium; Browns 8-7, in the hunt",
+    "url": "https://en.wikipedia.org/wiki/2026_Cleveland_Browns_season",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "1964 NFL Championship Dec 27 1964, Browns 27 Colts 0; Browns' most recent league title",
+    "url": "https://en.wikipedia.org/wiki/1964_NFL_Championship_Game",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "The Drive, Jan 11 1987 AFC title game: Elway 98 yards, Broncos won 23-20 in OT",
+    "url": "https://en.wikipedia.org/wiki/The_Drive_(American_football)",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "Jan 1 1995 wild card at Cleveland Stadium: Browns 20 Patriots 13",
+    "url": "https://en.wikipedia.org/wiki/1994_NFL_season",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "Nov 6 1995 Art Modell announced moving the team to Baltimore; Browns name, colors, history stayed; Ravens a new franchise",
+    "url": "https://en.wikipedia.org/wiki/Cleveland_Browns_relocation_controversy",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "Sep 12 1999 return opener: Steelers 43 Browns 0",
+    "url": "https://en.wikipedia.org/wiki/1999_Cleveland_Browns_season",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "Jan 5 2003 wild card at Heinz Field: Browns led 24-7 late in 3rd, lost 36-33",
+    "url": "https://en.wikipedia.org/wiki/2002_Cleveland_Browns_season",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "2007: 10-6, missed playoffs on tiebreakers",
+    "url": "https://en.wikipedia.org/wiki/2007_Cleveland_Browns_season",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "2017: 0-16",
+    "url": "https://en.wikipedia.org/wiki/2017_Cleveland_Browns_season",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "Jan 10 2021 won 48-37 at Pittsburgh, first playoff win since 1994 season; Jan 17 2021 lost 22-17 at KC",
+    "url": "https://en.wikipedia.org/wiki/2020_Cleveland_Browns_season",
+    "checked": "2026-12-28"
+   },
+   {
+    "claim": "Mar 18 2022 Watson trade: three first-round picks (2022, 2023, 2024) plus others",
+    "url": "https://en.wikipedia.org/wiki/Deshaun_Watson",
+    "checked": "2026-12-28"
+   }
+  ],
+  "product": null,
+  "narration": "Lost in overtime to Baltimore, the city that took his team. How much can one Browns fan take? His parents got to see a Browns title, back in 1964. He's still waiting for his. At three months old, John Elway marches ninety-eight yards on them. The Drive. At eight, a home playoff win! Dad hands him the pennant. At nine, the owner moves the team to Baltimore. The pennant gets its first rip. At twelve, the Browns come back. First game: forty-three to nothing. At sixteen, up seventeen in a playoff game in Pittsburgh. They lose by three. At twenty-one, ten wins, six losses, and they still miss the playoffs. At thirty-one, zero and sixteen. Not one win. At thirty-four, their first playoff win in twenty-six years! One week later, gone. At thirty-five, they trade three first-round picks for one quarterback. At forty, it's Baltimore again, in overtime. Same pennant. More tape. His parents got a title. He got a roll of tape. Send this to a Browns fan. Follow for more.",
+  "scenes": [
+   {
+    "t": "",
+    "vo": "Lost in overtime to Baltimore, the city that took his team. How much can one Browns fan take?",
+    "visual": "Fan age 40 in the rain on a brown island, crying, torn taped pennant; scoreboard rises later",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "His parents got to see a Browns title, back in 1964. He's still waiting for his.",
+    "visual": "Parents on a 1964 island under confetti, small trophy",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At three months old, John Elway marches ninety-eight yards on them. The Drive.",
+    "visual": "Baby fan in tiny jersey in a crib-island; a toy QB in orange and blue runs a long dotted path",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At eight, a home playoff win! Dad hands him the pennant.",
+    "visual": "Kid fan, sunny island, playoff win, dad hands him a brand new pennant",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At nine, the owner moves the team to Baltimore. The pennant gets its first rip.",
+    "visual": "Moving truck drives the team's helmets and goalpost off the island; pennant rips",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At twelve, the Browns come back. First game: forty-three to nothing.",
+    "visual": "Teen fan in a new stadium; 43-0 board drops in",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At sixteen, up seventeen in a playoff game in Pittsburgh. They lose by three.",
+    "visual": "Teen, toy players, a lead tower 24-7 topples to 36-33",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At twenty-one, ten wins, six losses, and they still miss the playoffs.",
+    "visual": "Young adult, 10 and 6 trophies stacked but a locked playoff gate",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At thirty-one, zero and sixteen. Not one win.",
+    "visual": "Adult with sixteen empty trophy pedestals",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At thirty-four, their first playoff win in twenty-six years! One week later, gone.",
+    "visual": "Adult celebrates one big win, then a door slams a week later",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At thirty-five, they trade three first-round picks for one quarterback.",
+    "visual": "Adult watches three giant draft cards wheeled away for one QB toy",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "At forty, it's Baltimore again, in overtime. Same pennant. More tape.",
+    "visual": "Gray-haired fan in the rain, Baltimore OT board, tapes pennant",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "His parents got a title. He got a roll of tape.",
+    "visual": "Callback: parents' trophy next to his roll of tape",
+    "on_screen": ""
+   },
+   {
+    "t": "",
+    "vo": "Send this to a Browns fan. Follow for more.",
+    "visual": "End: send this to a Browns fan, end card",
+    "on_screen": ""
+   }
+  ]
+ }
+}
