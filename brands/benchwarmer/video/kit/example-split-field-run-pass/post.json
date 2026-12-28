@@ -1,0 +1,71 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-28",
+ "slot": "noon",
+ "series": "Stat Video",
+ "pillar": "KNOWLEDGE",
+ "name": "First-and-10",
+ "title": "First-and-10: Teams Run More Than They Pass. They Shouldn't.",
+ "look": "split field, sunny stadium, jumbotron, bench duo; run vs pass, ball flies over a wall",
+ "hook": "Teams run more than they pass on first and ten. They shouldn't.",
+ "narration": "Teams run more than they pass on first and ten. They shouldn't. In a close game, a run gets you 4.5 yards. Throw it, and you get 7.2. Sacks and incompletions included. A run slams into a wall of big guys right at the line. A pass just flies over the wall. So passes move the chains 30 percent of the time. Runs? Eleven. And in this spot, nobody runs more than the Chargers. 68 percent of the time. That's like taking the stairs when the elevator's right there. Think the run sets up play-action? Make your case. Send this to a Chargers fan. Follow for more.",
+ "scenes": [
+  {
+   "t": "0-3.5",
+   "visual": "pushed-in split field, run and pass at once; board: Teams run more than they pass. / They shouldn't."
+  },
+  {
+   "t": "3.5-6.8",
+   "visual": "run tackled at 4.5, STOPPED"
+  },
+  {
+   "t": "6.8-10.9",
+   "visual": "pass caught past 7.2; SACKS / INCOMPLETIONS"
+  },
+  {
+   "t": "10.9-16.2",
+   "visual": "brick wall of big guys; BOUNCED close-up; ball over the wall"
+  },
+  {
+   "t": "16.2-20.3",
+   "visual": "10x10 grids: 30 vs 11 of 100"
+  },
+  {
+   "t": "20.3-24.9",
+   "visual": "Chargers run, AND AGAIN, 68%"
+  },
+  {
+   "t": "24.9-27.4",
+   "visual": "stairs = run, elevator = pass"
+  },
+  {
+   "t": "27.4-30.7",
+   "visual": "play-action: FAKE THE RUN, MAKE YOUR CASE"
+  },
+  {
+   "t": "30.7-32.3",
+   "visual": "bench phones, send this to a Chargers fan"
+  },
+  {
+   "t": "32.3-33.7",
+   "visual": "end card"
+  }
+ ],
+ "caption": "1st-and-10, score within 8, quarters 1-3, weeks 1-15: designed runs averaged 4.5 yards (3,018 plays), dropbacks 7.2 (2,669, sacks, scrambles and incompletions counted). Passes got a first down 30% of the time, runs 11%. In this spot the Chargers run it 68% of the time, the most in the NFL.\nSend this to a Chargers fan.\nThink the run sets up play-action? Make your case below.\nA new football stat every day at noon.\nPlays are original drawings. Voice is AI-generated.",
+ "hashtags": [
+  "#nfl",
+  "#football",
+  "#chargers",
+  "#nflstats",
+  "#boltup"
+ ],
+ "post_time": "12:00",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "All counts: nflverse play-by-play 2026, regular season weeks 1-15, down 1 and ydstogo 10, quarters 1-3, score differential within 8, play_type pass or run, no kneels, spikes or two-point tries. Pass = qb_dropback (includes sacks, scrambles, incompletions); run = all other rushes. Pass 2,669 plays, 19,335 yards (7.24), first down or TD 788 (29.5%). Run 3,018 plays, 13,433 yards (4.45), first down or TD 337 (11.2%). LAC 116 runs of 171 plays (67.8%), highest of 32 teams.",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+   "checked": "2026-12-28"
+  }
+ ]
+}
