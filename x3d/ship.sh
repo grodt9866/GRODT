@@ -77,7 +77,9 @@ cd "$CLONE" || die "no clone at $CLONE"
 git fetch -q --depth 1 origin "$BRANCH" 2>/dev/null && git checkout -q -B "$BRANCH" FETCH_HEAD 2>>"$LOG" \
   || git checkout -q --orphan "$BRANCH" 2>>"$LOG" || die "could not check out $BRANCH"
 # keep videos dated today or later (they may be scheduled posts still waiting to publish); remove older ones
-KEEP_FROM=$(TZ=America/Denver date -d '-2 days' +%Y%m%d)
+# 30 days (was 2, Dec 27, 2026): Shorts can wait up to 2 weeks in Buffer's YouTube queue, and Buffer fetches the file at post time.
+# The bath fan, plank floor and trim paint files were deleted while still queued.
+KEEP_FROM=$(TZ=America/Denver date -d '-30 days' +%Y%m%d)
 for f in *.mp4; do
   [ -e "$f" ] || continue
   d=$(echo "$f" | grep -oE '[0-9]{8}' | head -1)
