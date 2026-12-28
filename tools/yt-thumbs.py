@@ -10,7 +10,9 @@ tried per run, and the rest are filled in by themselves once the channel is veri
 YouTube also caps how many thumbnails a channel can upload in about a day, and Windsor's daily YouTube quota can run out.
 Both clear by themselves, so that brand just waits for the next run. Kai is emailed only if a video from today or yesterday
 is held up, or if one has waited over WAIT_HOURS. A scheduled video shows no public picture until it goes live, so before
-then its thumbnail is sent once (again only if the .jpg changes) and checked after go-live. Test: python3 tools/test_yt_thumbs.py
+then its thumbnail is sent once (again only if the .jpg changes) and checked after go-live. With no time in the .json, 9 AM
+Denver is assumed; YouTube's answer also says if the video isn't public yet (an i9.ytimg.com link), and that is never an error.
+Test: python3 tools/test_yt_thumbs.py
 Usage: yt-thumbs.py [--dry]      Env: WINDSOR_API_KEY, BW_WINDSOR_API_KEY
 """
 import datetime, glob, hashlib, io, json, os, subprocess, sys, time, urllib.request, zoneinfo
@@ -20,6 +22,7 @@ DRY = "--dry" in sys.argv
 RESET = os.environ.get("RESET", "")  # a Hard Hat date whose thumbnail to set again, for testing or after a redesign
 DAYS = 21
 WAIT_HOURS = 48
+RESEND_HOURS = 6  # for a video still not public after its go-live time
 LIMITS = ("uploaded too many thumbnails", "daily youtube api quota")
 RAW = "https://raw.githubusercontent.com/grodt9866/GRODT/"
 BRANDS = [("Hard Hat", "thumbs", "144256", "WINDSOR_API_KEY"),
@@ -86,19 +89,22 @@ def is_live(video, jpg):
     return d > 0 and sum(x * y for x, y in zip(a, b)) / d > .93
 
 
+def clock(): return datetime.datetime.now(datetime.timezone.utc)
+
+
 def go_live(d, date):
-    """When the video goes public: "09:00 America/Denver" (Hard Hat) or a full time (Benchwarmer). None if not given."""
+    """When the video goes public: "09:00 America/Denver" (Hard Hat) or a full time. Without a usable time, 9 AM Denver."""
     try:
         if d.get("goes_live"): return datetime.datetime.fromisoformat(d["goes_live"]).astimezone(zoneinfo.ZoneInfo("America/Denver"))
         clock, zone = d["go_live"].split()
         return datetime.datetime.fromisoformat(f"{date}T{clock}").replace(tzinfo=zoneinfo.ZoneInfo(zone))
     except (AttributeError, KeyError, TypeError, ValueError, zoneinfo.ZoneInfoNotFoundError):
-        return None
+        return go_live({"go_live": "09:00 America/Denver"}, date)
 
 
 def main():
     bad = []
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = clock()
     # Link to this exact commit: the /main/ link can serve the previous picture for 5 minutes after a redesign (Dec 23, 2026)
     raw = RAW + subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip() + "/"
     since = (datetime.date.today() - datetime.timedelta(days=DAYS)).isoformat()
@@ -111,11 +117,14 @@ def main():
             tag = f"{brand} {date} {d.get('title', '')!r}"
 
             pic = hashlib.sha1(open(jpg, "rb").read()).hexdigest()[:12]
-            at = go_live(d, date); scheduled = at is not None and now < at + datetime.timedelta(minutes=10)
+            scheduled = now < go_live(d, date) + datetime.timedelta(minutes=10)
+            held = d.get("private_since") and now < datetime.datetime.fromisoformat(d["private_since"]) + datetime.timedelta(hours=RESEND_HOURS)
 
-            def save(status, sent=None):
-                if (d.get("status") != status or (sent and d.get("sent") != sent)) and not DRY:
+            def save(status, sent=None, private=False):
+                if (d.get("status") != status or sent) and not DRY:
                     if sent: d["sent"] = sent
+                    if private: d["private_since"] = now.isoformat(timespec="seconds")
+                    else: d.pop("private_since", None)
                     d["status"] = status; d["video_id"] = video
                     if status.startswith("waiting: limit"): d.setdefault("waiting_since", now.isoformat(timespec="seconds"))
                     else: d.pop("waiting_since", None)
@@ -123,7 +132,7 @@ def main():
 
             live = is_live(video, jpg) if video else None
             if live and not (brand == "Hard Hat" and date == RESET): print("live  ", tag); save("done"); continue
-            if scheduled and video and d.get("status") == "accepted" and d.get("sent") == pic:
+            if (scheduled or held) and video and d.get("status") == "accepted" and d.get("sent") == pic:
                 print("sent   ", tag, "(checked after it goes live)"); continue
             if DRY: print("NOT SET", tag, video); continue
             try:
@@ -134,9 +143,10 @@ def main():
                     video = w.find(account, d.get("title", ""))
                     if not video: print("no video on YouTube with this title, skipped:", tag); continue
                     if is_live(video, jpg): print("live  ", tag); save("done"); continue
-                print("windsor says:", w.set_thumb(account, video, raw + jpg)[:200])
-                if scheduled:
-                    print("SENT   ", tag, "(checked after it goes live)"); save("accepted", pic); continue
+                answer = w.set_thumb(account, video, raw + jpg); private = "//i9.ytimg.com/" in answer
+                print("windsor says:", answer[:200])
+                if scheduled or private:
+                    print("SENT   ", tag, "(checked after it goes live)"); save("accepted", pic, private); continue
                 for _ in range(6):
                     time.sleep(10); live = is_live(video, jpg)
                     if live: break

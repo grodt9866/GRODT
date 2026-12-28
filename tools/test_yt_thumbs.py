@@ -1,5 +1,5 @@
-"""Replays Dec 23-25, 2026 against yt-thumbs.py with a pretend YouTube, Windsor and GitHub. Run: python3 tools/test_yt_thumbs.py"""
-import contextlib, datetime, importlib.util, io, json, os, subprocess, tempfile, unittest
+"""Replays Dec 23-27, 2026 against yt-thumbs.py with a pretend YouTube, Windsor and GitHub. Run: python3 tools/test_yt_thumbs.py"""
+import contextlib, datetime, importlib.util, io, json, os, subprocess, tempfile, unittest, zoneinfo
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +16,7 @@ def picture(seed):
 
 class World:
     """youtube: video -> picture. main_cached: what the /main/ link still serves (GitHub keeps it for 5 minutes)."""
-    def __init__(self): self.youtube, self.main_cached, self.refuse, self.uploads, self.private = {}, {}, {}, [], set()
+    def __init__(self): self.youtube, self.main_cached, self.refuse, self.uploads, self.private, self.ignored = {}, {}, {}, [], set(), set()
 
 
 class Test(unittest.TestCase):
@@ -35,9 +35,11 @@ class Test(unittest.TestCase):
                 w.uploads.append(video)
                 if account in w.refuse: raise RuntimeError(w.refuse[account])
                 ref, path = url.split("/GRODT/", 1)[1].split("/", 1)
-                w.youtube[video] = w.main_cached[path] if ref == "main" and path in w.main_cached else \
+                if video not in w.ignored: w.youtube[video] = w.main_cached[path] if ref == "main" and path in w.main_cached else \
                     subprocess.run(["git", "show", f"{'HEAD' if ref == 'main' else ref}:{path}"], capture_output=True, check=True).stdout
-                return "Updated the thumbnail"
+                # a video that isn't public yet comes back with a signed i9 link (seen on every such upload Dec 25 and 27)
+                host = "i9.ytimg.com" if video in w.private else "i.ytimg.com"
+                return f"Updated the thumbnail of YouTube video {video}. Thumbnail URL: https://{host}/vi/{video}/maxresdefault.jpg"
 
         def is_live(video, jpg):
             if video in w.private or video not in w.youtube: return False  # a scheduled video shows no public picture
@@ -52,6 +54,11 @@ class Test(unittest.TestCase):
         p = f"{folder}/{(datetime.date.today() - datetime.timedelta(days=days_ago)).isoformat()}"
         open(p + ".jpg", "wb").write(picture(seed)); json.dump({"title": vid, "video_id": vid, "status": "pending", **extra}, open(p + ".json", "w"))
         self.git("add", "-A"); self.git("commit", "-qm", vid); return p
+
+    def at(self, clock):
+        """Pretend it is this time in Denver on the day of a video made 0 days ago."""
+        t = datetime.datetime.fromisoformat(f"{datetime.date.today().isoformat()}T{clock}").replace(tzinfo=zoneinfo.ZoneInfo("America/Denver"))
+        self.t.clock = lambda: t.astimezone(datetime.timezone.utc)
 
     def run_job(self):
         out, code = io.StringIO(), 0
@@ -111,19 +118,45 @@ class Test(unittest.TestCase):
         self.assertEqual(self.run_job()[0], 0); self.assertEqual(len(self.w.uploads), 2)
         self.w.private.clear(); self.assertTrue(self.t.is_live("window", p + ".jpg"))
 
+    # Dec 27, 2026: the Barry Sanders hand-off had no go-live time, so the job took the video for public and failed again
+    def test_no_go_live_time_and_not_public_sends_once_without_failing(self):
+        self.video(self.BW, 0, "sanders", 1); self.w.private.add("sanders")
+        for hour in ("03:46", "05:57", "06:52", "07:44", "08:42", "11:50"):
+            self.at(hour); self.assertEqual(self.run_job()[0], 0, hour)
+            if hour < "09": self.assertEqual(self.w.uploads, ["sanders"], hour)
+        self.assertLessEqual(len(self.w.uploads), 2)
+
+    def test_a_late_video_scheduled_for_the_afternoon(self):
+        p = self.video(self.BW, 0, "late", 1); self.w.private.add("late")
+        for hour in ("11:50", "14:40"): self.at(hour); self.assertEqual(self.run_job()[0], 0, hour)
+        self.assertEqual(self.w.uploads, ["late"])
+        self.w.private.clear(); self.at("18:15"); self.assertEqual(self.run_job()[0], 0)
+        d = json.load(open(p + ".json")); self.assertEqual(d["status"], "done"); self.assertNotIn("private_since", d)
+
+    def test_a_wrong_picture_on_a_public_video_is_sent_again(self):
+        p = self.video(self.BW, 0, "sanders", 1); self.w.private.add("sanders"); self.at("06:00"); self.run_job()
+        self.w.private.clear(); self.w.youtube["sanders"] = picture(8); self.at("14:40"); self.assertEqual(self.run_job()[0], 0)
+        self.assertTrue(self.t.is_live("sanders", p + ".jpg"))
+
+    def test_no_go_live_time_is_checked_once_public(self):
+        p = self.video(self.BW, 0, "sanders", 1); self.w.private.add("sanders"); self.at("06:00"); self.run_job()
+        self.w.private.clear(); self.at("11:50"); self.assertEqual(self.run_job()[0], 0)
+        self.assertEqual(json.load(open(p + ".json"))["status"], "done"); self.assertEqual(self.w.uploads, ["sanders"])
+
     def test_after_go_live_it_is_checked(self):
         p = self.scheduled(-1, status="accepted"); self.w.youtube["window"] = picture(1); self.assertEqual(self.run_job()[0], 0)
         self.assertEqual(json.load(open(p + ".json"))["status"], "done"); self.assertEqual(self.w.uploads, [])
 
     def test_a_wrong_picture_after_go_live_is_still_an_error(self):
-        self.scheduled(-1, status="accepted"); self.w.private.add("window")
+        self.scheduled(-1, status="accepted"); self.w.youtube["window"] = picture(8); self.w.ignored.add("window")
         self.assertEqual(self.run_job()[0], 1)
 
     def test_both_go_live_formats_are_read(self):
         f = self.t.go_live
         self.assertEqual(f({"go_live": "09:00 America/Denver"}, "2026-12-25").isoformat(), "2026-12-25T09:00:00-07:00")
         self.assertEqual(f({"goes_live": "2026-12-27T09:00:00-07:00"}, "2026-12-27").isoformat(), "2026-12-27T09:00:00-07:00")
-        self.assertIsNone(f({}, "2026-12-27")); self.assertIsNone(f({"go_live": "soon"}, "2026-12-27"))
+        for missing in ({}, {"go_live": "soon"}, {"goes_live": None}):  # both brands go public at 9 AM Denver
+            self.assertEqual(f(missing, "2026-12-27").isoformat(), "2026-12-27T09:00:00-07:00")
 
     def test_other_errors_still_email(self):
         self.video(self.BW, 4, "burrow", 1); self.w.refuse["237429"] = "Error calling tool: login expired"
