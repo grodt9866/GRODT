@@ -1,0 +1,34 @@
+# Sets custom YouTube thumbnails on Hard Hat's and Benchwarmer's long videos (tools/yt-thumbs.py). Plain script: no Claude usage, no Mac.
+# Kai, Dec 23, 2026: "Fix the thumbnails make them consistently able to post".
+name: YouTube thumbnails
+on:
+  schedule:
+    - cron: "17 10-15 * * *"         # hourly before the 9 AM Denver go-live
+    - cron: "17 0,3,18,21 * * *"     # catch late uploads and anything missed
+  workflow_dispatch:
+    inputs:
+      reset: {description: "Optional: Hard Hat date (YYYY-MM-DD) to set again", type: string, default: ""}
+permissions: {contents: write}
+concurrency: {group: yt-thumbs}
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: pip install -q pillow
+      - name: Set missing thumbnails
+        env:
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          BW_WINDSOR_API_KEY: ${{ secrets.BW_WINDSOR_API_KEY }}
+          RESET: ${{ inputs.reset }}
+        run: python3 tools/yt-thumbs.py
+      - name: Save status
+        if: always()
+        run: |
+          git config user.name "GRODT thumbnails"; git config user.email "noreply@anthropic.com"
+          git add thumbs brands/benchwarmer/thumbs
+          git diff --cached --quiet && exit 0
+          git commit -qm "YouTube thumbnails: update status"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

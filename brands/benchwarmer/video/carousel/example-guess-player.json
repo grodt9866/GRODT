@@ -1,0 +1,85 @@
+{
+ "example": true,
+ "n": 1,
+ "name": "Charles Tillman",
+ "nickname": "Peanut",
+ "number": 33,
+ "line": "Cornerback, Chicago Bears, 2003–2014",
+ "colors": {
+  "j": "#10203F",
+  "p": "#F3F1EC",
+  "h": "#10203F",
+  "s": "#10203F",
+  "t": "#E2591B",
+  "n": "#F6F4EE",
+  "skin": "#5b3826"
+ },
+ "ask": "Which slide gave it away?",
+ "clues": [
+  {
+   "text": "His dad's Army job put him in *over 10 schools*",
+   "icon": "suitcase",
+   "label": "Army kid"
+  },
+  {
+   "text": "He lost *his only Super Bowl*",
+   "icon": "trophy",
+   "label": "No ring",
+   "slander": true,
+   "pose": "low"
+  },
+  {
+   "text": "His team *let him walk* after 12 seasons",
+   "icon": "suitcase",
+   "label": "Let go",
+   "pose": "hug",
+   "slander": true
+  },
+  {
+   "text": "He *punched out* 4 fumbles and still *missed the playoffs*",
+   "icon": "punch",
+   "label": "4 punches",
+   "stat": true,
+   "pose": "punch",
+   "slander": true
+  },
+  {
+   "text": "His aunt nicknamed him after *a snack*",
+   "icon": "peanut",
+   "label": "The nickname",
+   "pose": "show"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "11 schools, Army father",
+   "url": "https://www.policemag.com/news/retired-nfl-star-training-to-become-fbi-agent"
+  },
+  {
+   "claim": "12 schools (another count, so the slide says over 10)",
+   "url": "https://www.dailyherald.com/?p=1339401"
+  },
+  {
+   "claim": "Louisiana-Lafayette Ragin' Cajuns; FBI agent 2018-2025; Bears 2003-2014; Walter Payton NFL Man of the Year 2013",
+   "url": "https://en.wikipedia.org/wiki/Charles_Tillman"
+  },
+  {
+   "claim": "4 forced fumbles vs Titans, Nov 4, 2012",
+   "url": "https://nfl.com/videos/nfl-throwback-charles-tillman-forces-four-fumbles-vs-titans"
+  },
+  {
+   "claim": "all four were punches",
+   "url": "https://www.cbsnews.com/chicago/news/photo-charles-tillmans-punch-out"
+  },
+  {
+   "claim": "Aunt Renee named him Peanut",
+   "url": "https://sportskeeda.com/nfl/news-is-peanut-tillman-fbi-agent-exploring-former-bears-cb-s-post-nfl-career"
+  }
+ ],
+ "hook": {
+  "text": "This NFL star became *an FBI agent*",
+  "icon": "badge"
+ },
+ "pose": "punch",
+ "note": "FORMAT AND TONE ONLY: shows \"he\" and slander wording. Never copy the player or post this file."
+}

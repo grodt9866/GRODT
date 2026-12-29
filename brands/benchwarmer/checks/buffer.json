@@ -1,0 +1,59 @@
+{
+ "ok": true,
+ "checked": "2026-12-15T21:19:07.758Z",
+ "account": {
+  "name": "kaibuisness9",
+  "timezone": "America/Denver"
+ },
+ "organizations": [
+  {
+   "organizationId": "6b1ecf0bf0b65000139ee0d2",
+   "name": "My organization",
+   "limits": {
+    "channels": 3,
+    "members": 0,
+    "scheduledPosts": 10,
+    "tags": 250,
+    "ideas": 100
+   },
+   "channels": [
+    {
+     "id": "6b1ecfddce80d47a499f6484",
+     "name": "Benchwarmer ",
+     "service": "youtube",
+     "type": "channel",
+     "isDisconnected": false,
+     "isLocked": false
+    },
+    {
+     "id": "6b1ecfb7ce80d47a499f5c65",
+     "name": "benchwarmer126",
+     "service": "tiktok",
+     "type": "account",
+     "isDisconnected": false,
+     "isLocked": false
+    }
+   ]
+  }
+ ],
+ "posts": [
+  {
+   "id": "6b2060ddf889dc38eb84b132",
+   "status": "sent",
+   "channelId": "6b1ecfb7ce80d47a499f5c65",
+   "sentAt": "2026-12-15T07:01:45.557Z",
+   "dueAt": "2026-12-15T07:00:00.000Z",
+   "externalLink": "https://tiktok.com/@benchwarmer126/video/7719422075609337101",
+   "error": null
+  },
+  {
+   "id": "6b2060db8e94aac05a3e0bfa",
+   "status": "sent",
+   "channelId": "6b1ecfddce80d47a499f6484",
+   "sentAt": "2026-12-15T01:00:45.904Z",
+   "dueAt": "2026-12-15T01:00:00.000Z",
+   "externalLink": "https://www.youtube.com/shorts/KuReUbDCt3I",
+   "error": null
+  }
+ ]
+}

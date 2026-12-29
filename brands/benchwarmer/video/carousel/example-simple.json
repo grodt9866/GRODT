@@ -1,0 +1,5 @@
+{"stat": "Receiving yards in one game, 2026 season",
+ "hook": "Chase had *231 yards* in one game",
+ "ask": "Will anyone beat *231*?",
+ "players": [{"name": "Ja'Marr Chase", "team": "CIN", "value": 231}, {"name": "Justin Jefferson", "team": "MIN", "value": 219},
+  {"name": "DeVonta Smith", "team": "PHI", "value": 200}, {"name": "Davante Adams", "team": "LAR", "value": 195}, {"name": "CeeDee Lamb", "team": "DAL", "value": 195}]}

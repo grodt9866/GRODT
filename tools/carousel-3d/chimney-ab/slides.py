@@ -1,0 +1,18 @@
+import sys, json
+css='''@font-face{font-family:Anton;src:url(Anton-Regular.ttf)}@font-face{font-family:Inter;src:url(Inter-Bold.otf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;background:#111;color:#fff;font-family:Inter;position:relative}
+.bg{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}.sh{position:absolute;inset:0;background:linear-gradient(#0c0f13 0,#0c0f13ee 270px,#0c0f1300 520px,#0c0f1300 1080px,#0c0f13e6 1290px)}
+.top{position:absolute;left:56px;right:56px;top:44px;display:flex;justify-content:space-between;align-items:center;font-size:30px}.n{background:#ffffff26;border-radius:30px;padding:8px 22px}
+h1{position:absolute;left:56px;right:56px;top:112px;font:400 118px/1.08 Anton;text-transform:uppercase}h1 b,.y{color:#F5B700;font-weight:400}
+p{position:absolute;left:56px;right:56px;font-size:40px;line-height:1.32}.tag{position:absolute;font:400 44px/1 Anton;background:#F5B700;color:#111;padding:14px 22px;border-radius:10px;text-transform:uppercase}'''
+def page(n,body): return f'<meta charset=utf8><style>{css}</style><body>{body}<div class=top><span>@hardhat9956</span><span class=n>{n}/5</span></div>'
+P=[page(1,'''<img class=bg style="width:536px" src=A.png><img class=bg style="left:544px;width:536px" src=B.png><div style="position:absolute;left:536px;width:8px;top:0;bottom:0;background:#0c0f13"></div><div class=sh></div>
+<h1 style="top:104px;font-size:128px;text-align:center">Which one<br><b>leaks first?</b></h1>
+<div style="position:absolute;left:40px;top:1090px;width:150px;height:150px;border-radius:50%;background:#F5B700;color:#111;font:400 108px/150px Anton;text-align:center">A</div><div style="position:absolute;left:890px;top:1090px;width:150px;height:150px;border-radius:50%;background:#F5B700;color:#111;font:400 108px/150px Anton;text-align:center">B</div>
+<p style="top:1130px;left:210px;right:210px;text-align:center;font-size:42px;line-height:1.25">Comment A or B<br>before you swipe</p><p style="top:1284px;text-align:center;font-size:30px;color:#d5dade">Top metal cover left off both so you can see</p>'''),
+page(2,'''<img class=bg src=fail.png><div class=sh></div><h1><b>B</b> leaks first</h1><p style="top:262px">One long strip sits on top of the shingles.<br>Only caulk holds the water out.</p><p style="top:1236px">Caulk cracks. Rain gets under. Wood rots.</p>'''),
+page(3,'''<img class=bg src=weave.png><div class=sh></div><h1><b>A</b> sheds water</h1><p style="top:262px">Shingle, metal, shingle, metal.<br>Each piece laps over the one below.</p><p style="top:1236px">Water that sneaks under lands on metal.</p><p style="top:1292px;font-size:30px;color:#d5dade">Two shingles cut back so you can see</p>'''),
+page(4,'''<img class=bg src=cover.png><div class=sh></div><h1>Then <b>cover the top</b></h1><p style="top:262px">A second layer of metal is set into the mortar and hangs over the steps.</p><p style="top:1236px">It keeps rain from running down behind them.</p>'''),
+page(5,'''<img class=bg src=wide.png><div class=sh style="background:linear-gradient(#0c0f13 0,#0c0f13f2 400px,#0c0f1300 640px,#0c0f1300 960px,#0c0f13f5 1130px)"></div><h1>How's <b>yours?</b></h1><p style="top:262px">Stay on the ground and zoom in. One straight strip instead of stair steps? Call a roofer.</p>
+<p style="top:1112px;font-size:32px;color:#d5dade">Don't miss the next one</p><p style="top:1150px;font:400 86px/1.1 Anton;color:#F5B700">FOLLOW @HARDHAT9956</p><p style="top:1270px;font-size:30px;color:#d5dade">New construction tips and jobsite humor every day.</p>''')]
+for i,h in enumerate(P,1): open(f's{i}.html','w').write(h)

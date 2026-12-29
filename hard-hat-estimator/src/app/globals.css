@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "@fontsource/anton/400.css";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/archivo/800.css";
+
+/*
+ * Hard Hat Facts brand (matches the "Gear We Use" link-in-bio page):
+ * hard-hat yellow #F5B700, black, white · Anton headings · Archivo body ·
+ * follows the phone's light/dark setting.
+ */
+:root {
+  color-scheme: light;
+  --hh-ink: #FBFAF6;        /* page background */
+  --hh-surface: #FFFFFF;
+  --hh-surface-2: #F3F1EA;
+  --hh-line: #E6E2D6;
+  --hh-fg: #141414;
+  --hh-mute: #4A4843;
+  --hh-subtle: #5A564F;     /* ≥6:1 on page, cards and chips */
+  --hh-hat-ink: #7A5900;    /* yellow used as text on light backgrounds (≥4.5:1) */
+  --hh-good: #047857;
+  --hh-bad: #B91C1C;
+  --hh-focus: #141414;    /* yellow used as text on light backgrounds */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --hh-ink: #0E0E0E;
+    --hh-surface: #181818;
+    --hh-surface-2: #222222;
+    --hh-line: #363636;
+    --hh-fg: #F2F0EA;
+    --hh-mute: #C6C2B8;
+    --hh-subtle: #ADA99F;
+    --hh-hat-ink: #F5B700;
+    --hh-good: #34D399;
+    --hh-bad: #F87171;
+    --hh-focus: #F5B700;
+  }
+}
+
+@theme {
+  --color-hat: #F5B700;
+  --color-hat-dark: #E0A400;
+  --color-hat-ink: var(--hh-hat-ink);
+  --color-ink: var(--hh-ink);
+  --color-surface: var(--hh-surface);
+  --color-surface-2: var(--hh-surface-2);
+  --color-line: var(--hh-line);
+  --color-fg: var(--hh-fg);
+  --color-mute: var(--hh-mute);
+  --color-subtle: var(--hh-subtle);
+  --color-good: var(--hh-good);
+  --color-bad: var(--hh-bad);
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+}
+
+/* Keep focused fields clear of the sticky top bar / job tabs and the bottom total bar. */
+html { background: var(--hh-ink); scroll-padding-top: 8rem; scroll-padding-bottom: 7.5rem; }
+body {
+  background: var(--hh-ink);
+  color: var(--hh-fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+h1, .display { font-family: var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; font-weight: 400; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* The same hazard stripe as the link-in-bio page header. */
+.hazard { background: repeating-linear-gradient(-45deg, #111 0 14px, #F5B700 14px 28px); }
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-sheet { animation: sheet-up 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Clear keyboard focus everywhere (3:1+ against every surface). */
+:focus-visible { outline: 3px solid var(--hh-focus); outline-offset: 2px; border-radius: 10px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+.field-focus:focus-within { box-shadow: 0 0 0 3px var(--hh-focus); border-color: transparent; }
+html { scroll-padding-bottom: 7rem; scroll-padding-top: 4.5rem; }
+
+/* Thin hazard stripe along the top edge of the black total bar (brand). */
+.hazard-top { box-shadow: 0 -1px 0 rgba(0,0,0,.2); }
+.hazard-top::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 4px;
+  background: repeating-linear-gradient(-45deg, var(--color-hat, #F5B700) 0 10px, #0E0E0E 10px 20px);
+}
+
+/* Project workspace: room for a sidebar and wide lists on desktop. */
+#app:has([data-wide]) { max-width: 80rem; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

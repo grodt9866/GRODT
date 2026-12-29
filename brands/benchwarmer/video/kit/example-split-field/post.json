@@ -1,0 +1,59 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-28",
+ "slot": "noon",
+ "series": "Stat Video",
+ "pillar": "KNOWLEDGE",
+ "name": "One Yard to Go",
+ "title": "One Yard to Go: Teams Keep Calling the Wrong Play",
+ "look": "split field, sunny stadium, jumbotron, bench duo",
+ "hook": "NFL teams keep calling the wrong play with one yard to go.",
+ "narration": "NFL teams keep calling the wrong play with one yard to go. Their favorite call is the handoff. It works 69 percent of the time. But let the quarterback run it up the middle himself, and it works 84 percent of the time. Here's why. On a handoff, the ball goes backward first, so the defense gets a head start. The quarterback just falls forward. And teams still hand it off three times as often. Look at Denver. Handoffs, eight for fifteen. Bo Nix up the middle, seven for eight. That's like having the key in your hand and climbing through the window. Send this to a Broncos fan. Follow for more.",
+ "scenes": [
+  {
+   "t": "0-3.6",
+   "visual": "split field, handoff vs QB run at once, WRONG CALL stamp"
+  },
+  {
+   "t": "3.6-12.1",
+   "visual": "each play in turn; the QB leaps the pile; 69% and 84% painted on the grass; the bench reacts"
+  },
+  {
+   "t": "12.1-19.4",
+   "visual": "ball path on the grass, two defenders flatten the runner, QB falls forward"
+  },
+  {
+   "t": "19.4-22",
+   "visual": "every play as a football on the field, 468 vs 158"
+  },
+  {
+   "t": "22-27.4",
+   "visual": "Denver colors, 8 for 15 vs Bo Nix 7 for 8"
+  },
+  {
+   "t": "27.4-30.3",
+   "visual": "player climbing through a window, key in hand, next to the front door"
+  },
+  {
+   "t": "30.3-34",
+   "visual": "the bench subs turn round and hold up phones, send this to a Broncos fan, end card"
+  }
+ ],
+ "caption": "3rd or 4th down, one yard to go, weeks 1-15: handoffs got it 324 of 468 times (69%), quarterbacks running up the middle 132 of 158 (84%). Yes, QBs often get the shortest ones. Still, 3 to 1?\nSend this to a Broncos fan.\nPlays are original drawings. Voice is AI-generated.",
+ "hashtags": [
+  "#nfl",
+  "#football",
+  "#broncos",
+  "#bonix",
+  "#nflstats"
+ ],
+ "post_time": "12:00",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "All counts: regular season weeks 1-15, 3rd/4th down, ydstogo = 1, rush attempts, no kneels, spikes, two-point tries or direct snaps. Handoff = non-quarterback carrier. QB up the middle = quarterback carrier, run_location middle, not a dropback.",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+   "checked": "2026-12-26"
+  }
+ ]
+}

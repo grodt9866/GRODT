@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(file:///root/.fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#0d131a;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+// COVERAGE BOARD (Benchwarmer explainer format, Kai Dec 24, 2026: "Make one like this"). Top-down, one idea per coverage:
+// the shell drops into numbered deep zones -> the open spot glows orange -> the throw goes there.
+const DURATION=19.6,W=1080,H=1920,c=document.getElementById('c').getContext('2d');
+const wm=new Image();wm.src='file:///home/claude/bwassets/watermark.png';const end=new Image();end.src='file:///home/claude/bwassets/endcard-1080x1920.png';
+const OR='#FF762E',WH='#F4F4F4',COL=['#1FA89A','#7C62F0','#D9A514','#3B82E0'];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const s=1.9;return 1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2)},lerp=(a,b,u)=>a+(b-a)*u;
+const X=x=>40+x*18.75,Y=y=>1188-y*24.95; // yards -> px (y = yards past the line)
+const path=(k,p)=>{if(p<=k[0][0])return[k[0][1],k[0][2]];for(let i=1;i<k.length;i++)if(p<=k[i][0]){const a=k[i-1],b=k[i],u=(p-a[0])/(b[0]-a[0]);return[lerp(a[1],b[1],u),lerp(a[2],b[2],u)]}const l=k[k.length-1];return[l[1],l[2]]};
+// base looks
+const D0={CL:[7,6.3,'CB'],CR:[46.4,6.3,'CB'],SL:[18,14.5,'S'],SR:[35.4,14.5,'S'],W:[17.5,5.2,'LB'],M:[26.7,5.6,'LB'],B:[36,5.2,'LB']};
+const O0={X:[6,-.9,'WR'],H:[14,-1.6,'WR'],Y:[33.9,-1,'TE'],Z:[47.4,-1.6,'WR'],Q:[26.7,-5.6,'QB'],R:[21.6,-6,'RB']};
+// S = segment start; t2 = zones, th = "throw"; route p-seconds from the snap
+const SEG=[
+ {n:2,S:1.95,th:2.95,h1:'COVER 2',h2:'THROW BETWEEN THEM',D:{CL:[6,7],CR:[47.3,7],SL:[13.3,20],SR:[40,20],W:[15.5,9],M:[26.7,8.5],B:[38,9]},deep:['SL','SR'],
+  R:{H:[[0,14,-1.6],[.55,15.5,6],[1.55,26.4,21.6],[2.2,27,25]],X:[[0,6,-.9],[1.7,7.5,16]],Z:[[0,47.4,-1.6],[1.7,46,16]],Y:[[0,33.9,-1],[1,36.5,5]]},hole:[26.67,21,62,190]},
+ {n:3,S:6.9,th:2.42,h1:'COVER 3',h2:'THROW UP THE SEAM',D:{CL:[8.2,20.5],CR:[45.1,20.5],SL:[26.7,20.5],SR:[41.5,7.5],W:[10.5,7.5],M:[31,8.5],B:[21.8,8.5]},deep:['CL','SL','CR'],
+  R:{H:[[0,14,-1.6],[.5,17,5.5],[1.55,17.8,20.6],[2.2,17.8,24.5]],X:[[0,6,-.9],[1.7,6,16.5]],Z:[[0,47.4,-1.6],[1.7,47,16.5]],Y:[[0,33.9,-1],[1.2,38,4]]},hole:[17.78,20.5,56,200]},
+ {n:4,S:11.45,th:2.16,h1:'COVER 4',h2:'THROW SHORT',D:{CL:[6.7,20.5],SL:[20,20.5],SR:[33.4,20.5],CR:[46.7,20.5],W:[17.2,8.5],M:[27,8.5],B:[37.5,8.5]},deep:['CL','SL','SR','CR'],
+  R:{H:[[0,14,-1.6],[.5,13.4,3],[1.62,5.8,5.1],[9,5.8,5.1]],X:[[0,6,-.9],[1.7,3.4,16.6]],Z:[[0,47.4,-1.6],[1.7,47,16]],Y:[[0,33.9,-1],[1.4,34,12]]},hole:[6.2,5,104,86]}];
+const VO=[[0,'Every zone|defense|has a hole.',[0,.44,.82]],[1.95,'Cover two.|Two safeties|split the field,|so throw deep|between them.',[0,1.04,1.74,2.9,3.48]],[6.9,'Cover three.|Three deep|zones,|so throw|up the seam.',[0,1.14,1.62,2.38,2.8]],[11.45,'Cover four.|Four deep zones,|so throw short,|to the sideline.',[0,1.04,1.9,2.68]]];
+const VE=[1.8,6.35,10.7,15.7];
+const END=18.1;
+function T(txt,x,y,s,col,al='center',st=0){c.font=s+'px Anton';c.textAlign=al;c.textBaseline='middle';if(st){c.lineJoin='round';c.lineWidth=st;c.strokeStyle='#0a0e13';c.strokeText(txt,x,y)}c.fillStyle=col;c.fillText(txt,x,y)}
+function dot(x,y,lab,off,hot,sc=1){const r=(lab?37:23)*sc,px=X(x),py=Y(y);c.beginPath();c.ellipse(px+3,py+7,r,r,0,0,7);c.fillStyle='rgba(0,0,0,.35)';c.fill();c.beginPath();c.arc(px,py,r,0,7);
+  c.fillStyle=hot?OR:(off?'#51667b':WH);c.fill();c.lineWidth=4;c.strokeStyle=hot?'#fff':(off?'#c4d2df':'#0a0e13');c.stroke();if(lab)T(lab,px,py+1,(lab.length>1?34:42)*sc,off?WH:'#111820')}
+function field(){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d131a');g.addColorStop(1,'#111a22');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#16251f';c.fillRect(40,Y(29),1000,Y(-8.2)-Y(29));c.strokeStyle='rgba(244,244,244,.2)';c.lineWidth=3;for(let y=-5;y<=25;y+=5){c.beginPath();c.moveTo(40,Y(y));c.lineTo(1040,Y(y));c.stroke()}
+  c.lineWidth=3;for(let y=-8;y<29;y++)for(const x of[23.58,29.75]){c.beginPath();c.moveTo(X(x)-6,Y(y));c.lineTo(X(x)+6,Y(y));c.stroke()}
+  c.strokeStyle='rgba(244,244,244,.55)';c.lineWidth=5;c.strokeRect(40,Y(29),1000,Y(-8.2)-Y(29));c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=5;c.beginPath();c.moveTo(40,Y(0));c.lineTo(1040,Y(0));c.stroke()}
+function zones(g,u,dim){const w=1000/g.n;for(let i=0;i<g.n;i++){const k=ss(u*1.6-i*.18);if(k<=0)continue;const x=40+i*w,y0=Y(28.6),h=(Y(13)-y0)*k;c.globalAlpha=.86-dim*.38;c.fillStyle=COL[i];c.fillRect(x+4,y0,w-8,h);c.globalAlpha=1;
+  const p=back((u*1.6-i*.18-.75)*2.2);if(u*1.6-i*.18>.75){c.globalAlpha=1-dim*.45;T(String(i+1),x+w/2,Y(25.7)+18,118*p,WH,'center',12);c.globalAlpha=1}}}
+function board(g,q,prev){ // q = seconds into the segment
+  const u=ss((q-.15)/.85),pv=prev?prev.D:null,op=q-(g.th-.75); // snap so the receiver is breaking open on "throw"
+  const dim=ss((q-g.th-.8)/.35);
+  if(q>.2)zones(g,cl((q-.15)/1.05),dim);
+  // hole
+  const hk=ss((q-g.th+.15)/.3);if(hk>0){const[hx,hy,rx,ry]=g.hole,pu=1+.05*Math.sin(q*9);c.save();c.translate(X(hx),Y(hy));c.beginPath();c.ellipse(0,0,rx*hk*pu,ry*hk*pu,0,0,7);c.fillStyle='rgba(255,118,46,.42)';c.fill();c.lineWidth=8;c.strokeStyle=OR;c.setLineDash([22,14]);c.lineDashOffset=-q*60;c.stroke();c.restore()}
+  // target route line
+  if(op>0){const k=g.R.H;c.save();c.strokeStyle=OR;c.lineWidth=9;c.lineCap='round';c.lineJoin='round';c.beginPath();for(let p=0;p<=Math.min(op,k[k.length-1][0]);p+=.04){const[x,y]=path(k,p);p?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.globalAlpha=.8;c.stroke();c.restore()}
+  // linemen
+  for(let i=0;i<5;i++)dot(22.3+i*2.2,-1,'',1);for(let i=0;i<4;i++)dot(22.6+i*2.75,1.05,'',0);
+  const drawO=only=>{for(const id in O0){if((id=='H')!==only)continue;let[x,y,l]=O0[id];const o2=op+(g.n==4&&id=='X'?.6:0);if(o2>0&&g.R[id])[x,y]=path(g.R[id],o2);if(op>0&&id=='Q')y-=ss(op/.6)*1;dot(x,y,l,1,id=='H'&&q>g.th-.5,id=='H'&&q>g.th-.5?1.18:1)}};drawO(false);
+  for(const id in D0){const[bx,by,l]=D0[id],a=pv?pv[id]:[bx,by],b=g.D[id];let x=lerp(a[0],b[0],u),y=lerp(a[1],b[1],u);
+    if(op>1.5){const near=g.n==4?{W:.3}:g.n==3?{CL:.14,SL:.14}:{SL:.16,SR:.16},e=ss((op-1.5)/.7)*(near[id]||0),R=path(g.R.H,op);x=lerp(x,R[0],e);y=lerp(y,R[1],e)}
+    const dp=g.deep.includes(id)&&q>.3;if(dp){c.beginPath();c.arc(X(x),Y(y),42+4*Math.sin(q*7),0,7);c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=5;c.stroke()}dot(x,y,l,0,0,dp?1.12:1)}
+  drawO(true);
+  // ball: leaves the QB on "throw", lands as the receiver arrives
+  const b0=.8,b1=1.62,Q=[26.7,-6.4],bp=op<b0?Q:null;let bx,by,bz=0;if(op<b0){bx=Q[0]+2.7;by=Q[1]+.3}else if(op<b1){const v=(op-b0)/(b1-b0),e=path(g.R.H,b1);bx=lerp(Q[0]+2.7,e[0]+2.2,v);by=lerp(Q[1]+.3,e[1]-.5,v);bz=Math.sin(v*Math.PI)}else{const e=path(g.R.H,op);bx=e[0]+2.5;by=e[1]-.6}
+  if(op>0){const px=X(bx),py=Y(by)-bz*70,e=path(g.R.H,Math.min(op,b1)),an=op<b1&&op>=b0?Math.atan2(Y(path(g.R.H,b1)[1])-Y(Q[1]),X(path(g.R.H,b1)[0])-X(Q[0])):-.5,s=1+bz*.7;c.save();c.translate(px,py);c.rotate(an);c.fillStyle='#8a4a22';c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.ellipse(0,0,25*s,15*s,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(-9*s,0);c.lineTo(9*s,0);c.stroke();c.restore();
+    if(op>=b1&&op<b1+.45){const v=(op-b1)/.45,r=path(g.R.H,b1);c.globalAlpha=1-v;c.lineWidth=12*(1-v)+2;c.strokeStyle='#fff';c.beginPath();c.arc(X(r[0]),Y(r[1]),40+130*v,0,7);c.stroke();c.globalAlpha=1}}
+}
+function finale(t){ // three small boards, one per coverage, each pulsing in turn
+  c.fillStyle='#0f161e';c.fillRect(0,440,W,1120);
+  [[2,[[.5,.45,.05,.36]]],[3,[[.333,.45,.04,.36]]],[4,[[.1,1.03,.085,.15]]]].forEach(([n,hs],k)=>{const a=ss((t-15.75-k*.1)/.25),on=t>=16.15+k*.55&&t<16.7+k*.55,z=on?1.035:1,y=470+k*345;c.save();c.globalAlpha=a;c.translate(540,y+150);c.scale(z,z);c.translate(-540,-150);
+    c.fillStyle='#16251f';c.fillRect(330,0,670,300);for(let i=0;i<n;i++){c.fillStyle=COL[i];c.fillRect(330+i*670/n+3,3,670/n-6,190)}for(const[x,yy,rx,ry]of hs){c.beginPath();c.ellipse(330+670*x,300*yy*.75+20,670*rx,300*ry*.75,0,0,7);c.fillStyle=OR;c.globalAlpha=a*.9;c.fill();c.lineWidth=6;c.strokeStyle='#fff';c.stroke();c.globalAlpha=a}
+    c.lineWidth=on?10:5;c.strokeStyle=on?OR:'rgba(244,244,244,.5)';c.strokeRect(330,0,670,300);T('COVER',185,62,72,on?OR:WH);T(String(n),185,206,170,on?OR:WH);c.restore()})}
+function head(a,b,t,ta,tb){T(a,540,212,b?122:150,WH);if(b&&t>=tb){const k=t<tb+.16?1+.18*(1-(t-tb)/.16):1;T(b,540,346,(b.length>16?100:112)*k,OR)}}
+function seek(t){field();let hd;
+  if(t<1.95){const g=SEG[0];board(g,t+3.3,null);T('EVERY ZONE',540,206,132,WH);T('HAS A HOLE',540,340,132,OR)}
+  else{let i=SEG.length-1;while(t<SEG[i].S)i--;const g=SEG[i];board(g,t-g.S,i?SEG[i-1]:null);if(t>=15.75){finale(t);T('WHICH IS HARDEST',540,206,116,WH);T('TO BEAT? 2, 3 OR 4',540,340,112,OR)}else head(g.h1,g.h2,t,0,g.S+g.th)}
+  let v=null,vi=0;VO.forEach((l,i)=>{if(t>=l[0]){v=l;vi=i}});if(v&&t<VE[vi]){const ch=v[1].split('|');let j=0;v[2].forEach((o,k)=>{if(t>=v[0]+o-.02)j=k});const s=ch[j].toUpperCase().replace(/[.,]/g,''),st=v[0]+v[2][j],k=t<st+.1?1+.12*(1-(t-st)/.1):1;T(s,540,1474,92*k,WH,'center',18)}
+  if(wm.complete)c.globalAlpha=.75,c.drawImage(wm,40,50,46*wm.width/wm.height,46),c.globalAlpha=1;
+  if(t>=END){const k=1+.06*(1-ss((t-END)/.3));c.save();c.translate(540,960);c.scale(k,k);c.drawImage(end,-540,-960,1080,1920);c.restore()}}
+window.OPENER={DURATION,seek,ready:false};Promise.all([document.fonts.load('40px Anton'),wm.decode(),end.decode()]).then(()=>{seek(0);OPENER.ready=true});
+</script></body></html>

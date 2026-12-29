@@ -1,0 +1,271 @@
+{
+ "about": "Every mistake that has failed a TikTok Shop video. Kai, Dec 26, 2026: 'You need to stop making the same mistakes twice... Don't do it again and add measures to prevent it.' flow/preflight.py enforces this list: no credits, no review and no scheduling until every line that applies is answered from real frames. After ANY failed or under-7 review, add what failed here (new line, or raise 'times' and 'last') in the same commit as the log entry. stage: still = check the free picture before spending credits; cut = check the finished video before Audrey.",
+ "mistakes": [
+  {
+   "id": "repeat-shot",
+   "stage": "cut",
+   "auto": true,
+   "times": 14,
+   "last": "2026-12-26",
+   "what": "Same framing shown twice (a re-crop or later piece of the same hold counts)",
+   "do": "Every shot is a new angle, place or action. Plan three different actions before spending credits"
+  },
+  {
+   "id": "product-mismatch",
+   "stage": "both",
+   "times": 14,
+   "last": "2026-12-28",
+   "what": "Extra, missing or changed part versus the seller photo (extra lever, seam ring, wrong clamps, wrong ring shape)",
+   "do": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second. Hands near a red trigger can grow a second red piece: crop the hand and trigger at 2 frames a second"
+  },
+  {
+   "id": "garbled-lettering",
+   "stage": "both",
+   "times": 13,
+   "last": "2026-12-29",
+   "what": "Brand badge, model number or label text warps or turns to gibberish",
+   "do": "Brand badge spelled right in every frame at full zoom; turn small print away from camera or crop it out. On the finished cut, zoom the badge about 5 times a second while the product moves: a smear of half a second got past the review on Dec 26. Check EVERY print on the product, the small second one too (pencil neck, Dec 29: the clip's main STAGEEK was right, the tiny neck print read STAGGEK): crop it at 4x from the RAW clip every 0.5 s before Audrey"
+  },
+  {
+   "id": "caption-on-product",
+   "stage": "cut",
+   "times": 8,
+   "last": "2026-12-24",
+   "what": "Caption or #ad line touches or covers the product or glove",
+   "do": "Clear gap (about 40 px) between text and product in the first, middle and last frame of every shot"
+  },
+  {
+   "id": "hook-not-shown",
+   "stage": "both",
+   "times": 7,
+   "last": "2026-12-26",
+   "what": "The first line claims something the picture doesn't show, or shows wrong",
+   "do": "Both things the hook compares are in one frame, and the picture alone makes the point with the sound off"
+  },
+  {
+   "id": "fact-not-shown",
+   "stage": "cut",
+   "times": 5,
+   "last": "2026-12-26",
+   "what": "A spoken fact plays over a picture that has nothing to do with it",
+   "do": "Each spoken fact has its own matching picture (the coil canister on '120 nails', the air fitting on 'compressor')"
+  },
+  {
+   "id": "voice-too-fast",
+   "stage": "cut",
+   "auto": true,
+   "times": 5,
+   "last": "2026-12-26",
+   "what": "Voice faster than Kai's calm pace",
+   "do": "2.6 words a second or less; cut words, never speed up"
+  },
+  {
+   "id": "bad-grip",
+   "stage": "still",
+   "times": 4,
+   "last": "2026-12-26",
+   "what": "Tool held in a way no tradesman would (palm on the top cap)",
+   "do": "Hand around the real handle, tool hanging naturally"
+  },
+  {
+   "id": "finger-on-trigger",
+   "stage": "still",
+   "times": 2,
+   "last": "2026-12-26",
+   "what": "Finger resting on the trigger",
+   "do": "Index finger straight along the body, off the trigger, in every shot, except the shot where the tool is really running"
+  },
+  {
+   "id": "looks-like-working",
+   "stage": "both",
+   "times": 2,
+   "last": "2026-12-26",
+   "what": "Tool half-posed as if working, with nothing happening (nose pressed on a shingle)",
+   "do": "Either it really does its ordinary job in this shot (README, SHOW IT IN NORMAL USE), or it is held, carried or set down with its nose clear of any work surface. Never in between"
+  },
+  {
+   "id": "continuity",
+   "stage": "cut",
+   "times": 4,
+   "last": "2026-12-26",
+   "what": "A prop, glove, sleeve or truck load changes between shots (full jug becomes an empty one)",
+   "do": "Start every still from the same first picture; same jug, fill, glove, sleeve, truck in all shots"
+  },
+  {
+   "id": "smoke-or-haze",
+   "stage": "both",
+   "times": 4,
+   "last": "2026-12-24",
+   "what": "Steam, haze or a blurred band that reads as smoke",
+   "do": "Clear air in front of and around the product; crop, never pad with blur"
+  },
+  {
+   "id": "background-grows",
+   "stage": "cut",
+   "times": 1,
+   "last": "2026-12-18",
+   "what": "A big object slides out from behind the product",
+   "do": "Plain or steady background behind the product"
+  },
+  {
+   "id": "no-real-motion",
+   "stage": "cut",
+   "auto": true,
+   "times": 11,
+   "last": "2026-12-28",
+   "what": "Still or locked-camera footage",
+   "do": "motion_check.py passes on every raw clip; the prompt moves the camera and the hand. When the product just stands there, Veo Lite locks the camera: 'walks sideways' and 'steps in an arc' still froze at the start and end. The wording that passed 100%: 'Camera move is the main instruction: a handheld phone camera that physically orbits in a wide arc ... for the whole 8 seconds, never stopping'. Make ONE clip with new wording and check it before generating the rest. Flow (Dec 27): 'walking forward toward' a bench worked once and locked once; 'walking sideways past', 'orbits' and 'tool centered' around a standing tool lock the camera. A hand carrying the tool while walking always moved"
+  },
+  {
+   "id": "reused-failed-clip",
+   "stage": "cut",
+   "auto": true,
+   "times": 3,
+   "last": "2026-12-26",
+   "what": "Building a new cut from clips that already failed review",
+   "do": "Clips in 'banned_clips' can't be used. Two failed cuts from the same stills = new stills, not another edit"
+  },
+  {
+   "id": "unclear-price",
+   "stage": "cut",
+   "times": 3,
+   "last": "2026-12-26",
+   "what": "Price said without 'dollars', or shipping left out",
+   "do": "Say 'dollars'; add 'plus shipping' when it isn't free; re-read the listing that day"
+  },
+  {
+   "id": "wrong-reference",
+   "stage": "still",
+   "times": 2,
+   "last": "2026-12-22",
+   "what": "Checked against a logo or the wrong photo",
+   "do": "Open the seller photo and look at it before using it"
+  },
+  {
+   "id": "missing-label",
+   "stage": "still",
+   "times": 1,
+   "last": "2026-12-26",
+   "what": "Asking for the small print to be 'turned away' made the AI leave the seller's label off",
+   "do": "Keep the seller's label, same place and layout; make it small in frame instead of removing it"
+  },
+  {
+   "id": "unseen-side",
+   "stage": "still",
+   "times": 1,
+   "last": "2026-12-26",
+   "what": "A top or back view the seller never photographed, so the AI invented parts",
+   "do": "Only angles the seller's photos show"
+  },
+  {
+   "id": "never-used",
+   "stage": "both",
+   "times": 5,
+   "last": "2026-12-28",
+   "what": "The product only stands there: four reviews in a row (nailer v5: 5.77, 6.70, 6.07, 5.85) said a tool that is never picked up, loaded or used doesn't sell",
+   "do": "Name the shot where the product does its ordinary job in someone's hand, at real speed with an ordinary result (README, SHOW IT IN NORMAL USE). If Flow can't draw that accurately, a small plain product lifted and carried also passed (8.0-8.3); a big tool that only stands there never did"
+  },
+  {
+   "id": "patched-product",
+   "stage": "both",
+   "times": 3,
+   "last": "2026-12-28",
+   "what": "Repairing parts of an AI-drawn product (trigger, label, bracket) left seams, halos and floating pieces",
+   "do": "One small fix at most. More than one wrong part: redo the still, or use the seller's own photo cut out (flow/scene.py), and compare the whole outline at 300% with the seller photo, foot and tabs included"
+  },
+  {
+   "id": "mirrored-edge",
+   "stage": "cut",
+   "times": 1,
+   "last": "2026-12-28",
+   "what": "The moving camera ran past the picture's edge: a dark line with the ceiling mirrored above it (7.5-9.1 s)",
+   "do": "Look at the outer 100 px on all four sides in the first and last frame of every moving-still shot"
+  },
+  {
+   "id": "dead-air",
+   "stage": "cut",
+   "auto": false,
+   "times": 1,
+   "last": "2026-12-28",
+   "what": "A spoken line ends early and leaves over 1 s of silence under a caption, and the product's name is never said (blower R1, 6.80: 1.7 s gap at 3.3-5.0 s)",
+   "do": "Each of the three spoken parts fills its caption beat: no gap between lines over 0.6 s on the finished mix's transcript, and the brand is spoken once. Tighten pauses inside a part rather than leaving a hole"
+  }
+ ],
+ "banned_clips": [
+  {
+   "sha256": "b97bb11b900e687bf2ec59875c1a6938b35efc353f4e92ec8dbf5442cf91a927",
+   "clip": "B.mp4",
+   "why": "brand badge and label warp mid-clip; finger on trigger"
+  },
+  {
+   "sha256": "00e9be968cea1773464b7b8834284f294d377fa18a91fb91ad6adaac425a44c8",
+   "clip": "C.mp4",
+   "why": "carried by the top cap"
+  },
+  {
+   "sha256": "4e10c06f0d88435103b0756f5433c14ffb7df8ece32927540a245d7cdd3d2ce0",
+   "clip": "D.mp4",
+   "why": "jug looks empty, extra lever behind the trigger near the end, held by the head"
+  },
+  {
+   "sha256": "edbd044a1428a17a43dc929fd6baab7416a794a027e9fd31b63ab0189c05df8d",
+   "clip": "E.mp4",
+   "why": "finger on trigger, badge warps, nose pressed on shingles"
+  },
+  {
+   "sha256": "23a915642073923ea7202970a3e06ebe08b420e18bcf20bbb463575dd417bfc1",
+   "clip": "C2.mp4",
+   "why": "locked camera, palm on the top cap"
+  },
+  {
+   "sha256": "1d9e1008ffca3a143b4fd9513bfa12357414ddefab1e03cfd28340d087ba9834",
+   "clip": "A0.mp4",
+   "why": "locked camera, no real motion"
+  },
+  {
+   "sha256": "69d0442dae81c1c7cef9622380a1b55b937aff8aa76b3f17752450211f39afee",
+   "clip": "N2.mp4",
+   "why": "second red piece appears between the fingers from about 1 s"
+  },
+  {
+   "sha256": "c8a2980926d6b6d351b1dac0f515b0da0ce2a38eada6a1b47066c56b978018bb",
+   "clip": "N4.mp4",
+   "why": "camera locked, hose touches the fitting"
+  },
+  {
+   "sha256": "d46ad61755e69e1d7dbd248ee3750085ea66ac510980c5b4f6bd3e46792a0b88",
+   "clip": "N1.mp4",
+   "why": "camera locked"
+  },
+  {
+   "sha256": "7f780fab987a6992d46b53d5711a4c0aec27e73a0d3565a979ec80736e2d20bf",
+   "clip": "N2b.mp4",
+   "why": "grows a second red piece early, foot dissolves; needed heavy repair"
+  },
+  {
+   "sha256": "507f828838bd5011d0d0e3ef91a8b278b3dda5e28f7df2f68cd64f7b551aa0ee",
+   "clip": "N3.mp4",
+   "why": "camera locked, bare hand appears"
+  },
+  {
+   "sha256": "4e38fa1153aafc0c3fc12abf67bfbd954e988911c1ae365ffe6cedf2782ed626",
+   "clip": "N5.mp4",
+   "why": "coil logo garbled, glove smears, hose fitting changes shape"
+  },
+  {
+   "sha256": "53c5e5d7a0ffa340ed8d121411b89104bcb9614b9f41e27470c5e63421c33e99",
+   "clip": "N6.mp4",
+   "why": "camera locked"
+  },
+  {
+   "sha256": "8f037d6bd4365b14b2aea1f04063bdaac6783c84fcf1a6dec1246876e7302d7c",
+   "clip": "N7.mp4",
+   "why": "camera locked"
+  },
+  {
+   "sha256": "0ace614d28760588f5409029b8ce7a06b5da67e456ef2f8f377472fadd302d21",
+   "clip": "clip.mp4",
+   "why": "Dec 29 6AM pencil fence walk: small STAGEEK print on the black neck garbled (STAGGEK) all clip; Audrey 5.65, accuracy FAIL"
+  }
+ ]
+}

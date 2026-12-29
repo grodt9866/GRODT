@@ -1,0 +1,736 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "This catch happened inches off the turf, and people still argue about it.",
+   "start": 0.0,
+   "end": 3.933
+  },
+  {
+   "i": 1,
+   "text": "December 23rd, 1972.",
+   "start": 4.253,
+   "end": 6.987
+  },
+  {
+   "i": 2,
+   "text": "Steelers trail the Raiders, 7 to 6.",
+   "start": 7.467,
+   "end": 10.129
+  },
+  {
+   "i": 3,
+   "text": "Fourth and 10 from their own 40, with 22 seconds left.",
+   "start": 10.529,
+   "end": 14.239
+  },
+  {
+   "i": 4,
+   "text": "Terry Bradshaw scrambles and fires for Frenchy Fuqua.",
+   "start": 14.789,
+   "end": 18.056
+  },
+  {
+   "i": 5,
+   "text": "Raiders safety Jack Tatum hits Fuqua right as the ball gets there.",
+   "start": 18.416,
+   "end": 22.245
+  },
+  {
+   "i": 6,
+   "text": "The ball flies backward, end over end.",
+   "start": 22.865,
+   "end": 25.113
+  },
+  {
+   "i": 7,
+   "text": "Rookie Franco Harris scoops it just before it hits the ground.",
+   "start": 25.553,
+   "end": 28.653
+  },
+  {
+   "i": 8,
+   "text": "Sixty yards. Touchdown. Steelers win, 13 to 7.",
+   "start": 29.033,
+   "end": 33.054
+  },
+  {
+   "i": 9,
+   "text": "Here's the fight.",
+   "start": 33.754,
+   "end": 34.52
+  },
+  {
+   "i": 10,
+   "text": "Under the 1972 rules, if it only touched Fuqua, Harris can't legally catch it.",
+   "start": 34.94,
+   "end": 40.575
+  },
+  {
+   "i": 11,
+   "text": "If Tatum touched it, it's a touchdown.",
+   "start": 40.895,
+   "end": 42.888
+  },
+  {
+   "i": 12,
+   "text": "The refs called touchdown, and Raiders fans are still filing the appeal.",
+   "start": 43.368,
+   "end": 47.236
+  },
+  {
+   "i": 13,
+   "text": "So, Tatum or Fuqua? Pick one in the comments.",
+   "start": 47.636,
+   "end": 50.873
+  },
+  {
+   "i": 14,
+   "text": "Follow for more.",
+   "start": 51.423,
+   "end": 52.29
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "catch",
+   "t": 0.08,
+   "line": 0
+  },
+  {
+   "w": "happened",
+   "t": 0.34,
+   "line": 0
+  },
+  {
+   "w": "inches",
+   "t": 0.72,
+   "line": 0
+  },
+  {
+   "w": "off",
+   "t": 1.08,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 1.44,
+   "line": 0
+  },
+  {
+   "w": "turf,",
+   "t": 1.6,
+   "line": 0
+  },
+  {
+   "w": "and",
+   "t": 1.84,
+   "line": 0
+  },
+  {
+   "w": "people",
+   "t": 2.38,
+   "line": 0
+  },
+  {
+   "w": "still",
+   "t": 2.6,
+   "line": 0
+  },
+  {
+   "w": "argue",
+   "t": 2.92,
+   "line": 0
+  },
+  {
+   "w": "about",
+   "t": 3.26,
+   "line": 0
+  },
+  {
+   "w": "it.",
+   "t": 3.68,
+   "line": 0
+  },
+  {
+   "w": "December",
+   "t": 4.253,
+   "line": 1
+  },
+  {
+   "w": "23rd,",
+   "t": 4.44,
+   "line": 1
+  },
+  {
+   "w": "1972.",
+   "t": 5.82,
+   "line": 1
+  },
+  {
+   "w": "Steelers",
+   "t": 7.467,
+   "line": 2
+  },
+  {
+   "w": "trail",
+   "t": 7.78,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 8.1,
+   "line": 2
+  },
+  {
+   "w": "Raiders,",
+   "t": 8.34,
+   "line": 2
+  },
+  {
+   "w": "7",
+   "t": 8.98,
+   "line": 2
+  },
+  {
+   "w": "to",
+   "t": 9.4,
+   "line": 2
+  },
+  {
+   "w": "6.",
+   "t": 9.56,
+   "line": 2
+  },
+  {
+   "w": "Fourth",
+   "t": 10.7,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "t": 10.96,
+   "line": 3
+  },
+  {
+   "w": "10",
+   "t": 11.2,
+   "line": 3
+  },
+  {
+   "w": "from",
+   "t": 11.44,
+   "line": 3
+  },
+  {
+   "w": "their",
+   "t": 11.62,
+   "line": 3
+  },
+  {
+   "w": "own",
+   "t": 11.62,
+   "line": 3
+  },
+  {
+   "w": "40,",
+   "t": 11.8,
+   "line": 3
+  },
+  {
+   "w": "with",
+   "t": 12.14,
+   "line": 3
+  },
+  {
+   "w": "22",
+   "t": 12.78,
+   "line": 3
+  },
+  {
+   "w": "seconds",
+   "t": 13.08,
+   "line": 3
+  },
+  {
+   "w": "left.",
+   "t": 13.64,
+   "line": 3
+  },
+  {
+   "w": "Terry",
+   "t": 14.92,
+   "line": 4
+  },
+  {
+   "w": "Bradshaw",
+   "t": 14.92,
+   "line": 4
+  },
+  {
+   "w": "scrambles",
+   "t": 15.54,
+   "line": 4
+  },
+  {
+   "w": "and",
+   "t": 16.2,
+   "line": 4
+  },
+  {
+   "w": "fires",
+   "t": 16.4,
+   "line": 4
+  },
+  {
+   "w": "for",
+   "t": 16.72,
+   "line": 4
+  },
+  {
+   "w": "Frenchy",
+   "t": 17.04,
+   "line": 4
+  },
+  {
+   "w": "Fuqua.",
+   "t": 17.46,
+   "line": 4
+  },
+  {
+   "w": "Raiders",
+   "t": 18.64,
+   "line": 5
+  },
+  {
+   "w": "safety",
+   "t": 18.64,
+   "line": 5
+  },
+  {
+   "w": "Jack",
+   "t": 19.74,
+   "line": 5
+  },
+  {
+   "w": "Tatum",
+   "t": 19.76,
+   "line": 5
+  },
+  {
+   "w": "hits",
+   "t": 20.12,
+   "line": 5
+  },
+  {
+   "w": "Fuqua",
+   "t": 20.36,
+   "line": 5
+  },
+  {
+   "w": "right",
+   "t": 20.8,
+   "line": 5
+  },
+  {
+   "w": "as",
+   "t": 21.02,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "t": 21.24,
+   "line": 5
+  },
+  {
+   "w": "ball",
+   "t": 21.34,
+   "line": 5
+  },
+  {
+   "w": "gets",
+   "t": 21.52,
+   "line": 5
+  },
+  {
+   "w": "there.",
+   "t": 21.78,
+   "line": 5
+  },
+  {
+   "w": "The",
+   "t": 22.865,
+   "line": 6
+  },
+  {
+   "w": "ball",
+   "t": 22.92,
+   "line": 6
+  },
+  {
+   "w": "flies",
+   "t": 23.1,
+   "line": 6
+  },
+  {
+   "w": "backward,",
+   "t": 23.4,
+   "line": 6
+  },
+  {
+   "w": "end",
+   "t": 24.26,
+   "line": 6
+  },
+  {
+   "w": "over",
+   "t": 24.4,
+   "line": 6
+  },
+  {
+   "w": "end.",
+   "t": 24.66,
+   "line": 6
+  },
+  {
+   "w": "Rookie",
+   "t": 25.74,
+   "line": 7
+  },
+  {
+   "w": "Franco",
+   "t": 25.74,
+   "line": 7
+  },
+  {
+   "w": "Harris",
+   "t": 26.04,
+   "line": 7
+  },
+  {
+   "w": "scoops",
+   "t": 26.5,
+   "line": 7
+  },
+  {
+   "w": "it",
+   "t": 26.94,
+   "line": 7
+  },
+  {
+   "w": "just",
+   "t": 27.08,
+   "line": 7
+  },
+  {
+   "w": "before",
+   "t": 27.32,
+   "line": 7
+  },
+  {
+   "w": "it",
+   "t": 27.56,
+   "line": 7
+  },
+  {
+   "w": "hits",
+   "t": 27.82,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "t": 27.94,
+   "line": 7
+  },
+  {
+   "w": "ground.",
+   "t": 28.12,
+   "line": 7
+  },
+  {
+   "w": "Sixty",
+   "t": 29.4,
+   "line": 8
+  },
+  {
+   "w": "yards.",
+   "t": 30.14,
+   "line": 8
+  },
+  {
+   "w": "Touchdown.",
+   "t": 31.36,
+   "line": 8
+  },
+  {
+   "w": "Steelers",
+   "t": 31.36,
+   "line": 8
+  },
+  {
+   "w": "win,",
+   "t": 31.36,
+   "line": 8
+  },
+  {
+   "w": "13",
+   "t": 32.14,
+   "line": 8
+  },
+  {
+   "w": "to",
+   "t": 32.4,
+   "line": 8
+  },
+  {
+   "w": "7.",
+   "t": 32.6,
+   "line": 8
+  },
+  {
+   "w": "Here's",
+   "t": 33.94,
+   "line": 9
+  },
+  {
+   "w": "the",
+   "t": 33.94,
+   "line": 9
+  },
+  {
+   "w": "fight.",
+   "t": 34.04,
+   "line": 9
+  },
+  {
+   "w": "Under",
+   "t": 35.02,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "t": 35.08,
+   "line": 10
+  },
+  {
+   "w": "1972",
+   "t": 35.24,
+   "line": 10
+  },
+  {
+   "w": "rules,",
+   "t": 35.94,
+   "line": 10
+  },
+  {
+   "w": "if",
+   "t": 37.22,
+   "line": 10
+  },
+  {
+   "w": "it",
+   "t": 37.4,
+   "line": 10
+  },
+  {
+   "w": "only",
+   "t": 37.48,
+   "line": 10
+  },
+  {
+   "w": "touched",
+   "t": 37.64,
+   "line": 10
+  },
+  {
+   "w": "Fuqua,",
+   "t": 38.0,
+   "line": 10
+  },
+  {
+   "w": "Harris",
+   "t": 38.92,
+   "line": 10
+  },
+  {
+   "w": "can't",
+   "t": 39.16,
+   "line": 10
+  },
+  {
+   "w": "legally",
+   "t": 39.58,
+   "line": 10
+  },
+  {
+   "w": "catch",
+   "t": 39.74,
+   "line": 10
+  },
+  {
+   "w": "it.",
+   "t": 40.24,
+   "line": 10
+  },
+  {
+   "w": "If",
+   "t": 40.895,
+   "line": 11
+  },
+  {
+   "w": "Tatum",
+   "t": 40.98,
+   "line": 11
+  },
+  {
+   "w": "touched",
+   "t": 41.24,
+   "line": 11
+  },
+  {
+   "w": "it,",
+   "t": 41.46,
+   "line": 11
+  },
+  {
+   "w": "it's",
+   "t": 42.02,
+   "line": 11
+  },
+  {
+   "w": "a",
+   "t": 42.16,
+   "line": 11
+  },
+  {
+   "w": "touchdown.",
+   "t": 42.22,
+   "line": 11
+  },
+  {
+   "w": "The",
+   "t": 43.4,
+   "line": 12
+  },
+  {
+   "w": "refs",
+   "t": 43.42,
+   "line": 12
+  },
+  {
+   "w": "called",
+   "t": 43.74,
+   "line": 12
+  },
+  {
+   "w": "touchdown,",
+   "t": 43.92,
+   "line": 12
+  },
+  {
+   "w": "and",
+   "t": 44.22,
+   "line": 12
+  },
+  {
+   "w": "Raiders",
+   "t": 45.02,
+   "line": 12
+  },
+  {
+   "w": "fans",
+   "t": 45.24,
+   "line": 12
+  },
+  {
+   "w": "are",
+   "t": 45.66,
+   "line": 12
+  },
+  {
+   "w": "still",
+   "t": 45.88,
+   "line": 12
+  },
+  {
+   "w": "filing",
+   "t": 46.08,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "t": 46.46,
+   "line": 12
+  },
+  {
+   "w": "appeal.",
+   "t": 46.74,
+   "line": 12
+  },
+  {
+   "w": "So,",
+   "t": 47.7,
+   "line": 13
+  },
+  {
+   "w": "Tatum",
+   "t": 47.82,
+   "line": 13
+  },
+  {
+   "w": "or",
+   "t": 48.52,
+   "line": 13
+  },
+  {
+   "w": "Fuqua?",
+   "t": 48.7,
+   "line": 13
+  },
+  {
+   "w": "Pick",
+   "t": 49.6,
+   "line": 13
+  },
+  {
+   "w": "one",
+   "t": 49.82,
+   "line": 13
+  },
+  {
+   "w": "in",
+   "t": 50.02,
+   "line": 13
+  },
+  {
+   "w": "the",
+   "t": 50.12,
+   "line": 13
+  },
+  {
+   "w": "comments.",
+   "t": 50.22,
+   "line": 13
+  },
+  {
+   "w": "Follow",
+   "t": 51.48,
+   "line": 14
+  },
+  {
+   "w": "for",
+   "t": 51.62,
+   "line": 14
+  },
+  {
+   "w": "more.",
+   "t": 51.86,
+   "line": 14
+  }
+ ]
+}

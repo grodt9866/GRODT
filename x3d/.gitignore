@@ -1,0 +1,10 @@
+package/
+cache/
+out/
+crit/
+*.tgz
+*.mp4
+*.jpg
+*.timing.json
+needed.json
+__pycache__/

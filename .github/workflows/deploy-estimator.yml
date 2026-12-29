@@ -1,0 +1,64 @@
+# Builds Hard Hat Estimator and publishes it to GitHub Pages (free):
+#   https://grodt9866.github.io/GRODT/
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+name: Deploy Hard Hat Estimator
+
+on:
+  push:
+    branches: [main]
+    paths: ["hard-hat-estimator/**", ".github/workflows/deploy-estimator.yml"]
+  workflow_dispatch:
+  # Daily rebuild so the open jobs lists stay fresh (about 6:17 a.m. New York time).
+  schedule:
+    - cron: "17 11 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hard-hat-estimator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hard-hat-estimator/package-lock.json
+      - run: npm ci
+      - run: npm test
+      # Refresh the open jobs lists from each city's open data. A city that is down
+      # keeps its committed copy rather than failing the deploy.
+      - run: node scripts/fetch-leads.mjs || echo "::warning::Open jobs refresh failed; using the committed copies"
+      - run: node scripts/fetch-subs.mjs || echo "::warning::Subcontractor directory refresh failed; using the committed copy"
+      - run: node scripts/fetch-bids.mjs || echo "::warning::Open contracts refresh failed; using the committed copy"
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /GRODT
+          NEXT_PUBLIC_SITE_URL: https://grodt9866.github.io/GRODT
+          # Shared projects (Supabase). Both values are public by design (they ship in the site's JavaScript);
+          # access is controlled by sign-in and the database functions. Repository variables override them.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://bhtumevcystbxiksgmzi.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_i3flklm00igEQdWxhb1PJg_jcGyMN9h' }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: hard-hat-estimator/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

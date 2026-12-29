@@ -1,0 +1,32 @@
+# Benchwarmer: publish one approved post through Benchwarmer's own Buffer account (no Claude).
+# Runs whenever brands/benchwarmer/checks/post-request.json changes on main. Benchwarmer channels only (hard-coded in the script).
+name: Benchwarmer post
+on:
+  push:
+    branches: [main]
+    paths: ["brands/benchwarmer/checks/post-request.json"]
+permissions:
+  contents: write
+concurrency:
+  group: benchwarmer-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Publish through Benchwarmer's Buffer
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+        run: |
+          set -eu
+          node brands/benchwarmer/checks/buffer-post.mjs > brands/benchwarmer/checks/post-result.json
+          cat brands/benchwarmer/checks/post-result.json
+          git config user.name "Benchwarmer agents"; git config user.email "noreply@anthropic.com"
+          git add brands/benchwarmer/checks/post-result.json
+          git commit -m "Benchwarmer: post result" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

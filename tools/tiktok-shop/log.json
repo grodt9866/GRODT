@@ -1,0 +1,765 @@
+{
+ "videos": [
+  {
+   "date": "2026-12-14",
+   "slot": "evening",
+   "product": "HIEHA 4-in-1 jump starter 4000A",
+   "price": "40.84",
+   "audrey": 5.85,
+   "check": "no issues",
+   "result": "posted (v3)"
+  },
+  {
+   "date": "2026-12-16",
+   "product": "NOCO Boost X GBX155 4250A Jump Starter",
+   "product_id": "1729754961320252226",
+   "price": "314.46",
+   "listing_claims": [
+    "4250 amps",
+    "up to 10.0L gas / 8.0L diesel",
+    "0% to jump starting in 5 min of charge",
+    "60W USB-C in/out power bank",
+    "spark-proof, reverse polarity protection",
+    "500-lumen LED flashlight with SOS/strobe",
+    "in box: clamps, USB-C cable, storage bag"
+   ],
+   "check": "no issues",
+   "slot": "12AM",
+   "audrey": 5.2,
+   "result": "draft (Audrey under 8)"
+  },
+  {
+   "date": "2026-12-16",
+   "product": "NOCO Boost X GBX155 4250A Jump Starter",
+   "product_id": "1729754961320252226",
+   "price": "314.46",
+   "listing_claims": [
+    "4250 amps",
+    "up to 10.0L gas / 8.0L diesel",
+    "0% to jump starting in 5 min of charge",
+    "60W USB-C in/out power bank",
+    "spark-proof, reverse polarity protection",
+    "500-lumen LED flashlight with SOS/strobe",
+    "in box: clamps, USB-C cable, storage bag"
+   ],
+   "check": "no issues",
+   "slot": "6AM",
+   "audrey": 5.2,
+   "result": "draft (Audrey under 8)"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": "none",
+   "product": "OEM Milwaukee M18 18V 5.0 Ah XC battery",
+   "product_id": "1729603657941553760",
+   "price": "79.99",
+   "scene": "snowy tailgate, framed house",
+   "motion": "push-in and weight bob",
+   "hook": "M18 tools dying before lunch?",
+   "result": "sample only, not posted (Kai: 'That's perfect')"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "none",
+   "product": "NORTIV 8 Men's Steel Toe Pull On Work Boots",
+   "product_id": "1730653110608957837",
+   "price": "72.19",
+   "listing_claims": [
+    "steel toe",
+    "full grain leather",
+    "pull on",
+    "Goodyear welt",
+    "oil/non slip outsole"
+   ],
+   "scene": "snowy job site, framed house, pickup",
+   "motion": "carried at a walk, close-up on the toe",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Still fighting frozen laces?",
+   "audrey": 6.7,
+   "check": "NOT DONE",
+   "result": "sample only, not posted (Audrey 6 for v1, 6.7 for v2; v3 not scored)"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "10PM (posted by Kai himself)",
+   "product": "NORTIV 8 Men's Steel Toe Pull On Work Boots",
+   "product_id": "1730653110608957837",
+   "price": "72.19",
+   "result": "posted by Kai at 10:03 PM Denver, Dec 18 (TikTok video 7720876313627593997); counts for the 72-hour same-product rule, so no boots video before 10:03 PM Mon Dec 21"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "12PM",
+   "product": "SEESE Turbo Jet cordless blower",
+   "product_id": "1730265456935932567",
+   "price": "46.99",
+   "listing_claims": [
+    "cordless",
+    "rechargeable"
+   ],
+   "scene": "garage workbench",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Sawdust in every corner?",
+   "music_seed": 12,
+   "audrey": 8.0,
+   "check": "no issues",
+   "result": "scheduled in TikTok Studio, product tagged, AI label on"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "6PM",
+   "product": "Milwaukee 25 ft magnetic tape measure 48-22-1025M",
+   "product_id": "1732934753519833921",
+   "price": "18.73",
+   "listing_claims": [
+    "magnetic hook",
+    "25 ft"
+   ],
+   "scene": "house framing",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Tape keeps slipping off?",
+   "music_seed": 11,
+   "audrey": 8.3,
+   "check": "no issues",
+   "result": "re-uploaded Dec 20 with Edward narration and a new track (Kai approved deleting the silent copy); scheduled, product tagged, AI label on, content check no issues",
+   "music": "Funky Chunk (Kevin MacLeod, CC BY 4.0)",
+   "narration": "Tape keeps slipping off? This Milwaukee has a magnetic hook that grabs steel. Under twenty-five bucks. Tap the link below."
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "7AM (extra, Kai asked)",
+   "product": "STAGEEK 3 pack carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98",
+   "listing_claims": [
+    "built-in sharpener",
+    "refills in the set"
+   ],
+   "scene": "stacked boards",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Pencil dull again already?",
+   "music_seed": 13,
+   "audrey": 8.0,
+   "check": "no issues",
+   "result": "posted Dec 20 about 7:05 AM Denver, live to everyone after a short TikTok review; product tagged, AI label on. Counts for the 72-hour rule: no pencil video before Dec 23, 7:05 AM. The duplicate copy scheduled for Dec 21 12 PM was deleted on Dec 20 (Kai approved)"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "6AM",
+   "product": "SEESE Turbo Jet cordless blower",
+   "product_id": "1730265456935932567",
+   "price": "46.99",
+   "listing_claims": [
+    "cordless",
+    "rechargeable"
+   ],
+   "scene": "snowy driveway, wet car",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Car still wet after the wash?",
+   "music_seed": 18,
+   "audrey": 8.1,
+   "check": "no issues",
+   "result": "re-uploaded Dec 20 with Edward narration and a new track (Kai approved deleting the silent copy); scheduled, product tagged, AI label on, content check no issues; Dec 20 night: re-uploaded with Edward narration re-voiced, Kevin MacLeod track removed, TikTok commercial sound added in Studio (Kai: \"Pick better audio\", \"Make sure to do a voice\"); product tagged, AI label on, content check and music check no issues; old MacLeod copy deleted (Kai approved); Dec 21 evening: Kai saw no product link on the scheduled copy, so re-uploaded again with link added LAST (after sound, no editor reopen), old copy deleted",
+   "music": "So Fresh, So Clean (Instrumental) (Outkast), TikTok commercial sound, -18 dB",
+   "narration": "Car still wet after the wash? This blower's cordless. Charge it and go. Under sixty bucks. Tap the link below."
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "6PM",
+   "product": "Milwaukee 25 ft magnetic tape measure 48-22-1025M",
+   "product_id": "1732934753519833921",
+   "price": "18.73",
+   "listing_claims": [
+    "magnetic",
+    "25 ft"
+   ],
+   "scene": "snowy deck frame",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Need a third hand?",
+   "music_seed": 19,
+   "audrey": 8.3,
+   "check": "no issues",
+   "result": "re-uploaded Dec 20 with Edward narration and a new track (Kai approved deleting the silent copy); scheduled, product tagged, AI label on, content check no issues; music check skipped: TikTok's daily check limit was used up; Dec 20 night: re-uploaded with Edward narration re-voiced, Kevin MacLeod track removed, TikTok commercial sound added in Studio (Kai: \"Pick better audio\", \"Make sure to do a voice\"); product tagged, AI label on, content check and music check no issues; old MacLeod copy deleted (Kai approved); Dec 21 evening: Kai saw no product link on the scheduled copy, so re-uploaded again with link added LAST (after sound, no editor reopen), old copy deleted",
+   "music": "work hard play hard (Tygeronbeat), TikTok commercial sound, -18 dB",
+   "narration": "Need a third hand? This twenty-five foot Milwaukee tape is magnetic. Under twenty-five bucks. Tap the link below."
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "none",
+   "product": "SEESE magnetic screw/bit ring",
+   "product_id": "1731614349572673866",
+   "price": "15.99",
+   "listing_claims": [
+    "magnetic",
+    "fits 1/4 in hex"
+   ],
+   "scene": "workbench, black glove",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Screws keep dropping off?",
+   "music_seed": 17,
+   "audrey": 7.5,
+   "check": "NOT DONE",
+   "result": "NOT POSTED (Audrey 7.5). Redo with the ring on a hex bit holding a screw, lighter glove"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "none",
+   "product": "FUERI tool belt",
+   "product_id": "1730719777077826238",
+   "price": "113.32",
+   "listing_claims": [],
+   "scene": "not posted",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "",
+   "music_seed": 14,
+   "audrey": 5.8,
+   "check": "NOT DONE",
+   "result": "NOT POSTED (product did not match the listing)"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "none",
+   "product": "Magnetic bit holders",
+   "product_id": "1729567314119004991",
+   "price": "12.58",
+   "listing_claims": [],
+   "scene": "not posted",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "",
+   "music_seed": 15,
+   "audrey": 6.8,
+   "check": "NOT DONE",
+   "result": "NOT POSTED (product did not match the listing)"
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "6AM",
+   "product": "SEESE magnetic screw ring",
+   "product_id": "1731614349572673866",
+   "price": "15.99",
+   "listing_claims": [
+    "magnetic",
+    "fits 1/4 in (6.35 mm) hex bits",
+    "removable"
+   ],
+   "scene": "workshop bench, black glove (Dec 20 Flow clip cf13a8f1, never posted, reused to save credits)",
+   "motion": "hand lifts and carries the ring, background moves; punch-in on the CTA beat",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Screws keep falling off?",
+   "seed": 23,
+   "inspiration": "TikTok search 'magnetic screw holder drill': @sagoltui8/video/7614109847595879694 (7.7M plays), @mimcent6/video/7706129651034230046 (1.1M), @homeloveconstruction/video/7699590987525491981 (502K). Took: open on the annoying problem (screws dropping), product big and close in the first second, short plain closing line. Studio Inspiration had no tools category.",
+   "script_source": "own, tool not reachable (Symphony still asks for login)",
+   "narration": "Screws keep falling off? This magnetic ring fits quarter-inch hex bits. Under sixteen bucks. Tap the link below.",
+   "music": "Write This Down (Instrumental) (SoulChef), TikTok commercial sound, -18 dB",
+   "audrey": 7.3,
+   "check": "no issues (content check and music check)",
+   "result": "scheduled Dec 21 6:00 AM Denver, product tagged and showing, AI label on. Audrey's fix 1 applied (CTA punch-in, slight contrast); her badge-position note left for Kai since it changes finish.py for every video"
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "6PM (posted 6:5x PM, late: Shop puzzle blocked the listing until Kai solved it)",
+   "product": "Milwaukee M12 12V 2.0 Ah compact battery (CP2.0)",
+   "product_id": "1732717950877537210",
+   "price": "69.00 + 4.55 shipping",
+   "listing_claims": [
+    "M12",
+    "12-volt",
+    "2.0 Ah",
+    "compact battery pack"
+   ],
+   "scene": "unfinished basement, tan leather glove, work light",
+   "motion": "worker walks, hand bobs, cord/dust in background; punch-in on opening beat",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Need a spare M12 battery?",
+   "seed": 31,
+   "inspiration": "no new search (Kai asked to post at once); followed the same problem-hook / product-big-first / short-close structure noted on the 6 AM entry",
+   "script_source": "own, tool not reachable (Symphony needs login)",
+   "narration": "Need a spare M12 battery? Compact Milwaukee pack, two amp-hours. Sixty-nine bucks. Tap the link below.",
+   "music": "Countless (Official Sound Studio), TikTok commercial sound, -18 dB",
+   "audrey": "6.5 round 1 (price wording, generic open) -> 7.0 round 2 after '$69 + shipping' and opening punch-in",
+   "check": "no issues (content check and music check)",
+   "result": "posted, product tagged and showing in preview, AI label on"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "6PM (planned)",
+   "product": "Milwaukee M18 HACKZALL reciprocating saw 2625-20 (tool only)",
+   "product_id": "1732939729691185750",
+   "price": "149.00 + 11.18 shipping",
+   "listing_claims": [
+    "M18",
+    "Hackzall",
+    "one-handed design",
+    "compact and lightweight",
+    "tool only, battery not included",
+    "7 in length"
+   ],
+   "scene": "under a kitchen sink cabinet mid-remodel, PVC drain, yellow work light, grey/black nitrile glove",
+   "motion": "hand lifts saw into view and bobs; light and dust in background (Omni 1.2 Flash 720p 8s, 24 credits)",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Saw too big for tight spots?",
+   "seed": 37,
+   "inspiration": "TikTok search 'milwaukee hackzall' (likes as shown): @dima54r/video/6921394933370834178 (18K), @pns.colada/video/7691151942852152606 (10.3K), @handydandyandydiy/video/7594519051641081101 (5126). Took: tool big in a gloved hand in the first second, POV framing, relatable 'too lazy for the handsaw' style hook, short close. Studio Inspiration still has no tools category.",
+   "script_source": "own, tool not reachable (Symphony at ads.tiktok.com still asks for login)",
+   "narration": "Saw too big for tight spots? The one-handed M18 Hackzall. One forty-nine. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "4.4 round 1: hard fail, Flow garbled the 'M18' badge to 'M10' in every frame (confirmed by zoom); no credits left to regenerate",
+   "check": "not run to completion (draft)",
+   "result": "DRAFT (not scheduled): label mismatch M10 vs M18. Saved as TikTok draft with product link and AI label on. Fix: regenerate with the badge side not readable / new still."
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "6AM (planned)",
+   "product": "NORTIV 8 steel toe pull-on western work boots",
+   "product_id": "1730653110608957837",
+   "price": "129.99 on the page (showcase shows 72.19)",
+   "listing_claims": [
+    "steel toe",
+    "pull-on with pull tabs",
+    "full-grain leather",
+    "Goodyear welt"
+   ],
+   "scene": "job-site trailer wooden steps at dawn, frosty gravel, cones far behind, tan suede glove",
+   "motion": "carried at a walk down the steps, breath steam (Veo 3.1 Lite 720p 8s, 10 credits)",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Done tying laces at 5 AM?",
+   "seed": 41,
+   "inspiration": "TikTok search 'steel toe pull on work boots': top results were paid-partnership boot videos (gift angle, boot held close in hand, Christmas setting). Took: boot big and close from frame one, problem hook, plain price close.",
+   "script_source": "own, tool not reachable (Symphony at ads.tiktok.com still asks for login)",
+   "narration": "Done tying laces at five AM? Steel toe pull-ons, Goodyear welt. Under a hundred thirty. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "5.5 round 1 (claimed missing tab in last shot; checked, tab and piping visible) -> 6.6 round 2 after narration fix: steam haze 4.5-6.5 s washes vamp leather, smeared wordmark at 7.2 s",
+   "check": "content check lite: no issues found",
+   "result": "DRAFT (not scheduled): Audrey 6.6 < 7 after 2 rounds. Saved as TikTok draft with product link and AI label on. Fix: regenerate without steam."
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "6AM",
+   "product": "NORTIV 8 steel toe pull-on western work boots",
+   "product_id": "1730653110608957837",
+   "price": "129.99 on the page, no crossed-out price (showcase shows 68.58)",
+   "listing_claims": [
+    "steel toe",
+    "pull-on with pull tabs",
+    "Goodyear welt",
+    "oil/non-slip outsole (title)"
+   ],
+   "scene": "unfinished warehouse, bare concrete floor, blue tarp over an open bay door, dark gray nitrile-dipped glove",
+   "motion": "carried by the pull tab at a slow walk, tarp rippling (Omni 1.2 Flash 720p 8s, 24 credits; 28 credits left); round 2 added a 112-118% slow push-in on shot 1",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Tired of tying laces?",
+   "seed": 47,
+   "inspiration": "TikTok Studio Inspiration showed only topic trends, no product posts; TikTok search 'steel toe work boots tiktok shop' (view counts not shown on the cards): paid-partnership boot videos by Techno, PNW Dad and Lindsey Ann, boot held big and close to the camera from frame one, workshop/outdoor setting, plain value close. The listing's own creator videos run up to 7.3K views (Tim/MeatHogBBQ). Took: boot big from frame one, one problem hook, plain price close.",
+   "script_source": "own, tool not reachable (Symphony at ads.tiktok.com still asks for login)",
+   "narration": "Tired of tying laces? Steel toe pull-ons, Goodyear welt. Under a hundred thirty. Tap the link below.",
+   "music": "Digital Horizon (Blinking Frog Blast), TikTok Unlimited tab, -18 dB",
+   "audrey": "Earlier run: 6.5, 6.8. Redone Dec 22 night: 6.4 (invalid, wrong reference photo) -> 6.9 -> 7.0 after even site noise, one-line hook, full toe in frame. Product accuracy PASS",
+   "check": "content check and music check: no issues found",
+   "result": "SCHEDULED Dec 23 6:00 AM Denver (badge read in Posts), product tagged and showing, AI label on. First try with sound \"Future\" failed to publish twice; that failed entry is still in Posts and will not post by itself"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "6PM (planned)",
+   "product": "STAGEEK 3 pack mechanical carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98 (Studio showcase; listing page blocked by TikTok puzzle, no sale line used)",
+   "listing_claims": [
+    "3 pack",
+    "mechanical carpenter pencils",
+    "57 refills"
+   ],
+   "scene": "garage workshop, pine 2x4 on sawhorses, open garage door, tan leather glove",
+   "motion": "carried toward the sawhorses at a slow walk with a bob, workshop slides past, dust motes in door light (Veo 3.1 Lite 720p 8s, 10 credits; a first Omni take on a stud wall, 24 credits, failed accuracy: short black neck and flat clips). Picture shifted down 180 px with a feathered blurred top band so captions clear the caps; caption gradient in shots 2-3",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Done knife-sharpening your pencil?",
+   "seed": 61,
+   "inspiration": "TikTok search 'carpenter pencil tiktok shop' (likes as shown on cards): hammerhand01 'NO WAY this is real' 57.1K, wickedwayne777 Nicpro pencil 58.6K, Dustin Kuntz StaGeek set 7286. Took: pencils big and close in a hand from frame one, a curiosity/problem hook, short plain close. Studio Inspiration not used (no tools category before).",
+   "script_source": "own, tool not checked (Symphony at ads.tiktok.com asked for login on every earlier run)",
+   "narration": "Done knife-sharpening your pencil? Three pencils, fifty-seven refills. Under fourteen bucks. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "Omni take: 3.0 (accuracy FAIL). New Lite take: 6.5 -> 6.7 (captions cleared) -> 6.9 (close-up reframed, seam feathered) -> raw 6.97 shown as 7.0 after caption gradient; product accuracy PASS. Not posted: 6.97 is under 7 (never round up)",
+   "check": "content check lite and music check: no issues found",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 24 6PM empty."
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6AM (planned)",
+   "product": "Milwaukee M12 12V 2.0 Ah compact battery (CP2.0)",
+   "product_id": "1732717950877537210",
+   "price": "69.00 (Studio showcase; listing page blocked by TikTok puzzle)",
+   "listing_claims": [
+    "Milwaukee M12",
+    "12-volt",
+    "2.0 Ah",
+    "compact battery pack"
+   ],
+   "scene": "backyard deck build in winter, snow-dusted joists, fence far behind, black/orange winter glove",
+   "motion": "held out and walked along the joists with a bob, snow drifting behind (Veo 3.1 Lite 720p 8s, 10 credits)",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "A spare for your M12 tools?",
+   "seed": 59,
+   "inspiration": "Dec 21 M12 entry and Dec 22 Hackzall search (Milwaukee tool big in a gloved hand from the first second, POV, short close); no new search to stay within limits",
+   "script_source": "own, tool not checked (Symphony asked for login on earlier runs)",
+   "narration": "A spare for your M12 tools? Milwaukee M12, two amp hour. Under seventy bucks. Tap the link below.",
+   "music": "none (draft)",
+   "audrey": "6.5 round 1 (hook implied 2.0 Ah fixes dying batteries; 'amp-hours' transcribed as 'air powers'; captions on the stem) -> 6.6 round 2 after new hook and clear 'amp hour', but product accuracy FAIL: Veo added a horizontal seam ring across the red housing in every frame (the listing photo is one piece). No credits left to regenerate (8 of 50 left)",
+   "check": "content check and music check: no issues found",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 25 6AM empty. Fix: regenerate with one-piece housing, battery lower in frame."
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6AM (planned, redo)",
+   "product": "STAGEEK 3 pack carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98 (Studio showcase; listing page behind TikTok puzzle)",
+   "listing_claims": [
+    "3 mechanical pencils",
+    "57 refills"
+   ],
+   "scene": "Dec 23 Lite clip b069dc17, picture lowered 180 px, caption shade 0.68 then darkened top band",
+   "motion": "gloved hand carries pencils",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Done knife-sharpening your pencil?",
+   "narration": "Done knife-sharpening your pencil? Three pencils, fifty-seven refills. Under fourteen bucks. Tap the link below.",
+   "seed": 61,
+   "music": "none (draft)",
+   "inspiration": "reused Dec 23 structure (one-time redo)",
+   "script_source": "Kai-approved redo lines (redo/2026-12-23-pencils.md)",
+   "audrey": "v6 raw 6.975 (top blur band read as haze) -> v7 raw 6.975 after darkening the band; product accuracy PASS. Under 7, not rounded",
+   "check": "not reached",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Redo note says below 7 -> leave draft and use a new video for the slot"
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6AM",
+   "product": "Milwaukee M12 12V REDLITHIUM CP2.0 2.0 Ah compact battery",
+   "product_id": "1732717950877537210",
+   "price": "69.00 + shipping (Studio showcase; listing page behind TikTok puzzle)",
+   "listing_claims": [
+    "M12 REDLITHIUM",
+    "2.0 Ah compact"
+   ],
+   "scene": "fenced lumber yard, blue tarp, light snow",
+   "motion": "gloved hand carries battery at a walk, snow and tarp move",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Down to one M12 battery?",
+   "narration": "Down to one M12 battery? Milwaukee RedLithium, two amp hours. Under seventy plus shipping. Tap the link, I earn a commission.",
+   "seed": 67,
+   "music": "Keys to the City (Peculiar Pete), TikTok Unlimited tab, -18 dB",
+   "inspiration": "Studio Inspiration had only news trends; TikTok search 'milwaukee m12 battery tiktok shop' (likes shown, not views): 602 'Anyone else constantly swapping batteries?' battery held close in the first second; 391 title-card hook over a row of batteries; 159 two batteries in hand. Used: problem-question hook, product big in frame from frame 1, short CTA",
+   "script_source": "script tool not reachable (Symphony / Creative Center not signed in); written by Claude",
+   "audrey": "v3 6.975 (caption touched stem in close-up; commission not spoken) -> v4 7.10 after reframing close-up and spoken commission line; product accuracy PASS (one-piece housing, lettering crisp)",
+   "check": "No issues found (content check lite and music copyright check)",
+   "flow": "Omni 1.2 Flash 8 s 720p, 24 credits",
+   "result": "SCHEDULED Dec 25 6:00 AM (GMT-7) Denver, badge read in Posts; product link tagged and showing in preview; AI label on",
+   "replaced": "Kai, Dec 24: never say 'I earn a commission'. New version (seed 71, #ad badge only, no spoken or written commission line, same clip, link and sound) SCHEDULED Dec 25 6:00 AM, badge read. Checked Dec 25 noon: only the new version went live (205 views); the old one is no longer in Posts. New version not re-scored by Audrey."
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "6PM (planned)",
+   "product": "SEESE magnetic screw ring",
+   "product_id": "1731614349572673866",
+   "price": "showcase $1.88 tonight ($1.98 an hour earlier; page was $15.99 + $7.99 shipping Dec 20-21). Likely a new-customer/flash price, not confirmable behind the puzzle, so video says Under $16 + shipping",
+   "listing_claims": [
+    "magnetic",
+    "fits 1/4 in (6.35 mm) hex bits",
+    "removable"
+   ],
+   "scene": "framed room, sawdust floor, grey suede glove, black + green rings",
+   "motion": "take 1 (lift) FAIL motion_check 40%; take 2 walking carry",
+   "motion_check": "PASS: real motion in 87% of the clip",
+   "hook": "Screw won't stay on the bit?",
+   "narration": "Screw won't stay on the bit? Magnetic ring, fits quarter-inch hex bits. Under sixteen plus shipping. Tap the link, I earn a commission.",
+   "seed": 71,
+   "music": "none (draft)",
+   "inspiration": "same search notes as the M12 entry; no ring videos looked at",
+   "script_source": "script tool not reachable (Symphony / Creative Center not signed in); written by Claude",
+   "audrey": "6.0 (raw 6.28, ai_giveaway cap): product accuracy FAIL, lime green ring opening is a figure-8 / round hole and its body has no waist; black ring matches",
+   "check": "not reached",
+   "flow": "two Veo 3.1 Lite takes, 10 credits each; 8 credits left",
+   "result": "DRAFT (not scheduled), product tagged, AI label on. Slot Dec 25 6PM empty. Fix: new still with only the black ring, or the green ring as an exact twin of the black one"
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "6PM (planned)",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "229.95 (free shipping, no crossed-out price; 10% TikTok coupon not counted)",
+   "listing_claims": [
+    "air compressor required",
+    "5.5 lb",
+    "120-nail side-load magazine",
+    "70-120 PSI",
+    "up to 3 nails per second"
+   ],
+   "scene": "gray pickup tailgate in a driveway, shingle bundles, overcast winter, tan leather glove",
+   "motion": "A milk jug lifted off tailgate; B nailer held and bobbed by the grip; C hand patting nailer standing on tailgate (redo C2 with walking prompt)",
+   "motion_check": "A FAIL (real 0%), B PASS (100%), C FAIL (0%), C2 FAIL (27%): the hand clearly moves but the camera stayed locked, so most of the frame is static",
+   "hook": "A gallon of milk outweighs this roofing nailer. (headline MILK WEIGHS MORE)",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Not a fridge. Under two thirty. Tap the link. (Edward, Speko inworld-tts-2; transcribed clean)",
+   "inspiration": "TikTok Studio Inspiration had nothing on-topic. TikTok search 'roofing nailer': top results by Your Favorite Contractor (comparison hook, 'comparing the two cordless roofing nailers'), Literally Unbound (contrast hook 'I'll always grab an air nailer if I can, but...'), Tool Review Zone ('New Milwaukee M18 Roofing Nailer is here!'). View counts not shown in the search grid. Took: one-line contrast hook, product named in the first 2 s.",
+   "script_source": "script tool not reachable (Symphony Creative Center signed out); README hook used, checked against the listing",
+   "music": "none (draft)",
+   "audrey": "not run: motion gate already failed",
+   "check": "music and content check lite: No issues found",
+   "commission": "not read: AeroPro is NOT in Kai's showcase (searched by ID and name), so it can't be tagged",
+   "flow_credits": "52 at start: 3 Veo 3.1 Lite takes + 2 redos = 50; milk redo was charged but never appeared in the project; 2 left",
+   "result": "DRAFT (not scheduled), no product link (AeroPro not in showcase), AI label on. Slot Dec 26 6PM empty. Fix: add AeroPro (and the Rhino straps) to the showcase; redo clips A and C with real camera movement, or have Kai decide whether motion_check should count a moving hand on a locked camera"
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "6PM (planned, remake run)",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "listing 229.95, free shipping, no crossed-out price (read 11:10 AM Dec 26); showcase shows 174.75 (not the price everyone sees), so 'Under $230'",
+   "showcase": "AeroPro is now in the showcase (found by ID in Studio Add link, Active, stock 1091); test tag added on a blank upload, then discarded",
+   "commission": "not shown anywhere in Studio's Add link flow; not read",
+   "scene": "same tailgate/driveway stills as Dec 25",
+   "motion": "remakes on Veo 3.1 Lite x1 (10 credits each, read on screen): A milk jug with the camera orbiting the tailgate; C nailer picked up and carried down the driveway, first-person walk",
+   "motion_check": "not run: the clips could not reach the checker (Downloads folder not connected to this run; Flow video URLs are IP-locked to the Mac)",
+   "hook": "A gallon of milk outweighs this roofing nailer. (headline MILK WEIGHS MORE)",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Not a fridge. Under two thirty. Tap the link. (Edward, Speko inworld-tts-2, speed 1.05, 11.15 s after trim; voiced again because the Dec 25 file was not in the repo)",
+   "flow_credits": "52 at start, 2 remakes = 20, about 32 left",
+   "note": "Flow project 'Dec 25 - 20:25' also has the Dec 25 walking milk redo the last log said never appeared: it is there, untested",
+   "music": "none",
+   "audrey": "not run",
+   "check": "not run",
+   "result": "NOT SCHEDULED. Slot Dec 26 6PM empty. Blocker: Kai's Downloads folder was not connected to the run; the access prompt went unanswered for 2 hours. Both new clips were downloaded to the Mac's Downloads folder. Fix: connect Downloads to the scheduled task (Allow on the Mac), then rerun from the motion check."
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "6PM (planned)",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "229.95 on the live listing Dec 26 8:30 PM (free shipping, no crossed-out price); showcase shows 169.51 (not the price everyone sees), so 'Under $230'",
+   "listing_claims": [
+    "5.5 lb",
+    "120-nail magazine",
+    "air compressor required"
+   ],
+   "scene": "gray pickup tailgate in a driveway, shingle bundles, overcast winter, tan leather glove",
+   "motion": "v4 cut: D milk jug + nailer side by side (new Veo 3.1 Lite clip, 0-0.9 s only), B held by the grip, C picked up from tailgate, B coil close-up, C carried down the driveway",
+   "motion_check": "A PASS 100%, B PASS 100%, C PASS 93%, D (new) PASS 93%",
+   "hook": "A gallon of milk outweighs this roofing nailer. (headline MILK WEIGHS MORE)",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Under two thirty. Tap the link. (Edward, Speko inworld-tts-2, speed 0.97, 10.5 s, 2.66 words/s, transcribed clean)",
+   "inspiration": "Reused the Dec 26 search for this same product (TikTok search 'roofing nailer': comparison and contrast hooks, product named in the first 2 s); Studio Inspiration had nothing on-topic",
+   "script_source": "script tool not reachable (Symphony Creative Center signed out, Dec 26 8:40 PM); README hook, 'Not a fridge' dropped to slow the pace",
+   "music": "none (draft)",
+   "audrey": "R1 6.8 (pace, one hold shot reused x3; her 'say I earn a commission' fix skipped per Kai's rule) -> free fix 6.7 (milk and nailer never in one frame; carried by top cap) -> R2 with new clip D 6.0 (ai_giveaway cap: extra lever behind trigger in D's last second) -> free fix v4 6.65 raw, product accuracy PASS. Under 7, not rounded",
+   "check": "music copyright check and content check lite: No issues found",
+   "commission": "not shown in Studio's Add link flow; not read",
+   "flow_credits": "32 at start, 1 Veo 3.1 Lite take = 10 (read on screen), 22 left",
+   "result": "DRAFT (not scheduled), product link tagged (AeroPro Coil Roofing Nailer), AI label on, saved Dec 26 8:51 PM. Slot Dec 27 6PM empty; no saved draft has passed 7. Fix: new clip with the glove on the handle the whole time and a new set-down angle (e.g. on a shingle bundle), on fresh daily credits",
+   "link_check": "Dec 25 6AM M12 post 7723120073438661901: anchors present"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "6PM (planned, retry after Kai's 'Fix')",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "229.95 on the live listing Dec 26 9:05 PM, free shipping, no crossed-out price -> 'Under $230'",
+   "fix": "Downloads folder connected to this task (Kai allowed it Dec 26 ~9 PM)",
+   "motion": "new clip E (Veo 3.1 Lite, 10 credits read on screen): first-person walk to the tailgate, glove on the handle the whole clip, set down on a shingle bundle; cut with A (milk, camera arc) and B (held by grip, 0-1.5 and 4-8 s only)",
+   "motion_check": "A PASS 100%, B PASS 100%, E PASS 100%",
+   "narration": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. Needs a compressor. Under two thirty. Tap the link. (Edward, speed 1.0, 10.7 s)",
+   "audrey": "R1 6.05 (product accuracy pass; jug swaps from full to clear in clip D, nose pressed on shingle reads as working, finger on trigger, one held framing repeated) -> free fix (dropped D and the set-down, tighter crops) 5.75 raw with ai_giveaway cap, product accuracy FAIL (badge letters warp ~4.5 s and ~9 s, garbled magazine label, top cap comes and goes). Not rounded",
+   "flow_credits": "22 at start, 1 take = 10, about 12 left",
+   "music": "none",
+   "check": "not run (gate failed first)",
+   "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Slot Dec 27 6PM empty. Cut saved on the Mac as Downloads/AeroPro_Dec27_v2_not_posted.mp4. Fix: AeroPro has failed 6 Audrey rounds in 2 nights, all on the same three stills and the held-nailer framing; move to the next product (Rhino truck-bed straps) for Dec 27 6PM"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "6PM",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "video": "aeropro-nailer-v4.mp4 (the Dec 26 8:51 PM draft)",
+   "audrey": "6.65, product accuracy PASS. Under 7: scheduled anyway because Kai asked on Dec 26, 10:20 PM: \"get the nailer video out\". One-time exception, the 7+ gate is unchanged",
+   "music": "Quick Slice (Muspace Lofi), TikTok Unlimited tab, -15 dB",
+   "check": "music copyright check and content check lite: No issues found",
+   "result": "PULLED Dec 26 about 11:10 PM at Kai's request ('Fix it'): it never posted. Backup: the Mac's Downloads/nailer-v5/aeropro-nailer-v4-backup.mp4 (576x1024). Zoomed frames show the badge letters smear about 3.5-4.0 s, so product accuracy was NOT a clean pass: never repost it"
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "2026-12-28 6PM (reserved for v5)",
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "product_id": "1732058412575068186",
+   "price": "229.95, free shipping, read on the listing Dec 26 about 10:35 PM",
+   "stills": "FOUR GOOD STILLS, all passed preflight still, reuse them: Flow project 'Dec 25 - 20:25', and the Mac's Downloads: Edit_nailer_canister_label_67a12525.jpg (full jug + nailer), nailer_carry_fixed.jpg (Flow uploads only; correct grip), Roofing_nailer_on_plywood_sheet_cc69efef.jpg (coil), Editing_nailer_photo_instructions_95326238.jpg (compressor)",
+   "clips": "Downloads/nailer-v5. N1 and N4 fail motion (locked camera); N2 passes motion but grows a second red piece by the fingers; N1b (hook) moves well about 1.5-5 s but freezes at both ends, so the raw clip fails the motion check. Coil clip failed on Google's side (refunded). N1c.mp4 (hook, 'physically orbits' wording) PASSES motion 80%: use only about 0-1.2 s and 5.8-7.9 s, the nailer fades in like a ghost near 5 s. Dec 27: N2b, N5 moved but failed accuracy; N3, N6, N7 locked camera (all banned)",
+   "flow_credits": "52 at 10:20 PM Dec 27, five clips made, about 2 left",
+   "audrey": "four fresh reviews of four cuts, Dec 27-28: 5.77, 6.70 (capped 6.0), 6.07 (capped 6.0), 5.85. Product accuracy FAIL each time",
+   "result": "NOT SCHEDULED, nothing posted. Last cut: the seller's own photo in empty scenes. Still wrong: the bracket under the coil can lost a corner and a tab in the cut-out, a mirrored strip at 7.5-9.1 s, foot over the shingle edge at 13.4 s. Main reason in all four: the tool is never used. Under the 'two failed cuts' rule the nailer is OFF until Kai says otherwise or there is real footage of it",
+   "script": "A gallon of milk outweighs this roofing nailer. The AeroPro's listed at five and a half pounds. The coil holds a hundred twenty nails. You'll need a compressor. The nailer's under two hundred thirty dollars. Free shipping. Tap the link."
+  },
+  {
+   "date": "2026-12-28",
+   "slot": "6PM (morning run check)",
+   "product": "none",
+   "result": "NOT SCHEDULED. Mon Dec 28 morning run (10:23 AM): TikTok Studio Posts shows no scheduled posts at all; Flow shows 2 credits (kaioesterle19, Plus). Nailer is OFF, no saved draft has passed 7 with product accuracy, straps kit needs 40 credits. Slot Dec 28 6PM left empty, nothing bought. Next: straps for Tue Dec 29 6PM once the daily credits refresh (evening run is still 8:23 PM in the schedule, before the ~10 PM refresh)",
+   "audrey": "not run"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "6PM",
+   "product": "SEESE Turbo Jet cordless blower",
+   "product_id": "1730265456935932567",
+   "price": "59.88 (public page, free shipping, no crossed-out price; showcase/affiliate dialog shows $39.99 available price)",
+   "listing_claims": [
+    "cordless",
+    "handheld",
+    "kit: blower, detachable lithium battery, charger, earplugs, manual"
+   ],
+   "scene": "house being framed, plywood subfloor, open winter sky (new; not the garage bench or snowy driveway)",
+   "motion": "gloved hand carries the switched-off blower at a slow walk across the subfloor, studs slide past, tarp sways",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "No cord. No gas.",
+   "narration": "No cord. No gas. SEESE blower. Fits in one hand. Under sixty dollars. Tap the link. (Edward, tag, speed 0.85; 16 words, 2.42 w/s; Speko b-take a709d0e2-89ff-4f70-b97f-bc4e4c8de259, one 0.38 s internal pause trimmed)",
+   "captions": [
+    "No cord. No gas.",
+    "SEESE blower / One hand",
+    "Under $60 / Tap the link"
+   ],
+   "seed": 53,
+   "prompt_id": "blower-framing",
+   "inspiration": "TikTok search 'seese turbo jet blower' + the listing's own video strip (top creator videos 204.0K, 209.8K, 127.6K views as shown): they open on the blower already running on a wet car or snow, give one spec line (thrust/brushless), close on the shop link. Took: product in frame one, one short fact, link close. Not copied: wording, footage or performance claims (carry shot, per PROVEN FIRST)",
+   "script_source": "written by Claude; script tool not reachable (Symphony Creative Center signed out)",
+   "music": "Tailgate Riff (Johnny Pipes), TikTok Unlimited tab, -18 dB",
+   "audrey": "R1 6.80 raw (no caps, product accuracy PASS; 1.7 s dead gap 3.3-5.0 s and brand never spoken, never used, battery not attached, long captions) -> free fix (line 2 'SEESE blower. Fits in one hand.', 3-word captions) R2 7.10 raw, no caps, product accuracy PASS. Not rounded",
+   "check": "content check lite: No issues found; music copyright check: No issues found",
+   "commission": "not shown in the Add link dialog",
+   "result": "SCHEDULED in TikTok Studio for Dec 29, 6:00 PM (GMT-7) Denver, badge read on Posts; product linked (chip 'SEESE Turbo Jet Blower'), AI-generated label ON, #ad in caption and on screen. 'Couldn't add product link' twice before it attached on the third try",
+   "caption": "No cord, no gas, one hand. SEESE Turbo Jet cordless blower. Under $60, price may change. AI-generated video and voice. #ad #cordlessblower #constructiontools #jobsite"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "6PM (planned)",
+   "product": "Milwaukee 25 ft magnetic tape measure 48-22-1025M",
+   "product_id": "1732934753519833921",
+   "result": "NOT STARTED. Dec 28, 10:50 PM: after the blower passed, 28 Flow credits were left for the tape (lane 1, in-use test: tape pulled out and hooked on a board end, new scene, not framing or the snowy deck). TikTok showed a 'Verify to continue' slider puzzle on the tape's listing page; left untouched in Kai's Chrome (no permission tool in this run), Kai notified. Listing price, stock (was 14 on Dec 20) and seller photo not re-read. Next run: read the listing first, then make it",
+   "audrey": "not run"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "6AM",
+   "product": "STAGEEK 3 pack mechanical carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98 (Studio showcase, Dec 28 11 PM; listing page behind TikTok's puzzle, no sale line, no shipping claim)",
+   "listing_claims": [
+    "3 pack",
+    "mechanical carpenter pencils",
+    "heavy duty"
+   ],
+   "scene": "backyard with a new wooden privacy fence being built, light snow, overcast sky",
+   "motion": "one yellow pencil held up at a slow walk along the fence (Omni 1.2 Flash 720p 8 s, 24 credits, prompt pencil-fence); raw clip cropped 1.45x from the top so captions clear the cap",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Your old carpenter pencil, upgraded.",
+   "seed": 73,
+   "inspiration": "Studio Inspiration has no tools category; TikTok search 'mechanical carpenter pencil' (likes as shown on cards): Elijah Lee 'If you've ever struggled to mark inside a deep hole...' 15K, tooldropguy 'Anyone else have issues with Pica pencils falling out?' 1287, Built With Tools 'Have you seen a better construction pencil?' 153. Took: a job-site problem or curiosity hook, product big in hand from frame one, short plain close",
+   "script_source": "own (Symphony at ads.tiktok.com showed Log in: script tool not reachable)",
+   "narration": "Your old carpenter pencil, upgraded. A STAGEEK mechanical pencil, heavy duty. Three-pack, under fourteen dollars. Tap the link.",
+   "music": "none (not uploaded)",
+   "audrey": "R1 5.65 raw (5.7), ai_giveaway cap, product accuracy FAIL: the small STAGEEK print on the black neck reads STAGGEK in every frame (the big clip print is right; my own pre-Audrey crop missed it). Not rounded",
+   "check": "not reached",
+   "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Clip banned. 4 Flow credits left after the take, so no redo tonight (next 50 arrive ~10:22 PM Dec 29). Dec 29 6 AM shop slot empty; fallback.py books a stand-in Short from 3 AM. Tape measure 48-22-1025M is no longer in the showcase (search by name and ID found nothing), so lane 1 moves to the pencils. Next pencil take: name or turn the neck print, crop it at 4x from the raw clip first; hook with a listing-backed problem; show or don't say '3-pack'"
+  }
+ ],
+ "sellers": {
+  "1729603657941553760": {
+   "product": "OEM Milwaukee M18 18V 5.0 Ah XC battery",
+   "price": "79.99",
+   "seller_check": "NOT DONE",
+   "note": "Zoro lists it at $169; check the seller for counterfeits before posting"
+  },
+  "1730653110608957837": {
+   "product": "NORTIV 8 steel toe pull-on boots",
+   "price": "72.19",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.7 stars, 1.2K reviews; page price $129.99, showcase $72.19. AI garbles the heel stamp: keep the heel out of view; Dec 22, 2026: still $129.99, 4.7 stars, 8.8K sold, showcase now $68.58"
+  },
+  "1730265456935932567": {
+   "product": "SEESE Turbo Jet cordless blower",
+   "price": "46.99",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: SEESE OS, brand authorized, 4.4 stars, 41.1K reviews, 481.4K sold; page price $59.88, showcase $46.99, so say Under $60"
+  },
+  "1732934753519833921": {
+   "product": "Milwaukee 25 ft magnetic tape measure 48-22-1025M",
+   "price": "18.73",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: NORTHWEST TOOLS, shop 4.6, only 4 sold, believable price (list $24.97). Stock was 14: check stock before using again"
+  },
+  "1732163448077717706": {
+   "product": "STAGEEK 3 pack carpenter pencils with sharpener",
+   "price": "13.98",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.6 stars, 326 reviews, 3.1K sold, shop 4.7"
+  },
+  "1731614349572673866": {
+   "product": "SEESE magnetic screw/bit ring",
+   "price": "15.99",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: official SEESE Store, 4.2 stars, 18.7K reviews, 252.3K sold; $7.99 shipping extra"
+  },
+  "1730719777077826238": {
+   "product": "FUERI tool belt",
+   "price": "113.32",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.8 stars, 119 reviews; page price $169.99, showcase $113.32"
+  },
+  "1729567314119004991": {
+   "product": "Magnetic bit holders",
+   "price": "12.58",
+   "seller_check": "PASS",
+   "note": "Checked Dec 20, 2026: 4.6 stars, 153 reviews, 1.9K sold; page price $24.00, showcase $12.58"
+  },
+  "1732717950877537210": {
+   "product": "Milwaukee M12 2.0 Ah compact battery",
+   "price": "69.00",
+   "seller_check": "PASS",
+   "note": "Checked Dec 21, 2026: Milwaukeeinsanedeals, shop 4.9, 2807 sold, item 5.0 (5 reviews), 22 sold; $69 is at or above normal retail, no counterfeit price signal"
+  },
+  "1732939729691185750": {
+   "product": "Milwaukee M18 HACKZALL 2625-20 tool only",
+   "price": "149.00",
+   "seller_check": "PASS",
+   "note": "Checked Dec 21, 2026: Tool Empire OG (Tampa Tool Empire, Clearwater FL), shop 4.9, 4698 sold, 95% positive; item 1 sold, no reviews; $149 is normal retail, no counterfeit price signal; $11.18 shipping"
+  },
+  "1732058412575068186": {
+   "product": "AeroPro CN45N 15-degree coil roofing nailer",
+   "price": "229.95",
+   "seller_check": "PASS",
+   "note": "Checked Dec 24, 2026: live page: AeroPro (Castlerock Tools LLC, Houston TX), Top Rated Shop badge, shop 4.5, item 4.7 (657 reviews), 5.8K sold. NEEDS AN AIR COMPRESSOR: say so on screen or in the caption. Affiliate rate listed at 10-11.5% (Hubfluence Nov, Growi Dec), NOT confirmed in Kai's account: read it when tagging. No AI ban seen on the public listing; read the affiliate terms when tagging"
+  },
+  "1729405110248771668": {
+   "product": "Rhino USA 1 in x 10 ft retractable ratchet straps (2 or 4 pack)",
+   "price": "55.77",
+   "seller_check": "PASS",
+   "note": "Checked Dec 24, 2026: live page: Rhino USA OFFICIAL SHOP, shop 4.7, 836K sold; item 4.8 (21.3K reviews), 382.7K sold. $55.77 shown for the gray 2 pack (flash prices averaged about $30 Dec 12-18: re-read it). Affiliate rate listed at 15% for the 2 pack, 10% for the 4 pack (TokConnect Dec 12-18), NOT confirmed in Kai's account. Working load 403 lb, break strength 1,209 lb: only quote these from the listing, never claim it holds a specific load"
+  },
+  "1732201884271743060": {
+   "product": "Rhino USA 2 in x 9 ft bed-mounted retractable straps (ICM)",
+   "price": "168.87",
+   "seller_check": "PASS",
+   "note": "Checked Dec 24, 2026: live page: Rhino USA OFFICIAL SHOP, shop 4.7; item 4.8 (147 reviews), 4.5K sold. Sale prices averaged about $83-87 lately: re-read it. Rate listed at 10% (TokConnect), NOT confirmed in Kai's account. Fits ONLY: Ford F-150 2015+ and F-250 2017+ with BoxLink, Silverado/Sierra 2019+, Tacoma 2005+, Tundra 2007+. Pick ONE vehicle version and match its listing photo"
+  },
+  "noco-gbx155": {
+   "product": "NOCO Boost X GBX155 4250A jump starter",
+   "price": "re-read (about $305-318 in Dec)",
+   "seller_check": "PASS",
+   "note": "Checked Dec 24, 2026: NOCO's own shop, item 4.8, 30K+ sold (search listing). Rate listed at 10% (TokConnect), NOT confirmed. Read NOCO's affiliate terms for an AI ban before making the clip"
+  },
+  "noco-gb40": {
+   "product": "NOCO Boost Plus GB40 jump starter",
+   "price": "99.95",
+   "seller_check": "PASS",
+   "note": "Checked Dec 24, 2026: live search page: NOCO, 4.7, 27.3K sold. Backup for the GBX155. Same AI-terms check"
+  },
+  "1732695142798954562": {
+   "product": "Bid Zap 5-in-1 jump starter",
+   "price": "199.99",
+   "seller_check": "FAIL",
+   "note": "Checked Dec 24, 2026: live-auction seller, 'Fair' positive feedback, recent reviews say scam, very cheap, clamp arrived broken. NEVER USE, however good its sales numbers look"
+  }
+ }
+}

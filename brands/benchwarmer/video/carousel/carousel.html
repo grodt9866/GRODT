@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(file:///root/.fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#111820}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#111820;font-family:Inter,Lato,sans-serif;color:#F4F4F4}
+#grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(104,118,132,.10) 0 2px,transparent 2px 96px)}
+#wm{position:absolute;left:56px;top:60px;height:50px;opacity:.75}
+#num{position:absolute;right:60px;top:66px;font:800 34px Inter,Lato,sans-serif;color:#687684}
+#tag{position:absolute;left:70px;top:250px;font:800 34px Inter,Lato,sans-serif;letter-spacing:3px;color:#111820;background:#FF762E;padding:8px 18px;border-radius:10px}
+#head{position:absolute;left:70px;right:70px;top:330px;font-family:Anton;font-size:128px;line-height:1.0;text-transform:uppercase}
+#head b{color:#FF762E;font-weight:normal}
+#art{position:absolute;left:70px;right:70px;top:820px;height:560px;display:flex;align-items:center;justify-content:center}
+#art svg{width:100%;height:100%}
+#body{position:absolute;left:70px;right:70px;top:1400px;font:600 50px/1.28 Inter,Lato,sans-serif;color:#dfe5ea}
+#body b{color:#FF762E}
+#swipe{position:absolute;right:70px;bottom:120px;font:800 36px Inter,Lato,sans-serif;color:#FF762E}
+.cover #head{top:420px;font-size:156px}.cover #art{top:980px;height:640px}.cover #body{display:none}
+.chart #head{top:330px;font-size:96px}.chart #art{top:600px;height:1180px;align-items:flex-start}.chart #body{display:none}
+.end #head{top:520px;text-align:center;font-size:120px}.end #art{top:900px;height:300px}.end #body{top:1300px;text-align:center}.end #tag{display:none}
+.simple #grid,.simple #num,.simple #tag,.simple #body{display:none}
+.simple #head{top:230px;right:150px;font-size:136px;line-height:1.04}.simple #sub{position:absolute;left:70px;right:150px;top:540px;white-space:nowrap;font:700 46px/1.2 Inter,Lato,sans-serif;color:#b9c4ce}
+.simple #art{top:670px;height:930px;right:90px;align-items:flex-start}.simple #swipe{right:150px;bottom:250px;font-size:60px}
+.ask #head{top:620px;right:70px;text-align:center;font-size:170px}.ask #sub{top:1150px;right:70px;text-align:center;font:400 84px Anton;text-transform:uppercase;color:#F4F4F4}
+.gtp>*{display:none}.gtp #art{display:block;inset:0;width:1080px;height:1920px}.gtp #wm{display:block;left:70px;top:112px;height:44px;opacity:.7}
+</style></head><body><div id="s"><div id="grid"></div><img id="wm" style="z-index:2" src="file:///home/claude/bwassets/watermark.png">
+<div id="num"></div><div id="tag"></div><div id="head"></div><div id="sub"></div><div id="art"></div><div id="body"></div><div id="swipe"></div></div>
+<script>
+const SLIDES=/*SLIDES*/null; const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const mark=s=>esc(s).replace(/&lt;br&gt;/g,'<br>').replace(/\*(.+?)\*/g,'<b>$1</b>');
+window.OPENER={ready:true,DURATION:SLIDES.length,seek:t=>{const i=Math.min(SLIDES.length-1,Math.floor(t+1e-6)),x=SLIDES[i];
+ $('s').className=x.kind||(i==0?'cover':i==SLIDES.length-1?'end':'');
+ $('num').textContent=`${i+1}/${SLIDES.length}`; $('tag').textContent=x.tag||''; $('tag').style.display=x.tag?'':'none';
+ $('head').innerHTML=mark(x.head||''); $('body').innerHTML=mark(x.body||''); $('sub').textContent=x.sub||''; $('art').innerHTML=x.svg||(($('s').className=='end')?'<img src="file:///home/claude/bwassets/logo-transparent.png" style="width:100%">':'');
+ $('swipe').textContent=i<SLIDES.length-1?((x.kind||'').startsWith('simple')?'→':i==0?'SWIPE →':'→'):'';
+ if($('s').className.startsWith('simple')){const h=$('head'),s=$('sub'); h.style.fontSize=s.style.fontSize=''; // hook always fits 2 lines, the stat line always fits 1
+  for(let f=parseFloat(getComputedStyle(h).fontSize);f>80&&h.offsetHeight>f*1.04*2.2;)h.style.fontSize=(f-=2)+'px';
+  for(let f=parseFloat(getComputedStyle(s).fontSize);f>34&&s.scrollWidth>s.clientWidth+1;)s.style.fontSize=(f-=1)+'px';}
+ else $('head').style.fontSize=$('sub').style.fontSize='';}};
+OPENER.seek(0);
+</script></body></html>

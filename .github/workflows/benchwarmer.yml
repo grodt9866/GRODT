@@ -1,0 +1,261 @@
+# BENCHWARMER scheduled jobs, run headless with Claude Code in GitHub Actions (uses Kai's weekly Claude limit unless the ANTHROPIC_API_KEY secret is set).
+# Kai, Dec 13, 2026: "recreate all the scheduled tasks", "same scheduled posts as the Hard Hat YouTube and TikTok",
+# run on GitHub Actions, fully automatic. Completely separate from hardhat-agents.yml: own key, own data folder.
+#
+# ON by default (Kai's go-ahead). Kill switches: repo variable BW_ACTIONS_OFF ("all" or a comma list of jobs),
+# or `bw.py pause` (blocks every publish). Posts dated before control.json launch_date are never made or posted.
+# Dry run: push brands/benchwarmer/checks/dryrun.txt (line 1 = job, line 2 = optional post id), or Run workflow by hand.
+#
+# Secrets: CLAUDE_CODE_OAUTH_TOKEN, AUDREY_REPO_TOKEN (shared with Hard Hat's workflow),
+#          BW_BUFFER_API_KEY (Benchwarmer's own Buffer account; never Hard Hat's BUFFER_API_KEY).
+name: Benchwarmer agents
+run-name: "Benchwarmer: ${{ inputs.job || github.event.schedule || github.event_name }}"
+
+on:
+  push:
+    branches: [main]
+    paths: ["brands/benchwarmer/checks/request.txt", "brands/benchwarmer/checks/dryrun.txt"]
+  schedule:
+    # Denver winter (MST) / summer (MDT) pairs; the pick step keeps only the one matching today.
+    # Noon moved from 8:52 to 6:52 AM (Kai, Dec 27, 2026: "start sooner so that ... the videos don't get stopped by Audrey")
+    - cron: "52 13 * * *"   # short-noon (MST)
+    - cron: "52 12 * * *"   # short-noon (MDT)
+    - cron: "47 19 * * *"   # short-evening (MST)
+    - cron: "47 18 * * *"   # short-evening (MDT)
+    # Long video 3 a week (Sun/Tue/Thu), was 4 with Sat (Kai, Dec 23, 2026: "All four" usage cuts).
+    - cron: "40 8 * * 0,2,4"   # long (MST)
+    - cron: "40 7 * * 0,2,4"   # long (MDT)
+    - cron: "20 7,13,19 * * *"   # tiktok-retry (MST)
+    - cron: "20 1 * * *"   # tiktok-retry (MST)
+    - cron: "20 6,12,18 * * *"   # tiktok-retry (MDT)
+    - cron: "20 0 * * *"   # tiktok-retry (MDT)
+    - cron: "52 16,19 * * *"   # watchdog (MST)
+    - cron: "52 1 * * *"   # watchdog (MST)
+    - cron: "52 15,18 * * *"   # watchdog (MDT)
+    - cron: "52 0 * * *"   # watchdog (MDT)
+    - cron: "0 7 * * *"   # audrey (MST)
+    - cron: "0 6 * * *"   # audrey (MDT)
+    - cron: "5 6 * * *"   # metric (MST)
+    - cron: "5 5 * * *"   # metric (MDT)
+    - cron: "17 2 * * 3,6"   # hunter (MST)
+    - cron: "17 1 * * 3,6"   # hunter (MDT)
+    - cron: "22 2 * * *"   # milestones (MST)
+    - cron: "22 1 * * *"   # milestones (MDT)
+    - cron: "32 9 * * *"   # carousel-am (MST)
+    - cron: "32 8 * * *"   # carousel-am (MDT)
+    # 6 PM carousel moved from 2:17 PM to 11:07 AM (Kai, Dec 27, 2026: "start them earlier if you have to")
+    - cron: "7 18 * * *"   # carousel-pm (MST)
+    - cron: "7 17 * * *"   # carousel-pm (MDT)
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job
+        type: choice
+        options: [comments, carousel-am, carousel-pm, short-noon, short-evening, long, tiktok-retry, watchdog, audrey, metric, hunter, milestones, check]
+        default: short-noon
+      post:
+        description: Optional post id (dry runs and catch-ups)
+        type: string
+        default: ""
+      catch_up:
+        description: Set by the Catch-up workflow when a slot was missed
+        type: boolean
+        default: false
+      dry_run:
+        description: Dry run (make it, publish nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: benchwarmer-${{ github.event.schedule || inputs.job || 'check' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: (github.event_name == 'push' && contains(toJSON(github.event.commits), 'checks/request.txt')) || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Read-only Buffer check
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+        run: |
+          set -eu
+          node brands/benchwarmer/checks/buffer-check.mjs > brands/benchwarmer/checks/buffer.json
+          cat brands/benchwarmer/checks/buffer.json
+          git config user.name "Benchwarmer agents"; git config user.email "noreply@anthropic.com"
+          git add brands/benchwarmer/checks/buffer.json
+          git commit -m "Benchwarmer: Buffer connection check" || exit 0
+          git pull --rebase -q && git push -q
+
+  run:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job != 'check') || (github.event_name == 'push' && contains(toJSON(github.event.commits), 'dryrun.txt'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Pick the job
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          INPUT_JOB: ${{ inputs.job }}
+          INPUT_POST: ${{ inputs.post }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+          CATCH_UP: ${{ inputs.catch_up }}
+          OFF_JOBS: ${{ vars.BW_ACTIONS_OFF }}
+        run: |
+          set -eu
+          OFFNOW=$(TZ=America/Denver date +%z); POST=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then JOB="$INPUT_JOB"; DRY="$INPUT_DRY"; POST="$INPUT_POST"
+          elif [ "$EVENT" = "push" ]; then JOB=$(sed -n 1p brands/benchwarmer/checks/dryrun.txt | tr -d '[:space:]'); POST=$(sed -n 2p brands/benchwarmer/checks/dryrun.txt | tr -d '[:space:]'); DRY=true
+          else
+            case "$SCHED" in
+              "52 13 * * *") JOB=short-noon; OFF=-0700 ;;
+              "52 12 * * *") JOB=short-noon; OFF=-0600 ;;
+              "47 19 * * *") JOB=short-evening; OFF=-0700 ;;
+              "47 18 * * *") JOB=short-evening; OFF=-0600 ;;
+              "40 8 * * 0,2,4") JOB=long; OFF=-0700 ;;
+              "40 7 * * 0,2,4") JOB=long; OFF=-0600 ;;
+              "20 7,13,19 * * *") JOB=tiktok-retry; OFF=-0700 ;;
+              "20 1 * * *") JOB=tiktok-retry; OFF=-0700 ;;
+              "20 6,12,18 * * *") JOB=tiktok-retry; OFF=-0600 ;;
+              "20 0 * * *") JOB=tiktok-retry; OFF=-0600 ;;
+              "52 16,19 * * *") JOB=watchdog; OFF=-0700 ;;
+              "52 1 * * *") JOB=watchdog; OFF=-0700 ;;
+              "52 15,18 * * *") JOB=watchdog; OFF=-0600 ;;
+              "52 0 * * *") JOB=watchdog; OFF=-0600 ;;
+              "0 7 * * *") JOB=audrey; OFF=-0700 ;;
+              "0 6 * * *") JOB=audrey; OFF=-0600 ;;
+              "5 6 * * *") JOB=metric; OFF=-0700 ;;
+              "5 5 * * *") JOB=metric; OFF=-0600 ;;
+              "17 2 * * 3,6") JOB=hunter; OFF=-0700 ;;
+              "17 1 * * 3,6") JOB=hunter; OFF=-0600 ;;
+              "22 2 * * *") JOB=milestones; OFF=-0700 ;;
+              "22 1 * * *") JOB=milestones; OFF=-0600 ;;
+              "32 9 * * *") JOB=carousel-am; OFF=-0700 ;;
+              "32 8 * * *") JOB=carousel-am; OFF=-0600 ;;
+              "7 18 * * *") JOB=carousel-pm; OFF=-0700 ;;
+              "7 17 * * *") JOB=carousel-pm; OFF=-0600 ;;
+              *) echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            if [ "$OFFNOW" != "$OFF" ]; then echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            case ",${OFF_JOBS}," in *",all,"*|*",$JOB,"*) echo "$JOB is switched off (BW_ACTIONS_OFF)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+            # Kai, Dec 25, 2026: a TikTok every 6 hours (12 AM, 6 AM, 12 PM, 6 PM), so no posting job is switched off here.
+            DRY=false
+          fi
+          {
+            echo "AUD=$GITHUB_WORKSPACE/.bw-audrey"; echo "NOTIFY_FILE=$RUNNER_TEMP/notify.md"; echo "SUMMARY_FILE=$RUNNER_TEMP/summary.md"
+            echo "DRY_RUN=$DRY"; echo "BRAND=BENCHWARMER"; echo "BW_JOB=$JOB"
+          } >> "$GITHUB_ENV"
+          {
+            echo "go=true"; echo "job=$JOB"
+            # Kai, Dec 23, 2026: small jobs run on Sonnet to save weekly limit; Shorts, long, carousels and Audrey's review stay on Opus.
+            case "$JOB" in metric|hunter|milestones|watchdog|tiktok-retry|comments) echo "model=claude-sonnet-5-5" ;; *) echo "model=claude-opus-5-5" ;; esac
+            echo "prompt<<BW_EOF"
+            echo "You are running BENCHWARMER job \"$JOB\" in GitHub Actions. Dry run: $DRY. Denver time now: $(TZ=America/Denver date '+%a %Y-%m-%d %H:%M')."
+            echo "HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with \"waiting on …\" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written."
+            echo "Read \$GITHUB_WORKSPACE/brands/benchwarmer/playbook.md in full and follow its rules and the \"$JOB\" section. Brand data and agent files: \$AUD/brands/benchwarmer/."
+            if [ -n "$POST" ]; then echo "Work on post $POST."; fi
+            if [ "$CATCH_UP" = "true" ]; then echo "CATCH-UP RUN: an earlier run ended without getting this post out. Follow the CATCH-UP section of the playbook: continue from the saved version, never start over if one exists, and never post anything already live."; fi
+            echo "Kai's rule (Dec 13, 2026): get the posts out no matter what. If a step fails, try another way before giving up. Before you stop for ANY reason, write a one-line summary to \$SUMMARY_FILE, and if this slot's post was not made and scheduled, write why to \$NOTIFY_FILE."
+            if [ "$DRY" = "true" ]; then echo "DRY RUN: publish, upload and schedule nothing anywhere; never wait for a posting time; make and review only."; fi
+            echo "BW_EOF"
+          } >> "$GITHUB_OUTPUT"
+          : > "$RUNNER_TEMP/notify.md"; : > "$RUNNER_TEMP/summary.md"
+      - uses: actions/checkout@v4
+        if: steps.pick.outputs.go == 'true'
+        with: {repository: grodt9866/audrey, token: "${{ secrets.AUDREY_REPO_TOKEN }}", path: .bw-audrey, fetch-depth: 1}
+      - name: Set up tools
+        if: steps.pick.outputs.go == 'true'
+        run: |
+          set -eu
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
+          pip install -q --break-system-packages soundfile faster-whisper cairocffi praat-parselmouth
+          sudo mkdir -p /home/claude/bw /home/claude/bwassets && sudo chown -R "$USER" /home/claude
+          (cd /home/claude/bw && npm init -y >/dev/null && npm i -s puppeteer-core gsap >/dev/null)
+          cp brands/benchwarmer/video/render.mjs brands/benchwarmer/video/kit/splitfield_render.mjs /home/claude/bw/; cp brands/benchwarmer/assets/*.png /home/claude/bwassets/
+          mkdir -p ~/.fonts && cp brands/benchwarmer/assets/*.ttf brands/benchwarmer/assets/*.otf ~/.fonts/ && fc-cache -f >/dev/null
+          echo ".bw-audrey/" >> .git/info/exclude
+          for d in . .bw-audrey; do git -C "$d" config user.name "Benchwarmer agents"; git -C "$d" config user.email "noreply@anthropic.com"; done
+      - name: Write MCP config (Benchwarmer's own Buffer key; Speko for Edward on video jobs)
+        if: steps.pick.outputs.go == 'true'
+        env:
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+          # Benchwarmer's own Windsor account (Kai, Dec 20, 2026) so it no longer shares Hard Hat's one YouTube upload a day; falls back to the shared key until BW_WINDSOR_API_KEY is added
+          WINDSOR_API_KEY: ${{ secrets.BW_WINDSOR_API_KEY || secrets.WINDSOR_API_KEY }}
+          SPEKO_API_KEY: ${{ secrets.SPEKO_API_KEY }}
+        run: |
+          umask 077
+          # Windsor only for the comments, metric, milestones and long jobs (long uploads to YouTube through Windsor, Kai Dec 16, 2026) (Benchwarmer accounts only, see playbook)
+          case "$BW_JOB" in comments|metric|milestones|long) W="$WINDSOR_API_KEY" ;; *) W="" ;; esac
+          # Speko only for the video jobs: Edward's voice (Kai, Dec 13, 2026), shared credit, same rules as Hard Hat
+          case "$BW_JOB" in short-noon|short-evening|long) S="$SPEKO_API_KEY" ;; *) S="" ;; esac
+          jq -n --arg b "$BW_BUFFER_API_KEY" --arg w "$W" --arg s "$S" '{mcpServers: ({Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}}} + (if $w == "" then {} else {Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}}} end) + (if $s == "" then {} else {Speko: {type: "http", url: "https://mcp.speko.ai/mcp", headers: {Authorization: ("Bearer " + $s)}}} end))}' > "$RUNNER_TEMP/mcp.json"
+      - name: Clean the Claude token
+        if: steps.pick.outputs.go == 'true'
+        env: {RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
+        run: |
+          T=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$T"; echo "BW_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
+      - name: Check the API key
+        env: {RAWKEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+        run: |
+          # Dec 20, 2026: use the API key only if it is one clean key; otherwise fall back to Kai's plan so jobs never break.
+          # Kai, Dec 20, 2026: "use my 500 claude limit" -> run on his Claude plan, not the API key (console has no credit).
+          # To switch back to the API key later, set USE_API_KEY=yes here.
+          USE_API_KEY=no
+          [ "$USE_API_KEY" = yes ] || RAWKEY=""
+          K=$(printf '%s' "$RAWKEY" | tr -d '[:space:]')
+          if printf '%s' "$K" | grep -Eq '^sk-ant-[A-Za-z0-9_-]{60,200}$'; then
+            echo "::add-mask::$K"; echo "CLEAN_API_KEY=$K" >> "$GITHUB_ENV"; echo "Using the API key (off Kai's weekly limit)."
+          else
+            [ -n "$RAWKEY" ] && echo "::warning::ANTHROPIC_API_KEY is not a single valid key, so this run uses Kai's plan instead."
+            echo "CLEAN_API_KEY=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run Claude
+        if: steps.pick.outputs.go == 'true'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}  # TikTok carousels with trending music (tools/zernio-post.mjs)
+        uses: anthropics/claude-code-action@v1
+        with:
+          # ANTHROPIC_API_KEY set -> pay-as-you-go API, off Kai's weekly limit. Not set -> his plan token (uses his weekly limit).
+          anthropic_api_key: ${{ env.CLEAN_API_KEY }}
+          claude_code_oauth_token: ${{ env.CLEAN_API_KEY == '' && env.BW_CLAUDE_TOKEN || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: ${{ steps.pick.outputs.prompt }}
+          claude_args: >-
+            --model ${{ steps.pick.outputs.model }}
+            --mcp-config ${{ runner.temp }}/mcp.json
+            --permission-mode bypassPermissions
+            --max-turns 400
+      - name: Report
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          OUT="$RUNNER_TEMP/claude-execution-output.json"; if [ -f "$OUT" ]; then echo "Claude's final message:"; jq -r '[.[] | select(.type=="result")] | last | (.result // "none")' "$OUT" | head -c 3000; echo; fi
+          # Dec 20, 2026: say so plainly when Claude's usage limit stopped the job (7 jobs died this way on Dec 19).
+          LIMIT=$(jq -r '[.[] | select(.type=="result")] | last | (.result // "")' "$OUT" 2>/dev/null | grep -iE "^You.ve hit your .*limit" | head -1 || true)
+          if [ -n "$LIMIT" ]; then echo "Benchwarmer ${{ steps.pick.outputs.job }} was stopped by the Claude usage limit, so this slot may be missing. $LIMIT" >> "$NOTIFY_FILE"; fi
+          if [ ! -s "$SUMMARY_FILE" ] && [ ! -s "$NOTIFY_FILE" ]; then echo "Benchwarmer ${{ steps.pick.outputs.job }} ended without a summary: nothing confirmed made or scheduled. Check the slot." > "$NOTIFY_FILE"; fi
+          { echo "## Benchwarmer ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"; cat "$SUMMARY_FILE" 2>/dev/null
+            if [ -s "$NOTIFY_FILE" ]; then echo; echo "### For Kai"; cat "$NOTIFY_FILE"; fi; } >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$RUNNER_TEMP/mcp.json"
+          cd "$AUD" && python3 - <<'PY' || true
+          import json, os, datetime
+          rec = {"t": datetime.datetime.utcnow().isoformat() + "Z", "brand": "BENCHWARMER", "job": os.environ["BW_JOB"], "dry_run": os.environ["DRY_RUN"],
+                 "run": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+                 "summary": open(os.environ["SUMMARY_FILE"]).read()[-1500:], "notify": open(os.environ["NOTIFY_FILE"]).read()[-1500:]}
+          os.makedirs("brands/benchwarmer/data", exist_ok=True)
+          open("brands/benchwarmer/data/runs.jsonl", "a").write(json.dumps(rec) + "\n")
+          PY
+          git -C "$AUD" add brands/benchwarmer/data/runs.jsonl && git -C "$AUD" commit -qm "Benchwarmer run log: $BW_JOB" && (git -C "$AUD" pull --rebase --autostash -q; git -C "$AUD" push -q) || true
+          if [ -s "$NOTIFY_FILE" ]; then exit 1; fi

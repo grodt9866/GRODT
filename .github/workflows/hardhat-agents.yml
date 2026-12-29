@@ -1,0 +1,274 @@
+# Hard Hat Facts daily jobs, run headless with Claude Code in GitHub Actions.
+# Why: since June 15, 2026, Claude Code GitHub Actions runs bill to the plan's separate
+# Kai's weekly Claude limit unless the ANTHROPIC_API_KEY secret is set (checked Dec 20, 2026: Anthropic paused the separate Agent SDK credit) (Kai, Dec 10, 2026: "do this to save usage").
+#
+# SAFE BY DEFAULT
+# - Scheduled runs do nothing until the job's name is in the repo variable HHF_ACTIONS_JOBS
+#   (comma list: short-noon,short-evening,carousel-am,carousel-pm,long). Turn a job on here only
+#   after pausing the matching claude.ai scheduled task, or both will post.
+# - Manual runs (Actions tab > Run workflow) default to a DRY RUN: everything is made, nothing is posted.
+#
+# Secrets needed: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`), BUFFER_API_KEY,
+# WINDSOR_API_KEY, SPEKO_API_KEY, AUDREY_REPO_TOKEN (fine-grained token: grodt9866/audrey, Contents read/write).
+name: Hard Hat agents
+run-name: "Hard Hat: ${{ inputs.job || github.event.schedule || github.event_name }}"
+
+on:
+  schedule:
+    # Two crons per job: one for Denver winter time (UTC-7), one for summer time (UTC-6).
+    # The "pick" step runs only the one that matches today's offset.
+    # GitHub starts scheduled runs 50-95 min late (Dec 11-15, 2026), so the Shorts start early enough to
+    # be running before the backup routines' cutoffs (9:45 AM / 1:40 PM) and inside their look-up windows
+    # (runs created after 8:30 AM / 12:30 PM). Posting times stay 12 PM / 6 PM.
+    # Dec 27, 2026 (Kai: "start sooner so that we can make sure the videos don't get stopped by Audrey"): noon was 7:42 AM, evening 11:47 AM.
+    - cron: "17 13 * * *"   # noon Short, 6:17 AM MST
+    - cron: "17 12 * * *"   # noon Short, 6:17 AM MDT
+    - cron: "47 16 * * *"   # evening Short, 9:47 AM MST
+    - cron: "47 15 * * *"   # evening Short, 9:47 AM MDT
+    - cron: "32 9 * * *"   # morning carousel, 2:32 AM MST
+    - cron: "32 8 * * *"   # morning carousel, 2:32 AM MDT
+    - cron: "17 21 * * *"   # evening carousel, 2:17 PM MST
+    - cron: "17 20 * * *"   # evening carousel, 2:17 PM MDT
+    - cron: "40 7 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MST
+    - cron: "40 6 * * 1,3,5"   # long YouTube video, Mon/Wed/Fri 12:40 AM MDT
+    # TikTok safety net, moved from claude.ai Dec 15, 2026 (Kai: run on GitHub to save usage). ~12:20 AM and 12:20 PM Denver.
+    - cron: "20 7,19 * * *"   # tiktok-retry MST
+    - cron: "20 6,18 * * *"   # tiktok-retry MDT
+    # Audrey midnight review + department shift, every 2nd night (odd days), moved from claude.ai Dec 15, 2026 (Kai: "Use GitHub as much as possible").
+    - cron: "5 7 */2 * *"   # audrey, 12:05 AM MST
+    - cron: "5 6 */2 * *"   # audrey, 12:05 AM MDT
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job
+        type: choice
+        options: [short-noon, short-evening, carousel-am, carousel-pm, long, tiktok-retry, audrey]
+        default: short-noon
+      dry_run:
+        description: Dry run (make it, post nothing)
+        type: boolean
+        default: true
+      catch_up:
+        description: Slot date to catch up (YYYY-MM-DD; set by the Catch-up workflow, normally blank)
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  actions: read   # catch-up runs download the last run's saved files
+  id-token: write
+
+concurrency:
+  group: hardhat-${{ github.event.schedule || inputs.job }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    # 358 (was 340): the evening Short starts ~12:30 PM and posts at 6 PM, so 340 cut it off (Dec 17, 20, 22). GitHub allows 360.
+    timeout-minutes: 358
+    steps:
+      - name: Pick the job
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          INPUT_JOB: ${{ inputs.job }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+          CATCH_UP: ${{ inputs.catch_up }}
+          # Dec 15, 2026 (Kai: "if we can run it on GitHub, we should"): the long video runs here now; its claude.ai task and the claude.ai Short backups are off.
+          # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
+          # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
+          # or both would make and upload one. Switch it on by adding "long" to HHF_ACTIONS_JOBS or to this list.
+          LIVE_JOBS: "${{ vars.HHF_ACTIONS_JOBS }},short-noon,short-evening,tiktok-retry,long,audrey"
+        run: |
+          set -eu
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            JOB="$INPUT_JOB"; DRY="$INPUT_DRY"
+          else
+            case "$SCHED" in
+              "17 13 * * *") JOB=short-noon;    OFF=-0700 ;;
+              "17 12 * * *") JOB=short-noon;    OFF=-0600 ;;
+              "47 16 * * *") JOB=short-evening; OFF=-0700 ;;
+              "47 15 * * *") JOB=short-evening; OFF=-0600 ;;
+              "32 9 * * *") JOB=carousel-am;   OFF=-0700 ;;
+              "32 8 * * *") JOB=carousel-am;   OFF=-0600 ;;
+              "17 21 * * *") JOB=carousel-pm;   OFF=-0700 ;;
+              "17 20 * * *") JOB=carousel-pm;   OFF=-0600 ;;
+              "40 7 * * 1,3,5") JOB=long;       OFF=-0700 ;;
+              "40 6 * * 1,3,5") JOB=long;       OFF=-0600 ;;
+              "20 7,19 * * *") JOB=tiktok-retry; OFF=-0700 ;;
+              "20 6,18 * * *") JOB=tiktok-retry; OFF=-0600 ;;
+              "5 7 */2 * *") JOB=audrey;        OFF=-0700 ;;
+              "5 6 */2 * *") JOB=audrey;        OFF=-0600 ;;
+              *) echo "unknown schedule $SCHED"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            if [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then
+              echo "Other season's cron; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            # Kai, Dec 17, 2026: two AI TikTok Shop videos a day replace the carousels. Both carousel jobs are off even if
+            # HHF_ACTIONS_JOBS lists them. To bring one back: remove it from this case and add it to LIVE_JOBS above.
+            case "$JOB" in carousel-am|carousel-pm) echo "$JOB is off (replaced by shop videos, Kai Dec 17)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+            case ",${LIVE_JOBS}," in
+              *",$JOB,"*) ;;
+              *) echo "$JOB is not switched on in HHF_ACTIONS_JOBS; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            DRY=false
+          fi
+          case "$JOB" in
+            short-noon)    BOOK=playbooks/short.md;    SLOT="the NOON slot" ;;
+            short-evening) BOOK=playbooks/short.md;    SLOT="the EVENING slot" ;;
+            carousel-am)   BOOK=playbooks/carousel.md; SLOT="the MORNING carousel (treat it as morning whatever the clock says)" ;;
+            carousel-pm)   BOOK=playbooks/carousel.md; SLOT="the EVENING carousel (treat it as evening whatever the clock says)" ;;
+            long)          BOOK=playbooks/long.md;     SLOT="the Mon/Wed/Fri long YouTube video" ;;
+            tiktok-retry)  BOOK=playbooks/tiktok-retry.md; SLOT="the TikTok safety net (light job: keep it to a few calls)" ;;
+            audrey)        BOOK=playbooks/audrey.md;   SLOT="Audrey's midnight review and the department shift" ;;
+          esac
+          {
+            echo "GRODT=$GITHUB_WORKSPACE"
+            echo "AUD=$GITHUB_WORKSPACE/.hhf-audrey"
+            echo "NOTIFY_FILE=$RUNNER_TEMP/notify.md"
+            echo "SUMMARY_FILE=$RUNNER_TEMP/summary.md"
+            echo "ARTIFACT_DIR=$RUNNER_TEMP/out"
+            echo "RUN_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "DRY_RUN=$DRY"
+            echo "CLAUDE_SESSION=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_ENV"
+          {
+            if [ "$JOB" = "tiktok-retry" ]; then echo "model=claude-sonnet-5-5"; else echo "model=claude-opus-5-5"; fi
+            echo "go=true"
+            echo "job=$JOB"
+            echo "prompt<<HHF_EOF"
+            echo "You are running Kai's Hard Hat Facts job \"$JOB\" in GitHub Actions. Dry run: $DRY."
+            echo "0. HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with \"waiting on …\" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written."
+            echo "1. Read \$GRODT/.github/agents/actions-runner.md in full and follow it."
+            echo "2. Then read \$GRODT/$BOOK in full and follow it exactly as this job's instructions. You are running $SLOT."
+            if printf '%s' "$CATCH_UP" | grep -Eq '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'; then
+              echo "CATCH-UP RUN for $CATCH_UP: an earlier run of this slot ended without finishing it. Treat $CATCH_UP as today's date for the claim, the topics.md line and file names, and follow \$GRODT/playbooks/catch-up.md before anything else."
+            fi
+            if [ "$DRY" = "true" ]; then
+              echo "3. This is a DRY RUN: never wait for a posting time, and post nothing anywhere (see the runner file)."
+            fi
+            echo "HHF_EOF"
+          } >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/out"; : > "$RUNNER_TEMP/notify.md"; : > "$RUNNER_TEMP/summary.md"
+
+      - name: Check out GRODT
+        if: steps.pick.outputs.go == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check out audrey (private)
+        if: steps.pick.outputs.go == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: grodt9866/audrey
+          token: ${{ secrets.AUDREY_REPO_TOKEN }}
+          path: .hhf-audrey
+          fetch-depth: 1
+
+      - name: Set up tools
+        if: steps.pick.outputs.go == 'true'
+        run: |
+          set -eu
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
+          pip install -q --break-system-packages faster-whisper num2words scipy
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          echo ".hhf-audrey/" >> .git/info/exclude
+          for d in . .hhf-audrey; do
+            git -C "$d" config user.name "Hard Hat agents"
+            git -C "$d" config user.email "noreply@anthropic.com"
+          done
+          test -x /usr/bin/google-chrome
+
+      - name: Write MCP config
+        if: steps.pick.outputs.go == 'true'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          SPEKO_API_KEY: ${{ secrets.SPEKO_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          jq -n --arg b "$BUFFER_API_KEY" --arg w "$WINDSOR_API_KEY" --arg s "$SPEKO_API_KEY" '{mcpServers: {
+            Buffer: {type: "http", url: "https://mcp.buffer.com/mcp", headers: {Authorization: ("Bearer " + $b)}},
+            Windsor_ai_for_Social_Media: {type: "http", url: "https://mcp.windsor.ai/", headers: {Authorization: ("Bearer " + $w)}},
+            Speko: {type: "http", url: "https://mcp.speko.ai/mcp", headers: {Authorization: ("Bearer " + $s)}}
+          }}' > "$RUNNER_TEMP/mcp.json"
+
+      - name: Clean the Claude token
+        if: steps.pick.outputs.go == 'true'
+        env:
+          RAW: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          T=$(printf '%s' "$RAW" | tr -d '[:space:]')
+          echo "::add-mask::$T"
+          echo "HHF_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
+
+      - name: Check the API key
+        if: steps.pick.outputs.go == 'true'
+        env: {RAWKEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+        run: |
+          # Dec 20, 2026: use the API key only if it is one clean key; otherwise fall back to Kai's plan so jobs never break.
+          # Kai, Dec 20, 2026: "use my 500 claude limit" -> run on his Claude plan, not the API key (console has no credit).
+          # To switch back to the API key later, set USE_API_KEY=yes here.
+          USE_API_KEY=no
+          [ "$USE_API_KEY" = yes ] || RAWKEY=""
+          K=$(printf '%s' "$RAWKEY" | tr -d '[:space:]')
+          if printf '%s' "$K" | grep -Eq '^sk-ant-[A-Za-z0-9_-]{60,200}$'; then
+            echo "::add-mask::$K"; echo "CLEAN_API_KEY=$K" >> "$GITHUB_ENV"; echo "Using the API key (off Kai's weekly limit)."
+          else
+            [ -n "$RAWKEY" ] && echo "::warning::ANTHROPIC_API_KEY is not a single valid key, so this run uses Kai's plan instead."
+            echo "CLEAN_API_KEY=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run Claude
+        if: steps.pick.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}  # TikTok carousels with trending music (tools/zernio-post.mjs)
+        uses: anthropics/claude-code-action@v1
+        with:
+          # ANTHROPIC_API_KEY set -> pay-as-you-go API, off Kai's weekly limit. Not set -> his plan token (uses his weekly limit).
+          anthropic_api_key: ${{ env.CLEAN_API_KEY }}
+          claude_code_oauth_token: ${{ env.CLEAN_API_KEY == '' && env.HHF_CLAUDE_TOKEN || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: ${{ steps.pick.outputs.prompt }}
+          claude_args: >-
+            --model ${{ steps.pick.outputs.model }}
+            --mcp-config ${{ runner.temp }}/mcp.json
+            --permission-mode bypassPermissions
+            --max-turns 600
+
+      - name: Report
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          OUT="$RUNNER_TEMP/claude-execution-output.json"
+          if [ -f "$OUT" ]; then
+            echo "Claude's final message:"; jq -r '[.[] | select(.type=="result")] | last | (.result // "none")' "$OUT" | head -c 1500; echo
+            # Dec 20, 2026: say so plainly when Claude's usage limit stopped the job. A finished video may be waiting in the run's files and on the media branch.
+            LIMIT=$(jq -r '[.[] | select(.type=="result")] | last | (.result // "")' "$OUT" 2>/dev/null | grep -iE "^You.ve hit your .*limit" | head -1 || true)
+            if [ -n "$LIMIT" ]; then echo "${{ steps.pick.outputs.job }} was stopped by the Claude usage limit, so this slot may be missing. If the video was finished, it is in this run's files and on the media branch. $LIMIT" >> "$NOTIFY_FILE"; fi
+            jq -c '[.[] | select(.type=="system" and .subtype=="init")] | last | .mcp_servers' "$OUT" 2>/dev/null || true
+          fi
+          {
+            echo "## ${{ steps.pick.outputs.job }} (dry run: $DRY_RUN)"
+            cat "$SUMMARY_FILE" 2>/dev/null
+            if [ -s "$NOTIFY_FILE" ]; then echo; echo "### ⚠️ For Kai"; cat "$NOTIFY_FILE"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$RUNNER_TEMP/mcp.json"
+
+      - name: Keep the files
+        if: always() && steps.pick.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pick.outputs.job }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Email Kai if something needs him
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          if [ -s "$NOTIFY_FILE" ]; then echo "Notification for Kai (see summary)"; exit 1; fi

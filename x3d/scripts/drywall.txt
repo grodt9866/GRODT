@@ -1,0 +1,20 @@
+scene: drywall
+voice: speko:inworld:inworld-tts-2:Edward
+speed: 1
+---
+How many *sheets of drywall* does a room need?
+Pros don't guess. They use *one simple number.*
+A standard sheet is {*4 × 8* feet.|four by eight feet.} That's {*32 square feet.*|thirty-two square feet.}
+Stand one up on an {8-foot|eight-foot} wall, and it covers exactly {*4 feet* of wall.|four feet of wall.}
+So for the walls, measure *around the room,* and divide by {4.|four.}
+Let's try it. A {*12 × 12* room.|twelve by twelve room.}
+All the way around, that's {*48 feet.*|forty-eight feet.}
+{48 ÷ 4 =|Forty-eight divided by four:} {*12 sheets*|twelve sheets} for the walls.
+Now the ceiling. {12 × 12 =|Twelve times twelve is} {*144 square feet.*|one hundred forty-four square feet.}
+Divide by {32,|thirty-two,} and you get {4½.|four and a half.} Round up to {*5 sheets.*|five sheets.}
+{12 + 5 =|Twelve plus five:} {*17 sheets.*|seventeen sheets.}
+Then add {*10%*|ten percent} for cuts and mistakes. That's {*19 sheets.*|nineteen sheets.}
+So for {8-foot|eight-foot} walls: distance around, divided by {4,|four,} plus the ceiling, plus {*10%.*|ten percent.}
+Pro tip: always hang the *ceiling first.* The wall sheets then help hold its edges up.
+Now you'll never have to *guess* at drywall again.
+Send this to whoever's *finishing a basement* this winter.

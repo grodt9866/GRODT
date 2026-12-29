@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Stops a TikTok Shop video from repeating a past mistake (Kai, Dec 26, 2026). The list is ../mistakes.json.
+  preflight.py list still|cut                      the lines to answer, as a JSON template
+  preflight.py still answers.json still.jpg SCORE pass|fail     before spending ANY credits on that picture: every line answered,
+                                                   a fresh Audrey's raw score of the PICTURE is 7+, product accuracy pass (Kai, Dec 29, 2026)
+  preflight.py cut answers.json plan.json words.json out.mp4     before Audrey
+  preflight.py schedule out.mp4 SCORE pass|fail    before Schedule: needs a passed cut check on this exact file, raw score 7+, product accuracy pass
+  preflight.py ban clip.mp4 "why"                  a clip that failed review can't be used again
+Answers: {"id": {"ok": true, "saw": "what is in the frames, at which seconds"}}. An empty or one-word 'saw' fails. Never answer from the prompt or from memory: look at the frames.
+Exit 0 = go, 1 = stop. A stop is fixed in the picture, never by rewording an answer."""
+import sys,json,hashlib,os,subprocess
+R=os.path.dirname(os.path.abspath(__file__)); DB=os.path.join(R,"..","mistakes.json"); D=json.load(open(DB)); M=D["mistakes"]
+sha=lambda p:hashlib.sha256(open(p,"rb").read()).hexdigest()
+need=lambda st:[m for m in M if m["stage"] in (st,"both") and not m.get("auto")]
+REPEAT=0.82  # measured Dec 26 on the nailer clips: true repeats 0.82-0.99, different shots 0.78 and under
+def answers(st,f):
+    A=json.load(open(f)); bad=[]
+    for m in need(st):
+        a=A.get(m["id"],{})
+        if a.get("ok") is not True or len(str(a.get("saw","")).split())<4: bad.append(f"{m['id']} (failed {m['times']}x before): {m['do']}")
+    return bad
+def frame(v,t):
+    import cv2
+    c=cv2.VideoCapture(v); c.set(cv2.CAP_PROP_POS_MSEC,t*1000); ok,f=c.read()
+    if not ok: sys.exit(f"STOP: can't read {v} at {t:.1f}s")
+    return f
+def sim(a,b):
+    import cv2,numpy as np
+    def g(f): f=f[int(f.shape[0]*.28):]; return cv2.GaussianBlur(cv2.resize(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY),(72,92),interpolation=cv2.INTER_AREA),(0,0),2).astype(np.float32)
+    A=g(a); h,w=b.shape[:2]; best=-1
+    for z in (.8,.9,1,1.12,1.25): best=max(best,cv2.matchTemplate(A,g(cv2.warpAffine(b,cv2.getRotationMatrix2D((w/2,h/2),0,z),(w,h),borderMode=cv2.BORDER_REPLICATE))[12:-12,10:-10],cv2.TM_CCOEFF_NORMED).max())
+    return float(best)
+def end(bad,what):
+    if bad: print("STOP: "+what); [print(" -",b) for b in bad]; sys.exit(1)
+    print("GO: "+what)
+def main(a):
+    if a[0]=="list": print(json.dumps({m["id"]:{"check":m["do"],"ok":False,"saw":""} for m in need(a[1])},indent=1)); return
+    if a[0]=="ban":
+        D["banned_clips"].append({"sha256":sha(a[1]),"clip":os.path.basename(a[1]),"why":a[2]}); json.dump(D,open(DB,"w"),indent=1,ensure_ascii=False); print("banned",a[1]); return
+    if a[0]=="still":
+        if len(a)!=5: sys.exit("STOP: usage: preflight.py still answers.json still.jpg SCORE pass|fail")
+        f=a[2]+".still-ok.json"; h=sha(a[2]); bad=answers("still",a[1]); v=float(a[3])
+        if os.path.exists(f): os.remove(f)
+        if not 7<=v<=10: bad.append(f"picture scored {a[3]} raw, needs 7 to 10 (never round up)")
+        if a[4]!="pass": bad.append("product accuracy did not pass on the picture: one wrong part or letter = new picture (free)")
+        if not bad: json.dump({"sha256":h,"score":v},open(f,"w"))
+        return end(bad,"still check for "+a[2])
+    if a[0]=="cut":
+        P,W,O=json.load(open(a[2])),json.load(open(a[3])),a[4]; bad=answers("cut",a[1]); ban={b["sha256"]:b["why"] for b in D["banned_clips"]}
+        one="shots" not in P  # finish.py's one-clip format (Dec 28, 2026: this check crashed on it, so the only format that ever passed was locked out)
+        if one and not (P.get("beats") and P.get("clip")): sys.exit('STOP: plan.json needs "shots" (shots.py) or "clip" + "beats" (finish.py)')
+        if one:  # the prompt book (Kai, Dec 28, 2026): no video without its prompt on record, or nothing can be learned from it
+            if P.get("prompt_id") not in [t["id"] for t in json.load(open(os.path.join(R,"..","prompts.json")))["tries"]]: bad.append('no-prompt-on-record: plan.json needs "prompt_id", the id opened with prompts.py start')
+        for c in ([P["clip"]] if one else sorted({s["clip"] for s in P["shots"]})):
+            if sha(c) in ban: bad.append(f"reused-failed-clip: {c} already failed ({ban[sha(c)]})")
+            r=subprocess.run([sys.executable,os.path.join(R,"motion_check.py"),c],capture_output=True,text=True)
+            if r.returncode: bad.append(f"no-real-motion: {c}: {(r.stdout+r.stderr).strip().splitlines()[-1]}")
+        wps=len(W)/(W[-1]["e"]-W[0]["s"])
+        if wps>2.6: bad.append(f"voice-too-fast: {wps:.2f} words a second, limit 2.6")
+        dur=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",O],capture_output=True,text=True).stdout); t=0; F=[]
+        if one and not 7<=dur<=9.5: bad.append(f"one-clip format is 8 s, this is {dur:.1f} s")
+        for s in ([] if one else P["shots"]):  # wide, close-up, wide of ONE moving clip is the format itself, not a repeat
+            e=min(s["to"],dur); F.append((t,e,frame(O,(t+e)/2))); t=e
+        for i in range(len(F)):
+            for j in range(i):
+                v=sim(F[i][2],F[j][2])
+                if v>=REPEAT: bad.append(f"repeat-shot: shot {i+1} ({F[i][0]:.1f}-{F[i][1]:.1f}s) looks like shot {j+1} ({F[j][0]:.1f}-{F[j][1]:.1f}s), match {v:.2f}")
+        if not bad: json.dump({"sha256":sha(O)},open(O+".preflight.json","w"))
+        return end(bad,"cut check for "+O)
+    if a[0]=="schedule":
+        O=a[1]; f=O+".preflight.json"; bad=[]
+        if not os.path.exists(f) or json.load(open(f))["sha256"]!=sha(O): bad.append("this exact file has no passed cut check")
+        if float(a[2])<7: bad.append(f"raw score {a[2]} is under 7 (never round up)")
+        if a[3]!="pass": bad.append("product accuracy did not pass")
+        return end(bad,"schedule check for "+O)
+    sys.exit(__doc__)
+if __name__=="__main__": main(sys.argv[1:] or ["help"])

@@ -1,0 +1,31 @@
+# mech3d: realistic 3D "how this tool works" cutaways (Kai, Dec 25, 2026: "I like them ... let's try more tool videos like that of how they work")
+Templates: `lifeline/` (self-retracting lifeline) and `saw-brake/` (table saw that stops on skin; the newer and more complete one). Copy one, never edit it in place. `torque-wrench/` (Dec 28) is the one to copy for the OPENING: `intro.js` + `main2.js` = whole uncut tool on a car wheel, readable number scale and dial, one-pound-on-one-foot demo, cover fades off into the cutaway (`main.js`). `caps_intro.json` goes with main2.js, `caps.json` with main.js. For a new tool put both parts in ONE scene (same background, scale still on the cutaway tube): the switch from the car to the grey plate was Audrey's biggest polish note.
+
+1. `cp -r <clone>/mech3d/saw-brake /home/claude/saw/three && cd /home/claude/saw/three && npm i three esbuild puppeteer-core` (rend.mjs has this path written in it; change both if you move it). `script.json` and `words.py` live one folder up, in /home/claude/saw.
+2. Voice: one Speko Edward clip per line (EDWARD'S DELIVERY, playbooks/short.md) into raw/raw_N.wav, then brands/benchwarmer/video/voice.py and place.py (sets each line's start), then `words.py vot.wav words.json` and `caps.py` for the captions.
+3. `scene.js` = parts, materials, lights, flying bits. `main.js` = timeline (key moments at the top), cameras, labels. Build parts to the real layout, and check which way everything turns and what pushes what.
+4. Look before rendering: `npx esbuild main.js --bundle --format=iife --outfile=bundle.js && PREVIEW=1 node rend.mjs s snap 0 1.5 3 ...` (about 1.6 s a still). Fix everything on stills.
+5. Sound: cues.json + `kitmix.py` (music bed at .2, not the kit's .55), then `mixfx.py` (tool sounds). The VOICE ALWAYS WINS check in short.md applies.
+6. Render: `FAST=1 node rend.mjs fr range 0 N 1 & node rend.mjs fr range 0 N 1; wait` (FAST does the blurred frames, the other the still ones; finished frames are skipped, so delete only the changed ones to redo them). Allow 45-75 minutes on 2 cores.
+
+What made these work:
+- FIRST the whole, uncut tool on an everyday job, its name, why you'd care and how to read or set it; only then the cutaway (Kai, Dec 28, 2026; short.md, PLAIN ENGLISH FIRST).
+- The tool does its most surprising thing in the first 3 seconds, on that whole-tool shot.
+- One part per shot, a new shot every 2-4 s, always moving in. Orange body, steel parts, brass for the part that matters.
+- Cut the front away, paint the cut edge orange. Nothing floats: hinge it, bolt it or push it with something.
+- Slow the key moment right down and put the SUPER SLOW-MO tag on it when the voice gives a real speed.
+- Show the cause and the effect in the SAME shot (wire burns, spring moves).
+- One dry joke, one safety line, then a last line that runs back into the first.
+- No real brand names or logos on the tool or in the voice.
+
+Audrey's notes from the saw video (7.4 before its last fixes):
+- The trigger moment must be unmistakable: visible gap, contact, flash, then the reaction.
+- A stopped part must look stopped. Long streaky reflections read as spinning; keep turned-metal lines faint.
+- Every fragment is attached, resting or falling. Guards and covers sit on something.
+- Compare the last and first frames side by side; try to keep the same objects in both.
+
+Audrey's notes from the torque wrench (first 5.5, then 7 raw, Dec 28):
+- Check the direction of every dial, screw and arrow frame by frame against the real tool. The dial counted DOWN while the number went up: the end positions were right, so stills alone hid it.
+- The tool being explained must never be the thing that causes the damage (a plain bar snapped the stud instead).
+- A label ends at least 0.1 s before its shot does, and stays fully on screen to the last frame.
+- Hands: closed round fingertips, a palm, thumb and forearm, or keep the hand out of close-ups. Still the most fake-looking part.

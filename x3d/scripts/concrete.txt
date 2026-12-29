@@ -1,0 +1,16 @@
+scene: concrete
+voice: speko:inworld:inworld-tts-2:Edward
+speed: 1
+---
+Every concrete slab *cracks.* Pros just decide *where.*
+Concrete shrinks as it dries. Something has to give.
+Tip one: cut *control joints.* They're weak lines, so the crack happens *inside them.*
+Space them two to three times the slab thickness, in feet.
+A {4-inch|four-inch} slab? Joints every {*8 to 12 feet.*|eight to twelve feet.}
+Tip two: cut them *one quarter* of the way deep.
+Tip three: cut *early,* within the first day, before it cracks on its own.
+Tip four: don't add extra *water* to make it pour easier. A wet mix is *weaker.*
+Tip five: keep it *damp* for the first week, so it cures slow and strong.
+Joints. Quarter deep. Cut early. Less water. Keep it damp.
+And now you know how to make concrete crack *where you want.*
+Follow for a new *trade tip* every day.

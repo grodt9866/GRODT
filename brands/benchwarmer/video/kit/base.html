@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BENCHWARMER kit page. Full-bleed 3D world canvas + broadcast overlays. Copy, add a tl.js, join at /*TL*/, build.py injects timing. -->
+<style>
+@font-face{font-family:Anton;src:url(file:///root/.fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05080d;font-family:Inter,'DejaVu Sans',sans-serif}
+#world{position:absolute;left:0;top:0}
+#head{position:absolute;left:50px;right:50px;top:150px;height:250px}
+#head div{position:absolute;left:0;right:0;top:0;text-align:center;font-family:Anton;color:#F4F4F4;font-size:122px;line-height:1.0;letter-spacing:1px;text-transform:uppercase;opacity:0;
+  text-shadow:0 6px 0 rgba(0,0,0,.55),0 0 2px #000}
+#head b{color:#FF762E;font-weight:normal}
+#cap{position:absolute;left:0;right:0;top:1395px;height:130px;display:flex;justify-content:center;align-items:center}
+#cap span.pill{background:rgba(10,14,20,.88);border-radius:22px;padding:14px 32px;font-weight:900;font-size:76px;color:#F4F4F4;letter-spacing:-1px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+#cap i{font-style:normal}#cap i.on{color:#FF762E}
+#wm{position:absolute;left:40px;top:50px;height:46px;opacity:.75}
+/* TV scorebug */
+#bug{position:absolute;left:60px;right:60px;top:1590px;height:118px;display:flex;border-radius:18px;overflow:hidden;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.4);font-family:Anton}
+#bug .tm{display:flex;align-items:center;gap:18px;padding:0 24px;color:#F4F4F4;font-size:66px}
+#bug .tm small{font-size:44px;opacity:.9;letter-spacing:2px}
+#bug .sc{min-width:70px;text-align:right}
+#bug .dd{flex:1;display:flex;align-items:center;justify-content:center;background:#111820;color:#F4F4F4;font-size:56px;gap:22px}
+#bug .dd b{color:#FFD600;font-weight:normal}
+#bug .clk{background:#FF762E;color:#111820;display:flex;align-items:center;padding:0 26px;font-size:62px}
+/* case file */
+#case{position:absolute;left:90px;width:900px;top:470px;height:860px;opacity:0;transform-origin:50% 60%}
+#case .tab{position:absolute;left:0;top:-58px;width:330px;height:70px;background:#d9b779;border-radius:18px 18px 0 0}
+#case .paper{position:absolute;inset:0;background:#e8cf98;border-radius:0 18px 18px 18px;box-shadow:0 18px 0 rgba(0,0,0,.35);padding:56px 60px;box-sizing:border-box;font-family:'DejaVu Sans Mono','Liberation Mono',monospace;color:#2a2116}
+#case .paper:before{content:'';position:absolute;inset:26px;border:4px dashed rgba(60,40,20,.25);border-radius:10px}
+#case h1{font-family:Anton;font-weight:normal;font-size:84px;margin:0 0 18px;color:#2a2116;letter-spacing:2px}
+#case .row{font-size:42px;font-weight:700;margin:20px 0;opacity:0}
+#case .row span{color:#8c2b12}
+#stampP{position:absolute;right:50px;bottom:90px;font-family:Anton;font-size:96px;color:#c2321a;border:10px solid #c2321a;border-radius:16px;padding:6px 28px;transform:rotate(-12deg);opacity:0;letter-spacing:3px}
+/* big stamp over the world */
+#stamp{position:absolute;left:0;right:0;top:700px;text-align:center;opacity:0}
+#stamp span{display:inline-block;font-family:Anton;font-size:190px;color:#111820;background:#FF762E;padding:6px 50px 14px;border-radius:24px;transform:rotate(-6deg);box-shadow:0 14px 0 rgba(0,0,0,.4)}
+#yds{position:absolute;right:70px;top:470px;font-family:Anton;color:#F4F4F4;font-size:150px;opacity:0;text-shadow:0 6px 0 rgba(0,0,0,.6)}
+#yds small{font-size:70px;color:#FF762E}
+/* rule cards + vote cards */
+.rule{position:absolute;left:70px;right:70px;height:190px;border-radius:26px;display:flex;align-items:center;gap:34px;padding:0 40px;box-sizing:border-box;opacity:0;font-family:Anton;color:#F4F4F4;box-shadow:0 12px 0 rgba(0,0,0,.4)}
+.rule .ic{width:120px;height:120px;border-radius:60px;display:flex;align-items:center;justify-content:center;font-size:92px;flex:none}
+.rule .tx{font-size:66px;line-height:1.02}.rule .tx small{display:block;font-size:44px;opacity:.85;letter-spacing:2px}
+.vote{position:absolute;top:1000px;width:390px;height:330px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton;opacity:0;box-shadow:0 14px 0 rgba(0,0,0,.45)}
+.vote big{font-size:130px;line-height:1}.vote small{font-size:44px;letter-spacing:3px;margin-top:10px;font-family:Anton}
+#vs{position:absolute;left:465px;width:150px;top:1100px;height:150px;border-radius:75px;background:#FF762E;color:#111820;display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:84px;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.45);z-index:2}
+#end{position:absolute;inset:0;opacity:0}
+#bars{position:absolute;inset:0;pointer-events:none}
+#bars:before,#bars:after{content:'';position:absolute;left:0;right:0;height:0;background:#000}
+</style></head><body>
+<div id="stage">
+<canvas id="world" width="1080" height="1920"></canvas>
+<div id="case"><div class="tab"></div><div class="paper"><h1 id="caseH"></h1><div id="caseRows"></div><div id="stampP"></div></div></div>
+<div id="yds"></div>
+<div id="stamp"><span></span></div>
+<div id="rules"></div>
+<div id="votes"></div><div id="vs">OR</div>
+<div id="head"></div>
+<div id="bug"></div>
+<img id="wm" src="file:///home/claude/bwassets/watermark.png">
+<div id="cap"></div>
+<img id="end" src="file:///home/claude/bwassets/endcard-1080x1920.png">
+</div>
+<script src="file:///home/claude/bw/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="file:///home/claude/grodt/brands/benchwarmer/video/kit/bwkit.js"></script>
+<script>
+const TIMING = /*TIMING*/null;
+const L = TIMING.lines.map(l=>l.start), LE = TIMING.lines.map(l=>l.end);
+const ctx = document.getElementById('world').getContext('2d');
+const $ = id=>document.getElementById(id);
+const S = {p:0};                       // play clock (seconds into the play), tweened by the timeline
+const tl = gsap.timeline({paused:true});
+// headlines: hard cuts with a small pop (no crossfades: Audrey)
+const heads={};function H(id,html,size){const d=document.createElement('div');d.innerHTML=html;if(size)d.style.fontSize=size+'px';$('head').appendChild(d);heads[id]=d}
+function head(id,t){tl.set(Object.values(heads),{opacity:0},t);if(id)tl.fromTo(heads[id],{opacity:1,scale:1.16},{opacity:1,scale:1,duration:.14,ease:'back.out(2)',immediateRender:false},t)}
+function stamp(txt,t,out){tl.set('#stamp span',{textContent:txt},t).fromTo('#stamp',{opacity:1,scale:2.4},{opacity:1,scale:1,duration:.16,ease:'power4.in',immediateRender:false},t);if(out)tl.set('#stamp',{opacity:0},out)}
+function cam(o,t,d,ease){if(!d)tl.set(BW.cam,o,t);else tl.to(BW.cam,Object.assign({duration:d,ease:ease||'power2.inOut'},o),t)}
+function play(p,t,d,ease){if(!d)tl.set(S,{p},t);else tl.to(S,{p,duration:d,ease:ease||'none'},t)}
+/*TL*/
+window.OPENER={ready:true,DURATION,seek:t=>{t=Math.max(t,1e-3);tl.seek(t+1e-4,false);tl.seek(t,false);BW.render(ctx,S.p,t);caption(t,t>=END0)}};
+document.fonts.ready.then(()=>OPENER.seek(0));OPENER.seek(0);
+</script></body></html>

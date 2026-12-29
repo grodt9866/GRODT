@@ -1,0 +1,21 @@
+{
+"lines": [
+"That click? It doesn't stop the wrench. You have to.",
+"Inside the handle, a big spring shoves a little block against the head's lever.",
+"Twist the handle, and the spring squeezes tighter. That's your setting.",
+"Now pull. The bolt fights back, and the head tries to tip. The spring holds it, right up to your number.",
+"Then the block slips, the head snaps over, and smacks the tube. Click.",
+"Keep pulling, and the bolt just keeps tightening. It's a tattletale, not a bodyguard.",
+"So stop at the click, pull slow and steady, and never use it as a breaker bar.",
+"Wind it down to the lowest setting when you're done, so it stays accurate for the next click."
+],
+"pauses": [
+0.35,
+0.4,
+0.3,
+0.45,
+0.5,
+0.35,
+0.42
+]
+}

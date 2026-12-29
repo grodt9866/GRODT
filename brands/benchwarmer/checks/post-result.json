@@ -1,0 +1,55 @@
+{
+ "id": "BW-2026-12-17-noon",
+ "started": "2026-12-20T19:35:06.386Z",
+ "assets": [
+  {
+   "id": "6b282dea7d05501a253ca5e0",
+   "status": "ready"
+  }
+ ],
+ "posts": [
+  {
+   "channelId": "6b1ecfddce80d47a499f6484",
+   "ok": true,
+   "id": "6b282ded544619e1603268f7",
+   "status": "scheduled",
+   "mode": "customScheduled",
+   "dueAt": "2026-12-22T01:45:00.000Z"
+  }
+ ],
+ "asset_status": [
+  "ready"
+ ],
+ "youtube_queue": [
+  {
+   "id": "6b281df4544619e1602b9147",
+   "status": "error",
+   "via": "buffer",
+   "at": "2026-12-20T19:00:00.000Z",
+   "text": "The Bears traded DJ Moore for a 2nd-round pick in "
+  },
+  {
+   "id": "6b26c115cdca2b4c2a2a1212",
+   "status": "sent",
+   "via": "buffer",
+   "at": "2026-12-20T01:10:08.318Z",
+   "text": "Does it count if JSN needs game 17 to pass Megatro"
+  },
+  {
+   "id": "6b26aa83a5b7f44bf4d0d45c",
+   "status": "sent",
+   "via": "network",
+   "at": "2026-12-19T16:00:20.000Z",
+   "text": "Is Joe Burrow the best quarterback in football, or"
+  },
+  {
+   "id": "6b25bb0fdf824b962d16042a",
+   "status": "error",
+   "via": "buffer",
+   "at": "2026-12-19T01:00:00.000Z",
+   "text": "Davis or Burden: whose catch was crazier? Comment "
+  }
+ ],
+ "ok": true,
+ "finished": "2026-12-20T19:35:09.697Z"
+}

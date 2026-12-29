@@ -1,0 +1,7 @@
+import puppeteer from '/home/claude/bw/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';import fs from 'node:fs';
+const[out,mode,...a]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',protocolTimeout:600000,args:['--no-sandbox','--allow-file-access-from-files','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>['error','warn'].includes(m.type())&&console.log(m.text().slice(0,300)));if(process.env.FAST)await p.evaluateOnNewDocument(()=>{window.FAST=1});await p.goto('file:///home/claude/hh/three/page.html');await p.waitForFunction('window.OPENER&&OPENER.ready');
+if(fs.existsSync('caps.json'))await p.evaluate(c=>OPENER.setCaps(c),JSON.parse(fs.readFileSync('caps.json')));
+const ts=mode=='snap'?a.map(Number):(()=>{const[x,y,s]=a.map(Number),l=[];for(let i=x;i<y;i+=s||1)l.push(i/30);return l})();const t0=Date.now();
+for(const t of ts){const n=mode=='snap'?`t${t.toFixed(2).padStart(5,'0')}`:'f'+String(Math.round(t*30)).padStart(5,'0');if(mode!='snap'&&(await p.evaluate(t=>isBlur(t),t))!==!!process.env.FAST)continue;if(mode!='snap'&&fs.existsSync(`${out}/${n}.jpg`))continue;const d=await p.evaluate(t=>{OPENER.seek(t);return OPENER.jpg()},t);fs.writeFileSync(`${out}/${n}.jpg`,Buffer.from(d.split(',')[1],'base64'))}
+console.log('ms/frame',(Date.now()-t0)/ts.length);await b.close();
