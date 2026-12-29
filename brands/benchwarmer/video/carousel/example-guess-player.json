@@ -17,30 +17,34 @@
  "ask": "Which slide gave it away?",
  "clues": [
   {
-   "text": "My dad's Army job put me in *over 10 schools*",
+   "text": "His dad's Army job put him in *over 10 schools*",
    "icon": "suitcase",
    "label": "Army kid"
   },
   {
-   "text": "In college, I was a *Ragin' Cajun*",
-   "icon": "gumbo",
-   "label": "Louisiana"
-  },
-  {
-   "text": "In 2013, I was the NFL's *Man of the Year*",
+   "text": "He lost *his only Super Bowl*",
    "icon": "trophy",
-   "label": "2013 award",
-   "pose": "hug"
+   "label": "No ring",
+   "slander": true,
+   "pose": "low"
   },
   {
-   "text": "I *punched out* 4 fumbles in one game",
+   "text": "His team *let him walk* after 12 seasons",
+   "icon": "suitcase",
+   "label": "Let go",
+   "pose": "hug",
+   "slander": true
+  },
+  {
+   "text": "He *punched out* 4 fumbles and still *missed the playoffs*",
    "icon": "punch",
    "label": "4 punches",
    "stat": true,
-   "pose": "punch"
+   "pose": "punch",
+   "slander": true
   },
   {
-   "text": "My aunt nicknamed me after *a snack*",
+   "text": "His aunt nicknamed him after *a snack*",
    "icon": "peanut",
    "label": "The nickname",
    "pose": "show"
@@ -76,5 +80,6 @@
   "text": "This NFL star became *an FBI agent*",
   "icon": "badge"
  },
- "pose": "punch"
+ "pose": "punch",
+ "note": "FORMAT AND TONE ONLY: shows \"he\" and slander wording. Never copy the player or post this file."
 }

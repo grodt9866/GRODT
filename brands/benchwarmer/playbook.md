@@ -4,6 +4,43 @@ Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exact
 Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.
 
+## LOCKED: TEAM SLANDER + NAME THE NFL PLAYER + PLAY BREAKDOWN, from Dec 29, 2026. WINS OVER EVERY OTHER SHORT AND CAROUSEL FORMAT LINE HERE AND IN $AUD
+Kai, Dec 28, 2026 (9:55 PM): "No just start being consistent I want team slander and name the nfl player with some slander too like 'he lost to the bills in the last 5 times he played them' always use 'he' instead of my or I"
+**CONSISTENT = LOCKED.** These three formats fill all four TikTok slots, on the same days and times every week. No job, agent, report or review may change, rotate, rename, pause or add a format, or swap a slot; put ideas in the Sunday report. Only Kai changes this, in a chat. Long YouTube videos are not affected.
+| Slot | Format |
+|---|---|
+| 12 AM (`short-evening`), every night | TEAM SLANDER video |
+| 12 PM (`short-noon`), Sun/Mon/Wed/Fri | TEAM SLANDER video |
+| 12 PM (`short-noon`), **Tue/Thu/Sat** | PLAY BREAKDOWN video (first one Tue Dec 29) |
+| 6 AM (`carousel-am`) and 6 PM (`carousel-pm`) | NAME THE NFL PLAYER slideshow |
+Stat videos, top 5 rankings and Guess the Player's old "I..." clues are over.
+
+**"HE", NEVER "I" OR "MY" (every Short and slideshow: voice, on-screen text, slides, title, caption).** The player is "he". The fan in a team video is "he". Never I, I'm, I've, me, my, mine or myself, not even in a joke, a sign or a speech bubble. `E new`, `E revise` and `guess_player.py` refuse them.
+
+**TEAM SLANDER.** One team roasted with its own true football history, told through one fan, "he".
+- Everything in FAN LIFE (rule 9 below) still applies: true sourced beats, the fan ages, a new sight gag each beat, the 3D toy look from `video/kit/example-fan-life-3d/`, no fingers, "Send this to a <TEAM> fan.", "Follow for more."
+- What changes: script `"series": "Team Slander"`, `name` = the team ("Browns"), title "<Team>: <the roast>" ("Browns: 0-16 Wasn't the Worst Part"). 28-60 s, 165 words or fewer. Open on the most humiliating true fact, in the first sentence, no build-up. 6-9 beats, each worse or funnier than the last. The latest beat is from this season.
+- Two different teams on a two-slander day, no team twice in 14 days (count the Fan Life posts too). Pick teams that just lost or were just embarrassed, big fan bases first.
+- SAME series look, opening shape and ending every time, so people recognise it. Change the team, colors, set pieces and jokes. (Replaces "a clearly different look from the last three Shorts".)
+
+**PLAY BREAKDOWN (Tue/Thu/Sat noon).** Kai, Dec 28, 2026 (10:00 PM): "Also add in some videos about zone breakdowns or play breakdowns like what they do what the routes are why they work when you would use them and what team runs it best". Wins over "no play-design Shorts" in formats.md.
+- ONE coverage or ONE play per video, always in this order: (1) hook: the play already beating somebody, or the hole already open; (2) WHAT it is, one plain sentence; (3) THE JOBS: each route drawn as he runs it, or each zone lit up as he drops into it, named out loud; (4) WHY it works: the one defender it puts in a bind, or what the coverage takes away and its hole; (5) WHEN to call it: down, distance, or the coverage it beats; (6) WHO RUNS IT BEST: one team; (7) "Send this to a <TEAM> fan." (that team), "Follow for more."
+- Script `"series": "Play Breakdown"`, pillar KNOWLEDGE, `name` = the play ("Mesh"), title "<Play>: <why it works or who can't stop it>". 35-60 s, 165 words or fewer. "He", never "I" or "my".
+- PICTURE: start from `video/kit/example-coverage-board/`. High view so all the routes show, offense and defense clearly different colors, one route or zone added at a time and left on screen, then the whole play runs once in slow motion with the open man lit. No more than one label at a time. Clear with the sound off. No fingers.
+- Explain it to someone who has never played: define any football word the moment it's used. No jargon stacks.
+- FACTS: assignments checked against two coaching or film sources (routes vary by team, so say "usually"). WHO RUNS IT BEST needs a real number for this season with its source and scope (usage rate, yards or EPA per play, success rate). If no charting data can be found, pick the team a named analyst or coach's film study credits and say "known for it"; never invent a ranking.
+- Rotate coverage, pass play, run play. No repeat within 60 days. First ones: Mesh, Tampa 2, Duo or Outside Zone, Four Verticals, Cover 3 Match, Y-Cross. (Cover 2/3/4 as a trio ran Dec 27.)
+
+**NAME THE NFL PLAYER #N (both slideshows).** Made with `carousel/guess_player.py`; the GUESS THE PLAYER rules under carousel-am / carousel-pm still hold (current star in the news, hard to easy, no slow reveal, facts sourced) except:
+- Every clue says "he", "his" or "him": "He lost to the Bills the last 5 times he played them." Up to 13 words.
+- At least 3 of the 5 clues are SLANDER (`"slander": true`): losing streaks to one team, playoff flops, drops, picks, blown leads, benchings, who was drafted before him, a team that moved on from him. The other 1-2 are niche facts about his life. Up to 3 clues may hold a football number. The cover hook may be slander too.
+- SLANDER HAS TO BE TRUE. Open two sources for every slander clue. Streaks and "last 5 times" records are counted game by game on the day it posts, say what is counted (regular season or playoffs, games he started), and are checked again by Atlas after any game played since. Can't confirm it: use another.
+- Script `name` "Name the NFL Player", title "Name the NFL Player #N". Same number series as Guess the Player (next is #3). Two different players a day, never the same player twice, and not from the teams roasted that day. `carousel-am` takes the next number, `carousel-pm` the one after.
+- Caption: the hook, "Comment the slide you got it on 👇", "Send this to someone who won't get it.", then the next-day line. The 6 AM job uses the same maker, steps and checks as the 6 PM one.
+
+**SLANDER LIMITS (both):** football only: results, stats, plays, contracts, draft picks, coaching and front-office decisions. Never injuries, health, family, looks, race, religion, money trouble, arrests or anything off the field, and never a made-up quote.
+**JUDGE AFTER 14 DAYS (Jan 12):** shares per 1,000 views, comments, new followers. Metric reports it; nobody changes the plan early.
+
 ## CATCH-UP: START SOONER, KEEP GOING TILL IT POSTS (Kai, Dec 27, 2026: "From now on start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post")
 - `short-noon` now starts at 6:52 AM. The extra two hours are for Audrey's rounds; the 8+ bar is unchanged.
 - SCOUT SCORES FIRST, for every slot: get the 9 before building. Under 9 after one rework, switch to a stronger topic or player; don't build it and find out at the gate. `E kai-ok` waives the 9 for one post, only when Kai says so in a chat: a job never runs it.
@@ -77,11 +114,11 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
 | Job | Starts | Hard Hat twin | Does |
 |---|---|---|---|
-| `short-noon` | 6:52 AM | noon Short | Make today's `noon` post → schedule TikTok 12:00 PM + YouTube 6:45 PM (see ONE YOUTUBE SHORT A DAY) |
-| `short-evening` | 12:47 PM | evening Short | Make today's `evening` history post → schedule TikTok 12:00 AM that night (back on: Kai, Dec 25, 2026) |
+| `short-noon` | 6:52 AM | noon Short | Make today's `noon` video (TEAM SLANDER; Tue/Thu/Sat PLAY BREAKDOWN) → schedule TikTok 12:00 PM + YouTube 6:45 PM (see ONE YOUTUBE SHORT A DAY) |
+| `short-evening` | 12:47 PM | evening Short | Make today's `evening` TEAM SLANDER (a different team) → schedule TikTok 12:00 AM that night (back on: Kai, Dec 25, 2026) |
 | `long` | 1:40 AM Sun/Tue/Thu | long YouTube explainer | ~10 min 16:9 video → schedule YouTube 9:00 AM |
-| `carousel-am` | 2:32 AM | morning carousel | Make today's `carousel-am` TikTok photo carousel → schedule TikTok 6:00 AM |
-| `carousel-pm` | 11:07 AM | evening carousel | Make today's GUESS THE PLAYER slideshow → schedule TikTok 6:00 PM |
+| `carousel-am` | 2:32 AM | morning carousel | Make today's first NAME THE NFL PLAYER slideshow → schedule TikTok 6:00 AM |
+| `carousel-pm` | 11:07 AM | evening carousel | Make today's second NAME THE NFL PLAYER slideshow → schedule TikTok 6:00 PM |
 | `tiktok-retry` | 12:20 AM, 6:20 AM, 12:20 PM, 6:20 PM | TikTok retry | Re-post one FAILED TikTok video, within the rules |
 | `watchdog` | 9:52 AM, 12:52 PM, 6:52 PM | posting watchdog | Read-only: a slot 40+ min past with nothing live, 2+ failures, a broken connection → notify Kai |
 | `audrey` | 12:00 AM | Audrey midnight review | Review the day's newest posted Short and long video; write lessons for tomorrow |
@@ -90,7 +127,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 | `comments` | OFF (Kai, Dec 13, 2026: doesn't want comment replies) | comment replies | Manual run only |
 | `milestones` | 7:22 PM | milestone call | Followers 1K/2.5K/5K/10K…, a post passing 100K views → notify Kai (no phone call: Benchwarmer has no Speko key) |
 
-TikTok: one post every 6 hours, every day (Kai, Dec 25, 2026: "Put it back to normal", "I still want a video every 6 hours"): 12 AM history video, 6 AM carousel, 12 PM video, 6 PM carousel. Never drop a slot to save usage without asking him. The evening Short follows the FOLLOWER TEST rules for every Short (length, frame 0, hook, a different look), but its topic is always a FAN LIFE (see TWO VIDEO FORMATS ONLY). Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
+TikTok: one post every 6 hours, every day (Kai, Dec 25, 2026: "Put it back to normal", "I still want a video every 6 hours"): 12 AM Team Slander, 6 AM Name the NFL Player, 12 PM Team Slander (Tue/Thu/Sat Play Breakdown), 6 PM Name the NFL Player (see LOCKED at the top). Never drop a slot to save usage without asking him. The evening Short follows the FOLLOWER TEST rules for every Short (length, frame 0, hook, a different look), but its topic is always a FAN LIFE (see TWO VIDEO FORMATS ONLY). Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
 
 ## ONE YOUTUBE SHORT A DAY, THE STRONGER ONE (Kai, Dec 20, 2026: "Complete all the suggested", "Fix what did badly")
 Buffer now takes only ONE YouTube post per channel per day, so the second daily Short kept being refused (Dec 17 noon, Dec 18 noon and evening, Dec 20 noon). This section wins over every other YouTube time or "2 in 24 hours" line here.
@@ -180,11 +217,12 @@ Same department steps. Kai, Dec 15, 2026: long videos are **"FROM BIRTH TO THE N
 Post `BW-<today>-long` (a brief). Research every chapter (scout.md), write the full ~1,200–1,500-word script with sources (`E revise`), make it 1920x1080 with the motion kit (set W/H for 16:9) (chapters ≈ 2 min each), Audrey loop (type long) under rule 9, aiming to finish renders by 8:15 AM so it can go out at 9:00 AM; if it isn't 8+ by then, keep fixing it and schedule it on YouTube as soon as it scores 8+ (a few minutes ahead, late is fine), never skip the slot (metadata `{"youtube":{"type":"regularVideo","title":…,"categoryId":"17","privacy":"public","madeForKids":false,"isAiGenerated":true}}`, chapters in the description). Thumbnail (Kai, Dec 23, 2026: must post every time): commit `thumbs/<date>.jpg` (1280x720, under 2 MB) and `thumbs/<date>.json` {"title": exact YouTube title, "video_id", "status": "pending"} to main; the "YouTube thumbnails" workflow (tools/yt-thumbs.py) sets it, checks it is live and retries. Don't set it yourself.
 
 ## carousel-am / carousel-pm
+**Since Dec 29, 2026 BOTH slots are NAME THE NFL PLAYER with slander, "he" only: see LOCKED at the top, which wins over rule 0, the ranking lines and "First person" below.**
 **GUESS THE PLAYER (`carousel-pm`, from Dec 27, 2026; wins over rule 0 and the "ONE stat" lines below for this slot only).** Made ONLY with `carousel/guess_player.py` (its header explains data.json; `example-guess-player.json` is #1): `python3 guess_player.py data.json slides.json`, then build_carousel.py and render.mjs (snap 0 1 2 3 4 5 6). 7 slides: a hook cover, 5 clues from hard to easy with every earlier clue kept small on the left, the answer.
    - **KAI, DEC 27, 2026, after #1 (Charles Tillman): "pick players that are more relevant for the guess the player and the slow reveal doesn't make sense if it's just an animation". Wins over any older line here, in $AUD and in Audrey's notes.** `example-guess-player.json` only shows the data format now: never copy its choice of player.
    - PLAYER: a CURRENT star on a roster this season, someone a casual fan has heard of, who did something or was in the news in the last 14 days (a big game this week, a record, a milestone, an award or playoff race). Best first: quarterbacks, top receivers and backs, star pass rushers, breakout rookies. No retired players, no names only one team's fans know. SCOUT TEST: would a fan of another team know him within 2 seconds of hearing the name? If not, pick again. data.json needs `active: true` and `relevant` (why + url); the tool refuses without them. Relevant means the PLAYER; the clues stay niche facts about his life. Not the same team twice in 14 days, not the subject of a video in the last 3 days.
    - NO SLOW REVEAL: he wears the same plain gray gear and "?" on slides 1 to 6, then team colors, number and name together on slide 7. No outline filling in, no reveal line, no colors by step. The tool does this; don't add it back.
-   - CLUES: niche facts about his life (family, odd jobs, other sports, college nickname, a hobby, what he did after football, a famous moment told as a story). At most ONE may be a football number, never the first. First person ("I..."), 10 words or fewer. Clue 5 makes it click for a casual fan. No clue may fit another famous player better, and none may hold his name, number or team before the answer.
+   - CLUES: niche facts about his life (family, odd jobs, other sports, college nickname, a hobby, what he did after football, a famous moment told as a story). At most ONE may be a football number, never the first. "He", never "I" or "my" (Kai, Dec 28, 2026), 13 words or fewer. Clue 5 makes it click for a casual fan. No clue may fit another famous player better, and none may hold his name, number or team before the answer.
    - COVER HOOK: a strange true thing about him, 8 words or fewer, never repeated as a clue, and NOT the fact he is best known for: that one is clue 4 or 5 (from Audrey on #1). The tool adds "Know it already? Comment your slide number", and `ask` on the last slide is "Which slide gave it away?".
    - LOOK: the locker room, hand-cut edges, a pose where he looks at and really holds the prop (gloves on it). Check: nothing past 92% of the width, no prop floating, earlier clues not touching him.
    - FACTS: every clue and the hook needs a source we opened (two when they disagree; word it so both are true). Public, positive or neutral facts only: no arrests, injuries, health, money trouble, politics, family tragedy, or children's names.

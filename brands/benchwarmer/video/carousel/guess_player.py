@@ -7,6 +7,9 @@ NO SLOW REVEAL (Kai, Dec 27, 2026: "the slow reveal doesn't make sense if it's j
 player away, so nothing uncovers bit by bit. The clues and the big prop do the work.
 RELEVANT PLAYERS (same message: "pick players that are more relevant"): "active" and "relevant" are required, see below.
 
+SLANDER + "HE" (Kai, Dec 28, 2026: "name the nfl player with some slander too like 'he lost to the bills in the last 5 times he
+played them' always use 'he' instead of my or I"): every clue uses he/his/him, at least 3 clues are slander, "I" and "my" are refused.
+
   python3 guess_player.py data.json slides.json      then build_carousel.py + render.mjs (snap 0 1 2 3 4 5 6)
 data.json: see example-guess-player.json
   n        series number (highest n in $AUD/brands/benchwarmer/data/guess-the-player.json + 1)
@@ -14,7 +17,7 @@ data.json: see example-guess-player.json
   colors   {"j": jersey, "p": pants, "h": helmet, "s": socks, "t": trim, "n": number}   colors only, no logos
   active   true: he is on an NFL roster this season. No retired players (Charles Tillman, #1, was too old and niche)
   relevant {"why": what he did or is in the news for in the last 14 days, max 20 words, "url": the page we opened}
-  clues    5 of {"text": max 10 words, use *word* for orange; "icon": name in ICONS or "art": own svg drawn in a 200x200 box;
+  clues    5 of {"text": max 13 words with he/his/him; "slander": true on at least 3 (true, football only, 2 sources); use *word* for orange; "icon": name in ICONS or "art": own svg drawn in a 200x200 box;
                  "label": max 2 words; "stat": true if it is a number from the field}
   hook     {"text": max 8 words, the strangest true thing about him, "icon"}: the cover. Never repeat it as a clue
   pose     optional per clue and for the answer: carry, low, hug, show, punch, stand (a different one on every slide)
@@ -51,8 +54,13 @@ ICONS = {
  'star': '<path d="M100 20l24 54 58 6-44 40 13 58-51-30-51 30 13-58-44-40 58-6z" fill="#F0B83C"/>',
 }
 
+FIRST = re.compile(r"\b(?:I(?:['’](?:m|ve|d|ll))?|[Mm]y|[Mm]e|[Mm]ine|[Mm]yself|MY|ME|MINE|MYSELF)\b")
+HE = re.compile(r"\b(?:he|his|him|himself)\b", re.I)
+
 def check(d):
     e = []
+    for w, t in [('hook', (d.get('hook') or {}).get('text', '')), ('ask', d.get('ask', ''))] + [(f'clue {i}', x.get('text', '') + ' ' + x.get('label', '')) for i, x in enumerate(d.get('clues') or [], 1)]:
+        if FIRST.search(plain(t)): e.append(f'{w}: say "he", never "I" or "my" (Kai, Dec 28, 2026)')
     for k in ('n', 'hook', 'name', 'number', 'line', 'colors', 'clues', 'ask'):
         if d.get(k) in (None, '', []): e.append(f'missing "{k}"')
     if not d.get('example'):  # the example file is the old #1, kept only to show the data format
@@ -61,11 +69,12 @@ def check(d):
         if not w.get('why') or nw(w['why']) > 20 or not str(w.get('url', '')).startswith('http'): e.append('"relevant" needs "why" (max 20 words, last 14 days) and "url"')
     c = d.get('clues') or []
     if len(c) != 5: e.append(f'needs exactly 5 clues, has {len(c)}')
-    if sum(bool(x.get('stat')) for x in c) > 1: e.append('only 1 clue may be a stat (Kai: "niche and not stat entirely based")')
-    if c and c[0].get('stat'): e.append('clue 1 may not be a stat')
+    if sum(bool(x.get('stat')) for x in c) > 3: e.append('only 3 clues may be a stat (Kai: "niche and not stat entirely based")')
+    if sum(bool(x.get('slander')) for x in c) < 3: e.append('at least 3 clues must be slander (Kai, Dec 28, 2026)')
     parts = [p.lower() for p in re.findall(r"[A-Za-z'-]{3,}", d.get('name', '') + ' ' + d.get('nickname', ''))]
     for i, x in enumerate(c, 1):
-        if nw(x.get('text', '')) > 10 or not x.get('text'): e.append(f'clue {i}: 1 to 10 words')
+        if nw(x.get('text', '')) > 13 or not x.get('text'): e.append(f'clue {i}: 1 to 13 words')
+        if not HE.search(plain(x.get('text', ''))): e.append(f'clue {i}: must say he, his or him')
         if not x.get('label') or nw(x['label']) > 2: e.append(f'clue {i}: label of 1 or 2 words')
         if x.get('icon') not in ICONS and not x.get('art'): e.append(f'clue {i}: icon must be one of {sorted(ICONS)} or give "art"')
         if any(re.search(rf'\b{re.escape(p)}\b', (x.get('text', '') + ' ' + x.get('label', '')).lower()) for p in parts): e.append(f'clue {i} gives the name away')
@@ -175,10 +184,10 @@ def slides(d):
     add = lambda svg, txt, vis: out.append({'kind': 'gtp', 'svg': svg, 'text': plain(txt), 'visual': vis})
     top = lambda t: f'<text x="70" y="236" font-family="Anton" font-size="52" fill="{OR}" letter-spacing="2">{t}</text>'
     h = d['hook']
-    add(page(f'<rect x="70" y="186" width="{500 + 22 * len(str(d["n"])) + (27 * (len(d["level"]) + 3) if d.get("level") else 0)}" height="78" rx="12" fill="{OR}"/><text x="94" y="246" font-family="Anton" font-size="58" fill="{INK}">GUESS THE PLAYER #{d["n"]}{" · " + esc(d["level"].upper()) if d.get("level") else ""}</text>' + text(h['text'], 70, 414, 146, 880, most=2)
+    add(page(f'<rect x="70" y="186" width="{560 + 22 * len(str(d["n"])) + (27 * (len(d["level"]) + 3) if d.get("level") else 0)}" height="78" rx="12" fill="{OR}"/><text x="94" y="246" font-family="Anton" font-size="58" fill="{INK}">NAME THE NFL PLAYER #{d["n"]}{" · " + esc(d["level"].upper()) if d.get("level") else ""}</text>' + text(h['text'], 70, 414, 146, 880, most=2)
              + f'<text x="70" y="662" font-family="Anton" font-size="46" fill="#c3ccd4">KNOW IT ALREADY? COMMENT YOUR SLIDE NUMBER</text>',
              figure(GRAY, pose=h.get('pose', 'show'), prop=art(h)), 740, 1.14, 480),
-        f'Guess the player #{d["n"]}. {h["text"]}', 'player in plain gray gear holding the hook object, question mark on his chest')
+        f'Name the NFL player #{d["n"]}. {h["text"]}', 'player in plain gray gear holding the hook object, question mark on his chest')
     for i, x in enumerate(cl):
         pips = ''.join(f'<rect x="{610 + j * 62}" y="198" width="50" height="16" rx="8" fill="{OR if j <= i else "#3a4651"}"/>' for j in range(5))
         ps = x.get('pose') or ['carry', 'low', 'hug', 'show', 'show'][i]
