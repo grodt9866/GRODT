@@ -1,0 +1,135 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(file:///home/runner/.fonts/Anton-Regular.ttf)}
+@font-face{font-family:Inter;src:url(file:///home/runner/.fonts/Inter-Bold.otf)}
+html,body{margin:0;background:#0d131a;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+const WORDS=[["Buffalo", 0.0], ["reportedly", 0.24], ["voted", 0.52], ["to", 1.12], ["ban", 1.36], ["this", 1.62], ["play.", 1.88], ["Then,", 2.76], ["through", 3.28], ["early", 3.54], ["November,", 3.8], ["they", 4.62], ["ran", 4.68], ["it", 4.82], ["eleven", 4.96], ["times,", 5.22], ["and", 6.0], ["never", 6.26], ["failed.", 6.42], ["It's", 7.18], ["called", 7.26], ["the", 7.42], ["tush", 7.56], ["push.", 7.84], ["A", 8.68], ["quarterback", 8.72], ["sneak,", 9.02], ["he", 9.8], ["runs", 9.88], ["straight", 10.02], ["ahead,", 10.32], ["and", 11.04], ["his", 11.14], ["own", 11.24], ["teammates", 11.36], ["shove", 11.62], ["him", 12.14], ["from", 12.32], ["behind.", 12.44], ["The", 13.093], ["center", 13.14], ["snaps", 13.36], ["it,", 13.66], ["handing", 14.3], ["the", 14.5], ["ball", 14.74], ["back", 14.86], ["between", 15.14], ["his", 15.46], ["legs,", 15.64], ["and", 16.32], ["the", 16.4], ["line", 16.48], ["surges", 16.7], ["forward.", 16.94], ["The", 18.0], ["quarterback", 18.1], ["grabs", 18.38], ["it", 18.76], ["behind", 18.98], ["him,", 19.22], ["and", 19.52], ["stays", 19.82], ["low.", 20.1], ["Then", 21.1], ["usually", 21.12], ["two", 21.36], ["teammates", 21.7], ["push.", 22.74], ["Why", 23.46], ["it", 23.46], ["works.", 23.62], ["Those", 24.48], ["shoves", 24.52], ["add", 24.82], ["force,", 25.04], ["and", 25.74], ["a", 25.92], ["low", 26.04], ["body", 26.32], ["is", 26.56], ["really", 26.86], ["hard", 27.2], ["to", 27.34], ["lift.", 27.52], ["When", 27.94], ["to", 28.06], ["call", 28.28], ["it.", 28.9], ["Third", 29.02], ["or", 29.16], ["fourth", 29.38], ["down", 29.68], ["with", 29.86], ["about", 30.04], ["a", 30.04], ["yard", 30.14], ["to", 30.34], ["go,", 30.52], ["or", 31.12], ["right", 31.2], ["at", 31.4], ["the", 31.52], ["goal", 31.62], ["line.", 31.76], ["The", 32.28], ["Eagles", 32.32], ["made", 32.54], ["it", 32.82], ["famous", 32.92], ["in", 33.18], ["2022.", 33.5], ["In", 34.8], ["2025,", 34.88], ["owners", 36.0], ["voted", 36.34], ["twenty-two", 36.64], ["to", 36.96], ["ten", 37.32], ["to", 37.58], ["ban", 37.76], ["pushing.", 37.98], ["It", 38.98], ["needed", 39.02], ["twenty-four.", 39.16], ["So", 40.28], ["it", 40.56], ["lived.", 40.68], ["Who", 41.24], ["runs", 41.24], ["it", 41.4], ["best:", 41.56], ["Buffalo.", 43.08], ["Through", 43.12], ["November", 43.28], ["8th,", 44.0], ["eleven", 44.2], ["for", 44.48], ["eleven,", 44.98], ["with", 45.1], ["six", 45.32], ["touchdowns.", 46.44], ["But", 46.44], ["even", 46.54], ["Josh", 46.62], ["Allen", 46.94], ["got", 47.32], ["stuffed", 47.54], ["at", 47.88], ["the", 48.2], ["one", 48.3], ["in", 48.46], ["New", 48.56], ["England", 48.7], ["this", 48.92], ["month.", 49.16], ["Send", 49.66], ["this", 49.8], ["to", 49.98], ["a", 50.12], ["Bills", 50.22], ["fan.", 50.38], ["Follow", 51.2], ["for", 51.4], ["more.", 51.6]];const CAP=[[0.0, "Buffalo reportedly"], [0.52, "voted to ban this play."], [2.76, "Then, through early November,"], [4.62, "they ran it"], [4.96, "eleven times,"], [6.0, "and never failed."], [7.18, "It's called"], [7.42, "the tush push."], [8.68, "A quarterback sneak,"], [9.8, "he runs straight ahead,"], [11.04, "and his own teammates"], [11.62, "shove him from behind."], [13.093, "The center snaps it,"], [14.3, "handing the ball back"], [15.14, "between his legs,"], [16.32, "and the line"], [16.7, "surges forward."], [18.0, "The quarterback"], [18.38, "grabs it behind him,"], [19.52, "and stays low."], [21.1, "Then usually"], [21.36, "two teammates push."], [23.46, "Why it works."], [24.48, "Those shoves add force,"], [25.74, "and a low body"], [26.56, "is really hard to lift."], [27.94, "When to call it."], [29.02, "Third or fourth down"], [29.86, "with about"], [30.04, "a yard to go,"], [31.12, "or right at the goal line."], [32.28, "The Eagles"], [32.54, "made it famous"], [33.18, "in 2022."], [34.8, "In 2025,"], [36.0, "owners voted"], [36.64, "22 to 10"], [37.58, "to ban pushing."], [38.98, "It needed 24."], [40.28, "So it lived."], [41.24, "Who runs it best:"], [42.05, "Buffalo."], [43.12, "Through November 8th,"], [44.2, "11 for 11,"], [45.1, "with six touchdowns."], [46.44, "But even Josh Allen"], [47.32, "got stuffed"], [47.88, "at the one"], [48.46, "in New England"], [48.92, "this month."], [49.66, "Send this"], [49.98, "to a Bills fan."], [51.2, "Follow for more."]];
+// PLAY BREAKDOWN #1: TUSH PUSH (v2). Top-down board, players in jerseys (city name + number), moving camera, one job at a time.
+const LAST=WORDS[WORDS.length-1][1]+.4,END=+(LAST+.45).toFixed(2),DURATION=+(END+1.9).toFixed(2),W=1080,H=1920,c=document.getElementById('c').getContext('2d');
+const wm=new Image();wm.src='file:///home/claude/bwassets/watermark.png';const endc=new Image();endc.src='file:///home/claude/bwassets/endcard-1080x1920.png';
+const OR='#FF762E',WH='#F4F4F4',YL='#FFD23F',RED='#E8384F';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,u)=>a+(b-a)*u;
+const wt=(w,n=1)=>{let k=0;for(const x of WORDS){if(x[0].toLowerCase().replace(/[^a-z0-9'-]/g,'')==w){k++;if(k==n)return x[1]}}return 0};
+const LN=[0];(()=>{const st=['buffalo','it\'s','the','why','when','the','who','send'];})();
+const SC=84;const X=x=>540+x*SC,Y=y=>880-y*SC; // world: yards -> px before the camera
+const OFF={jersey:'#00338D',num:'#FFFFFF',stripe:'#C60C30',helm:'#F4F4F4',hs:'#C60C30',city:'BUFFALO'};
+const DEF={jersey:'#F4F4F4',num:'#002244',stripe:'#C60C30',helm:'#B0B7BC',hs:'#002244',city:'NEW ENGLAND'};
+const O=[{id:'LT',n:70,x:-3.3,y:-.45},{id:'LG',n:64,x:-1.65,y:-.42},{id:'C',n:60,x:0,y:-.4},{id:'RG',n:66,x:1.65,y:-.42},{id:'RT',n:75,x:3.3,y:-.45},
+ {id:'TL',n:85,x:-4.95,y:-.5},{id:'TR',n:88,x:4.95,y:-.5},{id:'QB',n:9,x:0,y:-1.6},{id:'P1',n:28,x:-.75,y:-2.95},{id:'P2',n:33,x:.75,y:-2.95}];
+const D=[{n:97,x:-2.5,y:.4},{n:93,x:-.85,y:.36},{n:92,x:.85,y:.36},{n:99,x:2.5,y:.4},{n:91,x:-4.4,y:.42},{n:94,x:4.4,y:.42},{n:54,x:-1.7,y:2.9},{n:52,x:1.7,y:2.9},{n:24,x:0,y:4.6}];
+function T(txt,x,y,s,col,al='center',st=0,font='Anton'){c.font=s+'px '+font;c.textAlign=al;c.textBaseline='middle';if(st){c.lineJoin='round';c.lineWidth=st;c.strokeStyle='#0a0e13';c.strokeText(txt,x,y)}c.fillStyle=col;c.fillText(txt,x,y)}
+function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function player(px,py,k,num,face,glow,crouch=0,dim=0){const s=1-crouch*.14;c.save();c.translate(px,py);c.globalAlpha=1-dim*.6;
+ c.beginPath();c.ellipse(5,12,58*s,36*s,0,0,7);c.fillStyle='rgba(0,0,0,.35)';c.fill();
+ if(glow){c.beginPath();c.ellipse(0,2,76,56,0,0,7);c.fillStyle='rgba(255,118,46,.35)';c.fill();c.lineWidth=7;c.strokeStyle=OR;c.stroke()}
+ c.scale(s,s);c.rotate(face);
+ c.beginPath();c.arc(-50,24,11,0,7);c.arc(50,24,11,0,7);c.fillStyle=k.jersey;c.fill();c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.45)';c.stroke(); // mitten hands
+ c.fillStyle=k.jersey;rr(-56,-22,112,52,20);c.fill();c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.45)';c.stroke(); // jersey over the pads
+ c.fillStyle=k.stripe;c.fillRect(-56,-6,10,14);c.fillRect(46,-6,10,14); // sleeve stripes
+ c.beginPath();c.ellipse(0,-6,16,18,0,0,7);c.fillStyle=k.helm;c.fill();c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.5)';c.stroke(); // helmet from above
+ c.fillStyle=k.hs;c.fillRect(-3,-24,6,34);
+ c.rotate(-face);const f=Math.cos(face);
+ T(String(num),-32,(f>0?0:-2),27,k.num,'center',0);T(String(num),32,(f>0?0:-2),27,k.num,'center',0); // shoulder numbers
+ c.font=(k.city.length>8?'11px':'13px')+' Inter';c.textAlign='center';c.textBaseline='middle';c.fillStyle=k.num;c.fillText(k.city,0,f>0?21:-23); // city name on the jersey, clear of the helmet
+ c.restore();c.globalAlpha=1}
+function arrow(x1,y1,x2,y2,col,w=12,a=1){if(a<=0)return;const ex=lerp(x1,x2,a),ey=lerp(y1,y2,a),an=Math.atan2(ey-y1,ex-x1);c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.lineCap='round';
+ c.beginPath();c.moveTo(x1,y1);c.lineTo(ex-Math.cos(an)*w,ey-Math.sin(an)*w);c.stroke();c.beginPath();c.moveTo(ex+Math.cos(an)*w*.6,ey+Math.sin(an)*w*.6);c.lineTo(ex-Math.cos(an-.55)*w*2.6,ey-Math.sin(an-.55)*w*2.6);c.lineTo(ex-Math.cos(an+.55)*w*2.6,ey-Math.sin(an+.55)*w*2.6);c.closePath();c.fill();c.restore()}
+function bg(){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d131a');g.addColorStop(1,'#111a22');c.fillStyle=g;c.fillRect(0,0,W,H)}
+// camera: z = zoom, (fx,fy) = the yard point placed at screen (540, 900)
+function camOn(z,fx,fy){c.save();c.beginPath();c.rect(0,440,W,1290);c.clip();c.translate(540,900);c.scale(z,z);c.translate(-X(fx),-Y(fy))}
+function field(gl,togo){c.fillStyle='#1d5a33';c.fillRect(-1200,Y(14),3500,Y(-14)-Y(14));
+ for(let y=-14;y<=14;y++){c.fillStyle=y%2?'rgba(255,255,255,.035)':'rgba(0,0,0,.05)';c.fillRect(-1200,Y(y+1),3500,SC)}
+ c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=4;for(const y of[-10,-5,5,10]){c.beginPath();c.moveTo(-1200,Y(y));c.lineTo(2300,Y(y));c.stroke()}
+ for(let y=-14;y<14;y++)for(const x of[-3.1,3.1]){c.beginPath();c.moveTo(X(x)-10,Y(y));c.lineTo(X(x)+10,Y(y));c.stroke()}
+ if(gl>0){c.globalAlpha=gl;c.fillStyle='#174a8a';c.fillRect(-1200,Y(14),3500,Y(1)-Y(14));c.globalAlpha=gl*.5;T('END ZONE',540,Y(5),170,'rgba(255,255,255,.55)');c.globalAlpha=gl;c.strokeStyle='#fff';c.lineWidth=12;c.beginPath();c.moveTo(-1200,Y(1));c.lineTo(2300,Y(1));c.stroke();c.globalAlpha=1}
+ c.strokeStyle='rgba(80,160,255,.95)';c.lineWidth=8;c.beginPath();c.moveTo(-1200,Y(0));c.lineTo(2300,Y(0));c.stroke();
+ if(togo>0){c.globalAlpha=togo;c.strokeStyle=YL;c.lineWidth=9;c.beginPath();c.moveTo(-1200,Y(1));c.lineTo(2300,Y(1));c.stroke();c.globalAlpha=1}}
+// p = surge 0..1; o.stuff = 1 -> stopped short
+const GAIN=2.3;
+function players(p,o){const st=o.stuff||0,go=p*(1-st)*GAIN;
+ for(const d of D){const inn=Math.abs(d.x)<3&&d.y<2;let dy=d.y+(inn?go*.95:go*.35)-(inn?p*st*.75:0),dx=d.x*(1+p*.06);
+   if(o.whiff!=null&&d.n==92){const a=Math.sin(Math.PI*cl(o.whiff));dx=lerp(d.x,.15,a);dy=lerp(d.y,-1.05,a)}
+   if(o.lifter&&d.n==54){const a=ss(p/.45),b=ss((p-.45)/.4);dx=lerp(lerp(d.x,-.75,a),-2.6,b);dy=lerp(lerp(d.y,-1.95+go+.9,a),-1.95+go-.2,b)}
+   player(X(dx),Y(dy),DEF,d.n,Math.PI,o.lifter&&d.n==54&&p>.2&&p<.95,0,o.dimD||0)}
+ if(o.arrows)o.arrows(go);
+ for(const q of O){let y=q.y,x=q.x;const lm=!['QB','P1','P2'].includes(q.id);
+   if(lm)y+=go*.9;else if(q.id=='QB')y+=go+st*p*.15;else{const cz=ss(p/.22);y+=go+cz*.32+st*p*.15;x*=1-cz*.08}
+   const lit=o.lit&&o.lit.includes(q.id),cr=q.id=='QB'?(o.low||0):0;player(X(x),Y(y),OFF,q.n,0,lit,cr,o.dim&&!lit?o.dim:0)
+   if(o.pa&&(q.id=='P1'||q.id=='P2')){const sx=q.id=='P1'?-1:1;arrow(X(x+sx*.15),Y(y-.9),X(x*.6),Y(y+.25),OR,12)}}
+ const qy=O[7].y+go+st*p*.15;
+ if(o.ball!==0){let bx=0,by=qy+.75;if(o.snap!=null){by=lerp(-.25,qy+.75,ss(o.snap))}c.save();c.translate(X(bx),Y(by));c.rotate(-1.57);c.fillStyle='#8a4a22';c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.ellipse(0,0,18,12,0,0,7);c.fill();c.stroke();c.restore()}
+ if(o.yard&&qy+.75>1.0){const k=pop(o.t,o.yard);c.save();c.translate(X(1.8),Y(qy+1.3)-60);c.scale(k,k);chipW('GOT THE YARD',0,0,52,'#111',YL);c.restore()}
+ return qy}
+function head(a,b,col2=OR){T(a,540,205,a.length>14?(a.length>19?92:108):128,WH);if(b)T(b,540,335,b.length>20?72:92,col2)}
+function chipW(txt,x,y,s,col,bg){c.font=s+'px Anton';const w=c.measureText(txt).width+44;c.fillStyle=bg;rr(x-w/2,y-s*.7,w,s*1.4,18);c.fill();T(txt,x,y+2,s,col)}
+function pop(t,t0){return t<t0?0:t<t0+.14?1+.25*(1-(t-t0)/.14):1}
+function caption(t){if(t<1.5||t>=END)return;let k=-1;CAP.forEach((x,i)=>{if(t>=x[0]-.04)k=i});if(k<0)return;const s=CAP[k][1].toUpperCase().replace(/[.,:]/g,'');
+ const sz=s.length>20?64:72;c.font=sz+'px Anton';const w=c.measureText(s).width+64;c.fillStyle='rgba(8,12,17,.88)';rr(540-w/2,1390-sz*.75,w,sz*1.5,24);c.fill();T(s,540,1392,sz,WH)}
+// camera keyframes [t, z, fx, fy]; eased between neighbours
+function camAt(K,t){if(t<=K[0][0])return K[0].slice(1);for(let i=1;i<K.length;i++)if(t<=K[i][0]){const a=K[i-1],b=K[i],u=ss((t-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],u),lerp(a[2],b[2],u),lerp(a[3],b[3],u)]}return K[K.length-1].slice(1)}
+const LS=[0,wt('it\'s'),wt('center')-.1,wt('why'),wt('when'),wt('eagles')-.05,wt('who'),wt('send')];
+function seek(t){bg();
+ if(t<LS[1]){ // HOOK: frame 0 = big QB mid-shove, already moving; camera pulls wide by 2.5 s
+   const u=cl(t/1.6),p=.2+.8*(1-(1-u)*(1-u));const qy=O[7].y+p*GAIN;
+   const [z,fx,fy]=camAt([[0,2.15,0,-.9],[.6,2.0,0,-.3],[2.5,1.0,0,.9],[LS[1],1.08,0,.9]],t);
+   camOn(z,fx,fy);field(0,1);players(p,{t,yard:1.6,pa:1,lit:['QB','P1','P2']});
+   c.restore();
+   if(t<wt('then')-.05)head("BILLS' REPORTED VOTE:",'BAN THIS');
+   else{const t11=wt('eleven');const n=t<t11-.1?0:Math.min(11,1+Math.floor((t-t11+.1)/.16));T(n==11?'THEN: 11 FOR 11':'THEN...',540,190,118*(n==11?pop(t,t11+10*.16-.1):1),n==11?YL:WH);
+     for(let i=0;i<11;i++){const on=i<n;const x=212+i*65.5;c.beginPath();c.arc(x,305,25,0,7);c.fillStyle=on?YL:'rgba(255,255,255,.15)';c.fill();if(on){c.strokeStyle='#111';c.lineWidth=6;c.beginPath();c.moveTo(x-12,305);c.lineTo(x-3,315);c.lineTo(x+14,294);c.stroke()}}
+     T('2026 SEASON, THROUGH NOV 8',540,385,40,'rgba(244,244,244,.9)','center',0,'Inter')}
+ } else if(t<LS[2]){ // WHAT
+   const ts=wt('shove'),sh=ss((t-ts+.1)/1.0)*.55;const [z,fx,fy]=camAt([[LS[1],1.45,0,-1.2],[wt('sneak')+.2,1.75,0,-1.5],[wt('and',3),1.75,0,-1.5],[ts+.6,2.0,0,-2.0+sh]],t);
+   camOn(z,fx,fy);field(0,1);players(sh,Object.assign({lit:t>ts-.1?['QB','P1','P2']:t>wt('quarterback')?['QB']:[],arrows:g=>{
+     if(t>wt('straight')-.2&&t<ts-.1)arrow(X(0),Y(-1.4),X(0),Y(1.6),OR,14,ss((t-wt('straight')+.2)/.5));
+     }},{pa:t>ts-.1}));c.restore();
+   if(t>ts+.15){const k=pop(t,ts+.15);c.save();c.translate(540,1130);c.rotate(-.06);c.scale(k,k);chipW('YES, THIS IS LEGAL',0,0,64,'#111',YL);c.restore()}
+   head('THE TUSH PUSH',t>ts-.1?'TEAMMATES SHOVE HIM':t>wt('quarterback')?'QB SNEAK: RUN STRAIGHT AHEAD':null);
+ } else if(t<LS[3]){ // JOBS, one at a time, left on screen
+   const tc=wt('center'),tl=wt('line'),tq=wt('quarterback',2),tp=wt('two');
+   const [z,fx,fy]=camAt([[LS[2],1.6,0,-.9],[tc+.3,2.1,0,-1.1],[tl-.3,2.1,0,-1.1],[tl+.4,1.0,0,-.2],[tq-.3,1.0,0,-.2],[tq+.4,2.1,0,-1.9],[tp-.3,2.1,0,-1.9],[tp+.4,1.75,0,-2.6],[LS[3],1.6,0,-2.4]],t);
+   const lit=[];if(t<tl)lit.push('C');else if(t<tq)lit.push('LT','LG','C','RG','RT','TL','TR');else if(t<tp)lit.push('QB');else lit.push('P1','P2');
+   const tw=wt('stays');camOn(z,fx,fy);field(0,1);players(0,{whiff:t>tw+.1&&t<tw+1.3?(t-tw-.1)/1.2:null,lit,dim:.45,low:t>=tw?ss((t-tw)/.4):0,snap:t<tc+.2?0:ss((t-tc-.2)/1.4),arrows:()=>{
+     if(t>=tl-.1)for(const x of[-4.95,-3.3,-1.65,0,1.65,3.3,4.95])arrow(X(x),Y(-.1),X(x*1.04),Y(1.5),x?'#7fd3ff':YL,11,ss((t-tl+.1-.08*Math.abs(x))/.45));
+     if(t>=tq){const k=ss((t-tq)/.4);c.save();c.setLineDash([14,10]);c.strokeStyle=OR;c.lineWidth=6;c.beginPath();c.ellipse(X(0),Y(-1.95),74*k,58*k,0,0,7);c.stroke();c.restore()}
+     if(t>=tp){const a=ss((t-tp)/.45);arrow(X(-.75),Y(-4.1),X(-.25),Y(-2.6),OR,13,a);arrow(X(.75),Y(-4.1),X(.25),Y(-2.6),OR,13,a)}}});c.restore();
+   if(t>tw+.55&&t<tw+1.45){const k=pop(t,tw+.55);c.save();c.translate(760,1130);c.rotate(.06);c.scale(k,k);chipW('GRABS AIR',0,0,60,'#111',YL);c.restore()}
+   head('WHO DOES WHAT',t<tc?null:t<tl?'CENTER: SNAP (HAND IT BACK)':t<tq?'LINE: SURGE FORWARD':t<tp?'QB: GRAB IT, STAY LOW':'USUALLY 2 PUSHERS: SHOVE');
+ } else if(t<LS[4]){ // WHY: the whole push in slow motion
+   const p=ss((t-LS[3]-.1)/4.0);const qy=O[7].y+p*GAIN;camOn(1.4,0,-.5);field(0,1);
+   players(p,{t,yard:LS[3]+2.9,lifter:1,pa:1,lit:['QB','P1','P2'],low:1});c.restore();
+   T('SLOW MOTION',540,1270,34,'rgba(244,244,244,.7)','center',0,'Inter');head('WHY IT WORKS',t<wt('low')-.1?'MORE SHOVES = MORE FORCE':'LOW = HARD TO LIFT');
+ } else if(t<LS[5]){ // WHEN
+   const gl=ss((t-wt('goal')+.2)/.5);const [z,fx,fy]=camAt([[LS[4],1.0,0,1.2],[wt('yard')+.3,1.3,0,.4],[wt('goal')-.2,1.3,0,.4],[LS[5],1.05,0,1.5]],t);
+   camOn(z,fx,fy);field(gl,1);players(0,{lit:['QB']});
+   if(t>wt('third')-.2&&t<wt('goal')-.2){c.save();c.globalAlpha=ss((t-wt('third')+.2)/.3);chipW('YELLOW LINE = FIRST DOWN',540,Y(1)-60,46,'#111',YL);c.restore()}c.restore();
+   head('WHEN TO CALL IT',t<wt('goal')-.3?'3RD OR 4TH & 1':'OR AT THE GOAL LINE');
+ } else if(t<LS[6]){ // HISTORY + VOTE
+   camOn(1.0+.05*cl((t-LS[5])/9),0,.6);field(0,0);players(0,{dim:.7,dimD:.7});c.restore();c.fillStyle='rgba(8,12,17,.74)';c.fillRect(0,440,W,1290);
+   if(t<wt('in',2)-.05){head('MADE FAMOUS','BY THE EAGLES, 2022');const s=pop(t,LS[5]+.1);c.save();c.translate(540,880);c.scale(s,s);chipW('2022',0,0,150,'#111',WH);c.restore()}
+   else{head('2025 VOTE','BAN PUSHING THE RUNNER?',OR);
+     const tv=wt('twenty-two'),k=ss((t-tv+.2)/.8),kn=ss((t-wt('ten')+.1)/.5);
+     const bx=120,bw=840,by=760;c.fillStyle='rgba(255,255,255,.12)';rr(bx,by,bw,120,20);c.fill();
+     c.fillStyle='#2e7d4f';if(k>0){rr(bx,by,Math.max(40,bw*22/32*k),120,20);c.fill()}c.fillStyle='#8a2a35';if(kn>0){rr(bx+bw*22/32,by,bw*10/32*kn,120,20);c.fill()}
+     if(k>.3)T(Math.round(22*k)+' YES',bx+40,by+62,68,WH,'left');if(kn>.3)T('10 NO',bx+bw-30,by+62,58,WH,'right');
+     if(t>wt('ten')+.4){const s=pop(t,wt('ten')+.4);c.save();c.translate(200,by-120);c.scale(s,s);player(0,0,OFF,'',0,1);c.restore();chipW('BUFFALO (REPORTEDLY): YES',600,by-120,44,'#111',YL)}
+     if(t>wt('needed')-.1){const nx=bx+bw*24/32;c.strokeStyle=YL;c.lineWidth=8;c.beginPath();c.moveTo(nx,by-40);c.lineTo(nx,by+160);c.stroke();T('24 NEEDED',nx,by+215,62,YL)}
+     if(t>wt('lived')-.15){const s=pop(t,wt('lived')-.15);c.save();c.translate(540,1150);c.rotate(-.08);c.scale(s,s);c.strokeStyle=YL;c.lineWidth=12;rr(-300,-80,600,160,20);c.stroke();T('STILL LEGAL',0,4,110,YL);c.restore()}}
+ } else if(t<LS[7]){ // WHO RUNS IT BEST (slow-motion success), then the stop
+   const ts=wt('but');
+   if(t<ts){const p=ss((t-LS[6]-.2)/3.2);const qy=O[7].y+p*GAIN;camOn(lerp(1.2,1.4,ss((t-LS[6])/4)),0,-.4);field(0,1);players(p,{t,yard:LS[6]+2.4,pa:1,lit:['QB','P1','P2']});c.restore();
+     if(t<wt('eleven',2)-.1)head('WHO RUNS IT BEST','BUFFALO');else{T('BUFFALO: 11 FOR 11',540,205,112*pop(t,wt('eleven',2)-.1),YL);T(t>wt('six')-.1?'6 TOUCHDOWNS':'',540,335,92*pop(t,wt('six')-.1),WH)}
+     T('tushpush.fyi fan tracker: best rate + most tries, 2026 thru Nov 8',540,1482,32,'rgba(244,244,244,.9)','center',0,'Inter');
+   } else {const p=ss((t-ts-.1)/1.5);camOn(lerp(1.5,2.0,ss((t-ts)/2)),0,-1.0);field(1,0);players(p,{lit:['QB'],stuff:1});
+     if(t>wt('stuffed')){const s=pop(t,wt('stuffed'));c.save();c.translate(X(0),Y(-.9));c.scale(s,s);c.strokeStyle=RED;c.lineWidth=22;c.lineCap='round';c.beginPath();c.moveTo(-70,-70);c.lineTo(70,70);c.moveTo(70,-70);c.lineTo(-70,70);c.stroke();c.restore()}c.restore();
+     head('DEC 6, AT NEW ENGLAND','STUFFED AT THE 1',RED);T('Dec 6, 2026 · NBC Sports Boston',540,1482,32,'rgba(244,244,244,.9)','center',0,'Inter')}
+ } else { // SEND THIS
+   camOn(1.0,0,.6);field(0,1);players(1,{lit:['QB'],dim:.5,dimD:.5});c.restore();c.fillStyle='rgba(8,12,17,.55)';c.fillRect(0,0,W,H);
+   head('SEND THIS','TO A BILLS FAN',YL);
+ }
+ caption(t);
+ if(wm.complete)c.globalAlpha=.75,c.drawImage(wm,40,50,46*wm.width/wm.height,46),c.globalAlpha=1;
+ if(t>=END){const k=1+.06*(1-ss((t-END)/.3));c.save();c.translate(540,960);c.scale(k,k);c.drawImage(endc,-540,-960,1080,1920);c.restore()}
+}
+window.OPENER={DURATION,seek,ready:false};Promise.all([document.fonts.load('40px Anton'),document.fonts.load('40px Inter'),wm.decode(),endc.decode()]).then(()=>{seek(0);OPENER.ready=true});
+
+</script></body></html>

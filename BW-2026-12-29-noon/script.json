@@ -1,0 +1,145 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-29",
+ "slot": "noon",
+ "series": "Play Breakdown",
+ "pillar": "KNOWLEDGE",
+ "name": "Tush Push",
+ "title": "Tush Push: The Play Buffalo Reportedly Voted to Ban",
+ "hook": "Buffalo reportedly voted to ban this play. Then, through early November, they ran it eleven times, and never failed.",
+ "lines": [
+  "Buffalo reportedly voted to ban this play. Then, through early November, they ran it eleven times, and never failed.",
+  "It's called the tush push. A quarterback sneak, he runs straight ahead, and his own teammates shove him from behind.",
+  "The center snaps it, handing the ball back between his legs, and the line surges forward. The quarterback grabs it behind him, and stays low. Then usually two teammates push.",
+  "Why it works. Those shoves add force, and a low body is really hard to lift.",
+  "When to call it. Third or fourth down with about a yard to go, or right at the goal line.",
+  "The Eagles made it famous in 2022. In 2025, owners voted twenty-two to ten to ban pushing. It needed twenty-four. So it lived.",
+  "Who runs it best: Buffalo. Through November 8th, eleven for eleven, with six touchdowns. But even Josh Allen got stuffed at the one in New England this month.",
+  "Send this to a Bills fan. Follow for more."
+ ],
+ "narration": "Buffalo reportedly voted to ban this play. Then, through early November, they ran it eleven times, and never failed. It's called the tush push. A quarterback sneak, he runs straight ahead, and his own teammates shove him from behind. The center snaps it, handing the ball back between his legs, and the line surges forward. The quarterback grabs it behind him, and stays low. Then usually two teammates push. Why it works. Those shoves add force, and a low body is really hard to lift. When to call it. Third or fourth down with about a yard to go, or right at the goal line. The Eagles made it famous in 2022. In 2025, owners voted twenty-two to ten to ban pushing. It needed twenty-four. So it lived. Who runs it best: Buffalo. Through November 8th, eleven for eleven, with six touchdowns. But even Josh Allen got stuffed at the one in New England this month. Send this to a Bills fan. Follow for more.",
+ "scenes": [
+  {
+   "t": "0-4",
+   "vo": "line 0",
+   "visual": "frame 0: zoomed on QB #9 and two pushers mid-shove with the yellow line and New England D-line being driven back; pulls wide by 2.5 s; THEN... counter fills to 11 FOR 11 with '2026 season, through Nov 8'",
+   "on_screen": "BILLS' REPORTED VOTE: BAN THIS"
+  },
+  {
+   "t": "4-8",
+   "vo": "line 1",
+   "visual": "freeze the pile; QB lit orange, two pushers drawn behind",
+   "on_screen": "THE TUSH PUSH"
+  },
+  {
+   "t": "8-18",
+   "vo": "line 2",
+   "visual": "jobs added one at a time and left on screen: center arrow, line surge arrows, QB low, two pusher arrows",
+   "on_screen": "one label at a time: CENTER / LINE / QUARTERBACK / PUSHERS"
+  },
+  {
+   "t": "18-22",
+   "vo": "line 3",
+   "visual": "static camera, 4 s slow-motion push gains the yard (ball past the yellow line, GOT THE YARD), defender #54 tries to lift #9 and slides off",
+   "on_screen": "MORE FORCE, STAYS LOW"
+  },
+  {
+   "t": "22-26",
+   "vo": "line 4",
+   "visual": "down & distance chip 3RD/4TH & 1, goal line",
+   "on_screen": "3RD OR 4TH & 1; YELLOW LINE = FIRST DOWN"
+  },
+  {
+   "t": "26-32",
+   "vo": "line 5",
+   "visual": "vote bar 22 YES / 10 NO, 24 NEEDED, Buffalo jersey on the YES side tagged BUFFALO (REPORTEDLY): YES, STILL LEGAL stamp",
+   "on_screen": "22-10. NEEDED 24."
+  },
+  {
+   "t": "32-43",
+   "vo": "line 6",
+   "visual": "whole play in slow motion in Bills colors, 11/11 counter with 11 trophies, then one red X for Dec 6 at New England",
+   "on_screen": "WHO RUNS IT BEST / BUFFALO; BUFFALO: 11 FOR 11 / 6 TOUCHDOWNS; source line 'tushpush.fyi fan tracker: best rate + most tries, 2026 thru Nov 8'"
+  },
+  {
+   "t": "43-47",
+   "vo": "line 7",
+   "visual": "Send this to a Bills fan card, then end card",
+   "on_screen": "SEND THIS TO A BILLS FAN"
+  }
+ ],
+ "caption": "Buffalo reportedly voted to ban pushing the ball carrier in May 2025 (the vote failed 22-10, 24 needed). Then the Bills went 11 for 11 on the tush push this season, 6 TDs, through Nov 8 (tushpush.fyi tracker). Josh Allen did get stopped at the 1 in New England on Dec 6.\nSend this to a Bills fan.\nA new football breakdown every Tuesday, Thursday and Saturday.\nPlays are original drawings. Voice is AI-generated.",
+ "hashtags": [
+  "#bills",
+  "#tushpush",
+  "#nfl",
+  "#football",
+  "#playbreakdown"
+ ],
+ "post_time": "TT 12:00 / YT 18:45",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "QB takes snap under center, line drives forward, usually two players push from behind",
+   "url": "https://sports.yahoo.com/shove-eagles-signature-tush-push-103800895.html",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "modified QB sneak, line plunges forward, two players pushing him from behind",
+   "url": "https://whyy.org/articles/tush-push-eagles-nfl-controversial-play/",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "extra force from pushers; low body hard for defenders to lift",
+   "url": "https://whyy.org/articles/philadelphia-eagles-tush-push-brotherly-shove-super-bowl",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Eagles solidified it in their playbook in 2022",
+   "url": "https://whyy.org/articles/tush-push-eagles-nfl-controversial-play/",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Packers proposal to ban pushing ball carriers failed 22 yes, 10 no, 24 needed, May 2025",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/tush-push-remains-legal-ban-on-pushing-ball-carriers-fails",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "vote date May 21, 2025",
+   "url": "https://www.cbssports.com/nfl/news/tush-push-vote-play-survives-potential-ban-in-nfl-after-packers-proposal-comes-up-short",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Bills listed as voting Ban (reportedly); SI's 10 no votes exclude Buffalo",
+   "url": "https://www.inquirer.com/eagles/tush-push-ban-nfl-rules-proposal-20260223.html",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "the 10 teams that voted against the ban (Bills not among them)",
+   "url": "https://www.si.com/nfl/all-10-nfl-teams-that-voted-against-tush-push-ban",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Bills 11 of 11, 6 TDs, most attempts, 2026 season, last updated Nov 8, 2026; tracker counts snap-taker up the middle with a push from behind, 2 yards or less, 3rd/4th down or 1st/2nd inside the 5",
+   "url": "https://tushpush.fyi/team-stats",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Josh Allen stopped on 3rd and 4th down from the 1 at New England, Dec 6, 2026, called a tush push",
+   "url": "https://www.nbcsportsboston.com/nfl/new-england-patriots/analytics-bills-fourth-down-decision-josh-allen/818033/?amp=1",
+   "checked": "2026-12-29"
+  }
+ ],
+ "notes": "Scout round 1 (Mesh 7, Tampa 2 6, Duo/OZ 5: no 2026 number found) -> switched to Tush Push (run play) with a sourced 2026 tracker number. Rotation: run play first.",
+ "product": null,
+ "pauses": [
+  0.1,
+  0.1,
+  0.1,
+  0.1,
+  0.1,
+  0.1,
+  0.1,
+  0.1
+ ]
+}
