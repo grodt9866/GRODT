@@ -9,7 +9,8 @@ Templates: `lifeline/` (self-retracting lifeline) and `saw-brake/` (table saw th
 6. Render: `FAST=1 node rend.mjs fr range 0 N 1 & node rend.mjs fr range 0 N 1; wait` (FAST does the blurred frames, the other the still ones; finished frames are skipped, so delete only the changed ones to redo them). Allow 45-75 minutes on 2 cores.
 
 What made these work:
-- The tool does its most surprising thing in the first 3 seconds, then we go back and explain it.
+- FIRST the whole, uncut tool on an everyday job, its name, why you'd care and how to read or set it; only then the cutaway (Kai, Dec 28, 2026; short.md, PLAIN ENGLISH FIRST).
+- The tool does its most surprising thing in the first 3 seconds, on that whole-tool shot.
 - One part per shot, a new shot every 2-4 s, always moving in. Orange body, steel parts, brass for the part that matters.
 - Cut the front away, paint the cut edge orange. Nothing floats: hinge it, bolt it or push it with something.
 - Slow the key moment right down and put the SUPER SLOW-MO tag on it when the voice gives a real speed.
