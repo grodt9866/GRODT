@@ -1,0 +1,2 @@
+python3 slides.py; for i in 1 2 3 4 5; do google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1350 --screenshot=slide$i.png file://$PWD/s$i.html 2>/dev/null; done
+ffmpeg -loglevel error -y -i slide1.png -i slide2.png -i slide3.png -i slide4.png -i slide5.png -filter_complex "[0]scale=640:-1[a];[1]scale=640:-1[b];[2]scale=640:-1[c];[3]scale=640:-1[d];[4]scale=640:-1[e];[a][b][c]hstack=3[t];[d][e]hstack,pad=1920:800[u];[t][u]vstack" sheet.png
