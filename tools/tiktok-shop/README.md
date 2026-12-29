@@ -4,6 +4,14 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 ---
 # TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## AS MANY TRIES AS IT TAKES (Kai, Dec 29, 2026: "We need to try as many times as we need to get it posted"). WINS over every line below, and in the task prompt, that limits rounds or tries
+- **No limit on rounds.** This removes "up to 2 extra rounds" and "at most 2 rounds per video". While the slot is empty, keep fixing and re-scoring. Every round needs a real change to what the last review named; the same cut never goes to a new reviewer for a better number.
+- **All the credits go to the earliest empty slot until it passes.** The next slot gets credits only after that. Before take 2, write the cause and what changes in the picture, as always.
+- **A take fails:** redo it if the cause is clear and the still can fix it, else go to the next proven product in the same run. A failed product changes the product, never ends the run.
+- **No credits left for a clip:** do the free work: fix cuts whose raw clip passed product accuracy, then make and check the stills and prompt for the next take, so the next batch of credits is spent in the run's first minutes. The next run carries on from the log.
+- **A run may stop only when** the slot is filled, the slot's time is too close to schedule, or credits AND free fixes are both used up. Log how many takes and rounds were made and which of the three it was.
+- **Not changed:** raw 7+, product accuracy, preflight, both TikTok checks, the product link, the violation stop, 72 hours between posts of one product, and never buying credits. More tries, never a lower bar.
+
 ## TWO SHOP VIDEOS A DAY AGAIN: 6 AM AND 6 PM (Kai, Dec 28, 2026, 10:16 PM: picked "Shop at 6 AM and 6 PM. Two a day again, both with the backup rule."). WINS over "ONE SHOP VIDEO A DAY" and every line below that says one video, 6 PM only, or an empty 6 AM is correct
 - **Fill the EARLIEST EMPTY slot, 6 AM or 6 PM.** The 10:53 PM run works on tomorrow 6 AM, then tomorrow 6 PM. The 9:53 AM run works on today 6 PM, then tomorrow 6 AM. Leave a video that is already scheduled where it is (another session's Tue Dec 29 6 PM blower included). Everything below about "the 6 PM slot" holds for both.
 - **Both slots have the backup:** `fallback.py` books a normal Short at 6 AM (it looks from 3 AM) and at 6 PM (from 2 PM) when no shop video holds that slot. Mark what you schedule in slots.json: `"<YYYY-MM-DD> 6AM": "shop"` for the morning, `"<YYYY-MM-DD>": "shop"` for 6 PM, and push at once. Log "slot" as "6AM" or "6PM". Swapping out a booked stand-in: before 5:30 AM or 5:30 PM, same steps as below.
