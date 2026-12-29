@@ -638,6 +638,30 @@
    "product_id": "1732934753519833921",
    "result": "NOT STARTED. Dec 28, 10:50 PM: after the blower passed, 28 Flow credits were left for the tape (lane 1, in-use test: tape pulled out and hooked on a board end, new scene, not framing or the snowy deck). TikTok showed a 'Verify to continue' slider puzzle on the tape's listing page; left untouched in Kai's Chrome (no permission tool in this run), Kai notified. Listing price, stock (was 14 on Dec 20) and seller photo not re-read. Next run: read the listing first, then make it",
    "audrey": "not run"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "6AM",
+   "product": "STAGEEK 3 pack mechanical carpenter pencils with sharpener",
+   "product_id": "1732163448077717706",
+   "price": "13.98 (Studio showcase, Dec 28 11 PM; listing page behind TikTok's puzzle, no sale line, no shipping claim)",
+   "listing_claims": [
+    "3 pack",
+    "mechanical carpenter pencils",
+    "heavy duty"
+   ],
+   "scene": "backyard with a new wooden privacy fence being built, light snow, overcast sky",
+   "motion": "one yellow pencil held up at a slow walk along the fence (Omni 1.2 Flash 720p 8 s, 24 credits, prompt pencil-fence); raw clip cropped 1.45x from the top so captions clear the cap",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Your old carpenter pencil, upgraded.",
+   "seed": 73,
+   "inspiration": "Studio Inspiration has no tools category; TikTok search 'mechanical carpenter pencil' (likes as shown on cards): Elijah Lee 'If you've ever struggled to mark inside a deep hole...' 15K, tooldropguy 'Anyone else have issues with Pica pencils falling out?' 1287, Built With Tools 'Have you seen a better construction pencil?' 153. Took: a job-site problem or curiosity hook, product big in hand from frame one, short plain close",
+   "script_source": "own (Symphony at ads.tiktok.com showed Log in: script tool not reachable)",
+   "narration": "Your old carpenter pencil, upgraded. A STAGEEK mechanical pencil, heavy duty. Three-pack, under fourteen dollars. Tap the link.",
+   "music": "none (not uploaded)",
+   "audrey": "R1 5.65 raw (5.7), ai_giveaway cap, product accuracy FAIL: the small STAGEEK print on the black neck reads STAGGEK in every frame (the big clip print is right; my own pre-Audrey crop missed it). Not rounded",
+   "check": "not reached",
+   "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Clip banned. 4 Flow credits left after the take, so no redo tonight (next 50 arrive ~10:22 PM Dec 29). Dec 29 6 AM shop slot empty; fallback.py books a stand-in Short from 3 AM. Tape measure 48-22-1025M is no longer in the showcase (search by name and ID found nothing), so lane 1 moves to the pencils. Next pencil take: name or turn the neck print, crop it at 4x from the raw clip first; hook with a listing-backed problem; show or don't say '3-pack'"
   }
  ],
  "sellers": {
