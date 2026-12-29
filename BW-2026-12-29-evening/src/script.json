@@ -1,0 +1,169 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-29",
+ "slot": "evening",
+ "series": "Team Slander",
+ "pillar": "ENTERTAINMENT",
+ "look": "THE CAST (video/kit/cast): smooth cartoon fan in a green-and-gold GREEN BAY jersey who ages from baby to 30, night stadium, one taped pennant kept the whole way",
+ "name": "Packers",
+ "title": "Packers: A Christmas Gift for the Bears",
+ "hook": "His Packers gave the Bears a Christmas present: a playoff spot. Twenty-one to nineteen.",
+ "lines": [
+  "His Packers gave the Bears a Christmas present: a playoff spot. Twenty-one to nineteen.",
+  "At one, his Packers are eleven-point Super Bowl favorites. They lose to Denver.",
+  "At seven, the Eagles need fourth and twenty-six. They get it. Eagles win in overtime.",
+  "At eighteen, up twelve in the NFC title game. An onside kick bounces off a Packer's helmet. Seattle wins in overtime.",
+  "At nineteen, a Hail Mary at the buzzer forces overtime. Arizona scores first anyway.",
+  "At twenty-four, down eight, first and goal. Three incompletions, then a field goal. They never get the ball back.",
+  "At twenty-five, a blocked punt at home. They lose thirteen to ten on the last play.",
+  "At twenty-nine, up eighteen on the Bears at halftime. Bears win.",
+  "At thirty, up seventeen on Buffalo. They lose by three. Then Christmas.",
+  "Another gift for the Bears. Same pennant. More tape.",
+  "Send this to a Packers fan. Follow for more."
+ ],
+ "pauses": [
+  0.08,
+  0.08,
+  0.08,
+  0.08,
+  0.08,
+  0.08,
+  0.08,
+  0.35,
+  0.08,
+  0.08
+ ],
+ "notes": "Fan born July 1996; ages = completed years: SB XXXII Jan 25 1998 = 1; 4th-and-26 Jan 11 2004 = 7; NFC title at Seattle Jan 18 2015 = 18; Arizona Jan 16 2016 = 19; NFC title vs Tampa Jan 24 2021 = 24; 49ers Jan 22 2022 = 25; Bears wild card Jan 10 2026 = 29; Bills Dec 13 2026 = 30; Bears Dec 25 2026 = 30. Atlas pre APPROVED (Dec 29): no game clock on the 2021 beat; score cards show Packers' outcome in words (LOST). Hook = Hunter #1 (17/20). Opponent players drawn as generic helmets in team colors, no logos.",
+ "caption": "Christmas: Bears 21, Packers 19, and Chicago clinched a playoff spot. His Packers also lost Super Bowl XXXII as 11-point favorites, gave up 4th-and-26, lost a 19-7 NFC title lead after an onside kick, kicked a field goal down 8 in another NFC title game, blew 21-3 to the Bears in January and 30-13 to Buffalo this month.\nSend this to a Packers fan.\nWorst one: 4th-and-26 or the onside kick?\nA new team gets roasted every night.\nPlays are original drawings. Voice is AI-generated.",
+ "hashtags": [
+  "#packers",
+  "#greenbaypackers",
+  "#nfl",
+  "#football",
+  "#teamslander"
+ ],
+ "post_time": "TT 00:00 (Dec 30)",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "Dec 25 2026: Bears 21, Packers 19 at Chicago; Bears clinched a playoff berth; Packers' 2-pt try failed; Packers 8-7",
+   "url": "https://chicago.suntimes.com/bears/2026/12/25/bears-packers-rivalry-caleb-williams-ben-johnson-zaire-franklin-kyle-monongai",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Bears clinch playoff berth with win over Packers",
+   "url": "https://nfl.com/news/bears-lions-clinch-playoff-berths-packers-loss",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Super Bowl XXXII Jan 25 1998: Packers 11-point favorites, Broncos won 31-24",
+   "url": "https://en.wikipedia.org/wiki/Super_Bowl_XXXII",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Jan 11 2004 divisional: Eagles converted 4th-and-26, won 20-17 in OT",
+   "url": "https://en.wikipedia.org/wiki/2003%E2%80%9304_NFL_playoffs",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Jan 18 2015 NFC title: Packers led 19-7, onside kick bounced off Bostick's helmet, Seattle won 28-22 OT",
+   "url": "https://en.wikipedia.org/wiki/2014_NFC_Championship_Game",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Jan 16 2016 at Arizona: Hail Mary tied 20-20 as time expired; Cardinals won 26-20 on first OT possession",
+   "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_NFL_playoffs",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Jan 24 2021 NFC title: down 31-23, first and goal at the 8, three incompletions, 26-yd FG to 31-26, Bucs ran out the clock",
+   "url": "https://en.wikipedia.org/wiki/2020_NFC_Championship_Game",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Jan 22 2022 divisional at Lambeau: blocked punt TD, 49ers won 13-10 on FG as time expired",
+   "url": "https://en.wikipedia.org/wiki/2021%E2%80%9322_NFL_playoffs",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Jan 10 2026 wild card at Chicago: Packers led 21-3 at half, lost 31-27",
+   "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_NFL_playoffs",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Dec 13 2026: Packers led Bills 30-13, lost 40-37",
+   "url": "https://www.foxsports.com/articles/nfl/josh-allen-bills-overcome-17point-deficit-to-beat-packers-4037",
+   "checked": "2026-12-29"
+  }
+ ],
+ "product": null,
+ "narration": "His Packers gave the Bears a Christmas present: a playoff spot. Twenty-one to nineteen. At one, his Packers are eleven-point Super Bowl favorites. They lose to Denver. At seven, the Eagles need fourth and twenty-six. They get it. Eagles win in overtime. At eighteen, up twelve in the NFC title game. An onside kick bounces off a Packer's helmet. Seattle wins in overtime. At nineteen, a Hail Mary at the buzzer forces overtime. Arizona scores first anyway. At twenty-four, down eight, first and goal. Three incompletions, then a field goal. They never get the ball back. At twenty-five, a blocked punt at home. They lose thirteen to ten on the last play. At twenty-nine, up eighteen on the Bears at halftime. Bears win. At thirty, up seventeen on Buffalo. They lose by three. Then Christmas. Another gift for the Bears. Same pennant. More tape. Send this to a Packers fan. Follow for more.",
+ "scenes": [
+  {
+   "t": "line 0",
+   "vo": "His Packers gave the Bears a Christmas present: a playoff spot. Twenty-one to nineteen.",
+   "visual": "Night stadium, Bears fans in navy and orange celebrate; the 30-year-old Packers fan in green and gold freezes, then slumps, holding his pennant. Headline CHRISTMAS GIFT: A PLAYOFF SPOT; board BEARS 21 PACKERS 19",
+   "on_screen": ""
+  },
+  {
+   "t": "line 1",
+   "vo": "At one, his Packers are eleven-point Super Bowl favorites. They lose to Denver.",
+   "visual": "Baby fan in tiny Green Bay jersey, new pennant; board SUPER BOWL 31-24 DENVER",
+   "on_screen": ""
+  },
+  {
+   "t": "line 2",
+   "vo": "At seven, the Eagles need fourth and twenty-six. They get it. Eagles win in overtime.",
+   "visual": "Kid fan; board 4TH & 26; Eagles-colored player catches, kid's pennant droops",
+   "on_screen": ""
+  },
+  {
+   "t": "line 3",
+   "vo": "At eighteen, up twelve in the NFC title game. An onside kick bounces off a Packer's helmet. Seattle wins in overtime.",
+   "visual": "Teen fan; onside kick bounces off a green helmet; board 19-7 then LOST 22-28 OT; pennant first rip",
+   "on_screen": ""
+  },
+  {
+   "t": "line 4",
+   "vo": "At nineteen, a Hail Mary at the buzzer forces overtime. Arizona scores first anyway.",
+   "visual": "Teen at 19; Hail Mary ball flies, board 20-20, then LOST 20-26 OT",
+   "on_screen": ""
+  },
+  {
+   "t": "line 5",
+   "vo": "At twenty-four, down eight, first and goal. Three incompletions, then a field goal. They never get the ball back.",
+   "visual": "Adult fan; three incomplete balls drop; kicker kicks; board 26-31 LOST",
+   "on_screen": ""
+  },
+  {
+   "t": "line 6",
+   "vo": "At twenty-five, a blocked punt at home. They lose thirteen to ten on the last play.",
+   "visual": "Adult fan; punt blocked; board LOST 10-13 on last play; tape on pennant",
+   "on_screen": ""
+  },
+  {
+   "t": "line 7",
+   "vo": "At twenty-nine, up eighteen on the Bears at halftime. Bears win.",
+   "visual": "29: halftime board PACKERS 21 BEARS 3 flips to LOST 27-31",
+   "on_screen": ""
+  },
+  {
+   "t": "line 8",
+   "vo": "At thirty, up seventeen on Buffalo. They lose by three. Then Christmas.",
+   "visual": "30: board 30-13 flips to LOST 37-40; then Christmas snow",
+   "on_screen": ""
+  },
+  {
+   "t": "line 9",
+   "vo": "Another gift for the Bears. Same pennant. More tape.",
+   "visual": "Callback: Bears fans celebrate, he tapes the pennant again",
+   "on_screen": ""
+  },
+  {
+   "t": "line 10",
+   "vo": "Send this to a Packers fan. Follow for more.",
+   "visual": "End: SEND THIS TO A PACKERS FAN, end card FOLLOW FOR MORE",
+   "on_screen": ""
+  }
+ ]
+}

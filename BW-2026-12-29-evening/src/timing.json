@@ -1,0 +1,837 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "His Packers gave the Bears a Christmas present: a playoff spot. Twenty-one to nineteen.",
+   "start": 0.0,
+   "end": 4.187
+  },
+  {
+   "i": 1,
+   "text": "At one, his Packers are eleven-point Super Bowl favorites. They lose to Denver.",
+   "start": 4.267,
+   "end": 8.474
+  },
+  {
+   "i": 2,
+   "text": "At seven, the Eagles need fourth and twenty-six. They get it. Eagles win in overtime.",
+   "start": 8.554,
+   "end": 12.968
+  },
+  {
+   "i": 3,
+   "text": "At eighteen, up twelve in the NFC title game. An onside kick bounces off a Packer's helmet. Seattle wins in overtime.",
+   "start": 13.048,
+   "end": 19.491
+  },
+  {
+   "i": 4,
+   "text": "At nineteen, a Hail Mary at the buzzer forces overtime. Arizona scores first anyway.",
+   "start": 19.571,
+   "end": 24.508
+  },
+  {
+   "i": 5,
+   "text": "At twenty-four, down eight, first and goal. Three incompletions, then a field goal. They never get the ball back.",
+   "start": 24.588,
+   "end": 30.447
+  },
+  {
+   "i": 6,
+   "text": "At twenty-five, a blocked punt at home. They lose thirteen to ten on the last play.",
+   "start": 30.527,
+   "end": 34.67
+  },
+  {
+   "i": 7,
+   "text": "At twenty-nine, up eighteen on the Bears at halftime. Bears win.",
+   "start": 34.75,
+   "end": 38.377
+  },
+  {
+   "i": 8,
+   "text": "At thirty, up seventeen on Buffalo. They lose by three. Then Christmas.",
+   "start": 38.727,
+   "end": 42.755
+  },
+  {
+   "i": 9,
+   "text": "Another gift for the Bears. Same pennant. More tape.",
+   "start": 42.835,
+   "end": 45.386
+  },
+  {
+   "i": 10,
+   "text": "Send this to a Packers fan. Follow for more.",
+   "start": 45.466,
+   "end": 47.813
+  }
+ ],
+ "words": [
+  {
+   "w": "His",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "Packers",
+   "t": 0.08,
+   "line": 0
+  },
+  {
+   "w": "gave",
+   "t": 0.28,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 0.66,
+   "line": 0
+  },
+  {
+   "w": "Bears",
+   "t": 0.82,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "t": 0.98,
+   "line": 0
+  },
+  {
+   "w": "Christmas",
+   "t": 1.18,
+   "line": 0
+  },
+  {
+   "w": "present:",
+   "t": 1.18,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "t": 1.38,
+   "line": 0
+  },
+  {
+   "w": "playoff",
+   "t": 2.18,
+   "line": 0
+  },
+  {
+   "w": "spot.",
+   "t": 2.18,
+   "line": 0
+  },
+  {
+   "w": "Twenty-one",
+   "t": 2.46,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "t": 3.12,
+   "line": 0
+  },
+  {
+   "w": "nineteen.",
+   "t": 3.34,
+   "line": 0
+  },
+  {
+   "w": "At",
+   "t": 4.267,
+   "line": 1
+  },
+  {
+   "w": "one,",
+   "t": 4.36,
+   "line": 1
+  },
+  {
+   "w": "his",
+   "t": 4.86,
+   "line": 1
+  },
+  {
+   "w": "Packers",
+   "t": 4.96,
+   "line": 1
+  },
+  {
+   "w": "are",
+   "t": 5.2,
+   "line": 1
+  },
+  {
+   "w": "eleven-point",
+   "t": 5.52,
+   "line": 1
+  },
+  {
+   "w": "Super",
+   "t": 5.8,
+   "line": 1
+  },
+  {
+   "w": "Bowl",
+   "t": 6.44,
+   "line": 1
+  },
+  {
+   "w": "favorites.",
+   "t": 6.72,
+   "line": 1
+  },
+  {
+   "w": "They",
+   "t": 7.52,
+   "line": 1
+  },
+  {
+   "w": "lose",
+   "t": 7.58,
+   "line": 1
+  },
+  {
+   "w": "to",
+   "t": 7.74,
+   "line": 1
+  },
+  {
+   "w": "Denver.",
+   "t": 7.98,
+   "line": 1
+  },
+  {
+   "w": "At",
+   "t": 8.6,
+   "line": 2
+  },
+  {
+   "w": "seven,",
+   "t": 8.64,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 9.2,
+   "line": 2
+  },
+  {
+   "w": "Eagles",
+   "t": 9.26,
+   "line": 2
+  },
+  {
+   "w": "need",
+   "t": 9.5,
+   "line": 2
+  },
+  {
+   "w": "fourth",
+   "t": 9.74,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "t": 10.02,
+   "line": 2
+  },
+  {
+   "w": "twenty-six.",
+   "t": 10.32,
+   "line": 2
+  },
+  {
+   "w": "They",
+   "t": 11.2,
+   "line": 2
+  },
+  {
+   "w": "get",
+   "t": 11.3,
+   "line": 2
+  },
+  {
+   "w": "it.",
+   "t": 11.5,
+   "line": 2
+  },
+  {
+   "w": "Eagles",
+   "t": 11.98,
+   "line": 2
+  },
+  {
+   "w": "win",
+   "t": 11.98,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 12.24,
+   "line": 2
+  },
+  {
+   "w": "overtime.",
+   "t": 12.38,
+   "line": 2
+  },
+  {
+   "w": "At",
+   "t": 13.08,
+   "line": 3
+  },
+  {
+   "w": "eighteen,",
+   "t": 13.14,
+   "line": 3
+  },
+  {
+   "w": "up",
+   "t": 13.78,
+   "line": 3
+  },
+  {
+   "w": "twelve",
+   "t": 13.86,
+   "line": 3
+  },
+  {
+   "w": "in",
+   "t": 14.14,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 14.38,
+   "line": 3
+  },
+  {
+   "w": "NFC",
+   "t": 14.48,
+   "line": 3
+  },
+  {
+   "w": "title",
+   "t": 14.66,
+   "line": 3
+  },
+  {
+   "w": "game.",
+   "t": 15.1,
+   "line": 3
+  },
+  {
+   "w": "An",
+   "t": 15.7,
+   "line": 3
+  },
+  {
+   "w": "onside",
+   "t": 15.72,
+   "line": 3
+  },
+  {
+   "w": "kick",
+   "t": 16.1,
+   "line": 3
+  },
+  {
+   "w": "bounces",
+   "t": 16.3,
+   "line": 3
+  },
+  {
+   "w": "off",
+   "t": 16.66,
+   "line": 3
+  },
+  {
+   "w": "a",
+   "t": 16.98,
+   "line": 3
+  },
+  {
+   "w": "Packer's",
+   "t": 17.1,
+   "line": 3
+  },
+  {
+   "w": "helmet.",
+   "t": 17.36,
+   "line": 3
+  },
+  {
+   "w": "Seattle",
+   "t": 18.22,
+   "line": 3
+  },
+  {
+   "w": "wins",
+   "t": 18.34,
+   "line": 3
+  },
+  {
+   "w": "in",
+   "t": 18.7,
+   "line": 3
+  },
+  {
+   "w": "overtime.",
+   "t": 18.9,
+   "line": 3
+  },
+  {
+   "w": "At",
+   "t": 19.6,
+   "line": 4
+  },
+  {
+   "w": "nineteen,",
+   "t": 19.64,
+   "line": 4
+  },
+  {
+   "w": "a",
+   "t": 20.4,
+   "line": 4
+  },
+  {
+   "w": "Hail",
+   "t": 20.48,
+   "line": 4
+  },
+  {
+   "w": "Mary",
+   "t": 20.68,
+   "line": 4
+  },
+  {
+   "w": "at",
+   "t": 20.92,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 21.18,
+   "line": 4
+  },
+  {
+   "w": "buzzer",
+   "t": 21.26,
+   "line": 4
+  },
+  {
+   "w": "forces",
+   "t": 21.62,
+   "line": 4
+  },
+  {
+   "w": "overtime.",
+   "t": 21.9,
+   "line": 4
+  },
+  {
+   "w": "Arizona",
+   "t": 23.12,
+   "line": 4
+  },
+  {
+   "w": "scores",
+   "t": 23.12,
+   "line": 4
+  },
+  {
+   "w": "first",
+   "t": 23.44,
+   "line": 4
+  },
+  {
+   "w": "anyway.",
+   "t": 23.74,
+   "line": 4
+  },
+  {
+   "w": "At",
+   "t": 24.62,
+   "line": 5
+  },
+  {
+   "w": "twenty-four,",
+   "t": 24.66,
+   "line": 5
+  },
+  {
+   "w": "down",
+   "t": 25.52,
+   "line": 5
+  },
+  {
+   "w": "eight,",
+   "t": 25.6,
+   "line": 5
+  },
+  {
+   "w": "first",
+   "t": 26.12,
+   "line": 5
+  },
+  {
+   "w": "and",
+   "t": 26.22,
+   "line": 5
+  },
+  {
+   "w": "goal.",
+   "t": 26.46,
+   "line": 5
+  },
+  {
+   "w": "Three",
+   "t": 27.14,
+   "line": 5
+  },
+  {
+   "w": "incompletions,",
+   "t": 27.16,
+   "line": 5
+  },
+  {
+   "w": "then",
+   "t": 28.26,
+   "line": 5
+  },
+  {
+   "w": "a",
+   "t": 28.28,
+   "line": 5
+  },
+  {
+   "w": "field",
+   "t": 28.36,
+   "line": 5
+  },
+  {
+   "w": "goal.",
+   "t": 28.52,
+   "line": 5
+  },
+  {
+   "w": "They",
+   "t": 28.78,
+   "line": 5
+  },
+  {
+   "w": "never",
+   "t": 29.1,
+   "line": 5
+  },
+  {
+   "w": "get",
+   "t": 29.4,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "t": 29.7,
+   "line": 5
+  },
+  {
+   "w": "ball",
+   "t": 29.82,
+   "line": 5
+  },
+  {
+   "w": "back.",
+   "t": 29.98,
+   "line": 5
+  },
+  {
+   "w": "At",
+   "t": 30.58,
+   "line": 6
+  },
+  {
+   "w": "twenty-five,",
+   "t": 30.58,
+   "line": 6
+  },
+  {
+   "w": "a",
+   "t": 31.4,
+   "line": 6
+  },
+  {
+   "w": "blocked",
+   "t": 31.46,
+   "line": 6
+  },
+  {
+   "w": "punt",
+   "t": 31.7,
+   "line": 6
+  },
+  {
+   "w": "at",
+   "t": 32.06,
+   "line": 6
+  },
+  {
+   "w": "home.",
+   "t": 32.26,
+   "line": 6
+  },
+  {
+   "w": "They",
+   "t": 32.7,
+   "line": 6
+  },
+  {
+   "w": "lose",
+   "t": 32.7,
+   "line": 6
+  },
+  {
+   "w": "thirteen",
+   "t": 32.72,
+   "line": 6
+  },
+  {
+   "w": "to",
+   "t": 32.86,
+   "line": 6
+  },
+  {
+   "w": "ten",
+   "t": 33.22,
+   "line": 6
+  },
+  {
+   "w": "on",
+   "t": 33.76,
+   "line": 6
+  },
+  {
+   "w": "the",
+   "t": 33.92,
+   "line": 6
+  },
+  {
+   "w": "last",
+   "t": 34.0,
+   "line": 6
+  },
+  {
+   "w": "play.",
+   "t": 34.18,
+   "line": 6
+  },
+  {
+   "w": "At",
+   "t": 34.8,
+   "line": 7
+  },
+  {
+   "w": "twenty-nine,",
+   "t": 34.82,
+   "line": 7
+  },
+  {
+   "w": "up",
+   "t": 35.74,
+   "line": 7
+  },
+  {
+   "w": "eighteen",
+   "t": 35.74,
+   "line": 7
+  },
+  {
+   "w": "on",
+   "t": 36.06,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "t": 36.34,
+   "line": 7
+  },
+  {
+   "w": "Bears",
+   "t": 36.44,
+   "line": 7
+  },
+  {
+   "w": "at",
+   "t": 36.62,
+   "line": 7
+  },
+  {
+   "w": "halftime.",
+   "t": 36.86,
+   "line": 7
+  },
+  {
+   "w": "Bears",
+   "t": 37.76,
+   "line": 7
+  },
+  {
+   "w": "win.",
+   "t": 37.88,
+   "line": 7
+  },
+  {
+   "w": "At",
+   "t": 38.8,
+   "line": 8
+  },
+  {
+   "w": "thirty,",
+   "t": 38.8,
+   "line": 8
+  },
+  {
+   "w": "up",
+   "t": 39.38,
+   "line": 8
+  },
+  {
+   "w": "seventeen",
+   "t": 39.44,
+   "line": 8
+  },
+  {
+   "w": "on",
+   "t": 39.8,
+   "line": 8
+  },
+  {
+   "w": "Buffalo.",
+   "t": 40.16,
+   "line": 8
+  },
+  {
+   "w": "They",
+   "t": 40.76,
+   "line": 8
+  },
+  {
+   "w": "lose",
+   "t": 40.8,
+   "line": 8
+  },
+  {
+   "w": "by",
+   "t": 40.94,
+   "line": 8
+  },
+  {
+   "w": "three.",
+   "t": 41.2,
+   "line": 8
+  },
+  {
+   "w": "Then",
+   "t": 41.98,
+   "line": 8
+  },
+  {
+   "w": "Christmas.",
+   "t": 41.98,
+   "line": 8
+  },
+  {
+   "w": "Another",
+   "t": 42.88,
+   "line": 9
+  },
+  {
+   "w": "gift",
+   "t": 43.0,
+   "line": 9
+  },
+  {
+   "w": "for",
+   "t": 43.24,
+   "line": 9
+  },
+  {
+   "w": "the",
+   "t": 43.48,
+   "line": 9
+  },
+  {
+   "w": "Bears.",
+   "t": 43.56,
+   "line": 9
+  },
+  {
+   "w": "Same",
+   "t": 44.2,
+   "line": 9
+  },
+  {
+   "w": "pennant.",
+   "t": 44.28,
+   "line": 9
+  },
+  {
+   "w": "More",
+   "t": 44.94,
+   "line": 9
+  },
+  {
+   "w": "tape.",
+   "t": 44.98,
+   "line": 9
+  },
+  {
+   "w": "Send",
+   "t": 45.62,
+   "line": 10
+  },
+  {
+   "w": "this",
+   "t": 45.62,
+   "line": 10
+  },
+  {
+   "w": "to",
+   "t": 45.84,
+   "line": 10
+  },
+  {
+   "w": "a",
+   "t": 45.96,
+   "line": 10
+  },
+  {
+   "w": "Packers",
+   "t": 46.06,
+   "line": 10
+  },
+  {
+   "w": "fan.",
+   "t": 46.24,
+   "line": 10
+  },
+  {
+   "w": "Follow",
+   "t": 47.2,
+   "line": 10
+  },
+  {
+   "w": "for",
+   "t": 47.2,
+   "line": 10
+  },
+  {
+   "w": "more.",
+   "t": 47.4,
+   "line": 10
+  }
+ ]
+}
