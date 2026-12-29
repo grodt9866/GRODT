@@ -11,6 +11,7 @@ HARD RULES
 - Never post the same thing twice. Never delete or move a post except the one failed post you re-post. At most ONE re-post per run.
 - A post that a job SKIPPED on purpose (daily cap, 5-hour gap, or Kai said no) is not a failure. Leave it.
 - Never re-post, move or create a TikTok carousel or a TikTok Shop video.
+- A Buffer DRAFT was pulled on purpose, not missed: never re-post it (Kai, Dec 29, 2026, pulled the door-lipstick Short for its old 2D style; that noon slot stays empty).
 
 1. READ. `TZ=America/Denver date; date -u`. Then Buffer list_posts: organizationId "6b10adf8999eacb414486037", channelIds ["6b1244458541f09ecb3cd386"] (TikTok hardhat258), dueAt from 26 hours ago to 24 hours ahead, all statuses, first 30. Only if that channel id is rejected, use list_channels and the TikTok id it gives (never guess). If Buffer can't be reached after one retry, write a note to $NOTIFY_FILE and stop.
 2. FAILURES.
