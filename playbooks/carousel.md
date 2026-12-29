@@ -2,6 +2,15 @@
 > NO PRODUCT LINKS ON CAROUSELS (Kai, Dec 23, 2026: every shoppable post uses moving product footage, never stills; see tools/tiktok-shop/README.md rule 13). If carousels are ever switched back on, they post with no TikTok Shop product link and no commission line, whatever the TIKTOK SHOP section below says.
 
 # Hard Hat Facts CAROUSEL playbook (morning tip + evening humor)
+## FORMAT IDEA FROM KAI: "WHICH ONE?" A OR B (Dec 28, 2026: "Here's another idea for slides for hard hat")
+Saved for when carousels run again; saving it does not switch them on. No product, no link.
+He sent a Facebook post (page "Brain Sparks", "Which chimney flashing stops leaks?", step flashing vs one continuous strip; 1.5K likes, 192 comments, 6 shares in 8 days). Why it works: one plain question, two near-identical drawings, the difference shows in 2 seconds, and people comment their pick. It got few shares, so ours has to add the part worth saving: the WHY.
+- 4 slides: (1) the question, 7 words or fewer, A and B side by side, same house, angle and light, ONLY the one detail different, no hint at the answer; "Comment A or B before you swipe". (2) The wrong one failing: follow the water, load or crack. (3) The right one working, with the one reason in plain words. (4) How to check yours at home, then the follow slide line.
+- On slide 1 don't show the damage: their picture gives it away with the rotted hole under B.
+- Ours, not theirs: our own drawing in the realistic 3D cutaway look, never their picture, layout, colors or wording.
+- Both options must be things people really do, with one clearly right answer. If "it depends", pick another. Atlas checks both sides against the code or a maker's instructions.
+- Starter list (Atlas confirms each): chimney step flashing vs one long strip (ours also shows the counter flashing their picture leaves out); shingle nails on the nail line vs too high; joist hole through the middle vs notch in the bottom edge; deck ledger with structural screws vs nails only; joist hanger with hanger nails vs drywall screws; window flashing tape sill first vs top first; P-trap vs S-trap; drywall joints staggered vs lined up.
+
 Moved here from the scheduled task "Hard Hat Facts daily carousel post" on Dec 10, 2026, so the department can improve it without rewriting the task, and to add TikTok Shop product carousels (Kai, Dec 10, 2026: "adding TikTok shop links to our carousels and making the carousels about the product"; Kai confirmed the same day he is approved as a TikTok Shop affiliate).
 
 BOTH CAROUSELS SELL A PRODUCT (Kai, Dec 10, 2026: "completely rework the two carousels and prioritize them just for selling the product listed", and "use the agents so that you can get more sales by researching the best products"). Every carousel is built to make people tap the product link and buy, while still being useful or funny enough to save and share (a pure ad gets no reach, and no reach means no sales).
