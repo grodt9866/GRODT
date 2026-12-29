@@ -163,7 +163,7 @@
    "times": 4,
    "last": "2026-12-28",
    "what": "The product only stands there: four reviews in a row (nailer v5: 5.77, 6.70, 6.07, 5.85) said a tool that is never picked up, loaded or used doesn't sell",
-   "do": "Name the shot where a hand handles the product the way it is normally handled (lifted into view and carried, hooked on, clipped to a pocket). Never show it doing its job or giving a result (README rule 5: a fake demo). A big tool that means nothing unless it runs, like the nailer, can't be done with AI: use another product or real footage. Small plain products held and carried in one clip scored 8.0-8.3"
+   "do": "Name the shot where the product does its ordinary job in someone's hand, at real speed with an ordinary result (README, SHOW IT IN NORMAL USE). If Flow can't draw that accurately, a small plain product lifted and carried also passed (8.0-8.3); a big tool that only stands there never did"
   },
   {
    "id": "patched-product",
