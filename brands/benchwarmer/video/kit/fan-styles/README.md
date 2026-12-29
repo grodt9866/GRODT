@@ -1,5 +1,5 @@
-# Fan character styles (Kai, Dec 29, 2026: "The animations of the people aren't bad but they could be better. Give me some new examples"). KAI HAS NOT PICKED ONE YET
-Six looks of the same fan in a stadium, all in the daily engine: smooth, clay, bobble, felt, comic (main.js, style table ST) and paper (paper.html). Don't use any of them in a post until Kai picks; until then the current look stays.
+# Fan character styles (Kai, Dec 29, 2026: "The animations of the people aren't bad but they could be better. Give me some new examples"). KAI PICKED 1, SMOOTH CARTOON: use `../cast/`, not this folder
+Six looks of the same fan in a stadium, all in the daily engine: smooth, clay, bobble, felt, comic (main.js, style table ST) and paper (paper.html). Kept as a record only.
 Setup: `npm i three esbuild puppeteer-core` (package.json type module); `npx esbuild main.js --bundle --outfile=out.js`; `node render.mjs <style> snap 0.4 1.15 3.3` for stills, `node render.mjs <style> all` for frames; `bash comp.sh` for the labelled reel.
 Speed on 2 cores at 720x1280, per frame: paper 0.2 s, comic 0.4 s, clay 0.5 s, smooth and bobble 0.6 s, felt 1.9 s.
 MINIMALIST FACES (Kai, Dec 29, 2026: "I don't want the faces to be so detailed keep it minimalist"): two black dots and one simple mouth shape (flat line, open smile, small O, frown). No eye whites, lids, brows, nose, ears, teeth or tears. The body tells the story: bending arms and legs, squash and stretch, a frozen beat before the collapse.

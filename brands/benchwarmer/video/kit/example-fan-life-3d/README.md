@@ -1,3 +1,4 @@
+PEOPLE AND ISLANDS RETIRED Dec 29, 2026: use `../cast/` for the look (Kai's pick). This folder stays for captions, voice timing and the mix.
 # Fan Life, 3D toy life-path (Kai, Dec 26, 2026: "Just change the style of the ... Cowboys video")
 The look for every Fan Life. "Cowboys Fan" v4, Audrey all 8s, 50.4 s. One floating toy island per age; the fan hops to the next one and is older when he lands. Blue sky for hope, gray sky and rain for each loss.
 Setup: `npm i three esbuild puppeteer-core` (package.json "type":"module"); `bash mk.sh` -> out.html; `node render.mjs $PWD/out.html s snap 0 1.7 ...`; mix with `../mix.py cues.json vo.wav mix_raw.wav`; `bash full.sh`.

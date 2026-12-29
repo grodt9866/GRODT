@@ -18,7 +18,7 @@ Stat videos, top 5 rankings and Guess the Player's old "I..." clues are over.
 **"HE", NEVER "I" OR "MY" (every Short and slideshow: voice, on-screen text, slides, title, caption).** The player is "he". The fan in a team video is "he". Never I, I'm, I've, me, my, mine or myself, not even in a joke, a sign or a speech bubble. `E new`, `E revise` and `guess_player.py` refuse them.
 
 **TEAM SLANDER.** One team roasted with its own true football history, told through one fan, "he".
-- Everything in FAN LIFE (rule 9 below) still applies: true sourced beats, the fan ages, a new sight gag each beat, the 3D toy look from `video/kit/example-fan-life-3d/`, no fingers, "Send this to a <TEAM> fan.", "Follow for more."
+- Everything in FAN LIFE (rule 9 below) still applies: true sourced beats, the fan ages, a new sight gag each beat, no fingers. LOOK: the CAST in `video/kit/cast/` (README first; Kai picked it Dec 29, 2026), which replaces the block people and floating islands everywhere below,, "Send this to a <TEAM> fan.", "Follow for more."
 - What changes: script `"series": "Team Slander"`, `name` = the team ("Browns"), title "<Team>: <the roast>" ("Browns: 0-16 Wasn't the Worst Part"). 28-60 s, 165 words or fewer. Open on the most humiliating true fact, in the first sentence, no build-up. 6-9 beats, each worse or funnier than the last. The latest beat is from this season.
 - Two different teams on a two-slander day, no team twice in 14 days (count the Fan Life posts too). Pick teams that just lost or were just embarrassed, big fan bases first.
 - SAME series look, opening shape and ending every time, so people recognise it. Change the team, colors, set pieces and jokes. (Replaces "a clearly different look from the last three Shorts".)
@@ -38,7 +38,7 @@ Stat videos, top 5 rankings and Guess the Player's old "I..." clues are over.
 - Script `name` "Name the NFL Player", title "Name the NFL Player #N". Same number series as Guess the Player (next is #3). Two different players a day, never the same player twice, and not from the teams roasted that day. `carousel-am` takes the next number, `carousel-pm` the one after.
 - Caption: the hook, "Comment the slide you got it on 👇", "Send this to someone who won't get it.", then the next-day line. The 6 AM job uses the same maker, steps and checks as the 6 PM one.
 
-**PEOPLE WEAR JERSEYS (Kai, Dec 29, 2026: "Make sure they're also wearing jerseys").** Every fan and player in a video wears a jersey: real team colors, stripes, a number, the city name. No real logos. A stadium is a good setting ("you could feature them in a stadium"). Faces stay minimalist ("I don't want the faces to be so detailed"): two dots and one simple mouth. New character looks are in `video/kit/fan-styles/`; don't switch to one until Kai picks.
+**PEOPLE WEAR JERSEYS (Kai, Dec 29, 2026: "Make sure they're also wearing jerseys").** Every fan and player in a video wears a jersey: real team colors, stripes, a number, the city name. No real logos. A stadium is a good setting ("you could feature them in a stadium"). Faces stay minimalist ("I don't want the faces to be so detailed"): two dots and one simple mouth. KAI PICKED THE LOOK (Dec 29, 2026, "Go with the first one"): the smooth cartoon CAST in `video/kit/cast/`. Every person in every new Short uses it, from the Dec 29 `short-evening` run on. Same look every time; Audrey never asks for another.
 
 **SLANDER LIMITS (both):** football only: results, stats, plays, contracts, draft picks, coaching and front-office decisions. Never injuries, health, family, looks, race, religion, money trouble, arrests or anything off the field, and never a made-up quote.
 **JUDGE AFTER 14 DAYS (Jan 12):** shares per 1,000 views, comments, new followers. Metric reports it; nobody changes the plan early.
@@ -65,7 +65,7 @@ His words: "no more guess the play they don't work with our animation. The stats
 Why (TikTok, Dec 26, 9 PM): Cowboys Fan 310 views, 33 likes; Highest-Scoring Minute 309 views, 17 likes; Guess the Play #1 279 views, 8 likes and #2 122 views, 5 likes. Small numbers, so check again after 6 of each.
 - The date is the day a post goes LIVE: the `evening` job on Sun Dec 27 posts at 12:00 AM Dec 28, so its post `BW-2026-12-27-evening` is already a FAN LIFE, never the paused 15-20 s history story.
 - **NOON, every day = STAT VIDEO** (look: see KAI'S UPDATE above). One surprising league-wide or team stat, explained. Start from `video/kit/example-split-field/`: a question the viewer answers wrong, the real answer as a moving 3D picture of the numbers, WHY in plain words, one everyday joke, "Send this to a <TEAM> fan.", "Follow for more." Script `"series": "Stat Video"`, 28-42 s, 115 words or fewer. `name` = the subject of the stat, title starts with it. The stat must hold up (nflverse play-by-play or a sourced table, scope and weeks stated). A new subject and a new picture for the numbers each time (skyline, race, pile, map, scale); never a plain bar chart, never a single-player record chase.
-- **MIDNIGHT (`evening`), every night = FAN LIFE**, rule 9 below, in the NEW 3D TOY LIFE-PATH look: start from `video/kit/example-fan-life-3d/` (read its README first). The flat 2D cartoon in `example-fan-life/` is retired. Never repeat a team within 30 days.
+- **MIDNIGHT (`evening`), every night = FAN LIFE**, rule 9 below, in the CAST look: start from `video/kit/cast/` (read its README first; since Dec 29, 2026). The flat 2D cartoon in `example-fan-life/` is retired. Never repeat a team within 30 days.
 - GUESS THE PLAY is over for good. PAUSED until Kai asks for them again: DIVISION CHECK, ONE PLAYER ONE STORY, and the 15-20 s history story. Their rules stay below for reference only.
 - Unchanged: carousels, long videos, no fingers, comment line, voice, gate, Audrey 8+. Posts already queued (Dec 27 midnight and noon) stay.
 - Rule 5's "different look" still applies to stat videos. For Fan Life the look is the series look; change the team colors, set pieces and gags instead.
@@ -100,7 +100,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
    - OURS, NOT THEIRS: never copy their sentences, jokes, characters (white ball head, stick limbs), layout or footage. Write each script from sources, not from their videos.
    - FACTS: every beat needs a source, and the fan's age must match the year (state the birth year in the script notes; Atlas checks the arithmetic of every beat). If a team fact can't be sourced, use another. Football only: no injuries played for laughs, arrests, deaths or anyone's looks.
    - TEAM: big fan base plus real pain, tied to this week's result. Start with teams that page hasn't done: Cowboys first, then Browns, Jets, Bears, Bills, Chargers, Falcons, Lions. Don't repeat a team within 30 days.
-   - Start from `video/kit/example-fan-life-3d/`.
+   - Start from `video/kit/cast/` for the people and stadium; `video/kit/example-fan-life-3d/` only for captions, voice timing and mix.
    - Judge after 6 posts on SHARES per 1,000 views first, then new followers. Metric reports both.
 10. No other experiment runs during this test.
 
