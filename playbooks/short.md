@@ -4,7 +4,7 @@ Moved here from the two scheduled tasks on Dec 10, 2026 (Kai: "I need improvemen
 | | NOON | EVENING |
 |---|---|---|
 | Task starts | ~6:17 AM Denver | ~9:47 AM Denver |
-| Format | 3D TOOL CUTAWAY (see NOON TOOL VIDEOS) | BUILD-ALONG (see FORMAT) |
+| Format | 3D TOOL CUTAWAY (see NOON TOOL VIDEOS) | 3D BUILD-ALONG (see EVENING IN 3D) |
 | Atlas final check starts by | 11:35 AM | 5:35 PM |
 | No new render after | 11:20 AM | 5:15 PM |
 | Goes live | 12:00 PM | 6:00 PM |
@@ -25,9 +25,18 @@ Make and publish today's Short for Kai's construction page "Hard Hat Facts", liv
   - Then write the topics.md line and finish.
 - MISSED THE TIME: keep fixing and post as soon as it is ready. If this run dies, the Catch-up workflow starts it again (playbooks/catch-up.md).
 
-TOP PRIORITY (the user, Dec 3, 2026): getting the video posted matters more than anything else. If one route fails, use the next route in STEP 8 rather than skipping a platform, but never post the same video to the same platform twice. Never delay or skip a post because a department file, the experiment file or an agent is missing: carry on with the BUILD-ALONG and what exists.
+TOP PRIORITY (the user, Dec 3, 2026): getting the video posted matters more than anything else. If one route fails, use the next route in STEP 8 rather than skipping a platform, but never post the same video to the same platform twice. Never delay or skip a post because a department file, the experiment file or an agent is missing: carry on with the slot's format and what exists.
 
 EVENING ONLY: the noon Short is usually still being made when this run starts, so its topics.md line may be missing: don't wait for it. Noon is always a tool cutaway and evening a build-along, so avoid tools as the topic, never touch the noon video's posts, and pick a different topic and topic family from it.
+
+## EVENING IN 3D (Kai, Dec 28, 2026: "the tool videos have a much better style use the same style for the other videos")
+From Dec 29, 2026 the EVENING Short has the noon tool videos' look: realistic 3D made with `mech3d/`, not Bang. For the look, this wins over BANG ENGINE, ART STYLE, "our animation never changes", "looks like the same series as the long videos", STEP 2's Bang setup and every "no 3D" line, here and in Audrey's or Metric's notes. Tell Audrey and Atlas so in their prompts.
+- SAME AS THE TOOL VIDEOS: read `mech3d/README.md`, start from `mech3d/saw-brake/`. Its lights, materials, shadows, camera moves, captions, labels, slow motion on the key moment, sound mix and pace: a new shot every 2-4 s, always moving in, one part per shot, cause and effect in the same shot, one dry joke, last line runs back into the first. This is NOT the old x3d low-poly look (flat green lawn, toy houses): real wood grain, metal, tile, water, soft shadows.
+- STAYS THE SAME: what the video teaches. Still a BUILD-ALONG in its fixed order (failing at frame 0, strip back, problem → fix in build order, working at the end), the topic rules, Kai's hooks, facts, safety, no clipping, posting times, every check. Aim for 38-45 s and three fixes at most, because every second costs render time.
+- SETTING: one cutaway block of the real thing on a clean studio floor or a simple room (wall, floor, roof corner, shower pan), front cut away with the cut edge painted orange, as the tools are. Don't model a whole house or yard. Water is moving drops and a wet sheen, never a flat blue ribbon.
+- CLOCK: stills approved and the full render running within 2 h 45 min of the run's start, and never later than 2:00 PM. If it can't be, or the 3D breaks, make the same script in Bang 2D (the old way, below): posting on time wins. Say so in the summary.
+- SAVE THE TEMPLATE: after the first one that posts, copy its source (no renders, no audio) to `mech3d/<slug>/` and add a line to the README, so the next build starts from walls, water and tile that already work.
+- LOG: `format: build-along 3D`, `exp: build-3d`. From now on both slots are 3D, so the Jan 3 review compares tool topics with build topics, and build-along 3D with the 2D build-alongs up to Dec 28.
 
 ## NOON TOOL VIDEOS (Kai, Dec 25, 2026, after the 3D lifeline video: "Last two videos were good I like them for the hard hat account let's try more tool videos like that of how they work")
 NOON ONLY, every day, starting Dec 27, 2026 (Dec 26 noon is already made). The noon Short is a realistic 3D cutaway of how one tool or piece of jobsite gear works. It is made with `mech3d/`, not Bang. Read `mech3d/README.md` first and start from `mech3d/saw-brake/`. For the noon slot this section wins over FORMAT, BANG ENGINE, ART STYLE, the BUILD-ALONG TEST, THIS WEEK'S PRIORITIES, and every note that calls tool cutaways weak. Facts, safety, voice, claims, captions, posting times and Atlas/Audrey checks still apply.
@@ -68,7 +77,7 @@ After STEP 1 and before writing, save /tmp/plan.json `{"slot": "<noon|evening>",
 - PACING (the user found the tape-measure video too quick): Edward at speed 1.05 (EDWARD'S DELIVERY). Each point gets 3–5 short lines with the demo playing. A held beat of about 0.5–1 s after each key point. Every chip, label or card stays at least 2 s; bring in one new thing at a time. About 2.3–2.6 spoken words per second overall. If it runs long or feels rushed, CUT content; never speed up.
 
 ## BANG ENGINE (the user, Dec 8, 2026: "I like the long videos, make the short ones with Bang too")
-Every Short is made in the Bang Motion engine (repo folder bang/) in the same 2D art style as the long YouTube videos. Do NOT use the x3d / three.js low-poly 3D look (x3d is only used for ship.sh, critique.py and LESSONS.md).
+(Since Dec 28, 2026 this is only the BACKUP for both slots: see EVENING IN 3D and NOON TOOL VIDEOS.) A backup Short is made in the Bang Motion engine (repo folder bang/) in the same 2D art style as the long YouTube videos. Do NOT use the x3d / three.js low-poly 3D look (x3d is only used for ship.sh, critique.py and LESSONS.md).
 
 **VOICE ALWAYS WINS (Kai, Dec 24, 2026, about the Dec 23 chimney video: "the opening scene the rain is too loud to hear the voiceover").** Measured: rain in 0-7 s sat about 15 dB above the background of the rest of the video, almost level with Edward. Rain, wind, saws, crowd and any other continuous sound stay at least 22 dB below the voice while he talks (at least 26 dB below in the first 15 s), high-passed at 250 Hz and cut above 5 kHz, and ducked under every word; they may rise only in gaps with no speech. CHECK BEFORE RENDERING, AND AGAIN ON THE FINISHED FILE: in the first 15 s, the quietest 10% of 20 ms frames must be at least 12 dB under the overall level (the chimney opening was only 1-3 dB under; the rest of it was 14 or more). If it fails, lower the effect, never raise the voice.
 
@@ -115,7 +124,7 @@ It is our Amazon tool list, https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh (s
 - TIKTOK caption: "🛒 Tools we recommend: link in bio" and "As an Amazon Associate I earn from qualifying purchases." just before the hashtags. No web address on TikTok.
 - FACEBOOK caption and YOUTUBE description: "🛒 Tools we recommend: https://claude.ai/artifact/4A6zmP8kc2u6YBRHTwkkFh". If a tool or product is actually used in the tips, also "🛒 Gear for this: https://www.amazon.com/s?k=<words, URL-encoded with +>&tag=hardhat0a-20" (a search link; never guess product IDs). Then "As an Amazon Associate I earn from qualifying purchases."
 
-## ART STYLE: MATCH THE LONG VIDEOS
+## ART STYLE: MATCH THE LONG VIDEOS (2D backup only; the 3D videos keep its captions area, vertical layout, hands and NO CLIPPING rules)
 The look to match is the newest long-*.mp4 on the repo's `long` branch (the long video's STYLE, not its content or shape). In STEP 2 make one contact sheet from it and match it element by element:
 - Flat 2D vector SVG with thick dark charcoal outlines (about 4–6 px), rounded corners, soft gradients on wood and metal. No 3D renders, no photo textures.
 - Warm palette: tan wood with simple grain lines, steel greys, safety orange (about #F26A1B) tools and accents with charcoal (#2B2D31) grips, yellow (#F5C518) highlights, blue water. Tools carry an invented plate like "HHF-18", never a real brand.
@@ -158,7 +167,7 @@ Independent tool calls in the SAME message; short outputs, logs to files; don't 
 ## STEP 1 – FACTS
 WebSearch, reputable sources only (manufacturers' install guides, trade associations, OSHA, Fine Homebuilding, This Old House, JLC, Home Depot or Lowe's guides, major outlets), all searches in one message. Every tip must match the sources; safety advice must match OSHA or the manufacturer. Your own words. Explain any trade word the first time. Then run the ATLAS PRE-CHECK and HUNTER together (THE DEPARTMENT, item 3), then the FRESHNESS GATE.
 
-## STEP 2 – GET THE BANG ENGINE
+## STEP 2 – GET THE BANG ENGINE (backup; normally set up `mech3d/` from its README instead, plus x3d/ship.sh and critique.py from item 1)
 1. Copy it OUTSIDE the clone, to exactly this path (render.mjs opens /home/claude/long/out.html): `cp -r <clone>/bang /home/claude/long && cp <clone>/x3d/{ship.sh,critique.py} /home/claude/long/ && mkdir -p /home/claude/long/audio`. Read its README once. In /home/claude/long install node packages puppeteer-core and gsap (npm), and Python faster-whisper, num2words, scipy (pip needs --break-system-packages). Chrome is /usr/bin/google-chrome.
 2. Style reference: `git fetch --depth=1 origin long`, extract the newest long-*.mp4, make one contact sheet (ffmpeg fps=1/25, tile 4x4) and look at it. If it can't be fetched, work from ART STYLE.
 
@@ -178,7 +187,7 @@ WebSearch, reputable sources only (manufacturers' install guides, trade associat
 4. `python3 critique.py out.mp4 crit/`. Check: 1080x1920, the length fits the slot's FORMAT, transcript matches the script word for word, first word at 0.0 s, −14 LUFS, no dead air beyond planned beats, the link-in-bio line and card are there.
 5. Critique cold, 1–10: matches the niche, engagement, polish, human-not-AI (visuals, script wording AND the voice; any AI giveaway, clipping or floating part = fail). Also check: mostly tips with at most one number, no source named, comfortable pacing, the slot's FORMAT was followed, and "looks like the same series as the long videos". Revise per QUALITY LOOP until all four are 9+ or the clock runs out.
 5.5. The scoring in 5 is done by the AUDREY CRITIQUE agent each round (THE DEPARTMENT, item 4). After the last round, write STEP 7's captions, then run the ATLAS FINAL CHECK (THE DEPARTMENT, item 5) before STEP 6.
-6. If a fact is wrong or the render is broken and can't be fixed, post nothing and notify the user. Never fall back to the 3D engine.
+6. If a fact is wrong or the render is broken and can't be fixed, post nothing and notify the user. Never use the old x3d low-poly engine.
 
 ## STEP 6 – HOST (one command, from /home/claude/long)
 `CLAUDE_SESSION=<the session URL the task gives> bash ship.sh out.mp4 <ship.sh slot word> <slug> <clone>`
