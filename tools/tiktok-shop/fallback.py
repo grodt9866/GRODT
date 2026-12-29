@@ -35,7 +35,8 @@ def shop_set(day, slots, log, slot="6PM"):
 
 def unused(videos, posts):
     on = {key(p) for p in posts if p["status"] in ("sent", "sending", "scheduled")}
-    return [v for v in videos if key(v) not in on]
+    # New style only (Kai, Dec 29, 2026: deleted a stand-in "because it did not use the new animation style")
+    return [v for v in videos if v.get("look") == "3D" and key(v) not in on]
 
 
 def decide(now, slots, log, videos, posts):

@@ -46,6 +46,7 @@ What log.json shows. **One 8 s clip (finish.py), small plain product:** blower 8
 - **REQUIRED, every run that schedules a shop video:** once Studio's badge shows the time, set `"<YYYY-MM-DD>": "shop"` under "slots" in `slots.json`, start that log.json "result" with "SCHEDULED", commit and push right away. Without it a second video goes out at 6 PM. If the post later fails or is pulled, remove the line and push.
 - **Before scheduling for TODAY 6 PM, check Buffer's TikTok queue** (org 6b10adf8999eacb414486037, channel 6b1244458541f09ecb3cd386). Stand-in booked and it's before 5:30 PM: push slots.json first, then save the stand-in as a draft (edit_post, saveToDraft), then schedule the shop video. After 5:30 PM, or already posted: leave it and give the shop video tomorrow's 6 PM.
 - Keep working on the shop video the next run, as always. Gates don't move.
+- **3D ONLY (Kai, Dec 29, 2026, after deleting the 6 AM TV-on-drywall stand-in: "it did not use the new animation style"):** a stand-in needs `"look": "3D"` in reserve.json or fallback.py skips it. The old 2D ones are parked under "held_2d". No 3D stand-in ready = the slot stays empty.
 - Stand-ins never come from the coming 12 AM or 12 PM Shorts. Only add a Short to `reserve.json` if it has no TikTok post.
 
 ## CREDITS FIRST (Kai, Dec 28, 2026: "What is happening to tik tok we have made no shop videos")

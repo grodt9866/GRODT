@@ -1,6 +1,7 @@
 {
- "about": "Finished Shorts that never went on TikTok, best first. fallback.py takes the first one not on TikTok yet. Add new ones at the end; never list a Short that already has a TikTok post.",
- "videos": [
+ "about": "Finished Shorts that never went on TikTok, best first. fallback.py takes the first one not on TikTok yet, and ONLY ones with \"look\": \"3D\" (realistic 3D from mech3d/). Kai deleted the Dec 29 6 AM stand-in (hang a TV on drywall) because it was the old 2D style. Add new ones at the end of \"videos\"; never list a Short that already has a TikTok post. \"held_2d\" is parked: never post from it unless Kai says so.",
+ "videos": [],
+ "held_2d": [
   {
    "url": "https://raw.githubusercontent.com/grodt9866/GRODT/tiktok-reserve/reel-20261206-noon-tvmount.mp4",
    "title": "How to hang a TV so it stays up",
