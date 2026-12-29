@@ -6,7 +6,7 @@ description: Every evening, make ONE 8-second AI product video in Google Flow fo
 
 ## NAILER IS OFF (Dec 28, 2026)
 The AeroPro nailer v5 got four failing reviews (5.77, 6.70, 6.07, 5.85) and is NOT scheduled. Don't continue it in any run unless Kai says so or sends real footage of it: every review said the tool is never shown working, and Flow can't draw it in use accurately. This replaces "continue the nailer v5" below. Mon Dec 28, 6 PM: about 2 Flow credits are left until the refresh around 10 PM, so the morning run may find nothing it can make; then leave the slot empty and don't buy credits.
-Next: Tue Dec 29 = Rhino bed straps, kit in `redo/2026-12-29-straps.md`, needs 40 Flow credits (if the Monday evening run starts before the refresh, leave it to the Tue 10:23 AM run). Before its credits are spent, check it against the new `never-used` line: at least one clip shows the straps being used by a hand.
+Next: Tue Dec 29 = Rhino bed straps, kit in `redo/2026-12-29-straps.md` (use its FIXED PLAN at the top), needs 40 Flow credits (if the Monday evening run starts before the refresh, leave it to the Tue 10:23 AM run). Before its credits are spent, check it against the new `never-used` line: at least one clip shows the straps being used by a hand.
 New free tool: `flow/scene.py` puts the seller's own photo (cut out with `flow/sellercut.py`, written for the nailer photo) into an empty Flow picture and walks a 3D camera past it. Good for one or two extra shots, not a whole video. Empty scenes to reuse: `redo/nailer-v5/`.
 
 ## CREDITS FIRST (Kai, Dec 28, 2026: "What is happening to tik tok we have made no shop videos")
