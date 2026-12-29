@@ -39,14 +39,18 @@ def main(a):
     if a[0]=="still": sha(a[2]); return end(answers("still",a[1]),"still check for "+a[2])
     if a[0]=="cut":
         P,W,O=json.load(open(a[2])),json.load(open(a[3])),a[4]; bad=answers("cut",a[1]); ban={b["sha256"]:b["why"] for b in D["banned_clips"]}
-        for c in sorted({s["clip"] for s in P["shots"]}):
+        one="shots" not in P  # finish.py's one-clip format (Dec 28, 2026: this check crashed on it, so the only format that ever passed was locked out)
+        if one and not (P.get("beats") and P.get("clip")): sys.exit('STOP: plan.json needs "shots" (shots.py) or "clip" + "beats" (finish.py)')
+        for c in ([P["clip"]] if one else sorted({s["clip"] for s in P["shots"]})):
             if sha(c) in ban: bad.append(f"reused-failed-clip: {c} already failed ({ban[sha(c)]})")
             r=subprocess.run([sys.executable,os.path.join(R,"motion_check.py"),c],capture_output=True,text=True)
             if r.returncode: bad.append(f"no-real-motion: {c}: {(r.stdout+r.stderr).strip().splitlines()[-1]}")
         wps=len(W)/(W[-1]["e"]-W[0]["s"])
         if wps>2.6: bad.append(f"voice-too-fast: {wps:.2f} words a second, limit 2.6")
         dur=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",O],capture_output=True,text=True).stdout); t=0; F=[]
-        for s in P["shots"]: e=min(s["to"],dur); F.append((t,e,frame(O,(t+e)/2))); t=e
+        if one and not 7<=dur<=9.5: bad.append(f"one-clip format is 8 s, this is {dur:.1f} s")
+        for s in ([] if one else P["shots"]):  # wide, close-up, wide of ONE moving clip is the format itself, not a repeat
+            e=min(s["to"],dur); F.append((t,e,frame(O,(t+e)/2))); t=e
         for i in range(len(F)):
             for j in range(i):
                 v=sim(F[i][2],F[j][2])
