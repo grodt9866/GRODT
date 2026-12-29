@@ -1,0 +1,29 @@
+{
+"lines": [
+"How does a ratchet know which way?",
+"Swing it, and the bolt turns. Swing it back, and it just clicks.",
+"A plain wrench? You'd have to pull it off and put it back on, every swing.",
+"Flip this little lever to pick: tighten, or loosen.",
+"Seventy-two teeth? You can swing as little as five degrees.",
+"So how does it know? Let's pop the cover off.",
+"The drive sits on a toothed gear. A little hook, the pawl, leans in. A spring holds it there.",
+"Pull, and the pawl jams into the teeth and drags the gear, and your bolt, along.",
+"Swing back, and the teeth shove the pawl up and slide right under. Click. All that noise... for nothing.",
+"On most ratchets, the lever tips the pawl over, so it jams the other way.",
+"Pull toward you, don't push, and never slip a pipe over the handle. That's how knuckles meet engines.",
+"That click? That's how a ratchet knows which way."
+],
+"pauses": [
+0.25,
+0.4,
+0.3,
+0.35,
+0.6,
+0.35,
+0.3,
+0.4,
+0.45,
+0.5,
+0.55
+]
+}

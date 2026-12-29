@@ -31,7 +31,7 @@ esac
 BRANCH=${BRANCH:-$DEF_BRANCH}
 WORK=$(mktemp -d); OUT="$WORK/$FILE"; LOG="$WORK/log"
 
-probe() { ffprobe -v error -select_streams "$2" -show_entries "$3" -of csv=p=0 "$1" | head -1; }
+probe() { ffprobe -v error -select_streams "$2" -show_entries "$3" -of csv=p=0 "$1" | head -1 | sed "s/,$//"; }
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SRC")
 SRC_WH=$(probe "$SRC" v:0 stream=width,height)
 SRC_MB=$(python3 -c "import os;print(os.path.getsize('$SRC')/1e6)")
