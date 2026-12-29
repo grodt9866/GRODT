@@ -38,6 +38,8 @@ Stat videos, top 5 rankings and Guess the Player's old "I..." clues are over.
 - Script `name` "Name the NFL Player", title "Name the NFL Player #N". Same number series as Guess the Player (next is #3). Two different players a day, never the same player twice, and not from the teams roasted that day. `carousel-am` takes the next number, `carousel-pm` the one after.
 - Caption: the hook, "Comment the slide you got it on 👇", "Send this to someone who won't get it.", then the next-day line. The 6 AM job uses the same maker, steps and checks as the 6 PM one.
 
+**PEOPLE WEAR JERSEYS (Kai, Dec 29, 2026: "Make sure they're also wearing jerseys").** Every fan and player in a video wears a jersey: real team colors, stripes, a number, the city name. No real logos. A stadium is a good setting ("you could feature them in a stadium"). New character looks are in `video/kit/fan-styles/`; don't switch to one until Kai picks.
+
 **SLANDER LIMITS (both):** football only: results, stats, plays, contracts, draft picks, coaching and front-office decisions. Never injuries, health, family, looks, race, religion, money trouble, arrests or anything off the field, and never a made-up quote.
 **JUDGE AFTER 14 DAYS (Jan 12):** shares per 1,000 views, comments, new followers. Metric reports it; nobody changes the plan early.
 
