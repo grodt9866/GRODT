@@ -9,13 +9,20 @@ The AeroPro nailer v5 got four failing reviews (5.77, 6.70, 6.07, 5.85) and is N
 Next: Tue Dec 29 = Rhino bed straps, kit in `redo/2026-12-29-straps.md` (use its FIXED PLAN at the top), needs 40 Flow credits (if the Monday evening run starts before the refresh, leave it to the Tue 10:23 AM run). Before its credits are spent, check it against the new `never-used` line: at least one clip shows the straps being used by a hand.
 New free tool: `flow/scene.py` puts the seller's own photo (cut out with `flow/sellercut.py`, written for the nailer photo) into an empty Flow picture and walks a 3D camera past it. Good for one or two extra shots, not a whole video. Empty scenes to reuse: `redo/nailer-v5/`.
 
+## NO SHOP VIDEO = A NORMAL SHORT AT 6 PM (Kai, Dec 28, 2026: "if the shop video fails, then a normal video gets posted in its place until the shop video can pass"). WINS over every "leave the slot empty" line below
+- `fallback.py` runs on GitHub every afternoon from 2 PM. If no shop video holds today's 6 PM, it books the next Short from `reserve.json` in Buffer. The shop run never does this itself.
+- **REQUIRED, every run that schedules a shop video:** once Studio's badge shows the time, set `"<YYYY-MM-DD>": "shop"` under "slots" in `slots.json`, start that log.json "result" with "SCHEDULED", commit and push right away. Without it a second video goes out at 6 PM. If the post later fails or is pulled, remove the line and push.
+- **Before scheduling for TODAY 6 PM, check Buffer's TikTok queue** (org 6b10adf8999eacb414486037, channel 6b1244458541f09ecb3cd386). Stand-in booked and it's before 5:30 PM: push slots.json first, then save the stand-in as a draft (edit_post, saveToDraft), then schedule the shop video. After 5:30 PM, or already posted: leave it and give the shop video tomorrow's 6 PM.
+- Keep working on the shop video the next run, as always. Gates don't move.
+- Stand-ins never come from the coming 12 AM or 12 PM Shorts. Only add a Short to `reserve.json` if it has no TikTok post.
+
 ## CREDITS FIRST (Kai, Dec 28, 2026: "What is happening to tik tok we have made no shop videos")
 Every 6 PM slot from Dec 24 to Dec 28 was empty. Two reasons: the nailer kept failing review, and the 8:23 PM run started before the day's credits were back.
 - Credits, read on Google One's credit history on Dec 28: 50 a day, back by 10:22 PM at the latest (Dec 26's batch was spent 10:43-11:08 PM and Dec 27's was ready by 10:22 PM, so it is NOT 24 hours after the first clip); the 200 monthly ones are gone until Jan 17, 8:12 PM. Under 40 credits: don't start clips, say when the next batch lands.
 - **SCHEDULE CHANGED Dec 28 (Kai said OK): the task runs at 9:53 AM and 10:53 PM.** This wins over every 8:23 PM, 10:23 PM or 10:23 AM below.
 - **Tonight only, Mon Dec 28, 10:53 PM run:** another session resumes the straps video at 10:15 PM. Read log.json and the Flow credits first. Straps already scheduled for Tue 6 PM, or tonight's credits already being spent: end silently, touch nothing. 40+ credits unspent: that session stopped early, so make the straps now.
 - **One product may use at most two nights.** Two nights without a pass = move to the next product, whatever is left to fix.
-- **An empty 6 PM slot is never filled by pulling the next noon Short forward:** on Dec 27 that left Dec 28 with no noon AND no 6 PM TikTok.
+- **A missed 6 PM is never filled by pulling the next noon Short forward (use the stand-in above):** on Dec 27 that left Dec 28 with no noon AND no 6 PM TikTok.
 
 ## START SOONER, KEEP GOING TILL IT POSTS (Kai, Dec 27, 2026: "start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post"). WINS over the task prompt and any older line below about when to stop
 The task now runs TWICE a day, about 10:23 AM and 8:23 PM. (Now 9:53 AM and 10:53 PM, changed Dec 28.)

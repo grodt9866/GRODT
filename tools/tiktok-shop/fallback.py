@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""6 PM TikTok stand-in (Kai, Dec 28, 2026: "if the shop video fails, then a normal video gets posted in its place until the shop video can pass").
+Afternoons on GitHub: if no shop video is scheduled for today's 6 PM, book the next Short from reserve.json there. No Claude usage.
+Reads slots.json ("shop" = the Mac run confirmed it in TikTok Studio) and Buffer. Books at most one post a day, never within 5 hours
+of another TikTok post, and never a Short that is already on TikTok. It never moves the 12 AM or 12 PM Shorts.
+Env: BUFFER_API_KEY, DRY_RUN=true to only print. NOW=<ISO time> for tests."""
+import datetime as dt, json, os, sys, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catch-up"))
+from yt_guard import Buffer, DEN, key, when
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ORG, CHAN = "6b10adf8999eacb414486037", "6b1244458541f09ecb3cd386"   # Hard Hat, TikTok hardhat258
+GAP = dt.timedelta(hours=5)
+OPEN, LAST = dt.time(14, 0), dt.time(18, 50)   # before 2 PM the shop run may still pass; after 6:50 it is too close to midnight
+LOW = 2
+
+
+def shop_set(day, slots, log):
+    """True when a shop video holds today's 6 PM, by slots.json or a scheduled line in log.json."""
+    if slots.get(day) == "shop":
+        return True
+    rows = []
+    def walk(o):
+        if isinstance(o, list):
+            for x in o: walk(x)
+        elif isinstance(o, dict):
+            if "slot" in o and "result" in o: rows.append(o)
+            else:
+                for x in o.values(): walk(x)
+    walk(log)
+    return any((r.get("date") == day or day in str(r["slot"])) and "6PM" in str(r["slot"]).replace(" ", "")
+               and str(r["result"]).lower().startswith(("scheduled", "posted")) for r in rows)
+
+
+def unused(videos, posts):
+    on = {key(p) for p in posts if p["status"] in ("sent", "sending", "scheduled")}
+    return [v for v in videos if key(v) not in on]
+
+
+def decide(now, slots, log, videos, posts):
+    """(video, time, why). video None = nothing to do."""
+    now = now.astimezone(DEN); day = str(now.date())
+    if not OPEN <= now.time() <= LAST:
+        return None, None, "outside 2:00-6:50 PM Denver"
+    if shop_set(day, slots, log):
+        return None, None, "a shop video holds tonight's 6 PM"
+    at = max(now.replace(hour=18, minute=0, second=0, microsecond=0), (now + dt.timedelta(minutes=6)).replace(second=0, microsecond=0))
+    for p in posts:
+        if p["status"] in ("sent", "sending", "scheduled") and when(p) and abs(when(p) - at) < GAP:
+            return None, None, f"another TikTok post is within 5 hours ({when(p).astimezone(DEN):%I:%M %p})"
+    left = unused(videos, posts)
+    return (left[0], at, "no shop video tonight") if left else (None, None, "EMPTY: no stand-ins left")
+
+
+def main():
+    dry = os.environ.get("DRY_RUN") == "true"
+    now = dt.datetime.fromisoformat(os.environ["NOW"]) if dry and os.environ.get("NOW") else dt.datetime.now(DEN)
+    load = lambda f: json.load(open(os.path.join(HERE, f), encoding="utf-8"))
+    slots, log, videos = load("slots.json")["slots"], load("log.json"), load("reserve.json")["videos"]
+    b = Buffer(os.environ["BUFFER_API_KEY"].strip())
+    posts, cur = [], None
+    while True:
+        a = {"organizationId": ORG, "channelIds": [CHAN], "first": 100, "dueAt": {"start": "2026-12-02T07:00:00Z", "end": (now + dt.timedelta(days=14)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}}
+        r = b.tool("list_posts", {**a, **({"after": cur} if cur else {})})
+        posts += [e["node"] for e in r["edges"]]
+        if not r["pageInfo"]["hasNextPage"]: break
+        cur = r["pageInfo"]["endCursor"]
+    v, at, why = decide(now, slots, log, videos, posts)
+    left = len(unused(videos, posts))
+    print(f"{len(posts)} TikTok posts read, {left} stand-ins left. {why}")
+    if not v:
+        sys.exit(1 if why.startswith("EMPTY") else 0)
+    print(f"Stand-in: {v['title']} at {at:%a %b %d %I:%M %p}")
+    if dry:
+        return
+    asset = b.tool("upload_asset", {"organizationId": ORG, "url": v["url"], "name": v["url"].rsplit("/", 1)[-1]})
+    aid = asset["id"]
+    for _ in range(40):
+        if asset.get("status") == "ready": break
+        if asset.get("status") == "failed": sys.exit("Buffer couldn't take the file")
+        time.sleep(10)
+        got = b.tool("list_assets", {"organizationId": ORG, "ids": [aid]})
+        asset = got[0] if isinstance(got, list) else (got.get("assets") or [got])[0]
+    else:
+        sys.exit("the file never became ready")
+    at = max(at, dt.datetime.now(DEN).replace(second=0, microsecond=0) + dt.timedelta(minutes=3))
+    p = b.tool("create_post", {"channelId": CHAN, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": at.isoformat(), "text": v["text"],
+                               "assets": [{"video": {"id": aid}}], "metadata": {"tiktok": {"title": v["title"], "isAiGenerated": True}}})
+    if p.get("status") != "scheduled":
+        sys.exit(f"Buffer answered {p.get('status')}, not scheduled")
+    print("booked", p["id"])
+    if left - 1 < LOW:
+        print(f"Only {left - 1} stand-ins left: add more to reserve.json"); sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
