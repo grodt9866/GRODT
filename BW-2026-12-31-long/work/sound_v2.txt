@@ -1,0 +1,5 @@
+words understood in the mix: 97%  missed: ['sixteenth', 'rickey', 'destrehan', '63', '308th', 'griddy', 'semifinal', 'receivers', 'jeudy', 'ceedee', 'lamb', 'reagor', 'stefon', 'stefon', 'boldin', 'bowl', 'allen', 'wild', 'card', 'dollars', 'wild', 'card', '1048', 'simms', 'pick', 'sixth', 'cris', 'jamarr', 'torry', 'said', '1', '000', 'yard', 'and', 'and', 'and', 'jefferson', 'past', 'it']
+loudness -14.7 LUFS, peak -2.0 dB
+longest gap in the voice 0.65 s
+voice sits 10.0 dB over the music and effects while he talks
+SOUND OK

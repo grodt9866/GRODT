@@ -1,0 +1,2041 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-31",
+ "slot": "long",
+ "pillar": "HISTORY",
+ "name": "Justin Jefferson",
+ "title": "Justin Jefferson: Record 9,522 Yards in 7 Seasons. Still a Top 3 WR?",
+ "hook": "Fourth and eighteen. Down four in Buffalo. Cousins goes deep, a defender has both hands on it, and Jefferson",
+ "paras": [
+  {
+   "ch": 0,
+   "t": "Fourth and eighteen. Down four in Buffalo. Cousins goes deep, a defender has both hands on it, and Jefferson",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "Four years later, Justin Jefferson owns an NFL record. Nine thousand five hundred twenty-two yards in his first seven seasons. But analysts say he's lost a step.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 8,
+      "tease": 1
+     }
+    ],
+    [
+     "justin",
+     {
+      "k": "chip",
+      "txt": "JUSTIN JEFFERSON \u00b7 FROM BIRTH TO THE NFL",
+      "big": 1
+     }
+    ],
+    [
+     "nine",
+     {
+      "k": "count",
+      "kick": "NFL RECORD \u00b7 FIRST 7 SEASONS",
+      "n": 9522,
+      "sub": "RECEIVING YARDS \u00b7 PASSED TORRY HOLT",
+      "src": "NEWSWEEK \u00b7 STATMUSE"
+     }
+    ],
+    [
+     "but",
+     {
+      "k": "bars",
+      "kick": "YARDS PER GAME",
+      "items": [
+       [
+        "2020\u20132024",
+        96.5,
+        1
+       ],
+       [
+        "2025\u20132026",
+        67.4
+       ]
+      ],
+      "dec": 1,
+      "tag": "\"LOST A STEP\"?",
+      "src": "CBS SPORTS \u00b7 WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 0,
+   "t": "This is his whole story. The Peach Bowl. The catch in Buffalo. The slump, and the comeback. Is he still top three?",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 3,
+      "tease": 1
+     }
+    ],
+    [
+     "bowl",
+     {
+      "k": "chip",
+      "txt": "2019 \u00b7 THE PEACH BOWL",
+      "big": 1
+     }
+    ],
+    [
+     "catch",
+     {
+      "k": "play",
+      "id": 5,
+      "tease": 1
+     }
+    ],
+    [
+     "buffalo",
+     {
+      "k": "chip",
+      "txt": "2022 \u00b7 THE CATCH",
+      "big": 1
+     }
+    ],
+    [
+     "slump",
+     {
+      "k": "count",
+      "kick": "2025 \u00b7 THE SLUMP",
+      "n": 2,
+      "sub": "TOUCHDOWN CATCHES \u00b7 CAREER LOW",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "play",
+      "id": 7,
+      "tease": 1
+     }
+    ],
+    [
+     "comeback",
+     {
+      "k": "chip",
+      "txt": "2026 \u00b7 THE COMEBACK",
+      "big": 1
+     }
+    ],
+    [
+     "top",
+     {
+      "k": "vs",
+      "l": "STILL TOP 3",
+      "r": "PAST HIS PEAK",
+      "li": [],
+      "ri": []
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "Chapter one. Justin Jefferson was born on June sixteenth, nineteen ninety-nine, in St. Rose, Louisiana, just up the Mississippi River from New Orleans.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 1,
+      "name": "ST. ROSE",
+      "year": "1999"
+     }
+    ],
+    [
+     "justin",
+     {
+      "k": "map",
+      "pins": [
+       "strose",
+       "neworleans"
+      ],
+      "label": "ST. ROSE, LOUISIANA",
+      "chip": "BORN JUNE 16, 1999",
+      "zoom": [
+       600,
+       490,
+       3.4
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "His dad, John, played college basketball. And Justin was the baby of three brothers. Jordan became LSU's quarterback and started thirty-two games. Rickey played defensive back there.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DAD \u00b7 JOHN JEFFERSON",
+      "h": "COLLEGE HOOPS",
+      "sub": "NEBRASKA WESTERN \u00b7 NORTHEAST LOUISIANA",
+      "src": "YAHOO \u00b7 LSU"
+     }
+    ],
+    [
+     "justin",
+     {
+      "k": "depth",
+      "kick": "THE JEFFERSON BROTHERS",
+      "labels": [
+       "OLDEST",
+       "MIDDLE",
+       "BABY"
+      ],
+      "rows": [
+       "JORDAN \u00b7 LSU QB",
+       "RICKEY \u00b7 LSU DB",
+       "JUSTIN"
+      ],
+      "src": "VIKINGS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "So he was always the little brother, chasing the big ones. Jordan had been the quarterback of what the local paper called maybe the greatest team in Destrehan High history. And Justin was the third Jefferson brother to come through.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "strose"
+      ],
+      "label": "DESTREHAN, LOUISIANA",
+      "chip": "NEXT DOOR TO ST. ROSE",
+      "zoom": [
+       600,
+       490,
+       3.6
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "jordan",
+     {
+      "k": "headline",
+      "kick": "DESTREHAN \u00b7 2007 \u00b7 QB JORDAN JEFFERSON",
+      "h": "\"ARGUABLY THE<br>GREATEST TEAM\"",
+      "sub": "IN SCHOOL HISTORY",
+      "src": "ST. CHARLES HERALD GUIDE"
+     }
+    ],
+    [
+     "justin",
+     {
+      "k": "headline",
+      "kick": "DESTREHAN HIGH SCHOOL",
+      "h": "BROTHER NO. 3",
+      "sub": "AFTER JORDAN AND RICKEY",
+      "src": "ST. CHARLES HERALD GUIDE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "He showed up as a freshman at five foot seven, about a hundred fifty-five pounds. He even started out as a quarterback.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "DESTREHAN \u00b7 FRESHMAN YEAR",
+      "n": 155,
+      "suf": " LBS",
+      "sub": "5 FOOT 7 \u00b7 A QUARTERBACK",
+      "src": "ST. CHARLES HERALD GUIDE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "By his senior year, he was six three and a receiver, with nine hundred fifty-six yards and nine touchdowns. But the recruiting sites barely noticed. Two hundred forty-seven Sports had him as the three hundred eighth best receiver in the country. Rivals gave him two stars.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DESTREHAN \u00b7 SENIOR YEAR",
+      "h": "6 FOOT 3",
+      "sub": "NOW A RECEIVER",
+      "src": "ST. CHARLES HERALD GUIDE"
+     }
+    ],
+    [
+     "with",
+     {
+      "k": "stats",
+      "kick": "DESTREHAN \u00b7 SENIOR YEAR",
+      "items": [
+       [
+        44,
+        "CATCHES"
+       ],
+       [
+        956,
+        "YARDS"
+       ],
+       [
+        9,
+        "TD"
+       ]
+      ],
+      "src": "LSUSPORTS.NET"
+     }
+    ],
+    [
+     "two",
+     {
+      "k": "count",
+      "kick": "247SPORTS \u00b7 WIDE RECEIVERS",
+      "n": 308,
+      "pre": "NO. ",
+      "sub": "IN THE NATION",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "rivals",
+     {
+      "k": "stars",
+      "n": 2,
+      "sub": "RIVALS \u00b7 TWO STARS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "t": "LSU offered him anyway. Then he missed signing day, because he still had academic work to finish. Coach Ed Orgeron held the scholarship for him.",
+   "b": [
+    [
+     null,
+     {
+      "k": "map",
+      "pins": [
+       "strose",
+       "batonrouge"
+      ],
+      "line": [
+       "strose",
+       "batonrouge"
+      ],
+      "label": "BATON ROUGE",
+      "chip": "LSU",
+      "zoom": [
+       595,
+       490,
+       3.4
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "coach",
+     {
+      "k": "headline",
+      "kick": "LSU \u00b7 ED ORGERON",
+      "h": "HELD THE<br>SCHOLARSHIP",
+      "sub": "ACADEMICS FIRST \u00b7 THEN LSU",
+      "src": "ST. CHARLES HERALD GUIDE"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Chapter two. LSU. In twenty eighteen, he became a starter, and his quarterback was a transfer from Ohio State named Joe Burrow.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 2,
+      "name": "LSU",
+      "year": "2017\u20132019"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "depth",
+      "kick": "LSU \u00b7 2018",
+      "labels": [
+       "QB",
+       "WR"
+      ],
+      "rows": [
+       "JOE BURROW \u00b7 OHIO STATE TRANSFER",
+       "JUSTIN JEFFERSON"
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Against Ole Miss, Burrow hit him deep for sixty-five yards. Touchdown. His first in college.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 2
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "He had a hundred eight yards against Georgia, a hundred seventeen against Arkansas, and finished with fifty-four catches for eight hundred seventy-five yards. Good. Not great. Then came twenty nineteen.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "LSU \u00b7 2018 \u00b7 100-YARD GAMES",
+      "items": [
+       [
+        "VS GEORGIA",
+        108
+       ],
+       [
+        "VS ARKANSAS",
+        117,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "finished",
+     {
+      "k": "stats",
+      "kick": "LSU \u00b7 2018",
+      "items": [
+       [
+        54,
+        "CATCHES"
+       ],
+       [
+        875,
+        "YARDS"
+       ],
+       [
+        6,
+        "TD"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "LSU moved him into the slot, the inside receiver spot, and the offense went crazy. Against Texas, he had a hundred sixty-three yards and three touchdowns. And that day, on national TV, he did a little dance from back home in New Orleans. The Griddy. A kid named Allen Davis made it up in twenty seventeen, in a weight room at Landry-Walker High. Jefferson made it famous.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "LSU \u00b7 2019",
+      "h": "THE SLOT",
+      "sub": "THE INSIDE RECEIVER SPOT",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "against",
+     {
+      "k": "stats",
+      "kick": "2019 \u00b7 AT TEXAS",
+      "items": [
+       [
+        9,
+        "CATCHES"
+       ],
+       [
+        163,
+        "YARDS"
+       ],
+       [
+        3,
+        "TD"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "griddy",
+     {
+      "k": "headline",
+      "kick": "MADE IN NEW ORLEANS \u00b7 2017",
+      "h": "THE GRIDDY",
+      "sub": "ON NATIONAL TV, VS TEXAS",
+      "src": "COMPLEX"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Then the playoff semifinal, the Peach Bowl, against Oklahoma. Burrow finds him again. And again.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 3
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Fourteen catches, two hundred twenty-seven yards, four touchdowns. All four in the first half. That's a College Football Playoff record.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "PEACH BOWL \u00b7 VS OKLAHOMA",
+      "items": [
+       [
+        14,
+        "CATCHES"
+       ],
+       [
+        227,
+        "YARDS"
+       ],
+       [
+        4,
+        "TD \u00b7 1ST HALF"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "that's",
+     {
+      "k": "stamp",
+      "txt": "CFP GAME RECORD"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "Burrow won the Heisman. Then LSU beat Clemson for the national title, forty-two to twenty-five. Jefferson had nine catches for a hundred six yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "NATIONAL CHAMPIONSHIP \u00b7 JAN 13, 2020",
+      "a": [
+       "LSU",
+       42
+      ],
+      "b": [
+       "CLEMSON",
+       25
+      ],
+      "note": "JEFFERSON: 9 CATCHES \u00b7 106 YDS",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "t": "His final season: a hundred eleven catches, tied for the most in the country. Fifteen hundred forty yards. Eighteen touchdowns.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "LSU \u00b7 2019",
+      "items": [
+       [
+        111,
+        "CATCHES"
+       ],
+       [
+        1540,
+        "YARDS"
+       ],
+       [
+        18,
+        "TD"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "tied",
+     {
+      "k": "stamp",
+      "txt": "T-1ST IN THE NATION"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Chapter three. The draft. April twenty twenty, done from living rooms because of the pandemic. Pick one: his own quarterback, Joe Burrow.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 3,
+      "name": "THE DRAFT",
+      "year": "2020"
+     }
+    ],
+    [
+     "pick",
+     {
+      "k": "draft",
+      "stage": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "Then the receivers started going. Henry Ruggs at twelve. Jerry Jeudy at fifteen. CeeDee Lamb at seventeen. Jalen Reagor at twenty-one.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 2
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "And at twenty-two, Minnesota takes Justin Jefferson, with a pick it got for trading away its best receiver, Stefon Diggs. To Buffalo.",
+   "b": [
+    [
+     null,
+     {
+      "k": "draft",
+      "stage": 3
+     }
+    ],
+    [
+     "stefon",
+     {
+      "k": "headline",
+      "kick": "WHERE PICK 22 CAME FROM",
+      "h": "THE DIGGS TRADE",
+      "sub": "MINNESOTA \u2192 BUFFALO",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "t": "At the combine, he ran the forty in four point four three seconds. Even he said it surprised him. So he wasn't just a rookie. He was the guy replacing Stefon Diggs.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "2020 NFL COMBINE \u00b7 40-YARD DASH",
+      "n": 4.43,
+      "dec": 2,
+      "suf": " SEC",
+      "sub": "FASTER THAN EXPECTED",
+      "src": "PRO FOOTBALL TALK"
+     }
+    ],
+    [
+     "so",
+     {
+      "k": "headline",
+      "kick": "MINNESOTA \u00b7 2020",
+      "h": "REPLACE DIGGS",
+      "sub": "NO PRESSURE",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Chapter four. Rookie year. His first start came in week three, against Tennessee. Seven catches, a hundred seventy-five yards, and his first NFL touchdown, from seventy-one yards out.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 4,
+      "name": "ROOKIE",
+      "year": "2020"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "play",
+      "id": 4
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Dalvin Cook ran for a hundred eighty-one that day. They were the first teammates ever with a hundred seventy-five yards rushing and receiving in the same game. And they still lost, thirty-one to thirty.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "WEEK 3 \u00b7 2020 \u00b7 DALVIN COOK",
+      "n": 181,
+      "sub": "RUSHING YARDS",
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "they",
+     {
+      "k": "headline",
+      "kick": "FIRST TEAMMATES EVER",
+      "h": "175+ RUSHING<br>175+ RECEIVING",
+      "sub": "COOK + JEFFERSON \u00b7 SAME GAME",
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "score",
+      "kick": "WEEK 3 \u00b7 2020 \u00b7 VS TENNESSEE",
+      "a": [
+       "TITANS",
+       31
+      ],
+      "b": [
+       "VIKINGS",
+       30
+      ],
+      "note": "JEFFERSON: 7 CATCHES \u00b7 175 YDS",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "By week thirteen, against Jacksonville, he passed a thousand yards. In the last game, at Detroit, a thirty-eight yard catch passed Randy Moss's Vikings rookie record. Then a fourteen yarder from Cousins passed Anquan Boldin. Eighty-eight catches, fourteen hundred yards. At the time, the most by a rookie in the Super Bowl era.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "WEEK 13 \u00b7 VS JACKSONVILLE",
+      "n": 1000,
+      "sub": "YARDS \u00b7 AS A ROOKIE",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "in",
+     {
+      "k": "headline",
+      "kick": "WEEK 17 \u00b7 2020 \u00b7 AT DETROIT",
+      "h": "PAST MOSS.<br>PAST BOLDIN.",
+      "sub": "VIKINGS 37, LIONS 35",
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "eighty-eight",
+     {
+      "k": "stats",
+      "kick": "2020 \u00b7 ROOKIE SEASON",
+      "items": [
+       [
+        88,
+        "CATCHES"
+       ],
+       [
+        1400,
+        "YARDS"
+       ],
+       [
+        7,
+        "TD"
+       ]
+      ],
+      "src": "WIKIPEDIA \u00b7 VIKINGS.COM"
+     }
+    ],
+    [
+     "at",
+     {
+      "k": "stamp",
+      "txt": "ROOKIE RECORD \u00b7 AT THE TIME"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 4,
+   "t": "Then in year two, sixteen hundred sixteen yards, just sixteen short of Randy Moss's team record. That's more receiving yards in a player's first two seasons than anyone before him. His hundred ninety-six catches tied Michael Thomas for the most in a player's first two seasons. Two years, two Pro Bowls.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "JEFFERSON \u00b7 RECEIVING YARDS",
+      "items": [
+       [
+        "2020",
+        1400
+       ],
+       [
+        "2021",
+        1616,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "that's",
+     {
+      "k": "stamp",
+      "txt": "MOST EVER \u00b7 FIRST 2 SEASONS"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "count",
+      "kick": "CATCHES \u00b7 FIRST 2 SEASONS",
+      "n": 196,
+      "sub": "TIED MICHAEL THOMAS",
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "two",
+     {
+      "k": "headline",
+      "kick": "2020 + 2021",
+      "h": "2 YEARS<br>2 PRO BOWLS",
+      "sub": "",
+      "src": "VIKINGS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Chapter five. The peak. Twenty twenty-two. Week ten, in Buffalo. The Vikings were seven and one. And they were down four, with two minutes left.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 5,
+      "name": "THE PEAK",
+      "year": "2022"
+     }
+    ],
+    [
+     "week",
+     {
+      "k": "score",
+      "kick": "WEEK 10 \u00b7 2022 \u00b7 AT BUFFALO \u00b7 Q4",
+      "a": [
+       "BILLS",
+       27
+      ],
+      "b": [
+       "VIKINGS",
+       23
+      ],
+      "note": "2:00 LEFT \u00b7 4TH & 18",
+      "src": "TSN \u00b7 SI"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Coach Kevin O'Connell told Cousins, I want to give Justin a chance here. Fourth and eighteen. Cousins throws deep to the right. Bills defensive back Cam Lewis has both hands on it. And Jefferson rips it away with one hand, falling backward, and keeps it off the grass. Thirty-two yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 5
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "O'Connell hurried the next snap, to cut the chance of a replay review. Jefferson said later, he only had one hand on it the whole time.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "VIKINGS COACH KEVIN O'CONNELL",
+      "h": "HURRIED THE SNAP",
+      "sub": "LESS CHANCE OF A REVIEW",
+      "src": "TSN"
+     }
+    ],
+    [
+     "jefferson",
+     {
+      "k": "quote",
+      "q": "I only had one hand on the whole entire time.",
+      "who": "JUSTIN JEFFERSON",
+      "src": "TSN"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "The drive still stalled at the one yard line. Then Josh Allen fumbled in his own end zone, and the Vikings fell on it for a touchdown. Minnesota won in overtime, thirty-three to thirty. Jefferson had ten catches for a hundred ninety-three yards. The league named it the moment of the year.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "WEEK 10 \u00b7 2022 \u00b7 BILLS' END ZONE",
+      "h": "FUMBLE. TOUCHDOWN.",
+      "sub": "VIKINGS RECOVER",
+      "src": "TSN \u00b7 SI"
+     }
+    ],
+    [
+     "minnesota",
+     {
+      "k": "score",
+      "kick": "WEEK 10 \u00b7 2022 \u00b7 FINAL, OT",
+      "a": [
+       "VIKINGS",
+       33
+      ],
+      "b": [
+       "BILLS",
+       30
+      ],
+      "note": "JEFFERSON: 10 CATCHES \u00b7 193 YDS",
+      "src": "BLEACHER REPORT"
+     }
+    ],
+    [
+     "league",
+     {
+      "k": "stamp",
+      "txt": "NEXT GEN STATS MOMENT OF THE YEAR"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "A month later at Detroit, he caught eleven balls for two hundred twenty-three yards. A Vikings record for one game, past Sammy White's old mark of two hundred ten.",
+   "b": [
+    [
+     null,
+     {
+      "k": "count",
+      "kick": "WEEK 14 \u00b7 2022 \u00b7 AT DETROIT",
+      "n": 223,
+      "sub": "YARDS \u00b7 A VIKINGS RECORD",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "He finished twenty twenty-two with a hundred twenty-eight catches and eighteen hundred nine yards. Both led the NFL. He was first-team All-Pro, and Offensive Player of the Year. And the next summer, the players voted him number two on the NFL Top 100.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2022 \u00b7 LED THE NFL",
+      "items": [
+       [
+        128,
+        "CATCHES"
+       ],
+       [
+        1809,
+        "YARDS"
+       ],
+       [
+        8,
+        "TD"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "headline",
+      "kick": "2022",
+      "h": "OFFENSIVE PLAYER<br>OF THE YEAR",
+      "sub": "FIRST-TEAM ALL-PRO",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "next",
+     {
+      "k": "count",
+      "kick": "NFL TOP 100 \u00b7 2023 \u00b7 VOTED BY PLAYERS",
+      "n": 2,
+      "pre": "NO. ",
+      "sub": "",
+      "src": "VIKINGS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "Three seasons in, he had more receiving yards than anyone ever had through three seasons.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "JEFFERSON \u00b7 RECEIVING YARDS",
+      "items": [
+       [
+        "2020",
+        1400
+       ],
+       [
+        "2021",
+        1616
+       ],
+       [
+        "2022",
+        1809,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 5,
+   "t": "The Vikings went thirteen and four and won the division. Then the Giants came to Minneapolis in the wild card round and won, thirty-one to twenty-four. Jefferson had seven catches for forty-seven yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "2022 VIKINGS \u00b7 NFC NORTH CHAMPS",
+      "a": [
+       "WINS",
+       13
+      ],
+      "b": [
+       "LOSSES",
+       4
+      ],
+      "note": "BEST RECORD IN THE DIVISION",
+      "src": "CBS NEWS"
+     }
+    ],
+    [
+     "then",
+     {
+      "k": "score",
+      "kick": "WILD CARD \u00b7 JAN 15, 2023",
+      "a": [
+       "GIANTS",
+       31
+      ],
+      "b": [
+       "VIKINGS",
+       24
+      ],
+      "note": "JEFFERSON: 7 CATCHES \u00b7 47 YDS",
+      "src": "PFF"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Chapter six. The money. In twenty twenty-three, a hamstring injury in week five put him on injured reserve. He missed seven games, and still had over a thousand yards in ten.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 6,
+      "name": "THE MONEY",
+      "year": "2023\u20132024"
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "stats",
+      "kick": "2023 \u00b7 ONLY 10 GAMES",
+      "items": [
+       [
+        10,
+        "GAMES"
+       ],
+       [
+        1074,
+        "YARDS"
+       ],
+       [
+        7,
+        "GAMES MISSED"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "Cousins left for Atlanta that spring. Then in June twenty twenty-four, Minnesota paid Jefferson. Four years, a hundred forty million dollars, a hundred ten million guaranteed. At the time, the highest-paid non-quarterback in the league. His rookie deal had been about thirteen million, total.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "MARCH 2024",
+      "h": "COUSINS LEAVES",
+      "sub": "FOR ATLANTA",
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "then",
+     {
+      "k": "count",
+      "kick": "JUNE 2024 \u00b7 4 YEARS",
+      "n": 140,
+      "pre": "$",
+      "suf": "M",
+      "sub": "$110M GUARANTEED",
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "at",
+     {
+      "k": "stamp",
+      "txt": "HIGHEST-PAID NON-QB \u00b7 AT THE TIME"
+     }
+    ],
+    [
+     "his",
+     {
+      "k": "count",
+      "kick": "HIS ROOKIE DEAL \u00b7 4 YEARS",
+      "n": 13,
+      "pre": "~$",
+      "suf": "M",
+      "sub": "TOTAL",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "He earned it right away. Week two, against San Francisco. From his own three yard line, all the way. A ninety-seven yard touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 6
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 6,
+   "t": "That year he caught a hundred three passes for fifteen hundred thirty-three yards and ten touchdowns. First-team All-Pro, again. The Vikings went fourteen and three. And then lost the wild card game at the Rams, twenty-seven to nine. Jefferson: five catches, fifty-eight yards.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "2024",
+      "items": [
+       [
+        103,
+        "CATCHES"
+       ],
+       [
+        1533,
+        "YARDS"
+       ],
+       [
+        10,
+        "TD"
+       ]
+      ],
+      "src": "WIKIPEDIA"
+     }
+    ],
+    [
+     "first-team",
+     {
+      "k": "stamp",
+      "txt": "FIRST-TEAM ALL-PRO \u00b7 AGAIN"
+     }
+    ],
+    [
+     "vikings",
+     {
+      "k": "score",
+      "kick": "2024 MINNESOTA VIKINGS",
+      "a": [
+       "WINS",
+       14
+      ],
+      "b": [
+       "LOSSES",
+       3
+      ],
+      "note": "THEN THE PLAYOFFS",
+      "src": "SI"
+     }
+    ],
+    [
+     "lost",
+     {
+      "k": "score",
+      "kick": "WILD CARD \u00b7 JAN 13, 2025",
+      "a": [
+       "RAMS",
+       27
+      ],
+      "b": [
+       "VIKINGS",
+       9
+      ],
+      "note": "JEFFERSON: 5 CATCHES \u00b7 58 YDS",
+      "src": "SI \u00b7 CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Chapter seven. The slump. Twenty twenty-five. He still got past a thousand yards, ten forty-eight. But he scored just two touchdowns, the fewest of his career.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 7,
+      "name": "THE SLUMP",
+      "year": "2025\u20132026"
+     }
+    ],
+    [
+     "but",
+     {
+      "k": "count",
+      "kick": "2025 \u00b7 CAREER LOW",
+      "n": 2,
+      "sub": "TOUCHDOWN CATCHES",
+      "src": "WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "From twenty twenty to twenty twenty-four, he averaged ninety-six and a half yards a game. Since then, about sixty-seven.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "YARDS PER GAME",
+      "items": [
+       [
+        "2020\u20132024",
+        96.5,
+        1
+       ],
+       [
+        "2025\u20132026",
+        67.4
+       ]
+      ],
+      "dec": 1,
+      "src": "CBS SPORTS \u00b7 WIKIPEDIA"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Minnesota kept changing quarterbacks. This year, Kyler Murray. Carson Wentz. He sprained an ankle. And Pro Football Talk analyst Chris Simms said it out loud. He'd lost half a step.",
+   "b": [
+    [
+     null,
+     {
+      "k": "depth",
+      "kick": "MINNESOTA QUARTERBACKS \u00b7 2026",
+      "labels": [
+       "QB",
+       "QB"
+      ],
+      "rows": [
+       "KYLER MURRAY",
+       "CARSON WENTZ"
+      ],
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "and",
+     {
+      "k": "headline",
+      "kick": "CHRIS SIMMS \u00b7 PRO FOOTBALL TALK",
+      "h": "HALF A STEP",
+      "sub": "THE QUESTION IN 2026",
+      "src": "CBS SPORTS"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 7,
+   "t": "Then, in November, the Vikings traded a third-round pick to the Raiders for a familiar face. Kirk Cousins, his quarterback from the Buffalo catch. Minnesota was six and two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "depth",
+      "kick": "MINNESOTA \u00b7 TRADE DEADLINE 2026",
+      "labels": [
+       "QB",
+       "WR"
+      ],
+      "rows": [
+       "KIRK COUSINS \u00b7 BACK FROM THE RAIDERS",
+       "JUSTIN JEFFERSON"
+      ],
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "minnesota",
+     {
+      "k": "score",
+      "kick": "VIKINGS AT THE TRADE \u00b7 NOV 10, 2026",
+      "a": [
+       "WINS",
+       6
+      ],
+      "b": [
+       "LOSSES",
+       2
+      ],
+      "note": "COST: A 2027 THIRD-ROUND PICK",
+      "src": "VIKINGS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Chapter eight. The record. December sixth, twenty twenty-six, against Carolina. Third and six. Cousins finds him over the middle, and Jefferson takes it sixty-four yards. Touchdown.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 8,
+      "name": "THE RECORD",
+      "year": "2026"
+     }
+    ],
+    [
+     "december",
+     {
+      "k": "play",
+      "id": 7
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Thirteen catches, a career high. Two hundred nineteen yards, four short of his best. Vikings thirty, Panthers seventeen. He was named NFC Offensive Player of the Week.",
+   "b": [
+    [
+     null,
+     {
+      "k": "stats",
+      "kick": "DEC 6, 2026 \u00b7 VS CAROLINA",
+      "items": [
+       [
+        13,
+        "CATCHES"
+       ],
+       [
+        219,
+        "YARDS"
+       ],
+       [
+        1,
+        "TD"
+       ]
+      ],
+      "src": "CBS SPORTS \u00b7 VIKINGS.COM"
+     }
+    ],
+    [
+     "vikings",
+     {
+      "k": "score",
+      "kick": "DEC 6, 2026 \u00b7 FINAL",
+      "a": [
+       "VIKINGS",
+       30
+      ],
+      "b": [
+       "PANTHERS",
+       17
+      ],
+      "note": "COUSINS: 382 PASSING YDS",
+      "src": "VIKINGS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "After that game, he said it was about time he looked like himself. That day he also passed Randy Moss for second in Vikings history in receiving yards. Only Cris Carter has more.",
+   "b": [
+    [
+     null,
+     {
+      "k": "quote",
+      "q": "It was about time that I looked like myself.",
+      "who": "JUSTIN JEFFERSON, DEC 6, 2026",
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "passed",
+     {
+      "k": "headline",
+      "kick": "VIKINGS CAREER RECEIVING YARDS",
+      "h": "PAST RANDY MOSS",
+      "sub": "NOW NO. 2 IN TEAM HISTORY",
+      "src": "VIKINGS.COM"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "In his first six games back with Cousins, he had five hundred ninety yards. In the seven before that, three hundred ninety-three.",
+   "b": [
+    [
+     null,
+     {
+      "k": "bars",
+      "kick": "JEFFERSON \u00b7 RECEIVING YARDS IN 2026",
+      "items": [
+       [
+        "FIRST 7 GAMES",
+        393
+       ],
+       [
+        "6 GAMES WITH COUSINS",
+        590,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "BLEACHER REPORT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Then the day after Christmas, at home against Washington. In the second quarter, an eleven yard catch put him over a thousand yards for the seventh straight season. Only he and Mike Evans have done that in their first seven years. Evans kept it going for eleven. Ja'Marr Chase is next, with six.",
+   "b": [
+    [
+     null,
+     {
+      "k": "headline",
+      "kick": "DEC 26, 2026 \u00b7 VS WASHINGTON \u00b7 Q2",
+      "h": "11-YARD CATCH",
+      "sub": "1,000 YARDS \u00b7 AGAIN",
+      "src": "VIKINGS.COM"
+     }
+    ],
+    [
+     "only",
+     {
+      "k": "count",
+      "kick": "1,000-YARD SEASONS \u00b7 IN A ROW",
+      "n": 7,
+      "sub": "ONLY HIM AND MIKE EVANS \u00b7 FIRST 7 YEARS",
+      "src": "NEWSWEEK"
+     }
+    ],
+    [
+     "evans",
+     {
+      "k": "bars",
+      "kick": "STRAIGHT 1,000-YD SEASONS TO START A CAREER",
+      "items": [
+       [
+        "MIKE EVANS",
+        11
+       ],
+       [
+        "JUSTIN JEFFERSON",
+        7,
+        1
+       ],
+       [
+        "JA'MARR CHASE",
+        6
+       ]
+      ],
+      "dec": 0,
+      "src": "NEWSWEEK"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Then in the third quarter, a seven yard catch.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 8
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "That one passed Torry Holt for the most receiving yards in a player's first seven seasons. He finished the day at nine thousand five hundred twenty-two.",
+   "b": [
+    [
+     null,
+     {
+      "k": "play",
+      "id": 9
+     }
+    ],
+    [
+     "he",
+     {
+      "k": "bars",
+      "kick": "MOST YARDS \u00b7 FIRST 7 SEASONS",
+      "items": [
+       [
+        "CALVIN JOHNSON",
+        9328
+       ],
+       [
+        "TORRY HOLT",
+        9487
+       ],
+       [
+        "JUSTIN JEFFERSON",
+        9522,
+        1
+       ]
+      ],
+      "dec": 0,
+      "src": "NEWSWEEK \u00b7 STATMUSE"
+     }
+    ],
+    [
+     "nine",
+     {
+      "k": "stamp",
+      "txt": "NFL RECORD"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 8,
+   "t": "Minnesota lost that game, seventeen to ten. Asked about the record, he said it was cool, but a win would be better. The Vikings are ten and five, and still haven't clinched a playoff spot. Next up, the Jets, on Sunday.",
+   "b": [
+    [
+     null,
+     {
+      "k": "score",
+      "kick": "DEC 26, 2026 \u00b7 FINAL",
+      "a": [
+       "COMMANDERS",
+       17
+      ],
+      "b": [
+       "VIKINGS",
+       10
+      ],
+      "note": "JEFFERSON: 6 CATCHES \u00b7 59 YDS",
+      "src": "VIKINGS.COM \u00b7 NEWSWEEK"
+     }
+    ],
+    [
+     "asked",
+     {
+      "k": "quote",
+      "q": "It's cool. A win would be better.",
+      "who": "JUSTIN JEFFERSON, DEC 26, 2026",
+      "src": "NEWSWEEK"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Chapter nine. The verdict. He's twenty-seven. Six hundred sixty-eight catches, forty-eight touchdowns, in a hundred eight games. The case that he's still a top three receiver. The record. Seven straight thousand yard seasons. Two first-team All-Pros. And two hundred nineteen yards, this month.",
+   "b": [
+    [
+     null,
+     {
+      "k": "chapter",
+      "n": 9,
+      "name": "THE VERDICT",
+      "year": "STILL TOP 3?"
+     }
+    ],
+    [
+     "he's",
+     {
+      "k": "play",
+      "id": 9,
+      "tease": 1
+     }
+    ],
+    [
+     "six",
+     {
+      "k": "stats",
+      "kick": "CAREER \u00b7 THROUGH DEC 26, 2026",
+      "items": [
+       [
+        668,
+        "CATCHES"
+       ],
+       [
+        9522,
+        "YARDS"
+       ],
+       [
+        48,
+        "TD"
+       ]
+      ],
+      "src": "NEWSWEEK \u00b7 WIKIPEDIA"
+     }
+    ],
+    [
+     "case",
+     {
+      "k": "vs",
+      "l": "STILL TOP 3",
+      "r": "PAST HIS PEAK",
+      "li": [
+       "NFL RECORD \u00b7 9,522",
+       "7 STRAIGHT 1,000-YD YEARS",
+       "2\u00d7 FIRST-TEAM ALL-PRO",
+       "219 YDS ON DEC 6"
+      ],
+      "ri": [],
+      "keepR": 0
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "The case that his peak is behind him. About sixty-seven yards a game the last two years. Six touchdowns this year. Fifty-nine yards in his last game, a loss. And in two playoff games, no wins and no touchdowns.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "STILL TOP 3",
+      "r": "PAST HIS PEAK",
+      "li": [
+       "NFL RECORD \u00b7 9,522",
+       "7 STRAIGHT 1,000-YD YEARS",
+       "2\u00d7 FIRST-TEAM ALL-PRO",
+       "219 YDS ON DEC 6"
+      ],
+      "ri": [
+       "~67 YDS A GAME",
+       "6 TD IN 2026",
+       "0 PLAYOFF WINS"
+      ],
+      "keepL": 1
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Our take: still top three. When the quarterback play came back, so did he. The slump looks a lot more like Minnesota than like Jefferson.",
+   "b": [
+    [
+     null,
+     {
+      "k": "vs",
+      "l": "STILL TOP 3",
+      "r": "PAST HIS PEAK",
+      "li": [
+       "NFL RECORD \u00b7 9,522",
+       "7 STRAIGHT 1,000-YD YEARS",
+       "2\u00d7 FIRST-TEAM ALL-PRO",
+       "219 YDS ON DEC 6"
+      ],
+      "ri": [
+       "~67 YDS A GAME",
+       "6 TD IN 2026",
+       "0 PLAYOFF WINS"
+      ],
+      "keep": 1,
+      "win": "l",
+      "winDelay": 0.6
+     }
+    ],
+    [
+     "when",
+     {
+      "k": "stamp",
+      "txt": "HOT TAKE: STILL TOP 3"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "So what do you think? Is Justin Jefferson still a top three receiver? Comment top three, or past it.",
+   "b": [
+    [
+     null,
+     {
+      "k": "debate",
+      "a": "TOP 3",
+      "b": "PAST IT"
+     }
+    ]
+   ]
+  },
+  {
+   "ch": 9,
+   "t": "Follow for more.",
+   "b": [
+    [
+     null,
+     {
+      "k": "end"
+     }
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "Fourth and eighteen. Down four in Buffalo. Cousins goes deep, a defender has both hands on it, and Jefferson",
+  "Four years later, Justin Jefferson owns an NFL record. Nine thousand five hundred twenty-two yards in his first seven seasons. But analysts say he's lost a step.",
+  "This is his whole story. The Peach Bowl. The catch in Buffalo. The slump, and the comeback. Is he still top three?",
+  "Chapter one. Justin Jefferson was born on June sixteenth, nineteen ninety-nine, in St. Rose, Louisiana, just up the Mississippi River from New Orleans.",
+  "His dad, John, played college basketball. And Justin was the baby of three brothers. Jordan became LSU's quarterback and started thirty-two games. Rickey played defensive back there.",
+  "So he was always the little brother, chasing the big ones. Jordan had been the quarterback of what the local paper called maybe the greatest team in Destrehan High history. And Justin was the third Jefferson brother to come through.",
+  "He showed up as a freshman at five foot seven, about a hundred fifty-five pounds. He even started out as a quarterback.",
+  "By his senior year, he was six three and a receiver, with nine hundred fifty-six yards and nine touchdowns. But the recruiting sites barely noticed. Two hundred forty-seven Sports had him as the three hundred eighth best receiver in the country. Rivals gave him two stars.",
+  "LSU offered him anyway. Then he missed signing day, because he still had academic work to finish. Coach Ed Orgeron held the scholarship for him.",
+  "Chapter two. LSU. In twenty eighteen, he became a starter, and his quarterback was a transfer from Ohio State named Joe Burrow.",
+  "Against Ole Miss, Burrow hit him deep for sixty-five yards. Touchdown. His first in college.",
+  "He had a hundred eight yards against Georgia, a hundred seventeen against Arkansas, and finished with fifty-four catches for eight hundred seventy-five yards. Good. Not great. Then came twenty nineteen.",
+  "LSU moved him into the slot, the inside receiver spot, and the offense went crazy. Against Texas, he had a hundred sixty-three yards and three touchdowns. And that day, on national TV, he did a little dance from back home in New Orleans. The Griddy. A kid named Allen Davis made it up in twenty seventeen, in a weight room at Landry-Walker High. Jefferson made it famous.",
+  "Then the playoff semifinal, the Peach Bowl, against Oklahoma. Burrow finds him again. And again.",
+  "Fourteen catches, two hundred twenty-seven yards, four touchdowns. All four in the first half. That's a College Football Playoff record.",
+  "Burrow won the Heisman. Then LSU beat Clemson for the national title, forty-two to twenty-five. Jefferson had nine catches for a hundred six yards.",
+  "His final season: a hundred eleven catches, tied for the most in the country. Fifteen hundred forty yards. Eighteen touchdowns.",
+  "Chapter three. The draft. April twenty twenty, done from living rooms because of the pandemic. Pick one: his own quarterback, Joe Burrow.",
+  "Then the receivers started going. Henry Ruggs at twelve. Jerry Jeudy at fifteen. CeeDee Lamb at seventeen. Jalen Reagor at twenty-one.",
+  "And at twenty-two, Minnesota takes Justin Jefferson, with a pick it got for trading away its best receiver, Stefon Diggs. To Buffalo.",
+  "At the combine, he ran the forty in four point four three seconds. Even he said it surprised him. So he wasn't just a rookie. He was the guy replacing Stefon Diggs.",
+  "Chapter four. Rookie year. His first start came in week three, against Tennessee. Seven catches, a hundred seventy-five yards, and his first NFL touchdown, from seventy-one yards out.",
+  "Dalvin Cook ran for a hundred eighty-one that day. They were the first teammates ever with a hundred seventy-five yards rushing and receiving in the same game. And they still lost, thirty-one to thirty.",
+  "By week thirteen, against Jacksonville, he passed a thousand yards. In the last game, at Detroit, a thirty-eight yard catch passed Randy Moss's Vikings rookie record. Then a fourteen yarder from Cousins passed Anquan Boldin. Eighty-eight catches, fourteen hundred yards. At the time, the most by a rookie in the Super Bowl era.",
+  "Then in year two, sixteen hundred sixteen yards, just sixteen short of Randy Moss's team record. That's more receiving yards in a player's first two seasons than anyone before him. His hundred ninety-six catches tied Michael Thomas for the most in a player's first two seasons. Two years, two Pro Bowls.",
+  "Chapter five. The peak. Twenty twenty-two. Week ten, in Buffalo. The Vikings were seven and one. And they were down four, with two minutes left.",
+  "Coach Kevin O'Connell told Cousins, I want to give Justin a chance here. Fourth and eighteen. Cousins throws deep to the right. Bills defensive back Cam Lewis has both hands on it. And Jefferson rips it away with one hand, falling backward, and keeps it off the grass. Thirty-two yards.",
+  "O'Connell hurried the next snap, to cut the chance of a replay review. Jefferson said later, he only had one hand on it the whole time.",
+  "The drive still stalled at the one yard line. Then Josh Allen fumbled in his own end zone, and the Vikings fell on it for a touchdown. Minnesota won in overtime, thirty-three to thirty. Jefferson had ten catches for a hundred ninety-three yards. The league named it the moment of the year.",
+  "A month later at Detroit, he caught eleven balls for two hundred twenty-three yards. A Vikings record for one game, past Sammy White's old mark of two hundred ten.",
+  "He finished twenty twenty-two with a hundred twenty-eight catches and eighteen hundred nine yards. Both led the NFL. He was first-team All-Pro, and Offensive Player of the Year. And the next summer, the players voted him number two on the NFL Top 100.",
+  "Three seasons in, he had more receiving yards than anyone ever had through three seasons.",
+  "The Vikings went thirteen and four and won the division. Then the Giants came to Minneapolis in the wild card round and won, thirty-one to twenty-four. Jefferson had seven catches for forty-seven yards.",
+  "Chapter six. The money. In twenty twenty-three, a hamstring injury in week five put him on injured reserve. He missed seven games, and still had over a thousand yards in ten.",
+  "Cousins left for Atlanta that spring. Then in June twenty twenty-four, Minnesota paid Jefferson. Four years, a hundred forty million dollars, a hundred ten million guaranteed. At the time, the highest-paid non-quarterback in the league. His rookie deal had been about thirteen million, total.",
+  "He earned it right away. Week two, against San Francisco. From his own three yard line, all the way. A ninety-seven yard touchdown.",
+  "That year he caught a hundred three passes for fifteen hundred thirty-three yards and ten touchdowns. First-team All-Pro, again. The Vikings went fourteen and three. And then lost the wild card game at the Rams, twenty-seven to nine. Jefferson: five catches, fifty-eight yards.",
+  "Chapter seven. The slump. Twenty twenty-five. He still got past a thousand yards, ten forty-eight. But he scored just two touchdowns, the fewest of his career.",
+  "From twenty twenty to twenty twenty-four, he averaged ninety-six and a half yards a game. Since then, about sixty-seven.",
+  "Minnesota kept changing quarterbacks. This year, Kyler Murray. Carson Wentz. He sprained an ankle. And Pro Football Talk analyst Chris Simms said it out loud. He'd lost half a step.",
+  "Then, in November, the Vikings traded a third-round pick to the Raiders for a familiar face. Kirk Cousins, his quarterback from the Buffalo catch. Minnesota was six and two.",
+  "Chapter eight. The record. December sixth, twenty twenty-six, against Carolina. Third and six. Cousins finds him over the middle, and Jefferson takes it sixty-four yards. Touchdown.",
+  "Thirteen catches, a career high. Two hundred nineteen yards, four short of his best. Vikings thirty, Panthers seventeen. He was named NFC Offensive Player of the Week.",
+  "After that game, he said it was about time he looked like himself. That day he also passed Randy Moss for second in Vikings history in receiving yards. Only Cris Carter has more.",
+  "In his first six games back with Cousins, he had five hundred ninety yards. In the seven before that, three hundred ninety-three.",
+  "Then the day after Christmas, at home against Washington. In the second quarter, an eleven yard catch put him over a thousand yards for the seventh straight season. Only he and Mike Evans have done that in their first seven years. Evans kept it going for eleven. Ja'Marr Chase is next, with six.",
+  "Then in the third quarter, a seven yard catch.",
+  "That one passed Torry Holt for the most receiving yards in a player's first seven seasons. He finished the day at nine thousand five hundred twenty-two.",
+  "Minnesota lost that game, seventeen to ten. Asked about the record, he said it was cool, but a win would be better. The Vikings are ten and five, and still haven't clinched a playoff spot. Next up, the Jets, on Sunday.",
+  "Chapter nine. The verdict. He's twenty-seven. Six hundred sixty-eight catches, forty-eight touchdowns, in a hundred eight games. The case that he's still a top three receiver. The record. Seven straight thousand yard seasons. Two first-team All-Pros. And two hundred nineteen yards, this month.",
+  "The case that his peak is behind him. About sixty-seven yards a game the last two years. Six touchdowns this year. Fifty-nine yards in his last game, a loss. And in two playoff games, no wins and no touchdowns.",
+  "Our take: still top three. When the quarterback play came back, so did he. The slump looks a lot more like Minnesota than like Jefferson.",
+  "So what do you think? Is Justin Jefferson still a top three receiver? Comment top three, or past it.",
+  "Follow for more."
+ ],
+ "narration": "Fourth and eighteen. Down four in Buffalo. Cousins goes deep, a defender has both hands on it, and Jefferson Four years later, Justin Jefferson owns an NFL record. Nine thousand five hundred twenty-two yards in his first seven seasons. But analysts say he's lost a step. This is his whole story. The Peach Bowl. The catch in Buffalo. The slump, and the comeback. Is he still top three? Chapter one. Justin Jefferson was born on June sixteenth, nineteen ninety-nine, in St. Rose, Louisiana, just up the Mississippi River from New Orleans. His dad, John, played college basketball. And Justin was the baby of three brothers. Jordan became LSU's quarterback and started thirty-two games. Rickey played defensive back there. So he was always the little brother, chasing the big ones. Jordan had been the quarterback of what the local paper called maybe the greatest team in Destrehan High history. And Justin was the third Jefferson brother to come through. He showed up as a freshman at five foot seven, about a hundred fifty-five pounds. He even started out as a quarterback. By his senior year, he was six three and a receiver, with nine hundred fifty-six yards and nine touchdowns. But the recruiting sites barely noticed. Two hundred forty-seven Sports had him as the three hundred eighth best receiver in the country. Rivals gave him two stars. LSU offered him anyway. Then he missed signing day, because he still had academic work to finish. Coach Ed Orgeron held the scholarship for him. Chapter two. LSU. In twenty eighteen, he became a starter, and his quarterback was a transfer from Ohio State named Joe Burrow. Against Ole Miss, Burrow hit him deep for sixty-five yards. Touchdown. His first in college. He had a hundred eight yards against Georgia, a hundred seventeen against Arkansas, and finished with fifty-four catches for eight hundred seventy-five yards. Good. Not great. Then came twenty nineteen. LSU moved him into the slot, the inside receiver spot, and the offense went crazy. Against Texas, he had a hundred sixty-three yards and three touchdowns. And that day, on national TV, he did a little dance from back home in New Orleans. The Griddy. A kid named Allen Davis made it up in twenty seventeen, in a weight room at Landry-Walker High. Jefferson made it famous. Then the playoff semifinal, the Peach Bowl, against Oklahoma. Burrow finds him again. And again. Fourteen catches, two hundred twenty-seven yards, four touchdowns. All four in the first half. That's a College Football Playoff record. Burrow won the Heisman. Then LSU beat Clemson for the national title, forty-two to twenty-five. Jefferson had nine catches for a hundred six yards. His final season: a hundred eleven catches, tied for the most in the country. Fifteen hundred forty yards. Eighteen touchdowns. Chapter three. The draft. April twenty twenty, done from living rooms because of the pandemic. Pick one: his own quarterback, Joe Burrow. Then the receivers started going. Henry Ruggs at twelve. Jerry Jeudy at fifteen. CeeDee Lamb at seventeen. Jalen Reagor at twenty-one. And at twenty-two, Minnesota takes Justin Jefferson, with a pick it got for trading away its best receiver, Stefon Diggs. To Buffalo. At the combine, he ran the forty in four point four three seconds. Even he said it surprised him. So he wasn't just a rookie. He was the guy replacing Stefon Diggs. Chapter four. Rookie year. His first start came in week three, against Tennessee. Seven catches, a hundred seventy-five yards, and his first NFL touchdown, from seventy-one yards out. Dalvin Cook ran for a hundred eighty-one that day. They were the first teammates ever with a hundred seventy-five yards rushing and receiving in the same game. And they still lost, thirty-one to thirty. By week thirteen, against Jacksonville, he passed a thousand yards. In the last game, at Detroit, a thirty-eight yard catch passed Randy Moss's Vikings rookie record. Then a fourteen yarder from Cousins passed Anquan Boldin. Eighty-eight catches, fourteen hundred yards. At the time, the most by a rookie in the Super Bowl era. Then in year two, sixteen hundred sixteen yards, just sixteen short of Randy Moss's team record. That's more receiving yards in a player's first two seasons than anyone before him. His hundred ninety-six catches tied Michael Thomas for the most in a player's first two seasons. Two years, two Pro Bowls. Chapter five. The peak. Twenty twenty-two. Week ten, in Buffalo. The Vikings were seven and one. And they were down four, with two minutes left. Coach Kevin O'Connell told Cousins, I want to give Justin a chance here. Fourth and eighteen. Cousins throws deep to the right. Bills defensive back Cam Lewis has both hands on it. And Jefferson rips it away with one hand, falling backward, and keeps it off the grass. Thirty-two yards. O'Connell hurried the next snap, to cut the chance of a replay review. Jefferson said later, he only had one hand on it the whole time. The drive still stalled at the one yard line. Then Josh Allen fumbled in his own end zone, and the Vikings fell on it for a touchdown. Minnesota won in overtime, thirty-three to thirty. Jefferson had ten catches for a hundred ninety-three yards. The league named it the moment of the year. A month later at Detroit, he caught eleven balls for two hundred twenty-three yards. A Vikings record for one game, past Sammy White's old mark of two hundred ten. He finished twenty twenty-two with a hundred twenty-eight catches and eighteen hundred nine yards. Both led the NFL. He was first-team All-Pro, and Offensive Player of the Year. And the next summer, the players voted him number two on the NFL Top 100. Three seasons in, he had more receiving yards than anyone ever had through three seasons. The Vikings went thirteen and four and won the division. Then the Giants came to Minneapolis in the wild card round and won, thirty-one to twenty-four. Jefferson had seven catches for forty-seven yards. Chapter six. The money. In twenty twenty-three, a hamstring injury in week five put him on injured reserve. He missed seven games, and still had over a thousand yards in ten. Cousins left for Atlanta that spring. Then in June twenty twenty-four, Minnesota paid Jefferson. Four years, a hundred forty million dollars, a hundred ten million guaranteed. At the time, the highest-paid non-quarterback in the league. His rookie deal had been about thirteen million, total. He earned it right away. Week two, against San Francisco. From his own three yard line, all the way. A ninety-seven yard touchdown. That year he caught a hundred three passes for fifteen hundred thirty-three yards and ten touchdowns. First-team All-Pro, again. The Vikings went fourteen and three. And then lost the wild card game at the Rams, twenty-seven to nine. Jefferson: five catches, fifty-eight yards. Chapter seven. The slump. Twenty twenty-five. He still got past a thousand yards, ten forty-eight. But he scored just two touchdowns, the fewest of his career. From twenty twenty to twenty twenty-four, he averaged ninety-six and a half yards a game. Since then, about sixty-seven. Minnesota kept changing quarterbacks. This year, Kyler Murray. Carson Wentz. He sprained an ankle. And Pro Football Talk analyst Chris Simms said it out loud. He'd lost half a step. Then, in November, the Vikings traded a third-round pick to the Raiders for a familiar face. Kirk Cousins, his quarterback from the Buffalo catch. Minnesota was six and two. Chapter eight. The record. December sixth, twenty twenty-six, against Carolina. Third and six. Cousins finds him over the middle, and Jefferson takes it sixty-four yards. Touchdown. Thirteen catches, a career high. Two hundred nineteen yards, four short of his best. Vikings thirty, Panthers seventeen. He was named NFC Offensive Player of the Week. After that game, he said it was about time he looked like himself. That day he also passed Randy Moss for second in Vikings history in receiving yards. Only Cris Carter has more. In his first six games back with Cousins, he had five hundred ninety yards. In the seven before that, three hundred ninety-three. Then the day after Christmas, at home against Washington. In the second quarter, an eleven yard catch put him over a thousand yards for the seventh straight season. Only he and Mike Evans have done that in their first seven years. Evans kept it going for eleven. Ja'Marr Chase is next, with six. Then in the third quarter, a seven yard catch. That one passed Torry Holt for the most receiving yards in a player's first seven seasons. He finished the day at nine thousand five hundred twenty-two. Minnesota lost that game, seventeen to ten. Asked about the record, he said it was cool, but a win would be better. The Vikings are ten and five, and still haven't clinched a playoff spot. Next up, the Jets, on Sunday. Chapter nine. The verdict. He's twenty-seven. Six hundred sixty-eight catches, forty-eight touchdowns, in a hundred eight games. The case that he's still a top three receiver. The record. Seven straight thousand yard seasons. Two first-team All-Pros. And two hundred nineteen yards, this month. The case that his peak is behind him. About sixty-seven yards a game the last two years. Six touchdowns this year. Fifty-nine yards in his last game, a loss. And in two playoff games, no wins and no touchdowns. Our take: still top three. When the quarterback play came back, so did he. The slump looks a lot more like Minnesota than like Jefferson. So what do you think? Is Justin Jefferson still a top three receiver? Comment top three, or past it. Follow for more.",
+ "sources": [
+  {
+   "claim": "Born June 16, 1999, St. Rose, Louisiana; 247Sports No. 308 WR; LSU 2018 54-875-6 (108 vs Georgia, 117 vs Arkansas); 2019 111 (co-led NCAA)-1,540-18; Peach Bowl 14-227-4 all in first half, CFP record; title game 9-106; pick 22 via Diggs trade; 2020 88-1,400-7; 2021 1,616; 2022 128-1,809-8 led NFL, OPOY, 1st-team All-Pro; Wk14 2022 at DET 11-223; 2023 hamstring, 10 games, 1,074; June 2024 4 yr $140M, $110M gtd, highest-paid non-QB at the time; rookie deal ~$13.12M; 2024 103-1,533-10, 1st-team All-Pro; 2025 1,048 yds, 2 TD; 2026 6 TD through Wk 16; 2023 NFL Top 100 No. 2; NFC Offensive Player of the Week, Week 13 2026; 48 career receiving TD",
+   "url": "https://en.wikipedia.org/wiki/Justin_Jefferson",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Dad John played college basketball (Nebraska Western, Northeast Louisiana); Justin youngest of three",
+   "url": "https://ca.news.yahoo.com/justin-jeffersons-parents-dad-john-160000943.html",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Jordan LSU QB, started 32 games; Rickey LSU DB",
+   "url": "https://www.vikings.com/news/longform/justin-jefferson-wide-receiver-made-for-nfl",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Freshman 5'7\", 155 lb, started as QB, grew to 6'3\"; Ed Orgeron held a scholarship after he missed signing day (summer course)",
+   "url": "https://www.heraldguide.com/sports/record-setting-day-the-latest-milestone-for-destrehan-high-alums-brothers-at-lsu/",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Third Jefferson at Destrehan and LSU; Rivals two-star",
+   "url": "https://www.heraldguide.com/sports/explosive-outing-lands-jefferson-on-the-nfl-map-as-playmaker/",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Senior year 1,250 yards, 12 TD; Jordan QB of Destrehan's 2007 team, 'arguably the greatest team in Destrehan High School history'",
+   "url": "https://www.heraldguide.com/sports/destrehan-receiver-latest-of-brother-trio-to-land-at-lsu/",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "First college TD: 65 yards from Burrow vs Ole Miss, Sept 29, 2018",
+   "url": "https://lsureveille.com/212416/sports/lsu-receiver-justin-jefferson-shines-against-ole-miss/",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Griddy created by Allen Davis in 2017 at Landry-Walker HS; Jefferson did it nationally vs Texas in 2019",
+   "url": "https://www.complex.com/sports/2020/11/justin-jefferson-griddy-interview",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "2020 draft (virtual): 1 Burrow, 12 Ruggs, 15 Jeudy, 17 Lamb, 21 Reagor, 22 Jefferson",
+   "url": "https://en.wikipedia.org/wiki/2020_NFL_draft",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Combine 40-yard dash 4.43, surprised himself",
+   "url": "https://nbcsports.com/nfl/profootballtalk/rumor-mill/news/justin-jefferson-surprises-even-himself-with-4-43-time-in-40",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Week 3 2020 vs Tennessee: first start, 7-175, 71-yd first NFL TD, 31-30 loss; Dalvin Cook 181 rushing, first teammates 175+/175+",
+   "url": "https://www.vikings.com/news/stats-that-stood-out-vikings-titans-in-week-3",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Passed 1,000 yds Week 13 2020 vs Jacksonville",
+   "url": "https://www.si.com/nfl/vikings/news/justin-jefferson-fifth-player-ever-1000-receiving-yards-rookie-12-games",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Broke Moss's Vikings rookie record and Boldin's 1,377 on a 14-yd catch from Cousins at Detroit; Super Bowl era rookie record",
+   "url": "https://www.vikings.com/news/justin-jefferson-anquan-boldin-randy-moss-rookie-record",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "2021: 1,616 yds, 17 short of Moss's 1,632; 196 catches in two seasons tied Michael Thomas; most yards through two seasons",
+   "url": "https://www.vikings.com/news/justin-jefferson-year-2-randy-moss-record",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Buffalo, Nov 13, 2022: Vikings 7-1, down 27-23 at two-minute warning, 4th & 18, Cam Lewis, one-handed catch, 32 yds; O'Connell lined up quickly to reduce the chance of a replay review; 'I only had one hand on the whole entire time'; drive stalled at 1, Allen fumble recovered for TD; won 33-30 OT",
+   "url": "https://www.tsn.ca/nfl/article/inside-jeffersons-miraculous-catch-for-vikings-versus-bills-in-2022-n1-50408415/",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "O'Connell: 'I want to give Justin a chance here'",
+   "url": "https://www.si.com/nfl/2022/11/14/kevin-oconnell-on-biggest-play-you-missed-vikings-win-over-bills-mmqb",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "10 catches, 193 yds at Buffalo",
+   "url": "https://bleacherreport.com/articles/10055606-vikings-justin-jefferson-says-viral-1-handed-catch-vs-bills-felt-like-a-movie",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Next Gen Stats Moment of the Year",
+   "url": "https://vikings.com/news/justin-jefferson-moment-of-the-year-2023-nfl-honors-bill-catch",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Wild card Jan 15, 2023: Giants 31, Vikings 24; Jefferson 7-47",
+   "url": "https://www.pff.com/news/nfl-week-wild-card-game-recap-new-york-giants-31-minnesota-vikings-24",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "2022 Vikings 13-4, NFC North champions",
+   "url": "https://www.cbsnews.com/minnesota/news/justin-jefferson-vikings-playoffs-feats",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "2024 Vikings 14-3; wild card Jan 13, 2025 Rams 27-9; Jefferson 5-58",
+   "url": "https://www.si.com/nfl/justin-jefferson-made-feelings-clear-on-vikings-road-playoff-game-after-14-win-year",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "96.5 yds/game 2020-24; ankle sprain; Chris Simms 'a half a step'; Dec 6 2026 13-219-1 vs Carolina, 64-yd catch-and-run, 30-17",
+   "url": "https://cbssports.com/nfl/news/justin-jefferson-stats-vikings-panthers-2026",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Dec 6 2026: Cousins deep over the middle on 3rd & 6; Cousins 28-of-42, 382 yds; passed Moss for 2nd in team receiving yards",
+   "url": "https://www.vikings.com/news/justin-jefferson-gets-juice-back-rack-up-499-yards-panthers",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "'It was about time that I looked like myself'; Carter 12,383 leads team",
+   "url": "https://www.mprnews.org/story/2026/12/07/justin-jefferson-feels-himself-again-with-13-catches-for-219-yards-for-vikings-vs-panthers",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Cousins: left for Atlanta 2024, Raiders April 2026, traded to Minnesota Nov 10, 2026 for a 2027 3rd; Vikings 6-2; Kyler Murray, Carson Wentz started earlier",
+   "url": "https://www.vikings.com/news/signing-quarterback-kirk-cousins-trade-raiders",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "590 yds in six games with Cousins vs 393 in first seven",
+   "url": "https://bleacherreport.com/articles/25549280-justin-jefferson-makes-nfl-history-vikings-wr-joins-mike-evans-ultra-rare-milestone",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Dec 26, 2026: 11-yd 2nd-quarter catch for 1,000 yds; 7-yd 3rd-quarter catch passed Torry Holt's 9,487",
+   "url": "https://www.vikings.com/news/justin-jefferson-1000-yards-2026-nfl-season",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Record: 9,522 yds, 668 catches, 108 games, first seven seasons; Holt 9,487, Calvin Johnson 9,328; only Jefferson and Mike Evans (11) with 1,000 in each of first 7; Chase six; Commanders 17-10; 6-59; 'It's cool. A win would be better.'",
+   "url": "https://www.newsweek.com/sports/nfl/vikings-justin-jefferson-makes-nfl-history-in-loss-to-commanders-12876778",
+   "checked": "2026-12-29"
+  },
+  {
+   "claim": "Vikings 10-5, not yet clinched; next at Jets",
+   "url": "https://www.mprnews.org/story/2026/12/27/vikings-lose-to-commanders-miss-second-chance-to-clinch-playoffs",
+   "checked": "2026-12-29"
+  }
+ ],
+ "caption": "Justin Jefferson just set the NFL record for receiving yards in a player's first seven seasons: 9,522. And analysts say he's lost a step. His whole story, from a lightly recruited kid in St. Rose, Louisiana, to the Peach Bowl, the one-handed catch in Buffalo, the slump and the comeback. Still a top 3 WR? Comment TOP 3 or PAST IT.",
+ "hashtags": [
+  "#JustinJefferson",
+  "#Vikings",
+  "#NFL",
+  "#LSU",
+  "#Football"
+ ],
+ "factual": true,
+ "post_time": "YT 09:00 (Windsor)",
+ "hook_log": "hook: peak-first",
+ "series": "From Birth to the NFL",
+ "scenes": [
+  {
+   "t": "0-6.3",
+   "vo": "Fourth and eighteen. Down four in Buffalo. Cousins goes deep, a defender has both hands on it, and Jefferson",
+   "visual": "2022 at Buffalo, 4th & 18, the deep throw with the defender's hands on it; cut before the catch",
+   "on_screen": "NOV 13, 2022 \u00b7 AT BUFFALO \u00b7 Q4 \u00b7 4TH & 18 \u00b7 DOWN 4"
+  }
+ ],
+ "product": null
+}
