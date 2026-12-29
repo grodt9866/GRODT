@@ -1,8 +1,16 @@
 ---
 name: tiktok-shop-autopilot
-description: Every evening, make ONE 8-second AI product video in Google Flow for Hard Hat Facts and schedule it in TikTok Studio for the next empty 6 PM slot with the product linked.
+description: Every evening, make 8-second AI product videos in Google Flow for Hard Hat Facts and schedule them in TikTok Studio for the next empty 6 AM and 6 PM slots with the product linked.
 ---
-# TikTok Shop autopilot: ONE AI product video a day at 6 PM (Hard Hat Facts, TikTok hardhat258)
+# TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
+
+## TWO SHOP VIDEOS A DAY AGAIN: 6 AM AND 6 PM (Kai, Dec 28, 2026, 10:16 PM: picked "Shop at 6 AM and 6 PM. Two a day again, both with the backup rule."). WINS over "ONE SHOP VIDEO A DAY" and every line below that says one video, 6 PM only, or an empty 6 AM is correct
+- **Fill the EARLIEST EMPTY slot, 6 AM or 6 PM.** The 10:53 PM run works on tomorrow 6 AM, then tomorrow 6 PM. The 9:53 AM run works on today 6 PM, then tomorrow 6 AM. Leave a video that is already scheduled where it is (another session's Tue Dec 29 6 PM blower included). Everything below about "the 6 PM slot" holds for both.
+- **Both slots have the backup:** `fallback.py` books a normal Short at 6 AM (it looks from 3 AM) and at 6 PM (from 2 PM) when no shop video holds that slot. Mark what you schedule in slots.json: `"<YYYY-MM-DD> 6AM": "shop"` for the morning, `"<YYYY-MM-DD>": "shop"` for 6 PM, and push at once. Log "slot" as "6AM" or "6PM". Swapping out a booked stand-in: before 5:30 AM or 5:30 PM, same steps as below.
+- **Same day-off rule for products:** one product may fail at most two nights, then the next one.
+- **Credits decide it:** 50 a day = two Omni takes = both slots only if both pass the first time. Take 1 for the earliest empty slot. Passed: take 2 is the next slot. Failed: take 2 redoes that video if the cause is clear, or else moves to the next product; the other slot gets its stand-in. Never buy credits, never lower the bar to fill the second slot. The in-use test only runs when the next 4 slots are filled; lane 2 needs that too.
+- **Six one-clip products, so each one still rests 72 hours:** SEESE blower, Milwaukee 25 ft tape, STAGEEK pencils, M12 battery, SEESE magnetic ring, NORTIV 8 boots. All six have passed at 7+ in the one-clip format. Never the same product twice in a day.
+- **Watch the Shorts.** The last time shop videos went to two a day (Dec 20), median Short views fell from about 5,560 to about 375, though the Shorts changed format at the same time. On Jan 4 compare the median Short views of Dec 29-Jan 3 with Dec 25-28 and tell Kai if they dropped.
 
 ## NAILER IS OFF (Dec 28, 2026)
 The AeroPro nailer v5 got four failing reviews (5.77, 6.70, 6.07, 5.85) and is NOT scheduled. Don't continue it in any run unless Kai says so or sends real footage of it: every review said the tool is never shown working, and Flow can't draw it in use accurately. This replaces "continue the nailer v5" below. Mon Dec 28, 6 PM: about 2 Flow credits are left until the refresh around 10 PM, so the morning run may find nothing it can make; then leave the slot empty and don't buy credits.
@@ -64,7 +72,7 @@ The task now runs TWICE a day, about 10:23 AM and 8:23 PM. (Now 9:53 AM and 10:5
 **After any failed or under-7 review, in the same commit as the log entry:** add every critical and high problem to mistakes.json (raise `times` and `last`, or add a new line), and `preflight.py ban clip.mp4 "why"` each clip that caused it. A run that logs a failure without doing this is not finished.
 **Two failed cuts from the same stills = stop editing.** Make new stills or move to the next product. Never answer a check from the prompt or memory, never reword an answer to get a GO, never loosen a limit.
 
-**ONE SHOP VIDEO A DAY, 6:00 PM ONLY (Kai, Dec 24, 2026: "Let's do one video a day"). THIS WINS over the task prompt and over every line below that says two videos, both videos, video A, or 6 AM.** There is no 6 AM shop slot any more: an empty 6 AM is correct, never fill it and never notify about it.
+**(REPLACED Dec 28, 2026, see TWO SHOP VIDEOS A DAY AGAIN at the top; the product and money rules below still hold.) ONE SHOP VIDEO A DAY, 6:00 PM ONLY (Kai, Dec 24, 2026: "Let's do one video a day"). It won over the task prompt and over every line below that says two videos, both videos, video A, or 6 AM.** There is no 6 AM shop slot any more: an empty 6 AM is correct, never fill it and never notify about it.
 - Each run makes ONE video for the EARLIEST EMPTY 6:00 PM slot. Keep at least 2 days of 6 PM slots filled ahead; if they already are, end silently.
 - The run that started Dec 24 at 8:23 PM may still have scheduled two for Dec 25: leave those. Leave any other video that is already scheduled at 6 AM; just don't add more.
 - Flow credits: first take on Omni (24), and keep the rest for redos of that same video. Every quality, safety and product-link rule still applies.
@@ -80,7 +88,7 @@ The task now runs TWICE a day, about 10:23 AM and 8:23 PM. (Now 9:53 AM and 10:5
 
 Kai, Dec 17, 2026, after seeing the M18 battery sample: "That's perfect make two of those a day for the products in my showcase or find a better product related to our niche they will now replace the carousels". He had already said "let's take the risk" on AI-made product clips, and picked Google Flow over Canva and Symphony. This replaces the photo-motion format (README-old-photo-videos.md, history only) and the daily carousels.
 
-TikTok day (America/Denver): 12:00 AM Short, 12:00 PM Short, **6:00 PM shop video**. One run each evening makes ONE video. Do the whole job; don't hand steps back to Kai.
+TikTok day (America/Denver): 12:00 AM Short, **6:00 AM shop video**, 12:00 PM Short, **6:00 PM shop video**. Do the whole job; don't hand steps back to Kai.
 
 ## NEW FORMAT (Kai, Dec 24, 2026: "Make the videos better then"). WINS over rule 11, step 2's one-clip method and step 3's finish.py
 Old shop videos got 100 to 363 views and were watched about 2 s: all of them were one 8 s glove shot, two big badges and a "Tired of...?" question. Now each video is **about 11 to 13 s, 6 to 8 shots from THREE different clips**, a cut every 1 to 2.5 s.

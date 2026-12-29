@@ -6,6 +6,8 @@ on:
     - cron: "38 */2 * * *"
     # 6 PM TikTok stand-in: extra tries, because GitHub starts these up to 2 hours late (2:08, 3:08, 4:08 PM Denver in winter)
     - cron: "8 21,22,23 * * *"
+    # 6 AM stand-in: 3:08, 4:08, 5:08 AM Denver in winter (Kai, Dec 28, 2026: shop at 6 AM and 6 PM)
+    - cron: "8 10,11,12 * * *"
   workflow_dispatch:
     inputs:
       dry_run: {description: "Check only, start nothing", type: boolean, default: true}
@@ -38,8 +40,8 @@ jobs:
           BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: python3 tools/catch-up/yt_guard.py
-      # Books a normal Short at 6 PM on TikTok when no shop video passed (Kai, Dec 28, 2026)
-      - name: 6 PM TikTok stand-in
+      # Books a normal Short at 6 AM or 6 PM on TikTok when no shop video passed (Kai, Dec 28, 2026)
+      - name: 6 AM and 6 PM TikTok stand-in
         if: always()
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
