@@ -327,6 +327,26 @@
    "clicks": null,
    "orders": null,
    "live": "2026-12-29"
+  },
+  {
+   "id": "pencil-fence",
+   "product": "STAGEEK pencils",
+   "model": "Omni 1.2 Flash",
+   "based_on": "pencil-boards",
+   "changed": "Scene only: a backyard where a new wooden privacy fence is being built (fresh posts and rails, open pale winter sky above) instead of the pine-board stack, so hook and wording are new. Still lists the ONE yellow pencil's parts top to bottom as the seller photo shows them and keeps the top third plain (lesson from pencils-sawhorses)",
+   "still_prompt": "Casual vertical phone photo, a carpenter's point of view. One hand in a black and grey synthetic work glove holds ONE single yellow clip-on mechanical carpenter pencil from this exact kit (the yellow one, nothing else from the kit), upright, true to size (about 7 inches long), same front angle as the reference photo, the clip and its STAGEEK print facing the camera and not covered by fingers. Copied part for part from the reference, top to bottom: a short yellow cap; then a black neck with a diamond knurled grip and a small vertical STAGEEK print; then the yellow body with a wide hooked yellow pocket clip that sticks out from the body and has STAGEEK printed down it in pale letters; then fine diagonal grip ridges near the bottom. The glove holds the lower part of the body, the fist hides the bottom end. Pencil in the middle of the frame, its cap about 40 percent down from the top, upper third of the frame kept plain: open pale grey winter sky. Behind it, softly out of focus: a backyard where a new wooden privacy fence is being built, fresh posts and a few rails, light snow on the ground. Natural light, slight phone grain, realistic. No other text, no other logos, no face.",
+   "motion_prompt": "Handheld phone video, one continuous shot. The gloved hand holds the yellow carpenter pencil up while the worker walks slowly along the new wooden fence, a natural small bob with each step the whole clip from start to end. The pencil stays the same way round and flat to the camera, no turning, tilting or spinning, rigid and unchanged, the cap does not move, the pocket clip and the STAGEEK lettering sharp and unchanged. The fence posts slide past behind it, light snow drifts down and the bare branches sway. The scene never freezes and the light stays the same. No added text, no people, no speech, only quiet outdoor job-site sound.",
+   "format": "one-clip",
+   "open": true,
+   "score": null,
+   "accuracy": null,
+   "motion": null,
+   "fails": [],
+   "lesson": "",
+   "views": null,
+   "avg_watch_s": null,
+   "clicks": null,
+   "orders": null
   }
  ]
 }
