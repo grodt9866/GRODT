@@ -4,6 +4,14 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 ---
 # TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## KAI'S TIKTOK PICKS GO FIRST (Kai, Dec 29, 2026: "I want to do the products that TikTok recommends me"). WINS over PRODUCT ORDER, PROVEN FIRST's order and "one a week at most"
+- **Where they come from:** TikTok shows its product recommendations to creators in the phone app. They were not on the web pages checked Dec 29 (Studio home, Monetization, Inspiration > Trending, LIVE Manager home, campaigns, Add new products, which only takes a link). So Kai taps Add on the ones he likes in the app, and **his showcase is the list**.
+- **Read it, start of every run:** Kai's Chrome, https://shop.tiktok.com/streamer/showcase/product/list (name, ID, price, estimated commission, stock; no upload needed). Any product whose ID isn't in log.json "sellers" is a new pick. Work from the top of the page down.
+- **Order:** new picks first, then picks that have passed before, then the proven products as the fallback so a slot isn't lost. 72 hours between posts of one product still holds.
+- **Every pick still passes all of it before credits:** seller check (add it to "sellers"), no AI ban in the affiliate terms, in stock, nothing on the "Never" list, commission not under about $3, fits the construction page, and PICTURE FIRST. Two nights without a pass = next pick.
+- **A pick that can't be used:** skip it, log the reason in "sellers", tell Kai once in one line. Never remove anything from his showcase.
+- **Seen Dec 29, not checked yet (whether TikTok recommended them is not known):** AeroPro T50JC stapler $35.99 / $3.60; AeroPro 18 ga brad nailer $37.99 / $3.80; AeroPro 7116A stapler $32.88 / $3.29; Packout 2-drawer box $179 / $25.96; VEVOR press tool $609.90 / $30.50; Rhino trailer hitch $199.90 / $19.99; Leatherman Wave Alpha $199.95 / $20.00. The bottle holster ($1.30) is under $3: skip. The magnetic ring now shows $1.88 / $0.12 and the pencils $1.38: under $3, fallback only. The 25 ft tape is not in the showcase.
+
 ## PICTURE FIRST: 7+ AND PERFECT, THEN A 24-CREDIT CLIP (Kai, Dec 29, 2026: "Use the 24 credit clips then and make sure the images are perfect and the images score of seven or higher before you turn them into a video"). WINS over every line below about stills, Veo Lite or the first take
 - **Omni only, 24 credits, both lanes, redos too.** No Veo Lite clips at all: 0 of 4 passed, 3 of 4 with the product wrong. This replaces the "three Veo 3.1 Lite takes" plan.
 - **Pictures are free (about 20 a day), so make them until one is perfect.** Perfect = every part, count, colour, shape and size matches the seller's real photo, and EVERY print on the product, the tiny second one too, is spelled right at 4x zoom. A print the picture can't get right is turned out of view or cropped off, never left "close". Natural grip, no AI giveaway, room for captions.
