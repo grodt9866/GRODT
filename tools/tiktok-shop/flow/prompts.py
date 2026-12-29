@@ -4,12 +4,12 @@
   prompts.py report                      what passes and what fails, by model and by product, and what is still open
   prompts.py best PRODUCT                the winning still and motion prompt to start from
   prompts.py start new.json              BEFORE spending credits: checks the wording, then opens the try. Exit 1 = fix the prompt
-      {"id","product","model","based_on":"<id from best>","changed":"the ONE thing that is different","still_prompt","motion_prompt"}
+      {"id","product","model","based_on":"<id from best>","changed":"the ONE thing that is different","still_prompt","motion_prompt","still":"<path of the picture that passed preflight.py still>"}
   prompts.py close ID SCORE pass|fail MOTION "lesson" [mistake-id ...]     after the last review (SCORE none = never reviewed)
   prompts.py live ID YYYY-MM-DD          once it is scheduled
   prompts.py stats ID VIEWS WATCH_S CLICKS ORDERS     about 48 h after it went live, '-' = Studio doesn't show it
 start refuses while an earlier try has no lesson, so nothing is learned twice or skipped."""
-import sys,json,os,re
+import sys,json,os,re,hashlib
 R=os.path.dirname(os.path.abspath(__file__)); DB=os.environ.get("PROMPTS_DB",os.path.join(R,"..","prompts.json"))
 MISTAKES=os.path.join(R,"..","mistakes.json"); D=json.load(open(DB)); T=D["tries"]
 opened=lambda:[t for t in T if t.get("open")]
@@ -41,6 +41,15 @@ def check(t):
     if t["based_on"] not in [x["id"] for x in T if won(x)]: bad.append("based_on must be a try that PASSED: "+", ".join(x["id"] for x in T if won(x)))
     if len(t["changed"].split())<4: bad.append("changed: say the one thing that is different and why")
     return bad
+def still_ok(t):
+    """No credits on a picture that hasn't scored 7+ with an accurate product (Kai, Dec 29, 2026)."""
+    p=t.get("still") or ""; f=p+".still-ok.json"
+    if not os.path.isfile(p): return "still: give the path of the finished picture; make and score it before the clip"
+    if not os.path.isfile(f): return "still: this picture has no passed check, run preflight.py still first"
+    k=json.load(open(f))
+    if k["sha256"]!=hashlib.sha256(open(p,"rb").read()).hexdigest(): return "still: the picture changed after its check, score it again"
+    if not k["score"]>=7: return "still: the picture scored under 7"
+    t["still_score"]=k["score"]; t["still"]=os.path.basename(p)
 def main(a):
     if a[0]=="report":
         C=[t for t in T if not t.get("open")]
@@ -63,6 +72,8 @@ def main(a):
     elif a[0]=="start":
         t=json.load(open(a[1])); miss=[k for k in("id","product","model","based_on","changed","still_prompt","motion_prompt") if not t.get(k)]
         bad=["missing "+k for k in miss] or check(t)
+        e=still_ok(t)
+        if e: bad.append(e)
         if opened(): bad.append("close this first, with its score and lesson: "+", ".join(x["id"] for x in opened()))
         if t.get("id") in [x["id"] for x in T]: bad.append("that id is already used")
         if bad: print("STOP: prompt not ready"); [print(" -",b) for b in bad]; sys.exit(1)

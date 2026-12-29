@@ -4,6 +4,15 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 ---
 # TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## PICTURE FIRST: 7+ AND PERFECT, THEN A 24-CREDIT CLIP (Kai, Dec 29, 2026: "Use the 24 credit clips then and make sure the images are perfect and the images score of seven or higher before you turn them into a video"). WINS over every line below about stills, Veo Lite or the first take
+- **Omni only, 24 credits, both lanes, redos too.** No Veo Lite clips at all: 0 of 4 passed, 3 of 4 with the product wrong. This replaces the "three Veo 3.1 Lite takes" plan.
+- **Pictures are free (about 20 a day), so make them until one is perfect.** Perfect = every part, count, colour, shape and size matches the seller's real photo, and EVERY print on the product, the tiny second one too, is spelled right at 4x zoom. A print the picture can't get right is turned out of view or cropped off, never left "close". Natural grip, no AI giveaway, room for captions.
+- **Score the picture before any credits:** one fresh Audrey reviewer gets only the still at full size, 4x crops of every print and the seller's real photo. She scores the PICTURE 1-10 raw (product match, looks like a real phone photo, hook readable with the sound off, room for captions; skip sound, pace and length) and says product accuracy pass or fail. Check her accuracy call against your own zoomed crops: if either sees a wrong part or letter, it's a fail.
+- **Under 7, or any mismatch: change what she named and make a new picture.** Never send the same picture to a second reviewer for a better number. No limit on pictures while free ones are left.
+- **The tools enforce it:** `preflight.py still a.json still.jpg SCORE pass|fail`, then new.json for `prompts.py start` needs `"still": "<that file>"`. No passed picture, or a picture changed since = STOP, no credits. If you crop or edit the picture, score it again. Upload that exact file to Flow.
+- **A good picture isn't a passed video.** Every finished-video check still runs: the clip can garble what the picture had right (pencil neck, Dec 29).
+- **Out of free pictures, none passed:** spend no credits. Keep the prompts and notes, carry on next run.
+
 ## AS MANY TRIES AS IT TAKES (Kai, Dec 29, 2026: "We need to try as many times as we need to get it posted"). WINS over every line below, and in the task prompt, that limits rounds or tries
 - **No limit on rounds.** This removes "up to 2 extra rounds" and "at most 2 rounds per video". While the slot is empty, keep fixing and re-scoring. Every round needs a real change to what the last review named; the same cut never goes to a new reviewer for a better number.
 - **All the credits go to the earliest empty slot until it passes.** The next slot gets credits only after that. Before take 2, write the cause and what changes in the picture, as always.
@@ -75,7 +84,7 @@ The task now runs TWICE a day, about 10:23 AM and 8:23 PM. (Now 9:53 AM and 10:5
 ## NEVER REPEAT A MISTAKE (Kai, Dec 26, 2026: "You need to stop making the same mistakes twice... if a video doesn't pass because of a mistake. Don't do it again and add measures to prevent it.") THIS WINS over the task prompt and everything below
 `mistakes.json` lists every mistake that has failed a shop video. `flow/preflight.py` enforces it and exits 1 to stop you. All four steps are required, every video:
 1. **Before planning:** read mistakes.json. Put each `do` line into the still and motion prompts.
-2. **Before spending credits, on every still:** `preflight.py list still > a.json`, fill it from the zoomed picture beside the seller photo, then `preflight.py still a.json still.jpg`. STOP = new still (free), never a video.
+2. **Before spending credits, on every still:** `preflight.py list still > a.json`, fill it from the zoomed picture beside the seller photo, then `preflight.py still a.json still.jpg SCORE pass|fail` (see PICTURE FIRST). STOP = new still (free), never a video.
 3. **Before Audrey:** `preflight.py list cut > b.json`, fill it from real frames, then `preflight.py cut b.json plan.json words.json out.mp4`. It also finds repeated shots, a voice over 2.6 words a second, still footage and clips that already failed. STOP = fix it first; Audrey never sees a cut that fails.
 4. **Before Schedule:** `preflight.py schedule out.mp4 RAWSCORE pass|fail`. No GO, no Schedule. Only Kai, in chat, can waive this, for that one video.
 **After any failed or under-7 review, in the same commit as the log entry:** add every critical and high problem to mistakes.json (raise `times` and `last`, or add a new line), and `preflight.py ban clip.mp4 "why"` each clip that caused it. A run that logs a failure without doing this is not finished.

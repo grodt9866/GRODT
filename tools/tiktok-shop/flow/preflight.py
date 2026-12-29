@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Stops a TikTok Shop video from repeating a past mistake (Kai, Dec 26, 2026). The list is ../mistakes.json.
   preflight.py list still|cut                      the lines to answer, as a JSON template
-  preflight.py still answers.json still.jpg        before spending ANY credits on that picture
+  preflight.py still answers.json still.jpg SCORE pass|fail     before spending ANY credits on that picture: every line answered,
+                                                   a fresh Audrey's raw score of the PICTURE is 7+, product accuracy pass (Kai, Dec 29, 2026)
   preflight.py cut answers.json plan.json words.json out.mp4     before Audrey
   preflight.py schedule out.mp4 SCORE pass|fail    before Schedule: needs a passed cut check on this exact file, raw score 7+, product accuracy pass
   preflight.py ban clip.mp4 "why"                  a clip that failed review can't be used again
@@ -36,7 +37,14 @@ def main(a):
     if a[0]=="list": print(json.dumps({m["id"]:{"check":m["do"],"ok":False,"saw":""} for m in need(a[1])},indent=1)); return
     if a[0]=="ban":
         D["banned_clips"].append({"sha256":sha(a[1]),"clip":os.path.basename(a[1]),"why":a[2]}); json.dump(D,open(DB,"w"),indent=1,ensure_ascii=False); print("banned",a[1]); return
-    if a[0]=="still": sha(a[2]); return end(answers("still",a[1]),"still check for "+a[2])
+    if a[0]=="still":
+        if len(a)!=5: sys.exit("STOP: usage: preflight.py still answers.json still.jpg SCORE pass|fail")
+        f=a[2]+".still-ok.json"; h=sha(a[2]); bad=answers("still",a[1]); v=float(a[3])
+        if os.path.exists(f): os.remove(f)
+        if not 7<=v<=10: bad.append(f"picture scored {a[3]} raw, needs 7 to 10 (never round up)")
+        if a[4]!="pass": bad.append("product accuracy did not pass on the picture: one wrong part or letter = new picture (free)")
+        if not bad: json.dump({"sha256":h,"score":v},open(f,"w"))
+        return end(bad,"still check for "+a[2])
     if a[0]=="cut":
         P,W,O=json.load(open(a[2])),json.load(open(a[3])),a[4]; bad=answers("cut",a[1]); ban={b["sha256"]:b["why"] for b in D["banned_clips"]}
         one="shots" not in P  # finish.py's one-clip format (Dec 28, 2026: this check crashed on it, so the only format that ever passed was locked out)
