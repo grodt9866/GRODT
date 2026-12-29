@@ -10,7 +10,7 @@ STYLE: photo-real parts in sun, dark fade top and bottom, Anton headline white w
 
 BEFORE BUILDING: check both options against the code or a maker's instructions. Here the code DOES allow some continuous sidewall flashing, so B had to be the clearly wrong version (a strip laid on top of the shingles and caulked), not just "one long piece".
 
-MISTAKES ALREADY MADE (Audrey, 5.8 then 6.6; check each on a 3x crop):
+MISTAKES ALREADY MADE (Audrey 5.8, 6.6, 6.6; her last two must-fixes were made after that score; check each on a 3x crop):
 - Metal cover too short, so the steps showed through it; its top edge sat on the brick instead of in a mortar joint.
 - Step pieces one row too low. Each sits ON its own row's shingle and UNDER the next.
 - Parts that lean with the roof poke through upright faces at the corner: clip them to vertical.
@@ -18,3 +18,5 @@ MISTAKES ALREADY MADE (Audrey, 5.8 then 6.6; check each on a 3x crop):
 - A black box is not a crack, water beads look like bugs, floating shingles look wrong. Trim parts back and say so in small text.
 - The answer has to read with the words hidden, at phone size.
 - Don't say a missing problem proves the roof is fine. Say what to look for, then "call a roofer".
+- Slides must not contradict each other: slide 3 said water "never" gets behind, slide 4 sells the part that stops it.
+- The water arrow must be one path the eye can follow: in through the gap, straight down onto the wet wood.

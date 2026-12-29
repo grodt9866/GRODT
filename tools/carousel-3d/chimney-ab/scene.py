@@ -125,6 +125,8 @@ def front():
     plate([(-e, Yf - .13, z - .002), (e, Yf - .13, z - .002), (e, Yf + .0, z + .004), (-e, Yf + .0, z + .004)], (0, 0, 1), .0022, STEEL, True)
     plate([(-a, -.0035, .0), (a, -.0035, .0), (a, -.0035, .125), (-a, -.0035, .125)], (0, -1, 0), .0022, STEEL)
     plate([(X + .0004, -.0055, -.01), (X + .0004, .10, .10 * math.tan(TH) + .005), (X + .0004, .10, .10 * math.tan(TH) + .10), (X + .0004, -.0055, .125)], (1, 0, 0), .0008, STEEL)
+    e = X + .115; plate([(-e, Yb - .035, T * 1.2), (e, Yb - .035, T * 1.2), (e, Yb + .16, T * .8), (-e, Yb + .16, T * .8)], (0, 0, 1), .0016, STEEL, True)   # back pan, so no hole at the top corner
+    plate([(-X - .004, DP + .002, Yb * math.sin(TH) - .03), (X + .0045, DP + .002, Yb * math.sin(TH) - .03), (X + .0045, DP + .002, Yb * math.sin(TH) + .14), (-X - .004, DP + .002, Yb * math.sin(TH) + .14)], (0, 1, 0), .002, STEEL)
 def step(i, dz=0, dx=0, m=None):
     """one bent L: leg up the brick, leg on the shingle, 8 in long, its top end tucked behind the next one up"""
     y0 = rowy(i) + .012 if i >= 0 else Yf + .006; y1 = min(y0 + .205, Yb - .012); m = m or STEEL
@@ -163,7 +165,7 @@ def counter():
         tube([(X + .002, y, top + .0042), (X + .002, y1 - .028, top + .0042)], .0036, SEAL)
         if k: tube([(X + .002, y - .003, max(top - rise, f0)), (X + .002, y - .003, top + .003)], .0030, SEAL)
         y += run; k += 1
-    f = next(j for j in JOINTS if j > .20); a = X + .0138; tube([(-a, -.002, f + .0042), (a, -.002, f + .0042)], .0036, SEAL)
+    f = next(j for j in JOINTS if j > .20); a = X + .0138; tube([(-a + .016, -.002, f + .0042), (a - .016, -.002, f + .0042)], .0036, SEAL)
     plate([(-a, -.0125, .040), (a, -.0125, .040), (a, -.0125, f), (-a, -.0125, f)], (0, -1, 0), .0018, COVER)
     plate([(-a, -.0143, f), (a, -.0143, f), (a, .02, f), (-a, .02, f)], (0, 0, 1), .0018, COVER)
 def flap(x0, x1, y, L=.25, lift=.95):
