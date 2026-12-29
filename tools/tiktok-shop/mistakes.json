@@ -73,15 +73,15 @@
    "times": 2,
    "last": "2026-12-26",
    "what": "Finger resting on the trigger",
-   "do": "Index finger straight along the body, off the trigger, in every shot"
+   "do": "Index finger straight along the body, off the trigger, in every shot, except the shot where the tool is really running"
   },
   {
    "id": "looks-like-working",
    "stage": "both",
    "times": 2,
    "last": "2026-12-26",
-   "what": "Tool posed as if it is doing the job (nose pressed on a shingle)",
-   "do": "Held, carried, or set down only, nose clear of any work surface"
+   "what": "Tool half-posed as if working, with nothing happening (nose pressed on a shingle)",
+   "do": "Either it really does its ordinary job in this shot (README, SHOW IT IN NORMAL USE), or it is held, carried or set down with its nose clear of any work surface. Never in between"
   },
   {
    "id": "continuity",

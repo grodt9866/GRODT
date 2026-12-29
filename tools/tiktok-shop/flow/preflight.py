@@ -41,6 +41,8 @@ def main(a):
         P,W,O=json.load(open(a[2])),json.load(open(a[3])),a[4]; bad=answers("cut",a[1]); ban={b["sha256"]:b["why"] for b in D["banned_clips"]}
         one="shots" not in P  # finish.py's one-clip format (Dec 28, 2026: this check crashed on it, so the only format that ever passed was locked out)
         if one and not (P.get("beats") and P.get("clip")): sys.exit('STOP: plan.json needs "shots" (shots.py) or "clip" + "beats" (finish.py)')
+        if one:  # the prompt book (Kai, Dec 28, 2026): no video without its prompt on record, or nothing can be learned from it
+            if P.get("prompt_id") not in [t["id"] for t in json.load(open(os.path.join(R,"..","prompts.json")))["tries"]]: bad.append('no-prompt-on-record: plan.json needs "prompt_id", the id opened with prompts.py start')
         for c in ([P["clip"]] if one else sorted({s["clip"] for s in P["shots"]})):
             if sha(c) in ban: bad.append(f"reused-failed-clip: {c} already failed ({ban[sha(c)]})")
             r=subprocess.run([sys.executable,os.path.join(R,"motion_check.py"),c],capture_output=True,text=True)
