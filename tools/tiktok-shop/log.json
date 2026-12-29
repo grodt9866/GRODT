@@ -662,6 +662,25 @@
    "audrey": "R1 5.65 raw (5.7), ai_giveaway cap, product accuracy FAIL: the small STAGEEK print on the black neck reads STAGGEK in every frame (the big clip print is right; my own pre-Audrey crop missed it). Not rounded",
    "check": "not reached",
    "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Clip banned. 4 Flow credits left after the take, so no redo tonight (next 50 arrive ~10:22 PM Dec 29). Dec 29 6 AM shop slot empty; fallback.py books a stand-in Short from 3 AM. Tape measure 48-22-1025M is no longer in the showcase (search by name and ID found nothing), so lane 1 moves to the pencils. Next pencil take: name or turn the neck print, crop it at 4x from the raw clip first; hook with a listing-backed problem; show or don't say '3-pack'"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "6PM (morning run)",
+   "product": "The Mighty Bar keychain pry bar",
+   "product_id": "1729411562797633646",
+   "price": "19.49",
+   "listing_claims": "solid stainless steel; under 3 in long; under 1 oz; about pencil thick; fits most key rings; opening boxes, prying staples, scraping labels, turning screws",
+   "scene": "open gloved palm with the bar on a split ring and two brass keys, concrete foundation wall",
+   "motion": "not made (no credits)",
+   "motion_check": "not run",
+   "hook": "A pry bar for your keys.",
+   "inspiration": "TikTok Studio Inspiration had nothing on tools; TikTok search 'keychain pry bar' (watch only): Misty Flowers & Fam 28K likes / 5,890 saves, first second = bar held right up to the lens, gift framing, then everyday uses; You Betcha 45.3K likes, 'Is the Mighty Bar actually...' skeptic test hook. Learned: show size in second one, then one everyday use. Nothing copied",
+   "script_source": "script tool not reachable (Symphony / Creative Center not signed in; no sign-up). Written by hand to the README format",
+   "narration": "A pry bar for your keys. / The Mighty Bar. Solid stainless, under three inches. / Under twenty dollars. Tap the link below. (20 words, not voiced yet)",
+   "music": "none yet",
+   "audrey": "PICTURE only: still 1 4.5 FAIL (2x size), still 2 6.0 FAIL (1.6x a key), still 3 7.0 raw PASS (preflight still GO). Not rounded",
+   "check": "not run",
+   "result": "NOT SCHEDULED. Tue Dec 29 9:53 AM run: TikTok Studio Posts shows nothing scheduled; Flow shows 4 credits (Omni needs 24; next 50 about 10:22 PM). Dec 29 6 PM shop slot empty and reserve.json has no 3D stand-in, so it stays empty. Free work done: seller check, inspiration, script, a passed still and prompt (redo/2026-12-30-mightybar/KIT.md) for Wed Dec 30 6 AM, first thing in the 10:53 PM run"
   }
  ],
  "sellers": {
@@ -760,6 +779,12 @@
    "price": "199.99",
    "seller_check": "FAIL",
    "note": "Checked Dec 24, 2026: live-auction seller, 'Fair' positive feedback, recent reviews say scam, very cheap, clamp arrived broken. NEVER USE, however good its sales numbers look"
+  },
+  "1729411562797633646": {
+   "product": "The Mighty Bar keychain pry bar (stainless)",
+   "price": "19.49",
+   "seller_check": "PASS",
+   "note": "Checked Dec 29, 2026, 10:00 AM: Gear Spool (Ecom Media, American Fork UT), the brand's own shop, Top Rated Shop, shop 4.8, 60.7K sold, 95% positive; item 4.8 (1.5K reviews), 44.2K sold. $19.49 stainless with free shipping is the brand's normal price. No AI-content ban on the listing. Showcase shows $14.99 and est. commission $2.25 (sales-first rule wins over the $3 floor)"
   }
  }
 }

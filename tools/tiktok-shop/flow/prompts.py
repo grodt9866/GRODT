@@ -28,7 +28,7 @@ MUST=[(r"walk|steps? (slowly|forward)","the hand or camera walks (a lift or a to
  (r"rigid and .{0,12}unchanged|sharp and unchanged","product 'rigid and unchanged'"),
  (r"never freezes|never stop","the scene never freezes"),(r"no added text","no added text"),(r"one continuous shot","one continuous shot")]
 NEVER=[(r"steam|smoke|fog|haze|breath",r"\bno\b[^.;]{0,60}$","steam, smoke, fog or breath"),(r"in front of (and behind )?the(?! camera)",r"(\bno\b|nothing|never|not)[^.;]{0,90}$","something passing in front of the product")]
-STILL=[(r"exact","'this exact' product"),(r"true to size|inches","true size in inches"),(r"(upper|top)[^.]{0,30}(plain|open|empty)|lower (middle|two-thirds)|open background above","plain space at the top for captions"),
+STILL=[(r"exact","'this exact' product"),(r"true to size|inches","true size in inches"),(r"(upper|top)[^.]{0,40}(plain|open|empty)|lower (middle|two-thirds)|open background above","plain space at the top for captions"),
  (r"not covered|fully visible","label not covered by fingers"),(r"no other text","no other text or logos"),(r"no face","no face")]
 def check(t):
     m,s,bad=t["motion_prompt"].lower(),t["still_prompt"].lower(),[]

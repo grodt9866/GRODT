@@ -1,0 +1,29 @@
+# Mighty Bar kit for the next empty slot (made Tue Dec 29, 9:53 AM run, no credits spent)
+
+Why no clip this morning: Flow showed 4 credits (Omni needs 24); the next 50 land about 10:22 PM Dec 29. Today 6 PM stays empty (no 3D stand-in in reserve.json). The 10:53 PM run should spend its first 24 credits here, for **Wed Dec 30, 6 AM**.
+
+## Done already
+- Showcase: in, ID 1729411562797633646, Gear Spool, 2.6K stock, est. commission $2.25 (showcase list price $14.99).
+- Listing, read 10:00 AM: Stainless Steel combo **$19.49, free shipping**, no crossed-out price (no sale line). 4.8 stars (1.5K), 44.2K sold. Re-read the price before voicing.
+- Seller check: PASS (in log.json "sellers").
+- Listing facts usable: solid stainless steel (or titanium); under 3 inches long; under 1 oz; about the thickness of a pencil; fits on most key rings; made for opening boxes, prying staples, scraping labels, turning screws. Don't use "splitting firewood" or "super strong" as a result claim.
+- Seller photo: `seller_photo.jpg` (4632f008…, product alone, engraved face). Listing photo 1 (457b1d…) shows the plain back in a bare hand.
+- Inspiration (TikTok search "keychain pry bar", watch only): Misty Flowers & Fam, 28K likes, 758 comments, 5,890 saves: the first second is the bar held right up to the lens, framed as a small gift, then quick everyday uses. You Betcha, 45.3K likes: "Is the Mighty Bar actually…" skeptic test hook. Most top videos are the seller's own (517K-100K views on the listing). Learned: show the size in the first second, then one everyday use. Nothing copied.
+- Script tool: Symphony not signed in ("Log in" / "Sign up" only). Script written by hand: log "script tool not reachable".
+- PICTURE FIRST: 3 pictures, 3 fresh reviewers.
+  1. Bar held alone at a stud wall: 4.5, accuracy FAIL (drawn about 7 in long, 2x size, no keychain cue).
+  2. On a key ring over plywood: 6.0, accuracy FAIL (about 1.6x a house key, too wide).
+  3. **`still.jpg`**: on a split ring with two brass keys, open gloved palm, plain concrete wall in the top 45%: **7.0 raw, accuracy PASS**. preflight still: GO (`still.jpg.still-ok.json`). Bar measures about 1.3x the key (about 2.8 in).
+  Reviewer 3 notes to carry into the clip: the bar is small in frame and just lies there (hook needs the caption); the keys look newer than the glove; crop the bottom ~5% (a dark cuff tag fragment); white captions need a stroke on the concrete.
+- `new.json`: prompt-book entry. `prompts.py start` returned GO on a copy of prompts.json. Run it for real just before generating, then commit.
+
+## Tonight
+1. Upload `still.jpg` to Flow (project "Dec 29 - 09:56" already has it as "Gloved hand holding keyring", the concrete-wall one), Animate, Omni 8 s 720p, read the 24 cost, use `new.json`'s motion prompt.
+2. Check: bar length stays about 1.3 keys in every frame (Omni grew the pencil neck print wrong before: crop the engraving at 4x every 0.5 s on the RAW clip), keys don't merge into the bar, motion_check PASS.
+3. Script (8 s, 20 words, 2.5 words a second):
+   - "A pry bar for your keys."  caption: PRY BAR / FOR YOUR KEYS
+   - "The Mighty Bar. Solid stainless, under three inches."  caption: SOLID STAINLESS / UNDER 3 IN
+   - "Under twenty dollars. Tap the link below."  caption: UNDER $20 / TAP THE LINK BELOW
+   (6 + 7 + 7 = 20 words.) Edward through Speko, one call, voice.py with --quiet-bed. Close-up beat 2 on the engraving.
+4. Caption: "A pry bar for your keys. The Mighty Bar: solid stainless steel, under 3 inches, fits most key rings. Under $20. Price may change. AI-generated video. #ad #edc #tools #construction". Product link LAST.
+5. Every other gate as the README says. Then close the try in prompts.json.
