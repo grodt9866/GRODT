@@ -598,6 +598,38 @@
    "product": "none",
    "result": "NOT SCHEDULED. Mon Dec 28 morning run (10:23 AM): TikTok Studio Posts shows no scheduled posts at all; Flow shows 2 credits (kaioesterle19, Plus). Nailer is OFF, no saved draft has passed 7 with product accuracy, straps kit needs 40 credits. Slot Dec 28 6PM left empty, nothing bought. Next: straps for Tue Dec 29 6PM once the daily credits refresh (evening run is still 8:23 PM in the schedule, before the ~10 PM refresh)",
    "audrey": "not run"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "6PM",
+   "product": "SEESE Turbo Jet cordless blower",
+   "product_id": "1730265456935932567",
+   "price": "59.88 (public page, free shipping, no crossed-out price; showcase/affiliate dialog shows $39.99 available price)",
+   "listing_claims": [
+    "cordless",
+    "handheld",
+    "kit: blower, detachable lithium battery, charger, earplugs, manual"
+   ],
+   "scene": "house being framed, plywood subfloor, open winter sky (new; not the garage bench or snowy driveway)",
+   "motion": "gloved hand carries the switched-off blower at a slow walk across the subfloor, studs slide past, tarp sways",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "No cord. No gas.",
+   "narration": "No cord. No gas. SEESE blower. Fits in one hand. Under sixty dollars. Tap the link. (Edward, tag, speed 0.85; 16 words, 2.42 w/s; Speko b-take a709d0e2-89ff-4f70-b97f-bc4e4c8de259, one 0.38 s internal pause trimmed)",
+   "captions": [
+    "No cord. No gas.",
+    "SEESE blower / One hand",
+    "Under $60 / Tap the link"
+   ],
+   "seed": 53,
+   "prompt_id": "blower-framing",
+   "inspiration": "TikTok search 'seese turbo jet blower' + the listing's own video strip (top creator videos 204.0K, 209.8K, 127.6K views as shown): they open on the blower already running on a wet car or snow, give one spec line (thrust/brushless), close on the shop link. Took: product in frame one, one short fact, link close. Not copied: wording, footage or performance claims (carry shot, per PROVEN FIRST)",
+   "script_source": "written by Claude; script tool not reachable (Symphony Creative Center signed out)",
+   "music": "Tailgate Riff (Johnny Pipes), TikTok Unlimited tab, -18 dB",
+   "audrey": "R1 6.80 raw (no caps, product accuracy PASS; 1.7 s dead gap 3.3-5.0 s and brand never spoken, never used, battery not attached, long captions) -> free fix (line 2 'SEESE blower. Fits in one hand.', 3-word captions) R2 7.10 raw, no caps, product accuracy PASS. Not rounded",
+   "check": "content check lite: No issues found; music copyright check: No issues found",
+   "commission": "not shown in the Add link dialog",
+   "result": "SCHEDULED in TikTok Studio for Dec 29, 6:00 PM (GMT-7) Denver, badge read on Posts; product linked (chip 'SEESE Turbo Jet Blower'), AI-generated label ON, #ad in caption and on screen. 'Couldn't add product link' twice before it attached on the third try",
+   "caption": "No cord, no gas, one hand. SEESE Turbo Jet cordless blower. Under $60, price may change. AI-generated video and voice. #ad #cordlessblower #constructiontools #jobsite"
   }
  ],
  "sellers": {

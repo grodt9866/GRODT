@@ -314,16 +314,19 @@
    "still_prompt": "Casual vertical phone photo, a worker's point of view. One hand in a tan leather work glove holds this exact cordless handheld blower by its grip, true to size (about 10 inches tall), same side angle as the reference photo, the SEESE badge facing the camera and not covered. The index finger lies straight forward along the side of the grip just under the lime head, above the trigger and not touching it; the other three fingers wrap the grip below the trigger; the black trigger is fully visible and nothing presses it. From top to bottom, exactly as in the reference: the lime green round turbo head, open front on the left, with the black arrow-shaped badge reading SEESE on its side; the black pistol grip with the black trigger and the lime green LITHIUM side panel; the black foot with lime green trim at the bottom, no battery attached. The blower is switched off, no air stream, no leaves. Blower in the middle of the frame, upper third of the frame kept plain: open pale blue winter sky. Behind it, softly out of focus: the bare wooden wall studs of a house being framed, a plywood subfloor, no roof yet. Natural light, slight phone grain, realistic. No other text, no other logos, no face.",
    "motion_prompt": "Handheld phone video, one continuous shot. The gloved hand carries the lime green blower at a slow walk across the plywood subfloor of a house being framed, a natural small bob with each step the whole clip from start to end. The blower is switched off: no air stream, no wind effect. It keeps the same side to the camera, no turning or tilting, rigid and unchanged, the SEESE label sharp and unchanged, bright lime green in steady even daylight from first frame to last. The wooden wall studs slide past behind it and a tarp on the far wall sways gently. The scene never freezes. No added text, no people, no speech, only quiet footsteps and outdoor job-site sound.",
    "format": "one-clip",
-   "open": true,
-   "score": null,
-   "accuracy": null,
-   "motion": null,
-   "fails": [],
-   "lesson": "",
+   "score": 7.1,
+   "accuracy": "pass",
+   "motion": 100.0,
+   "fails": [
+    "dead-air",
+    "never-used"
+   ],
+   "lesson": "Winner wording + new scene passed (R1 6.80 -> 7.10 after free voice/caption fixes). Keep: listing parts top to bottom as the seller photo shows them; the line putting the index finger straight above the trigger fixed two stills that had it on the trigger. Change next: fill every voice beat (R1 had a 1.7 s gap), and Audrey wants the product shown doing its job (in-use test next)",
    "views": null,
    "avg_watch_s": null,
    "clicks": null,
-   "orders": null
+   "orders": null,
+   "live": "2026-12-29"
   }
  ]
 }

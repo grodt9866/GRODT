@@ -160,7 +160,7 @@
   {
    "id": "never-used",
    "stage": "both",
-   "times": 4,
+   "times": 5,
    "last": "2026-12-28",
    "what": "The product only stands there: four reviews in a row (nailer v5: 5.77, 6.70, 6.07, 5.85) said a tool that is never picked up, loaded or used doesn't sell",
    "do": "Name the shot where the product does its ordinary job in someone's hand, at real speed with an ordinary result (README, SHOW IT IN NORMAL USE). If Flow can't draw that accurately, a small plain product lifted and carried also passed (8.0-8.3); a big tool that only stands there never did"
@@ -180,6 +180,15 @@
    "last": "2026-12-28",
    "what": "The moving camera ran past the picture's edge: a dark line with the ceiling mirrored above it (7.5-9.1 s)",
    "do": "Look at the outer 100 px on all four sides in the first and last frame of every moving-still shot"
+  },
+  {
+   "id": "dead-air",
+   "stage": "cut",
+   "auto": false,
+   "times": 1,
+   "last": "2026-12-28",
+   "what": "A spoken line ends early and leaves over 1 s of silence under a caption, and the product's name is never said (blower R1, 6.80: 1.7 s gap at 3.3-5.0 s)",
+   "do": "Each of the three spoken parts fills its caption beat: no gap between lines over 0.6 s on the finished mix's transcript, and the brand is spoken once. Tighten pauses inside a part rather than leaving a hole"
   }
  ],
  "banned_clips": [
