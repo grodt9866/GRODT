@@ -9,6 +9,12 @@ The AeroPro nailer v5 got four failing reviews (5.77, 6.70, 6.07, 5.85) and is N
 Next: Tue Dec 29 = Rhino bed straps, kit in `redo/2026-12-29-straps.md`, needs 40 Flow credits (if the Monday evening run starts before the refresh, leave it to the Tue 10:23 AM run). Before its credits are spent, check it against the new `never-used` line: at least one clip shows the straps being used by a hand.
 New free tool: `flow/scene.py` puts the seller's own photo (cut out with `flow/sellercut.py`, written for the nailer photo) into an empty Flow picture and walks a 3D camera past it. Good for one or two extra shots, not a whole video. Empty scenes to reuse: `redo/nailer-v5/`.
 
+## CREDITS FIRST (Kai, Dec 28, 2026: "What is happening to tik tok we have made no shop videos")
+Every 6 PM slot from Dec 24 to Dec 28 was empty. Two reasons: the nailer kept failing review, and the 8:23 PM run started before the day's credits were back.
+- Credits, read on Google One's credit history on Dec 28: 50 a day, reset about 24 hours after the first clip of the last batch (Dec 27: 10:22 PM); the 200 monthly ones are gone until Jan 17, 8:12 PM. Under 40 credits: don't start clips, say when the next batch lands.
+- **One product may use at most two nights.** Two nights without a pass = move to the next product, whatever is left to fix.
+- **An empty 6 PM slot is never filled by pulling the next noon Short forward:** on Dec 27 that left Dec 28 with no noon AND no 6 PM TikTok.
+
 ## START SOONER, KEEP GOING TILL IT POSTS (Kai, Dec 27, 2026: "start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post"). WINS over the task prompt and any older line below about when to stop
 The task now runs TWICE a day, about 10:23 AM and 8:23 PM. Kai said yes on Dec 27, 8:09 PM to moving the evening run to 10:23 PM, after the Flow credits refresh (seen about 10 PM); the schedule itself had NOT been changed yet when this was written.
 - **Evening run:** as before, but work on the EARLIEST EMPTY 6 PM slot and aim to have the next 2 days filled, so a failed review costs a day of lead and not the slot.

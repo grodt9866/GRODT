@@ -28,3 +28,11 @@ jobs:
           BW_OFF: ${{ vars.BW_ACTIONS_OFF }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: python3 tools/catch-up/catch_up.py
+      # Rebooks YouTube Shorts Buffer refused (Kai, Dec 28, 2026: "Fix the problem stop letting it happen")
+      - name: Rebook refused YouTube Shorts
+        if: always()
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: python3 tools/catch-up/yt_guard.py
