@@ -11,12 +11,14 @@ New free tool: `flow/scene.py` puts the seller's own photo (cut out with `flow/s
 
 ## CREDITS FIRST (Kai, Dec 28, 2026: "What is happening to tik tok we have made no shop videos")
 Every 6 PM slot from Dec 24 to Dec 28 was empty. Two reasons: the nailer kept failing review, and the 8:23 PM run started before the day's credits were back.
-- Credits, read on Google One's credit history on Dec 28: 50 a day, reset about 24 hours after the first clip of the last batch (Dec 27: 10:22 PM); the 200 monthly ones are gone until Jan 17, 8:12 PM. Under 40 credits: don't start clips, say when the next batch lands.
+- Credits, read on Google One's credit history on Dec 28: 50 a day, back by 10:22 PM at the latest (Dec 26's batch was spent 10:43-11:08 PM and Dec 27's was ready by 10:22 PM, so it is NOT 24 hours after the first clip); the 200 monthly ones are gone until Jan 17, 8:12 PM. Under 40 credits: don't start clips, say when the next batch lands.
+- **SCHEDULE CHANGED Dec 28 (Kai said OK): the task runs at 9:53 AM and 10:53 PM.** This wins over every 8:23 PM, 10:23 PM or 10:23 AM below.
+- **Tonight only, Mon Dec 28, 10:53 PM run:** another session resumes the straps video at 10:15 PM. Read log.json and the Flow credits first. Straps already scheduled for Tue 6 PM, or tonight's credits already being spent: end silently, touch nothing. 40+ credits unspent: that session stopped early, so make the straps now.
 - **One product may use at most two nights.** Two nights without a pass = move to the next product, whatever is left to fix.
 - **An empty 6 PM slot is never filled by pulling the next noon Short forward:** on Dec 27 that left Dec 28 with no noon AND no 6 PM TikTok.
 
 ## START SOONER, KEEP GOING TILL IT POSTS (Kai, Dec 27, 2026: "start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post"). WINS over the task prompt and any older line below about when to stop
-The task now runs TWICE a day, about 10:23 AM and 8:23 PM. Kai said yes on Dec 27, 8:09 PM to moving the evening run to 10:23 PM, after the Flow credits refresh (seen about 10 PM); the schedule itself had NOT been changed yet when this was written.
+The task now runs TWICE a day, about 10:23 AM and 8:23 PM. (Now 9:53 AM and 10:53 PM, changed Dec 28.)
 - **Evening run:** as before, but work on the EARLIEST EMPTY 6 PM slot and aim to have the next 2 days filled, so a failed review costs a day of lead and not the slot.
 - **Morning run:** if today's 6 PM is filled in TikTok Studio, end silently and spend nothing. If it is empty, this is the second chance: read last night's log entry and Audrey's notes, fix exactly what failed (free fixes first, then the credits that are left), re-score, schedule for today 6 PM. 
 - **Missed 6 PM:** a video that passes by 6:55 PM posts right away (TikTok needs 5 hours before the midnight Short). After that it takes the next empty 6 PM slot. Never drop a video that passed product accuracy: keep improving it in the next run, unless the "two failed cuts from the same stills" rule says to change product.
