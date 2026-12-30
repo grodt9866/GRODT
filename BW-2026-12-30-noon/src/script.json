@@ -1,0 +1,152 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-30",
+ "slot": "noon",
+ "series": "Team Slander",
+ "pillar": "ENTERTAINMENT",
+ "look": "THE CAST (video/kit/cast): one adult fan in a navy-red-silver NEW ENGLAND jersey, night stadium, one pennant that tears and gets taped at each loss",
+ "name": "Patriots",
+ "title": "Patriots: Shut Out by the 5-9 Jets",
+ "hook": "The five-and-nine Jets shut out his Patriots. Thirty-four to nothing.",
+ "lines": [
+  "The five-and-nine Jets shut out his Patriots. Thirty-four to nothing.",
+  "Week one. Up ten in Seattle. Then three picks in the fourth quarter. How do you blow that? Thirteen to ten.",
+  "Week three, Jacksonville. Not one touchdown all day. Thirty-five to six.",
+  "Week nine, Green Bay at home. Four turnovers. Forty-five points, the most ever allowed at Gillette.",
+  "Week ten, they fly all the way to Munich... to lose thirty-five to ten.",
+  "Week fourteen. Down one to Minnesota, last drive. The pass gets tipped... and picked. Ten to nine.",
+  "Then the Jets. Five first downs. The Jets had thirty-two. Imagine being that bad against a five-and-nine team. Send this to a Patriots fan. Follow for more."
+ ],
+ "pauses": [
+  0.55,
+  0.5,
+  0.5,
+  0.5,
+  0.55,
+  0.7
+ ],
+ "narration": "The five-and-nine Jets shut out his Patriots. Thirty-four to nothing. Week one. Up ten in Seattle. Then three picks in the fourth quarter. How do you blow that? Thirteen to ten. Week three, Jacksonville. Not one touchdown all day. Thirty-five to six. Week nine, Green Bay at home. Four turnovers. Forty-five points, the most ever allowed at Gillette. Week ten, they fly all the way to Munich... to lose thirty-five to ten. Week fourteen. Down one to Minnesota, last drive. The pass gets tipped... and picked. Ten to nine. Then the Jets. Five first downs. The Jets had thirty-two. Imagine being that bad against a five-and-nine team. Send this to a Patriots fan. Follow for more.",
+ "scenes": [
+  {
+   "t": "line 0",
+   "vo": "The five-and-nine Jets shut out his Patriots. Thirty-four to nothing.",
+   "visual": "Frame 0 tight and moving: the New England fan mid-collapse at a night stadium, pennant falling, Jets fans in green and white jumping behind him; headline SHUT OUT BY THE JETS; then card JETS 34 \u00b7 PATRIOTS 0",
+   "on_screen": "SHUT OUT BY THE JETS"
+  },
+  {
+   "t": "line 1",
+   "vo": "Week one. Up ten in Seattle. Then three picks in the fourth quarter. How do you blow that? Thirteen to ten.",
+   "visual": "WEEK 1 tag. Seattle board PATRIOTS 10 SEAHAWKS 0, fan cheering; three balls fly from a Patriots QB into a Seattle defender's hands one by one; fan freezes, then holds his head; board SEAHAWKS 13 PATRIOTS 10",
+   "on_screen": ""
+  },
+  {
+   "t": "line 2",
+   "vo": "Week three, Jacksonville. Not one touchdown all day. Thirty-five to six.",
+   "visual": "WEEK 3 tag. Jacksonville teal: a Patriots kicker kicks two short field goals while a Jaguars player keeps running past; fan shrugs; board JAGUARS 35 PATRIOTS 6",
+   "on_screen": ""
+  },
+  {
+   "t": "line 3",
+   "vo": "Week nine, Green Bay at home. Four turnovers. Forty-five points, the most ever allowed at Gillette.",
+   "visual": "WEEK 9 tag. Gillette at home: four balls squirt out of Patriots hands, Packers player scoops one; board counter rolls up to 45; fan facepalm, first rip in the pennant",
+   "on_screen": ""
+  },
+  {
+   "t": "line 4",
+   "vo": "Week ten, they fly all the way to Munich... to lose thirty-five to ten.",
+   "visual": "WEEK 10 tag. Munich: fan stands under a different evening sky with a rolling suitcase, Lions player in Honolulu blue celebrates; board LIONS 35 PATRIOTS 10; fan slumps onto the suitcase",
+   "on_screen": ""
+  },
+  {
+   "t": "line 5",
+   "vo": "Week fourteen. Down one to Minnesota, last drive. The pass gets tipped... and picked. Ten to nine.",
+   "visual": "WEEK 14 tag. Wide side-on, players a body width apart: Patriots QB throws, the first purple defender leaps and tips it straight up, a new angle shows the second purple defender catch it; cut to the fan freezing, then collapsing with tears",
+   "on_screen": ""
+  },
+  {
+   "t": "line 6",
+   "vo": "Then the Jets. Five first downs. The Jets had thirty-two. Imagine being that bad against a five-and-nine team. Send this to a Patriots fan. Follow for more.",
+   "visual": "Callback: Jets players celebrate; card FIRST DOWNS: JETS 32 \u00b7 PATRIOTS 5 with a push-in; new close-ups of the fan in the rain re-taping the torn pennant; SEND THIS TO A PATRIOTS FAN card on a new medium shot (no WEEK tag); FOLLOW FOR MORE end card",
+   "on_screen": ""
+  }
+ ],
+ "notes": "2026 season only, one adult fan, no ages. Scout 9 (Patriots, round 2). Hunter #1 hook (15/20). Atlas pre: L4 'in Munich' (home team disputed), L5 'tipped' not 'batted', caption 'playoff spot on the line'. Disbelief lines: 'How do you blow that?' (Wk1 10-0 lead) and 'Imagine being that bad against a five-and-nine team' (Wk16). Score cards: 2 max (hook 34-0, end 5 vs 32 first downs). v2: Audrey r1 fixes (Minnesota restaged wide, ending re-cut, orange caption numbers, hook starts mid-collapse, Seattle reaction = crossed arms).",
+ "caption": "The 5-9 Jets shut out the Patriots 34-0 on Dec 27: 5 first downs to 32. Before that: a 10-0 lead lost in Seattle, 35-6 in Jacksonville, 45 allowed to Green Bay at Gillette, 35-10 in Munich, 10-9 to Minnesota on a tipped pick.\nSend this to a Patriots fan.\nNext up: Denver on Sunday night, with their playoff hopes on the line. A new team gets roasted every day.\nCartoon is original. Voice is AI-generated.",
+ "hashtags": [
+  "#patriots",
+  "#newengland",
+  "#nfl",
+  "#football",
+  "#teamslander"
+ ],
+ "post_time": "TT 12:00 / YT 18:45",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "Wk16 Dec 27: Jets 34, Patriots 0; Jets 32 first downs to NE 5; Jets led 17-0 at half; Jets 6-9 after, NE 8-7 after",
+   "url": "https://www.newyorkjets.com/news/jets-patriots-nfl-game-recap-12-27-2026",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk16 Jets 34-0, NE 5 first downs vs 32; NE 8-7 and 7th seed",
+   "url": "https://www.foxsports.com/articles/nfl/patriots-get-an-embarrassing-reality-check-in-stunning-shutout-loss-to-jets",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Jets entered Wk16 at 5-9",
+   "url": "https://www.essentiallysports.com/nfl-active-news-patriots-embarrassing-mike-vrabel-christian-gonzalez-dont-mince-words-after-jets-shut-out-patriots-without-their-qb-one/",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Reaction to Wk16 shutout; NE 5 first downs, Jets 32",
+   "url": "https://www.nbcboston.com/news/sports/nfl/new-england-patriots/reaction-jets-blowout-loss-week-16/4068897/",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk1 Sep 9: Seattle 13, NE 10; Maye 3 INTs in 4th quarter; NE led 10-0",
+   "url": "https://www.espn.com/nfl/recap/_/gameId/401872656",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk3 Sep 27: Jaguars 35, NE 6; NE's 6 points were two field goals",
+   "url": "https://www.jaguars.com/news/game-report-2026-week-3-jaguars-35-patriots-6",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk9 Nov 8: Packers 45-27 at Gillette; franchise record for points allowed at Gillette Stadium",
+   "url": "https://fox11online.com/sports/packers-and-nfl/jordan-love-accounts-for-4-touchdowns-packers-force-4-turnovers-in-45-27-win-over-pats",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk9 Packers force 4 turnovers, 45-27",
+   "url": "https://chicago.suntimes.com/nfl/2026/11/08/packers-force-4-turnovers-in-45-27-win-over-patriots",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk14 Dec 10: Vikings 10-9; pass tipped by Murphy, intercepted by Thomas with Vikings leading 10-9",
+   "url": "https://www.vikings.com/news/byron-murphy-jr-leads-to-game-sealing-pick-patriots-week-14",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk14 Vikings 10-9; DeVito interception with 47 seconds left",
+   "url": "https://www.foxsports.com/articles/nfl/patriots-offense-sputters-in-109-loss-to-vikings",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "NE 8-7, No. 7 seed; Wk17 vs Denver Sunday night on NBC",
+   "url": "https://www.nbcboston.com/news/local/nfl-playoff-picture-update-week-16-afc-standings/4068873/",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk1 Sep 9: Seattle 13, NE 10; NE led 10-0; Maye 3 INTs in 4th quarter",
+   "url": "https://www.tsn.ca/nfl/article/seahawks-pick-off-maye-three-times-to-beat-patriots-in-super-bowl-rematch/",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk10 Nov 15 Munich (Allianz Arena): Lions 35, NE 10",
+   "url": "https://www.fox2detroit.com/news/lions-dominate-patriots-35-10-germany-lose-aidan-hutchinson-injury",
+   "checked": "2026-12-30"
+  }
+ ],
+ "product": null
+}
