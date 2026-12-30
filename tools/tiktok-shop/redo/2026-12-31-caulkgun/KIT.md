@@ -1,3 +1,10 @@
+## UPDATE, Dec 30 9:24 AM run (read first)
+- **Use `still3.jpg` now** (not still.jpg). Two free Flow edits of the passed still (newest version of "Worker applying caulk to baseboard" in project "Dec 29 - 09:56"): straight 45-degree nozzle, black plunger disc inside the tube's back end, an open cracked grey joint AHEAD of the nozzle (the problem in second 1) with a short fresh bead behind it, fingers on the trigger. Fresh Audrey: **7.3 raw, accuracy PASS**, no lettering. preflight still GO (`a3.json`, `still3.jpg.still-ok.json`). `still2.jpg` (in between) scored 7.0 PASS: not used.
+- Audrey's notes on still3 to fix in the cut, free: the crack reads thin at phone size (caption carries it, "OPEN GAP AT THE / BASEBOARD?"); the bead is a bit too perfect; the front tube section is slightly short vs the seller photo (watch it in the clip, compare frames to seller_photo.jpg); faint unreadable smudge on the glove back.
+- `new.json` now names still3.jpg and the motion prompt says the crack is visible 0-3 s and the bead fills it. `prompts.py start` passed on a copy of prompts.json (nothing opened): run it for real right before generating.
+- **New narration `voice2.wav`** (SELL IT: problem, fix, price): "Open gap at the baseboard? / The Sili Gun... no rod out the back. / Under forty-six dollars. Tap the link below." 7.59 s, parts 0-1.46, 1.94-4.08, 4.44-7.17 (CUT1 about 1.7, CUT2 about 4.25), 18 words. Not transcribed yet (no synthesis_id): transcribe the finished mix and check every word. Captions: OPEN GAP AT THE / BASEBOARD? ; NO ROD OUT / THE BACK ; UNDER $46 / TAP THE LINK BELOW. Re-read the price ($45.89 on Dec 30 7:15 AM) before using it.
+- Inspiration done (log.json): Gus91's paid SILIGUN video opens on an old long gun with its rod beside the compact one, then the demo. Nothing copied.
+
 # SILIGUN caulking gun kit (made Dec 30, 7:15-7:35 AM, free work, no credits)
 
 Ready for the second 24 credits tonight (after the Mighty Bar take 2 in `redo/2026-12-30-mightybar/KIT.md`), for the next empty slot (Thu Dec 31 6 PM if the bar fills 6 AM).

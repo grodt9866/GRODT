@@ -718,6 +718,17 @@
    "audrey": "PICTURES: 7.3, 7.5, 7.8 raw (three fresh reviewers, three different pictures; accuracy PASS each). CUT: 5.0 raw (5.73 before the accuracy cap), product accuracy FAIL: bar turns near-black gunmetal from 2.15 s; tape flap appears by magic; 5 s hold. Not rounded",
    "check": "not run (failed before upload)",
    "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Dec 30 6:52 AM run, take 1 of the new SELL IT format: 24 credits spent, 4 left, next 50 about 10:22 PM. Wed Dec 30 6 PM shop slot EMPTY (no other passed clip or draft, no 3D stand-in). Stopped: credits under 24 and no free fix left (the colour change is in the raw clip). Pictures tried 3 (+2 edits), clips 1. Next run: take 2 from still_box.jpg with new_box2.json at once (KIT.md top)"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "6PM (9:24 AM run)",
+   "product": "SILIGUN compact caulking gun (prep) / Mighty Bar take 2 waits",
+   "product_id": "1729669027988280020",
+   "inspiration": "Studio Inspiration: nothing for tools. TikTok search 'caulking gun no drip' (watch only): Gus91 'A truly dripless caulking pew' (2481 likes, 264 saves, 154 shares as shown), paid SILIGUN partnership: first seconds hold an old long gun with its rod next to the compact SILIGUN, then the demo; comments joke about drippy caulk. BYOTools 'True Dripless Caulk Gun!' (2041 likes on card). Learned: show the problem the product fixes in second 1. Nothing copied.",
+   "script_source": "script tool not reachable (Symphony not signed in on Dec 30); written by hand",
+   "narration": "Open gap at the baseboard? / The Sili Gun... no rod out the back. / Under forty-six dollars. Tap the link below. (voice2.wav, Edward, speed 1.0, 7.59 s, parts 0-1.46, 1.94-4.08, 4.44-7.17; 18 words, 2.5 words/s; not yet transcribed: Speko returned it inline with no synthesis_id)",
+   "audrey": "pictures: still2.jpg 7.0 PASS, still3.jpg 7.3 PASS (two fresh reviewers, one per picture)",
+   "result": "NOT SCHEDULED. Dec 30 9:24 AM run: TikTok Studio Posts shows no scheduled shop video (today 6 PM, Dec 31 6 AM and 6 PM all empty). Flow shows 4 credits (Omni needs 24; next 50 about 10:22 PM), so no clip (README: under 24 = free work only). Wed Dec 30 6 PM shop slot EMPTY. Free work: caulk gun picture upgraded with two free Flow edits (straight nozzle, plunger disc, open cracked joint ahead of the nozzle as the problem, fingers on the trigger): still3.jpg 7.3 raw, accuracy PASS, preflight still GO; new.json points at it and prompts.py start passes on a copy; new problem-first narration voice2.wav; inspiration logged. Pictures 2, clips 0. Next run (10:24 PM): Mighty Bar take 2 per its KIT.md, then the caulk gun take from still3.jpg (KIT.md top)."
   }
  ],
  "sellers": {
