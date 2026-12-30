@@ -32,14 +32,8 @@ jobs:
           BW_OFF: ${{ vars.BW_ACTIONS_OFF }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: python3 tools/catch-up/catch_up.py
-      # Rebooks YouTube Shorts Buffer refused (Kai, Dec 28, 2026: "Fix the problem stop letting it happen")
-      - name: Rebook refused YouTube Shorts
-        if: always()
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          BW_BUFFER_API_KEY: ${{ secrets.BW_BUFFER_API_KEY }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
-        run: python3 tools/catch-up/yt_guard.py
+      # yt_guard.py (Buffer rebooking) is off since Dec 30, 2026: Buffer stopped automatic YouTube posts on Free, so it could only fail.
+      # Both brands use the YouTube Studio queue now (tools/yt-studio/README.md).
       # Books a normal Short at 6 AM or 6 PM on TikTok when no shop video passed (Kai, Dec 28, 2026)
       - name: 6 AM and 6 PM TikTok stand-in
         if: always()
