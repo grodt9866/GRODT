@@ -1,0 +1,147 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2026-12-30",
+ "slot": "evening",
+ "series": "Team Slander",
+ "pillar": "ENTERTAINMENT",
+ "look": "THE CAST (video/kit/cast): one adult fan in a black-and-gold PITTSBURGH jersey, night stadium recolored per opponent, one pennant that tears and gets taped at each loss",
+ "name": "Steelers",
+ "title": "Steelers: Five Picks at Home",
+ "hook": "Five interceptions. At home. His Steelers lose sixteen to six to Carolina.",
+ "lines": [
+  "Five interceptions. At home. His Steelers lose sixteen to six to Carolina.",
+  "Week two, New England. Sacked four times. Then a fumble gets run back for a touchdown. Twenty to three.",
+  "Week four, Cleveland. Tied late. The Browns hit a fifty-six-yarder with ten seconds left... and the Hail Mary gets picked.",
+  "Week ten, Cincinnati. Down twenty-four to three at halftime. Thirty-eight to eighteen.",
+  "Week fourteen, Jacksonville. Three field goals. Zero touchdowns. Twenty-seven to nine.",
+  "Week fifteen. The four-and-nine Ravens go oh-for-thirteen on third down. How do you tie that team? Thirteen to thirteen.",
+  "Then Carolina. Five picks, from two different quarterbacks. Same pennant. More tape. Send this to a Steelers fan. Follow for more."
+ ],
+ "pauses": [
+  0.55,
+  0.5,
+  0.5,
+  0.5,
+  0.55,
+  0.7
+ ],
+ "narration": "Five interceptions. At home. His Steelers lose sixteen to six to Carolina. Week two, New England. Sacked four times. Then a fumble gets run back for a touchdown. Twenty to three. Week four, Cleveland. Tied late. The Browns hit a fifty-six-yarder with ten seconds left... and the Hail Mary gets picked. Week ten, Cincinnati. Down twenty-four to three at halftime. Thirty-eight to eighteen. Week fourteen, Jacksonville. Three field goals. Zero touchdowns. Twenty-seven to nine. Week fifteen. The four-and-nine Ravens go oh-for-thirteen on third down. How do you tie that team? Thirteen to thirteen. Then Carolina. Five picks, from two different quarterbacks. Same pennant. More tape. Send this to a Steelers fan. Follow for more.",
+ "scenes": [
+  {
+   "t": "line 0",
+   "vo": "Five interceptions. At home. His Steelers lose sixteen to six to Carolina.",
+   "visual": "Frame 0 tight and moving: waist-up Pittsburgh fan already collapsing, hands on his beanie, as Carolina #21 catches the pick right behind him; headline 5 PICKS AT HOME; card PANTHERS 16 \u00b7 STEELERS 6 / 5 INTERCEPTIONS \u00b7 IN PITTSBURGH",
+   "on_screen": "5 PICKS AT HOME"
+  },
+  {
+   "t": "line 1",
+   "vo": "Week two, New England. Sacked four times. Then a fumble gets run back for a touchdown. Twenty to three.",
+   "visual": "WEEK 2 tag. Gillette: Steelers QB keeps getting knocked down by a Patriots rusher (4 times), ball pops loose and a Patriots player runs it away; fan facepalm; first rip in the pennant",
+   "on_screen": ""
+  },
+  {
+   "t": "line 2",
+   "vo": "Week four, Cleveland. Tied late. The Browns hit a fifty-six-yarder with ten seconds left... and the Hail Mary gets picked.",
+   "visual": "WEEK 4 tag. Cleveland orange: fan cheering at the tie, a Browns kicker's ball sails long through the night; Hail Mary arcs up and a Browns defender catches it; fan freezes, collapses",
+   "on_screen": ""
+  },
+  {
+   "t": "line 3",
+   "vo": "Week ten, Cincinnati. Down twenty-four to three at halftime. Thirty-eight to eighteen.",
+   "visual": "WEEK 10 tag. Cincinnati: Bengals player cheering, fan arms crossed, then walks off early with the pennant dragging, then sits and slumps",
+   "on_screen": ""
+  },
+  {
+   "t": "line 4",
+   "vo": "Week fourteen, Jacksonville. Three field goals. Zero touchdowns. Twenty-seven to nine.",
+   "visual": "WEEK 14 tag. Jacksonville in steady rain: Steelers kicker boots three field goals, a Jaguars player runs one in, fan shrugs in the rain",
+   "on_screen": ""
+  },
+  {
+   "t": "line 5",
+   "vo": "Week fifteen. The four-and-nine Ravens go oh-for-thirteen on third down. How do you tie that team? Thirteen to thirteen.",
+   "visual": "WEEK 15 tag. Home: Ravens player misses again and again (0-for-13), fan laughs, then the tie: board 13-13, fan's mouth drops; card RAVENS 13 \u00b7 STEELERS 13 / RAVENS: 0-FOR-13 ON 3RD DOWN",
+   "on_screen": ""
+  },
+  {
+   "t": "line 6",
+   "vo": "Then Carolina. Five picks, from two different quarterbacks. Same pennant. More tape. Send this to a Steelers fan. Follow for more.",
+   "visual": "Callback: four Carolina defenders catch balls in a row (low side angle), then two Steelers QBs (#7, then #15) each throw into Carolina mitts; fan sits and re-tapes the torn pennant; card SEND THIS TO A STEELERS FAN, then FOLLOW FOR MORE end card",
+   "on_screen": ""
+  }
+ ],
+ "notes": "2026 season only, one adult fan, no ages. Scout 10 (Steelers). Hunter #3 hook (15/20); #1 'wasn't even the biggest loss' not used: one loss unverified. Atlas pre REVISION applied: Wk10 now halftime 24-3 (2 sources), Wk2 four sacks confirmed by ESPN + steelers.com. Disbelief line: 'How do you tie that team?' (4-9 Ravens, 0-for-13). Score cards: 2 max (hook, Wk15). No injuries/QB-change reasons mentioned. v2: Audrey r1 fixes applied (frame 0, two-QB shot, Anton font on pennant, halftime board dropped, Week 2 sacks/return reframed, Ravens face, WEEK N tags).",
+ "caption": "Dec 27: Panthers 16, Steelers 6 in Pittsburgh, with five interceptions from two quarterbacks. This season his Steelers also lost 20-3 in New England, lost to Cleveland on a 56-yard kick with 10 seconds left, trailed Cincinnati 24-3 at halftime, scored zero touchdowns in Jacksonville, and tied the 4-9 Ravens, who went 0-for-13 on third down.\nSend this to a Steelers fan.\nA new team gets roasted every night.\nCartoon is original. Voice is AI-generated.",
+ "hashtags": [
+  "#steelers",
+  "#pittsburgh",
+  "#nfl",
+  "#football",
+  "#teamslander"
+ ],
+ "post_time": "TT 00:00",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "Wk16 Dec 27 2026: Panthers 16, Steelers 6 at Acrisure Stadium; 5 INTs (Howard 4, Allar 1)",
+   "url": "https://www.foxsports.com/articles/nfl/panthers-make-life-miserable-for-new-steelers-qb-will-howard-during-ugly-166-victory",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk16: five-interception day, Panthers 16-6 at Pittsburgh",
+   "url": "https://panthers.com/news/five-interception-day-fuels-a-dominant-defensive-performance-against-the-steelers",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk2 Sep 20: Patriots 20, Steelers 3 at Gillette; 4 sacks; Barmore strip-sack, Ponder 19-yd fumble return TD",
+   "url": "https://www.espn.com/nfl/recap/_/gameId/401872946",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk2: four sacks, two strip-sacks; Ponder 19-yard fumble return TD; 20-3",
+   "url": "https://www.steelers.com/news/steelers-fall-to-patriots-20-3-on-the-road",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk4 Oct 1: tied 24-24 with 1:42 left; Szmyt 56-yd FG with 10 s left; Delpit intercepts final heave; Browns 27-24",
+   "url": "https://www.steelers.com/news/steelers-edged-by-browns-27-24",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk4: Browns 27-24, Hail Mary intercepted on final play",
+   "url": "https://www.espn.com/nfl/recap/_/gameId/401872964",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk10 Nov 15: 24-3 at halftime, Bengals 38-18 at Paycor",
+   "url": "https://www.steelers.com/news/steelers-fall-at-bengals-38-18",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk10: Bengals 24-3 halftime lead, 38-18 final, Nov 15 2026",
+   "url": "https://www.tsn.ca/nfl/article/burrow-and-bengals-dominate-steelers-to-take-afc-north-lead/",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk14 Dec 14: Jaguars 27, Steelers 9; three Boswell FGs, no TDs",
+   "url": "https://steelers.com/news/steelers-fall-to-jaguars-27-9",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk14: Jaguars 27-9, no Steelers TD, steady rain",
+   "url": "https://www.ksl.com/article/51652052/jaguars-lean-on-ground-game-and-defense-to-beat-steelers-27-9-in-a-steady-rain",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk15 Dec 20: Ravens 4-9 going in, 0 for 13 on third down, 13-13 tie after OT",
+   "url": "https://www.thescore.com/nfl/news/3689405/steelers-and-ravens-play-to-an-ugly-and-mystifying-13-13-tie",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "Wk15: 13-13 OT tie at Acrisure, Ravens 0-of-13 on third down",
+   "url": "https://www.baltimoreravens.com/news/game-recap-ravens-tie-steelers-pittsburgh-week-15",
+   "checked": "2026-12-30"
+  }
+ ],
+ "product": null
+}

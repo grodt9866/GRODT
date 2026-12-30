@@ -1,0 +1,618 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "Five interceptions. At home. His Steelers lose sixteen to six to Carolina.",
+   "start": 0.0,
+   "end": 4.942
+  },
+  {
+   "i": 1,
+   "text": "Week two, New England. Sacked four times. Then a fumble gets run back for a touchdown. Twenty to three.",
+   "start": 5.492,
+   "end": 12.237
+  },
+  {
+   "i": 2,
+   "text": "Week four, Cleveland. Tied late. The Browns hit a fifty-six-yarder with ten seconds left... and the Hail Mary gets picked.",
+   "start": 12.737,
+   "end": 20.295
+  },
+  {
+   "i": 3,
+   "text": "Week ten, Cincinnati. Down twenty-four to three at halftime. Thirty-eight to eighteen.",
+   "start": 20.795,
+   "end": 26.414
+  },
+  {
+   "i": 4,
+   "text": "Week fourteen, Jacksonville. Three field goals. Zero touchdowns. Twenty-seven to nine.",
+   "start": 26.914,
+   "end": 33.172
+  },
+  {
+   "i": 5,
+   "text": "Week fifteen. The four-and-nine Ravens go oh-for-thirteen on third down. How do you tie that team? Thirteen to thirteen.",
+   "start": 33.722,
+   "end": 41.903
+  },
+  {
+   "i": 6,
+   "text": "Then Carolina. Five picks, from two different quarterbacks. Same pennant. More tape. Send this to a Steelers fan. Follow for more.",
+   "start": 42.603,
+   "end": 50.849
+  }
+ ],
+ "words": [
+  {
+   "w": "Five",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "interceptions.",
+   "t": 0.22,
+   "line": 0
+  },
+  {
+   "w": "At",
+   "t": 0.46,
+   "line": 0
+  },
+  {
+   "w": "home.",
+   "t": 1.44,
+   "line": 0
+  },
+  {
+   "w": "His",
+   "t": 2.26,
+   "line": 0
+  },
+  {
+   "w": "Steelers",
+   "t": 2.36,
+   "line": 0
+  },
+  {
+   "w": "lose",
+   "t": 2.74,
+   "line": 0
+  },
+  {
+   "w": "sixteen",
+   "t": 3.04,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "t": 3.46,
+   "line": 0
+  },
+  {
+   "w": "six",
+   "t": 3.74,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "t": 4.06,
+   "line": 0
+  },
+  {
+   "w": "Carolina.",
+   "t": 4.22,
+   "line": 0
+  },
+  {
+   "w": "Week",
+   "t": 5.58,
+   "line": 1
+  },
+  {
+   "w": "two,",
+   "t": 6.26,
+   "line": 1
+  },
+  {
+   "w": "New",
+   "t": 6.4,
+   "line": 1
+  },
+  {
+   "w": "England.",
+   "t": 7.26,
+   "line": 1
+  },
+  {
+   "w": "Sacked",
+   "t": 7.56,
+   "line": 1
+  },
+  {
+   "w": "four",
+   "t": 7.96,
+   "line": 1
+  },
+  {
+   "w": "times.",
+   "t": 8.84,
+   "line": 1
+  },
+  {
+   "w": "Then",
+   "t": 9.04,
+   "line": 1
+  },
+  {
+   "w": "a",
+   "t": 9.12,
+   "line": 1
+  },
+  {
+   "w": "fumble",
+   "t": 9.12,
+   "line": 1
+  },
+  {
+   "w": "gets",
+   "t": 9.36,
+   "line": 1
+  },
+  {
+   "w": "run",
+   "t": 9.7,
+   "line": 1
+  },
+  {
+   "w": "back",
+   "t": 9.92,
+   "line": 1
+  },
+  {
+   "w": "for",
+   "t": 10.12,
+   "line": 1
+  },
+  {
+   "w": "a",
+   "t": 10.38,
+   "line": 1
+  },
+  {
+   "w": "touchdown.",
+   "t": 10.46,
+   "line": 1
+  },
+  {
+   "w": "Twenty",
+   "t": 11.48,
+   "line": 1
+  },
+  {
+   "w": "to",
+   "t": 11.64,
+   "line": 1
+  },
+  {
+   "w": "three.",
+   "t": 11.82,
+   "line": 1
+  },
+  {
+   "w": "Week",
+   "t": 12.737,
+   "line": 2
+  },
+  {
+   "w": "four,",
+   "t": 12.84,
+   "line": 2
+  },
+  {
+   "w": "Cleveland.",
+   "t": 13.5,
+   "line": 2
+  },
+  {
+   "w": "Tied",
+   "t": 14.5,
+   "line": 2
+  },
+  {
+   "w": "late.",
+   "t": 14.52,
+   "line": 2
+  },
+  {
+   "w": "The",
+   "t": 15.52,
+   "line": 2
+  },
+  {
+   "w": "Browns",
+   "t": 15.54,
+   "line": 2
+  },
+  {
+   "w": "hit",
+   "t": 15.74,
+   "line": 2
+  },
+  {
+   "w": "a",
+   "t": 16.0,
+   "line": 2
+  },
+  {
+   "w": "fifty-six-yarder",
+   "t": 16.08,
+   "line": 2
+  },
+  {
+   "w": "with",
+   "t": 17.16,
+   "line": 2
+  },
+  {
+   "w": "ten",
+   "t": 17.28,
+   "line": 2
+  },
+  {
+   "w": "seconds",
+   "t": 17.56,
+   "line": 2
+  },
+  {
+   "w": "left...",
+   "t": 17.92,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "t": 18.6,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 18.9,
+   "line": 2
+  },
+  {
+   "w": "Hail",
+   "t": 19.0,
+   "line": 2
+  },
+  {
+   "w": "Mary",
+   "t": 19.18,
+   "line": 2
+  },
+  {
+   "w": "gets",
+   "t": 19.4,
+   "line": 2
+  },
+  {
+   "w": "picked.",
+   "t": 19.72,
+   "line": 2
+  },
+  {
+   "w": "Week",
+   "t": 20.86,
+   "line": 3
+  },
+  {
+   "w": "ten,",
+   "t": 20.88,
+   "line": 3
+  },
+  {
+   "w": "Cincinnati.",
+   "t": 21.66,
+   "line": 3
+  },
+  {
+   "w": "Down",
+   "t": 22.88,
+   "line": 3
+  },
+  {
+   "w": "twenty-four",
+   "t": 22.94,
+   "line": 3
+  },
+  {
+   "w": "to",
+   "t": 23.32,
+   "line": 3
+  },
+  {
+   "w": "three",
+   "t": 23.9,
+   "line": 3
+  },
+  {
+   "w": "at",
+   "t": 24.06,
+   "line": 3
+  },
+  {
+   "w": "halftime.",
+   "t": 24.22,
+   "line": 3
+  },
+  {
+   "w": "Thirty-eight",
+   "t": 25.26,
+   "line": 3
+  },
+  {
+   "w": "to",
+   "t": 25.42,
+   "line": 3
+  },
+  {
+   "w": "eighteen.",
+   "t": 25.74,
+   "line": 3
+  },
+  {
+   "w": "Week",
+   "t": 26.914,
+   "line": 4
+  },
+  {
+   "w": "fourteen,",
+   "t": 27.0,
+   "line": 4
+  },
+  {
+   "w": "Jacksonville.",
+   "t": 28.16,
+   "line": 4
+  },
+  {
+   "w": "Three",
+   "t": 28.76,
+   "line": 4
+  },
+  {
+   "w": "field",
+   "t": 29.32,
+   "line": 4
+  },
+  {
+   "w": "goals.",
+   "t": 29.66,
+   "line": 4
+  },
+  {
+   "w": "Zero",
+   "t": 30.48,
+   "line": 4
+  },
+  {
+   "w": "touchdowns.",
+   "t": 30.78,
+   "line": 4
+  },
+  {
+   "w": "Twenty-seven",
+   "t": 32.04,
+   "line": 4
+  },
+  {
+   "w": "to",
+   "t": 32.3,
+   "line": 4
+  },
+  {
+   "w": "nine.",
+   "t": 32.78,
+   "line": 4
+  },
+  {
+   "w": "Week",
+   "t": 33.722,
+   "line": 5
+  },
+  {
+   "w": "fifteen.",
+   "t": 33.84,
+   "line": 5
+  },
+  {
+   "w": "The",
+   "t": 35.02,
+   "line": 5
+  },
+  {
+   "w": "four-and-nine",
+   "t": 35.4,
+   "line": 5
+  },
+  {
+   "w": "Ravens",
+   "t": 35.58,
+   "line": 5
+  },
+  {
+   "w": "go",
+   "t": 35.8,
+   "line": 5
+  },
+  {
+   "w": "oh-for-thirteen",
+   "t": 36.06,
+   "line": 5
+  },
+  {
+   "w": "on",
+   "t": 36.8,
+   "line": 5
+  },
+  {
+   "w": "third",
+   "t": 37.02,
+   "line": 5
+  },
+  {
+   "w": "down.",
+   "t": 37.46,
+   "line": 5
+  },
+  {
+   "w": "How",
+   "t": 37.72,
+   "line": 5
+  },
+  {
+   "w": "do",
+   "t": 37.96,
+   "line": 5
+  },
+  {
+   "w": "you",
+   "t": 39.18,
+   "line": 5
+  },
+  {
+   "w": "tie",
+   "t": 39.26,
+   "line": 5
+  },
+  {
+   "w": "that",
+   "t": 39.36,
+   "line": 5
+  },
+  {
+   "w": "team?",
+   "t": 39.58,
+   "line": 5
+  },
+  {
+   "w": "Thirteen",
+   "t": 40.78,
+   "line": 5
+  },
+  {
+   "w": "to",
+   "t": 40.88,
+   "line": 5
+  },
+  {
+   "w": "thirteen.",
+   "t": 41.24,
+   "line": 5
+  },
+  {
+   "w": "Then",
+   "t": 42.603,
+   "line": 6
+  },
+  {
+   "w": "Carolina.",
+   "t": 42.74,
+   "line": 6
+  },
+  {
+   "w": "Five",
+   "t": 43.96,
+   "line": 6
+  },
+  {
+   "w": "picks,",
+   "t": 44.1,
+   "line": 6
+  },
+  {
+   "w": "from",
+   "t": 44.36,
+   "line": 6
+  },
+  {
+   "w": "two",
+   "t": 44.86,
+   "line": 6
+  },
+  {
+   "w": "different",
+   "t": 45.1,
+   "line": 6
+  },
+  {
+   "w": "quarterbacks.",
+   "t": 45.42,
+   "line": 6
+  },
+  {
+   "w": "Same",
+   "t": 46.64,
+   "line": 6
+  },
+  {
+   "w": "pennant.",
+   "t": 46.68,
+   "line": 6
+  },
+  {
+   "w": "More",
+   "t": 47.4,
+   "line": 6
+  },
+  {
+   "w": "tape.",
+   "t": 47.58,
+   "line": 6
+  },
+  {
+   "w": "Send",
+   "t": 48.56,
+   "line": 6
+  },
+  {
+   "w": "this",
+   "t": 48.58,
+   "line": 6
+  },
+  {
+   "w": "to",
+   "t": 48.78,
+   "line": 6
+  },
+  {
+   "w": "a",
+   "t": 48.92,
+   "line": 6
+  },
+  {
+   "w": "Steelers",
+   "t": 49.02,
+   "line": 6
+  },
+  {
+   "w": "fan.",
+   "t": 49.2,
+   "line": 6
+  },
+  {
+   "w": "Follow",
+   "t": 50.06,
+   "line": 6
+  },
+  {
+   "w": "for",
+   "t": 50.3,
+   "line": 6
+  },
+  {
+   "w": "more.",
+   "t": 50.48,
+   "line": 6
+  }
+ ]
+}
