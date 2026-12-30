@@ -53,7 +53,7 @@ function seek(t){
     show(JF1,{x:t<1.5?.2:-.75,z:t<1.5?-.9:-.1,ry:.25,pose:'cheer',jump:jumpy(t,0,5.6,.7)});show(JF2,{x:-1.5,z:-1.2,ry:.3,pose:'cheer',jump:jumpy(t,.2,5.2,.6)});
     // frame 0: already mid-collapse
     const q=t<.15?{pose:'freeze',from:'cheer',u:1,shock:1}:t<2.7?{pose:'headhold',from:'freeze',u:pop(t,.15,.45),sob:1}:{pose:'slump',from:'headhold',u:pop(t,2.7,3.1),sob:1,sit:ease(t,2.7,3.3),mouth:'sad'};
-    show(fan,{x:FP[0],z:FP[2],ry:-.3,...q});pen0=[true,Math.min(1.1,.55+ease(t,0,.5)*.55),0,false,0];
+    show(fan,{x:FP[0],z:FP[2],ry:-.3,...q});pen0=[true,-.8,0,false,0];
     if(t>=2.65)cardH='<b>JETS 34 · PATRIOTS 0</b><s>THE JETS WERE 5-9</s>',cardC='lost';
     if(t<1.5)camMed(.6+t*1.6,FP,1.25,-1);else if(t<2.65)camWide(t-1.5,-.3,-.3);else camMed(t-2.65,FP,1.0,1);
   }
@@ -71,15 +71,15 @@ function seek(t){
   if(k===2){recol('JAX');mood='joy';
     if(lt<1.95){show(P.JAX,{x:-.3,z:-.5,ry:.6,pose:'carry',walk:1,x:-1.6+lt*.9});balls[0].visible=true;balls[0].position.copy(mid(P.JAX)).add(V(0,.05,.08));balls[0].rotation.set(0,1.57,0);
       show(fan,{x:FP[0],z:FP[2],ry:-.3,pose:'crossed'});pen0=[false];camWide(lt,-.2,-.3)}
-    else if(lt<3.6){show(P2.NEK,{x:-.4,z:-.4,ry:-.2,pose:'throw',from:'stand',u:ease(lt,1.95,2.25)});const kk=[2.15,2.9];kk.forEach((a,i)=>{if(lt>a){const b=balls[i];b.visible=true;const u=Math.min(1,(lt-a)/.8);b.position.copy(arc([-.35,.3,-.2],[0,4.2,-13],u,2.5));b.rotation.set(lt*10,0,0)}});
+    else if(lt<3.6){show(P2.NEK,{x:-.4,z:-.4,ry:-.2,pose:lt<3.0?'stand':'shrug',from:'stand',u:pop(lt,3.0,3.3),mouth:lt<3.0?null:'sad',walk:lt<2.15?.4:0});const kk=[2.15,2.9];kk.forEach((a,i)=>{if(lt>a){const b=balls[i];b.visible=true;const u=Math.min(1,(lt-a)/.8);b.position.copy(arc([-.35,.3,-.2],[.6*Math.sin(u*9)*u,4.2,-13],u,2.5));b.rotation.set(lt*10,Math.sin(lt*17)*.6,lt*4)}});
       mood='tense';cam.position.set(.9-(lt-1.95)*.1,1.6,6.2);cam.lookAt(-.3,1.6,-4)}
     else{const r=lt<3.95?{pose:'freeze',from:'crossed',u:ease(lt,3.6,3.72),shock:1}:{pose:'shrug',from:'freeze',u:pop(lt,3.95,4.3),mouth:'sad'};show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[true,.6,0,false,0];
       show(P.JAX,{x:-1.25,z:-.7,ry:.4,pose:'cheer',jump:jumpy(lt,3.6,5.5,.6)});if(lt<4.7)camMed(lt-3.6,FP,1.15,-1);else camWide(lt-4.7,.5,-.2)}
   }
   if(k===3){recol('NE');
-    if(lt<2.3){mood='tense';show(fan,{x:FP[0],z:FP[2],ry:-.3,pose:'pray'});pen0=[true,.1,0,false,Math.sin(lt*3)*.05];show(P.GB,{x:-1.2,z:-.8,ry:.4,pose:'crossed'});camMed(lt,FP,1.0,1)}
-    else if(lt<3.7){mood='joy';show(P.NE,{x:-.2,z:-.4,ry:.2,pose:'freeze',shock:1});const tg=mid(P.NE);[0,1,2,3].forEach(i=>{const a=2.35+i*.3;if(lt>a){const b=balls[i],u=Math.min(1,(lt-a)/.45);b.visible=true;b.position.copy(arc([tg.x,tg.y,tg.z],[-1+i*.6,.13,.4-i*.15],u,.5));b.rotation.set(lt*9,i,u*3)}});
-      show(P.GB,{x:-1.25,z:-.9,ry:.5,pose:'cheer',jump:jumpy(lt,2.6,5.5,.5)});camAt(lt-2.3,[.2,1.7,7.2],[-.35,1.0,-.4])}
+    if(lt<2.0){mood='tense';show(fan,{x:FP[0],z:FP[2],ry:-.3,pose:'pray'});pen0=[true,-.75,0,false,Math.sin(lt*3)*.05];show(P.GB,{x:-1.2,z:-.8,ry:.4,pose:'crossed'});camMed(lt,FP,1.0,1)}
+    else if(lt<3.7){mood='joy';show(P.NE,{x:-.2,z:-.4,ry:.2,pose:'freeze',shock:1});const tg=mid(P.NE);[0,1,2,3].forEach(i=>{const a=2.05+i*.28;if(lt>a){const b=balls[i],u=Math.min(1,(lt-a)/.45);b.visible=true;b.position.copy(arc([tg.x,tg.y,tg.z],[-1+i*.6,.13,.4-i*.15],u,.5));b.rotation.set(lt*9,i,u*3)}});
+      show(P.GB,{x:-1.25,z:-.9,ry:.5,pose:'cheer',jump:jumpy(lt,2.6,5.5,.5)});camAt(lt-2.0,[.2,1.7,7.2],[-.35,1.0,-.4])}
     else if(lt<5.1){mood='joy';show(P.GB,{x:-.3,z:-.4,ry:.3,pose:'carry',jump:jumpy(lt,3.7,5.6,.6)});balls[0].visible=true;balls[0].position.copy(mid(P.GB)).add(V(0,.05,.08));balls[0].rotation.set(0,1.57,0);camMed(lt-3.7,[-.3,0,-.4],1.25,1)}
     else{mood='joy';const r=lt<5.35?{pose:'freeze',from:'pray',u:ease(lt,5.1,5.2),shock:1}:{pose:'facepalm',from:'freeze',u:pop(lt,5.35,5.7),sob:1};show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[true,lt>5.35?.7:.1,0,lt>5.6,0];camMed(lt-5.1,FP,1.25,-1)}
   }
@@ -91,22 +91,22 @@ function seek(t){
       show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[true,.65,0,true,0];if(lt<3.6)camWide(lt-2.5,.5,-.2);else camMed(lt-3.6,FP,1.05,-1)}
   }
   if(k===5){recol('NE');const thr=3.75,tip=4.25,pick=5.25;
-    if(lt<1.25){mood='tense';show(fan,{x:FP[0],z:FP[2],ry:-.3,pose:'pray'});pen0=[true,.1,0,true,Math.sin(lt*4)*.05];camMed(lt,FP,1.25,-1)}
-    else if(lt<5.4){mood=lt<pick?'tense':'joy';show(P.NE,{x:-1.9,z:-.2,ry:1.0,pose:lt<thr?'stand':'throw',from:'stand',u:lt<thr?0:ease(lt,thr-.2,thr)});
+    if(lt<1.25){mood='tense';show(fan,{x:FP[0],z:FP[2],ry:-.3,pose:'pray'});pen0=[true,-.75,0,true,Math.sin(lt*4)*.05];camMed(lt,FP,1.25,-1)}
+    else if(lt<5.4){mood=lt<pick?'tense':'joy';const db=ease(lt,2.35,3.3);show(P.NE,{x:-1.9-db*.5,z:-.2,ry:1.0,pose:lt<2.35?'stand':lt<thr-.25?'carry':'throw',from:lt<thr-.25?'stand':'carry',u:lt<thr-.25?ease(lt,2.35,2.6):ease(lt,thr-.25,thr),walk:lt>2.35&&lt<3.3?1:0});if(lt>2.35&&lt<thr-.05){const b=balls[0];b.visible=true;b.position.copy(mid(P.NE)).add(V(0,.05,.08));b.rotation.set(0,1.57,0)}
       show(P.MIN,{x:-.45,z:-.7,ry:-1.0,pose:lt<tip-.2?'stand':'cheer',from:'stand',u:pop(lt,tip-.2,tip),jump:lt>tip-.25&&lt<tip+.25?Math.sin(Math.PI*(lt-tip+.25)/.5)*.7:0});
       show(P2.MIN,{x:.95,z:-1.5,ry:-1.1,pose:lt<pick?'stand':'carry',from:'stand',u:ease(lt,pick-.15,pick)});
       if(lt>thr-.05){const b=balls[0];b.visible=true;const a=mid(P.NE),c=mid(P.MIN).add(V(0,.4,0)),d=mid(P2.MIN);
         if(lt<tip)b.position.copy(arc([a.x,a.y,a.z],[c.x,c.y,c.z],(lt-thr+.05)/(tip-thr+.05),.3));else if(lt<pick)b.position.copy(arc([c.x,c.y,c.z],[d.x,d.y,d.z],(lt-tip)/(pick-tip),1.6));else b.position.copy(d).add(V(0,.05,.08));b.rotation.set(lt*11,lt*5,0)}
-      if(lt<3.6)camWide(lt-1.25,0,-.4);else if(lt<4.7)camAt(lt-3.6,[-.5,2.3,10.5],[-.45,1.7,-.8],.3);else camAt(lt-4.7,[1.6,1.9,6.6],[.8,1.6,-1.4],.2)}
+      if(lt>=4.7)P.MIN.root.visible=false;if(lt<3.6)camWide(lt-1.25,0,-.4);else if(lt<4.7)camAt(lt-3.6,[-.5,2.3,10.5],[-.45,1.7,-.8],.3);else camAt(lt-4.7,[1.6,1.9,6.6],[.8,1.6,-1.4],.2)}
     else{mood='joy';const r=lt<5.75?{pose:'freeze',from:'pray',u:ease(lt,5.4,5.5),shock:1}:{pose:'slump',from:'freeze',u:pop(lt,5.75,6.15),sob:1,sit:ease(lt,5.75,6.3),mouth:'sad'};
       show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[true,.65,2,true,0];tearOn=lt>6.0;camMed(lt-5.4,FP,1.2,1)}
   }
   if(k===6){recol('NYJ');rain=.7;
     if(t<38.8){mood='joy';show(JF1,{x:-.75,z:-.1,ry:.25,pose:'cheer',jump:jumpy(t,37.6,5.6,.7)});show(P2.NYJ,{x:-1.6,z:-1.0,ry:.35,pose:'cheer',jump:jumpy(t,37.7,5.2,.6)});show(fan,{x:FP[0],z:FP[2],ry:-.3,pose:'slump',sit:1,mouth:'sad',sob:.5});pen0=[true,.7,3,true,0];camWide(t-37.6,.3,-.2)}
     else if(t<41.9){mood='joy';cardH='<b>FIRST DOWNS: JETS 32 · PATRIOTS 5</b><s>JETS 34 · PATRIOTS 0</s>';cardC='lost';
-      show(P.NYJ,{x:-.4,z:-.6,ry:.3,pose:'cheer',jump:jumpy(t,38.8,5.6,.6)});show(P2.NYJ,{x:-1.4,z:-1.1,ry:.4,pose:'cheer',jump:jumpy(t,38.9,5.2,.6)});show(JF2,{x:.5,z:-1.4,ry:-.2,pose:'cheer',jump:jumpy(t,39,5,.5)});
-      if(t<40.1)camWide(t-38.8,-.4,-.5);else{const u=t-40.1;cam.position.set(.6-u*.1,1.6,10.5-u*.9);cam.lookAt(-.5,1.5,-.8)}}
-    else if(t<44.95){mood='tense';const tp=t<42.6?3:t<43.3?4:t<44?6:8;show(fan,{x:FP[0],z:FP[2],ry:-.45,pose:'hold',sit:1,mouth:'sad'});pen0=[true,-.4,tp,true,0];
+      show(P.NYJ,{x:-.3,z:-.6,ry:.3,pose:'cheer',jump:jumpy(t,38.8,5.6,.35)});show(P2.NYJ,{x:-1.7,z:-1.1,ry:.4,pose:'cheer',jump:jumpy(t,38.9,5.2,.35)});show(JF2,{x:1.0,z:-1.4,ry:-.2,pose:'cheer',jump:jumpy(t,39,5,.3)});
+      if(t<40.1){const u=t-38.8;cam.position.set(-.6+u*.08,1.3,14.5-u*.2);cam.lookAt(-.4,3.1,-.8)}else{const u=t-40.1;cam.position.set(.7-u*.1,1.3,13.0-u*.5);cam.lookAt(-.4,2.9,-.8)}}
+    else if(t<44.8){mood='tense';const tp=t<42.6?3:t<43.3?4:t<44?6:8;show(fan,{x:FP[0],z:FP[2],ry:-.45,pose:'hold',sit:1,mouth:'sad'});pen0=[true,-.4,tp,true,0];
       fan.head.getWorldPosition(hv);if(t<43.4){camMed(t-41.9,FP,1.0,1)}else{const u=t-43.4;cam.position.set(hv.x-.05,hv.y+.25,hv.z+5.2-u*.3);cam.lookAt(hv.x-.05,hv.y+.1,hv.z)}}
     else{mood='joy';cardH='<b>SEND THIS TO A PATRIOTS FAN</b>';cardC='send';show(fan,{x:FP[0],z:FP[2],ry:-.45,pose:'hold',sit:1,mouth:'sad'});pen0=[true,-.4,8,true,Math.sin(t*3)*.05];if(t<45.9){camMed(t-44.95,FP,.95,1)}else{show(JF1,{x:-.75,z:-.1,ry:.25,pose:'cheer',jump:jumpy(t,45.9,5.6,.7)});camWide(t-45.9,-.3,-.2)}}
   }
@@ -114,7 +114,7 @@ function seek(t){
   if(!fan.root.visible)pen0=[false];holdPen(fan,...pen0);if(k===6&&t>=41.9&&t<44.95){fan.hands.l.getWorldPosition(hv2);roll.visible=true;roll.position.copy(hv2).add(V(0,.02,.12));roll.rotation.set(1.2,t*2,0);}
   st.update(t,mood,rain);
   // overlay: frame 0 headline only (to 1.5 s), then WEEK tag, cards, captions
-  put(head,t<1.5?'SHUT OUT BY<br><u>THE JETS</u>':'');
+  put(head,t<1.5?'SHUT OUT BY<br><u>THE <span style="color:#FF762E">5-9</span> JETS</u>':'');
   put(age,t>=1.5&&k>=1&&t<44.8?WK[k]:'');
 if(t>=2.65&&t<5.0){cardH='<b>JETS 34 · PATRIOTS 0</b><s>THE JETS WERE 5-9</s>';cardC='lost'}
   put(card,(cardH&&t>=1.5&&t<END)?cardH:'',cardC);
