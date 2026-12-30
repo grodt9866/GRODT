@@ -1,0 +1,49 @@
+{
+ "format": "boots",
+ "seed": 83,
+ "closeup": {
+  "x": 0.6,
+  "y": 0.55,
+  "zoom": 1.5
+ },
+ "beats": [
+  {
+   "lines": [
+    [
+     "Sealed box?",
+     "white"
+    ],
+    [
+     "No knife?",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    [
+     "The Mighty Bar",
+     "gold"
+    ],
+    [
+     "Slides under tape",
+     "white"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    [
+     "Under $20",
+     "gold"
+    ],
+    [
+     "Tap the link below",
+     "white"
+    ]
+   ]
+  }
+ ],
+ "clip": "/home/claude/work/clip.mp4",
+ "prompt_id": "mightybar-box-tape-use"
+}

@@ -1,0 +1,72 @@
+{
+ "product-mismatch": {
+  "check": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second. Hands near a red trigger can grow a second red piece: crop the hand and trigger at 2 frames a second",
+  "ok": true,
+  "saw": "raw clip at 2 fps plus 3x crops at 0.5, 1.5, 2, 3, 3.5, 4, 5.5, 6.5, 7.5 s beside seller_photo.jpg: one flat bar, slot, straight sides, one-sided chisel tip, one ring, all frames. From about 2.5 s the bar tilts flat to the camera and reads dark gunmetal instead of bright stonewash (lighting angle; shape and size unchanged, slot corner visible at the end). Flagged to Audrey to judge"
+ },
+ "garbled-lettering": {
+  "check": "Brand badge spelled right in every frame at full zoom; turn small print away from camera or crop it out. On the finished cut, zoom the badge about 5 times a second while the product moves: a smear of half a second got past the review on Dec 26. Check EVERY print on the product, the small second one too (pencil neck, Dec 29: the clip's main STAGEEK was right, the tiny neck print read STAGGEK): crop it at 4x from the RAW clip every 0.5 s before Audrey Small print can't be left visible at all now (Mighty Bar engraving, Dec 29: still right, prompt spelled it, clip read 'Mlghty Bsr'): prompts.py refuses small_print 'visible'.",
+  "ok": true,
+  "saw": "plain bar face in every frame, no letters on the bar. Back key's bow shows a soft embossed smudge (not the product, not legible); flagged to Audrey"
+ },
+ "caption-on-product": {
+  "check": "Clear gap (about 40 px) between text and product in the first, middle and last frame of every shot",
+  "ok": true,
+  "saw": "first, middle and last frame of each beat: captions end about y 560 of 1920, bar starts below y 800 (wide) and about y 760 in the close-up; glove top near the caption in the close-up but not the bar"
+ },
+ "hook-not-shown": {
+  "check": "Both things the hook compares are in one frame, and the picture alone makes the point with the sound off",
+  "ok": true,
+  "saw": "sealed box with kraft tape and the tiny bar at its tape edge in frame 1, caption SEALED BOX? NO KNIFE?"
+ },
+ "fact-not-shown": {
+  "check": "Each spoken fact has its own matching picture (the coil canister on '120 nails', the air fitting on 'compressor')",
+  "ok": true,
+  "saw": "'slides under the tape' = the tip under the tape lifting a flap (2.5-7.5 s); price on the card; name on the caption"
+ },
+ "looks-like-working": {
+  "check": "Either it really does its ordinary job in this shot (README, SHOW IT IN NORMAL USE), or it is held, carried or set down with its nose clear of any work surface. Never in between",
+  "ok": true,
+  "saw": "it does its ordinary listed job (opening boxes): tip under the tape, tape flap lifts, real speed"
+ },
+ "continuity": {
+  "check": "Start every still from the same first picture; same jug, fill, glove, sleeve, truck in all shots",
+  "ok": true,
+  "saw": "one continuous Omni take from one still"
+ },
+ "smoke-or-haze": {
+  "check": "Clear air in front of and around the product; crop, never pad with blur",
+  "ok": true,
+  "saw": "clear air in every frame"
+ },
+ "background-grows": {
+  "check": "Plain or steady background behind the product",
+  "ok": true,
+  "saw": "concrete wall and bench steady"
+ },
+ "unclear-price": {
+  "check": "Say 'dollars'; add 'plus shipping' when it isn't free; re-read the listing that day",
+  "ok": true,
+  "saw": "'Under twenty dollars'; listing re-read 7:00 AM Dec 30: $19.49, free shipping, no crossed-out price"
+ },
+ "never-used": {
+  "check": "Name the shot where the product does its ordinary job in someone's hand, at real speed with an ordinary result (README, SHOW IT IN NORMAL USE). If Flow can't draw that accurately, a small plain product lifted and carried also passed (8.0-8.3); a big tool that only stands there never did",
+  "ok": true,
+  "saw": "the whole clip: gloved hand slides the tip under box tape and lifts a short flap, ordinary result, box stays closed"
+ },
+ "patched-product": {
+  "check": "One small fix at most. More than one wrong part: redo the still, or use the seller's own photo cut out (flow/scene.py), and compare the whole outline at 300% with the seller photo, foot and tabs included",
+  "ok": true,
+  "saw": "no patch on the clip; the still had two Flow edits (tape, grip) and was re-scored 7.8"
+ },
+ "mirrored-edge": {
+  "check": "Look at the outer 100 px on all four sides in the first and last frame of every moving-still shot",
+  "ok": true,
+  "saw": "outer 100 px of first and last frame: wall, bench, glove and box edges look natural, no mirroring"
+ },
+ "dead-air": {
+  "check": "Each of the three spoken parts fills its caption beat: no gap between lines over 0.6 s on the finished mix's transcript, and the brand is spoken once. Tighten pauses inside a part rather than leaving a hole",
+  "ok": true,
+  "saw": "finished mix transcript: largest gap 0.58 s; 2.50 words a second; brand spoken once"
+ }
+}

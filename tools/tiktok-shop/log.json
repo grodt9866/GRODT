@@ -697,6 +697,27 @@
    "script_source": "script tool not reachable (Symphony not signed in, Dec 29); written by hand",
    "result": "FAILED before Audrey (Dec 29, 10:24 PM run): engraving garbled in every frame of the raw clip ('Mlghty', 'Bsr/Ber') though still.jpg spelled it right. Clip banned, garbled-lettering times+1, prompts.py now refuses small_print visible. Next: plain-back still (free edits), then the remaining 24+ credits. Then 11:40 PM: no plain-back picture passed (still_plain2 6.5 FAIL size 1.44x a key; still_plain3 6.0 FAIL 1.10x), so no take 2; 28 credits unspent. Wed Dec 30 6 AM shop slot EMPTY (no 3D stand-in).",
    "narration": "Voiced (Edward, Speko, speed 1.0, not laid in): 'A pry bar for your keys. / The Mighty Bar, under three inches. / Under twenty bucks. Tap the link below.' (6.56 s)"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "6PM",
+   "product": "The Mighty Bar keychain pry bar",
+   "product_id": "1729411562797633646",
+   "price": "$19.49, free shipping, no sale (read 7:00 AM Dec 30)",
+   "listing_claims": "under 3 inches, solid stainless, fits most key rings, made for opening boxes",
+   "scene": "garage bench, cardboard box sealed with kraft tape, bar on a split ring with two brass keys, concrete wall above",
+   "motion": "tip slides under the tape at the box edge and lifts a flap (SELL IT use shot)",
+   "motion_check": "PASS: real motion in 93% of the clip",
+   "hook": "Sealed box? No knife?",
+   "narration": "Sealed box... no knife? The Mighty Bar... slides under the tape. Under twenty dollars... tap the link below. (Edward, Speko, speed 1.0)",
+   "inspiration": "Studio Inspiration: nothing for tools. TikTok search 'keychain pry bar open box' (watch only): Testedby2 opens on an on-screen problem line with the box behind the bar; Misty Flowers paid-partnership clips show the bar at the lens; view counts not shown on the search page. Learned: problem on screen in second 1, box in frame. Nothing copied",
+   "script_source": "script tool not reachable (Symphony shows Log in); written by hand to the README format",
+   "music": "none (not uploaded)",
+   "prompt_id": "mightybar-box-tape-use",
+   "first_try": false,
+   "audrey": "PICTURES: 7.3, 7.5, 7.8 raw (three fresh reviewers, three different pictures; accuracy PASS each). CUT: 5.0 raw (5.73 before the accuracy cap), product accuracy FAIL: bar turns near-black gunmetal from 2.15 s; tape flap appears by magic; 5 s hold. Not rounded",
+   "check": "not run (failed before upload)",
+   "result": "NOT SCHEDULED, no TikTok draft (accuracy fail = never posted). Dec 30 6:52 AM run, take 1 of the new SELL IT format: 24 credits spent, 4 left, next 50 about 10:22 PM. Wed Dec 30 6 PM shop slot EMPTY (no other passed clip or draft, no 3D stand-in). Stopped: credits under 24 and no free fix left (the colour change is in the raw clip). Pictures tried 3 (+2 edits), clips 1. Next run: take 2 from still_box.jpg with new_box2.json at once (KIT.md top)"
   }
  ],
  "sellers": {

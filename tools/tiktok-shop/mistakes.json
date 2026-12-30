@@ -13,8 +13,8 @@
   {
    "id": "product-mismatch",
    "stage": "both",
-   "times": 14,
-   "last": "2026-12-28",
+   "times": 15,
+   "last": "2026-12-30",
    "what": "Extra, missing or changed part versus the seller photo (extra lever, seam ring, wrong clamps, wrong ring shape)",
    "do": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second. Hands near a red trigger can grow a second red piece: crop the hand and trigger at 2 frames a second"
   },
@@ -189,6 +189,24 @@
    "last": "2026-12-28",
    "what": "A spoken line ends early and leaves over 1 s of silence under a caption, and the product's name is never said (blower R1, 6.80: 1.7 s gap at 3.3-5.0 s)",
    "do": "Each of the three spoken parts fills its caption beat: no gap between lines over 0.6 s on the finished mix's transcript, and the brand is spoken once. Tighten pauses inside a part rather than leaving a hole"
+  },
+  {
+   "id": "finish-change",
+   "stage": "cut",
+   "auto": false,
+   "times": 1,
+   "last": "2026-12-30",
+   "what": "The AI clip changed the product's finish mid-clip: the stonewashed silver Mighty Bar turned near-black gunmetal from 2.15 s as the tape flap appeared (Audrey 5.0, accuracy FAIL)",
+   "do": "Motion prompt names the product's colour and finish and says it stays the same in every frame ('bright matte silver stonewashed steel, the same colour in every frame, never darker'); keep the bar's face angle to the camera unchanged and the light steady. On the raw clip, crop the product every 0.5 s and compare its colour with frame 1 before anything else"
+  },
+  {
+   "id": "magic-result",
+   "stage": "cut",
+   "auto": false,
+   "times": 1,
+   "last": "2026-12-30",
+   "what": "The job's result appeared by magic: a fully formed tape flap popped up beside the tip in about 3 frames, no visible slide under the tape, then about 5 s of near-frozen hold (Mighty Bar, Dec 30)",
+   "do": "Prompt the job slowly across the whole clip: 0-3 s the tip slides under the tape edge, 3-6 s the tape lifts along the bar, 6-8 s the flap is pulled back; the tape moves only where the tip touches it. Check the result frame by frame at 8 fps"
   }
  ],
  "banned_clips": [
@@ -271,6 +289,11 @@
    "sha256": "601702e4fc8d6c1ccffea3fcfc41987c583d69e2e18dad0a3c2292475781a2dc",
    "clip": "clip.mp4",
    "why": "Mighty Bar take 1 Dec 29: Omni garbled the engraving (Mlghty, Bsr) in every frame"
+  },
+  {
+   "sha256": "410d3a30cfb843ce2feedbd911dcee3d66bae858b53bad37b73ec710445ade25",
+   "clip": "clip.mp4",
+   "why": "Mighty Bar box-tape take Dec 30: bar turned near-black gunmetal from 2.15 s, tape flap appeared by magic; Audrey 5.0 accuracy FAIL"
   }
  ]
 }
