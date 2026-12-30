@@ -27,6 +27,11 @@ Stat videos, top 5 rankings and Guess the Player's old "I..." clues are over.
   - ORDER: hook = this season's most humiliating moment (usually the latest loss). Then the season in game order, so it starts at a real beginning, each beat introduced by its week or opponent ("Week three.", "Then Buffalo."). Last beat = the latest game, calling back the hook. On screen: at most a small "WEEK 3" tag.
   - The running object (the pennant) stays: it starts the season new and gets more torn at each loss.
   - Fewer than 5 good beats this season: pick another team, don't reach back in time. Atlas checks each week, opponent, score and lead against two sources.
+- **VOICE LINES (Kai, Dec 30, 2026: "Include voice lines like how do you lose to the 11 and one Falcons?").** Every TEAM SLANDER video has 2-3 disbelief lines where Edward reacts like a fan yelling at the TV: "How do you lose to the <record> <team>?", "How do you blow a seventeen-point lead at home?" They sit right after the result, on the worst beats, and one of them can be the hook.
+  - They replace a flat result line ("They lose by three."), so they don't add words past the limit. Different wording each time; not on every beat.
+  - "You" is fine here. Still never "I" or "my". It's Edward's own reaction, never a quote put in a real person's mouth.
+  - The record is the opponent's REAL record going into that game (say it that way), checked by Atlas against two sources. Kai's Falcons line is a sample of the wording, not a fact to reuse. The line stings only if the opponent was bad or the lead was big; otherwise pick another beat.
+  - Delivery: real disbelief, stress on the record or the lead, then the 0.4-0.6 s gap.
 - **PACE (Kai, Dec 30, 2026, on the Packers roast: "The pacing on the Packers video was a little bit too quick"). Wins over HOOK + PACE, rule 9, the "6-9 beats" above and Audrey's words-per-second notes for every TEAM SLANDER video.** That video had 10 beats in 48 s, 0.08 s between lines, a cut about every 1.5 s and 2.82 words a second over the whole file, so no loss had time to land. It was only a LITTLE too quick: ease it, don't make it slow.
   - 6-7 beats counting the hook, 125 words or fewer, 45-55 s. Too long: cut a whole beat, never squeeze the gaps or speed up the voice.
   - About 2.4-2.6 words a second over the whole file. Speko speed 1.0.
