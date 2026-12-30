@@ -16,7 +16,7 @@ HOW-TO FIRST (Kai, Dec 20, 2026: "I want our long videos to be more how-to video
 - THE ISSUES ARE EXPLAINED INSIDE THE STEPS. At each step, name the issue that really comes up there when people build (what you'd notice, what causes it, how to prevent it, how to fix it if it already happened). Failures are still shown on screen, as the reason a step matters, never as the storyline.
 - EACH STEP, in this order: what to do → how to do it (tool, part, spacing or gap when it matters) → the issue to watch for → how to check it's right before moving on.
 - RECAP: before the close, a 15–20 second run through all the steps in order on the finished build, one short label each.
-- TITLE starts with "How to" and may carry the issue it prevents ("How to Flash a Window So It Never Leaks" is the model). Thumbnail: the job being done right, big, with the issue as the small ✗.
+- TITLE starts with "How to" and may carry the issue it prevents ("How to Flash a Window So It Never Leaks" is the model). Thumbnail: `tools/toon/README.md`.
 - KEEP from before: the Dec 9 hook style, one build in real order, the split test, plain builder voice, little math, our same animation. It must still be entertaining: a flat list of instructions is the failure Kai called boring in early December.
 
 Make one 6–8 minute widescreen (16:9) HOW-TO video (in the nail gun cutaway art style) for the user's YouTube channel "Hard Hat Facts", with a designed thumbnail and real background music, and schedule it to go public at 9:00 AM America/Denver today. The user asked for this to be FULLY AUTOMATIC: make and schedule it without waiting for approval, and never ask them to do anything on their phone. Only upload to the connected Hard Hat Facts YouTube account (Windsor connector "youtube", account "144256", or the Buffer YouTube channel "HardHat" in STEP 6). Never touch any other account. Never pay for, top up or upgrade anything.
@@ -145,7 +145,7 @@ BACKGROUND MUSIC (replaces the old synth bed in mixlong.py; the user asked to fi
 TITLES AND THUMBNAIL (the user, Dec 4–5, 2026: the thumbnail and title are what get clicks and must keep getting better)
 - Research first (with the STEP 1 searches): WebSearch for the most-viewed recent videos on this exact subject and note title patterns and thumbnail styles getting views. Copy patterns only.
 - Write 10 candidate titles, keep the best 3, pick the one a homeowner would click. Under 60 characters. All 10 start with "How to". Patterns: how to + the issue it prevents ("How to Flash a Window So It Never Leaks"), how to + the right way ("How to Build Deck Stairs That Don't Wobble"), how to + for beginners ("How to Frame a Wall: Every Step"). The user likes the series branding "Trade tips: ___" — use it when it fits. True and backed by sources; never another channel's exact title.
-- Thumbnail = the job in pictures: the structure big and bright in the nail gun art style with the key step being done right (✓), and the issue it prevents as the smaller ✗ side or ONE red arrow, and 2–4 huge words (Anton, white or #F5B700 with thick black outline), one in yellow, e.g. "DO THIS FIRST", "STEP 3 MATTERS", "NO MORE LEAKS". Small black-and-yellow "TRADE TIPS" tag top-left. Clean, high-contrast background. Keep the bottom-right corner clear (YouTube's timestamp). Never repeat the title's words.
+- **THUMBNAIL (Kai, Dec 30, 2026: "simplify them"): follow `tools/toon/README.md`. It says only "HOW TO" + the job, with one cartoon worker and the finished job. No tag, arrows, check marks or insets. This replaces every older thumbnail rule in this file; repeating the title's words is fine now.**
 - Make 2 variants, shrink both to 320×180 side by side, pick the one whose subject and words read instantly at that size. JPEG quality 90, 1280×720, under 2 MB.
 
 WORK EFFICIENTLY (same quality, less usage)
@@ -203,7 +203,7 @@ STEP 4 – CHECK, RENDER, CRITIQUE (the user's standing rule)
 6. ATLAS FINAL CHECK (GRODT DEPARTMENT, item 6), after STEP 4B so the thumbnail and description are included. Nothing is uploaded until Atlas has APPROVED it (or its corrections are applied).
 7. If a fact is wrong or the render is broken and can't be fixed in time, upload nothing and notify the user.
 
-STEP 4B – THUMBNAIL: per TITLES AND THUMBNAIL, rendered FROM THE VIDEO ENGINE (Kai, Dec 20, 2026: "Make the custom thumbnails using the engine that makes the videos"): load the episode's own Bang Motion scene, seek it to the strongest frame (the job done right / the failure), render that frame at 1280×720 with bang/render.mjs (W=1280 H=720), then add the text in HTML/CSS on top. Never redraw the art separately for the thumbnail. No overlaps in the thumbnail either. Write the title and full YouTube description now too, so Atlas can check them.
+STEP 4B – THUMBNAIL: make it with the toon kit, `tools/toon/README.md` ("HOW TO" + the job, one worker, the finished job, nothing else). Write the title and full YouTube description now too, so Atlas can check them.
 
 STEP 5 – HOST
 1. Two-pass libx264 encode at 1920×1080 to fit under 95 MB: video bitrate = (90*8e6/duration − 160e3) bps, -preset slow, -pix_fmt yuv420p, -movflags +faststart, aac 160k. Use -v error.

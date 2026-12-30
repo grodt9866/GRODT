@@ -1,3 +1,6 @@
+# LONG-VIDEO THUMBNAILS MOVED (Kai, Dec 30, 2026: "simplify them")
+Use `tools/toon/README.md`: the player's name and one cartoon, nothing else. Everything below is history, except the SHORTS cover-frame line.
+
 # Benchwarmer thumbnails come from the video engine (Kai, Dec 20, 2026)
 Kai: "Make the custom thumbnails using the engine that makes the videos."
 Every long-video thumbnail is rendered by `bwkit.js` (the same stadium, broadcast camera, illustrated players, ball and chalk marks as the videos), at 1280x720, with the title text on top. No separately drawn pictures (the old flat field-and-number thumbnails are retired).
