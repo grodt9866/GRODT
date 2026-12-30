@@ -12,3 +12,6 @@ RULES
 
 MAKE ONE: `npm i puppeteer-core` next to the kit, copy an entry in `specs-hardhat.mjs` or `specs-benchwarmer.mjs`, then `node thumb.mjs <specs>.mjs <outDir> [name]`. Save as thumbs/<date>.jpg (Hard Hat) or brands/benchwarmer/thumbs/<date>.jpg.
 `person()` takes hat (helmet, hard, beanie, hair, bald), mood (smug, mad, happy, calm, sad, shock), hands L/R, inL/inR props, full body with `full` and `step`.
+
+ANIMATION EXAMPLES (Kai, Dec 30, 2026: "Give me some examples of 2d animations we could use for benchwarmer using the bang motion engine"): `animations/anim.js` holds five: 1 Team Roast, 2 Play Breakdown, 3 Stat Race, 4 Player Story, 5 Name the Player. GSAP timeline + `window.OPENER.seek(t)`, 1080x1920. SAMPLES ONLY: no post uses this look until Kai picks one (samples/log.md); the cast kit stays the look for Benchwarmer videos until then.
+To render: put anim.js, anim.html, toon.js, OpenSans-800.woff2, gsap.min.js (npm gsap) and cast/render.mjs in one folder, then `node render.mjs $PWD/anim.html fr range 0 31.2 30`.
