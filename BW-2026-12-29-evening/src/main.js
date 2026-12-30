@@ -81,31 +81,31 @@ function seek(t){
     if(lt<1.1)camMed(lt,FP,.62,-1);else if(lt<3.3)camWide(lt-1.1,-.4,-.3);else camMed(lt-3.3,FP,.62,1);
   }
   if(k===3){recol('SEA');fan=FAN.teen;const hit=3.3;
-    show(P.GB,{x:-.15,z:-.6,ry:-.2,pose:lt<hit?'stand':'freeze',from:'stand',u:ease(lt,hit,hit+.12),shock:lt>hit?1:0,nod:lt>hit&&lt<hit+.3?-.3*Math.sin((lt-hit)/.3*Math.PI):0});
-    const sj=lt>hit+.6?Math.abs(Math.sin((lt-hit-.6)*5.5))*.6:0;show(P.SEA,{x:-1.05,z:-1.0,ry:.45,pose:lt<hit+.5?'stand':'carry',from:'stand',u:ease(lt,hit+.4,hit+.6),jump:sj*.5});
+    if(lt<hit+.45)show(P.GB,{x:-.15,z:-.6,ry:-.2,pose:lt<hit?'stand':'freeze',from:'stand',u:ease(lt,hit,hit+.12),shock:lt>hit?1:0,nod:lt>hit&&lt<hit+.3?-.3*Math.sin((lt-hit)/.3*Math.PI):0});
+    const sj=lt>hit+.6?Math.abs(Math.sin((lt-hit-.6)*5.5))*.6:0;show(P.SEA,{x:-1.5,z:-1.0,ry:.45,pose:lt<hit+.5?'stand':'carry',from:'stand',u:ease(lt,hit+.4,hit+.6),jump:sj*.5,hand:lt>hit+.5?{'-1':V(-.16,1.22,.5),'1':V(.16,1.22,.5)}:null});
     if(lt>1.9){ball.visible=true;const hp=V(-.15,2.75,-.6);if(lt<hit){const u=(lt-1.9)/(hit-1.9);ball.position.set(-1.8+u*1.65,.2+Math.abs(Math.sin(u*Math.PI*2.5))*(1-u)*.6+u*u*u*2.55,.3-u*.9);ball.rotation.set(lt*9,lt*5,0)}
-      else if(lt<hit+.6){ball.position.copy(arc([hp.x,hp.y,hp.z],[-.95,2.0,-.85],(lt-hit)/.6,.25));ball.rotation.set(lt*11,0,lt*7)}else{P.SEA.hands.r.getWorldPosition(hv);ball.position.copy(hv).add(V(0,.08,.12))}}
+      else if(lt<hit+.6){ball.position.copy(arc([hp.x,hp.y,hp.z],[-1.4,1.95,-.6],(lt-hit)/.6,.25));ball.rotation.set(lt*11,0,lt*7)}else{P.SEA.hands.r.getWorldPosition(hv);P.SEA.hands.l.getWorldPosition(hv2);ball.position.copy(hv.add(hv2).multiplyScalar(.5)).add(V(0,.05,.06));ball.rotation.set(0,1.57,0)}}
     const r=react(hit,hit+.45,'headhold');show(fan,{x:FP[0],z:FP[2],ry:-.3,...(r||{pose:'cheer',jump:Math.abs(Math.sin(lt*5.4))*.4})});
-    pen0=[true,lt>hit+.6?.6:0,lt>4.6?1:0,lt>hit+.5,0];
+    pen0=[true,lt>hit+.6?1.0:0,lt>4.6?1:0,lt>hit+.5,0];
     if(lt>=.7)cardH=lt<5.1?'<b>PACKERS 19 · SEAHAWKS 7</b><s>NFC TITLE GAME · 2015</s>':'<b>LOST 22-28 IN OVERTIME</b><s>NFC TITLE GAME · 2015</s>',cardC=lt<5.1?'':'lost';
-    if(lt<1.7)camMed(lt,FP,.86,-1);else if(lt<2.6)camWide(lt-1.7,-.2,-.2);else if(lt<4.7){const u=lt-2.6;cam.position.set(-.8+u*.1,2.1,7.8-u*.2);cam.lookAt(-.6,1.9,-.6);fan.root.visible=false;pen0[0]=false;cardH=''}else{P.GB.root.visible=false;camMed(lt-4.7,FP,.86,1)}
+    if(lt<1.7)camMed(lt,FP,.86,-1);else if(lt<2.6)camWide(lt-1.7,-.2,-.2);else if(lt<4.7){const u=lt-2.6;cam.position.set(-1.05+u*.1,2.1,8.0-u*.2);cam.lookAt(-.85,1.9,-.6);fan.root.visible=false;pen0[0]=false;cardH=''}else{P.GB.root.visible=false;camMed(lt-4.7,FP,1.1,1)}
   }
   if(k===4){recol('ARI');fan=FAN.young;const ct=2.0,lose=3.55;
     show(P.GB,{x:-.6,z:-.8,ry:.1,pose:lt<ct-.3?'stand':'cheer',from:'stand',u:pop(lt,ct-.3,ct),jump:lt>ct-.3&&lt<ct+.4?Math.sin(Math.PI*(lt-ct+.3)/.7):lt>lose?0:Math.abs(Math.sin(lt*5))*.3});
     if(lt>.6){ball.visible=true;P.GB.hands.r.getWorldPosition(hv);P.GB.hands.l.getWorldPosition(hv2);const tgt=hv.clone().add(hv2).multiplyScalar(.5).add(V(0,.12,0));if(lt<ct)ball.position.copy(arc([-1.2,2.2,-14],[tgt.x,tgt.y,tgt.z],(lt-.6)/(ct-.6),6.5));else ball.position.copy(tgt);ball.rotation.set(-.6,0,lt*12)}
     if(lt>lose-.1)show(P.ARI,{x:-1.7,z:-.4,ry:.5,pose:'cheer',jump:Math.abs(Math.sin((lt-lose)*5.6))*.7});
     const r=lt<lose?(lt<ct?{pose:'pray'}:{pose:'cheer',from:'pray',u:pop(lt,ct,ct+.25),jump:Math.abs(Math.sin((lt-ct)*5.6))*.6}):(lt<lose+.4?{pose:'freeze',from:'cheer',u:ease(lt,lose,lose+.12),shock:1}:{pose:'slump',from:'freeze',u:pop(lt,lose+.4,lose+.8),sob:1,sit:ease(lt,lose+.4,lose+.9)});
-    show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[true,lt>lose+.4?.65:.45,1,true,0];
+    show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[true,lt>lose+.4?.65:1.05,1,true,0];
     if(lt>=ct)cardH=lt<lose?'<b>PACKERS 20 · CARDINALS 20</b><s>HAIL MARY AT 0:00</s>':'<b>LOST 20-26 IN OVERTIME</b><s>ARIZONA SCORED FIRST · 2016</s>',cardC=lt<lose?'':'lost';
-    if(lt<ct){cam.position.set(.3,1.4,12.5-lt*.3);cam.lookAt(.05,1.6+Math.min(1.2,lt*.6),-2)}else if(lt<lose)camMed(lt-ct,FP,1,-1);else camWide(lt-lose,.5,-.4);
+    if(lt<ct){cam.position.set(.3,1.4,12.5-lt*.3);cam.lookAt(.05,1.6+Math.min(1.2,lt*.6),-2)}else if(lt<lose){P.GB.root.visible=false;camMed(lt-ct,FP,1.35,-1)}else camWide(lt-lose,.5,-.4);
   }
-  if(k===5){recol('GB');fan=FAN.adult;const th=[.6,1.2,1.8],fg=3.7;
-    show(P.GB,{x:-.35,z:-.6,ry:-.5,pose:lt<.45?'stand':lt<2.3?'throw':'stand',from:'stand',u:lt<2.3?.5+.5*Math.sin((lt-.45)*10.5):ease(lt,2.3,2.5)});
-    show(P.TB,{x:-1.3,z:-1.2,ry:.4,pose:lt<4.3?'crossed':'cheer',from:'crossed',u:pop(lt,4.3,4.6),jump:lt>4.4?Math.abs(Math.sin((lt-4.4)*5.5))*.6:0});
-    th.forEach((a,i)=>{if(lt>a){const b=balls[i];b.visible=true;const u=Math.min(1,(lt-a)/.55);b.position.copy(arc([-.1,2.2,-.5],[-1.9-i*.35,.2,-1.9-i*.25],u,.9));b.rotation.set(0,.4,u<1?lt*14:1.57)}});
+  if(k===5){recol('GB');fan=FAN.adult;const th=[.6,1.2,1.8],fg=3.7,cr=th.filter(a=>lt>a+.5).length*.32;
+    show(P.GB,{x:-.35,z:-.6,ry:-.5,pose:lt<.45?'stand':lt<2.3?'throw':'stand',from:'stand',u:lt<2.3?.5+.5*Math.sin((lt-.45)*10.5):ease(lt,2.3,2.5),crouch:cr});
+    show(P.TB,{x:lt>.45&&lt<2.4?-1.75:-1.3,z:-1.2,ry:.4,pose:lt<4.3?'crossed':'cheer',from:'crossed',u:pop(lt,4.3,4.6),jump:lt>4.4?Math.abs(Math.sin((lt-4.4)*5.5))*.6:0});
+    th.forEach((a,i)=>{if(lt>a){const b=balls[i];b.visible=true;const u=Math.min(1,(lt-a)/.55);b.position.copy(arc([-.1,2.2,-.5],[-1.9-i*.35,.2,-1.9-i*.25],u,1.05));b.rotation.set(0,.4,u<1?lt*14:1.57)}});
     if(lt>fg){ball.visible=true;const u=Math.min(1,(lt-fg)/1.0);ball.position.copy(arc([-.3,.4,-1],[0,4.5,-13],u,3));ball.rotation.set(lt*10,0,0)}
     const r=lt<2.4?{pose:'pray'}:{pose:'facepalm',from:'pray',u:pop(lt,2.4,2.8),sob:1};show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[lt>2.4,.6,2,true,0];
-    if(lt>=.9)cardH=lt<fg?'<b>DOWN 23-31 · 1ST &amp; GOAL</b><s>NFC TITLE GAME · 2021</s>':'<b>FIELD GOAL: 26-31</b><s>NEVER GOT IT BACK · 2021</s>',cardC=lt<fg?'':'lost';
+    if(lt>=2.4||lt>=.9&&lt<.45)cardH=lt<fg?'<b>DOWN 23-31 · 1ST &amp; GOAL</b><s>NFC TITLE GAME · 2021</s>':'<b>FIELD GOAL: 26-31</b><s>NEVER GOT IT BACK · 2021</s>',cardC=lt<fg?'':'lost';
     if(lt<.45)camMed(lt,FP,1,-1);else if(lt>=2.4&&lt<fg){P.GB.root.visible=false;P.TB.root.visible=false;pen0[0]=false;camMed(lt-2.4,FP,1.2,-1)}else if(lt<fg){const u=lt-.45;cam.position.set(0-u*.12,2.3,8.8-u*.15);cam.lookAt(-1.3,1.05,-1.3);fan.root.visible=false;pen0[0]=false}else camWide(lt-fg,.4,-.1);
   }
   if(k===6){recol('GB');fan=FAN.adult;snowOn=.7;const bl=1.0;
@@ -120,7 +120,7 @@ function seek(t){
     show(P.CHI,{x:-1.25,z:-.6,ry:.35,pose:lt<lose?'slump':'cheer',from:'slump',u:pop(lt,lose,lose+.3),jump:lt>lose?Math.abs(Math.sin((lt-lose)*5.6))*.6:0});
     const r=lt<lose?{pose:'cheer',jump:Math.abs(Math.sin(lt*5.2))*.35}:{pose:'slump',from:'cheer',u:pop(lt,lose,lose+.35),sob:1};show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});
     pen0=[true,lt>lose?.6:.35,3,true,lt<lose?Math.sin(lt*7)*.08:0];
-    if(lt>=.9)cardH=lt<lose?'<b>HALFTIME: PACKERS 21 · BEARS 3</b><s>WILD CARD · JAN 2026</s>':'<b>LOST 27-31</b><s>WILD CARD · JAN 2026</s>',cardC=lt<lose?'':'lost';
+    if(lt>=.9)cardH=lt<lose?'<b>HALFTIME: PACKERS 21 · BEARS 3</b><s>WILD CARD · JAN 2026</s>':'<b>BEARS WIN 31-27</b><s>WILD CARD · JAN 2026</s>',cardC=lt<lose?'':'lost';
     if(lt<1.8){P.CHI.root.visible=false;camMed(lt,FP,1.45,-1)}else camWide(lt-1.8,.4,-.2);
   }
   if(k===8){recol('GB');fan=FAN.dad;const lose=2.0,xm=3.2;FP=[.85,0,.75];
