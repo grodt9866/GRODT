@@ -367,12 +367,13 @@
    },
    "still_score": 7.0,
    "format": "one-clip",
-   "open": true,
    "score": null,
-   "accuracy": null,
-   "motion": null,
-   "fails": [],
-   "lesson": "",
+   "accuracy": "fail",
+   "motion": 93.0,
+   "fails": [
+    "garbled-lettering"
+   ],
+   "lesson": "Still was right (engraving spelled right, 7.0) and the bar kept its size, but Omni garbled the small laser engraving in every frame ('Mlghty', 'Bsr/Ber') even with the prompt spelling it letter by letter. Keep: keyring on open palm, concrete wall walk, motion 93%. Change next: plain back (no print) at the SAME length as still.jpg; small_print visible is now refused by prompts.py",
    "views": null,
    "avg_watch_s": null,
    "clicks": null,

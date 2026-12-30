@@ -61,7 +61,7 @@ def fit_ok(t):
     if f.get("parts_move_in_clip") is not False: bad.append("fit: nothing on the product may move in the clip")
     p=f.get("small_print")
     if p not in ("none","hidden","large","visible"): bad.append("fit: small_print is none, hidden, large or visible")
-    elif p=="visible" and len(str(f.get("why_visible") or "").split())<8: bad.append("fit: small print is visible: show a side without it (garbled lettering has failed 13 times), or say in why_visible which plain-side pictures were tried and what failed")
+    elif p=="visible": bad.append("fit: small print is visible: Omni garbles small print even when the still is right and the prompt spells it letter by letter (pencil neck STAGGEK, Dec 28; Mighty Bar 'Mlghty Bsr', Dec 29, 24 credits lost). Show a plain side ('none'), turn it out of view ('hidden'), or pick another product")
     return bad
 def main(a):
     if a[0]=="report":
