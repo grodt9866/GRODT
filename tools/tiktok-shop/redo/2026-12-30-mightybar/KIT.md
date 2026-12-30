@@ -32,3 +32,10 @@ Why no clip this morning: Flow showed 4 credits (Omni needs 24); the next 50 lan
    (6 + 7 + 7 = 20 words.) Edward through Speko, one call, voice.py with --quiet-bed. Close-up beat 2 on the engraving.
 4. Caption: "A pry bar for your keys. The Mighty Bar: solid stainless steel, under 3 inches, fits most key rings. Under $20. Price may change. AI-generated video. #ad #edc #tools #construction". Product link LAST.
 5. Every other gate as the README says. Then close the try in prompts.json.
+
+## Prep-run narration, ready to use (9:15 PM early prep run)
+`voice_prep.wav`: Edward, EDWARD'S DELIVERY tag, speed 1.0, 7.08 s, Speko synthesis 925b0a0c-fa83-4498-a42f-756f637c3615. Price re-read 9:20 PM: $19.49, free shipping, no crossed-out price.
+Script (19 words): "A pry bar on your key ring. / The Mighty Bar, solid stainless. / Under twenty dollars. Tap the link below."
+Transcript (Speko) matches word for word; median pitch about 153 Hz. Pauses for voice.py: CUT1 1.65, CUT2 4.25 (parts about 1.4, 2.1 and 2.7 s, so they fit the 0 / 2.4 / 4.8 s beats). Captions to match: A PRY BAR / FOR YOUR KEYS; THE MIGHTY BAR / SOLID STAINLESS; UNDER $20 / TAP THE LINK BELOW.
+Why it differs from the script above: "keys" in CAPS came out as "case" in the first take, the "under three inches" line ran the voice to 8.7 s, and the unclear-price check wants "dollars", not "bucks". Use it or re-voice; either way, transcribe the result.
+Note: the prep run overran its 10:15 PM Chrome deadline (it was in Flow until about 10:50 PM making two plain-back pictures) and spent no credits.
