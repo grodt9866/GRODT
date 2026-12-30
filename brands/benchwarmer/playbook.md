@@ -4,6 +4,26 @@ Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exact
 Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.
 
+## NEW LOOK + NEW NOON FORMATS, from Dec 31, 2026. WINS OVER LOCKED BELOW AND EVERY OLDER LINE HERE AND IN $AUD WHERE THEY DIFFER
+Kai, Dec 30, 2026 (2:17 PM), on five 2D samples: "I don't like the play breakdown but apply those to the tik toks too for benchwarmer leave the ones for hardhat the same". Then: "let's make the backgrounds better", and the backgrounds "should change depending on the scene".
+- **LOOK, every Benchwarmer video, Shorts and long: the TOON kit, `video/kit/toon/` (README first).** The 3D cast and older looks are retired for new videos. A NEW BACKGROUND FOR EVERY SCENE, showing where that beat happens.
+- **PLAY BREAKDOWN IS OVER.** Never make one. `E new` refuses it.
+| Slot | Video |
+|---|---|
+| 12 AM, every night | TEAM SLANDER ("Team Roast") |
+| 12 PM Sun/Mon/Wed/Fri | TEAM SLANDER |
+| 12 PM **Tue** | STAT RACE |
+| 12 PM **Thu** | NAME THE PLAYER (first one Thu Dec 31) |
+| 12 PM **Sat** | PLAYER STORY |
+| 6 AM and 6 PM | NAME THE NFL PLAYER slideshow, unchanged |
+Still locked otherwise: nobody but Kai changes a format or a slot.
+- All three: 35-60 s, 165 words or fewer, "he" only, PACE numbers from TEAM SLANDER, every number from two sources, "Send this to a <TEAM> fan.", "Follow for more." Script `series` is the format's name. Build-up: the answer comes at the end.
+- **STAT RACE** (`"series": "Stat Race"`, name = the stat): one all-time or season list, 4-6 players. Each rises on his own pillar in his own city or stadium while the number counts up, lowest to highest, one true football fact each. Then everyone together, the winner jumping. Pillars start at zero, so heights are honest. Never the same stat within 60 days.
+- **PLAYER STORY** (`"series": "Player Story"`, name = the player): one question ("Why did Barry Sanders walk away?"), 6-8 scenes from where he grew up to the turning point, a new place each time, the answer last. Football facts only. If a long video on him is up, end with the question and point to it.
+- **NAME THE PLAYER** (`"series": "Name the Player"`, name "Name the Player", title "Name the Player #N", own numbers from #1): a black shape with a yellow edge, 5 clues hard to easy, each in its own place, 3-2-1, then the reveal in full color. His name stays out of the title, caption, cover and hashtags. Not a player from that day's slideshows.
+- LONG VIDEOS: the toon look at 1920x1080, told as a PLAYER STORY with a new background for every scene. PEAK-FIRST and HOLD PEOPLE still apply.
+- PACKERS REMAKE: Kai saw the 3D sample Dec 30; its raised arms read as fingers and one hairstyle looked wrong. Don't post it. Packers can be roasted again in the toon look after the 14-day rule.
+
 ## LOCKED: TEAM SLANDER + NAME THE NFL PLAYER + PLAY BREAKDOWN, from Dec 29, 2026. WINS OVER EVERY OTHER SHORT AND CAROUSEL FORMAT LINE HERE AND IN $AUD
 Kai, Dec 28, 2026 (9:55 PM): "No just start being consistent I want team slander and name the nfl player with some slander too like 'he lost to the bills in the last 5 times he played them' always use 'he' instead of my or I"
 **CONSISTENT = LOCKED.** These three formats fill all four TikTok slots, on the same days and times every week. No job, agent, report or review may change, rotate, rename, pause or add a format, or swap a slot; put ideas in the Sunday report. Only Kai changes this, in a chat. Long YouTube videos are not affected.
@@ -46,14 +66,6 @@ NEW FORMATS NEED KAI'S YES (Kai, Dec 30, 2026): never post a new format, look or
 - SAME series look, opening shape and ending every time, so people recognise it. Change the team, colors, set pieces and jokes. (Replaces "a clearly different look from the last three Shorts".)
 
 **PACKERS REMAKE, SAMPLE FOR KAI (Kai, Dec 30, 2026: remake the Packers roast with the new pacing, for a later slot).** Only for a run told to work on post `BW-packers-remake`. If `E list` doesn't have it, create it (`E new`, series Team Slander, name Packers). Follow every TEAM SLANDER rule above (this season only, one adult fan, 6-7 beats, PACE). The 14-day team rule doesn't apply to it. Start from the Dec 30 midnight Packers video's facts, but recheck each one; the old video stays up. Audrey must pass it. NEVER schedule or publish it: Kai watches it first. This is the one upload a dry run may make: commit the finished mp4 to the `benchwarmer-media` branch as `samples/packers-remake.mp4` (under 20 MB) and add a line to `samples/queue.md` on main: "ready: Packers remake | <raw URL> | <scores>".
-
-**PLAY BREAKDOWN (Tue/Thu/Sat noon).** Kai, Dec 28, 2026 (10:00 PM): "Also add in some videos about zone breakdowns or play breakdowns like what they do what the routes are why they work when you would use them and what team runs it best". Wins over "no play-design Shorts" in formats.md.
-- ONE coverage or ONE play per video, always in this order: (1) hook: the play already beating somebody, or the hole already open; (2) WHAT it is, one plain sentence; (3) THE JOBS: each route drawn as he runs it, or each zone lit up as he drops into it, named out loud; (4) WHY it works: the one defender it puts in a bind, or what the coverage takes away and its hole; (5) WHEN to call it: down, distance, or the coverage it beats; (6) WHO RUNS IT BEST: one team; (7) "Send this to a <TEAM> fan." (that team), "Follow for more."
-- Script `"series": "Play Breakdown"`, pillar KNOWLEDGE, `name` = the play ("Mesh"), title "<Play>: <why it works or who can't stop it>". 35-60 s, 165 words or fewer. "He", never "I" or "my".
-- PICTURE: start from `video/kit/example-coverage-board/`. High view so all the routes show, offense and defense clearly different colors, one route or zone added at a time and left on screen, then the whole play runs once in slow motion with the open man lit. No more than one label at a time. Clear with the sound off. No fingers.
-- Explain it to someone who has never played: define any football word the moment it's used. No jargon stacks.
-- FACTS: assignments checked against two coaching or film sources (routes vary by team, so say "usually"). WHO RUNS IT BEST needs a real number for this season with its source and scope (usage rate, yards or EPA per play, success rate). If no charting data can be found, pick the team a named analyst or coach's film study credits and say "known for it"; never invent a ranking.
-- Rotate coverage, pass play, run play. No repeat within 60 days. First ones: Mesh, Tampa 2, Duo or Outside Zone, Four Verticals, Cover 3 Match, Y-Cross. (Cover 2/3/4 as a trio ran Dec 27.)
 
 **NAME THE NFL PLAYER #N (both slideshows).** Made with `carousel/guess_player.py`; the GUESS THE PLAYER rules under carousel-am / carousel-pm still hold (current star in the news, hard to easy, no slow reveal, facts sourced) except:
 - Every clue says "he", "his" or "him": "He lost to the Bills the last 5 times he played them." Up to 13 words.
@@ -142,7 +154,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
 | Job | Starts | Hard Hat twin | Does |
 |---|---|---|---|
-| `short-noon` | 6:52 AM | noon Short | Make today's `noon` video (TEAM SLANDER; Tue/Thu/Sat PLAY BREAKDOWN) → schedule TikTok 12:00 PM + YouTube through the Studio queue |
+| `short-noon` | 6:52 AM | noon Short | Make today's `noon` video (TEAM SLANDER; Tue STAT RACE, Thu NAME THE PLAYER, Sat PLAYER STORY) → schedule TikTok 12:00 PM + YouTube through the Studio queue |
 | `short-evening` | 12:47 PM | evening Short | Make today's `evening` TEAM SLANDER (a different team) → schedule TikTok 12:00 AM that night (back on: Kai, Dec 25, 2026) |
 | `long` | 1:40 AM Sun/Tue/Thu | long YouTube explainer | 6-8 min 16:9 video → schedule YouTube 9:00 AM |
 | `carousel-am` | 2:32 AM | morning carousel | Make today's first NAME THE NFL PLAYER slideshow → schedule TikTok 6:00 AM |
@@ -155,7 +167,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 | `comments` | OFF (Kai, Dec 13, 2026: doesn't want comment replies) | comment replies | Manual run only |
 | `milestones` | 7:22 PM | milestone call | Followers 1K/2.5K/5K/10K…, a post passing 100K views → notify Kai (no phone call: Benchwarmer has no Speko key) |
 
-TikTok: one post every 6 hours, every day (Kai, Dec 25, 2026: "Put it back to normal", "I still want a video every 6 hours"): 12 AM Team Slander, 6 AM Name the NFL Player, 12 PM Team Slander (Tue/Thu/Sat Play Breakdown), 6 PM Name the NFL Player (see LOCKED at the top). Never drop a slot to save usage without asking him. The evening Short follows the FOLLOWER TEST rules for every Short (length, frame 0, hook, a different look), but its topic is always a FAN LIFE (see TWO VIDEO FORMATS ONLY). Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
+TikTok: one post every 6 hours, every day (Kai, Dec 25, 2026: "Put it back to normal", "I still want a video every 6 hours"): 12 AM Team Slander, 6 AM Name the NFL Player, 12 PM Team Slander (Tue Stat Race, Thu Name the Player, Sat Player Story), 6 PM Name the NFL Player (see LOCKED at the top). Never drop a slot to save usage without asking him. The evening Short follows the FOLLOWER TEST rules for every Short (length, frame 0, hook, a different look), but its topic is always a FAN LIFE (see TWO VIDEO FORMATS ONLY). Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
 
 ## YOUTUBE: SAME SETUP AS HARD HAT (Kai, Dec 30, 2026, 1:29 PM: "Apply everything to benchwarmers you tube too"). WINS over every other YouTube Short line here (the old one-a-day Buffer rules are gone)
 1. **STUDIO QUEUE, NOT BUFFER.** Buffer stopped automatic YouTube posts on the Free plan, with no end date. Never create, reschedule or retry a YouTube post in Buffer. Both daily Shorts (noon and midnight) go to YouTube too, not only the stronger one.

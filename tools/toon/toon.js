@@ -16,7 +16,7 @@ function face(mood,lx=0,ly=0,sc=1){
     calm:e(-27,8,14)+e(27,8,14)+br(-46,-30,-12,-34)+br(12,-34,46,-30)+ln(`M${-22+X} ${38+Y} Q${X} ${50+Y} ${24+X} ${36+Y}`,6),
     sad:e(-27,8,13)+e(27,8,13)+ln(`M${-48+X} ${-26+Y} L${-16+X} ${-38+Y} M${48+X} ${-26+Y} L${16+X} ${-38+Y}`,6)+ln(`M${-26+X} ${54+Y} Q${X} ${30+Y} ${26+X} ${54+Y}`,7),
     shock:[-28,28].map(x=>`<circle cx="${x+X*.4}" cy="${-8+Y*.4}" r="24" ${st('#fff',5)}/><ellipse cx="${x+X}" cy="${-7+Y}" rx="6" ry="9" fill="${K}"/>`).join('')+ln(`M${-52+X} ${-44+Y} L${-16+X} ${-54+Y} M${52+X} ${-44+Y} L${16+X} ${-54+Y}`,6)+m('M-20 34 Q0 22 20 34 Q26 72 0 72 Q-26 72 -20 34Z','#8d2f2a')};
-  return M[mood]||M.calm;
+  return mood=='none'?'':(M[mood]||M.calm);
 }
 // o: x,y (head centre) s scale, skin, shirt, trim, num, hat helmet|hard|beanie|hair|bald, hc (hat colour), hs (stripe), mask, mood, look [x,y],
 //    L / R: hand positions relative to the head, eL/eR elbows, inL/inR: svg held in the hand, tilt, hr (head tilt), full, step (walk phase 0-1), squash, tie, vest, pants
