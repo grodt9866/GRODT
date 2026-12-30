@@ -26,12 +26,7 @@ assert go(D + "T15:00", log=L("scheduled", d="2026-12-28"))[0]["title"] == "one"
 assert go(D + "T16:00", p=day + [post(D + "T18:00", "first stand-in")])[0] is None          # already booked: never twice
 assert go(D + "T16:00", p=day + [post("2026-12-28T18:00", "first stand-in", "sent")])[0]["title"] == "two"
 assert go(D + "T15:00", v=[])[2].startswith("EMPTY")
-O = [{"title": "old", "text": "2D one"}]
-assert f.pool({"videos": V, "held_2d": O, "use_2d_until_3d": True}) == V + O                 # 3D always first
-assert f.pool({"videos": V, "held_2d": O}) == V and f.pool({"videos": O}) == []              # switch off = 3D only
-P = f.pool({"videos": V[:1], "held_2d": O, "use_2d_until_3d": True})
-assert go(D + "T04:00", v=P)[0]["title"] == "one"
-assert go(D + "T15:00", v=P, p=day + [post(D + "T06:00", "first stand-in", "sent")])[0]["title"] == "old"  # 2D only once the 3D ones are used
+assert go(D + "T15:00", v=[{"title": "old", "text": "2D one"}])[2].startswith("EMPTY")  # old 2D style never posts
 R = json.load(open(os.path.join(f.HERE, "reserve.json")))["videos"]
 assert len({f.key(v) for v in R}) == len(R) and all(len(v["text"]) < 2200 and "commission" not in v["text"] for v in R)
 f.shop_set(D, {}, json.load(open(os.path.join(f.HERE, "log.json"))))
