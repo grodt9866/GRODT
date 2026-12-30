@@ -36,7 +36,7 @@ function person(o){
     +(o.stripes?`<path d="M${-w-10} 158 h34 M${w-24} 158 h34" stroke="${o.trim}" stroke-width="12"/><path d="M${-w-10} 178 h34 M${w-24} 178 h34" stroke="${o.trim}" stroke-width="7"/>`:'')
     +(o.vest?`<path d="M-62 90 L-40 345 M62 90 L40 345" stroke="#f3ec4a" stroke-width="20"/><path d="M-110 262 H110" stroke="#f3ec4a" stroke-width="20"/>`:'')+`</g>`
     +`<path d="M-36 99 Q0 142 36 99" ${st(o.collar||o.trim,6)}/>`
-    +(o.num!=null?`<text x="0" y="${o.full?234:198}" text-anchor="middle" font-family="Toon" font-size="${o.full?92:76}" fill="${o.trim}" stroke="${K}" stroke-width="7" paint-order="stroke">${o.num}</text>`:'');
+    +(o.num!=null?`<text ${o.flip<0?'transform="scale(-1,1)"':''} x="0" y="${o.full?234:198}" text-anchor="middle" font-family="Toon" font-size="${o.full?92:76}" fill="${o.trim}" stroke="${K}" stroke-width="7" paint-order="stroke">${o.num}</text>`:'');
   const headR=h==='helmet'?86:r, hy=h==='helmet'?10:0;
   const head=`<ellipse cx="0" cy="${hy}" rx="${headR}" ry="${headR*.95}" ${st(o.skin)}/><clipPath id="${id}h"><ellipse cx="0" cy="${hy}" rx="${headR}" ry="${headR*.95}"/></clipPath><g clip-path="url(#${id}h)"><circle cx="-26" cy="-26" r="${headR*1.2}" fill="none" stroke="#000" stroke-width="36" opacity=".14"/></g>`;
   let back='',top='';

@@ -1,11 +1,11 @@
 # THE TOON LOOK: every Benchwarmer video from Dec 31, 2026 (TikTok, Shorts and long)
 Kai, Dec 30, 2026, after watching five 2D examples: "I don't like the play breakdown but apply those to the tik toks too for benchwarmer leave the ones for hardhat the same", then "let's make the backgrounds better" and "the back[grounds] should change depending on the scene". Replaces the 3D CAST for new videos. Hard Hat's videos never use it.
 
-FILES: `toon.js` (people: `person()`), `bg.js` (places: `BG.*`), `scenes.js` (four worked films and the player), `film.html?f=roast|race|story|name`, `cues-*.json` (music and sound for `../mix.py`).
+FILES: `toon.js` (people: `person()`), `bg.js` (places: `BG.*`), `scenes.js` (four worked films and the player), `film.html?f=roast|race|story|name|name2` (name2 = the build-up model), `cues-*.json` (music and sound for `../mix.py`).
 
 RULES
 1. A NEW PLACE FOR EVERY SCENE. The background always shows where that beat happens (that team's stadium in its colors, that city, his street, the couch, the locker room, the tunnel). Never two scenes in a row in the same place, never one stadium for a whole video. A place may come back once, changed (day to night, joy to rain).
-2. Places in bg.js: stadium (night or day, crowd in team colors, `post`), city (seattle, sf, chicago, dallas), street, locker, tunnel, storm, home (day or `dark`). Add new ones the same way: base, A and B (crowd halves), mid (ground), fg (in front of people). Layers behind people are softly blurred and the crowd is dimmed, so the people stand out. Add at least one new place a week.
+2. Places in bg.js: stadium (night or day, crowd in team colors, `post`), city (seattle, sf, chicago, dallas), street, locker, tunnel, storm, combine, trophy (empty case), office, home (day or `dark`). Add new ones the same way: base, A and B (crowd halves), mid (ground), fg (in front of people). Layers behind people are softly blurred and the crowd is dimmed, so the people stand out. Add at least one new place a week.
 3. PEOPLE: round head, dot eyes, thick outline, line arms, round mitts. Never fingers, never a real logo or likeness. Jersey, team colors and number on every fan and player.
 4. Something moves in every frame: crowd bobbing, camera easing in on each cut, the body acting out the joke. One big idea per scene. Nothing stands behind a face (no goalpost through the head).
 5. WORDS: 2-4 word captions at y 372, the key word yellow, timed to Edward's words. One big number or board under it at most.

@@ -18,9 +18,18 @@ Kai, Dec 30, 2026 (2:17 PM), on five 2D samples: "I don't like the play breakdow
 | 6 AM and 6 PM | NAME THE NFL PLAYER slideshow, unchanged |
 Still locked otherwise: nobody but Kai changes a format or a slot.
 - All three: 35-60 s, 165 words or fewer, "he" only, PACE numbers from TEAM SLANDER, every number from two sources, "Send this to a <TEAM> fan.", "Follow for more." Script `series` is the format's name. Build-up: the answer comes at the end.
+- **BUILD-UP AND SHOCKING FACTS BEFORE THE REVEAL (Kai, Dec 30, 2026, 2:48 PM, on the four samples: "All pretty good only thing is there needs to be more buildup and more shocking facts before the reveal"). Every Benchwarmer video, Shorts and long; the look is approved.**
+  - The reveal, winner or answer lands in the last 20% of the video, never before.
+  - At least 5 facts that make someone say "no way" come first, each stranger or bigger than the last. Test each one: would a fan repeat it to a friend? A plain stat ("he had 1,200 yards") fails; the same fact with its twist passes ("He broke the all-time record. His team still lost 12 games.").
+  - Open on one of the two wildest, with the question right after it ("So who is he?"). Save the other for just before the reveal.
+  - Good, then bad: put a high next to a crash (led the league in touchdowns, his team went 0-16), a new place for each.
+  - Then a beat of tension: the question again, 3-2-1 or a held pause of about 0.4 s with the music out, and only then the reveal.
+  - STAT RACE: one shocking fact per player on the way up, and the leader's lead shown last. PLAYER STORY: raise the question first, stack the strange facts, answer at the end. TEAM SLANDER: the losses get worse and dumber, the most embarrassing detail last.
+  - Every shocking fact needs two sources, wording no stronger than the source ("nobody caught more", not "led", when he tied). Can't confirm it: use another. Never a made-up quote on a card.
+  - MODEL: `film.html?f=name2` in the toon kit (42 s, 9 facts, reveal at 37 s).
 - **STAT RACE** (`"series": "Stat Race"`, name = the stat): one all-time or season list, 4-6 players. Each rises on his own pillar in his own city or stadium while the number counts up, lowest to highest, one true football fact each. Then everyone together, the winner jumping. Pillars start at zero, so heights are honest. Never the same stat within 60 days.
 - **PLAYER STORY** (`"series": "Player Story"`, name = the player): one question ("Why did Barry Sanders walk away?"), 6-8 scenes from where he grew up to the turning point, a new place each time, the answer last. Football facts only. If a long video on him is up, end with the question and point to it.
-- **NAME THE PLAYER** (`"series": "Name the Player"`, name "Name the Player", title "Name the Player #N", own numbers from #1): a black shape with a yellow edge, 5 clues hard to easy, each in its own place, 3-2-1, then the reveal in full color. His name stays out of the title, caption, cover and hashtags. Not a player from that day's slideshows.
+- **NAME THE PLAYER** (`"series": "Name the Player"`, name "Name the Player", title "Name the Player #N", own numbers from #1): a black shape with a yellow edge, 6-9 shocking facts, hard to easy, each in its own place, "Got him yet?", 3-2-1, then the reveal in full color. His name stays out of the title, caption, cover and hashtags. Not a player from that day's slideshows.
 - LONG VIDEOS: the toon look at 1920x1080, told as a PLAYER STORY with a new background for every scene. PEAK-FIRST and HOLD PEOPLE still apply.
 - PACKERS REMAKE: Kai saw the 3D sample Dec 30; its raised arms read as fingers and one hairstyle looked wrong. Don't post it. Packers can be roasted again in the toon look after the 14-day rule.
 
