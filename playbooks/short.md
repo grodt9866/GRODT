@@ -31,6 +31,8 @@ EVENING ONLY: the noon Short is usually still being made when this run starts, s
 
 BUILD-UP AND REWARD (Kai, Dec 30, 2026: apply what we learned to the videos): read department/knowledge/content-strategy.md in the audrey clone before writing. One question carries the Short: frame 0 shows it, each step makes it stronger, the answer is SEEN at the end. Try a wrong-then-right or freeze-before-it-happens opening first. No filler step.
 
+DIFFERENT EVERY VIDEO, WITH A REAL TAKE (Kai, Dec 30, 2026: "let's apply those to our YouTube videos"): read `originality/README.md` in the GRODT clone before choosing the angle, and follow it. Change the opening, setting, beats, wording and music from the last ones, put one real opinion in the script, never invent a job-site story, run `originality/check.py` before voicing, and log the video after upload.
+
 NEW FORMATS NEED KAI'S YES (Kai, Dec 30, 2026): never post a new format, look or structure until he has watched a sample and approved it in samples/log.md. New topics in current formats post as normal. See playbooks/samples.md.
 
 ## STOP THE SWIPE (Kai, Dec 28, 2026, about the hook, topic and title changes below: "Do it and apply to all videos"). BOTH SLOTS. WINS over older hook, topic and title lines

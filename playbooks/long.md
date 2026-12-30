@@ -1,6 +1,8 @@
 # Hard Hat Facts LONG YouTube video playbook (Mon/Wed/Fri)
 Moved here from the claude.ai task "Hard Hat Facts long YouTube explainer (Mon/Wed/Fri)" on Dec 15, 2026 (Kai: "Optimise usage", then "Make all three"), so the GitHub Actions job "long" in .github/workflows/hardhat-agents.yml makes it on the Agent SDK credit and the claude.ai task is only the backup. The recipe is unchanged; only STEP 0 item 0 (one run per day) and the GITHUB CLOCK note are new. Where this file says "the session URL the task gives", the GitHub job uses `$RUN_URL` and the claude.ai backup uses the session URL in its own prompt.
 
+DIFFERENT EVERY VIDEO, WITH A REAL TAKE (Kai, Dec 30, 2026: "let's apply those to our YouTube videos"): read `originality/README.md` in the GRODT clone before choosing the angle, and follow it. Change the opening, setting, beats, wording and music from the last ones, put one real opinion in the script, never invent a job-site story, run `originality/check.py` before voicing, and log the video after upload.
+
 NEW FORMATS NEED KAI'S YES (Kai, Dec 30, 2026): never post a new format, look or structure until he has watched a sample and approved it in samples/log.md. New topics in current formats post as normal. See playbooks/samples.md.
 
 2027 WATCH-HOURS PLAN (Kai, Dec 30, 2026: "How can we make it so that we achieve monetization within a year?", then "let's do it", "restart the long video plan"). Full plan: https://claude.ai/artifact/PG1S4gDJ1D8D1Yum2os7hT. Goal: 3,000 qualified watch hours by Dec 31, 2027, about 19 hours per long video.

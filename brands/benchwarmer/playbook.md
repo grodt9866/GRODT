@@ -4,6 +4,9 @@ Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exact
 Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.
 
+## DIFFERENT EVERY VIDEO, WITH A REAL TAKE (Kai, Dec 30, 2026, for the YouTube videos, Shorts and long)
+Read `originality/README.md` in GRODT (shared by both brands, so it is allowed here) and follow it with brand "benchwarmer". The formats, days and look below stay locked: inside them, change the opening, first place shown, number of facts, wording and music from the last video of that kind, and put in one real argument a fan could disagree with. Run `originality/check.py` before voicing and log the video once it is queued or uploaded.
+
 ## NEW LOOK + NEW NOON FORMATS, from Dec 31, 2026. WINS OVER LOCKED BELOW AND EVERY OLDER LINE HERE AND IN $AUD WHERE THEY DIFFER
 Kai, Dec 30, 2026 (2:17 PM), on five 2D samples: "I don't like the play breakdown but apply those to the tik toks too for benchwarmer leave the ones for hardhat the same". Then: "let's make the backgrounds better", and the backgrounds "should change depending on the scene".
 - **LOOK, every Benchwarmer video, Shorts and long: the TOON kit, `video/kit/toon/` (README first).** The 3D cast and older looks are retired for new videos. A NEW BACKGROUND FOR EVERY SCENE, showing where that beat happens.

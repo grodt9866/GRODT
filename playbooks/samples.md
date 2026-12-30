@@ -8,7 +8,7 @@ His words: "every night I go through some samples and you kind of tell me if I w
 1. Read samples/log.md, samples/queue.md, playbooks/short.md (NOON TOOL VIDEOS, STOP THE SWIPE), and in the audrey repo department/knowledge/content-strategy.md, hook-patterns.md and agents/scout.md.
 2. SCOUT, one agent: at most 6 web searches for videos doing well right now in construction/DIY (football on Sundays and Wednesdays). For each of 3 finds: link, views as shown, why it works in one line, and what we'd make from it. New, solid lessons get one dated line in content-strategy.md.
 3. MAKE TWO SAMPLES, 10-20 seconds each, the hook through the first payoff, not full videos:
-   - NEW: one idea from Scout's finds.
+   - NEW: one idea from Scout's finds. If samples/queue.md has a "next:" line, make the first one instead, then delete it.
    - BETTER: one of our own weak videos (low views or a big early drop, number quoted) with its opening redone.
    Realistic 3D from mech3d/ for Hard Hat, the cast kit for Benchwarmer. Edward, music, captions. No hands. Look at the frames before sending; fix anything broken. One Audrey pass each, no long loop: they are samples.
 4. Anything "ready:" in samples/queue.md goes to Kai too.
