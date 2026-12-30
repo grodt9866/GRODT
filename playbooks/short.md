@@ -29,6 +29,10 @@ TOP PRIORITY (the user, Dec 3, 2026): getting the video posted matters more than
 
 EVENING ONLY: the noon Short is usually still being made when this run starts, so its topics.md line may be missing: don't wait for it. Noon is always a tool cutaway and evening a build-along, so avoid tools as the topic, never touch the noon video's posts, and pick a different topic and topic family from it.
 
+BUILD-UP AND REWARD (Kai, Dec 30, 2026: apply what we learned to the videos): read department/knowledge/content-strategy.md in the audrey clone before writing. One question carries the Short: frame 0 shows it, each step makes it stronger, the answer is SEEN at the end. Try a wrong-then-right or freeze-before-it-happens opening first. No filler step.
+
+NEW FORMATS NEED KAI'S YES (Kai, Dec 30, 2026): never post a new format, look or structure until he has watched a sample and approved it in samples/log.md. New topics in current formats post as normal. See playbooks/samples.md.
+
 ## STOP THE SWIPE (Kai, Dec 28, 2026, about the hook, topic and title changes below: "Do it and apply to all videos"). BOTH SLOTS. WINS over older hook, topic and title lines
 WHY (YouTube Studio, Dec 28; small samples, early numbers): stayed to watch / views were lifeline 78% / 2.8K, table saw brake 66% / 1.4K, hand saw 63% / 1.2K, vent pipe 63% / 900, bath fan 53% / 150 in 7 hours. "Bath fan dripping on you?" only speaks to people who have that problem; "What catches you when you fall off a roof?" speaks to everyone.
 - THE STRANGER TEST, before voicing: would someone who rents, owns no tools and doesn't have this problem still want the answer? If not, rewrite the hook, or pick another topic. Tell Scout, Hunter and Audrey this test.
