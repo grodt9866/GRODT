@@ -6,5 +6,11 @@
  "changed": "new product; still at true scale on a key ring with two house keys (two failed pictures before it: drawn 2x too big, then 1.6x a key)",
  "still_prompt": "Casual vertical phone photo, a worker's point of view. The gloved hand is LOW in the frame: the top 40 percent of the picture is only a plain, softly out-of-focus darker grey concrete foundation wall of a house under construction, overcast winter daylight. One hand in a tan leather work glove, palm up, holds a small keyring: a plain steel split ring, two plain brass house keys (no logos, no text on the keys) and this exact tiny stainless steel keychain pry bar hanging from the same ring through its slot. EXACT SCALE: the pry bar is a slim little bar, from the top of its slot to its tip only slightly longer than one house key (about 1.25 times the key length, under 3 inches), and NARROWER than the key blade, about as thin as a pencil (a quarter inch wide). It is a small item, not a knife, not a long bar. Same shape as the reference photo: one flat stonewashed steel bar, one rounded rectangular slot at the top end with the split ring through it, one short angled chisel tip at the bottom end. Its engraved face toward the camera, the engraving 'The Mighty Bar' in small grey laser marking, spelled exactly T-h-e M-i-g-h-t-y B-a-r, not covered. Natural light, slight phone grain, realistic. No other text, no other logos, no face.",
  "motion_prompt": "Handheld phone video, one continuous shot. The open gloved palm carries the keyring at a slow walk along the concrete foundation wall, a natural small bob with each step the whole clip from start to end, and the two brass keys sway a little on the split ring. The small steel pry bar lies flat on the palm with its engraved face up toward the camera, no turning or tilting, rigid and unchanged, the same size and length as in the first frame, the engraving 'The Mighty Bar' sharp and unchanged, spelled T-h-e M-i-g-h-t-y B-a-r. The concrete wall slides past behind the hand and a few snowflakes drift behind it. The scene never freezes. No added text, no people, no speech, only quiet footsteps, soft key jingle and outdoor sound.",
- "still": "redo/2026-12-30-mightybar/still.jpg"
+ "still": "redo/2026-12-30-mightybar/still.jpg",
+ "fit": {
+  "pieces": 1,
+  "rigid": true,
+  "parts_move_in_clip": false,
+  "small_print": "visible"
+ }
 }

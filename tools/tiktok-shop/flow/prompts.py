@@ -4,7 +4,8 @@
   prompts.py report                      what passes and what fails, by model and by product, and what is still open
   prompts.py best PRODUCT                the winning still and motion prompt to start from
   prompts.py start new.json              BEFORE spending credits: checks the wording, then opens the try. Exit 1 = fix the prompt
-      {"id","product","model","based_on":"<id from best>","changed":"the ONE thing that is different","still_prompt","motion_prompt","still":"<path of the picture that passed preflight.py still>"}
+      {"id","product","model","based_on":"<id from best>","changed":"the ONE thing that is different","still_prompt","motion_prompt","still":"<path of the picture that passed preflight.py still>",
+       "fit":{"pieces":1,"rigid":true,"parts_move_in_clip":false,"small_print":"none|hidden|large|visible"[,"why_visible":"..."]}}
   prompts.py close ID SCORE pass|fail MOTION "lesson" [mistake-id ...]     after the last review (SCORE none = never reviewed)
   prompts.py live ID YYYY-MM-DD          once it is scheduled
   prompts.py stats ID VIEWS WATCH_S CLICKS ORDERS     about 48 h after it went live, '-' = Studio doesn't show it
@@ -50,6 +51,18 @@ def still_ok(t):
     if k["sha256"]!=hashlib.sha256(open(p,"rb").read()).hexdigest(): return "still: the picture changed after its check, score it again"
     if not k["score"]>=7: return "still: the picture scored under 7"
     t["still_score"]=k["score"]; t["still"]=os.path.basename(p)
+def fit_ok(t):
+    """The product has to suit the AI before any credits (Kai, Dec 29, 2026: "make sure that all the products pass on the first try")."""
+    f=t.get("fit")
+    if not isinstance(f,dict): return ["fit: say pieces, rigid, parts_move_in_clip and small_print (all 4 failed Omni takes came down to the product, the picture or the prompt)"]
+    bad=[]
+    if f.get("pieces")!=1: bad.append("fit: one product piece in the hand, not a set (three pencils 3.0, two rings 6.0)")
+    if f.get("rigid") is not True: bad.append("fit: rigid products only (soft tool belt 5.8)")
+    if f.get("parts_move_in_clip") is not False: bad.append("fit: nothing on the product may move in the clip")
+    p=f.get("small_print")
+    if p not in ("none","hidden","large","visible"): bad.append("fit: small_print is none, hidden, large or visible")
+    elif p=="visible" and len(str(f.get("why_visible") or "").split())<8: bad.append("fit: small print is visible: show a side without it (garbled lettering has failed 13 times), or say in why_visible which plain-side pictures were tried and what failed")
+    return bad
 def main(a):
     if a[0]=="report":
         C=[t for t in T if not t.get("open")]
@@ -72,6 +85,7 @@ def main(a):
     elif a[0]=="start":
         t=json.load(open(a[1])); miss=[k for k in("id","product","model","based_on","changed","still_prompt","motion_prompt") if not t.get(k)]
         bad=["missing "+k for k in miss] or check(t)
+        bad+=fit_ok(t)
         e=still_ok(t)
         if e: bad.append(e)
         if opened(): bad.append("close this first, with its score and lesson: "+", ".join(x["id"] for x in opened()))

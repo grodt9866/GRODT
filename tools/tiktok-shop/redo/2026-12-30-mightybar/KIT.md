@@ -1,3 +1,8 @@
+## DO THIS FIRST (added Dec 29, 9:20 PM, Kai: "make sure that all the products pass on the first try")
+Free, before the credits land: make a PLAIN-BACK picture, so there is no small lettering for the clip to garble. Listing photo 1 (457b1d...) shows the plain back. Use still.jpg as the scene reference: same glove, wall, ring, two keys, same scale (about 1.3x a key), bar turned over, no engraving. Crop the cuff tag at the bottom before scoring, then preflight still.
+- Passes 7+: use it. In new.json set the new still, take every mention of the engraving out of both prompts ("plain steel face, no lettering"), and set fit.small_print to "none". The voice says the name; in the script's beat 2 close-up, show the slot and tip, not the engraving.
+- Two plain-back pictures fail, or it is past 11:00 PM: use still.jpg as it is, and set fit.small_print "visible" with why_visible naming those two failures. The 6 AM slot matters more than a third picture.
+
 # Mighty Bar kit for the next empty slot (made Tue Dec 29, 9:53 AM run, no credits spent)
 
 Why no clip this morning: Flow showed 4 credits (Omni needs 24); the next 50 land about 10:22 PM Dec 29. Today 6 PM stays empty (no 3D stand-in in reserve.json). The 10:53 PM run should spend its first 24 credits here, for **Wed Dec 30, 6 AM**.
