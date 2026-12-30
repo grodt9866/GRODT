@@ -10,5 +10,5 @@ KAI'S RULES
 2. Everyone wears a jersey: real team colors, stripes, number, city name. No real logos, on shirts, helmets, boards or anywhere.
 3. A stadium is the home setting. Change what happens in it: the board, rain, set pieces, who is there. Other places are fine when the story needs one.
 4. Never fingers: mitten hands only.
-ACTING: the body tells the joke. Joy first, then FREEZE for about 0.4 s, then the collapse. Offset each person by 0.05 s so they don't move as one. The fan is the same person all video: same skin, same number; only age, size and hair change.
+ACTING: the body tells the joke. Joy first, then FREEZE for about 0.4 s, then the collapse. Offset each person by 0.05 s so they don't move as one. The fan is the same person all video: same skin, same number; only age, size and hair change. (TEAM SLANDER since Dec 30, 2026: he does NOT age, one adult all video.)
 KEEP READABLE: no dark beards (they hide the mouth), skin no darker than #7a4a2e so the dots show, 1-3 people per shot, one big fan on the key beat, board text clear of heads and captions.
