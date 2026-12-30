@@ -4,6 +4,18 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 ---
 # TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## SELL IT: SHOW THE JOB, NOT JUST THE PRODUCT (Kai, Dec 30, 2026, 6:48 AM: "I don't want to just have something holding it and showing it without actually showing it what it does and explaining what it does and trying to sell it"). WINS over the one-clip "held up" format, over "Never working / held, set down or carried", and over any plan in a KIT.md that only shows the product in a hand
+- **Every video, in this order, inside its 8 seconds:** (1) the problem, seen in the first second (a taped box, a staple, a dried caulk bead); (2) the product doing that ONE job in a gloved hand, up close; (3) the result in the same shot; (4) price and "Tap the link below". Never a product only held, turned or carried.
+- **The voice sells the job:** what it fixes, how, then the price. Every claim from the listing. No fake urgency, no testimonial, no promised result, never "I earn a commission".
+- **Pick the simplest true use** the listing itself names: one motion, one contact point, tool and hand touching the same part all the way through. Mighty Bar: slide the flat tip under packing tape or a box flap and lift. Caulking gun: one smooth bead along a joint. No cutting, sparks, liquids flying or parts that change shape.
+- **The start picture is the moment right before the job** (tip already against the tape), scored 7+ like any other. Then the clip has little to invent.
+- **Accuracy still rules:** size, shape and parts right in every frame, a real use, a real result. If the use clip can't pass, change the use or the product. Don't fall back to "just held".
+
+## DETAILED PROMPTS (Kai, Dec 30, 2026: longer, better prompts, yes; and "prioritize ones with sales")
+- Every picture and clip prompt names all of these: product parts top to bottom with true size against a known object; which side faces the camera; exact hand position and contact point; what happens second by second (0-2, 2-5, 5-8); camera path; place, light and surface; what must NOT change (length, colour, number of parts); no lettering in view. Run `prompts.py best` first and keep the wording that has passed.
+- Long prompts don't fix lettering: use the plain side, or a product with none. The Mighty Bar's plain back or edge is fine, no name on it (Kai asked; the voice says the name).
+- **Units sold decides the product. Easy to draw only breaks a tie between good sellers.** An item with no small print and weak sales never jumps ahead.
+
 ## KEEP TRYING UNTIL IT PASSES (Kai, Dec 30, 2026, 6:31 AM: "From now on, keep trying until it passes"). WINS over every line here, in any KIT.md and in the task prompt that lets a run quit early
 Why: the Dec 29 10:24 PM run stopped at 11:40 PM with 28 credits unspent and over 5 hours left, because one product's pictures kept failing. Dec 30 6 AM went empty.
 - **While a slot is empty, there is no "carry on next run".** Keep going until its video passes and is scheduled. Pictures count too, not only clips.
