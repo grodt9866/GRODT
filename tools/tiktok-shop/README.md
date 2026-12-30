@@ -4,6 +4,16 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 ---
 # TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## KEEP TRYING UNTIL IT PASSES (Kai, Dec 30, 2026, 6:31 AM: "From now on, keep trying until it passes"). WINS over every line here, in any KIT.md and in the task prompt that lets a run quit early
+Why: the Dec 29 10:24 PM run stopped at 11:40 PM with 28 credits unspent and over 5 hours left, because one product's pictures kept failing. Dec 30 6 AM went empty.
+- **While a slot is empty, there is no "carry on next run".** Keep going until its video passes and is scheduled. Pictures count too, not only clips.
+- **The same fault twice = change the approach**, not the wording: a new angle, layout, size reference or a fresh scene.
+- **4 more failed pictures of one product in a run = go straight to the next pick in the SAME run** (order in PASS ON THE FIRST TRY), so the free pictures (about 20 a day) are never all spent on one product. This replaces "two nights without a pass" as the wait before switching. Come back to the first one later.
+- **24 or more credits left and time left = the run is not finished.** Stop only when: the slot is scheduled; it is 5:15 (AM or PM) and nothing is ready to schedule; free pictures are used up, no picture has passed and no free fix is left; credits are under 24 and no free fix is left; or TikTok's puzzle, a violation, or Chrome/the Mac blocks it.
+- **Stopped without a pass:** log which of those it was, the number of pictures and clips tried, and the first thing the next run does. The next run picks up there at once.
+- **Not changed:** 7+ raw, product accuracy, preflight, both TikTok checks, the product link, one Audrey reviewer per round, never buying credits. More tries, never a lower bar, and never the same picture or cut to a new reviewer.
+- **Dec 30, 9:24 AM run (today 6 PM):** Mighty Bar first with the new layouts in its KIT.md, at most 4 new pictures, then the caulking gun.
+
 ## KAI'S TIKTOK PICKS GO FIRST (Kai, Dec 29, 2026: "I want to do the products that TikTok recommends me"). WINS over PRODUCT ORDER, PROVEN FIRST's order and "one a week at most"
 - **SALES FIRST, NOT COMMISSION (Kai, Dec 29, 2026: "Focus on products that will sell not commission I want to prioritize sales"). WINS over "commission not under about $3", "under 8%", "Just do what make the most money" and every other pay floor.** Rank picks by units sold on the listing, then rating (4.4+), then how simply the AI can draw them. It must still be an affiliate product, in stock, and pass the seller check and the "Never" list. Commission only breaks ties.
 - **TikTok's picks by units sold, read Dec 29 (rating, sold, commission):** SEESE 8-in-1 wire pliers 1730051895345451338 (4.6, 149.5K, $0.60); WARSUN T7 flashlight 1729541227726476256 (4.7, 63.8K, $0.57, only 202 in stock); The Mighty Bar pry bar 1729411562797633646 (4.8, 44.2K, $2.25); GJANSH stair gauges 1732176936609026475 (4.5, 34.0K, $1.89); Nicpro pencil set 1729411239833997390 (4.7, 28.6K, $0.72); CASOMAN nut drivers 1731045375660167257 (4.7, 26.1K, $2.40); AstroAI tire gauge 1729545520478523880 (4.7, 22.0K, $1.94); SILIGUN caulking gun 1729669027988280020 (4.5, 21.4K, $3.71-6.18). They go in the showcase only once Kai says yes to TikTok's Partner Campaign terms.
@@ -40,7 +50,7 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 - **Under 7, or any mismatch: change what she named and make a new picture.** Never send the same picture to a second reviewer for a better number. No limit on pictures while free ones are left.
 - **The tools enforce it:** `preflight.py still a.json still.jpg SCORE pass|fail`, then new.json for `prompts.py start` needs `"still": "<that file>"`. No passed picture, or a picture changed since = STOP, no credits. If you crop or edit the picture, score it again. Upload that exact file to Flow.
 - **A good picture isn't a passed video.** Every finished-video check still runs: the clip can garble what the picture had right (pencil neck, Dec 29).
-- **Out of free pictures, none passed:** spend no credits. Keep the prompts and notes, carry on next run.
+- **Out of free pictures, none passed:** spend no credits. Only then does the run stop (see KEEP TRYING UNTIL IT PASSES).
 
 ## AS MANY TRIES AS IT TAKES (Kai, Dec 29, 2026: "We need to try as many times as we need to get it posted"). WINS over every line below, and in the task prompt, that limits rounds or tries
 - **No limit on rounds.** This removes "up to 2 extra rounds" and "at most 2 rounds per video". While the slot is empty, keep fixing and re-scoring. Every round needs a real change to what the last review named; the same cut never goes to a new reviewer for a better number.
