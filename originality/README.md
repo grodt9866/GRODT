@@ -1,9 +1,18 @@
-# DIFFERENT EVERY VIDEO, WITH A REAL TAKE (YouTube, both brands, Shorts and long)
+# DIFFERENT EVERY VIDEO, WITH A REAL TAKE (YOUTUBE ONLY, both brands, Shorts and long)
 Kai, Dec 30, 2026, on real variation and a real human angle so the channels don't look mass produced: "Okay, let's apply those to our YouTube videos then." Goal: pass YouTube's monetization review.
 
 WHY. YouTube won't monetize a channel whose videos feel "interchangeable", or AI videos on templates "without adding the creator's original, authentic insights or perspective" (support.google.com/youtube/answer/1311392). Reviewers look at the main theme, most viewed and newest videos, titles, thumbnails, descriptions and the About section. A series, and the same intro or outro, are allowed when the substance really differs. A new topic in the same mould is not enough.
 
 This wins over "fixed order" and "same pattern" lines in the playbooks for the things listed below only. Kai's rules on look, voice, facts, safety, locked formats and slots, hooks he picked and posting times don't change. A whole NEW format or structure still needs his yes on a sample (playbooks/samples.md).
+
+## 0. YOUTUBE ONLY: SHORTS GET THEIR OWN YOUTUBE CUT
+Kai, Dec 30, 2026: "Also make the shorts the same way. This is all specifically for YouTube monetization. So don't apply it to TikTok or Instagram." Long videos are only on YouTube, so they follow this file from the start. For a Short:
+1. Make the TikTok/Instagram version exactly as the playbook says, as if this file didn't exist, and post or schedule it first. Never change it for anything here.
+2. Then make the YOUTUBE CUT from the same scenes, topic and checked facts. Change: the opening (first 3-5 s: another kind of opening, shot and first line), the take, the "picture this" scene if it fits (Hard Hat), the music, the title and the description; drop or reorder a beat where the story still works. Re-voice and re-render only what changed. No TikTok or Instagram wording in it.
+3. Section 3's check runs on the cut's plan. If "setting" is the only FAIL left, pass it: the scenes are shared.
+4. One Audrey look and one Atlas check of the changed lines, no long loop. Every normal rule on facts, safety, voice level and score still holds: the cut may not score lower than the version it came from.
+5. Host it as its own file (Hard Hat: `ship.sh` with the slug ending `-yt`; Benchwarmer: `<ID>/yt.mp4`, never a new `v<N>`) and put THAT URL, title and text in the `tools/yt-studio/queue/` file. One queue file per Short: never both versions on YouTube.
+6. OUT OF TIME (under 45 min left in the run) or the cut breaks: queue the original version for YouTube, as before, and say so in the summary. TikTok and Instagram never wait for the cut.
 
 ## 1. CHANGE THE SHAPE, NOT ONLY THE TOPIC
 Before writing, read the last 5 lines for this brand and kind in `originality/log.jsonl`. Then:
