@@ -142,7 +142,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
 | Job | Starts | Hard Hat twin | Does |
 |---|---|---|---|
-| `short-noon` | 6:52 AM | noon Short | Make today's `noon` video (TEAM SLANDER; Tue/Thu/Sat PLAY BREAKDOWN) → schedule TikTok 12:00 PM + YouTube 6:45 PM (see ONE YOUTUBE SHORT A DAY) |
+| `short-noon` | 6:52 AM | noon Short | Make today's `noon` video (TEAM SLANDER; Tue/Thu/Sat PLAY BREAKDOWN) → schedule TikTok 12:00 PM + YouTube through the Studio queue |
 | `short-evening` | 12:47 PM | evening Short | Make today's `evening` TEAM SLANDER (a different team) → schedule TikTok 12:00 AM that night (back on: Kai, Dec 25, 2026) |
 | `long` | 1:40 AM Sun/Tue/Thu | long YouTube explainer | ~10 min 16:9 video → schedule YouTube 9:00 AM |
 | `carousel-am` | 2:32 AM | morning carousel | Make today's first NAME THE NFL PLAYER slideshow → schedule TikTok 6:00 AM |
@@ -156,6 +156,21 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 | `milestones` | 7:22 PM | milestone call | Followers 1K/2.5K/5K/10K…, a post passing 100K views → notify Kai (no phone call: Benchwarmer has no Speko key) |
 
 TikTok: one post every 6 hours, every day (Kai, Dec 25, 2026: "Put it back to normal", "I still want a video every 6 hours"): 12 AM Team Slander, 6 AM Name the NFL Player, 12 PM Team Slander (Tue/Thu/Sat Play Breakdown), 6 PM Name the NFL Player (see LOCKED at the top). Never drop a slot to save usage without asking him. The evening Short follows the FOLLOWER TEST rules for every Short (length, frame 0, hook, a different look), but its topic is always a FAN LIFE (see TWO VIDEO FORMATS ONLY). Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
+
+## YOUTUBE: SAME SETUP AS HARD HAT (Kai, Dec 30, 2026, 1:29 PM: "Apply everything to benchwarmers you tube too"). WINS over ONE YOUTUBE SHORT A DAY below and every other YouTube line here
+1. **STUDIO QUEUE, NOT BUFFER.** Buffer stopped automatic YouTube posts on the Free plan, with no end date. Never create, reschedule or retry a YouTube post in Buffer. Both daily Shorts (noon and midnight) go to YouTube too, not only the stronger one.
+2. After scheduling TikTok, write `tools/yt-studio/queue/bw-<post id>.json` on main = {"brand": "BENCHWARMER", "title" (the title + " #Shorts"), "text" (caption, hashtags, #Shorts), "video" (benchwarmer-media raw URL of the approved version, must return 200), "made"}. The 7:09 PM Mac task uploads it to the Benchwarmer channel. Normal: not a failure, no notification. Leave YouTube out of `E schedule`; put "YT: studio queue" in the summary.
+3. Never queue a sample or a video Kai hasn't approved (samples/queue.md), or the Dec 30 midnight Packers video: he wants the remake.
+4. LONG VIDEOS still go through Windsor (account 237429).
+
+## LONG VIDEOS: HOLD PEOPLE (Kai, Dec 30, 2026, same message). WINS over the 10-15 minute length and older hook lines in "long"
+Where we are (YouTube Studio, Dec 30): six long videos have 0 to 63 views each, while Shorts get about 1,250 each. 7 subscribers, 0 qualified watch hours on Dec 25. So a click comes first, then holding people.
+- 6-8 minutes, about 900-1,150 words, until five in a row average 2:30+ watched. Then 10-12.
+- ONE QUESTION carries it, with a real argument in it ("Why did Barry Sanders walk away?"), not a biography in date order with no question. Birth to the NFL stays the story; every chapter must make the answer matter more, and the answer comes at the end. Read department/knowledge/content-strategy.md.
+- TITLE AND THUMBNAIL raise that question. Not a list of stats. Scout shows what people search or argue about for that player this week.
+- TARGET: 60% still watching at 0:30.
+- MATCHING SHORT: write one idea for a Short in a locked format that points to the long video, in the summary. It stops before the full answer.
+- A long video past 1,000 views gets a related one within two weeks. Metric records views, share watching at 0:30 and minutes watched.
 
 ## ONE YOUTUBE SHORT A DAY, THE STRONGER ONE (Kai, Dec 20, 2026: "Complete all the suggested", "Fix what did badly")
 Buffer now takes only ONE YouTube post per channel per day, so the second daily Short kept being refused (Dec 17 noon, Dec 18 noon and evening, Dec 20 noon). This section wins over every other YouTube time or "2 in 24 hours" line here.
