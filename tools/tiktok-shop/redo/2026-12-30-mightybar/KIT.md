@@ -1,4 +1,11 @@
-## DO THIS FIRST (added Dec 29, 9:20 PM, Kai: "make sure that all the products pass on the first try")
+## RESULT OF THE DEC 29 10:24 PM RUN (read first)
+- Take 1 (24 credits) on still.jpg: bar size held, motion 93%, but Omni garbled the engraving in every frame ("Mlghty", "Bsr"). Clip banned; prompts.py now refuses small_print "visible". **The engraved still can't be used again.**
+- Plain back: `still_plain2.jpg` (Flow edit of still.jpg, engraving removed, same outline, cuff tag gone) is the best picture: slim, right slot and one-sided taper. Audrey 6.5, accuracy FAIL on SIZE only: bar 1.44x a key (about 3.2 in, listing says under 3 in).
+- Making it shorter failed 4 ways (all free): Flow edits ("12% shorter", "one eighth shorter", "keys 15% larger") either changed nothing or squared off the tip; three x4 "recreate" batches came out 1.36-1.46x (too long) or 1.05-1.10x with a chunky bar and a dark-faceted tip (`still_plain3.jpg`, Audrey 6.0 FAIL: too short, 11.7:1 vs 14:1). `still_plain.jpg` (another session's plain edit) 5.4 FAIL.
+- Next run: free pictures only until one measures 1.2-1.35x a key with the slim one-sided taper (measure slot end to tip vs key bow to tip yourself before Audrey). Try the bar ALONE on the open palm next to ONE key (not on the ring), or two keys of a longer type. This is night 1 of 2 for the Mighty Bar. new.json needs small_print "none" and the new still.
+- 28 Flow credits were left unspent at 11:40 PM Dec 29 (no picture passed).
+
+## DO THIS FIRST (OLD, Dec 29 9:20 PM) (added Dec 29, 9:20 PM, Kai: "make sure that all the products pass on the first try")
 Free, before the credits land: make a PLAIN-BACK picture, so there is no small lettering for the clip to garble. Listing photo 1 (457b1d...) shows the plain back. Use still.jpg as the scene reference: same glove, wall, ring, two keys, same scale (about 1.3x a key), bar turned over, no engraving. Crop the cuff tag at the bottom before scoring, then preflight still.
 - Passes 7+: use it. In new.json set the new still, take every mention of the engraving out of both prompts ("plain steel face, no lettering"), and set fit.small_print to "none". The voice says the name; in the script's beat 2 close-up, show the slot and tip, not the engraving.
 - Two plain-back pictures fail, or it is past 11:00 PM: use still.jpg as it is, and set fit.small_print "visible" with why_visible naming those two failures. The 6 AM slot matters more than a third picture.
