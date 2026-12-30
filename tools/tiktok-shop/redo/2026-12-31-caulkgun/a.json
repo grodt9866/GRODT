@@ -1,0 +1,62 @@
+{
+ "product-mismatch": {
+  "check": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second. Hands near a red trigger can grow a second red piece: crop the hand and trigger at 2 frames a second",
+  "ok": true,
+  "saw": "crops beside seller_photo.jpg and listing images 7464db/4ceaae: black 4 in housing, yellow rear ring and bottom tab, black hook on top, front cage with pivot bolt and two yellow pins, ribs, long trigger, grip with slot, white 10 oz tube through the housing, no rod at the back; tube about 2 in vs glove. Audrey 7.3: accuracy PASS"
+ },
+ "garbled-lettering": {
+  "check": "Brand badge spelled right in every frame at full zoom; turn small print away from camera or crop it out. On the finished cut, zoom the badge about 5 times a second while the product moves: a smear of half a second got past the review on Dec 26. Check EVERY print on the product, the small second one too (pencil neck, Dec 29: the clip's main STAGEEK was right, the tiny neck print read STAGGEK): crop it at 4x from the RAW clip every 0.5 s before Audrey Small print can't be left visible at all now (Mighty Bar engraving, Dec 29: still right, prompt spelled it, clip read 'Mlghty Bsr'): prompts.py refuses small_print 'visible'.",
+  "ok": true,
+  "saw": "camera behind and above: side badge turned away; one Flow edit made the yellow tab and housing side plain (the first picture had tiny print on the tab); no lettering anywhere at full zoom; tube unlabelled"
+ },
+ "hook-not-shown": {
+  "check": "Both things the hook compares are in one frame, and the picture alone makes the point with the sound off",
+  "ok": true,
+  "saw": "gun at work in a baseboard corner, bead started in the joint; caption carries the long-gun problem; top 45% plain wall"
+ },
+ "bad-grip": {
+  "check": "Hand around the real handle, tool hanging naturally",
+  "ok": true,
+  "saw": "gloved hand around the pistol grip, finger on the trigger, natural"
+ },
+ "finger-on-trigger": {
+  "check": "Index finger straight along the body, off the trigger, in every shot, except the shot where the tool is really running",
+  "ok": true,
+  "saw": "finger on the trigger is right here: the gun is really laying a bead in this shot"
+ },
+ "looks-like-working": {
+  "check": "Either it really does its ordinary job in this shot (README, SHOW IT IN NORMAL USE), or it is held, carried or set down with its nose clear of any work surface. Never in between",
+  "ok": true,
+  "saw": "it does its ordinary listed job: nozzle in the baseboard-to-wall joint laying a bead"
+ },
+ "smoke-or-haze": {
+  "check": "Clear air in front of and around the product; crop, never pad with blur",
+  "ok": true,
+  "saw": "no dust, steam or haze anywhere in the frame; wall, gun and floor sharp at full zoom"
+ },
+ "wrong-reference": {
+  "check": "Open the seller photo and look at it before using it",
+  "ok": true,
+  "saw": "opened seller_photo.jpg (product alone, logo side) and two more listing images and looked at them"
+ },
+ "missing-label": {
+  "check": "Keep the seller's label, same place and layout; make it small in frame instead of removing it",
+  "ok": true,
+  "saw": "SILIGUN badge on both sides of the housing; hidden by the camera angle so AI can't garble it, said in the voice and caption instead"
+ },
+ "unseen-side": {
+  "check": "Only angles the seller's photos show",
+  "ok": true,
+  "saw": "back-top three-quarter angle as in the listing's 'no drip' image (7464db)"
+ },
+ "never-used": {
+  "check": "Name the shot where the product does its ordinary job in someone's hand, at real speed with an ordinary result (README, SHOW IT IN NORMAL USE). If Flow can't draw that accurately, a small plain product lifted and carried also passed (8.0-8.3); a big tool that only stands there never did",
+  "ok": true,
+  "saw": "the whole clip: gloved hand lays a short bead along the joint at real speed"
+ },
+ "patched-product": {
+  "check": "One small fix at most. More than one wrong part: redo the still, or use the seller's own photo cut out (flow/scene.py), and compare the whole outline at 300% with the seller photo, foot and tabs included",
+  "ok": true,
+  "saw": "one Flow edit: tab print and housing badge outline made plain, bead tidied; parts unchanged"
+ }
+}
