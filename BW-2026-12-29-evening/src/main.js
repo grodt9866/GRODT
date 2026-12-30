@@ -101,8 +101,8 @@ function seek(t){
   }
   if(k===5){recol('GB');fan=FAN.adult;const th=[.6,1.2,1.8],fg=3.7,cr=th.filter(a=>lt>a+.5).length*.32;
     show(P.GB,{x:-.35,z:-.6,ry:-.5,pose:lt<.45?'stand':lt<2.3?'throw':'stand',from:'stand',u:lt<2.3?.5+.5*Math.sin((lt-.45)*10.5):ease(lt,2.3,2.5),crouch:cr});
-    show(P.TB,{x:lt>.45&&lt<2.4?-1.75:-1.3,z:-1.2,ry:.4,pose:lt<4.3?'crossed':'cheer',from:'crossed',u:pop(lt,4.3,4.6),jump:lt>4.4?Math.abs(Math.sin((lt-4.4)*5.5))*.6:0});
-    th.forEach((a,i)=>{if(lt>a){const b=balls[i];b.visible=true;const u=Math.min(1,(lt-a)/.55);b.position.copy(arc([-.1,2.2,-.5],[-1.9-i*.35,.2,-1.9-i*.25],u,1.05));b.rotation.set(0,.4,u<1?lt*14:1.57)}});
+    if(!(lt>.45&&lt<2.4))show(P.TB,{x:-1.3,z:-1.2,ry:.4,pose:lt<4.3?'crossed':'cheer',from:'crossed',u:pop(lt,4.3,4.6),jump:lt>4.4?Math.abs(Math.sin((lt-4.4)*5.5))*.6:0});
+    th.forEach((a,i)=>{if(lt>a){const b=balls[i];b.visible=true;const u=Math.min(1,(lt-a)/.55);b.position.copy(arc([-1.0,2.15,-.35],[-2.1-i*.35,.2,-1.9-i*.25],u,1.0));b.rotation.set(0,.4,u<1?lt*14:1.57)}});
     if(lt>fg){ball.visible=true;const u=Math.min(1,(lt-fg)/1.0);ball.position.copy(arc([-.3,.4,-1],[0,4.5,-13],u,3));ball.rotation.set(lt*10,0,0)}
     const r=lt<2.4?{pose:'pray'}:{pose:'facepalm',from:'pray',u:pop(lt,2.4,2.8),sob:1};show(fan,{x:FP[0],z:FP[2],ry:-.3,...r});pen0=[lt>2.4,.6,2,true,0];
     if(lt>=2.4||lt>=.9&&lt<.45)cardH=lt<fg?'<b>DOWN 23-31 · 1ST &amp; GOAL</b><s>NFC TITLE GAME · 2021</s>':'<b>FIELD GOAL: 26-31</b><s>NEVER GOT IT BACK · 2021</s>',cardC=lt<fg?'':'lost';
