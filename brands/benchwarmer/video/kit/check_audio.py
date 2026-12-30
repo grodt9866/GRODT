@@ -10,7 +10,14 @@ a, sr = sf.read(t, dtype='float32'); os.remove(t)
 from faster_whisper import WhisperModel
 got = ' '.join(s.text for s in WhisperModel('base.en', device='cpu', compute_type='int8').transcribe(a, beam_size=3)[0])
 NUM = dict(zip('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(), map(str, range(21))))
-norm = lambda s: [NUM.get(w, w) for w in re.findall(r"[a-z0-9]+", s.lower().replace('%', ' percent').replace("'", ''))]
+_O = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); _T = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def _w(n):  # digits -> spoken words, so "34" and "thirty-four" compare equal (Dec 30, 2026: compound numbers counted as missed)
+    n = int(n)
+    if n < 20: return [_O[n]]
+    if n < 100: return [_T[n // 10]] + ([_O[n % 10]] if n % 10 else [])
+    if n < 1000: return [_O[n // 100], 'hundred'] + (_w(n % 100) if n % 100 else [])
+    return [str(n)]
+norm = lambda s: [y for w in re.findall(r"[a-z0-9]+", s.lower().replace('%', ' percent').replace("'", '')) for y in (_w(w) if w.isdigit() else [w])]
 want, have = norm(' '.join(json.load(open(script))['lines'])), norm(got); pool = list(have); miss = []
 for w in want:
     if w in pool: pool.remove(w)
