@@ -19,11 +19,16 @@ At least one line only somebody with an opinion would say: which way is better a
 - It comes from the facts we checked, said as the channel's view. Atlas checks the facts under it.
 - KAI'S OWN STORIES AND OPINIONS are in `originality/kai-notes.md`. Use one marked `unused` whenever it fits the topic, and build the video around it if it is strong. Keep his meaning, then mark it `used <date> <title>`.
 - NEVER MAKE ONE UP. No "I saw this on a job", "last week on site", "a guy on my crew" or "20 years in the trade" unless it is in kai-notes.md. No note fits: give the take without a story.
+- "PICTURE THIS" SCENE, Hard Hat only (Kai, Dec 30, 2026: he wants an expensive mistake that is "perfectly relevant to the video"; offered an openly imagined scene instead of a made-up "I saw", he said "yeah, that's much better"). When no kai-notes story fits, give the video one short imagined mistake, 1-2 lines, shown on screen while he says it. Model: "Picture a crew skipping the kick-out flashing, and two winters later there's rot behind the siding and a ten-grand repair bill."
+  - It is the exact mistake THIS video fixes, at the step where it happens: a flashing video gets a flashing mistake, a roof video a roof mistake. If it would fit another video, rewrite it.
+  - Plainly imagined: "picture", "imagine", "say you", "let's say". Never "I saw", "true story", "this happened" or "a guy I know".
+  - The damage, the time it takes and any dollar figure must be realistic: Atlas checks them against a source, and with no source for the cost, leave the number out.
+  - Not a new template: change the lead-in and where it lands from the last video. It can be the hook, a middle turn or the last warning. Skip it if it slows a short video down.
 - Never name Keelty, a subcontractor, a client, an address or a coworker. Benchwarmer keeps its "he, never I" rule; its take is the argument or the slander line.
 
 ## 3. CHECK, THEN LOG
 1. After the script, before voicing, save a plan as JSON with every field below and run `python3 -I originality/check.py check plan.json`:
-   {"brand": "hardhat"|"benchwarmer", "kind": "short"|"long", "date": "YYYY-MM-DD", "title", "format", "opening", "setting", "beats": <number>, "hook": <first spoken line>, "take": <the opinion line>, "music", "desc": <first two description lines>, "story": <kai-notes id or "">, "script": <full spoken text>}
+   {"brand": "hardhat"|"benchwarmer", "kind": "short"|"long", "date": "YYYY-MM-DD", "title", "format", "opening", "setting", "beats": <number>, "hook": <first spoken line>, "take": <the opinion line>, "music", "desc": <first two description lines>, "story": <kai-notes id or "">, "scene": <the imagined line or "">, "script": <full spoken text>}
 2. Fix every FAIL and run it again. A FAIL about a made-up story must be fixed, always. For anything else, after two honest tries post on time anyway and say which FAIL is left in the summary: this check never empties a slot.
 3. Tell Audrey the last 5 titles and hooks, and ask: "Side by side, could you mistake this for one of those with the words swapped?" Yes = fix the biggest thing they share.
 4. Once it is uploaded or queued, run `python3 -I originality/check.py add plan.json` and commit `originality/log.jsonl` with the topics.md line (Benchwarmer: with the queue file).
