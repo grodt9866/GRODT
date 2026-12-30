@@ -42,8 +42,12 @@ on:
       job:
         description: Which job
         type: choice
-        options: [short-noon, short-evening, carousel-am, carousel-pm, long, tiktok-retry, audrey]
+        options: [short-noon, short-evening, carousel-am, carousel-pm, long, tiktok-retry, audrey, short-backup]
         default: short-noon
+      topic:
+        description: short-backup only, the tool to show (plain words)
+        type: string
+        default: ""
       dry_run:
         description: Dry run (make it, post nothing)
         type: boolean
@@ -59,7 +63,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: hardhat-${{ github.event.schedule || inputs.job }}
+  group: hardhat-${{ github.event.schedule || inputs.job }}${{ inputs.job == 'short-backup' && inputs.topic || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -76,6 +80,7 @@ jobs:
           INPUT_JOB: ${{ inputs.job }}
           INPUT_DRY: ${{ inputs.dry_run }}
           CATCH_UP: ${{ inputs.catch_up }}
+          TOPIC: ${{ inputs.topic }}
           # Dec 15, 2026 (Kai: "if we can run it on GitHub, we should"): the long video runs here now; its claude.ai task and the claude.ai Short backups are off.
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
           # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
@@ -122,6 +127,8 @@ jobs:
             carousel-pm)   BOOK=playbooks/carousel.md; SLOT="the EVENING carousel (treat it as evening whatever the clock says)" ;;
             long)          BOOK=playbooks/long.md;     SLOT="the Mon/Wed/Fri long YouTube video" ;;
             tiktok-retry)  BOOK=playbooks/tiktok-retry.md; SLOT="the TikTok safety net (light job: keep it to a few calls)" ;;
+            short-backup)  BOOK=playbooks/backup.md;  SLOT="a 3D backup Short for TikTok. It is only made and added to the list, never posted"
+                           printf '%s' "$TOPIC" | grep -Eq "^[A-Za-z0-9 ,'-]{5,120}$" || { echo "short-backup needs a plain topic"; exit 1; } ;;
             audrey)        BOOK=playbooks/audrey.md;   SLOT="Audrey's midnight review and the department shift" ;;
           esac
           {
@@ -146,6 +153,7 @@ jobs:
             if printf '%s' "$CATCH_UP" | grep -Eq '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'; then
               echo "CATCH-UP RUN for $CATCH_UP: an earlier run of this slot ended without finishing it. Treat $CATCH_UP as today's date for the claim, the topics.md line and file names, and follow \$GRODT/playbooks/catch-up.md before anything else."
             fi
+            if [ "$JOB" = "short-backup" ]; then echo "LOCKED TOPIC: $TOPIC"; fi
             if [ "$DRY" = "true" ]; then
               echo "3. This is a DRY RUN: never wait for a posting time, and post nothing anywhere (see the runner file)."
             fi

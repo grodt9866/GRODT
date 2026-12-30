@@ -1,5 +1,5 @@
 {
- "about": "Finished Shorts that never went on TikTok, best first. fallback.py takes the first one not on TikTok yet, with \"look\": \"3D\" (realistic 3D from mech3d/) always first. Kai deleted the Dec 29 6 AM stand-in (hang a TV on drywall) because it was the old 2D style. Add new ones at the end of \"videos\"; never list a Short that already has a TikTok post. \"held_2d\" posts only when no 3D one is left AND \"use_2d_until_3d\" is true (Kai, Dec 29, 2026, evening: \"2D only until 3D is ready\"). Set it to false once 4 unused 3D stand-ins are in \"videos\".",
+ "about": "Finished Shorts that never went on TikTok, best first. fallback.py takes the first one not on TikTok yet, with \"look\": \"3D\" (realistic 3D from mech3d/) always first. Kai deleted the Dec 29 6 AM stand-in (hang a TV on drywall) because it was the old 2D style. Add new ones at the end of \"videos\"; never list a Short that already has a TikTok post. \"held_2d\" posts only when no 3D one is left AND \"use_2d_until_3d\" is true (Kai, Dec 29, 2026, evening: \"2D only until 3D is ready\"). Set it to false once 3 unused 3D stand-ins are in \"videos\".",
  "use_2d_until_3d": true,
  "videos": [],
  "held_2d": [
