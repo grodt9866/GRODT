@@ -11,6 +11,7 @@
   "pieces": 1,
   "rigid": true,
   "parts_move_in_clip": false,
-  "small_print": "visible"
+  "small_print": "visible",
+  "why_visible": "Plain-back pictures tried Dec 29 night: four Flow edits of still.jpg turned to the plain back; Audrey scored one 5.4 accuracy FAIL (bar 1.45x a key, over 3 in), the other three had a longer bar or a blunt square tip. The engraved still.jpg passed 7.0, so the engraving stays and is cropped at 4x every 0.5 s on the raw clip."
  }
 }
