@@ -22,6 +22,8 @@ data.json: see example-guess-player.json
   hook     {"text": max 8 words, the strangest true thing about him, "icon"}: the cover. Never repeat it as a clue
   pose     optional per clue and for the answer: carry, low, hug, show, punch, stand (a different one on every slide)
   ask      last-slide question, max 6 words
+  answer_prop  optional clue number (1-5): the answer slide holds that clue's prop again (Audrey: call back the biggest prop)
+  answer_art   optional svg (200x200) for the answer slide's prop, e.g. that prop shifted so the glove grips it
   level    optional cover difficulty: EASY, MEDIUM or HARD, rated honestly (Scout, Dec 27, 2026: every top guess-the-player
            cover shows one; knowledge/similar-pages-2026-12-23.md)
 """
@@ -200,7 +202,7 @@ def slides(d):
     add(page(nick + ''.join(f'<text x="70" y="{270 + size * (1 + 1.1 * k):.0f}" font-family="Anton" font-size="{size}" fill="{WH}">{esc(w)}</text>' for k, w in enumerate(nm))
              + f'<text x="70" y="{y2 + 74:.0f}" font-family="Anton" font-size="46" fill="#c3ccd4">{esc(d["line"].upper())}</text>'
              + text(d['ask'], 70, 1660, 64, 760, most=1) + f'<text x="70" y="1740" font-family="Anton" font-size="58" fill="{OR}">FOLLOW FOR MORE</text>',
-             figure(c, d['number'], pose=d.get('pose', 'show'), prop=PUNCHED if d.get('pose') == 'punch' else ball(100, 100, 80)), 790, .98, 440),
+             figure(c, d['number'], pose=d.get('pose', 'show'), prop=d.get('answer_art') or art(d['clues'][d['answer_prop'] - 1]) if d.get('answer_art') or d.get('answer_prop') else PUNCHED if d.get('pose') == 'punch' else ball(100, 100, 80)), 790, .98, 440),
         f'{d["name"]}. {d["line"]}. {d["ask"]} Follow for more.', 'full uniform colors, number and name')
     return out
 
