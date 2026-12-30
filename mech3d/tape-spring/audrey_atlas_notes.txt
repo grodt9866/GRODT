@@ -1,0 +1,4 @@
+Audrey (raw, overall): R1 8/6/5.5/4.5 (plain-English 8) | R2 7/6.3/6/4.8, overall 5.8 | R3 7.5/6.8/6.3/5.5, overall 6.3 | R4 7/6.5/6.5/5.5, overall 6.3 (niche/engagement/polish/human-not-AI)
+R4 fixes for next builder: 1) glove fingers still read as tubes at 45-48 s and the hand is small in the hook (cap ai_giveaway 6); 2) grey hook plate under the nose at 10.8/12.8 s reads as a stray slab; 3) "MORE BLADE = MORE LOAD" title touches the red banner at 35 s, banner text small, captions low in TikTok's button zone; 4) small labels at 3-7 s; 5) show the spring before 12 s to pay off "loaded spring" sooner.
+Atlas: pre-check REVISION REQUIRED (2 material: "winds tighter around the post"/"every inch" softened; spoken + on-screen "don't open the case, spring is loaded" required) -> applied. Final APPROVED (non-material: caption wording applied; "commission" line NOT added, backup.md forbids it).
+Hunter #1 used: "Your tape measure is a loaded spring." (panel 10/15).

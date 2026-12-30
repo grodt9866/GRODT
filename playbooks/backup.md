@@ -3,6 +3,7 @@ Make ONE new 3D tool video and put it in the backup list. `tools/tiktok-shop/fal
 
 **THIS JOB NEVER POSTS.** Never call a Buffer or Windsor tool that creates, edits, schedules or deletes anything, never upload to TikTok, YouTube, Instagram or Facebook. Reading is fine. It has no posting time and no slot, so never write a claim file and never write a `<date> | noon |` or `| evening |` line in topics.md (catch_up.py would think that slot is done).
 
+0. REDO: if the topic says "redo", find the matching mech3d/<slug>/REDO.md and follow it. It wins over the steps below, except the gate and THIS JOB NEVER POSTS.
 1. Read playbooks/short.md: NOON TOOL VIDEOS (with PLAIN ENGLISH FIRST), STOP THE SWIPE, THE DEPARTMENT, VOICE QUALITY, START AT AN 8, WORK EFFICIENTLY, STEPS 1 and 3 to 5.5, and the TikTok rules in STEP 7. Read mech3d/README.md. Skip STEP 0's claim, Scout (topic locked), STEP 2's Bang, STEP 6, STEP 8 and STEP 9.
 2. Make it exactly like a noon tool video: realistic 3D from mech3d/, Edward, music bed, captions, Atlas pre-check, Hunter, Audrey (at most 4 rounds), Atlas final check. 40 to 60 seconds. No clock rush, but the whole job must finish inside 5 hours: have the full render running by hour 2:30.
 3. GATE: Audrey's raw score 7 or more and Atlas APPROVED. No 2D version, ever: if the 3D can't pass, add nothing to the list, keep the files in $ARTIFACT_DIR and write why in $NOTIFY_FILE.
