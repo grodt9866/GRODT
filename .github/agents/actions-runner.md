@@ -12,6 +12,10 @@ Kai asked on Dec 10, 2026 to move his heavy daily jobs out of his Claude weekly 
 - The Agent tool works, so the department agents (Scout, Hunter, Atlas, Audrey) run as the playbook says.
 
 ## What is NOT available, and what to do instead
+- **WINDSOR IS YOUTUBE ONLY (Kai, Dec 29, 2026: "Yes switch to free set up").** Its trial ended, and the free plan keeps one source. Hard Hat's Windsor has only YouTube (144256); Instagram, TikTok and Facebook are switched off there. This beats any playbook line that says otherwise. Never try them in Windsor, never reconnect or select them, never upgrade.
+  - Instagram and TikTok posts, checks and numbers: Buffer (list_posts, includeMetrics true for numbers, which can be hours old; follower counts can't be read, so say "not available").
+  - Facebook: log "FB: pending (Business Suite)" and go on. That is expected, not a failure: don't notify.
+  - YouTube through Windsor fails with a plan, trial or quota error: use the playbook's next route (Buffer, or "YT: pending" for a Short) and say so in `$NOTIFY_FILE`.
 - **Google Drive, Gmail, Metricool, Robinhood: not connected.** Wherever the playbook hosts slides on Drive, host them on the GRODT `media` branch instead: clone it with `--depth 1 --filter=blob:none --no-checkout`, then `git reset -q`, and add `carousels/<YYYY-MM-DD>/<slug>_NN.jpg`. Check that `git show --stat HEAD` lists only added files, push without force, and use `https://raw.githubusercontent.com/grodt9866/GRODT/media/<path>` links. Check each link returns 200 and image/jpeg. Skip every Metricool route and say "Metricool not available in Actions" in the log line.
 - **No push notifications and no SendUserMessage.** Every place the playbook says "message plus push notification", write that message to `$NOTIFY_FILE` instead (append; one short paragraph each). The workflow puts it in the run summary and marks the run failed, so GitHub emails Kai. Only write there when the playbook would have notified. Put routine run results in `$SUMMARY_FILE`.
 - **The session URL** the playbook asks for (commit trailer, `CLAUDE_SESSION` for ship.sh) is `$RUN_URL`. End every commit message with:
