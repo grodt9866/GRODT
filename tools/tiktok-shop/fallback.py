@@ -35,8 +35,12 @@ def shop_set(day, slots, log, slot="6PM"):
 
 def unused(videos, posts):
     on = {key(p) for p in posts if p["status"] in ("sent", "sending", "scheduled")}
-    # New style only (Kai, Dec 29, 2026: deleted a stand-in "because it did not use the new animation style")
-    return [v for v in videos if v.get("look") == "3D" and key(v) not in on]
+    return [v for v in videos if key(v) not in on]
+
+
+def pool(r):
+    """3D stand-ins first. The old 2D ones come after them, only while use_2d_until_3d is on (Kai, Dec 29, 2026, evening: "2D only until 3D is ready")."""
+    return [v for v in r["videos"] if v.get("look") == "3D"] + (r.get("held_2d", []) if r.get("use_2d_until_3d") else [])
 
 
 def decide(now, slots, log, videos, posts):
@@ -59,7 +63,7 @@ def main():
     dry = os.environ.get("DRY_RUN") == "true"
     now = dt.datetime.fromisoformat(os.environ["NOW"]) if dry and os.environ.get("NOW") else dt.datetime.now(DEN)
     load = lambda f: json.load(open(os.path.join(HERE, f), encoding="utf-8"))
-    slots, log, videos = load("slots.json")["slots"], load("log.json"), load("reserve.json")["videos"]
+    slots, log, videos = load("slots.json")["slots"], load("log.json"), pool(load("reserve.json"))
     b = Buffer(os.environ["BUFFER_API_KEY"].strip())
     posts, cur = [], None
     while True:
