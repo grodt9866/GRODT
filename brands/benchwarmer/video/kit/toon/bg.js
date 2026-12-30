@@ -21,7 +21,7 @@ const BG={
   b+=q('M-20 700 Q700 560 1420 700 V1180 H-20Z',n?'#1a2331':'#93a2ae',6)+q('M-20 700 Q700 560 1420 700 V748 Q700 608 -20 748Z',n?'#2c394b':'#c3ced6',6);for(let x=60;x<1400;x+=128)b+=`<path d="M${x} ${742-Math.sin(x/1400*Math.PI)*112} V1000" stroke="#000" stroke-opacity=".2" stroke-width="7"/>`;
   b+=tower(150,520,.95,!n)+tower(1250,520,.95,!n);b+=rc(-10,1010,1420,46,o.ribbon||o.wall,0)+`<path d="M0 1033 H1400" stroke="#fff" stroke-width="7" stroke-dasharray="60 34" opacity=".55"/>`;
   const c={y0:790,y1:1300,rows:8,cols:o.cols,mood:o.mood,seed:o.seed};
-  let f=wall(1318,104,o.wall,o.trim||'#fff');if(o.post)f+=post(1130,1440,.78);
+  let f=wall(1318,104,o.wall,o.trim||'#fff');if(o.post)f+=post(o.postx||1130,1440,.78);
   return{base:b,A:crowd({...c,half:0}),B:crowd({...c,half:1}),mid:f+field(1420,o)}},
  city(o){const S={
    seattle:()=>{let s=sky('#22456b','#6f9fc0','#f0c9a0')+q('M120 1180 L520 760 L640 850 L760 790 L1180 1180Z','#8fa9bd')+q('M395 890 L520 760 L640 850 L600 900 L545 870 L490 930Z','#fff',5)+cloud(960,520,1.2,'#e9edf0')+cloud(160,430,.9,'#e9edf0');
