@@ -5,5 +5,7 @@
  "buffer_post_id": null,
  "route": "windsor",
  "go_live": "09:00 America/Denver",
- "status": "pending"
+ "status": "accepted",
+ "sent": "6b2896cf1cdb",
+ "private_since": "2026-12-30T11:50:22+00:00"
 }
