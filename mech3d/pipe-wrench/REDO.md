@@ -1,8 +1,12 @@
-# Pipe wrench: REDO of the Dec 30 v3 (Audrey 6; needs 7)
-Dec 31, 2026: 6 AM went empty with no stand-in left. This is for the 6 PM TikTok backup. Start from the source in this folder (v3), don't rebuild. Atlas APPROVED v3's facts: keep every safety line (shut off water or gas first, gas line = call a pro, pull don't push, no pipe over the handle).
-1. **NO HAND, NO GLOVE, NO ARM, anywhere.** It reads as tubes. The wrench moves by itself with the PULL arrow. Remove the hand mesh, don't hide it off frame.
-2. Hook, 0-3 s: the whole wrench, big in frame and not cropped, already pulling on the stuck fitting. SAY why you'd care ("stuck pipe fitting?"); it was only a label.
-3. The scene is a flat grey wall: use a plain workshop or under-sink background so it doesn't look sterile. Show a real length of pipe, not a floating disc.
-4. Labels sit clear of the arrows and jaws (PIPE PUSHES BACK covered its arrow; the title touched both frame edges).
-5. Under 50 s: about 2.5 words a second, no line longer than 12 words, plain delivery. Re-voice the changed lines and re-time everything after them.
-6. ROUNDS: one fresh Audrey reviewer a round, a real change each time, until it passes. Stop at hour 4:15 so it can be hosted and listed. The bar stays raw 7+ and Atlas APPROVED, never kinder.
+# Pipe wrench: REDO (Dec 31 run: still under the bar, NOT in reserve.json)
+Dec 31, 2026 GitHub run (6 PM backup) rebuilt v3 from this folder. Atlas facts unchanged (shut off water or gas first, gas line = licensed pro, pull don't push, no pipe over the handle).
+DONE in this source (keep): no hand/glove/arm anywhere (wrench moves itself with PULL arrows); pegboard workshop wall, riser + elbow + strapped pipe + quarter-turn shutoff valve that turns OFF on "shut off"; longer pipe with threads, cut to an orange ring during the cutaway; claim opener "Pull harder on a stuck fitting, and this pipe wrench bites harder." (hits all 4 of Audrey's predictors: 47 s, rule in line 1, plumbing, claim not symptom question); 115 words, 47.0 s; cut at 3 s to a jaw close-up with BITE!; chrome pipe on the "Chrome? Crime scene." beat; cheater pipe slides over the handle under a red X; ending shows the pipe turning ("IT TURNS!") then loops to frame 0.
+HOW THE TIMING WORKS: main.js still keys every animation to the v1 timeline; `knots.json` (also inlined as KN in main.js) maps new voice time -> v1 time from word matches, and mix.py uses the same knots for SFX. Captions use real time. If you re-voice, rebuild knots (match words.json against the v1 words) or re-key main.js.
+AUDREY (fresh reviewer each round, raw): v1 5.5, v2 5.5 (predictor cap), v3 6.5, v4 6.0, v5 5.5. Never reached 7, so it was NOT hosted or listed.
+NEXT (all need a full re-render, ~65 min on 3 workers at ~6.5 s/frame; start it by hour 2):
+1. Jaw/regular-wrench metal: drop the `wear` bump/roughness scratch maps on M.jaw, M.chrome, M.chrome2, M.tooth (read as "random decals", AI giveaway). Remove or explain the yellow paint mark on the pipe end. Give the cut ring a metal rim, show one spring clearly.
+2. Hook 0-3 s: wrench reads as a "thin stick": frame it bigger (handle corner to corner) and give the bite a visible jolt in the first second; at most 2 text layers before 3 s.
+3. 28 s: "Pull harder, and it bites harder" repeats the hook; replace with new info (light pull vs hard pull, gauge numbers).
+4. Say "adjusting nut" or "thumb wheel" instead of "spin this nut" (clashes with the fitting); captions 3 words max.
+5. Atlas: on-screen card "GAS LINE? CALL A LICENSED PRO"; caption already fixed (licensed pro, smell gas = leave and call the gas company; no "Tools we recommend: link in bio" line).
+The bar stays raw 7+ and Atlas APPROVED.
