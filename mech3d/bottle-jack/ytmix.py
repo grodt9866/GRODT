@@ -8,7 +8,7 @@ v,vs=sf.read('ytvo.wav');v=resample_poly(v,sr,vs);n=len(v);t=np.arange(n)/sr;D=n
 s=np.zeros(n)
 def seg(a,b,at):
     i=int(a*sr);j=int(b*sr);k=int(at*sr);L=min(j-i,n-k);s[k:k+L]+=S[i:i+L]
-seg(68/30,12.2,3.9);seg(17.0,49.7,27.1333)
+seg(68/30,12.2,3.9);seg(17.5,49.7,27.1333)
 rng=np.random.default_rng(5)
 from scipy.signal import butter,sosfilt
 bp=lambda x,a,b:sosfilt(butter(4,[a,b],'band',fs=sr,output='sos'),x)
