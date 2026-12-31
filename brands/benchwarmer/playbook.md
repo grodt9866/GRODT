@@ -10,6 +10,7 @@ YOUTUBE ONLY (Kai: "don't apply it to TikTok or Instagram"). Read `originality/R
 ## NEW LOOK + NEW NOON FORMATS, from Dec 31, 2026. WINS OVER LOCKED BELOW AND EVERY OLDER LINE HERE AND IN $AUD WHERE THEY DIFFER
 Kai, Dec 30, 2026 (2:17 PM), on five 2D samples: "I don't like the play breakdown but apply those to the tik toks too for benchwarmer leave the ones for hardhat the same". Then: "let's make the backgrounds better", and the backgrounds "should change depending on the scene".
 - **LOOK, every Benchwarmer video, Shorts and long: the TOON kit, `video/kit/toon/` (README first).** The 3D cast and older looks are retired for new videos. A NEW BACKGROUND FOR EVERY SCENE, showing where that beat happens.
+- **STATS ARE ACTED OUT (Kai, Dec 30, 2026: animations for interceptions and other stats are "going to be important"; on the nine samples: "Those are good").** When a line in any toon video, Short or long, is about an interception, several picks, a fumble, a sack, a touchdown, rushing or passing yards, a drop or a missed kick, that scene uses its play from `video/kit/toon/stats.js` (README: STAT PLAYS), in the real teams' colors with the real, sourced number. Never the old ball landing on a head. Not the same play twice in one video unless the story needs it; several picks in one game = `picks`. Change the stadium, time of day or weather each time. These are scenes inside the formats below, not a new format, and not a play breakdown.
 - **PLAY BREAKDOWN IS OVER.** Never make one. `E new` refuses it.
 | Slot | Video |
 |---|---|

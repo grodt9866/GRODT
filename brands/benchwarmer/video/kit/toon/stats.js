@@ -42,12 +42,12 @@ picks(t,o={}){const n=Math.max(2,Math.min(5,o.n||3)),q=T(o,'us',OFF,QB),d=T(o,'t
   const c=got.filter(Boolean).length;return{cam:{...cam(t,1.16,1.03,2),x:c?shake(t,(c-1)*g+.5,9,.2):0},bob:1,w,u:c?big(c+(c>1?' PICKS':' PICK'),t,(c-1)*g+.5,'#ff5a4a',180):''}},
 // FUMBLE: hit from behind, the ball squirts out, bounces off its point, everybody dives. He notices last. 3.0 s
 fumble(t0,o={}){const H=.7,t=hold(t0,H,.12),a=T(o,'us',OFF,RB),d=T(o,'them',OPP,{num:52}),r=run(t,2.8,1.1),x=kf(t,[[0,250],[H,560,'none'],[1.5,900,'power1.out']]),go=t<1.35;
-  const by=(u)=>{const k=[[0,1330],[.3,1010],[.62,1690],[.84,1470],[1.08,1700],[1.22,1610],[1.36,1705]];return kf(u,k.map(([m,v],i)=>[m,v,i%2?'power1.out':'power2.in']))},bx=u=>kf(u,[[0,620],[.62,480],[1.08,790],[1.36,700]]),bu=t-H;
+  const by=(u)=>{const k=[[0,1330],[.3,1010],[.62,1690],[.84,1470],[1.08,1700],[1.22,1610],[1.36,1705],[1.62,1130],[1.96,1715],[2.08,1640],[2.2,1715]];return kf(u,k.map(([m,v],i)=>[m,v,i%2?'power1.out':'power2.in']))},bx=u=>kf(u,[[0,620],[.62,480],[1.08,790],[1.36,700],[1.96,1040],[2.2,1100]]),bu=t-H;
   const dx=kf(t,[[0,-40],[H,360,'power1.in'],[1.0,330],[1.75,490,'power2.in']]),dv=P(t,1.45,1.85,'power2.in'),x2=kf(t,[[1.2,1420],[1.9,925,'power2.in']]),dv2=P(t,1.5,1.9,'power2.in');
-  let w=shadow(x,1640,120)+at(x,1640-(go?r.bob:0),1,{...a,mood:t<H?'smug':t<1.7?'calm':'shock',hr:t<H?0:kf(t,[[H,-10],[1,0]]),tilt:t<H?9:kf(t,[[H,20],[1.1,4]]),look:t<1.6?[1,0]:kf(t,[[1.6,[1,0]],[1.85,[-1.2,1.2]]]),step:go?r.step:null,L:[-130,130+S(t*18)*30],R:t<1.75?[112,160]:mx([112,160],[84,-70],P(t,1.75,2,'back.out(2)')),inR:t<H?ball(-10,-14,.88,-50):''});
+  let w=shadow(x,1640,120)+at(x,1640-(go?r.bob:t>1.95?Math.abs(S((t-1.95)*11))*48:0),1,{...a,mood:t<H?'smug':t<1.7?'calm':'shock',hr:t<H?0:kf(t,[[H,-10],[1,0]]),tilt:t<H?9:kf(t,[[H,20],[1.1,4]]),look:t<1.6?[1,0]:kf(t,[[1.6,[1,0]],[1.85,[-1.2,1.2]]]),step:go?r.step:null,L:[-130,130+S(t*18)*30],R:t<1.75?[112,160]:mx([112,160],[84,-70],P(t,1.75,2,'back.out(2)')),inR:t<H?ball(-10,-14,.88,-50):''});
   w+=shadow(dx,1700,130)+dive(dx,1690,1,dv,{...d,dir:1,mood:t<H?'mad':'shock',step:t<H||t>1.1?run(t,3,1).step:null,L:[-60,-10],R:t<H?kf(t,[[0,[140,120]],[H-.1,[130,20]],[H,[205,120],'power3.in']]):[150,-60+dv*20],look:[.8,.6]});
   if(t>1.15)w+=dive(x2,1720,1.02,dv2,{...d,dir:-1,num:90,skin:'#d9a57c',flip:-1,mood:'mad',step:run(t,3,1).step,L:[-60,-10],R:[150,-50],look:[.8,.6]});
-  if(bu>=0)w+=(bu<1.36?'':shadow(700,1740,60))+fly(m=>[bx(m*1.36),by(m*1.36)],cl(bu/1.36,0,.9999),1.05,1300,.09);
+  if(bu>=0)w+=shadow(bx(bu),1740,bu>.4?50:0)+fly(m=>[bx(m*2.2),by(m*2.2)],cl(bu/2.2,0,.9999),1.05,2100,.055);
   w+=burst(590,1330,(t0-H)/.4,170)+dust(700,1760,(t-1.88)/.6,1.5)+turf(700,1740,(t-1.88)/.7);
   return{cam:{...cam(t0,1.17,1.05,1.4),x:shake(t,H,20)+shake(t,1.88,12)},bob:.8,w,u:t>H?big(o.label||'FUMBLE!',t0,H+.1,'#ff5a4a',190):''}},
 // SACK: he is still reading the field when a shadow gets bigger over him. 2.6 s
