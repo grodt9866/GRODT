@@ -1,0 +1,673 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "They blew fifteen points to a three-win team. And ten days before that, the Eagles made NFL history.",
+   "start": 0.0,
+   "end": 6.537
+  },
+  {
+   "i": 1,
+   "text": "Week five, London. Up one. All they had to do was hold eight seconds. A fifty-three-yard return. A fifty-seven-yard field goal.",
+   "start": 7.037,
+   "end": 15.482
+  },
+  {
+   "i": 2,
+   "text": "Week nine. The Giants sack them seven times. First Giants win in Philly since twenty thirteen.",
+   "start": 15.982,
+   "end": 22.123
+  },
+  {
+   "i": 3,
+   "text": "Thanksgiving. Down twenty-one in Dallas... and they win on a fifty-nine-yarder. Biggest Thanksgiving comeback ever.",
+   "start": 22.573,
+   "end": 29.48
+  },
+  {
+   "i": 4,
+   "text": "Ten days later, Arizona. Up fifteen. How do you lose to the three-and-nine Cardinals, on their fifth starting quarterback?",
+   "start": 30.03,
+   "end": 37.456
+  },
+  {
+   "i": 5,
+   "text": "Next, the three-win Colts. Shut out. At home.",
+   "start": 38.006,
+   "end": 41.458
+  },
+  {
+   "i": 6,
+   "text": "Week sixteen. Up three, four minutes left. Texans score with forty-six seconds left. Another lead, gone. Four and eleven. Send this to an Eagles fan. Follow for more.",
+   "start": 42.058,
+   "end": 53.831
+  }
+ ],
+ "words": [
+  {
+   "w": "They",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "blew",
+   "t": 0.06,
+   "line": 0
+  },
+  {
+   "w": "fifteen",
+   "t": 0.2,
+   "line": 0
+  },
+  {
+   "w": "points",
+   "t": 0.66,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "t": 1.16,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "t": 1.44,
+   "line": 0
+  },
+  {
+   "w": "three-win",
+   "t": 1.54,
+   "line": 0
+  },
+  {
+   "w": "team.",
+   "t": 1.72,
+   "line": 0
+  },
+  {
+   "w": "And",
+   "t": 1.96,
+   "line": 0
+  },
+  {
+   "w": "ten",
+   "t": 3.06,
+   "line": 0
+  },
+  {
+   "w": "days",
+   "t": 3.24,
+   "line": 0
+  },
+  {
+   "w": "before",
+   "t": 3.48,
+   "line": 0
+  },
+  {
+   "w": "that,",
+   "t": 3.76,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 4.8,
+   "line": 0
+  },
+  {
+   "w": "Eagles",
+   "t": 4.82,
+   "line": 0
+  },
+  {
+   "w": "made",
+   "t": 5.08,
+   "line": 0
+  },
+  {
+   "w": "NFL",
+   "t": 5.42,
+   "line": 0
+  },
+  {
+   "w": "history.",
+   "t": 5.68,
+   "line": 0
+  },
+  {
+   "w": "Week",
+   "t": 7.14,
+   "line": 1
+  },
+  {
+   "w": "five,",
+   "t": 7.14,
+   "line": 1
+  },
+  {
+   "w": "London.",
+   "t": 7.96,
+   "line": 1
+  },
+  {
+   "w": "Up",
+   "t": 8.82,
+   "line": 1
+  },
+  {
+   "w": "one.",
+   "t": 8.82,
+   "line": 1
+  },
+  {
+   "w": "All",
+   "t": 9.74,
+   "line": 1
+  },
+  {
+   "w": "they",
+   "t": 9.88,
+   "line": 1
+  },
+  {
+   "w": "had",
+   "t": 10.02,
+   "line": 1
+  },
+  {
+   "w": "to",
+   "t": 10.14,
+   "line": 1
+  },
+  {
+   "w": "do",
+   "t": 10.3,
+   "line": 1
+  },
+  {
+   "w": "was",
+   "t": 10.46,
+   "line": 1
+  },
+  {
+   "w": "hold",
+   "t": 10.68,
+   "line": 1
+  },
+  {
+   "w": "eight",
+   "t": 10.98,
+   "line": 1
+  },
+  {
+   "w": "seconds.",
+   "t": 11.94,
+   "line": 1
+  },
+  {
+   "w": "A",
+   "t": 12.02,
+   "line": 1
+  },
+  {
+   "w": "fifty-three-yard",
+   "t": 12.26,
+   "line": 1
+  },
+  {
+   "w": "return.",
+   "t": 13.7,
+   "line": 1
+  },
+  {
+   "w": "A",
+   "t": 13.8,
+   "line": 1
+  },
+  {
+   "w": "fifty-seven-yard",
+   "t": 14.1,
+   "line": 1
+  },
+  {
+   "w": "field",
+   "t": 14.72,
+   "line": 1
+  },
+  {
+   "w": "goal.",
+   "t": 15.02,
+   "line": 1
+  },
+  {
+   "w": "Week",
+   "t": 16.1,
+   "line": 2
+  },
+  {
+   "w": "nine.",
+   "t": 16.1,
+   "line": 2
+  },
+  {
+   "w": "The",
+   "t": 16.92,
+   "line": 2
+  },
+  {
+   "w": "Giants",
+   "t": 17.08,
+   "line": 2
+  },
+  {
+   "w": "sack",
+   "t": 17.36,
+   "line": 2
+  },
+  {
+   "w": "them",
+   "t": 17.74,
+   "line": 2
+  },
+  {
+   "w": "seven",
+   "t": 18.0,
+   "line": 2
+  },
+  {
+   "w": "times.",
+   "t": 18.3,
+   "line": 2
+  },
+  {
+   "w": "First",
+   "t": 18.3,
+   "line": 2
+  },
+  {
+   "w": "Giants",
+   "t": 19.54,
+   "line": 2
+  },
+  {
+   "w": "win",
+   "t": 19.68,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 19.96,
+   "line": 2
+  },
+  {
+   "w": "Philly",
+   "t": 20.36,
+   "line": 2
+  },
+  {
+   "w": "since",
+   "t": 20.5,
+   "line": 2
+  },
+  {
+   "w": "twenty",
+   "t": 20.74,
+   "line": 2
+  },
+  {
+   "w": "thirteen.",
+   "t": 21.06,
+   "line": 2
+  },
+  {
+   "w": "Thanksgiving.",
+   "t": 22.88,
+   "line": 3
+  },
+  {
+   "w": "Down",
+   "t": 23.66,
+   "line": 3
+  },
+  {
+   "w": "twenty-one",
+   "t": 23.74,
+   "line": 3
+  },
+  {
+   "w": "in",
+   "t": 24.14,
+   "line": 3
+  },
+  {
+   "w": "Dallas...",
+   "t": 24.46,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "t": 25.36,
+   "line": 3
+  },
+  {
+   "w": "they",
+   "t": 25.52,
+   "line": 3
+  },
+  {
+   "w": "win",
+   "t": 25.8,
+   "line": 3
+  },
+  {
+   "w": "on",
+   "t": 25.98,
+   "line": 3
+  },
+  {
+   "w": "a",
+   "t": 26.08,
+   "line": 3
+  },
+  {
+   "w": "fifty-nine-yarder.",
+   "t": 26.4,
+   "line": 3
+  },
+  {
+   "w": "Biggest",
+   "t": 27.12,
+   "line": 3
+  },
+  {
+   "w": "Thanksgiving",
+   "t": 27.86,
+   "line": 3
+  },
+  {
+   "w": "comeback",
+   "t": 28.12,
+   "line": 3
+  },
+  {
+   "w": "ever.",
+   "t": 28.7,
+   "line": 3
+  },
+  {
+   "w": "Ten",
+   "t": 30.18,
+   "line": 4
+  },
+  {
+   "w": "days",
+   "t": 30.36,
+   "line": 4
+  },
+  {
+   "w": "later,",
+   "t": 31.06,
+   "line": 4
+  },
+  {
+   "w": "Arizona.",
+   "t": 32.0,
+   "line": 4
+  },
+  {
+   "w": "Up",
+   "t": 32.12,
+   "line": 4
+  },
+  {
+   "w": "fifteen.",
+   "t": 33.32,
+   "line": 4
+  },
+  {
+   "w": "How",
+   "t": 33.48,
+   "line": 4
+  },
+  {
+   "w": "do",
+   "t": 33.56,
+   "line": 4
+  },
+  {
+   "w": "you",
+   "t": 33.64,
+   "line": 4
+  },
+  {
+   "w": "lose",
+   "t": 34.04,
+   "line": 4
+  },
+  {
+   "w": "to",
+   "t": 34.16,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 34.44,
+   "line": 4
+  },
+  {
+   "w": "three-and-nine",
+   "t": 34.56,
+   "line": 4
+  },
+  {
+   "w": "Cardinals,",
+   "t": 34.8,
+   "line": 4
+  },
+  {
+   "w": "on",
+   "t": 35.12,
+   "line": 4
+  },
+  {
+   "w": "their",
+   "t": 35.88,
+   "line": 4
+  },
+  {
+   "w": "fifth",
+   "t": 36.02,
+   "line": 4
+  },
+  {
+   "w": "starting",
+   "t": 36.26,
+   "line": 4
+  },
+  {
+   "w": "quarterback?",
+   "t": 36.72,
+   "line": 4
+  },
+  {
+   "w": "Next,",
+   "t": 38.006,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "t": 38.58,
+   "line": 5
+  },
+  {
+   "w": "three-win",
+   "t": 38.72,
+   "line": 5
+  },
+  {
+   "w": "Colts.",
+   "t": 38.96,
+   "line": 5
+  },
+  {
+   "w": "Shut",
+   "t": 39.44,
+   "line": 5
+  },
+  {
+   "w": "out.",
+   "t": 40.18,
+   "line": 5
+  },
+  {
+   "w": "At",
+   "t": 40.48,
+   "line": 5
+  },
+  {
+   "w": "home.",
+   "t": 40.96,
+   "line": 5
+  },
+  {
+   "w": "Week",
+   "t": 42.18,
+   "line": 6
+  },
+  {
+   "w": "sixteen.",
+   "t": 42.18,
+   "line": 6
+  },
+  {
+   "w": "Up",
+   "t": 43.28,
+   "line": 6
+  },
+  {
+   "w": "three,",
+   "t": 43.5,
+   "line": 6
+  },
+  {
+   "w": "four",
+   "t": 44.24,
+   "line": 6
+  },
+  {
+   "w": "minutes",
+   "t": 44.4,
+   "line": 6
+  },
+  {
+   "w": "left.",
+   "t": 44.66,
+   "line": 6
+  },
+  {
+   "w": "Texans",
+   "t": 45.76,
+   "line": 6
+  },
+  {
+   "w": "score",
+   "t": 45.82,
+   "line": 6
+  },
+  {
+   "w": "with",
+   "t": 46.2,
+   "line": 6
+  },
+  {
+   "w": "forty-six",
+   "t": 46.4,
+   "line": 6
+  },
+  {
+   "w": "seconds",
+   "t": 46.72,
+   "line": 6
+  },
+  {
+   "w": "left.",
+   "t": 47.26,
+   "line": 6
+  },
+  {
+   "w": "Another",
+   "t": 48.4,
+   "line": 6
+  },
+  {
+   "w": "lead,",
+   "t": 48.4,
+   "line": 6
+  },
+  {
+   "w": "gone.",
+   "t": 49.3,
+   "line": 6
+  },
+  {
+   "w": "Four",
+   "t": 50.22,
+   "line": 6
+  },
+  {
+   "w": "and",
+   "t": 50.26,
+   "line": 6
+  },
+  {
+   "w": "eleven.",
+   "t": 50.46,
+   "line": 6
+  },
+  {
+   "w": "Send",
+   "t": 51.22,
+   "line": 6
+  },
+  {
+   "w": "this",
+   "t": 51.42,
+   "line": 6
+  },
+  {
+   "w": "to",
+   "t": 51.64,
+   "line": 6
+  },
+  {
+   "w": "an",
+   "t": 51.8,
+   "line": 6
+  },
+  {
+   "w": "Eagles",
+   "t": 51.9,
+   "line": 6
+  },
+  {
+   "w": "fan.",
+   "t": 52.06,
+   "line": 6
+  },
+  {
+   "w": "Follow",
+   "t": 53.24,
+   "line": 6
+  },
+  {
+   "w": "for",
+   "t": 53.24,
+   "line": 6
+  },
+  {
+   "w": "more.",
+   "t": 53.44,
+   "line": 6
+  }
+ ]
+}

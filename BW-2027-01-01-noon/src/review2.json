@@ -1,0 +1,122 @@
+{
+ "brand": "BENCHWARMER",
+ "id": "BW-2027-01-01-noon",
+ "version": 2,
+ "type": "short",
+ "frame0": "STAY, just. Unchanged from v1: the Eagles fan on a dark couch, mouth open and moving; BLEW 15 / TO 3-9 TEAM pops at 0.25 s and is the only headline before 1.5 s.",
+ "places": "0.0 dark living room couch; 3.0 trophy room, empty case; 7.0 London street, night rain; 11.0 teal stadium tunnel; 16.1 day stadium in Giants blue/red, FIELD 1 (STAT.sack); 18.75 Philly street, day; 22.6 Thanksgiving dining room; 30.1 Arizona desert, sunset; 38.1 snowy LOT C outside his closed home stadium; 42.3 Philly sports bar (new); 45.9 rainy night stadium in midnight green, FIELD 2 (STAT.td); 48.6 Philly street in rain (same background as 18.75); 53.3-55.0 end card (1.7 s). 11 different places, 2 fields, not adjacent.",
+ "stats_on_screen": "0.25 headline BLEW 15 / 3-9; 1.5 score WEEK 13 AT CARDINALS 35-20 -> 38-39, EAGLES UP 15, FINAL: LOST BY 1; 3.1 tiles 10 DAYS EARLIER / NFL HISTORY (4.8); 7.0 gauge 8 SEC -> 0 SEC (reaches 0 at 10.9), WEEK 5 UP 17-16; 11.1 tiles 53 YD KICK RETURN / 57 YD FIELD GOAL (12.4); 14.0 score LONDON FINAL 17-16 -> 17-19 (14.9) AS TIME EXPIRED; 16.1 strip 0 -> 7 SACKS WEEK 9; 18.75 tiles 2013 LAST GIANTS WIN IN PHILLY / 5/18 EAGLES 3RD DOWNS (19.95); 22.7 count 0 -> 21 POINTS DOWN 31-10; 26.35 gauge 20 -> 59 YD, WINS 39-38, 0:02 LEFT; 30.2 score 35-20, UP 15, CARDS WERE 3-9; 34.1 table RECORD GOING IN 3-9 / STARTING QB 5TH / FINAL 39-38 (readable now); 38.1 tiles 27-0 COLTS WIN / 0-8 3RD DOWNS / 168 EAGLES YARDS; 42.3 score WEEK 16 4TH QUARTER 13-10, 4:15 LEFT (43.7); 46.5 tiles 0:46 LEFT / 17-13 TEXANS (47.2); 48.6 bars 2026 RECORD 4 WINS / 11 LOSSES. About 30 real numbers, 7 kinds. Order of kinds: score, tiles, gauge, tiles, score, strip, tiles, count, gauge, score, table, tiles, score, tiles, bars: never the same twice in a row.",
+ "rule7": "PASS. 11 places (6+), 2 fields never adjacent, about 30 numbers (10+), 7 kinds (5+), no repeat kind back to back, a stat graphic on screen at every second from 1.5 s to 53.3 s (the WEEK pop-up cards are gone).",
+ "round1_check": {
+  "1 table twice": "FIXED: Colts is tiles; Arizona table rows big enough to read",
+  "2 fields": "FIXED: 42.3 is a sports bar, 45.9 is the Eagles' rainy home stadium; 2 fields total",
+  "3 WEEK cards / 1 s gaps": "FIXED: graphic from the cut with the WEEK tag inside",
+  "4 shot every 4.4 s": "FIXED: 23 shots in 53.3 s (2.3 s average); longest holds 26.4-30.1 (3.7 s) and 34.1-38.1 (4.0 s)",
+  "5 on-screen-only numbers": "PARTLY: 2-0 START and 7 STRAIGHT LOSSES are gone, hook tag reads AT CARDINALS, 168 is EAGLES YARDS; but the second sources named in rev1 (Bleacher Report for 5/18, TSN for 0:02, BVM for 0-8, Eagles box score for 168) are not in script.json sources",
+  "6a decline (same 'How do you lose' shape)": "NOT JUSTIFIED: feedback item 3, which the decline cites, says '2 disbelief lines ... different shapes', and VOICE LINES says 'Mix the shapes'. With only two lines, the two disbelief lines come one after the other. Only the 5-word line at 10.9 needs re-voicing; the 53/57-yard lines stay.",
+  "6b decline (Week 16 last)": "JUSTIFIED as far as the order goes (ORDER: the last beat is the latest game, calling back the hook). But round 1 never asked to move it, only to give it a twist; the flat finish is still there, so structure stays 7."
+ },
+ "shocking_facts": "1 blew 15 to a 3-9 team (hook) 2 ten days after NFL history (tease) 3 London: up 1 with 8 s left, lost on a 53-yd return + 57-yd FG 4 sacked 7 times, first Giants win in Philly since 2013 5 (high) biggest Thanksgiving comeback ever 6 blew 15 to the 3-9 Cardinals on their 5th QB 7 shut out 27-0 at home by the 3-win Colts 8 lead gone with 46 s left, 4-11. Eight facts, rising through 7; 8 is still flatter than 6 and 7.",
+ "overall": "v2 really fixes the big round-1 problems: rule 7 now passes (11 places, 2 non-adjacent fields, about 30 numbers, 7 kinds, never the same kind twice in a row, no gaps without a graphic), the bar and the Eagles' rainy home stadium make Week 16 look right, and 23 shots bring pacing up to the 2-2.5 s target. A fresh look finds new problems with the numbers on screen. In London the gauge counts down before Edward speaks, so at 9.6-10.9 the caption says 8 SECONDS LEFT next to a gauge reading 0 SEC, and from 14.0 to 14.9 the board shows EAGLES 17-16 'AS TIME EXPIRED', which reads like an Eagles win. The Week 9 sack is in a Giants-colored stadium, but the game was in Philadelphia (the same wrong-place mistake round 1 fixed for Week 16). The second sources rev1 names aren't in script.json. The tile labels are still too small to read on a phone. Of the two declines, Week 16 staying last is right by the rules, but the same-shape disbelief lines go against the very feedback item the decline quotes. Accuracy, structure, captions and engagement are still below 8.",
+ "scores": {
+  "hook": 8,
+  "entertainment": 8,
+  "accuracy": 7,
+  "script": 8,
+  "pacing": 8,
+  "structure": 7,
+  "captions": 7,
+  "visual_consistency": 8,
+  "brand_consistency": 8,
+  "engagement": 7,
+  "product": null,
+  "copyright": 9
+ },
+ "problems": [
+  {
+   "where": "7.0-14.9 s (London)",
+   "problem": "The gauge runs 8 -> 0 SEC from 7.0 to 10.9, before and while Edward says 'eight seconds left' (8.9-10.0), so the caption 8 SECONDS LEFT sits next to 0 SEC. From 14.0 to 14.9 the board reads EAGLES 17 - JAGUARS 16 'AS TIME EXPIRED', which looks like an Eagles win, and 'as time expired' isn't in the sources.",
+   "fix": "Hold the gauge at 8 SEC until 8.9, then tick down in steps so it reaches 0 at 14.9, when the board flips. Show the board at 19-17 from the first frame at 14.0, and change the foot to 'FINAL' unless Atlas opens two sources for 'as time expired'.",
+   "priority": "critical"
+  },
+  {
+   "where": "16.1-18.75 s (Week 9)",
+   "problem": "STAT.sack plays in a stadium with Giants blue/red stands and a Giants-blue wall, but the game was in Philadelphia ('first Giants win in Philly'). The place is wrong, the same mistake round 1 fixed for Week 16.",
+   "fix": "Use the Eagles' home stadium in daytime (midnight-green/silver stands and wall, with a small block of Giants fans if wanted) and keep the Giants player in Giants colors. It's a day game, so it stays different from the rainy-night field at 45.9.",
+   "priority": "high"
+  },
+  {
+   "where": "18.75, 38.1, 46.5 s (script sources)",
+   "problem": "rev1 says 5/18, 0:02, 0-8 and 168 now have second sources (Bleacher Report, TSN, BVM, Eagles box score), but none of those URLs are in script.json, so the second source can't be seen or checked.",
+   "fix": "Add each URL to script.json sources with its claim and checked date, and have Atlas open each one. Drop any number that can't get two sources.",
+   "priority": "high"
+  },
+  {
+   "where": "10.9 s",
+   "problem": "Both disbelief lines (10.9 and 32.2) are 'How do you lose...'. The decline doesn't hold: feedback item 3 says 'different shapes' and VOICE LINES says 'Mix the shapes'.",
+   "fix": "Re-voice only line 1's 'How do you lose that?' as 'Eight seconds. They couldn't hold eight seconds.' and put the caption on the 0 SEC tick. Keep the 53-yard and 57-yard lines as they are. Leave 32.2 alone.",
+   "priority": "high"
+  },
+  {
+   "where": "11.1, 18.75, 38.1 s",
+   "problem": "Tile labels are about 1/30 of the frame height: LAST GIANTS WIN IN PHILLY, EAGLES 3RD DOWNS, COLTS WIN, EAGLES YARDS and YD KICK RETURN can't be read on a phone.",
+   "fix": "Labels at 44 px or more and 2 words at most: 'LAST WIN HERE', '3RD DOWNS', 'FINAL', 'TOTAL YDS', 'KICK RETURN'.",
+   "priority": "high"
+  },
+  {
+   "where": "48.6-53.3 s",
+   "problem": "The last scene reuses the 18.75 street (a place used twice in one video), and the last beat is still the flattest of the last three, so the build-up dips right before the end.",
+   "fix": "Keep Week 16 last (the rule). Move 48.6 to a new place, e.g. a SEPTA bus stop or a rowhouse stoop in the rain, with the fan's pennant shredded. Give the bars one sourced twist Edward doesn't say (e.g. a third row 'LEADS BLOWN: N' for this season, only if Atlas opens two sources); otherwise keep the bars as they are.",
+   "priority": "polish"
+  }
+ ],
+ "improvements": [
+  "Time every counting graphic to the word: the number Edward says is the number on screen at that moment.",
+  "For every STAT play, check the home team in the sources before choosing stadium colors.",
+  "Every second source named in rev goes into script.json sources the same day.",
+  "Tile labels: 2 words, 44 px or more, read at phone size before render.",
+  "A declined fix has to quote a rule that really says the opposite; 'not in a row' doesn't cancel 'mix the shapes'."
+ ],
+ "revised_hook": "They blew fifteen points to a three-win team. And ten days before that, the Eagles made NFL history.",
+ "script_improvements": [
+  "Line 1: 'How do you lose that?' -> 'Eight seconds. They couldn't hold eight seconds.'",
+  "Line 6: keep 'Another lead, gone. Four and eleven.'; the twist goes on screen only if sourced."
+ ],
+ "panel": [
+  "Cowboys fan: they made history against us and still went 4-11, lol",
+  "Giants fan: 7 sacks, sending it to my Philly coworker",
+  "Eagles fan: why remind me of Arizona",
+  "Casual: the guy sinking into the sand got me",
+  "Viewer: wait, 0 seconds but '8 seconds left'?",
+  "Cardinals fan: our 5th QB, proud",
+  "Colts fan: 27-0, beautiful",
+  "Eagles fan: Thanksgiving was the only good day",
+  "Kid: the confetti jump is funny",
+  "Rival: 'how do you lose' twice, same joke",
+  "Viewer: way more cuts now, it moves",
+  "Viewer: can't read the little words under 2013",
+  "Jaguars fan: 57-yarder in London, yes",
+  "Texans fan: rainy Philly, Stroud did it",
+  "Non-fan: what's a 59-yarder",
+  "Eagles fan: why are the Giants fans filling our stadium",
+  "Giants fan: love that it looks like our stadium (it shouldn't)",
+  "Viewer: the bar scene before the collapse hurts",
+  "Casual: liked the London bus",
+  "Commenter: 'send this to an Eagles fan', done"
+ ],
+ "lessons_check": {
+  "BUILD-UP 5+ rising facts": "met (8), last beat flatter",
+  "win the 13-15 s mark": "met",
+  "2 disbelief lines, different shapes": "not met, same shape",
+  "TOON kit, new place each scene": "mostly met; street used twice; Week 9 stadium wrong team",
+  "stats acted out": "met (sack, td)",
+  "numbers on screen rule 7": "PASS",
+  "PACE 2.4-2.6 wps": "2.29, unchanged",
+  "shot every 2-2.5 s": "met (2.3 s average)",
+  "this season, week order, no ages": "met",
+  "share line + Follow for more, end card 1.5 s+": "met (1.7 s)",
+  "no fingers, jerseys, no logos": "met"
+ },
+ "decision": "NEEDS REVISION",
+ "confidence": "high"
+}

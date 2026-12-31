@@ -1,0 +1,100 @@
+{
+ "brand": "BENCHWARMER",
+ "id": "BW-2027-01-01-noon",
+ "version": 3,
+ "type": "short",
+ "frame0": "STAY, just. Unchanged: the Eagles fan on his dark couch, mouth open, arms up; BLEW 15 / TO 3-9 TEAM pops at 0.25 s and is the only headline before 1.5 s.",
+ "places": "0.0 dark living-room couch; 3.0 trophy room, empty case; 7.0 London street, night rain; 12.0 teal tunnel; 15.94 Eagles home stadium by day, green/silver crowd, FIELD 1 (STAT.sack); 18.59 Philly street, day; 22.44 Thanksgiving dining room; 29.94 Arizona desert, sunset (8.0 s with 2 cuts); 37.94 snowy LOT C outside his closed stadium; 42.04 Philly sports bar; 45.64 rainy night Eagles stadium, FIELD 2 (STAT.td); 48.34 brick rowhouse stoop in rain (new); 53.3-55.0 end card. 12 places, 2 fields, not adjacent, no place used twice.",
+ "stats_on_screen": "0.25 headline BLEW 15 / 3-9; 1.5 score WEEK 13 AT CARDINALS 35-20 -> 38-39, FINAL: LOST BY 1; 3.1 tiles 10 DAYS EARLIER / NFL HISTORY; 7.0 gauge 8 SEC held to 11.0, ticks to 1 SEC at 11.9, WEEK 5 UP 17-16; 12.0 tiles 53 KICK RETURN / 57 FIELD GOAL (13.75); 14.95 score JAGUARS 19-17 FINAL; 15.94 strip 1 -> 7 SACKS WEEK 9; 18.59 tiles 2013 LAST WIN / 5/18 3RD DOWNS; 22.5 count 0 -> 21 POINTS DOWN 31-10; 26.2 gauge to 59 YD, WINS 39-38 0:02 LEFT; 30.0 score 35-20 UP 15, CARDS WERE 3-9; 34.0 table RECORD GOING IN 3-9 / STARTING QB 5TH / FINAL 39-38; 37.94 tiles 27-0 / 0-8 / 168; 42.04 score 13-10, 4:15 LEFT; 46.2 tiles 0:46 LEFT / 17-13 TEXANS; 48.34 bars 2026 RECORD 4 / 11. About 30 real numbers, 8 kinds incl. headline. Order: score, tiles, gauge, tiles, score, strip, tiles, count, gauge, score, table, tiles, score, tiles, bars: never the same kind twice in a row.",
+ "rule7": "PASS. 12 places (6+), 2 fields never adjacent, about 30 numbers (10+), 7 numbers.js kinds (5+), no repeat back to back, a stat graphic up from 1.5 s to 53.3 s (only a 0.6 s lead-in at 45.64 before the 0:46 tiles, inside a beat that already showed its score).",
+ "round2_check": {
+  "1 London gauge / AS TIME EXPIRED": "FIXED: gauge holds 8 SEC through 'hold eight seconds', ticks to 1 SEC (6abc, opened: 'return left 1 second'); board is JAGUARS 19-17 FINAL",
+  "2 Week 9 stadium": "FIXED: green/silver Eagles crowd by day, Giants DL in Giants colors",
+  "3 second sources": "FIXED: BR, TSN, NBCSP, BVM, Eagles box score now in script.json. Spot check: 4:15, 0:46, 13-10 and 4-11 opened on both Fox and abc13; 8 s and 1 s on 6abc",
+  "4 two 'How do you lose' lines": "FIXED: London is now 'All they had to do was hold eight seconds.'; Arizona keeps 'How do you lose to the 3-9 Cardinals'",
+  "5 tile labels": "FIXED for 2-tile scenes (KICK RETURN, LAST WIN, 3RD DOWNS read at phone size); the 3-tile Colts row shrinks TOTAL YDS to about half the size (polish)",
+  "6a street reused": "FIXED: rowhouse stoop in rain",
+  "6b LEADS BLOWN deferral": "JUSTIFIED: rule 3 says a number that can't be opened twice is left out. But the flat finish it was meant to fix is unchanged, so structure and engagement stay 7; a two-source twist exists (below)."
+ },
+ "shocking_facts": "1 blew 15 to a 3-9 team (hook) 2 ten days after NFL history 3 London: up 1 with 8 s left, lost on a 53-yd return + 57-yd FG 4 sacked 7 times, first Giants win in Philly since 2013 5 (high) biggest Thanksgiving comeback ever 6 blew 15 to the 3-9 Cardinals on their 5th QB 7 shut out 27-0 at home by the 3-win Colts 8 lead gone with 46 s left, 4-11. Still rises through 7 and dips at 8.",
+ "overall": "v3 lands every accepted round-2 fix, and you can see or hear each one: the London gauge now matches the voice and the board reads as a Jaguars win, Week 9 is in the Eagles' stadium, the second sources are in script.json (spot-checked, they hold), the two disbelief lines are now different shapes, the tile labels read on a phone and the last scene is a new place. Rule 7 passes easily (12 places, 2 fields, about 30 numbers, never the same kind twice in a row). Accuracy and captions go up to 8. The LEADS BLOWN deferral is right by the rules, but the problem behind it is still there: the Week 16 beat is a plain 4-point loss after Arizona and a home shutout, so the build-up dips right before the end. Nothing changed in that beat except the background, so structure and engagement stay at 7. One small on-screen fix with an already-sourced number solves it: Stroud beat them with only 114 passing yards (Fox and abc13, both opened).",
+ "scores": {
+  "hook": 8,
+  "entertainment": 8,
+  "accuracy": 8,
+  "script": 8,
+  "pacing": 8,
+  "structure": 7,
+  "captions": 8,
+  "visual_consistency": 8,
+  "brand_consistency": 8,
+  "engagement": 7,
+  "product": null,
+  "copyright": 9
+ },
+ "problems": [
+  {
+   "where": "45.64-53.3 s (Week 16)",
+   "problem": "The last beat is still the flattest (a 4-point loss after a blown 15 and a home shutout), so the build-up dips right before the end. The deferral is fair, but nothing else in the beat changed.",
+   "fix": "Add the twist on screen, no new words: make the 45.64 tiles three: 0:46 LEFT / 114 STROUD PASS YDS (red) / 17-13 TEXANS. Or, if you'd rather do it as a second graphic kind, put it on the stoop as a third bars row. Source: Fox Sports + abc13 ('Stroud finished with only 114 yards passing'), both already in script.json; add the 114 claim to their entries. If a re-voice fits the word count, 'Another lead, gone.' -> 'A hundred fourteen passing yards. Still lost.' but only by cutting another word to keep 125 or fewer.",
+   "priority": "high"
+  },
+  {
+   "where": "37.94-42.0 s (Colts tiles)",
+   "problem": "With three tiles, '168' and the TOTAL YDS label come out about half the size of the other two and are hard to read on a phone.",
+   "fix": "Size all three tiles the same (shrink the gaps), or show 27-0 + 0-8 first, then swap 27-0 for 168 TOTAL YDS at 40.0 s.",
+   "priority": "polish"
+  },
+  {
+   "where": "whole file",
+   "problem": "125 words over 55.0 s comes to 2.27 words a second, just under the 2.4-2.6 target. It doesn't hurt now because the gaps hold, but it's not on target.",
+   "fix": "No change this version; next time aim for 52-53 s at 125 words.",
+   "priority": "polish"
+  }
+ ],
+ "improvements": [
+  "When a fix gets deferred because there's no source, look for a different sourced twist the same day instead of leaving the problem.",
+  "The last TEAM SLANDER beat needs a 'no way' number in it even if the result is small (low yards, a backup QB, a record low)."
+ ],
+ "revised_hook": "They blew fifteen points to a three-win team. And ten days before that, the Eagles made NFL history.",
+ "script_improvements": [
+  "Optional, only with one word cut elsewhere: 'Another lead, gone.' -> 'A hundred fourteen passing yards. Still lost.'"
+ ],
+ "panel": [
+  "Cowboys fan: history against us and still 4-11",
+  "Giants fan: 7 sacks, sent to my Philly coworker",
+  "Eagles fan: why remind me of Arizona",
+  "Casual: the guy sinking into the sand got me",
+  "Viewer: 8 seconds, 1 second, ouch",
+  "Cardinals fan: our 5th QB, proud",
+  "Colts fan: 27-0, beautiful",
+  "Eagles fan: Thanksgiving was the only good day",
+  "Kid: confetti jump is funny",
+  "Rival: 'all they had to do' is so true",
+  "Viewer: cuts move fast, easy to follow",
+  "Viewer: can't read the 168 tile",
+  "Jaguars fan: 57-yarder in London, yes",
+  "Texans fan: rainy Philly, Stroud did it",
+  "Non-fan: what's a 59-yarder",
+  "Eagles fan: at least it's our stadium now",
+  "Viewer: ending kind of fizzles after the Colts",
+  "Viewer: bar scene before the collapse hurts",
+  "Casual: the London bus is cute",
+  "Commenter: 'send this to an Eagles fan', done"
+ ],
+ "lessons_check": {
+  "BUILD-UP 5+ rising facts": "8 facts, last dips",
+  "win the 13-15 s mark": "met",
+  "2 disbelief lines, different shapes": "met",
+  "TOON kit, new place each scene": "met, 12 places",
+  "stats acted out": "met (sack, td)",
+  "numbers on screen rule 7": "PASS",
+  "PACE 2.4-2.6 wps": "2.27",
+  "shot every 2-2.5 s": "met",
+  "this season, week order, no ages": "met",
+  "share line + Follow for more, end card 1.5 s+": "met (1.7 s)",
+  "no fingers, jerseys, no logos": "met"
+ },
+ "decision": "NEEDS REVISION",
+ "confidence": "high"
+}

@@ -1,0 +1,96 @@
+{
+ "brand": "BENCHWARMER",
+ "id": "BW-2027-01-01-noon",
+ "version": 4,
+ "type": "short",
+ "frame0": "STAY, just. Frame 0 is pixel-identical to v3: the Eagles fan on his dark couch, BLEW 15 / TO 3-9 TEAM the only headline before 1.5 s.",
+ "places": "Unchanged from v3 (frames at 0.5/10/25/33/44/50/54 s are pixel-identical): 0.0 couch; 3.0 trophy room; 7.0 London night rain; 12.0 teal tunnel; 15.94 Eagles stadium by day FIELD 1; 18.59 Philly street; 22.44 Thanksgiving dining room; 29.94 Arizona desert; 37.94 snowy LOT C; 42.04 Philly bar; 45.64 rainy night Eagles stadium FIELD 2; 48.34 rowhouse stoop; 53.3 end card. 12 places, 2 fields, not adjacent.",
+ "stats_on_screen": "As v3, with two changes: 37.94 tiles 27-0 COLTS WIN (38.0) / 0-8 3RD DOWNS (38.3) / 168 TOTAL YDS (38.7), all three the same size; 46.0 tiles 0:46 LEFT, 46.4 +114 STROUD PASSING (red), 47.0 +17-13 TEXANS WIN; 48.34 bars 2026 RECORD 4/11. About 31 real numbers, 8 kinds, never the same kind twice in a row.",
+ "rule7": "PASS. 12 places (6+), 2 fields never adjacent, about 31 numbers (10+), 7 numbers.js kinds (5+), no kind repeated back to back, a stat graphic on screen from 1.5 s to 53.3 s (0.36 s lead-in at 45.64 only).",
+ "shocking_facts": "1 blew 15 to a 3-9 team 2 ten days after NFL history 3 London: 8 s left, 53-yd return + 57-yd FG 4 7 sacks, first Giants win in Philly since 2013 5 biggest Thanksgiving comeback 6 blew 15 to the 3-9 Cardinals on their 5th QB 7 shut out 27-0 at home by the 3-win Colts 8 lead gone with 46 s left to a QB with only 114 passing yards, 4-11. The last beat holds up now instead of dipping.",
+ "overall": "v4 changes only the two tile groups, and both fixes can be seen. The Week 16 tiles now add 114 STROUD PASSING in red, a sourced twist (Fox Sports + abc13) that gives the last beat its own 'no way' number, so the build-up no longer dips before the end. Structure and engagement go to 8 for that visible change. The Colts tiles are the same size and all in by 38.7 s, so 168 TOTAL YDS reads. Frames elsewhere are pixel-identical to v3, the length is still 55.0 s, SOUND OK. Rule 7 passes. What's left is polish: the STROUD PASSING label is the smallest text in the tile row, and the pace is 2.27 words a second (deferred).",
+ "scores": {
+  "hook": 8,
+  "entertainment": 8,
+  "accuracy": 8,
+  "script": 8,
+  "pacing": 8,
+  "structure": 8,
+  "captions": 8,
+  "visual_consistency": 8,
+  "brand_consistency": 8,
+  "engagement": 8,
+  "product": null,
+  "copyright": 9
+ },
+ "problems": [
+  {
+   "where": "46.4-48.3 s",
+   "problem": "The STROUD PASSING label is smaller than LEFT and TEXANS WIN, so it's the hardest tile label to read on a phone. The 114 itself is big and clear.",
+   "fix": "Next time, keep the label font the same across a tile row (use PASS YDS if STROUD PASSING doesn't fit).",
+   "priority": "polish"
+  },
+  {
+   "where": "whole file",
+   "problem": "125 words over 55.0 s is 2.27 words a second, under the 2.4-2.6 target (deferred).",
+   "fix": "Next script: aim for 52-53 s at 125 words.",
+   "priority": "polish"
+  },
+  {
+   "where": "46.0-48.3 s",
+   "problem": "The twist is on screen only; viewers who don't read the tile miss it.",
+   "fix": "Next time, voice the closing twist when the word count allows.",
+   "priority": "polish"
+  }
+ ],
+ "improvements": [
+  "Every slander beat needs its own 'no way' number, including the last one.",
+  "Size tiles in a row the same from the first build; don't fix it in review."
+ ],
+ "revised_hook": "They blew fifteen points to a three-win team. And ten days before that, the Eagles made NFL history.",
+ "script_improvements": [
+  "Next time, voice the twist: 'Another lead, gone.' -> 'A hundred fourteen passing yards. Still lost.' with one word cut elsewhere."
+ ],
+ "panel": [
+  "Cowboys fan: history against us and still 4-11",
+  "Giants fan: 7 sacks, sent to my Philly coworker",
+  "Eagles fan: why remind me of Arizona",
+  "Casual: the guy sinking into the sand got me",
+  "Viewer: 8 seconds, 1 second, ouch",
+  "Cardinals fan: our 5th QB, proud",
+  "Colts fan: 27-0, beautiful",
+  "Eagles fan: Thanksgiving was the only good day",
+  "Kid: confetti jump is funny",
+  "Rival: 'all they had to do' is so true",
+  "Viewer: cuts move fast, easy to follow",
+  "Viewer: 114 passing yards and they still lost?",
+  "Jaguars fan: 57-yarder in London, yes",
+  "Texans fan: rainy Philly, Stroud did it",
+  "Non-fan: what's a 59-yarder",
+  "Eagles fan: at least it's our stadium now",
+  "Viewer: the Texans ending actually stings now",
+  "Viewer: bar scene before the collapse hurts",
+  "Casual: the London bus is cute",
+  "Commenter: 'send this to an Eagles fan', done"
+ ],
+ "lessons_check": {
+  "BUILD-UP 5+ rising facts": "8 facts, the last one holds",
+  "win the 13-15 s mark": "met",
+  "2 disbelief lines, different shapes": "met",
+  "TOON kit, new place each scene": "met, 12 places",
+  "stats acted out": "met (sack, td)",
+  "numbers on screen rule 7": "PASS",
+  "PACE 2.4-2.6 wps": "2.27",
+  "shot every 2-2.5 s": "met",
+  "this season, week order, no ages": "met",
+  "share line + Follow for more, end card 1.5 s+": "met (1.7 s)",
+  "no fingers, jerseys, no logos": "met"
+ },
+ "decision": "APPROVED",
+ "confidence": "high",
+ "round3_check": {
+  "1 Week 16 twist": "FIXED, visible: 114 STROUD PASSING in a red tile from 46.4 s, sourced to Fox Sports + abc13 (both in script.json with the 114 claim). The last beat now has its 'no way' number: they lost to a QB with 114 passing yards.",
+  "2 Colts tiles": "FIXED, visible: three tiles the same size, in by 38.7 s; 168 TOTAL YDS reads on a phone.",
+  "3 2.27 wps": "DEFERRED, accepted (polish, file in 45-55 s; never speed up the voice)."
+ }
+}

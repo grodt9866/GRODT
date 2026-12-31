@@ -1,0 +1,97 @@
+{
+ "brand": "BENCHWARMER",
+ "id": "BW-2027-01-01-noon",
+ "version": 5,
+ "type": "short",
+ "frame0": "STAY. Frame 0 is pixel-identical to v4 (and v3): the Eagles fan on his dark couch, BLEW 15 / TO 3-9 TEAM the only headline before 1.5 s.",
+ "places": "Unchanged from v4 (frames at 0.5/10/25/33/44/50/54 s are pixel-identical to v4): 0.0 couch; 3.0 trophy room; 7.0 London night rain; 12.0 teal tunnel; 15.94 Eagles stadium by day FIELD 1; 18.59 Philly street; 22.44 Thanksgiving dining room; 29.94 Arizona desert; 37.94 snowy LOT C; 42.04 Philly bar; 45.64 rainy night Eagles stadium FIELD 2; 48.34 rowhouse stoop; 53.3 end card. 12 places, 2 fields, not adjacent. Length 55.0 s.",
+ "stats_on_screen": "As v4 with label changes only: 18.59 tiles 19-11 GIANTS WIN (red, 19.5) then 2013 GIANTS' LAST WIN HERE (21.5); 37.94 tiles 27-0 COLTS WIN / 0-8 PHI ON 3RD / 168 TOTAL YDS (all in at 39.0, same size); 45.64 tiles 0:46 LEFT / 114 STROUD PASS YDS (red) / 17-13 TEXANS WIN (47.5). 5/18 dropped, 19-11 added: still about 31 real numbers, 8 kinds, never the same kind twice in a row.",
+ "rule7": "PASS. 12 places (6+), 2 fields never adjacent, about 31 numbers (10+), 7 numbers.js kinds (5+), no kind repeated back to back (18.59 tiles follow the 15.94 strip; 22.44 count follows tiles), a stat graphic on screen from 1.5 s to 53.3 s.",
+ "shocking_facts": "1 blew 15 to a 3-9 team 2 ten days after NFL history 3 London: 8 s left, 53-yd return + 57-yd FG 4 7 sacks, first Giants win in Philly since 2013 5 biggest Thanksgiving comeback 6 blew 15 to the 3-9 Cardinals on their 5th QB 7 shut out 27-0 at home by the 3-win Colts 8 lead gone with 46 s left to a QB with only 114 passing yards, 4-11. The last beat holds up now instead of dipping.",
+ "overall": "v5 changes only three tile labels, and each Atlas fix is visible. 19-11 GIANTS WIN replaces the single-source 5/18 with a two-source score; GIANTS' LAST WIN HERE can no longer be read as an Eagles win; PHI ON 3RD names the team; STROUD PASS YDS gives 114 its unit. Accuracy is cleaner, nothing else moved (sample frames pixel-identical to v4, SOUND OK, 55.0 s). Rule 7 passes. Remaining polish: GIANTS' LAST WIN HERE and STROUD PASS YDS are still the smallest labels in their rows (auto-shrink to fit), and pace stays 2.27 wps (deferred).",
+ "scores": {
+  "hook": 8,
+  "entertainment": 8,
+  "accuracy": 9,
+  "script": 8,
+  "pacing": 8,
+  "structure": 8,
+  "captions": 8,
+  "visual_consistency": 8,
+  "brand_consistency": 8,
+  "engagement": 8,
+  "product": null,
+  "copyright": 9
+ },
+ "problems": [
+  {
+   "where": "21.5-22.4 s and 45.6-48.3 s",
+   "problem": "The longer labels GIANTS' LAST WIN HERE and STROUD PASS YDS shrink to fit, so they're smaller than GIANTS WIN / LEFT / TEXANS WIN next to them. Readable on a phone, but the weakest text in each row.",
+   "fix": "Next time, pick labels short enough to keep one font size across a tile row (e.g. LAST GIANTS WIN HERE split on two lines, or PASS YDS with STROUD in the headline).",
+   "priority": "polish"
+  },
+  {
+   "where": "whole file",
+   "problem": "125 words over 55.0 s is 2.27 words a second, under the 2.4-2.6 target (deferred).",
+   "fix": "Next script: aim for 52-53 s at 125 words.",
+   "priority": "polish"
+  },
+  {
+   "where": "46.0-48.3 s",
+   "problem": "The twist is on screen only; viewers who don't read the tile miss it.",
+   "fix": "Next time, voice the closing twist when the word count allows.",
+   "priority": "polish"
+  }
+ ],
+ "improvements": [
+  "Every slander beat needs its own 'no way' number, including the last one.",
+  "Size tiles in a row the same from the first build; don't fix it in review."
+ ],
+ "revised_hook": "They blew fifteen points to a three-win team. And ten days before that, the Eagles made NFL history.",
+ "script_improvements": [
+  "Next time, voice the twist: 'Another lead, gone.' -> 'A hundred fourteen passing yards. Still lost.' with one word cut elsewhere."
+ ],
+ "panel": [
+  "Cowboys fan: history against us and still 4-11",
+  "Giants fan: 7 sacks, sent to my Philly coworker",
+  "Eagles fan: why remind me of Arizona",
+  "Casual: the guy sinking into the sand got me",
+  "Viewer: 8 seconds, 1 second, ouch",
+  "Cardinals fan: our 5th QB, proud",
+  "Colts fan: 27-0, beautiful",
+  "Eagles fan: Thanksgiving was the only good day",
+  "Kid: confetti jump is funny",
+  "Rival: 'all they had to do' is so true",
+  "Viewer: cuts move fast, easy to follow",
+  "Viewer: 114 passing yards and they still lost?",
+  "Jaguars fan: 57-yarder in London, yes",
+  "Texans fan: rainy Philly, Stroud did it",
+  "Non-fan: what's a 59-yarder",
+  "Eagles fan: at least it's our stadium now",
+  "Viewer: the Texans ending actually stings now",
+  "Viewer: bar scene before the collapse hurts",
+  "Casual: the London bus is cute",
+  "Commenter: 'send this to an Eagles fan', done"
+ ],
+ "lessons_check": {
+  "BUILD-UP 5+ rising facts": "8 facts, the last one holds",
+  "win the 13-15 s mark": "met",
+  "2 disbelief lines, different shapes": "met",
+  "TOON kit, new place each scene": "met, 12 places",
+  "stats acted out": "met (sack, td)",
+  "numbers on screen rule 7": "PASS",
+  "PACE 2.4-2.6 wps": "2.27",
+  "shot every 2-2.5 s": "met",
+  "this season, week order, no ages": "met",
+  "share line + Follow for more, end card 1.5 s+": "met (1.7 s)",
+  "no fingers, jerseys, no logos": "met"
+ },
+ "decision": "APPROVED",
+ "confidence": "high",
+ "round3_check": {
+  "Atlas 1 114 unit": "FIXED, visible at 47.5 s: 114 STROUD PASS YDS.",
+  "Atlas 2 2013 ambiguity": "FIXED, visible at 21.5 s: 2013 GIANTS' LAST WIN HERE.",
+  "Atlas 3 3rd downs / 5-18 source": "FIXED, visible: 5/18 gone, 19-11 GIANTS WIN at 19.5 s (giants.com + ABC7); Colts tile 0-8 PHI ON 3RD at 39.0 s.",
+  "Atlas optional caption": "Declined, agreed: captions match the spoken words."
+ }
+}

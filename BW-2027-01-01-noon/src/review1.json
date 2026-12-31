@@ -1,0 +1,114 @@
+{
+ "brand": "BENCHWARMER",
+ "id": "BW-2027-01-01-noon",
+ "version": 1,
+ "type": "short",
+ "frame0": "STAY, just. Frame 0 is the Eagles fan on a dark couch, mouth open and already moving. The headline BLEW 15 / TO 3-9 TEAM pops in at 0.25 s and is the only headline before 1.5 s. A non-fan gets 'he blew something' at once.",
+ "places": "0.0 dark living room couch; 3.0 trophy room, empty case; 7.0 London street, night rain (clock tower, red bus); 11.0 teal stadium tunnel (field visible at the end); 16.1 day stadium, Giants crowd, FIELD (STAT.sack); 18.75 Philly street, day; 22.6 Thanksgiving dining room, turkey; 30.1 Arizona desert, sunset; 38.1 snowy empty parking lot, LOT C; 42.3 rainy night stadium, Eagles colors, FIELD; 45.9 night stadium, Texans-colored stands, FIELD (STAT.td); 48.6 Philly street in rain (same background as 18.75); 53.3-55.0 end card. 12 places, but 3 football fields, two of them in a row (42.3, 45.9).",
+ "stats_on_screen": "0.25 headline BLEW 15 / 3-9; 1.5 score 35-20 'WEEK 13 - 3RD QUARTER', counts to 38-39, FINAL LOST BY 1; 3.1 tiles 10 DAYS EARLIER / NFL HISTORY (4.8); 7.0-8.0 card WEEK 5 - LONDON (no stat); 8.0 gauge 8 SEC to 0, EAGLES UP 17-16; 11.1 tiles 53 YD KICK RETURN / 57 YD FG (12.4); 14.0 score 17-16 to 17-19 JAGUARS; 16.1-17.0 card WEEK 9 - VS GIANTS (no stat); 17.0 strip 7 SACKS; 18.75 tiles 2013 / 7 STRAIGHT LOSSES (19.95); 22.7 count 21 POINTS DOWN 31-10; 26.35 gauge 59 YD, WINS 39-38, 0:02; 30.2 score 35-20, UP 15, CARDS WERE 3-9; 34.1 TABLE 3-9 / 5TH QB / 39-38; 38.1 TABLE 3 / 0 / 0-8 / 168 (same kind twice in a row); 42.3-43.1 card WEEK 16 - VS TEXANS (no stat); 43.1 score 13-10, 4:15 LEFT; 46.5 tiles 0:46 / 17-13; 48.6 bars 2-0 START, 4 WINS, 11 LOSSES. About 28 real numbers, 7 kinds (score, tiles, gauge, strip, count, table, bars).",
+ "rule7": "FAIL: table twice in a row (34.1 Arizona, 38.1 Colts); 3 football fields and two in a row (42.3 to 45.9); about 1 s of no stat graphic at 7.0, 16.1 and 42.3. Passes: 12 places (6+), 28 numbers (10+), 7 kinds (5+).",
+ "shocking_facts": "1 blew 15 to a 3-9 team (hook) 2 ten days after NFL history (tease) 3 lost in London from up 1 with 8 s left, 53-yd return + 57-yd FG 4 sacked 7 times, first Giants win in Philly since 2013 5 (high) biggest Thanksgiving comeback ever, 59-yarder 6 blew 15 to the 3-9 Cardinals on their 5th QB 7 shut out at home by the 3-win Colts 8 lead gone with 46 s left, 4-11. Eight facts, rising to 7, then 8 is flatter than 6 and 7.",
+ "overall": "A strong, true Eagles roast with the best hook shape yet: the worst loss first, then a 'ten days before that, they made NFL history' tease that pays off at 30 s (good then bad, as BUILD-UP asks). Two disbelief lines, this season only in week order, no ages, 124 words, share line and Follow for more in place, end card 1.7 s, SOUND OK, jerseys on everyone, round hands, no fingers, no logos. Kai's numbers rule is mostly met (12 places, about 28 numbers, 7 kinds of graphic), but rule 7 fails on three counts: two TABLE graphics back to back (34.1 then 38.1), three football fields with two in a row (42.3 rainy stadium then 45.9 Texans stadium), and three ~1 s gaps where only a WEEK card is up. Pacing is the other miss: 12 shots in 53 s (one every 4.4 s against 2-2.5 s), with Thanksgiving (7.5 s) and Arizona (8 s) each one camera shot. Several numbers exist only on screen and aren't on Atlas's list (2-0 START has no source at all). The last beat (Texans, 4-point loss) is weaker than the two before it, so the roast flattens just before the end. All fixable in the scene file; the script can mostly stay.",
+ "scores": {
+  "hook": 8,
+  "entertainment": 7,
+  "accuracy": 7,
+  "script": 8,
+  "pacing": 6,
+  "structure": 7,
+  "captions": 7,
+  "visual_consistency": 7,
+  "brand_consistency": 8,
+  "engagement": 7,
+  "product": null,
+  "copyright": 9
+ },
+ "problems": [
+  {
+   "where": "34.1-42.3 s (Arizona then Colts)",
+   "problem": "Rule 7: NUM.table twice in a row. Both tables also fill well under a quarter of the frame and their rows are too small to read on a phone.",
+   "fix": "Keep the Arizona table at 34.1 but make it at least a quarter of the frame. Change the Colts beat at 38.1 to a different kind, e.g. NUM.stack or a big NUM.count of 0 EAGLES POINTS that then flips to 0-8 3RD DOWNS, sized a quarter of the frame or more.",
+   "priority": "critical"
+  },
+  {
+   "where": "42.3-48.6 s (Week 16)",
+   "problem": "Rule 4/7: three football fields (16.1, 42.3, 45.9) and two in a row at 42.3 and 45.9. The 45.9 stadium is in Texans colors, but the game was in rainy Philly, so the place is wrong.",
+   "fix": "Move 42.3-45.9 off the field: e.g. a packed Philly sports bar or his kitchen at night, rain on the window, fan cheering at a TV with the 13-10 / 4:15 board. Keep STAT.td at 45.9 as the second and last field, but make it the Eagles' home stadium (midnight-green stands) on a rainy night, with Texans players in their colors.",
+   "priority": "critical"
+  },
+  {
+   "where": "7.0-8.0, 16.1-17.0, 42.3-43.1 s",
+   "problem": "Rule 1: a big WEEK card repeats the caption word for word and no stat graphic is on screen for about 1 s at each new beat. That also means two headlines at once.",
+   "fix": "Bring the beat's stat graphic in at the cut (gauge at 7.0, strip at 16.1, score at 42.3) and make the WEEK label the small tag inside it ('WEEK 5 - LONDON' as the gauge tag). Drop the pop-up cards.",
+   "priority": "high"
+  },
+  {
+   "where": "3.0-7.0, 11.0-16.1, 22.6-30.1, 30.1-38.1, 38.1-42.3 s",
+   "problem": "PACE: a new shot only every 4.4 s on average (12 shots in 53 s) against 2-2.5 s. Thanksgiving (7.5 s) and Arizona (8 s) are each one slow push-in, so the middle drags right where viewers leave.",
+   "fix": "Cut each beat into 2-3 shots with a new camera distance and pose: Thanksgiving wide on the 21 at 22.6, close on his face at 25.6 ('59-yarder'), wide leap with confetti at 26.4; Arizona wide with 35-20 at 30.1, close as the lead melts at 32.2, wide sinking into the sand at 34.1. Add one cut at about 5.0, 13.5 and 40.2.",
+   "priority": "high"
+  },
+  {
+   "where": "1.5-3.0, 19.95, 26.35, 38.1, 43.1, 48.6 s",
+   "problem": "Numbers shown only on screen aren't on Atlas's list with two opened sources: '2-0 START' (no source at all), '7 STRAIGHT LOSSES' (abc7ny only), '0:02' (cp24 only), '0-8' and '168 TOTAL YARDS' (one source each; and whose yards?), '4:15' (Fox only), and the hook board's 'WEEK 13 - 3RD QUARTER' tag, which stays up next to 'FINAL: LOST BY 1'.",
+   "fix": "Atlas opens a second source for each of these or they come off. Relabel 168 as 'EAGLES TOTAL YARDS' if true. Change the hook tag to 'WEEK 13 - AT CARDINALS' unless a source puts 35-20 in the 3rd quarter.",
+   "priority": "high"
+  },
+  {
+   "where": "10.9 and 32.2 s; 42.3-51.5 s",
+   "problem": "Both disbelief lines use the same 'How do you lose...' shape back to back (the playbook says mix the shapes). The last beat (a 4-point loss to the Texans) is less shocking than Arizona and the Colts, so the build-up flattens right before the end.",
+   "fix": "London: 'Eight seconds. They couldn't survive eight seconds.' Week 16: give it its twist in the line, with a sourced stat, e.g. 'Another fourth-quarter lead, gone. Four and eleven.' and show the season count of blown leads, only if Atlas confirms it.",
+   "priority": "polish"
+  }
+ ],
+ "improvements": [
+  "Before rendering, list the graphic kind per beat and check no two neighbours match; count fields (max 2, never adjacent).",
+  "The WEEK label lives inside the stat graphic as a small tag, never as its own pop-up card.",
+  "Plan 2-3 shots per beat in the scene file (wide, close, reaction) before animating; one push-in per beat is not a cut.",
+  "Every number drawn on screen goes on Atlas's list, not only the spoken ones.",
+  "Set each STAT play where the game really was (home games in the home stadium)."
+ ],
+ "revised_hook": "They blew fifteen points to a three-win team. And ten days before that, the Eagles made NFL history.",
+ "script_improvements": [
+  "Line 1: 'How do you lose that?' -> 'Eight seconds. They couldn't survive eight seconds.'",
+  "Line 6: 'Another lead, gone.' -> 'Another fourth-quarter lead, gone.' (only if sourced), keep 'Four and eleven.'",
+  "Line 5: keep; if Atlas confirms 168 yards as the Eagles', show it as the second number in the new Colts graphic."
+ ],
+ "panel": [
+  "Cowboys fan: lol they made history AGAINST us and still went 4-11",
+  "Giants fan: 7 sacks, sending to my Philly coworker",
+  "Eagles fan: why would you remind me of Arizona",
+  "Casual: the desert guy sinking in sand got me",
+  "Swiped at the London part, too much going on",
+  "Cardinals fan: our 5th QB, proud",
+  "Colts fan: 27-0 in the snow, beautiful",
+  "Eagles fan: Thanksgiving was the only good day",
+  "Kid: the turkey jump is funny",
+  "Rival: 'how do you lose that' is the line",
+  "Viewer: 8 seconds gauge is clear",
+  "Viewer: the tables at the end are too small to read",
+  "Jaguars fan: 57-yarder in London, yes",
+  "Texans fan: rain game, Stroud did it",
+  "Non-fan: what's a 59-yarder",
+  "Eagles fan: 2-0 start feels like a lie",
+  "Viewer: same field twice near the end felt like a repeat",
+  "Giants fan: first win there since 2013, true",
+  "Casual: liked the London bus",
+  "Commenter: 'send this to an Eagles fan' done"
+ ],
+ "lessons_check": {
+  "BUILD-UP 5+ rising facts": "met (8), last beat flattens",
+  "win the 13-15 s mark": "met (first disbelief at 10.9, twisted beat by 14)",
+  "2 disbelief lines, different shapes": "2 lines, same shape",
+  "TOON kit, new place each scene": "met, but 3 fields, 2 in a row",
+  "stats acted out": "met (sack, td)",
+  "numbers on screen rule 7": "not met (table twice, fields, 1 s gaps)",
+  "PACE 2.4-2.6 wps": "2.29 (124 words / 54.1 s), slightly slow",
+  "shot every 2-2.5 s": "not met (4.4 s)",
+  "this season, week order, no ages": "met",
+  "share line + Follow for more, end card 1.5 s+": "met (1.7 s)",
+  "no fingers, jerseys, no logos": "met"
+ },
+ "decision": "NEEDS REVISION",
+ "confidence": "high"
+}
