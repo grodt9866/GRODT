@@ -1,0 +1,5 @@
+{"format":"boots","seed":89,"closeup":{"x":0.8,"y":0.62,"zoom":1.5},
+ "beats":[{"lines":[["Open gap at the","white"],["baseboard?","gold"]]},
+          {"lines":[["No rod out","gold"],["the back","white"]]},
+          {"lines":[["Under $46","gold"],["Tap the link below","white"]]}],
+ "clip":"/home/claude/work/caulk/raw.mp4","prompt_id":"siligun-baseboard-bead"}

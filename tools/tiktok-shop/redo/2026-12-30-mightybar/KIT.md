@@ -1,3 +1,7 @@
+## RESULT OF THE DEC 30 10:24 PM RUN (read first)
+- Take 2 (24 credits) from still_box.jpg with new_box2.json: the colour lock WORKED (bar stayed bright silver, 1.3x a key, motion 100%), 0-4.5 s is a clean slide of the tip under the tape. Then at 4.5-5.0 s Omni redrew the box edge and tape strip and a loose tape square appeared. Clip banned. Two takes failed on the tape peel: prompts.py now refuses a use shot where tape peels or lifts.
+- Next for the bar, if Kai's order keeps it first: a job where nothing the tip touches changes shape. No clip until a still for that job scores 7+.
+
 ## RESULT OF THE DEC 30 6:52 AM RUN (read first; replaces the plans below)
 - New format (Kai, Dec 30 6:48 AM, SELL IT): the bar on its key ring opening a box sealed with kraft tape. Passed still: `still_box.jpg` (Audrey 7.8 raw, accuracy PASS, bar 1.27x the key, preflight still GO). Two earlier pictures of this scene: 7.3 (clear wrinkled tape) and 7.5 (finger over slot); both were edited into this one.
 - Take 1 (24 credits, Omni 8 s 720p, prompt `new_box.json`): size and plain face held, motion 93%, BUT the bar turned near-black gunmetal from 2.15 s and a tape flap popped up in 3 frames, then 5 s of hold. Audrey 5.0 raw (capped), accuracy FAIL. Clip banned. prompts.py now refuses a use-shot prompt that doesn't lock the colour and finish.

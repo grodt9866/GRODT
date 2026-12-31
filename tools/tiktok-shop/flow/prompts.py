@@ -5,7 +5,8 @@
   prompts.py best PRODUCT                the winning still and motion prompt to start from
   prompts.py start new.json              BEFORE spending credits: checks the wording, then opens the try. Exit 1 = fix the prompt
       {"id","product","model","based_on":"<id from best>","changed":"the ONE thing that is different","still_prompt","motion_prompt","still":"<path of the picture that passed preflight.py still>",
-       "fit":{"pieces":1,"rigid":true,"parts_move_in_clip":false,"small_print":"none|hidden|large|visible"[,"why_visible":"..."]}}
+       "fit":{"pieces":1,"rigid":true,"parts_move_in_clip":false,"small_print":"none|hidden|large|visible"[,"why_visible":"..."]},
+       "stock":{"read":"<UTC ISO, under 3 h old>","in_stock":true,"seen":"In stock (2.5K)"}}
   prompts.py close ID SCORE pass|fail MOTION "lesson" [mistake-id ...]     after the last review (SCORE none = never reviewed)
   prompts.py live ID YYYY-MM-DD          once it is scheduled
   prompts.py stats ID VIEWS WATCH_S CLICKS ORDERS     about 48 h after it went live, '-' = Studio doesn't show it
@@ -93,6 +94,11 @@ def main(a):
         bad+=fit_ok(t)
         e=still_ok(t)
         if e: bad.append(e)
+        import datetime as _d  # SILIGUN, Dec 30: 24 credits spent on a sold-out product (showcase "Sold out / Unavailable")
+        st=t.get("stock") or {}
+        try: age=(_d.datetime.now(_d.timezone.utc)-_d.datetime.fromisoformat(st.get("read","").replace("Z","+00:00"))).total_seconds()/3600
+        except Exception: age=99
+        if st.get("in_stock") is not True or age>3: bad.append('stock: read the product on https://shop.tiktok.com/streamer/showcase/product/list within 3 hours before credits and add "stock": {"read":"<UTC ISO time>","in_stock":true,"seen":"<what the Stock column says>"} (SILIGUN was sold out, Dec 30)')
         if opened(): bad.append("close this first, with its score and lesson: "+", ".join(x["id"] for x in opened()))
         if t.get("id") in [x["id"] for x in T]: bad.append("that id is already used")
         if bad: print("STOP: prompt not ready"); [print(" -",b) for b in bad]; sys.exit(1)

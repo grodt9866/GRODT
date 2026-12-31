@@ -207,6 +207,15 @@
    "last": "2026-12-30",
    "what": "The job's result appeared by magic: a fully formed tape flap popped up beside the tip in about 3 frames, no visible slide under the tape, then about 5 s of near-frozen hold (Mighty Bar, Dec 30); take 2 (Dec 30, 10:30 PM): the tape stayed put to 4.5 s, then the whole box edge and tape strip jumped to a new place and a loose tape square appeared on bare cardboard",
    "do": "Prompt the job slowly across the whole clip: 0-3 s the tip slides under the tape edge, 3-6 s the tape lifts along the bar, 6-8 s the flap is pulled back; the tape moves only where the tip touches it. Check the result frame by frame at 8 fps. Twice now on a tape peel: prompts.py refuses a use shot where the worked material peels, tears or lifts"
+  },
+  {
+   "id": "sold-out-before-credits",
+   "stage": "still",
+   "auto": true,
+   "times": 1,
+   "last": "2026-12-30",
+   "what": "24 Flow credits spent on the SILIGUN caulking gun, then the showcase showed it 'Sold out / Unavailable' and the listing 'Out of stock' (Dec 30, 10:24 PM run). The stock was last read 15 hours earlier",
+   "do": "Read the Stock column on the showcase page within 3 hours before any credits; prompts.py start refuses without a fresh \"stock\" entry in new.json"
   }
  ],
  "banned_clips": [

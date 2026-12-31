@@ -7,9 +7,11 @@ PF=R+"/preflight.py"; pic=d+"/still.jpg"; open(pic,"wb").write(b"picture one")
 pf=lambda *x: subprocess.run([sys.executable,PF,*x],capture_output=True,text=True)
 A=json.loads(pf("list","still").stdout); [v.update(ok=True,saw="looked at it beside the seller photo") for v in A.values()]; json.dump(A,open(d+"/a.json","w"))
 still=lambda score,acc: pf("still",d+"/a.json",pic,score,acc).returncode
+import datetime
+STOCK={"read":datetime.datetime.now(datetime.timezone.utc).isoformat(),"in_stock":True,"seen":"In stock (test)"}
 FIT={"pieces":1,"rigid":True,"parts_move_in_clip":False,"small_print":"hidden"}
 def new(i,**k):
-    b=W["blower-driveway"]; t=dict(id=i,product=b["product"],model=b["model"],based_on="blower-driveway",changed="new scene: a covered porch instead",still_prompt=b["still_prompt"],motion_prompt=b["motion_prompt"],still=pic,fit=FIT); t.update(k); json.dump(t,open(d+"/n.json","w")); return run("start",d+"/n.json")
+    b=W["blower-driveway"]; t=dict(id=i,product=b["product"],model=b["model"],based_on="blower-driveway",changed="new scene: a covered porch instead",still_prompt=b["still_prompt"],motion_prompt=b["motion_prompt"],still=pic,fit=FIT,stock=STOCK); t.update(k); json.dump(t,open(d+"/n.json","w")); return run("start",d+"/n.json")
 assert still("6.97","pass")==1 and still("9","fail")==1 and pf("still",d+"/a.json",pic).returncode==1 and still("nan","pass")==1   # Kai, Dec 29: pictures 7+ and accurate
 assert new("nopic")[0]==1                                                        # picture never passed
 assert still("7.0","pass")==0

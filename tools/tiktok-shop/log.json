@@ -741,6 +741,23 @@
    "inspiration": "reused from Dec 30 run (Testedby2: problem line on screen in second 1, box in frame)",
    "script_source": "script tool not reachable (Symphony not signed in, Dec 30)",
    "narration": "voice_box_final.wav (not used)"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "6AM/6PM",
+   "product": "SILIGUN compact caulking gun",
+   "product_id": "1729669027988280020",
+   "prompt_id": "siligun-baseboard-bead",
+   "first_try": null,
+   "scene": "baseboard joint, open crack ahead of the nozzle, bead behind (still3.jpg)",
+   "motion": "camera steps sideways with the gun, bead grows at the tip",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Open gap at the baseboard?",
+   "narration": "Open gap at the baseboard? / The Sili Gun... no rod out the back. / Under forty-six dollars. Tap the link below. (voice2.wav, inner pause in part 3 trimmed 0.3 s = voice3.wav)",
+   "seed": 89,
+   "inspiration": "Dec 30 run: Gus91's paid SILIGUN video opens on an old long gun with its rod beside the compact one, then the demo. Nothing copied",
+   "script_source": "script tool not reachable (Symphony not signed in, Dec 30)",
+   "result": "NOT SCHEDULED: product SOLD OUT. Take 1 (24 credits, Omni 8 s 720p) looked accurate on my frame check (not sent to Audrey), but the showcase shows SILIGUN 'Sold out / Unavailable' and the listing 'Out of stock' (read 10:33 PM Dec 30), so no product link is possible. Cut ready (final_take1.mp4) for when it is back in stock: then re-read the price (showcase showed $23.47, listing $45.89: re-voice if it changed), run preflight cut, Audrey, both checks. Flow 4 credits left; next 50 about 10:22 PM Dec 31. Thu Dec 31 6 AM and 6 PM shop slots EMPTY."
   }
  ],
  "sellers": {
