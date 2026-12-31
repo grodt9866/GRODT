@@ -22,7 +22,8 @@ SRC=$(readlink -f "$1"); KIND=$2; SLUG=$3; CLONE=$(readlink -f "$4"); shift 4
 BRANCH=""; DRY=0
 while [ $# -gt 0 ]; do case $1 in --branch) BRANCH=$2; shift 2;; --dry-run) DRY=1; shift;; *) die "unknown option $1";; esac; done
 [ -f "$SRC" ] || die "no such video $SRC"
-DATE=$(TZ=America/Denver date +%Y%m%d)
+DATE=${SHIP_DATE:-$(TZ=America/Denver date +%Y%m%d)}   # SHIP_DATE: a video made ahead (playbooks/ahead.md)
+[[ $DATE =~ ^20[0-9]{6}$ ]] || die "SHIP_DATE must be YYYYMMDD"
 case $KIND in
   noon|eve) CAP_MB=18.5; LIMIT_MB=20; FILE="reel-$DATE-$KIND-$SLUG.mp4"; DEF_BRANCH=media; SCALE="";;
   long)     CAP_MB=90;   LIMIT_MB=95; FILE="long-$DATE-$SLUG.mp4";      DEF_BRANCH=long;  SCALE="-vf scale=1920:1080:flags=lanczos";;

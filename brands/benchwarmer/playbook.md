@@ -93,6 +93,7 @@ NEW FORMATS NEED KAI'S YES (Kai, Dec 30, 2026): never post a new format, look or
 **JUDGE AFTER 14 DAYS (Jan 12):** shares per 1,000 views, comments, new followers. Metric reports it; nobody changes the plan early.
 
 ## CATCH-UP: START SOONER, KEEP GOING TILL IT POSTS (Kai, Dec 27, 2026: "From now on start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post")
+- SINCE DEC 31, 2026 each Short and long video is started when the last one in its slot goes live (`playbooks/ahead.md` in GRODT). The start times here are the backup.
 - `short-noon` now starts at 6:52 AM. The extra two hours are for Audrey's rounds; the 8+ bar is unchanged.
 - SCOUT SCORES FIRST, for every slot: get the 9 before building. Under 9 after one rework, switch to a stronger topic or player; don't build it and find out at the gate. `E kai-ok` waives the 9 for one post, only when Kai says so in a chat: a job never runs it.
 - Save every reviewed version (`E revise`, and the mp4 or slides on `benchwarmer-media`) so another run can continue from it.

@@ -11,7 +11,7 @@
 # Secrets needed: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`), BUFFER_API_KEY,
 # WINDSOR_API_KEY, SPEKO_API_KEY, AUDREY_REPO_TOKEN (fine-grained token: grodt9866/audrey, Contents read/write).
 name: Hard Hat agents
-run-name: "Hard Hat: ${{ inputs.job || github.event.schedule || github.event_name }}"
+run-name: "Hard Hat: ${{ inputs.job || github.event.schedule || github.event_name }}${{ inputs.ahead && format(' for {0}', inputs.ahead) || '' }}"
 
 on:
   schedule:
@@ -56,6 +56,10 @@ on:
         description: Slot date to catch up (YYYY-MM-DD; set by the Catch-up workflow, normally blank)
         type: string
         default: ""
+      ahead:
+        description: Date of the video to make early (YYYY-MM-DD; set by the Next up workflow, normally blank)
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -63,7 +67,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: hardhat-${{ github.event.schedule || inputs.job }}${{ inputs.job == 'short-backup' && inputs.topic || '' }}
+  group: hardhat-${{ github.event.schedule || inputs.job }}${{ inputs.job == 'short-backup' && inputs.topic || '' }}${{ inputs.ahead }}
   cancel-in-progress: false
 
 jobs:
@@ -72,6 +76,11 @@ jobs:
     # 358 (was 340): the evening Short starts ~12:30 PM and posts at 6 PM, so 340 cut it off (Dec 17, 20, 22). GitHub allows 360.
     timeout-minutes: 358
     steps:
+      - name: Check out GRODT
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
       - name: Pick the job
         id: pick
         env:
@@ -81,6 +90,9 @@ jobs:
           INPUT_DRY: ${{ inputs.dry_run }}
           CATCH_UP: ${{ inputs.catch_up }}
           TOPIC: ${{ inputs.topic }}
+          AHEAD: ${{ inputs.ahead }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           # Dec 15, 2026 (Kai: "if we can run it on GitHub, we should"): the long video runs here now; its claude.ai task and the claude.ai Short backups are off.
           # Shorts and carousels switched on Dec 13, 2026 (dry run passed Dec 11; Kai: "reduce usage"). The claude.ai Short tasks stay as backups.
           # The long video ("long") stays OFF until the claude.ai long-video task is paused or turned into a backup,
@@ -118,6 +130,12 @@ jobs:
               *",$JOB,"*) ;;
               *) echo "$JOB is not switched on in HHF_ACTIONS_JOBS; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
+            # Kai, Dec 31, 2026: Next up already made or started this slot's video when the last one went live; this start is the backup.
+            case "$JOB" in short-noon|short-evening|long)
+              V=$(python3 tools/catch-up/next_up.py backup hh "$JOB"); echo "Backup start for $JOB: $V"
+              if [ "$V" = skip ]; then echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+              if [ "$V" = resume ]; then CATCH_UP=$(TZ=America/Denver date +%F); fi ;;
+            esac
             DRY=false
           fi
           case "$JOB" in
@@ -153,6 +171,9 @@ jobs:
             if printf '%s' "$CATCH_UP" | grep -Eq '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'; then
               echo "CATCH-UP RUN for $CATCH_UP: an earlier run of this slot ended without finishing it. Treat $CATCH_UP as today's date for the claim, the topics.md line and file names, and follow \$GRODT/playbooks/catch-up.md before anything else."
             fi
+            if printf '%s' "$AHEAD" | grep -Eq '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'; then
+              echo "AHEAD RUN for $AHEAD: make that day's video now. Treat $AHEAD as today's date and follow \$GRODT/playbooks/ahead.md; it wins over the playbook's clock lines."
+            fi
             if [ "$JOB" = "short-backup" ]; then echo "LOCKED TOPIC: $TOPIC"; fi
             if [ "$DRY" = "true" ]; then
               echo "3. This is a DRY RUN: never wait for a posting time, and post nothing anywhere (see the runner file)."
@@ -160,12 +181,6 @@ jobs:
             echo "HHF_EOF"
           } >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/out"; : > "$RUNNER_TEMP/notify.md"; : > "$RUNNER_TEMP/summary.md"
-
-      - name: Check out GRODT
-        if: steps.pick.outputs.go == 'true'
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
       - name: Check out audrey (private)
         if: steps.pick.outputs.go == 'true'

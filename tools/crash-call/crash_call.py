@@ -28,7 +28,7 @@ def ts(s):
 
 def job_of(run, wf, log):
     """run-name is "<brand>: <job or cron>"; older runs fall back to the log."""
-    tail = run.get("display_title", "").split(": ", 1)[-1].strip()
+    tail = run.get("display_title", "").split(": ", 1)[-1].split(" for ")[0].strip()
     if tail in JOBS:
         return tail
     text = open(f".github/workflows/{wf}", encoding="utf-8").read()

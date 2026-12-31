@@ -65,7 +65,8 @@ def plan(now, topics, posts, runs, crons):
                     open_days.append((str(d), start))
             for day, start in open_days[-1:]:  # the newest missed slot wins; two days of the same job never pile up
                 mine = runs_for(job, start, runs[brand], crons[brand])
-                if any(r["status"] != "completed" for r in mine):
+                early = [r for r in runs[brand] if r["display_title"].endswith(f": {job} for {day}")]  # started by next_up.py
+                if any(r["status"] != "completed" for r in mine + early):
                     continue
                 tries = sum(r["event"] == "workflow_dispatch" and r["display_title"].endswith(": " + job) for r in mine)
                 (gave_up if tries >= MAX_TRIES else go).append((brand, job, day, slot))

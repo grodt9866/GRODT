@@ -1,0 +1,34 @@
+# Starts the next video as soon as one goes live (Kai, Dec 31, 2026: "after each video gets posted, we start making the next one immediately").
+# No Claude usage here. Each run starts a few hours early, because GitHub is often 50-95 min late, then waits for the exact time.
+# The old start times in hardhat-agents.yml and benchwarmer.yml stay as the backup and skip a slot that is already made.
+name: Next up
+on:
+  schedule:
+    - cron: "10 13 * * *"   # 9 AM long videos (6:10 AM MST)
+    - cron: "10 16 * * *"   # noon Shorts (9:10 AM MST)
+    - cron: "10 22 * * *"   # 6 PM Short (3:10 PM MST)
+    - cron: "10 4 * * *"    # midnight Benchwarmer Short (9:10 PM MST)
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "Check only, start nothing", type: boolean, default: true}
+permissions:
+  contents: read
+  actions: write   # starts the next job
+concurrency: {group: next-up, cancel-in-progress: false}
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {repository: grodt9866/audrey, token: "${{ secrets.AUDREY_REPO_TOKEN }}", path: .private, fetch-depth: 1}
+      - name: Start each slot's next video when its last one goes live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PRIVATE: ${{ github.workspace }}/.private
+          BW_OFF: ${{ vars.BW_ACTIONS_OFF }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: python3 tools/catch-up/next_up.py start
