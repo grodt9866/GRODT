@@ -1,0 +1,31 @@
+{
+ "lines": [
+  "Pull harder. This pipe wrench bites harder.",
+  "Pipe is round, no flat sides. A regular wrench? Just slips around it.",
+  "So you roll this nut till the pipe fits, with a little gap behind it.",
+  "Jaws face the way you turn... and pull.",
+  "But how does a loose jaw grip tighter? Let's cut it open.",
+  "This top hook jaw isn't fixed. It rocks a little, on a spring.",
+  "Pull, and the pipe shoves back on it. The jaw tips, and the teeth dig in.",
+  "Pull harder, and it bites harder.",
+  "Swing back, the grip eases, and you reset.",
+  "Those teeth scar pipe. Fine on steel... on a chrome faucet? Crime scene.",
+  "Shut off the water or gas first. Gas line? Call a pro.",
+  "Pull, don't push, and no pipe over the handle. It can snap, and slip. Need more? Grab a bigger wrench.",
+  "So, when it won't budge..."
+ ],
+ "pauses": [
+  0.35,
+  0.4,
+  0.3,
+  0.55,
+  0.35,
+  0.3,
+  0.4,
+  0.45,
+  0.5,
+  0.4,
+  0.35,
+  0.5
+ ]
+}
