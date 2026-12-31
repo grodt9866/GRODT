@@ -1,19 +1,19 @@
 {
 "lines": [
-"Your tape measure... is a loaded spring.",
-"Pull the blade out, hook the board, and read how long it is. Press the lock, and it stays put.",
-"Let go of the lock... and zip. That steel edge can cut a finger, so guide it back slowly.",
-"So what pulls it back? Don't open a real one... that spring's loaded.",
-"The blade's wound on a drum. Inside, a flat steel spring. One end hooks a fixed post. The other end grabs the drum.",
-"Pull the blade, the drum spins, and the spring winds tighter. More blade, more load. The lock presses on the blade, so nothing can turn.",
-"Let go, and the spring unwinds and reels the blade back in. A wind-up toy... with a job. So remember..."
+"There's a loaded spring in your tape measure. It's what yanks it back so fast.",
+"Pull it out, hook the end of the board, and read how long it is. Press the lock, and it stays put.",
+"Let go of the lock... and zip. That steel edge can cut you, so guide it back slowly.",
+"Don't open a real one... that spring's loaded. We'll crack open this one.",
+"The blade coils around a drum. Inside the drum sits a flat steel spring. One end hooks a fixed post, the other grabs the drum.",
+"Pull the blade, the drum turns, and the spring winds tighter. More blade, more load. The lock pins the blade, so nothing turns.",
+"Let go, and the spring unwinds... and yanks it all the way home."
 ],
 "pauses": [
-0.45,
-0.65,
-0.5,
 0.75,
-0.4,
-0.6
+0.9,
+0.8,
+1.0,
+0.65,
+0.9
 ]
 }

@@ -1,6 +1,6 @@
 import json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly
-sr=48000;DUR=45.25;n=int(DUR*sr);rng=np.random.default_rng(11)
+sr=48000;DUR=50.0;n=int(DUR*sr);rng=np.random.default_rng(11)
 v,vs=sf.read('/home/claude/saw/vot.wav');v=resample_poly(v,sr,vs);v=np.pad(v,(0,max(0,n-len(v))))[:n]
 mu,_=sf.read('music.wav');mu=mu[:n] if len(mu)>=n else np.pad(mu,((0,n-len(mu)),(0,0)))
 t=np.arange(n)/sr
@@ -22,16 +22,16 @@ def whoosh(at,g=.18):
     q=d(.4);x=bp(rng.standard_normal(len(q)),300,3000)*np.sin(np.pi*q/.4)**2;put(x/np.max(np.abs(x)),at-.2,g)
 def thunk(at,g):
     q=d(.3);put(np.sin(2*np.pi*np.cumsum(90+160*np.exp(-q*30))/sr)*np.exp(-q*14)+bp(rng.standard_normal(len(q)),800,6000)*np.exp(-q*60)*.5,at,g)
-AN=[[0,0],[2.95,2.68],[4.06,3.75],[5.14,4.55],[6.96,5.65],[9.46,7.95],[10.96,9.5],[11.55,11.95],[13.65,14.95],[15.5,16.55],[17.75,19.0],[20.38,21.95],[22.26,24.0],[25.5,26.9],[26.66,28.6],[28.44,30.35],[30.84,33.1],[32.6,34.4],[34.2,36.0],[37.45,39.0],[37.75,39.5],[40.8,43.45],[41.54,44.35],[45.25,49.6]]
+AN=[[0,0],[5.45,2.68],[6.3,3.75],[7.7,4.55],[9.6,5.65],[12.5,7.95],[13.6,9.0],[14.3,9.55],[15.05,11.95],[16.9,14.95],[19.1,16.55],[22.4,19.0],[23.5,20.5],[24.7,21.95],[27.1,24.0],[30.1,26.9],[32.3,28.6],[34.15,30.35],[35.2,31.3],[36.9,33.1],[38.2,34.4],[40.2,36.0],[43.6,39.5],[47.75,43.45],[48.5,44.35],[DUR,45.0]]
 def M(t4):
     for i in range(1,len(AN)):
         if t4<=AN[i][1] or i==len(AN)-1:
             (a,b),(c,d)=AN[i-1],AN[i];return a+(c-a)*max(0,min(1,(t4-b)/(d-b)))
-zipp(M(.3),M(.95),.22);clack(M(.95),.55);zipp(M(9.0),M(9.55),.25);clack(M(9.55),.6);zipp(M(41.5),M(43.45),.12);clack(M(43.45),.5)
-slide(M(2.8),M(3.95),.08);slide(M(14.95),M(16.45),.07);slide(M(30.45),M(35.6),.06);slide(M(46.6),M(48.6),.06)
-for c in[.17,4.0,6.0,8.6,14.9,36.2,39.25,48.68,48.95]:click(M(c),.45)
-thunk(M(17.8),.3);whoosh(M(18.0),.2);thunk(M(44.8),.3)
-for c in[.95,2.68,3.75,4.55,5.65,7.95,8.98,9.55,11.95,14.85,16.55,18.6,21.95,23.7,26.7,28.2,30.35,34.3,36.0,39.0,43.95,46.4,48.6]:whoosh(M(c),.09)
+zipp(M(.3),M(.95),.22);clack(M(.95),.55);zipp(M(9.0),M(9.55),.25);clack(M(9.55),.6);zipp(M(41.5),M(43.45),.22);clack(M(43.45),.6)
+slide(M(2.8),M(3.95),.08);slide(M(14.95),M(16.45),.07);slide(M(30.45),M(35.6),.06)
+for c in[.17,4.0,6.0,8.6,14.9,36.2,39.25]:click(M(c),.45)
+thunk(M(19.0),.3);whoosh(M(19.3),.2);thunk(M(44.8),.3)
+for c in[.95,2.68,3.75,4.55,5.65,7.95,8.98,9.55,11.95,14.85,16.55,18.6,21.95,23.7,26.7,28.2,30.35,34.3,36.0,39.0,43.95]:whoosh(M(c),.09)
 env=np.convolve(np.abs(v),np.ones(int(.06*sr))/int(.06*sr),'same');duck=1-.55*np.clip(env/.03,0,1);duck=np.convolve(duck,np.ones(int(.15*sr))/int(.15*sr),'same')
 fade=np.clip(t/.4,0,1)*np.clip((DUR-t)/1.0,0,1)
 m=mu.mean(1)*duck*fade
