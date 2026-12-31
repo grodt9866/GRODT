@@ -1,9 +1,9 @@
 import json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly
-sr=48000;DUR=49.5;n=int(DUR*sr);rng=np.random.default_rng(7);t=np.arange(n)/sr
+sr=48000;DUR=47.6;n=int(DUR*sr);rng=np.random.default_rng(7);t=np.arange(n)/sr
 v,vs=sf.read('vot.wav');v=resample_poly(v,sr,vs);v=np.pad(v,(0,max(0,n-len(v))))[:n]
 mu,_=sf.read('music.wav');mu=mu[int(2*sr):int(2*sr)+n]
-WA=[[0,0],[3.0,3.2],[7.3,8.5],[11.3,12.7],[16.5,17.5],[21.0,21.1],[24.6,24.55],[27.7,24.56],[32.2,28.8],[35.8,32.2],[41.4,37.4],[46.9,43.0],[50.5,47.1],[51.3,47.5],[53.5,49.5]]
+WA=[[0,0],[1.725,1.8],[2.9,3.7],[7.05,7.35],[10.7,11.65],[15.9,16.55],[21.0,19.4],[24.6,24.2],[27.7,24.21],[32.2,29.4],[35.8,32.3],[37.0,33.55],[38.37,34.9],[39.0,35.35],[40.4,35.37],[46.5,42.45],[51.3,45.65],[53.5,47.6]]
 RT=lambda x:float(np.interp(x,[a for a,b in WA],[b for a,b in WA]))
 TS=np.interp(np.arange(n)/sr,[b for a,b in WA],[a for a,b in WA]);mu=np.pad(mu,((0,max(0,n-len(mu))),(0,0)))
 bp=lambda x,a,b:sosfilt(butter(4,[a,b],'band',fs=sr,output='sos'),x)
@@ -43,7 +43,7 @@ def whoosh(at,g=.12):
 clack(1.725,.55);clack(1.783,.12);clack(6.978,.45);clack(7.037,.1)
 clack(38.37,.6,.55);clack(39.03,.15)
 thunk(1.95,.35);thunk(7.3,.25)   # offcut lands
-thunk(22.75,.3);whoosh(22.9,.15);thunk(41.15,.3)   # cover off / on
+clack(22.8,.06,1.8);clack(22.95,.06,1.8);whoosh(23.3,.08);whoosh(40.6,.08);clack(41.0,.06,1.8)   # screws out, cover fades / back
 for c in[1.85,2.9,4.9,7.05,8.3,10.7,13.0,15.9,18.3,21.0,24.5,27.5,29.6,32.2,35.9,37.0,39.0,40.4,43.4,46.5,48.6,51.3]:whoosh(c,.07)
 # duck continuous sounds under the voice
 env=np.convolve(np.abs(v),np.ones(int(.06*sr))/int(.06*sr),'same');talk=np.clip(env/.02,0,1);talk=np.convolve(talk,np.ones(int(.2*sr))/int(.2*sr),'same')
@@ -52,7 +52,7 @@ cr=np.sqrt(np.mean(cont[cont!=0]**2))+1e-9
 under=np.where(t<15,10**(-28/20),10**(-24/20))
 cont=cont/cr*vr*under*(1-.6*talk)
 fade=np.clip(t/.3,0,1)*np.clip((DUR-t)/.8,0,1)
-m=mu.mean(1)*(1-.5*talk)*fade;mr=np.sqrt(np.mean(m**2))+1e-9;m*=vr/mr*10**(-21/20)
+m=mu.mean(1)*(1-.5*talk)*fade;mr=np.sqrt(np.mean(m**2))+1e-9;m*=vr/mr*10**(-18/20)
 out=v+m+cont+s*.55
 out/=max(1,np.max(np.abs(out))/.95)
 sf.write('mix.wav',np.stack([out,out],1),sr)

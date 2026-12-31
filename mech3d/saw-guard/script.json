@@ -1,27 +1,27 @@
 {
- "lines": [
-  "A spring snaps this guard over a spinning blade.",
-  "That's a circular saw. It cuts boards: squeeze the trigger, and push.",
-  "Let go, and the blade keeps spinning, so the guard covers it.",
-  "Set it down uncovered, and it can walk backward, cutting whatever's in its path.",
-  "On a normal cut, the wood pushes the guard open for you.",
-  "So how does it snap back? Let's pop the cover off.",
-  "A coil spring. One end on the saw, one on the guard.",
-  "Push the guard open, and you wind that spring tighter.",
-  "Clear the board, it lets go. Snap.",
-  "Wear safety glasses, never wedge it open, and let the blade stop before you set it down.",
-  "That blade was still spinning, and the guard covered it by itself."
- ],
- "pauses": [
-  0.3,
-  0.3,
-  0.3,
-  0.3,
-  0.3,
-  0.3,
-  0.3,
-  0.3,
-  0.3,
-  0.3
- ]
+"lines": [
+"Why does this circular saw's guard snap shut by itself?",
+"It cuts boards: squeeze the trigger, and push.",
+"Let go, and the blade keeps spinning, so the guard covers it.",
+"Set it down uncovered, and it can walk backward, cutting whatever's in its path.",
+"On a normal cut, the wood pushes it open.",
+"So how does it snap back? Illustration only, don't open a real saw.",
+"On many saws, a coil spring. One end on the saw, one on the guard.",
+"Push the guard open, and you wind it tighter.",
+"Clear the board, it lets go. Snap.",
+"Wear safety glasses, and never wedge the guard open. If it sticks, unplug the saw and get it fixed.",
+"Ever had a guard not snap shut? Tell me below."
+],
+"pauses": [
+0.45,
+0.5,
+0.4,
+0.55,
+0.6,
+0.45,
+0.4,
+0.5,
+0.3,
+0.6
+]
 }

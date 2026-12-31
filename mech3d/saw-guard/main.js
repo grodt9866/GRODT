@@ -1,6 +1,6 @@
 import {r,S,cam,THREE,W,H,D,M,add,ext,box,cyl,steel,cv,wear,draw} from './base.js';
 // HOW A CIRCULAR SAW'S LOWER GUARD SNAPS BACK (mech3d/circular-saw-guard, Dec 30 2026)
-const DUR=53.5,RDUR=49.5,WA=[[0,0],[3.0,3.2],[7.3,8.5],[11.3,12.7],[16.5,17.5],[21.0,21.1],[24.6,24.55],[27.7,24.56],[32.2,28.8],[35.8,32.2],[41.4,37.4],[46.9,43.0],[50.5,47.1],[51.3,47.5],[53.5,49.5]],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lp=(a,b,u)=>a+(b-a)*u,out=x=>1-Math.pow(1-cl(x),3);
+const DUR=53.5,RDUR=47.6,WA=[[0,0],[1.725,1.8],[2.9,3.7],[7.05,7.35],[10.7,11.65],[15.9,16.55],[21.0,19.4],[24.6,24.2],[27.7,24.21],[32.2,29.4],[35.8,32.3],[37.0,33.55],[38.37,34.9],[39.0,35.35],[40.4,35.37],[46.5,42.45],[51.3,45.65],[53.5,47.6]],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lp=(a,b,u)=>a+(b-a)*u,out=x=>1-Math.pow(1-cl(x),3);
 // voice line starts (starts.json)
 const L=[0,3.0,7.3,11.3,16.5,21.0,24.6,27.7,32.2,35.8,41.4,46.9,50.5];
 // ---------------- materials
@@ -11,7 +11,7 @@ const wood=(rx,ry)=>{const t=grain.clone();t.needsUpdate=true;t.wrapS=t.wrapT=TH
 M.wood=wood(.6,.35);M.woodE=new THREE.MeshStandardMaterial({color:'#c9965a',roughness:.85,bumpMap:wear,bumpScale:1.5});
 M.ply=wood(.25,.5);M.ply.color.set('#b98c58');
 M.guardY=new THREE.MeshPhysicalMaterial({color:'#f2b705',roughness:.42,clearcoat:.5,clearcoatRoughness:.3,metalness:.1,roughnessMap:wear,bumpMap:wear,bumpScale:.3});
-M.alu=steel('#7a8289',.6);M.alu2=steel('#7e868d',.58);M.carb=steel('#4a4f55',.45);M.chrome2=steel('#aab1b7',.32);
+M.alu=steel('#4f565d',.88,{envMapIntensity:.4,metalness:.25});M.alu2=steel('#565d64',.85,{envMapIntensity:.4,metalness:.3});M.carb=steel('#4a4f55',.45);M.chrome2=steel('#aab1b7',.32);
 M.floor=new THREE.MeshStandardMaterial({color:'#4b4f54',roughness:.92,bumpMap:wear,bumpScale:2});
 M.dust=new THREE.MeshStandardMaterial({color:'#e6c48e',roughness:1});M.groove=new THREE.MeshStandardMaterial({color:'#3b2716',roughness:1});
 M.horse=new THREE.MeshStandardMaterial({color:'#b5874f',roughness:.8,bumpMap:wear,bumpScale:1});
@@ -52,9 +52,9 @@ ex(SAW,sector(1.10,1.15,UA0,UA1),M.alu,-.15,.17);ex(SAW,sector(0,1.15,UA0,UA1),M
 box(SAW,M.alu,1.0,1.2,-.43,-.3,-.22,-.14);box(SAW,M.alu,-1.2,-1.0,-.43,-.3,-.22,-.14);
 const PA=118*D,PR=.64;{const b=add(SAW,new THREE.BoxGeometry(.5,.07,.03),M.alu2,0,0,.15);b.position.set(Math.cos(PA)*.87,Math.sin(PA)*.87,.15);b.rotation.z=PA;cyl(SAW,M.chrome2,.03,.06,Math.cos(PA)*PR,Math.sin(PA)*PR,.145,16)}
 // cover (outer wall, pops off) with arrow decal + screws
-export const cover=new THREE.Group();SAW.add(cover);ex(cover,sector(0,1.15,UA0,UA1),M.alu,.17,.2);cyl(cover,M.alu2,.2,.05,0,0,.22,40);
-for(const a of[30,150,90])cyl(cover,M.chrome2,.04,.02,Math.cos(a*D)*.95,Math.sin(a*D)*.95,.205,16);
-{const s=new THREE.Shape();const a0=40*D,a1=120*D,R0=.78,R1=.9;s.absarc(0,0,R1,a0,a1,false);s.lineTo(Math.cos(a1+.12)*.84,Math.sin(a1+.12)*.84);s.lineTo(Math.cos(a1)*(R0-.05),Math.sin(a1)*(R0-.05));s.absarc(0,0,R0,a1,a0,true);s.closePath();const m=add(cover,new THREE.ShapeGeometry(s,24),M.dark,0,0,.201);m.castShadow=false}
+export const cover=new THREE.Group();SAW.add(cover);const CM=M.alu.clone(),CM2=M.alu2.clone(),CS=M.chrome2.clone();ex(cover,sector(0,1.15,UA0,UA1),CM,.17,.2);cyl(cover,CM2,.2,.05,0,0,.22,40);
+const screws=[];for(const a of[30,150,90])screws.push(cyl(S,CS,.04,.02,Math.cos(a*D)*.95,Math.sin(a*D)*.95,.205,16));screws.forEach(o=>{S.remove(o);SAW.add(o)});
+{const s=new THREE.Shape();const a0=40*D,a1=120*D,R0=.78,R1=.9;s.absarc(0,0,R1,a0,a1,false);s.lineTo(Math.cos(a1+.12)*.84,Math.sin(a1+.12)*.84);s.lineTo(Math.cos(a1)*(R0-.05),Math.sin(a1)*(R0-.05));s.absarc(0,0,R0,a1,a0,true);s.closePath();const CD=M.dark.clone();const m=add(cover,new THREE.ShapeGeometry(s,24),CD,0,0,.201);m.castShadow=false;window.CMS=[CM,CM2,CD,CS]}
 // blade: plate + 24 teeth with carbide tips, paint mark; and a blur disc for speed
 export const blade=new THREE.Group();SAW.add(blade);
 {const s=new THREE.Shape();const n=24;for(let k=0;k<n;k++){const a=k/n*Math.PI*2,da=Math.PI*2/n;const p=(r,b)=>[r*Math.cos(b),r*Math.sin(b)];if(k==0)s.moveTo(...p(.93,a));else s.lineTo(...p(.93,a));s.lineTo(...p(1.0,a+da*.12));s.lineTo(...p(.985,a+da*.45));s.absarc(0,0,.93,a+da*.6,a+da,false)}
@@ -145,17 +145,19 @@ function state(t){const p=PH(t),s=Sf(t),y=Yf(t),th=at(TH,t),w=WF(t),ba=at(BA,t);
  const os=offState(t);offc.visible=!bc&&os<1.6;offIn.rotation.x=os>0?2.2*os*os:0;offc.position.y=YB-(os>0?5*os*os:0);offc.position.z=.016+(os>0?.5*os:0);
  const bx0=Math.max(X0,s+.9),bx1=X0+BW;bridge.visible=!bc&&bx1>bx0+.002&&(os<=0);bridge.scale.x=Math.max(.001,bx1-bx0);bridge.position.x=(bx0+bx1)/2;
  if(bc){const g0=s-.88,g1=.6+.88;groove.scale.x=g1-g0;groove.position.x=(g0+g1)/2}
- hand.visible=!bc;
+ hand.visible=false;
  // trigger pull
  trig.position.x=w>.99||cutting(t)?-.55+.025:-.55;
  // cover: off 22.6-40.6
- const cv0=t<22.7?0:t<23.4?ss((t-22.7)/.7):t<40.5?1:t<41.2?1-ss((t-40.5)/.7):0;cover.position.set(cv0*.8,cv0*4.5,cv0*3);cover.rotation.x=-cv0*.6;cover.visible=cv0<.9;
+ // screws back out, then the cover fades away (no flying cover); reverse when it goes back on
+ const sc=t<22.75?0:t<23.25?ss((t-22.75)/.5):t<40.9?1:t<41.3?1-ss((t-40.9)/.4):0,cf=t<23.15?0:t<23.75?ss((t-23.15)/.6):t<40.4?1:t<40.95?1-ss((t-40.4)/.55):0;
+ screws.forEach((o,i)=>{o.position.z=.205+sc*.09;o.rotation.y=sc*12+i});cover.position.z=cf*.12;cover.visible=cf<.995;for(const m of window.CMS){m.transparent=cf>0;m.opacity=1-cf;m.depthWrite=cf<.5}for(const o of screws){o.visible=cf<.995}CS.transparent=cf>0;CS.opacity=1-cf;
  dustAt(t);
  return{th,s,y,w,p}}
 // ---------------- cameras: [t0,t1,from,to,ease,mode] mode 'w' world, 's' follows the saw (x)
 const f=(p,l,v=32)=>({p,l,f:v});
 const C=[
- [0,1.85,f([2.6,2.4,6.0],[1.0,0,-.4],34),f([3.3,2.3,5.8],[1.8,0,-.4],34),'','w',1.45],
+ [0,1.85,f([2.6,1.7,8.8],[.1,-.15,-.4],34),f([2.2,1.4,7.8],[.15,-.25,-.4],34),'','s',1],
  [1.85,2.9,f([3.6,.2,3.0],[3.4,-.35,0]),f([3.75,.1,2.6],[3.4,-.4,0]),'','w'],
  [2.9,4.9,f([-.2,1.9,5.6],[.1,.2,-.45],34),f([.1,1.8,5.3],[.1,.2,-.45],34),'','s',1.25],
  [4.9,7.05,f([1.3,-.1,3.4],[.5,-.35,0]),f([1.0,-.1,3.3],[.3,-.35,0]),'','s',2.4],
@@ -178,7 +180,7 @@ const C=[
  [43.4,46.5,f([4.3,-.3,3.4],[3.4,-.1,0]),f([4.1,-.4,3.0],[3.4,-.1,0]),'','w'],
  [46.5,48.6,f([1.4,.4,5.2],[3.1,0,-.3],34),f([2.0,.6,4.9],[3.2,0,-.3],34),'','w'],
  [48.6,51.3,f([4.4,-.8,2.6],[3.4,-.15,0]),f([4.2,-.6,3.2],[3.4,-.1,0]),'','w'],
- [51.3,DUR+.1,f([1.9,2.4,6.2],[.4,0,-.4],34),f([2.6,2.4,6.0],[1.0,0,-.4],34),'','w',1.45]];
+ [51.3,DUR+.1,f([2.2,1.6,6.0],[.6,-.1,-.3],34),f([2.6,1.7,8.8],[.1,-.15,-.4],34),'','s',1]];
 const V3=a=>new THREE.Vector3(...a);const ZK=window.ZK||1.8;
 function pose(t,s){const k=C.find(c=>t>=c[0]&&t<c[1])||C[C.length-1];const u0=cl((t-k[0])/(k[1]-k[0])),u=lp(u0,ss(u0),.5),m=(a,b)=>a.map((v,i)=>lp(v,b[i],u));
  let p=V3(m(k[2].p,k[3].p)),l=V3(m(k[2].l,k[3].l));p.sub(l).multiplyScalar(k[6]||ZK).add(l);if(k[5]=='s'){p.x+=s.s;l.x+=s.s;p.y+=s.y;l.y+=s.y}cam.up.set(0,1,0);
@@ -203,24 +205,24 @@ function arrow(t,a,b,p,d,len=170,lab='',ldx=0,ldy=-40,local=1){if(t<a||t>b)retur
  const sx=x-vx*(Ln+20),sy=y-vy*(Ln+20),ex_=x-vx*20,ey=y-vy*20;g.lineCap='round';for(const[c,w]of[['#1d1b16',30],[YE,20]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(sx,sy);g.lineTo(ex_-vx*20,ey-vy*20);g.stroke()}
  g.fillStyle=YE;g.strokeStyle='#1d1b16';g.lineWidth=5;g.beginPath();g.moveTo(ex_,ey);g.lineTo(ex_-vx*50-vy*34,ey-vy*50+vx*34);g.lineTo(ex_-vx*50+vy*34,ey-vy*50-vx*34);g.closePath();g.stroke();g.fill();if(lab&&u>.6){g.font=`italic 800 58px 'Liberation Sans',sans-serif`;const lw=g.measureText(lab).width/2+50;tx(lab,Math.max(lw,Math.min(W-lw,sx+ldx)),sy+ldy,58,'#fff','center',1)}g.globalAlpha=1}
 let CAP=[];export function setCaps(c){CAP=c}
-const SN=SNAPS.map(x=>x[0]);
+const SN=SNAPS.filter(x=>x[1]>1000).map(x=>x[0]);
 function over(t,st,tr){
  // hook (also the loop-in at the very end)
- const hk=(a,b)=>{big(t,a,b,'A SPRING SNAPS',W/2,330,104,OR);big(t,a+.05,b,'THIS GUARD SHUT',W/2,450,96)};
- hk(0,2.85);if(t>52.3)hk(52.3,DUR+1);
- for(const h of SN)if(t<3||(t>36&&t<39.0&&h>38))pop(t,h,'SNAP!',W/2+(t<3?190:0),t<3?1180:330,t<3?110:170);
- pill(t,3.0,4.85,'CIRCULAR SAW',260,OR);pill(t,3.0,4.85,'CUTS BOARDS',370,'#fff');tag(t,4.0,4.85,'TRIGGER',[-.55,1.2,-.5],-150,170);if(t>4.95&&t<6.4)arrow(t,4.95,6.4,[1.3,-.2,-.3],[1,0,0],170,'PUSH',-60,-50);
+ const hk=(a,b)=>{big(t,a,b,'CIRCULAR SAW',W/2,330,112,OR);big(t,a,b,'WHY DOES IT SNAP SHUT?',W/2,450,68)};
+ hk(-1,2.85);if(t>52.6)hk(52.6,DUR+1);
+ tag(t,1.95,2.85,'LOWER GUARD',lgp(1.08,-120,.08),-60,-260);for(const h of SN)if(t<3||(t>36&&t<39.0&&h>38))pop(t,h,'SNAP!',W/2+(t<3?190:0),t<3?1180:330,t<3?110:170);
+ pill(t,3.0,5.3,'CUTS BOARDS',260,OR);if(t>4.2&&t<5.4)arrow(t,4.2,5.4,[-.55,1.12,-.5],[0,1,0],150,'SQUEEZE',0,-40);if(t>5.4&&t<6.9)arrow(t,5.4,6.9,[1.3,-.2,-.3],[1,0,0],170,'PUSH',-60,-50);
  pill(t,7.35,8.6,'LET GO',260,'#fff');big(t,8.65,9.6,'STILL SPINNING',W/2,360,104,OR);tag(t,9.7,10.65,'GUARD',lgp(1.08,-95,.08),-110,-300);
- pill(t,11.0,15.8,'GUARD NOT COVERING',260,'#d8322a',2);if(t>12.8)arrow(t,12.9,15.8,[-1.3,.3,0],[-1,0,0],190,'WALKS BACKWARD',0,-60);
+ pill(t,11.0,15.8,'GUARD NOT COVERING',260,'#d8322a',2);pill(t,11.0,15.8,'ILLUSTRATION',1240,'#fff',0,44);tag(t,11.3,12.8,'CUTS THE BENCH',[st.s-.55,YT+.01,.05],-40,-250,0);if(t>12.8)arrow(t,12.9,15.8,[-1.3,.3,0],[-1,0,0],190,'WALKS BACKWARD',0,-60);
  tag(t,16.4,18.2,'LOWER GUARD',lgp(1.08,-60,.08),110,-300);if(st.th>3)arrow(t,18.6,20.9,[X0-st.s,-.55,.1],[-1,0,0],170,'WOOD PUSHES IT',-40,90);
  big(t,21.0,22.6,'HOW DOES IT',W/2,330,120);big(t,21.4,22.6,'SNAP BACK?',W/2,460,120,OR);
- pill(t,22.8,24.45,"ILLUSTRATION: DON'T OPEN A REAL SAW",260,'#fff',0,40);
+ pill(t,22.0,39.0,"ILLUSTRATION: DON'T OPEN A REAL SAW",1240,'#fff',0,44);
  tag(t,24.9,27.3,'RING',lgp(.25,-40,.13),130,-280);curl(t,25.8,27.3,'',1,230,-60,[0,0,.13],1,Math.PI/2);
- tag(t,27.8,28.9,'COIL SPRING',[Math.cos(200*D)*.45,Math.sin(200*D)*.45,.15],-60,-300);tag(t,28.95,30.1,'SPRING END: SAW',[Math.cos(PA)*PR,Math.sin(PA)*PR,.16],-40,-260);tag(t,30.15,32.1,'SPRING END: GUARD',lgp(.26,-90+28.6,.15),120,-330);
+ pill(t,27.75,29.55,'ON MANY SAWS',260,'#fff');tag(t,28.15,29.55,'COIL SPRING',[Math.cos(200*D)*.45,Math.sin(200*D)*.45,.15],-60,-300);tag(t,30.0,31.0,'SPRING END: SAW',[Math.cos(PA)*PR,Math.sin(PA)*PR,.16],-40,-260);tag(t,31.05,32.1,'SPRING END: GUARD',lgp(.26,-90+28.6,.15),120,-330);
  pill(t,32.6,35.7,'WINDS TIGHTER',260,OR);if(t>33.2)curl(t,33.3,35.7,'',1,250,-60,[0,0,.15],1,Math.PI/2);
  pill(t,37.05,38.3,'SLOW MOTION',260,'#fff');
- pill(t,41.45,45.9,'SAFETY GLASSES',260,'#2fb35a',1);pill(t,42.35,45.9,'NEVER WEDGE IT OPEN',370,'#d8322a',2);pill(t,43.7,45.9,'LET THE BLADE STOP',480,'#2fb35a',1);
- tag(t,47.6,50.9,'COVERED BY ITSELF',lgp(1.08,-100,.08),-80,-330);
+ pill(t,40.45,41.85,'SAFETY GLASSES',260,'#2fb35a',1);pill(t,41.9,43.4,'NEVER WEDGE IT OPEN',260,'#d8322a',2);pill(t,43.45,46.45,'STICKS? UNPLUG + FIX',260,'#d8322a',2);
+ big(t,46.8,51.25,'GUARD NOT SNAP SHUT?',W/2,330,70);big(t,47.6,51.25,'TELL ME BELOW',W/2,450,104,OR);
  let c=null;for(const x of CAP)if(tr>=x[0]-.02&&tr<x[1])c=x;if(c){g.font="800 72px 'Liberation Sans',sans-serif";const w=g.measureText(c[2]).width+70;g.fillStyle='rgba(10,12,16,.55)';g.beginPath();g.roundRect(W/2-w/2,1380,w,100,30);g.fill();tx(c[2],W/2,1452,72,'#fff','center',0,800)}}
 export function seek(tr){let t=53.5;for(let i=1;i<WA.length;i++)if(tr<=WA[i][1]){const[a0,b0]=WA[i-1],[a1,b1]=WA[i];t=a0+(a1-a0)*(tr-b0)/(b1-b0);break}const s=state(t);pose(t,s);r.shadowMap.autoUpdate=true;draw();g.clearRect(0,0,W,H);g.drawImage(r.domElement,0,0);const v=g.createRadialGradient(W/2,H*.48,H*.3,W/2,H*.5,H*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);over(t,s,tr)}
 window.isBlur=t=>false;window.WA=WA;window.OPENER={DURATION:RDUR,seek,setCaps,jpg:()=>cvs.toDataURL('image/jpeg',.93),ready:true};
