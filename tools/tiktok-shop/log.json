@@ -729,6 +729,18 @@
    "narration": "Open gap at the baseboard? / The Sili Gun... no rod out the back. / Under forty-six dollars. Tap the link below. (voice2.wav, Edward, speed 1.0, 7.59 s, parts 0-1.46, 1.94-4.08, 4.44-7.17; 18 words, 2.5 words/s; not yet transcribed: Speko returned it inline with no synthesis_id)",
    "audrey": "pictures: still2.jpg 7.0 PASS, still3.jpg 7.3 PASS (two fresh reviewers, one per picture)",
    "result": "NOT SCHEDULED. Dec 30 9:24 AM run: TikTok Studio Posts shows no scheduled shop video (today 6 PM, Dec 31 6 AM and 6 PM all empty). Flow shows 4 credits (Omni needs 24; next 50 about 10:22 PM), so no clip (README: under 24 = free work only). Wed Dec 30 6 PM shop slot EMPTY. Free work: caulk gun picture upgraded with two free Flow edits (straight nozzle, plunger disc, open cracked joint ahead of the nozzle as the problem, fingers on the trigger): still3.jpg 7.3 raw, accuracy PASS, preflight still GO; new.json points at it and prompts.py start passes on a copy; new problem-first narration voice2.wav; inspiration logged. Pictures 2, clips 0. Next run (10:24 PM): Mighty Bar take 2 per its KIT.md, then the caulk gun take from still3.jpg (KIT.md top)."
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "6AM",
+   "product": "The Mighty Bar keychain pry bar",
+   "product_id": "1729411562797633646",
+   "prompt_id": "mightybar-box-tape-use2",
+   "first_try": false,
+   "result": "FAILED before Audrey (Dec 30, 10:24 PM run): take 2 (24 credits, Omni 8 s 720p) from still_box.jpg with the colour-lock prompt. Bar stayed silver and 1.3x a key, motion_check PASS 100%, but at 4.5-5.0 s Omni redrew the box edge and tape strip and a loose tape square appeared (magic result, 2nd take in a row). Clip banned, magic-result times 2, prompts.py now refuses tape peel/lift use shots. Remaining 28 credits go to the SILIGUN caulk gun (siligun-baseboard-bead) for Dec 31 6 AM.",
+   "inspiration": "reused from Dec 30 run (Testedby2: problem line on screen in second 1, box in frame)",
+   "script_source": "script tool not reachable (Symphony not signed in, Dec 30)",
+   "narration": "voice_box_final.wav (not used)"
   }
  ],
  "sellers": {

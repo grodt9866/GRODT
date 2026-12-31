@@ -203,10 +203,10 @@
    "id": "magic-result",
    "stage": "cut",
    "auto": false,
-   "times": 1,
+   "times": 2,
    "last": "2026-12-30",
-   "what": "The job's result appeared by magic: a fully formed tape flap popped up beside the tip in about 3 frames, no visible slide under the tape, then about 5 s of near-frozen hold (Mighty Bar, Dec 30)",
-   "do": "Prompt the job slowly across the whole clip: 0-3 s the tip slides under the tape edge, 3-6 s the tape lifts along the bar, 6-8 s the flap is pulled back; the tape moves only where the tip touches it. Check the result frame by frame at 8 fps"
+   "what": "The job's result appeared by magic: a fully formed tape flap popped up beside the tip in about 3 frames, no visible slide under the tape, then about 5 s of near-frozen hold (Mighty Bar, Dec 30); take 2 (Dec 30, 10:30 PM): the tape stayed put to 4.5 s, then the whole box edge and tape strip jumped to a new place and a loose tape square appeared on bare cardboard",
+   "do": "Prompt the job slowly across the whole clip: 0-3 s the tip slides under the tape edge, 3-6 s the tape lifts along the bar, 6-8 s the flap is pulled back; the tape moves only where the tip touches it. Check the result frame by frame at 8 fps. Twice now on a tape peel: prompts.py refuses a use shot where the worked material peels, tears or lifts"
   }
  ],
  "banned_clips": [
@@ -294,6 +294,11 @@
    "sha256": "410d3a30cfb843ce2feedbd911dcee3d66bae858b53bad37b73ec710445ade25",
    "clip": "clip.mp4",
    "why": "Mighty Bar box-tape take Dec 30: bar turned near-black gunmetal from 2.15 s, tape flap appeared by magic; Audrey 5.0 accuracy FAIL"
+  },
+  {
+   "sha256": "a5f7796db211a254ce7f211b7b2248180c8306d080a32447f6bf3b9157f3c2a4",
+   "clip": "raw.mp4",
+   "why": "Mighty Bar box-tape take 2, Dec 30 10:30 PM: scene jump at 4.5-5.0 s (box edge and tape strip move, loose tape square appears); bar colour and size held"
   }
  ]
 }

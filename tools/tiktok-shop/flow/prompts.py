@@ -38,6 +38,8 @@ def check(t):
     bad+=["still prompt is missing: "+w for r,w in STILL if not re.search(r,s)]
     if re.search(USE,m) and not re.search(r"(colou?r|finish)[^.]{0,80}(same|unchanged|never (darker|changes))",m):  # Mighty Bar, Dec 30: the bar turned black as it did its job
         bad.append("motion prompt shows the product doing a job but doesn't lock its colour and finish ('the same colour in every frame, never darker')")
+    if re.search(USE,m) and re.search(r"\b(peel(s|ing)?|tears?|rips?)\b|tape (lifts|lifting|rides up)",m):  # Mighty Bar, Dec 30: two takes, the tape popped up by magic, then the whole box and tape strip jumped mid-clip
+        bad.append("motion prompt makes the thing the product works on peel, tear or lift (tape): Omni redrew the scene in both Mighty Bar takes (Dec 30). Pick a job where nothing the product touches changes shape, or another product")
     for r,ok,w in NEVER:
         for h in re.finditer(r,m):
             if not re.search(ok,m[:h.start()]): bad.append(f"motion prompt asks for {w}: '...{m[max(0,h.start()-30):h.end()+15]}...'")

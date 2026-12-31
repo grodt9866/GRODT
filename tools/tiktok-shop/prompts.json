@@ -427,6 +427,35 @@
    },
    "still_score": 7.8,
    "format": "one-clip",
+   "score": null,
+   "accuracy": "fail",
+   "motion": 100.0,
+   "fails": [
+    "magic-result"
+   ],
+   "lesson": "Colour lock WORKED: the bar stayed bright matte silver and 1.3x a key in every frame, motion 100%, 0-4.5 s is a clean real slide of the tip under the tan tape. But at 4.5-5.0 s Omni redrew the scene: the box edge and tape strip jumped and a loose tape square appeared on bare cardboard (magic result, second take in a row). Never reviewed (accuracy fail on frames). Keep: still_box.jpg, the colour-lock wording. Change: no peel/lift of tape (prompts.py now refuses it); if the bar is tried again, use a job where nothing changes shape (tip resting under a staple? no: staple moves too) or move on",
+   "views": null,
+   "avg_watch_s": null,
+   "clicks": null,
+   "orders": null
+  },
+  {
+   "id": "siligun-baseboard-bead",
+   "product": "SILIGUN compact caulking gun",
+   "model": "Omni 1.2 Flash",
+   "based_on": "tape-deck",
+   "changed": "new product (Kai's TikTok pick #3, caulking gun) in the SELL IT use format: lays one bead along a baseboard joint, seen from behind and above so the side badge never shows; Dec 30 9:24 AM run: start picture now still3.jpg (two Flow edits: straight 45-degree nozzle, plunger disc in the tube's back end, open cracked joint ahead of the nozzle as the problem, fingers on the trigger), Audrey 7.3 PASS",
+   "still_prompt": "Casual vertical phone photo, a worker's point of view from just behind and above his right hand, looking down along this exact compact caulking gun at an unfinished inside corner where a white painted baseboard meets a white wall, in a room under renovation, soft daylight. The top 40 percent of the picture is only the plain, softly out-of-focus white wall, nothing on it. One hand in a grey work glove wraps the black pistol grip, index finger resting on the black trigger. Same product as the reference photo: a short black cylinder housing about 4 inches long with a yellow ring at the back and a black latch on top, a white plastic 10 oz caulk tube (about 2 inches across) passing straight through the housing, its open white back end sticking out behind, its white cone nozzle in front. The nozzle tip touches the joint between the baseboard top and the wall, and a short smooth white caulk bead about 2 inches long already runs along the joint behind the tip. The camera sees the TOP and BACK of the gun: the side logo badge is turned away from the camera and fully hidden, so no lettering is visible anywhere; the tube is plain white with no label. True to size, the whole gun about as long as the glove. Natural light, slight phone grain, realistic. No other tools, no other text, no logos, no face. [EDIT, same picture:] Small change only: make the yellow tab below the yellow ring plain solid yellow with no printing, no letters and no marks on it, and make the side of the black housing plain matte black with no badge outline. Also make the caulk bead a neat thin smooth white line lying exactly in the joint where the top of the baseboard meets the wall, running back from the nozzle tip about 2 inches, no blob. Keep everything else exactly the same. Logo badge not covered by fingers but turned away and hidden. [EDIT 2:] straight tapered nozzle, 45-degree tip in the joint, thin matte bead, black plunger disc just inside the tube's back rim. [EDIT 3:] to the left of the tip an open uneven dark gap with cracked old caulk; a short fresh bead behind the tip, unsealed gap beyond it; index and middle fingers on the trigger, five countable fingers.",
+   "motion_prompt": "Handheld phone video, one continuous shot, 8 seconds, real speed. The camera steps slowly sideways along the baseboard with the hand, a natural small handheld bob for the whole clip, start to end, and the light stays steady and the same. 0 to 3 seconds: the open cracked gap in the joint ahead of the nozzle is clearly visible; the gloved hand holds the trigger steadily squeezed and draws the caulking gun slowly to the left along the joint, the nozzle tip staying in the joint between the baseboard top and the wall. 3 to 6 seconds: a smooth even white bead comes out of the cut nozzle tip and lies in the joint behind it and fills and covers the open crack, growing only at the tip, at ordinary caulking speed. 6 to 8 seconds: the hand keeps moving and the bead behind is now about 6 inches long, neat and even. The caulking gun stays the same side to the camera the whole time, no turning or rotation, rigid and unchanged: black housing, yellow ring, black hook on top, white tube, the same colour and finish in every frame, never changes, with no lettering; the trigger does not move. Nothing appears suddenly. The wall and floor stay the same. The scene never freezes. No added text, no people, no face, no speech, only quiet room sound and a soft caulk squeeze.",
+   "still": "still3.jpg",
+   "fit": {
+    "pieces": 1,
+    "rigid": true,
+    "parts_move_in_clip": false,
+    "small_print": "hidden"
+   },
+   "still_score": 7.3,
+   "format": "one-clip",
    "open": true,
    "score": null,
    "accuracy": null,
