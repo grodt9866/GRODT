@@ -69,3 +69,11 @@ Object.assign(BG,{
   let m=rc(-10,1420,1420,510,'#54718c',0)+`<ellipse cx="700" cy="1720" rx="720" ry="170" fill="#7a2f3a" stroke="${O}" stroke-width="6"/><ellipse cx="700" cy="1720" rx="620" ry="135" fill="none" stroke="#e0b765" stroke-width="9"/>`;
   return{base:b,mid:m,fg:rc(790,1330,560,44,'#7a4a2a',8,7)+rc(820,1370,500,300,'#94603a',4,7)+rc(850,1400,200,240,'#7f5030',4)+rc(1090,1400,200,240,'#7f5030',4)+q('M1150 1330 v-50 h110 v50z','#fff')+q('M1138 1286 h134 v-22 h-134z','#fff')}},
 });
+// boat parade on the bay: day, skyline, three boats (one in front of him)
+BG.boats=(o={})=>{const c=o.cols||['#d50a0a','#34302b'];let b=sky('#3f9be0','#8fcbf2','#e8f6fd')+cloud(180,560,1.2)+cloud(1080,470,1)+blocks(['#e9d9b8','#cfe0ea','#f2c9a8','#b8cfdc'],960,12,[-20,1400]);
+ const bt=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})">${q('M-190 0 H200 L150 90 H-150Z','#fff',7)}${q('M-190 26 H188 L176 50 H-180Z',c[0],0)}${rc(-90,-80,150,80,'#cfe0ea',10,7)}<path d="M80 0 V-190" stroke="#111" stroke-width="10"/>${q('M84 -190 L170 -160 L84 -130Z',c[0],6)}</g>`;
+ let m=rc(-10,1340,1420,590,'#2f8fc4',0);const r=rnd(7);for(let i=0;i<46;i++){const y=1365+r()*540;m+=`<path d="M${r()*1400} ${y} q22 -14 44 0 q22 14 44 0" stroke="#bfe6f8" stroke-width="${4+(y-1340)/110}" fill="none" stroke-linecap="round"/>`}m+=bt(190,1370,.75)+bt(1190,1390,.95);
+ return{base:b,mid:m,fg:q('M60 1640 H1340 L1220 1900 H190Z','#fff',11)+q('M72 1690 H1328 L1310 1745 H96Z',c[0],0)+rc(40,1606,1320,44,c[1],16,9)}};
+
+// storm over a wet rooftop: same sky and skyline as storm, no field
+BG.stormroof=()=>{const o=BG.storm(),r=rnd(23);let m=rc(-10,1400,1420,60,'#59607a',0)+rc(-10,1455,1420,480,'#2b3047',0,8);for(let y=1530;y<1920;y+=95)m+=`<path d="M0 ${y} H1400" stroke="#1d2136" stroke-width="7"/>`;for(let i=0;i<9;i++)m+=`<ellipse cx="${r()*1400}" cy="${1530+r()*360}" rx="${90+r()*90}" ry="${14+r()*14}" fill="#6a78b8" opacity=".5"/>`;m+=rc(60,1230,210,200,'#6b7290',8)+[0,1,2,3].map(i=>rc(80,1255+i*42,170,20,'#434966',4,4)).join('')+rc(1150,1290,190,140,'#4d5470',8)+q('M1130 1290 L1245 1230 L1360 1290Z','#7a4a4a',7);return{base:o.base,mid:m}};

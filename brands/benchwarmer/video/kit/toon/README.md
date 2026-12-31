@@ -8,8 +8,14 @@ RULES
 2. Places in bg.js: stadium (night or day, crowd in team colors, `post`), city (seattle, sf, chicago, dallas), street, locker, tunnel, storm, combine, trophy (empty case), office, home (day or `dark`). Add new ones the same way: base, A and B (crowd halves), mid (ground), fg (in front of people). Layers behind people are softly blurred and the crowd is dimmed, so the people stand out. Add at least one new place a week.
 3. PEOPLE: round head, dot eyes, thick outline, line arms, round mitts. Never fingers, never a real logo or likeness. Jersey, team colors and number on every fan and player.
 4. Something moves in every frame: crowd bobbing, camera easing in on each cut, the body acting out the joke. One big idea per scene. Nothing stands behind a face (no goalpost through the head).
-5. WORDS: 2-4 word captions at y 372, the key word yellow, timed to Edward's words. One big number or board under it at most.
+5. WORDS: 2-4 word captions at y 372, the key word yellow, timed to Edward's words. Under them, ALWAYS a stat graphic from `numbers.js` (Kai, Dec 31, 2026: "not enough numbers on the screen"): see NUMBERS ON SCREEN in the playbook.
 6. Voice, music, sound check, "he" and slander rules: unchanged, see the playbook.
+
+NUMBERS (`numbers.js`, Dec 31, 2026; for every Short): `NUM.score, count, tiles, strip, gauge, bars, table, stack`. Return them as a shot's `u`. A different kind each beat. Model: `films/BW-2026-12-31-noon.js` (Name the Player #1: 9 places, 25+ numbers, 7 kinds; insert before the player in scenes.js).
+- Start a counter near its true value or at a true earlier value (21-3 at the half, then 28-3), never rest on a false one ("ROUND 1"). Hold the final number at least 0.8 s.
+- Red = bad number, yellow = good or record. Heads stay below the graphic (feet 1760-1780, s 1.05-1.15); go small (.72) for a low point and big (1.3-1.6) for a high.
+- "None of them ever won one" claims: check every player's backup years too (Chris Redman has a ring).
+- `BG.boats` (boat parade) and `BG.stormroof` (3-2-1 without a football field) are new places. The side desk in `BG.office` covers him on the right: keep him left of x 560.
 
 STAT PLAYS (`stats.js`; Kai, Dec 30, 2026: "fine tune any animations for like interceptions, or like making an animation for a different stat is going to be important"). **APPROVED, all nine (Kai, Dec 30, 2026, after watching the reel: "Those are good"). Use them from now on.** Reel: `film.html?f=stats`, sound `cues-stats.json`.
 - `STAT.int` one interception, `picks` 2-5 in a game (o.n), `fumble`, `sack`, `td` (o.n for several), `rush` and `pass` yards (o.v), `drop`, `kick` (needs BG.stadium post:1, postx:1022). Shot: `[start, ()=>BG..., t=>STAT.int(t,{us:{...looks},them:{...looks}})]`; lengths are in the comments.

@@ -7,3 +7,5 @@ Made Dec 31, 2026 after Kai watched the old Barry Sanders video: "I want more of
 5. Sound: `sound.py` writes cues.json, then `../../mix.py cues.json vo.wav`, loudnorm -14.5.
 Listen/transcribe before drawing: "tiny" and "that fax shocked" were heard wrong and got re-voiced.
 Fixed after Audrey's first look (7.5): three football fields in a row (moved one to the school and a team bus), tacklers drawn over his legs, a title called a "record", eleven kids on screen for only 0.3 s, props arriving before the word. Watch for all five.
+
+FULL FILM (Dec 31, 2026): `long.js` is now the whole Barry Sanders video (5:21, 31 voice clips, about 65 shots, approved 8+, YouTube J0nb_EjfauY). Places load one at a time, so use this folder's `render.mjs` (it waits for each seek) and at most 2 render processes on a small machine. Check for the same place in two scenes in a row all the way to the last frame.
