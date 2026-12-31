@@ -1,0 +1,663 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "Ten days apart, the Eagles played two thirty-nine to thirty-eight games. They won one.",
+   "start": 0.0,
+   "end": 5.59
+  },
+  {
+   "i": 1,
+   "text": "Week five, London. Up one. All they had to do was hold eight seconds. A fifty-three-yard return. A fifty-seven-yard field goal.",
+   "start": 6.09,
+   "end": 14.535
+  },
+  {
+   "i": 2,
+   "text": "Week nine. The Giants sack them seven times. First Giants win in Philly since twenty thirteen.",
+   "start": 15.035,
+   "end": 21.176
+  },
+  {
+   "i": 3,
+   "text": "Thanksgiving. Down twenty-one in Dallas... and they win on a fifty-nine-yarder. Biggest Thanksgiving comeback ever.",
+   "start": 21.626,
+   "end": 28.533
+  },
+  {
+   "i": 4,
+   "text": "Ten days later, Arizona. Up fifteen. How do you lose to the three-and-nine Cardinals, on their fifth starting quarterback?",
+   "start": 29.083,
+   "end": 36.509
+  },
+  {
+   "i": 5,
+   "text": "Next, the three-win Colts. Shut out. At home.",
+   "start": 37.059,
+   "end": 40.512
+  },
+  {
+   "i": 6,
+   "text": "Week sixteen. Up three, four minutes left. Texans score with forty-six seconds left. Hot take... that Thanksgiving comeback hurt them. They haven't won since. Four and eleven. Follow for more.",
+   "start": 41.112,
+   "end": 53.741
+  }
+ ],
+ "words": [
+  {
+   "w": "Ten",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "days",
+   "t": 0.12,
+   "line": 0
+  },
+  {
+   "w": "apart,",
+   "t": 0.32,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 1.24,
+   "line": 0
+  },
+  {
+   "w": "Eagles",
+   "t": 1.32,
+   "line": 0
+  },
+  {
+   "w": "played",
+   "t": 1.58,
+   "line": 0
+  },
+  {
+   "w": "two",
+   "t": 1.88,
+   "line": 0
+  },
+  {
+   "w": "thirty-nine",
+   "t": 1.88,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "t": 2.6,
+   "line": 0
+  },
+  {
+   "w": "thirty-eight",
+   "t": 3.18,
+   "line": 0
+  },
+  {
+   "w": "games.",
+   "t": 3.54,
+   "line": 0
+  },
+  {
+   "w": "They",
+   "t": 4.7,
+   "line": 0
+  },
+  {
+   "w": "won",
+   "t": 4.72,
+   "line": 0
+  },
+  {
+   "w": "one.",
+   "t": 4.94,
+   "line": 0
+  },
+  {
+   "w": "Week",
+   "t": 6.16,
+   "line": 1
+  },
+  {
+   "w": "five,",
+   "t": 6.92,
+   "line": 1
+  },
+  {
+   "w": "London.",
+   "t": 7.84,
+   "line": 1
+  },
+  {
+   "w": "Up",
+   "t": 7.84,
+   "line": 1
+  },
+  {
+   "w": "one.",
+   "t": 8.68,
+   "line": 1
+  },
+  {
+   "w": "All",
+   "t": 8.76,
+   "line": 1
+  },
+  {
+   "w": "they",
+   "t": 8.94,
+   "line": 1
+  },
+  {
+   "w": "had",
+   "t": 9.06,
+   "line": 1
+  },
+  {
+   "w": "to",
+   "t": 9.2,
+   "line": 1
+  },
+  {
+   "w": "do",
+   "t": 9.36,
+   "line": 1
+  },
+  {
+   "w": "was",
+   "t": 9.52,
+   "line": 1
+  },
+  {
+   "w": "hold",
+   "t": 10.04,
+   "line": 1
+  },
+  {
+   "w": "eight",
+   "t": 10.98,
+   "line": 1
+  },
+  {
+   "w": "seconds.",
+   "t": 11.06,
+   "line": 1
+  },
+  {
+   "w": "A",
+   "t": 11.32,
+   "line": 1
+  },
+  {
+   "w": "fifty-three-yard",
+   "t": 11.9,
+   "line": 1
+  },
+  {
+   "w": "return.",
+   "t": 12.74,
+   "line": 1
+  },
+  {
+   "w": "A",
+   "t": 12.86,
+   "line": 1
+  },
+  {
+   "w": "fifty-seven-yard",
+   "t": 13.16,
+   "line": 1
+  },
+  {
+   "w": "field",
+   "t": 13.78,
+   "line": 1
+  },
+  {
+   "w": "goal.",
+   "t": 14.06,
+   "line": 1
+  },
+  {
+   "w": "Week",
+   "t": 15.16,
+   "line": 2
+  },
+  {
+   "w": "nine.",
+   "t": 15.16,
+   "line": 2
+  },
+  {
+   "w": "The",
+   "t": 15.96,
+   "line": 2
+  },
+  {
+   "w": "Giants",
+   "t": 16.12,
+   "line": 2
+  },
+  {
+   "w": "sack",
+   "t": 16.38,
+   "line": 2
+  },
+  {
+   "w": "them",
+   "t": 16.78,
+   "line": 2
+  },
+  {
+   "w": "seven",
+   "t": 17.06,
+   "line": 2
+  },
+  {
+   "w": "times.",
+   "t": 17.36,
+   "line": 2
+  },
+  {
+   "w": "First",
+   "t": 17.36,
+   "line": 2
+  },
+  {
+   "w": "Giants",
+   "t": 18.6,
+   "line": 2
+  },
+  {
+   "w": "win",
+   "t": 18.74,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 19.02,
+   "line": 2
+  },
+  {
+   "w": "Philly",
+   "t": 19.4,
+   "line": 2
+  },
+  {
+   "w": "since",
+   "t": 19.56,
+   "line": 2
+  },
+  {
+   "w": "twenty",
+   "t": 19.78,
+   "line": 2
+  },
+  {
+   "w": "thirteen.",
+   "t": 20.12,
+   "line": 2
+  },
+  {
+   "w": "Thanksgiving.",
+   "t": 21.92,
+   "line": 3
+  },
+  {
+   "w": "Down",
+   "t": 22.72,
+   "line": 3
+  },
+  {
+   "w": "twenty-one",
+   "t": 22.78,
+   "line": 3
+  },
+  {
+   "w": "in",
+   "t": 23.5,
+   "line": 3
+  },
+  {
+   "w": "Dallas...",
+   "t": 24.38,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "t": 24.58,
+   "line": 3
+  },
+  {
+   "w": "they",
+   "t": 24.68,
+   "line": 3
+  },
+  {
+   "w": "win",
+   "t": 24.86,
+   "line": 3
+  },
+  {
+   "w": "on",
+   "t": 25.12,
+   "line": 3
+  },
+  {
+   "w": "a",
+   "t": 25.44,
+   "line": 3
+  },
+  {
+   "w": "fifty-nine-yarder.",
+   "t": 26.7,
+   "line": 3
+  },
+  {
+   "w": "Biggest",
+   "t": 26.9,
+   "line": 3
+  },
+  {
+   "w": "Thanksgiving",
+   "t": 27.74,
+   "line": 3
+  },
+  {
+   "w": "comeback",
+   "t": 28.0,
+   "line": 3
+  },
+  {
+   "w": "ever.",
+   "t": 28.34,
+   "line": 3
+  },
+  {
+   "w": "Ten",
+   "t": 29.2,
+   "line": 4
+  },
+  {
+   "w": "days",
+   "t": 29.44,
+   "line": 4
+  },
+  {
+   "w": "later,",
+   "t": 30.12,
+   "line": 4
+  },
+  {
+   "w": "Arizona.",
+   "t": 31.1,
+   "line": 4
+  },
+  {
+   "w": "Up",
+   "t": 31.16,
+   "line": 4
+  },
+  {
+   "w": "fifteen.",
+   "t": 32.42,
+   "line": 4
+  },
+  {
+   "w": "How",
+   "t": 32.52,
+   "line": 4
+  },
+  {
+   "w": "do",
+   "t": 32.62,
+   "line": 4
+  },
+  {
+   "w": "you",
+   "t": 32.68,
+   "line": 4
+  },
+  {
+   "w": "lose",
+   "t": 33.1,
+   "line": 4
+  },
+  {
+   "w": "to",
+   "t": 33.2,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t": 33.48,
+   "line": 4
+  },
+  {
+   "w": "three-and-nine",
+   "t": 33.62,
+   "line": 4
+  },
+  {
+   "w": "Cardinals,",
+   "t": 33.84,
+   "line": 4
+  },
+  {
+   "w": "on",
+   "t": 34.18,
+   "line": 4
+  },
+  {
+   "w": "their",
+   "t": 34.94,
+   "line": 4
+  },
+  {
+   "w": "fifth",
+   "t": 35.08,
+   "line": 4
+  },
+  {
+   "w": "starting",
+   "t": 35.32,
+   "line": 4
+  },
+  {
+   "w": "quarterback?",
+   "t": 35.74,
+   "line": 4
+  },
+  {
+   "w": "Next,",
+   "t": 37.059,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "t": 37.62,
+   "line": 5
+  },
+  {
+   "w": "three-win",
+   "t": 37.78,
+   "line": 5
+  },
+  {
+   "w": "Colts.",
+   "t": 38.02,
+   "line": 5
+  },
+  {
+   "w": "Shut",
+   "t": 38.54,
+   "line": 5
+  },
+  {
+   "w": "out.",
+   "t": 39.22,
+   "line": 5
+  },
+  {
+   "w": "At",
+   "t": 39.54,
+   "line": 5
+  },
+  {
+   "w": "home.",
+   "t": 40.0,
+   "line": 5
+  },
+  {
+   "w": "Week",
+   "t": 41.18,
+   "line": 6
+  },
+  {
+   "w": "sixteen.",
+   "t": 41.2,
+   "line": 6
+  },
+  {
+   "w": "Up",
+   "t": 42.28,
+   "line": 6
+  },
+  {
+   "w": "three,",
+   "t": 42.44,
+   "line": 6
+  },
+  {
+   "w": "four",
+   "t": 43.2,
+   "line": 6
+  },
+  {
+   "w": "minutes",
+   "t": 43.34,
+   "line": 6
+  },
+  {
+   "w": "left.",
+   "t": 43.6,
+   "line": 6
+  },
+  {
+   "w": "Texans",
+   "t": 44.78,
+   "line": 6
+  },
+  {
+   "w": "score",
+   "t": 44.84,
+   "line": 6
+  },
+  {
+   "w": "with",
+   "t": 45.2,
+   "line": 6
+  },
+  {
+   "w": "forty-six",
+   "t": 45.44,
+   "line": 6
+  },
+  {
+   "w": "seconds",
+   "t": 45.8,
+   "line": 6
+  },
+  {
+   "w": "left.",
+   "t": 46.4,
+   "line": 6
+  },
+  {
+   "w": "Hot",
+   "t": 47.42,
+   "line": 6
+  },
+  {
+   "w": "take...",
+   "t": 47.42,
+   "line": 6
+  },
+  {
+   "w": "that",
+   "t": 48.18,
+   "line": 6
+  },
+  {
+   "w": "Thanksgiving",
+   "t": 48.3,
+   "line": 6
+  },
+  {
+   "w": "comeback",
+   "t": 48.64,
+   "line": 6
+  },
+  {
+   "w": "hurt",
+   "t": 49.16,
+   "line": 6
+  },
+  {
+   "w": "them.",
+   "t": 49.64,
+   "line": 6
+  },
+  {
+   "w": "They",
+   "t": 50.36,
+   "line": 6
+  },
+  {
+   "w": "haven't",
+   "t": 50.48,
+   "line": 6
+  },
+  {
+   "w": "won",
+   "t": 50.8,
+   "line": 6
+  },
+  {
+   "w": "since.",
+   "t": 50.96,
+   "line": 6
+  },
+  {
+   "w": "Four",
+   "t": 52.0,
+   "line": 6
+  },
+  {
+   "w": "and",
+   "t": 52.04,
+   "line": 6
+  },
+  {
+   "w": "eleven.",
+   "t": 52.18,
+   "line": 6
+  },
+  {
+   "w": "Follow",
+   "t": 52.8,
+   "line": 6
+  },
+  {
+   "w": "for",
+   "t": 53.14,
+   "line": 6
+  },
+  {
+   "w": "more.",
+   "t": 53.36,
+   "line": 6
+  }
+ ]
+}
