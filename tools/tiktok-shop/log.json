@@ -758,6 +758,23 @@
    "inspiration": "Dec 30 run: Gus91's paid SILIGUN video opens on an old long gun with its rod beside the compact one, then the demo. Nothing copied",
    "script_source": "script tool not reachable (Symphony not signed in, Dec 30)",
    "result": "NOT SCHEDULED: product SOLD OUT. Take 1 (24 credits, Omni 8 s 720p) looked accurate on my frame check (not sent to Audrey), but the showcase shows SILIGUN 'Sold out / Unavailable' and the listing 'Out of stock' (read 10:33 PM Dec 30), so no product link is possible. Cut ready (final_take1.mp4) for when it is back in stock: then re-read the price (showcase showed $23.47, listing $45.89: re-voice if it changed), run preflight cut, Audrey, both checks. Flow 4 credits left; next 50 about 10:22 PM Dec 31. Thu Dec 31 6 AM and 6 PM shop slots EMPTY."
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "6AM (prep)",
+   "product": "WARSUN T7 EDC flashlight",
+   "product_id": "1729541227726476256",
+   "prompt_id": "warsun-t7-sink-leak",
+   "first_try": null,
+   "scene": "dark under-sink cabinet at night, P-trap dripping into a puddle, lit only by the flashlight (still3.jpg)",
+   "motion": "camera steps forward a little, hand tips the light from trap to puddle and back while drops fall",
+   "motion_check": null,
+   "hook": "Can't find the leak?",
+   "narration": "Can't find the leak? / Six seventy-five lumens, right on it. / Two-pack, under forty bucks. Tap the link below. (voice_edward.wav)",
+   "seed": null,
+   "inspiration": "TikTok search 'warsun t7 flashlight' (watch-only, Dec 31): top results are paid partnerships opening on size/thinness ('A flashlight as thin as...', 'This little light packs...'); counts not shown. Learned: lead with one clear job instead; nothing copied",
+   "script_source": "written by Claude (Symphony script tool not signed in as of Dec 30; not retried this run)",
+   "result": "NOT SCHEDULED. Dec 31 9:24 AM run: TikTok Studio Posts shows nothing scheduled (Dec 31 6 PM, Jan 1 6 AM and 6 PM all empty). Flow 4 credits (Omni needs 24; next 50 about 10:22 PM), so no clip; SILIGUN still Sold out in the showcase, so its ready cut can't be linked. Dec 31 6 PM shop slot EMPTY; Kai notified. Free work: WARSUN seller check PASS; 3 pictures (v1 6.3, still2 6.3, still3 7.3 accuracy PASS), preflight still GO; new.json passes prompts.py on a copy; Edward narration made. Stopped: credits under 24 and no free fix left. Next run (10:24 PM): WARSUN take 1 from redo/2027-01-01-flashlight/KIT.md for Fri Jan 1 6 AM; re-read the pack/price first."
   }
  ],
  "sellers": {
@@ -874,6 +891,12 @@
    "price": "45.89, free shipping, no crossed-out price (read Dec 30 7:15 AM)",
    "seller_check": "PASS",
    "note": "Checked Dec 30, 2026 7:15 AM: sold by SILIGUN (Unique Solutions USA Inc, Flushing NY), shop 4.4, 28.7K sold, 84% positive; item 4.5 (1.6K reviews, 120 one-star), 21.5K sold. Branded patented product at a normal price for the brand. No AI ban seen on the listing. Logo badge on both sides of the housing: show it from behind/above (badge hidden). Use only listing claims: no push rod out the back, anti-drip, 12:1, 10 oz plastic tubes."
+  },
+  "1729541227726476256": {
+   "product": "WARSUN T7 EDC flashlight (2-pack on the listing)",
+   "price": "39.99 2-Pack, free shipping, no crossed-out price; 1-Pack unavailable; showcase shows 14.39 (read Dec 31 9:30 AM)",
+   "seller_check": "PASS",
+   "note": "Checked Dec 31, 2026 9:30 AM: sold by WARSUN (Ningbo Mingwo Import and Export Co., Ltd., Ningbo), shop 4.6, 154.4K sold, 15.8K followers, 90% positive; item 4.7 (5.0K reviews), 64.5K sold. Brand seller, normal price for a 675 lm EDC light. No AI ban seen on the listing. Listing notes the old BOGO promo ended: say 2-pack only if the tagged option is the 2-pack. Print WARSUN T7 is on the front face: show the clip-side back only."
   }
  }
 }

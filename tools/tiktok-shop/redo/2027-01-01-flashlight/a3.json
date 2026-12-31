@@ -1,0 +1,62 @@
+{
+ "product-mismatch": {
+  "check": "Zoomed product crop beside the seller photo; count levers, clamps, seams, holes, caps. On the cut, look at 2 frames a second. Hands near a red trigger can grow a second red piece: crop the hand and trigger at 2 frames a second",
+  "ok": true,
+  "saw": "still3.jpg 4x crop beside seller_back_clip.jpg and seller_magnet.jpg: flat black bar ~4.4:1, steel clip with long oval slot, clip plate with 3 screws in a triangle at the lit end, one screw at the far end, thin white end-light strip; width ~1 in vs glove fingers. Fresh Audrey 7.3 raw, accuracy PASS"
+ },
+ "garbled-lettering": {
+  "check": "Brand badge spelled right in every frame at full zoom; turn small print away from camera or crop it out. On the finished cut, zoom the badge about 5 times a second while the product moves: a smear of half a second got past the review on Dec 26. Check EVERY print on the product, the small second one too (pencil neck, Dec 29: the clip's main STAGEEK was right, the tiny neck print read STAGGEK): crop it at 4x from the RAW clip every 0.5 s before Audrey Small print can't be left visible at all now (Mighty Bar engraving, Dec 29: still right, prompt spelled it, clip read 'Mlghty Bsr'): prompts.py refuses small_print 'visible'.",
+  "ok": true,
+  "saw": "WARSUN T7 print is on the front face, turned away (camera sees only the back); no lettering anywhere on the product at 4x; no text in frame (Audrey: a moulded ring mark on the left pipe, smooth it in the motion prompt)"
+ },
+ "hook-not-shown": {
+  "check": "Both things the hook compares are in one frame, and the picture alone makes the point with the sound off",
+  "ok": true,
+  "saw": "dark cabinet, water drop falling from the trap and a puddle on the cabinet floor, all lit by the flashlight in the same frame; top ~28% plain dark band for captions"
+ },
+ "bad-grip": {
+  "check": "Hand around the real handle, tool hanging naturally",
+  "ok": true,
+  "saw": "black-gloved right hand wraps the bar, four fingers and thumb natural, no extra fingers"
+ },
+ "finger-on-trigger": {
+  "check": "Index finger straight along the body, off the trigger, in every shot, except the shot where the tool is really running",
+  "ok": true,
+  "saw": "no trigger on this product; side button not shown, fingers wrap the body"
+ },
+ "looks-like-working": {
+  "check": "Either it really does its ordinary job in this shot (README, SHOW IT IN NORMAL USE), or it is held, carried or set down with its nose clear of any work surface. Never in between",
+  "ok": true,
+  "saw": "it is doing its ordinary listed job: end light on, lighting a dark under-sink cabinet (listing: car repairs, work light, main light and side COB light)"
+ },
+ "smoke-or-haze": {
+  "check": "Clear air in front of and around the product; crop, never pad with blur",
+  "ok": true,
+  "saw": "clear air: the solid visible ray of still2 removed; soft flood only on the trap and floor, nothing in front of the product"
+ },
+ "wrong-reference": {
+  "check": "Open the seller photo and look at it before using it",
+  "ok": true,
+  "saw": "opened seller_photo.jpg, seller_back_clip.jpg, seller_magnet.jpg and seller_size.jpg this run and compared side by side"
+ },
+ "missing-label": {
+  "check": "Keep the seller's label, same place and layout; make it small in frame instead of removing it",
+  "ok": true,
+  "saw": "brand print sits only on the front face; it is turned away so AI can't garble it, said in the voice and caption instead"
+ },
+ "unseen-side": {
+  "check": "Only angles the seller's photos show",
+  "ok": true,
+  "saw": "back clip side, as in the seller's Pocket Clip Design image and the back view in the Magnetic Base image"
+ },
+ "never-used": {
+  "check": "Name the shot where the product does its ordinary job in someone's hand, at real speed with an ordinary result (README, SHOW IT IN NORMAL USE). If Flow can't draw that accurately, a small plain product lifted and carried also passed (8.0-8.3); a big tool that only stands there never did",
+  "ok": true,
+  "saw": "the clip: gloved hand sweeps the lit flashlight slowly along the trap to the drip and puddle at real speed; ordinary result (you see the leak)"
+ },
+ "patched-product": {
+  "check": "One small fix at most. More than one wrong part: redo the still, or use the seller's own photo cut out (flow/scene.py), and compare the whole outline at 300% with the seller photo, foot and tabs included",
+  "ok": true,
+  "saw": "one Flow edit of still2.jpg changed only plumbing, light and leak; product outline unchanged (crops of still2 and still3 match)"
+ }
+}

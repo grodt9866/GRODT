@@ -1,0 +1,21 @@
+{
+ "id": "warsun-t7-sink-leak",
+ "product": "WARSUN T7 EDC flashlight",
+ "model": "Omni 1.2 Flash",
+ "based_on": "tape-deck",
+ "changed": "new product (Kai's TikTok pick, WARSUN T7) in the SELL IT use format: lights a dark under-sink cabinet and finds a drip; camera sees only the plain clip-side back, so the WARSUN T7 print on the front never shows; Dec 31 9:24 AM run: still3.jpg (Flow edit of still2: real P-trap, drip and puddle, soft flood, glowing end edge), fresh Audrey 7.3 raw, accuracy PASS",
+ "still_prompt": "Casual vertical phone photo at night, a worker's point of view looking into a dark open cabinet under a kitchen sink. The cabinet is almost black: there is NO other light, no room light, no daylight. The only light is the beam from this exact flashlight in the worker's gloved right hand at the lower right of the picture: light lands on a white PVC drain trap in the middle of the cabinet and on a small damp stain on the cabinet floor right under the trap joint; everything outside falls off into deep shadow. The top 35 percent is plain dark back wall, nothing on it. The product, same as the reference photo: one flat rigid matte black aluminium bar, 4.4 inches long and 1 inch wide, about as long as the gloved palm plus one finger, not longer; the camera sees only its plain black back, clip and screws fully visible, not covered by fingers: a short steel pocket clip with a long slot cut in it and a small steel plate held by three small screws in a triangle at the FRONT end, the end that points away from the camera toward the trap; the light comes out of that front end. One small screw at the back end. No lettering, no logo, no print anywhere on it. No shut-off valve in view, no other text or logos anywhere, no face. Phone grain, realistic. [EDIT:] standard P-trap (tailpiece, J-bend, trap arm to a wall pipe with a cover plate, nothing into the floor); a clear water drop hangs from the bottom of the J-bend over a small fresh glossy puddle; no solid ray in the air, a wide soft oval flood fading to dark; thin glowing edge of the end light shows at the front end; product, clip, screws, glove and hand unchanged.",
+ "motion_prompt": "Handheld phone video, one continuous shot, 8 seconds, real speed, at night inside a dark cabinet under a sink. The camera steps slowly forward a few inches toward the trap with a natural small handheld bob for the whole clip, start to end. 0 to 2 seconds: the gloved hand holds the flashlight still, its soft white flood on the white P-trap; a clear water drop forms at the slip nut on the bottom of the J-bend and falls into the small glossy puddle on the cabinet floor, making a tiny ripple. 2 to 5 seconds: the hand slowly tips the flashlight down a little so the soft oval of light slides from the trap down onto the puddle; the puddle shines; the next drop forms and falls. 5 to 8 seconds: the hand slowly tips the light back up along the J-bend to the dripping nut and holds there while another drop falls. The only light in the scene is the flashlight's end light and it always moves exactly with the flashlight; the shadows of the pipes move with it; the cabinet edges and the top band stay dark the whole time. The flashlight stays the same side to the camera the whole time: only its plain matte black back with the steel pocket clip, the long slot in the clip, three small screws in a triangle on the clip plate at the lit front end and one small screw at the back end; no turning, flipping or rotation, rigid and unchanged, the same size and colour in every frame, with no lettering anywhere. The pipes stay the same shape and smooth, with no marks or text on them. Nothing appears suddenly. The scene never freezes. No added text, no people, no face, no speech, only quiet room sound and soft drip sounds.",
+ "still": "redo/2027-01-01-flashlight/still3.jpg",
+ "fit": {
+  "pieces": 1,
+  "rigid": true,
+  "parts_move_in_clip": false,
+  "small_print": "hidden"
+ },
+ "stock": {
+  "read": "2026-12-31T16:30:00Z",
+  "in_stock": true,
+  "seen": "In stock (1.9K), Live; listing: 2-Pack $39.99 free shipping, 1-Pack unavailable"
+ }
+}
