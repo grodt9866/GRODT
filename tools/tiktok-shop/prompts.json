@@ -409,6 +409,34 @@
    "avg_watch_s": null,
    "clicks": null,
    "orders": null
+  },
+  {
+   "id": "mightybar-box-tape-use2",
+   "product": "The Mighty Bar keychain pry bar",
+   "model": "Omni 1.2 Flash",
+   "based_on": "tape-deck",
+   "changed": "take 2 of the box-tape use shot from the same passed still: motion prompt locks the bar's colour and finish and spreads the job over the whole 8 s (take 1 turned the bar black and popped a flap by magic)",
+   "still_prompt": "Casual vertical phone photo, close-up, a worker's point of view. Use the SAME tiny pry bar, the same split ring and the same two brass house keys as the second reference picture, at the SAME size relative to the keys: the pry bar is only about 1.25 times as long as one house key and narrower than a key blade. The top 40 percent of the picture is only a plain, softly out-of-focus grey garage wall, nothing else. Below it, the top front corner of a closed brown cardboard shipping box on a plywood workbench, sealed with one strip of clear 2-inch packing tape that runs over the front edge of the box. One hand in a worn tan leather work glove pinches the pry bar near its slot end between thumb and index finger, like holding a key to open a box, and the split ring with the two brass keys hangs down loosely below the hand from the bar's slot. The bar's short angled flat chisel tip is slid just under the end of the packing tape at the front edge of the box, the tape end starting to lift off the cardboard. Pry bar shape exactly like the first reference photo: one straight flat matte bead-blasted grey steel bar, a small rounded rectangular slot at the top end with the split ring through it, straight parallel sides, one short angled chisel tip with the angle on one side only. Show its PLAIN unmarked face toward the camera: bare steel, no engraving, no letters, no logo on the bar. The keys are plain brass with no text. Natural overcast light, slight phone grain, realistic, sharp focus on the tip, the tape and the keys. No other tools, no other text, no logos, no labels, no face. [EDIT, same picture:] Change ONLY the packing tape on the box: the top seam is fully covered by one clean, flat, tight strip of tan brown packing tape about 2 inches wide, running the whole length of the seam and folding down over the front edge of the box, smooth, uncut, not wrinkled, not lifted, so the box is clearly sealed shut. The tip of the pry bar touches exactly the edge of that tape where it folds over the front edge. Keep everything else exactly the same: the same glove, hand pose, pry bar size, shape and position, split ring, two keys, box, wall, light and framing. Do not make the pry bar any larger. [EDIT 2, same picture:] Small change only: the gloved thumb and index finger hold the pry bar just below its slot, so the whole bar, its slot and its tip are fully visible and not covered by fingers. The flat chisel tip sits low and flat right at the edge of the tan tape where it folds over the front edge of the box, with a tiny corner of tape just starting to lift at the tip. Keep the pry bar exactly the same size and length, about 1.3 times one key, do not make it larger. Keep everything else exactly the same: glove, split ring, two keys, box, tape, wall, light and framing.",
+   "motion_prompt": "Handheld phone video, one continuous shot, 8 seconds, real speed. The camera steps slowly forward toward the box with a natural small handheld bob for the whole clip, start to end, and the light stays steady and the same. 0 to 3 seconds: the gloved hand slowly slides the flat chisel tip of the small pry bar under the edge of the tan packing tape where the tape folds over the front edge of the cardboard box; the tip disappears a few millimetres under the tape. 3 to 6 seconds: the hand tilts the bar up a little and the tape lifts along the bar, peeling slowly back from the box edge only where the tip is under it, an ordinary peel at real speed. 6 to 8 seconds: the hand keeps lifting, the loose tape end rides up on the bar and the two brass keys swing gently on the split ring below. The pry bar is bright matte silver stonewashed steel, the same colour and finish in every frame, never darker, never black, never shiny; its plain face keeps the same angle to the camera the whole time, no turning or rotation, rigid and unchanged, never bends, the same small size as in the first frame, about 1.3 times as long as one key, with no lettering. The tape moves only where the tip touches it; nothing appears suddenly. The box, wall and bench stay the same. The scene never freezes. No added text, no people, no face, no speech, only quiet garage sound, a soft tape peel and key jingle.",
+   "still": "still_box.jpg",
+   "fit": {
+    "pieces": 1,
+    "rigid": true,
+    "parts_move_in_clip": false,
+    "small_print": "none"
+   },
+   "still_score": 7.8,
+   "format": "one-clip",
+   "open": true,
+   "score": null,
+   "accuracy": null,
+   "motion": null,
+   "fails": [],
+   "lesson": "",
+   "views": null,
+   "avg_watch_s": null,
+   "clicks": null,
+   "orders": null
   }
  ]
 }
