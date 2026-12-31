@@ -29,3 +29,6 @@ Audrey's notes from the torque wrench (first 5.5, then 7 raw, Dec 28):
 - The tool being explained must never be the thing that causes the damage (a plain bar snapped the stud instead).
 - A label ends at least 0.1 s before its shot does, and stays fully on screen to the last frame.
 - Hands: closed round fingertips, a palm, thumb and forearm, or keep the hand out of close-ups. Still the most fake-looking part.
+
+
+`samples-dec30/` (Dec 30 nightly samples, WAITING for Kai): `leak.js` two-storey cutaway (living room ceiling stain, joists, sloped drain + trap, bedroom, tub and shower) and `draft.js` window wall (trim comes off, gap, shims, foam, incense smoke). `base.js` = shared lights/materials, `over.js` = titles/chips/captions/cameras, `mixs.py` = music + synthetic sounds. Build in /home/claude/saw/three; `PAGE=leak CAPS=leak.caps.json node rend.mjs f1 range 0 570 1` (about 1 s a frame). Audrey's catches: every pipe must visibly join; never show foam spray near a flame.
