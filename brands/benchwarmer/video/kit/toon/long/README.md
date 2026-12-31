@@ -1,0 +1,9 @@
+# LONG VIDEOS IN THE TOON LOOK (1920x1080)
+Made Dec 31, 2026 after Kai watched the old Barry Sanders video: "I want more of his life", the dots are "looking terrible", "go with our animations instead". Rules: playbook `## long`, THE LIFE STORY COMES FIRST. This folder is Barry's new first two minutes: copy the way it works, never its places, jokes or lines. Kai hasn't approved the sample yet: check samples or ask before treating the look as final.
+1. Voice: one Speko clip per line with `timestamps: true`; save as `raw/raw_0.wav`, `raw_1.wav`... `asm.py` trims, joins and writes vo.wav plus `off.js` (where each clip starts).
+2. `long.js`: `W(clip, seconds in that clip)` is the film time of a word, so every action and caption is tied to a word. `shot(start, place, frame)`; `C(clip, [time, words])` = captions, key word in *stars*. Places are drawn for a 1920x1080 board; feet at about y 950; captions at the bottom.
+3. Files needed next to it: `../toon.js`, `../render.mjs`, `../OpenSans-800.woff2`, gsap.min.js, `bgw.js` (= `../bg.js` with BW=1920, BH=1080, and vx=960,n=18 in field()), `font.js` (`const FONT64='<base64 of the woff2>'`, so signs painted in a place use our font).
+4. Render in parts of about 20 s, TWO at a time (three ran out of memory): `W=1920 H=1080 node render.mjs "$PWD/film.html?a=0&b=20" fr range 0 20 30`. `a`/`b` load only the places that part needs.
+5. Sound: `sound.py` writes cues.json, then `../../mix.py cues.json vo.wav`, loudnorm -14.5.
+Listen/transcribe before drawing: "tiny" and "that fax shocked" were heard wrong and got re-voiced.
+Fixed after Audrey's first look (7.5): three football fields in a row (moved one to the school and a team bus), tacklers drawn over his legs, a title called a "record", eleven kids on screen for only 0.3 s, props arriving before the word. Watch for all five.
