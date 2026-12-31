@@ -1,0 +1,2 @@
+const fs=require('fs');global.window=global;global.gsap={parseEase:()=>x=>x};
+eval(fs.readFileSync('toon.js','utf8')+fs.readFileSync('bg.js','utf8').replace('window.BG=BG;','global.BG=BG;')+fs.readFileSync('stats.js','utf8')+fs.readFileSync('helpers.js','utf8')+fs.readFileSync('data.js','utf8')+fs.readFileSync('film.js','utf8')+';fs.writeFileSync("shots.json",JSON.stringify(SH.map(s=>[s[0],!!s[3]])))');
