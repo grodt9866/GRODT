@@ -18,7 +18,8 @@ assert noon in go(D + "13:00", hh=[run("Hard Hat: 17 13 * * *", D + "06:50")])[0
 assert noon not in go(D + "13:00", "2026-12-29 | noon | Torque wrench | IG")[0]          # logged
 assert noon in go(D + "13:00", "2026-12-28 | noon | x |")[0]                             # yesterday's line doesn't count
 r = [run("Hard Hat: short-noon", D + f"{h}:00", event="workflow_dispatch") for h in (13, 15, 17)]
-g, up = go(D + "19:00", hh=r); assert noon not in g and noon in up                       # three tries, then stop
+g, up = go(D + "19:00", hh=r); assert noon in g and not up                               # three failed tries: still going
+g, up = go(D + "19:00", hh=r * 4); assert noon not in g and noon in up                   # 12: a crash loop, stop
 b = ("bw", "short-noon", "2026-12-29", "noon"); P = lambda st: {"BW-2026-12-29-noon": {"platforms": st}}
 assert b in go(D + "13:00", posts=P({}))[0]                                              # Audrey never passed it
 assert b not in go(D + "13:00", posts=P({"tiktok": {"state": "scheduled"}}))[0]

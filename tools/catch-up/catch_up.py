@@ -3,13 +3,13 @@
 No Claude usage by itself: it reads the two brands' own records and starts the normal job again only when needed.
   Hard Hat finished    = topics.md has a line for that date and slot.
   Benchwarmer finished = posts.json shows the slot's post scheduled or published on a platform.
-A job is never restarted while one for it is running or queued, and at most MAX_TRIES times per slot.
+A job is never restarted while one for it is running or queued, and at most MAX_TRIES times per slot (3 until Dec 31, 2026; Kai: "Why do we stop making videos?").
 Env: GH_TOKEN, REPO, PRIVATE (clone of the private audrey repo), DRY_RUN=true to only print."""
 import datetime as dt, json, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
 
 DEN = ZoneInfo("America/Denver")
-MAX_TRIES = 3
+MAX_TRIES = 12     # really KEEP_H decides: one check every 2 hours for 30 hours
 WAIT_MIN = 150      # GitHub starts scheduled jobs up to 95 min late: give the normal run this long to appear
 KEEP_H = 30         # stop chasing a slot this long after its start
 FROM = "2026-12-27" # slots before this day are history

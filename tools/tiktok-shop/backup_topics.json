@@ -1,0 +1,6 @@
+{"about": "New 3D backup topics, used in order when no mech3d/<slug>/REDO.md is waiting (tools/catch-up/backups.py). Not in short.md's noon TOPICS.",
+ "topics": [{"slug": "adjustable-wrench", "topic": "how an adjustable wrench holds its size"},
+            {"slug": "caulk-gun", "topic": "how a caulk gun pushes only when you squeeze"},
+            {"slug": "door-latch", "topic": "how a door latch springs back by itself"},
+            {"slug": "faucet-cartridge", "topic": "how a one handle faucet mixes hot and cold"},
+            {"slug": "gfci-outlet", "topic": "how a GFCI outlet shuts off so fast, cutaway only, no wiring steps"}]}

@@ -232,6 +232,8 @@ jobs:
           anthropic_api_key: ${{ env.CLEAN_API_KEY }}
           claude_code_oauth_token: ${{ env.CLEAN_API_KEY == '' && env.BW_CLAUDE_TOKEN || '' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Only this repo's own Catch-up workflow. Without it every automatic restart died in a minute (Dec 27-31, 2026).
+          allowed_bots: "github-actions"
           prompt: ${{ steps.pick.outputs.prompt }}
           claude_args: >-
             --model ${{ steps.pick.outputs.model }}

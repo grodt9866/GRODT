@@ -41,3 +41,12 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: python3 tools/tiktok-shop/fallback.py
+      # Keeps making 3D stand-ins until two are ready: a failing grade restarts from the saved work (Kai, Dec 31, 2026)
+      - name: Keep 3D backups coming
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: python3 tools/catch-up/backups.py

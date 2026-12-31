@@ -1,5 +1,5 @@
 # CATCH-UP RUN (Hard Hat Shorts and long videos)
-Kai, Dec 27, 2026: "if they miss the time keep working on them till they post". The Catch-up workflow (`.github/workflows/catch-up.yml`) starts this when a slot has no topics.md line and no run is working on it. At most 3 tries per slot.
+Kai, Dec 27, 2026: "if they miss the time keep working on them till they post". The Catch-up workflow (`.github/workflows/catch-up.yml`) starts this when a slot has no topics.md line and no run is working on it. It keeps starting one, every 2 hours for 30 hours, until the slot is done (Kai, Dec 31, 2026: "Why do we stop making videos?"). A failing Audrey score is never the end: carry on from the saved work.
 
 The prompt names the slot's date. Use that date everywhere the playbook says today, even after midnight.
 
