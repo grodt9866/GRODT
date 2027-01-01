@@ -4,6 +4,10 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 ---
 # TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## SHOW KAI EVERY SHOP VIDEO (Kai, Dec 31, 2026: "Stop sending me these samples. I only want to see the TikTok shop ones.")
+- Once a shop video shows as scheduled in TikTok Studio, send him the finished mp4 in the chat with SendUserFile (status proactive) and one line: product, price, slot. One file per video, final version only; no failed takes, no drafts. This wins over "end silently" for a run that scheduled a video.
+- It is for him to see, not a new approval step: the slot goes ahead as scheduled. If he answers with a change, do it before the slot if there is time. If the file can't be sent, never hold up the slot; say so in the closing line.
+
 ## SELL IT: SHOW THE JOB, NOT JUST THE PRODUCT (Kai, Dec 30, 2026, 6:48 AM: "I don't want to just have something holding it and showing it without actually showing it what it does and explaining what it does and trying to sell it"). WINS over the one-clip "held up" format, over "Never working / held, set down or carried", and over any plan in a KIT.md that only shows the product in a hand
 - **Every video, in this order, inside its 8 seconds:** (1) the problem, seen in the first second (a taped box, a staple, a dried caulk bead); (2) the product doing that ONE job in a gloved hand, up close; (3) the result in the same shot; (4) price and "Tap the link below". Never a product only held, turned or carried.
 - **The voice sells the job:** what it fixes, how, then the price. Every claim from the listing. No fake urgency, no testimonial, no promised result, never "I earn a commission".

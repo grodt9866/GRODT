@@ -1,4 +1,5 @@
 # NIGHTLY SAMPLES (Kai, Dec 30, 2026)
+**STOPPED. Kai, Dec 31, 2026: "Stop sending me these samples. I only want to see the TikTok shop ones."** The nightly task is off. Make and send no Hard Hat or Benchwarmer samples unless he asks again; EVERY NIGHT below is kept only for that. THE RULE stays: with no approved sample, keep the current formats. TikTok Shop videos: see SHOW KAI in tools/tiktok-shop/README.md.
 His words: "every night I go through some samples and you kind of tell me if I want you to make changes and do it on your own, and use your research department agent to help you find videos and help you come up with good videos and enhance the old ones. And then you can send me samples, and then I can also review them." And: some formats, "once they get posted, I look at them and I'm like, okay, I wouldn't watch this personally."
 
 ## THE RULE FOR EVERY JOB, BOTH BRANDS
