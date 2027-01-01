@@ -9,6 +9,7 @@ RULES
 3. PEOPLE: round head, dot eyes, thick outline, line arms, round mitts. Never fingers, never a real logo or likeness. Jersey, team colors and number on every fan and player.
 4. Something moves in every frame: crowd bobbing, camera easing in on each cut, the body acting out the joke. One big idea per scene. Nothing stands behind a face (no goalpost through the head).
 5. WORDS: 2-4 word captions at y 372, the key word yellow, timed to Edward's words. Under them, ALWAYS a stat graphic from `numbers.js` (Kai, Dec 31, 2026: "not enough numbers on the screen"): see NUMBERS ON SCREEN in the playbook.
+   One graphic per beat, only the number Edward is saying, 5-8 numbers in the video; 4 beats told as small stories (TELL IT, DON'T LIST IT, Jan 1, 2027; the 25-number and 9-fact models below are too dense now).
 6. Voice, music, sound check, "he" and slander rules: unchanged, see the playbook.
 
 NUMBERS (`numbers.js`, Dec 31, 2026; for every Short): `NUM.score, count, tiles, strip, gauge, bars, table, stack`. Return them as a shot's `u`. A different kind each beat. Model: `films/BW-2026-12-31-noon.js` (Name the Player #1: 9 places, 25+ numbers, 7 kinds; insert before the player in scenes.js).
