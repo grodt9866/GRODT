@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """GUESS THE PLAYER slideshow (Kai, Dec 26, 2026: "slideshows of guess the player and then add in some clues every slide
 until eventually you get it. They should be niche and not stat entirely based").
+THE DARE (Kai, Jan 1, 2027: the slides "need to have guess the player on the front or something to provoke the watcher to guess in the least
+amount of slides possible"): the cover says GUESS THE PLAYER IN THE FEWEST SLIDES, big, and the last slide asks HOW MANY SLIDES DID YOU NEED?
 Always 7 slides: cover, 5 clues (hard to easy, every earlier clue stays on screen), the answer. He wears a plain
 gray practice uniform with a "?" on every slide until the last, where his team colors, number and name show at once.
 NO SLOW REVEAL (Kai, Dec 27, 2026: "the slow reveal doesn't make sense if it's just an animation"): the drawing can't give a
@@ -21,7 +23,7 @@ data.json: see example-guess-player.json
                  "label": max 2 words; "stat": true if it is a number from the field}
   hook     {"text": max 8 words, the strangest true thing about him, "icon"}: the cover. Never repeat it as a clue
   pose     optional per clue and for the answer: carry, low, hug, show, punch, stand (a different one on every slide)
-  ask      last-slide question, max 6 words
+  ask      always "How many slides did you need?" (pays off the cover's dare)
   answer_prop  optional clue number (1-5): the answer slide holds that clue's prop again (Audrey: call back the biggest prop)
   answer_art   optional svg (200x200) for the answer slide's prop, e.g. that prop shifted so the glove grips it
   level    optional cover difficulty: EASY, MEDIUM or HARD, rated honestly (Scout, Dec 27, 2026: every top guess-the-player
@@ -59,6 +61,8 @@ ICONS = {
 FIRST = re.compile(r"\b(?:I(?:['’](?:m|ve|d|ll))?|[Mm]y|[Mm]e|[Mm]ine|[Mm]yself|MY|ME|MINE|MYSELF)\b")
 HE = re.compile(r"\b(?:he|his|him|himself)\b", re.I)
 
+ASK = 'How many slides did you need?'
+
 def check(d):
     e = []
     for w, t in [('hook', (d.get('hook') or {}).get('text', '')), ('ask', d.get('ask', ''))] + [(f'clue {i}', x.get('text', '') + ' ' + x.get('label', '')) for i, x in enumerate(d.get('clues') or [], 1)]:
@@ -84,7 +88,7 @@ def check(d):
     if not 1 <= nw(h.get('text', '')) <= 8: e.append('hook: 1 to 8 words')
     if h.get('icon') not in ICONS and not h.get('art'): e.append('hook needs an icon or art')
     if any(re.search(rf'\b{re.escape(p)}\b', h.get('text', '').lower()) for p in parts): e.append('hook gives the name away')
-    if nw(d.get('ask', '')) > 6: e.append('ask: max 6 words')
+    if d.get('ask') != ASK: e.append(f'ask must be "{ASK}" (it pays off the cover, Kai, Jan 1, 2027)')
     if nw(d.get('line', '')) > 7: e.append('line: max 7 words')
     if set('jphstn') - set(d.get('colors') or {}): e.append('colors needs j, p, h, s, t, n')
     if e: sys.exit('FIX:\n- ' + '\n- '.join(e))
@@ -186,10 +190,12 @@ def slides(d):
     add = lambda svg, txt, vis: out.append({'kind': 'gtp', 'svg': svg, 'text': plain(txt), 'visual': vis})
     top = lambda t: f'<text x="70" y="236" font-family="Anton" font-size="52" fill="{OR}" letter-spacing="2">{t}</text>'
     h = d['hook']
-    add(page(f'<rect x="70" y="186" width="{560 + 22 * len(str(d["n"])) + (27 * (len(d["level"]) + 3) if d.get("level") else 0)}" height="78" rx="12" fill="{OR}"/><text x="94" y="246" font-family="Anton" font-size="58" fill="{INK}">NAME THE NFL PLAYER #{d["n"]}{" · " + esc(d["level"].upper()) if d.get("level") else ""}</text>' + text(h['text'], 70, 414, 146, 880, most=2)
-             + f'<text x="70" y="662" font-family="Anton" font-size="46" fill="#c3ccd4">KNOW IT ALREADY? COMMENT YOUR SLIDE NUMBER</text>',
+    tag = f'#{d["n"]}' + (f' · {esc(d["level"].upper())}' if d.get('level') else '')
+    # THE DARE IS THE COVER (Kai, Jan 1, 2027): "GUESS THE PLAYER / IN THE FEWEST SLIDES" is the biggest thing on slide 1; the hook is the free first hint
+    add(page(top(tag) + text('guess the player', 70, 376, 126, 920, most=1) + text('*in the fewest slides*', 70, 506, 104, 920, most=1)
+             + text(plain(h['text']), 70, 612, 64, 900, most=2),
              figure(GRAY, pose=h.get('pose', 'show'), prop=art(h)), 740, 1.14, 480),
-        f'Name the NFL player #{d["n"]}. {h["text"]}', 'player in plain gray gear holding the hook object, question mark on his chest')
+        f'Guess the player in the fewest slides. #{d["n"]}. {h["text"]}', 'player in plain gray gear holding the hook object, question mark on his chest')
     for i, x in enumerate(cl):
         pips = ''.join(f'<rect x="{610 + j * 62}" y="198" width="50" height="16" rx="8" fill="{OR if j <= i else "#3a4651"}"/>' for j in range(5))
         ps = x.get('pose') or ['carry', 'low', 'hug', 'show', 'show'][i]
