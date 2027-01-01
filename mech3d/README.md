@@ -41,3 +41,5 @@ Audrey's notes from the torque wrench (first 5.5, then 7 raw, Dec 28):
 `tape-spring/` (Dec 30-31 REDO, not yet listed: best Audrey 6.3; three runs capped at human-not-AI 4-5 because the tool moves with no cause; see its REDO.md for the change of approach).
 
 `pipe-wrench/` (Dec 31, backup Short): known model fault for the next render: the hook jaw's teeth slant toward the mouth; on a real wrench they point back toward the throat (Atlas).
+
+`samples-dec31/` (Dec 31 nightly samples, WAITING for Kai): `shelf.js` (two shelves on a wall, paint cans that fall and spill, cut-open drywall with a plastic anchor pulling out and a toggle bolt folding, opening and clamping) and `pipe.js` (stud bay under a sink, copper pipe cut open below and whole above, growing ice plug, bulge and split by moving the pipe's vertices, instanced spray, pressure gauge overlay). Same setup as samples-dec30; about 1 s a frame. Audrey's catch: a burst pipe only spurts while the ice still blocks it; the flood comes when it thaws.
