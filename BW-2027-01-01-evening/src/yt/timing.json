@@ -1,0 +1,642 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "Four hundred eighty-five yards... and it comes down to one snap. Tied at thirty, under a minute left, field goal range... gone. Lost in overtime.",
+   "start": 0.0,
+   "end": 9.978
+  },
+  {
+   "i": 1,
+   "text": "Week seven, the Bengals. His Ravens do something no team had done in seventy-six years. Up thirteen at the half... they lose by twenty-two.",
+   "start": 10.528,
+   "end": 19.77
+  },
+  {
+   "i": 2,
+   "text": "Week ten, the winless Chargers, at home. Who loses to a team with zero wins? Outrushed, a hundred sixty to sixteen.",
+   "start": 20.32,
+   "end": 28.846
+  },
+  {
+   "i": 3,
+   "text": "Tampa Bay. Up five, two minutes left... Touchdown on the final play. Eighth straight loss.",
+   "start": 29.346,
+   "end": 35.143
+  },
+  {
+   "i": 4,
+   "text": "Pittsburgh. Zero for thirteen on third down... and it ends in a tie.",
+   "start": 35.643,
+   "end": 40.125
+  },
+  {
+   "i": 5,
+   "text": "Hot take... this season died at halftime in week seven. After it? One win, seven losses and a tie. Follow for more.",
+   "start": 40.675,
+   "end": 48.788
+  }
+ ],
+ "words": [
+  {
+   "w": "Four",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "hundred",
+   "t": 1.0,
+   "line": 0
+  },
+  {
+   "w": "eighty-five",
+   "t": 1.28,
+   "line": 0
+  },
+  {
+   "w": "yards...",
+   "t": 2.1,
+   "line": 0
+  },
+  {
+   "w": "and",
+   "t": 2.18,
+   "line": 0
+  },
+  {
+   "w": "it",
+   "t": 2.36,
+   "line": 0
+  },
+  {
+   "w": "comes",
+   "t": 2.6,
+   "line": 0
+  },
+  {
+   "w": "down",
+   "t": 2.6,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "t": 2.74,
+   "line": 0
+  },
+  {
+   "w": "one",
+   "t": 3.02,
+   "line": 0
+  },
+  {
+   "w": "snap.",
+   "t": 4.1,
+   "line": 0
+  },
+  {
+   "w": "Tied",
+   "t": 4.48,
+   "line": 0
+  },
+  {
+   "w": "at",
+   "t": 4.56,
+   "line": 0
+  },
+  {
+   "w": "thirty,",
+   "t": 5.34,
+   "line": 0
+  },
+  {
+   "w": "under",
+   "t": 5.5,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "t": 5.62,
+   "line": 0
+  },
+  {
+   "w": "minute",
+   "t": 5.82,
+   "line": 0
+  },
+  {
+   "w": "left,",
+   "t": 6.66,
+   "line": 0
+  },
+  {
+   "w": "field",
+   "t": 6.66,
+   "line": 0
+  },
+  {
+   "w": "goal",
+   "t": 6.72,
+   "line": 0
+  },
+  {
+   "w": "range...",
+   "t": 6.94,
+   "line": 0
+  },
+  {
+   "w": "gone.",
+   "t": 8.0,
+   "line": 0
+  },
+  {
+   "w": "Lost",
+   "t": 8.88,
+   "line": 0
+  },
+  {
+   "w": "in",
+   "t": 9.12,
+   "line": 0
+  },
+  {
+   "w": "overtime.",
+   "t": 9.34,
+   "line": 0
+  },
+  {
+   "w": "Week",
+   "t": 10.64,
+   "line": 1
+  },
+  {
+   "w": "seven,",
+   "t": 10.64,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 11.36,
+   "line": 1
+  },
+  {
+   "w": "Bengals.",
+   "t": 11.5,
+   "line": 1
+  },
+  {
+   "w": "His",
+   "t": 11.7,
+   "line": 1
+  },
+  {
+   "w": "Ravens",
+   "t": 12.8,
+   "line": 1
+  },
+  {
+   "w": "do",
+   "t": 12.84,
+   "line": 1
+  },
+  {
+   "w": "something",
+   "t": 13.1,
+   "line": 1
+  },
+  {
+   "w": "no",
+   "t": 13.46,
+   "line": 1
+  },
+  {
+   "w": "team",
+   "t": 13.74,
+   "line": 1
+  },
+  {
+   "w": "had",
+   "t": 14.12,
+   "line": 1
+  },
+  {
+   "w": "done",
+   "t": 14.42,
+   "line": 1
+  },
+  {
+   "w": "in",
+   "t": 14.8,
+   "line": 1
+  },
+  {
+   "w": "seventy-six",
+   "t": 14.94,
+   "line": 1
+  },
+  {
+   "w": "years.",
+   "t": 15.28,
+   "line": 1
+  },
+  {
+   "w": "Up",
+   "t": 16.76,
+   "line": 1
+  },
+  {
+   "w": "thirteen",
+   "t": 16.78,
+   "line": 1
+  },
+  {
+   "w": "at",
+   "t": 17.2,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 17.52,
+   "line": 1
+  },
+  {
+   "w": "half...",
+   "t": 17.66,
+   "line": 1
+  },
+  {
+   "w": "they",
+   "t": 18.38,
+   "line": 1
+  },
+  {
+   "w": "lose",
+   "t": 18.56,
+   "line": 1
+  },
+  {
+   "w": "by",
+   "t": 18.72,
+   "line": 1
+  },
+  {
+   "w": "twenty-two.",
+   "t": 18.98,
+   "line": 1
+  },
+  {
+   "w": "Week",
+   "t": 20.44,
+   "line": 2
+  },
+  {
+   "w": "ten,",
+   "t": 20.44,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 21.14,
+   "line": 2
+  },
+  {
+   "w": "winless",
+   "t": 21.24,
+   "line": 2
+  },
+  {
+   "w": "Chargers,",
+   "t": 21.58,
+   "line": 2
+  },
+  {
+   "w": "at",
+   "t": 21.9,
+   "line": 2
+  },
+  {
+   "w": "home.",
+   "t": 22.62,
+   "line": 2
+  },
+  {
+   "w": "Who",
+   "t": 23.64,
+   "line": 2
+  },
+  {
+   "w": "loses",
+   "t": 23.66,
+   "line": 2
+  },
+  {
+   "w": "to",
+   "t": 23.96,
+   "line": 2
+  },
+  {
+   "w": "a",
+   "t": 24.24,
+   "line": 2
+  },
+  {
+   "w": "team",
+   "t": 24.24,
+   "line": 2
+  },
+  {
+   "w": "with",
+   "t": 24.36,
+   "line": 2
+  },
+  {
+   "w": "zero",
+   "t": 24.6,
+   "line": 2
+  },
+  {
+   "w": "wins?",
+   "t": 24.8,
+   "line": 2
+  },
+  {
+   "w": "Outrushed,",
+   "t": 25.18,
+   "line": 2
+  },
+  {
+   "w": "a",
+   "t": 26.38,
+   "line": 2
+  },
+  {
+   "w": "hundred",
+   "t": 26.44,
+   "line": 2
+  },
+  {
+   "w": "sixty",
+   "t": 27.24,
+   "line": 2
+  },
+  {
+   "w": "to",
+   "t": 27.34,
+   "line": 2
+  },
+  {
+   "w": "sixteen.",
+   "t": 28.16,
+   "line": 2
+  },
+  {
+   "w": "Tampa",
+   "t": 29.48,
+   "line": 3
+  },
+  {
+   "w": "Bay.",
+   "t": 29.5,
+   "line": 3
+  },
+  {
+   "w": "Up",
+   "t": 30.4,
+   "line": 3
+  },
+  {
+   "w": "five,",
+   "t": 30.46,
+   "line": 3
+  },
+  {
+   "w": "two",
+   "t": 30.78,
+   "line": 3
+  },
+  {
+   "w": "minutes",
+   "t": 31.18,
+   "line": 3
+  },
+  {
+   "w": "left...",
+   "t": 31.4,
+   "line": 3
+  },
+  {
+   "w": "Touchdown",
+   "t": 32.36,
+   "line": 3
+  },
+  {
+   "w": "on",
+   "t": 32.76,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 32.9,
+   "line": 3
+  },
+  {
+   "w": "final",
+   "t": 32.98,
+   "line": 3
+  },
+  {
+   "w": "play.",
+   "t": 33.24,
+   "line": 3
+  },
+  {
+   "w": "Eighth",
+   "t": 34.12,
+   "line": 3
+  },
+  {
+   "w": "straight",
+   "t": 34.16,
+   "line": 3
+  },
+  {
+   "w": "loss.",
+   "t": 34.46,
+   "line": 3
+  },
+  {
+   "w": "Pittsburgh.",
+   "t": 35.66,
+   "line": 4
+  },
+  {
+   "w": "Zero",
+   "t": 36.72,
+   "line": 4
+  },
+  {
+   "w": "for",
+   "t": 36.94,
+   "line": 4
+  },
+  {
+   "w": "thirteen",
+   "t": 37.16,
+   "line": 4
+  },
+  {
+   "w": "on",
+   "t": 37.46,
+   "line": 4
+  },
+  {
+   "w": "third",
+   "t": 37.78,
+   "line": 4
+  },
+  {
+   "w": "down...",
+   "t": 38.0,
+   "line": 4
+  },
+  {
+   "w": "and",
+   "t": 39.0,
+   "line": 4
+  },
+  {
+   "w": "it",
+   "t": 39.02,
+   "line": 4
+  },
+  {
+   "w": "ends",
+   "t": 39.14,
+   "line": 4
+  },
+  {
+   "w": "in",
+   "t": 39.32,
+   "line": 4
+  },
+  {
+   "w": "a",
+   "t": 39.52,
+   "line": 4
+  },
+  {
+   "w": "tie.",
+   "t": 39.6,
+   "line": 4
+  },
+  {
+   "w": "Hot",
+   "t": 40.73,
+   "line": 5
+  },
+  {
+   "w": "take...",
+   "t": 40.81,
+   "line": 5
+  },
+  {
+   "w": "this",
+   "t": 41.71,
+   "line": 5
+  },
+  {
+   "w": "season",
+   "t": 41.75,
+   "line": 5
+  },
+  {
+   "w": "died",
+   "t": 42.03,
+   "line": 5
+  },
+  {
+   "w": "at",
+   "t": 42.33,
+   "line": 5
+  },
+  {
+   "w": "halftime",
+   "t": 42.53,
+   "line": 5
+  },
+  {
+   "w": "in",
+   "t": 42.79,
+   "line": 5
+  },
+  {
+   "w": "week",
+   "t": 43.23,
+   "line": 5
+  },
+  {
+   "w": "seven.",
+   "t": 43.35,
+   "line": 5
+  },
+  {
+   "w": "After",
+   "t": 44.41,
+   "line": 5
+  },
+  {
+   "w": "it?",
+   "t": 44.65,
+   "line": 5
+  },
+  {
+   "w": "One",
+   "t": 45.21,
+   "line": 5
+  },
+  {
+   "w": "win,",
+   "t": 45.47,
+   "line": 5
+  },
+  {
+   "w": "seven",
+   "t": 46.19,
+   "line": 5
+  },
+  {
+   "w": "losses",
+   "t": 46.43,
+   "line": 5
+  },
+  {
+   "w": "and",
+   "t": 46.79,
+   "line": 5
+  },
+  {
+   "w": "a",
+   "t": 47.03,
+   "line": 5
+  },
+  {
+   "w": "tie.",
+   "t": 47.13,
+   "line": 5
+  },
+  {
+   "w": "Follow",
+   "t": 48.05,
+   "line": 5
+  },
+  {
+   "w": "for",
+   "t": 48.19,
+   "line": 5
+  },
+  {
+   "w": "more.",
+   "t": 48.41,
+   "line": 5
+  }
+ ]
+}

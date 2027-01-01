@@ -1,0 +1,148 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2027-01-01",
+ "slot": "evening",
+ "series": "Team Slander",
+ "pillar": "ENTERTAINMENT",
+ "look": "TOON kit: one adult Ravens fan (purple jersey), a new place every beat (dark couch, Baltimore street, locker room, night home stadium, row houses, night home stadium, sports bar with the Week 14 TD on its TV, snowy Pittsburgh lot, Cincinnati night stadium, trophy room), numbers.js stat graphic every beat, stats.js plays for the rushing yards and the fumbled snap",
+ "name": "Ravens",
+ "title": "Ravens: The Season Died at Halftime in Week 7",
+ "hook": "How do you gain four hundred eighty-five yards, fumble the snap in field goal range, and still lose?",
+ "lines": [
+  "Four hundred eighty-five yards... and it comes down to one snap. Tied at thirty, under a minute left, field goal range... gone. Lost in overtime.",
+  "Week seven, the Bengals. His Ravens do something no team had done in seventy-six years. Up thirteen at the half... they lose by twenty-two.",
+  "Week ten, the winless Chargers, at home. Who loses to a team with zero wins? Outrushed, a hundred sixty to sixteen.",
+  "Tampa Bay. Up five, two minutes left... Touchdown on the final play. Eighth straight loss.",
+  "Pittsburgh. Zero for thirteen on third down... and it ends in a tie.",
+  "Hot take... this season died at halftime in week seven. After it? One win, seven losses and a tie. Follow for more."
+ ],
+ "pauses": [
+  0.55,
+  0.55,
+  0.5,
+  0.5,
+  0.7
+ ],
+ "scenes": [
+  {
+   "t": "line 0",
+   "vo": "How do you gain four hundred eighty-five yards, fumble the snap in field goal range, and still lose?",
+   "visual": "Frame 0 moving: Ravens fan on his dark couch, headline 485 YARDS. STILL LOST.; count 485 YDS OFFENSE, then score RAVENS 30 BENGALS 37 OT",
+   "on_screen": "485 YARDS. FUMBLED SNAP."
+  },
+  {
+   "t": "line 1",
+   "vo": "Week seven, the Bengals. His Ravens do something no team had done in seventy-six years. Up thirteen at the half... they lose by twenty-two.",
+   "visual": "Baltimore street by day: tiles WEEK 7 / 76 YEARS; halftime locker room: table HALFTIME 13-0, 1ST HALF YARDS 258-59, FINAL 13-35",
+   "on_screen": "WEEK 7"
+  },
+  {
+   "t": "line 2",
+   "vo": "Week ten, the winless Chargers, at home. Who loses to a team with zero wins? Outrushed, a hundred sixty to sixteen.",
+   "visual": "Baltimore row houses: score RAVENS 20 CHARGERS 23, CHARGERS WERE 0-8, fan slumps; night home stadium: STAT.rush in Chargers colors, bars RUSH YARDS 160 vs 16",
+   "on_screen": "WEEK 10"
+  },
+  {
+   "t": "line 3",
+   "vo": "Tampa Bay. Up five, two minutes left... Touchdown on the final play. Eighth straight loss.",
+   "visual": "Baltimore sports bar: score 32-27 UP 5 · 2:00 LEFT; STAT.td in Bucs colors on the bar TV; score 32-33 TD ON THE FINAL PLAY; storm: strip 8 STRAIGHT LOSSES",
+   "on_screen": "WEEK 14"
+  },
+  {
+   "t": "line 4",
+   "vo": "Pittsburgh. Zero for thirteen on third down... and it ends in a tie.",
+   "visual": "Snowy Pittsburgh parking lot: count THIRD DOWNS 0 OF 13; score 13-13 OT TIE",
+   "on_screen": "WEEK 15"
+  },
+  {
+   "t": "line 5",
+   "vo": "New Year's Eve, Bengals again. Tied, under a minute left... and the quarterback fumbles the snap. Lost in overtime, and the Bengals clinch the division. Send this to a Ravens fan. Follow for more.",
+   "visual": "NYE party at home: table SCORE 30-30 / TIME LEFT UNDER 1:00 / IN FG RANGE; confetti stops; tiles SNAP FUMBLED, 37-30 BENGALS IN OT, AFC N BENGALS CLINCH; trophy room: bars 5-10-1; share line; end card",
+   "on_screen": "WEEK 17"
+  }
+ ],
+ "caption": "485 yards. Fumbled the snap in field goal range. Lost in overtime. 🐦‍⬛\nSend this to a Ravens fan.\nA new Benchwarmer story every day.",
+ "hashtags": [
+  "#ravens",
+  "#ravensflock",
+  "#nfl",
+  "#football",
+  "#nflmemes"
+ ],
+ "post_time": "TT 00:00",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "Wk17 Dec 31: Bengals 37-30 OT; 485 yards; tied at 30 with under a minute left in field-goal range, Brissett fumbled under-center snap; Ravens 5-10-1; Bengals clinched AFC North",
+   "url": "https://www.baltimoreravens.com/news/game-recap-ravens-fall-to-bengals-new-years-eve-week-17",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk17: 37-30 OT, tied 30-30 with three minutes left, Bengals clinch AFC North",
+   "url": "https://www.whio.com/news/local/cincinnati-bengals-beat-ravens-overtime-clinch-afc-north/VDMMZ27UBRDRTIRAU7RKMWBQAA/",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk7: led 13-0 at half, outgained 258-59 in first half, lost 35-13, Bengals TDs on first five 2nd-half possessions, first team in 76 years to lead by 13+ at half and lose by 20+",
+   "url": "https://www.ksat.com/sports/2026/10/25/burrow-throws-4-td-passes-as-bengals-storm-past-jackson-less-ravens-in-2nd-half-of-35-13-win/",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk7: 5 straight TDs, first team in 76 years line",
+   "url": "https://www.thescore.com/nfl/news/3634897",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk10: MNF at home, lost 23-20 to Chargers who opened 0-8; outrushed 160-16; fifth straight loss",
+   "url": "https://abc30.com/post/chargers-bully-ravens-line-scrimmage-earn-first-win-season-23-20/20046837/",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk10: Ravens (4-6) fell to Chargers (1-8) at M&T Bank Stadium 23-20; 160 rushing yards allowed; 16 rushing yards",
+   "url": "https://www.baltimoreravens.com/news/ravens-fall-chargers-monday-night-football-five-game-losing-streak",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk14: TD pass on final play gives Bucs 33-32 win; eighth straight loss; up by five",
+   "url": "https://www.wsbtv.com/sports/mayfields-td-pass/NGJN54OHSA27JJTDNQWLJM6TFM/",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk15: 13-13 OT tie at Pittsburgh; 0-of-13 on third down",
+   "url": "https://www.baltimoreravens.com/news/game-recap-ravens-tie-steelers-pittsburgh-week-15",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk15: 13-13 tie, none of 13 third downs converted",
+   "url": "https://www.thescore.com/nfl/news/3689405",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk14: Bucs down five at the two-minute warning, diving TD catch as time expired, Bucs 5-9 after",
+   "url": "https://www.buccaneers.com/news/bucs-ravens-week-14-recap-postgame-report-2026",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk10: Ravens lost to previously winless Chargers at M&T Bank Stadium",
+   "url": "https://wmar2news.com/marylandsports/local-sports/ravens-losing-streak-reaches-five-with-23-20-loss-to-winless-chargers",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk17: tied 30-30, Brissett fumbled the snap",
+   "url": "https://sports.yahoo.com/nfl/live/bengals-ravens-score-live-updates-highlights-stats-week-17-thursday-night-football-000803746.html",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk17: Bengals clinch AFC North with 37-30 OT win; Ravens 5-10-1",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-bengals-clinch-afc-north-with-37-30-overtime-win",
+   "checked": "2027-01-01"
+  },
+  {
+   "claim": "Wk16: Ravens beat Browns 23-20 OT to 5-9-1 (record arithmetic)",
+   "url": "https://www.cbssports.com/nfl/news/ravens-snap-9-game-winless-streak-edge-browns-23-20-in-ot/",
+   "checked": "2027-01-01"
+  }
+ ],
+ "product": null,
+ "narration": "Four hundred eighty-five yards... and it comes down to one snap. Tied at thirty, under a minute left, field goal range... gone. Lost in overtime. Week seven, the Bengals. His Ravens do something no team had done in seventy-six years. Up thirteen at the half... they lose by twenty-two. Week ten, the winless Chargers, at home. Who loses to a team with zero wins? Outrushed, a hundred sixty to sixteen. Tampa Bay. Up five, two minutes left... Touchdown on the final play. Eighth straight loss. Pittsburgh. Zero for thirteen on third down... and it ends in a tie. Hot take... this season died at halftime in week seven. After it? One win, seven losses and a tie. Follow for more."
+}
