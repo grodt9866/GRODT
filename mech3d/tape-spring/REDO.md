@@ -1,3 +1,4 @@
+**NEW GATE (Kai, Dec 31, 2026): no 7 needed. Fix the open notes, get Atlas APPROVED, list it (playbooks/backup.md step 3). A hand is allowed if it looks good.**
 # Tape measure spring: REDO (3rd run Dec 31, 2026 failed the gate: best Audrey raw 6.0, last 5.0; needs 7)
 Runs so far: Dec 30 v1-v4 (best 6.3), Dec 30 redo v5-v10 (best 6.0), Dec 31 redo v11-v16 (best 6.0). **Human-not-AI capped at 4-5 in all three runs: the same fault three runs in a row, so CHANGE THE APPROACH, not the wording.** Atlas APPROVED the facts and safety lines (spring is loaded, don't open a real one, steel edge can cut, guide it back slowly): keep them.
 

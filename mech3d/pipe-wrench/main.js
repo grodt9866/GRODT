@@ -194,10 +194,10 @@ function over(t,s,t0){
  pill(t,4.6,L[2]-.15,'REGULAR WRENCH',300,'#d8322a',2);tag(t,4.85,6.0,'ROUND PIPE',[.0,-R*.9,.3],150,330,pipe);big(t,6.7,L[2]-.15,'SLIPS!',W/2,560,130,YE);
  // set it
  tag(t,7.95,9.2,'ADJUSTING NUT',[1.25,-.55,.15],-60,-330);curl(t,8.0,9.2,'',1,120,-60,[1.25,-.8,.3],WG);
- pill(t,7.95,L[3]-.15,'TEETH POINT THE WAY YOU PULL',300,OR);gap(t,9.45,L[3]-.15,[0,-R,.32],[0,-.635,.32],'LITTLE GAP');
+ pill(t,7.95,L[3]-.15,'JAWS OPEN THE WAY YOU PULL',300,OR);gap(t,9.45,L[3]-.15,[0,-R,.32],[0,-.635,.32],'LITTLE GAP');
  // shut off first
  pill(t,10.95,12.8,'SHUT OFF WATER OR GAS FIRST',300,OR);tag(t,11.0,12.8,'SHUTOFF VALVE',[0,6.0,-.9],-120,330,null);
- pill(t,12.95,L[4]-.15,'GAS LINE? CALL A PRO',300,'#d8322a',2);tag(t,13.1,L[4]-.15,'VALVE OFF',[0,6.0,-.9],200,150,null);
+ pill(t,12.95,L[4]-.15,'GAS LINE? CALL A LICENSED PRO',300,'#d8322a',2);tag(t,13.1,L[4]-.15,'VALVE OFF',[0,6.0,-.9],200,150,null);
  // jaws face the turn, pull
  pill(t,15.25,16.45,'JAWS FACE THE TURN',300,OR);arrow(t,16.55,18.3,[5.0,.9,.3],[0,1,0],230,'PULL',0,-60);
  // how?

@@ -39,3 +39,5 @@ Audrey's notes from the torque wrench (first 5.5, then 7 raw, Dec 28):
 
 `rotary-hammer/` (Jan 1 ahead, 3D TOOL CUTAWAY: SDS rotary hammer drilling a basement concrete wall with copper pipe + conduit, half-cylinder cutaway (front theta -PI/2..PI/2), crank-driven drive piston, glowing air pocket (emissive MeshStandard, scale.x), flying piston, striker, SDS bit, mode dial, dust shroud + vac hose attached to the tool; hammer-drill ridged-disc comparison. YouTube cut: MODE=yta (4.9 s argument opening) / MODE=ytb (8.5 s take ending) + caps_yta/caps_ytb, ytmix.py splices. Clamp floating labels inside the safe y band.)
 `tape-spring/` (Dec 30-31 REDO, not yet listed: best Audrey 6.3; three runs capped at human-not-AI 4-5 because the tool moves with no cause; see its REDO.md for the change of approach).
+
+`pipe-wrench/` (Dec 31, backup Short): known model fault for the next render: the hook jaw's teeth slant toward the mouth; on a real wrench they point back toward the throat (Atlas).

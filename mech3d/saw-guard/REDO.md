@@ -1,3 +1,4 @@
+**NEW GATE (Kai, Dec 31, 2026): no 7 needed. Fix the open notes, get Atlas APPROVED, list it (playbooks/backup.md step 3). A hand is allowed if it looks good.**
 # Circular saw guard: REDO #2 (Dec 31 run got Audrey 5 / 6 / 5 on v5-v7; needs raw 7 + Atlas APPROVED)
 Start from the v7 source here. Read audrey_rounds.md first: the Dec 30 REDO items are all done. What still caps it is the MODEL, not the edit:
 1. Rebuild the saw body so it reads as a circular saw with the title hidden: motor housing visible from the blade side (3/4 view), handle joined to the body, blade teeth visible (slow the blur or show teeth at the snap). Fix this on stills before any render.

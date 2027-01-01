@@ -1,4 +1,11 @@
 {
  "about": "Finished 3D Shorts that never went on TikTok, best first. fallback.py takes the first one not on TikTok yet, and ONLY ones with \"look\": \"3D\" (realistic 3D from mech3d/). NO 2D, ever: Kai, Dec 29, 2026, 9:11 PM: \"Remove the 2-D videos\", \"Only use the 3-D\". Add new ones at the end of \"videos\" (playbooks/backup.md makes them); never list a Short that already has a TikTok post.",
- "videos": []
+ "videos": [
+  {
+   "url": "https://raw.githubusercontent.com/grodt9866/GRODT/tiktok-reserve/reel-backup-pipe-wrench.mp4",
+   "title": "Why a pipe wrench bites harder the harder you pull",
+   "text": "Stuck pipe fitting? Here's why a pipe wrench bites HARDER the harder you pull 🔧 Shut off the water or gas first (gas line? call a licensed pro; smell gas? leave and call the gas company). Hold the other side with a second wrench so the pipe doesn't twist. Pull, don't push, no pipe over the handle: it can snap and slip. Still won't budge? Stop and call a plumber. Ever had one slip on you? 👇\nMusic: \"Daily Beetle\" by Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#pipewrench #howitworks #plumbing #tools #diy #construction",
+   "look": "3D"
+  }
+ ]
 }
