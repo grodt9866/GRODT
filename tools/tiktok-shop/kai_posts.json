@@ -2,5 +2,6 @@
  "about": "Kai posts these shop videos by hand (Jan 1, 2027: 'For the next two videos you will send them to me and call me when to post them and I will'). left = how many are still to be handed over. ready = handed over, waiting for the call. called = call placed. See README, KAI POSTS THE NEXT TWO.",
  "left": 2,
  "ready": [],
- "called": []
+ "called": [],
+ "precheck": []
 }
