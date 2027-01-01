@@ -5,6 +5,8 @@ DIFFERENT EVERY VIDEO, WITH A REAL TAKE (Kai, Dec 30, 2026: "let's apply those t
 
 NEW FORMATS NEED KAI'S YES (Kai, Dec 30, 2026): never post a new format, look or structure until he has watched a sample and approved it in samples/log.md. New topics in current formats post as normal. See playbooks/samples.md.
 
+CLEAR, NOT CROWDED (Kai, Jan 1, 2027: "a little too crowded there's kind of a lot of visuals in a short amount of time they're good, but I think a little bit more clarity would be good"). WINS over older pace lines here and in bang/EDITING.md: a new shot every 5-7 s after the first 15 s, something always gently moving inside it; one moving part and one label at a time; the old label leaves before the next arrives; hide what isn't being talked about; about a second to land after each key moment. If it feels full, cut a step or a label, never squeeze. Tell Audrey Kai asked for this pace: she flags any shot a first-time viewer couldn't name, and never asks for faster cuts.
+
 2027 WATCH-HOURS PLAN (Kai, Dec 30, 2026: "How can we make it so that we achieve monetization within a year?", then "let's do it", "restart the long video plan"). Full plan: https://claude.ai/artifact/PG1S4gDJ1D8D1Yum2os7hT. Goal: 3,000 qualified watch hours by Dec 31, 2027, about 19 hours per long video.
 - Still three a week, still 6-8 minutes. Go to 10-12 minutes only after five in a row average 2:30+ watched.
 - HOLD PEOPLE FIRST. The best-clicked video (wall rot, 2,926 views) kept 45.5% at 0:30 and averaged 1:22; the best-held one (snow roof, 286 views) averaged 2:46. Target 60% at 0:30. One question carries the video: opening raises it, every step makes the answer matter more, the answer comes in THE TEST at the end.
@@ -136,7 +138,7 @@ The long videos must look like the same series as reel-20261205-eve-nailgun-cuta
 - HOOK TEXT: big chunky rounded bold white letters with a dark outline and drop shadow, like "NO MOTOR?", on screen from frame 0.
 - CAPTIONS: the nail gun's caption style: rounded geometric sans (Poppins Bold, or whatever font the Short used), white current words, grey upcoming words, the keyword boxed with a rounded orange outline; one short phrase at a time, never a single short word flashing alone. In 16:9 place them centered in the lower band (over a soft dark gradient) instead of at the top.
 - WATERMARK: small "HARD HAT FACTS" with the orange hard-hat icon, bottom-left, same as the Short.
-- CAMERA: the same moves as the Short (tight push-ins on parts, pans along the structure, cuts between the whole build and a cutaway) with a new move or cut every 3–4 s, using the wide frame well: the whole build beside its cutaway, or ✗ beside ✓.
+- CAMERA: the same moves as the Short (tight push-ins on parts, pans along the structure, cuts between the whole build and a cutaway) with a new move or cut every 5-7 s (CLEAR, NOT CROWDED), using the wide frame well: the whole build beside its cutaway, or ✗ beside ✓.
 - Keep the impact-driver lessons: lighting gradients and contact shadows, real impact punch, tools held or clamped, no glow halos or ghost layers. Failures get weight: a beat of strain first (bend, creak), then the break, with a small shake, splinters or drips, and an SFX hit.
 - 1920×1080, 30 fps. Keep chips, labels and cards in the upper two-thirds, away from the caption band and the watermark.
 - STYLE CHECK in every critique round: put a contact sheet of the new video next to the nail gun reference frames; Audrey also scores "matches the nail gun video's style" 1–10, and anything under 8 (a different font, palette, outline weight, label style or background) must be fixed.
@@ -185,7 +187,7 @@ STEP 1 – SUBJECT AND FACTS
 
 STEP 2 – WRITE
 - Narration per chapter (group the build steps into 6–8 chapters) in your own words (see SCRIPT AND CONTENT STYLE, STRUCTURE and PACING), opening with Hunter's hook, 6–24 words per line, one idea per line, numbers written to be spoken in words, never naming a source, using only claims Atlas cleared.
-- Build the scene in the Bang pipeline: engine.html with one GSAP timeline, the SVG art per ART STYLE, beats anchored to spoken phrases with T(chapter, "phrase"). Plan the shot list first: a table of time → shot (angle/zoom/scene) → what's being built or breaking, with a change every 3–4 s, and check it has no stretch over 6 s without movement.
+- Build the scene in the Bang pipeline: engine.html with one GSAP timeline, the SVG art per ART STYLE, beats anchored to spoken phrases with T(chapter, "phrase"). Plan the shot list first: a table of time → shot (angle/zoom/scene) → what's being built or breaking, with a change every 5-7 s (CLEAR, NOT CROWDED), and check it has no stretch over 6 s without movement.
 
 STEP 3 – VOICE (EDWARD ONLY)
 **EDWARD'S DELIVERY (Kai, Dec 26, 2026, picking from three samples: "Number two is the best"). Wins over every older line about Edward's style, "instructions" or speed.** Same voice and model; what changes is the text sent to Speko:

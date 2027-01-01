@@ -13,7 +13,7 @@ Templates: `dryer-vent/` (Dec 31, 3D BUILD-ALONG: laundry wall cutaway with drye
 What made these work:
 - FIRST the whole, uncut tool on an everyday job, its name, why you'd care and how to read or set it; only then the cutaway (Kai, Dec 28, 2026; short.md, PLAIN ENGLISH FIRST).
 - The tool does its most surprising thing in the first 3 seconds, on that whole-tool shot.
-- One part per shot, a new shot every 2-4 s, always moving in. Orange body, steel parts, brass for the part that matters.
+- One part per shot, 4-6 s a shot after the hook, one slow move in, one label at a time (Kai, Jan 1, 2027: "a little too crowded"; playbooks/short.md, CLEAR, NOT CROWDED. The older templates here cut every 2-4 s: copy their look, not their pace). Orange body, steel parts, brass for the part that matters.
 - Cut the front away, paint the cut edge orange. Nothing floats: hinge it, bolt it or push it with something.
 - Slow the key moment right down and put the SUPER SLOW-MO tag on it when the voice gives a real speed.
 - Show the cause and the effect in the SAME shot (wire burns, spring moves).
