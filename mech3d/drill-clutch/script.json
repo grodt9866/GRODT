@@ -1,0 +1,21 @@
+{
+ "lines": [
+  "This drill quits on purpose. That numbered ring? The clutch.",
+  "Without it, the screw keeps going... tears the paper, and holds way worse. Into a wall? Check for wires and pipes first.",
+  "Low number, it gives up early. High number, more twist before it slips. Start low, go up one at a time, till the head's just under the paper.",
+  "Drill symbol? Clutch locked out, full power, for holes. A jammed bit can still twist it out of your hand. Grip it, glasses on.",
+  "So how does it know when to quit? Cover off.",
+  "Little gears spin inside a big ring gear. Spring-loaded steel balls hold that ring still.",
+  "Screw gets tight... the ring shoves the balls back and spins. The chuck stops. That clicking? Balls hopping bumps.",
+  "Crank the collar up, springs squeeze harder, more twist before it lets go. The one tool here that knows when to quit."
+ ],
+ "pauses": [
+  0.85,
+  1.0,
+  0.9,
+  1.05,
+  0.8,
+  0.95,
+  1.0
+ ]
+}
