@@ -1,3 +1,8 @@
+## UPDATE Dec 31, 6:15 PM (read first)
+- Slot is now **Fri Jan 1, 6 PM** (one shop video a day, README top).
+- new.json's motion prompt was simplified: it told the drop to form at the slip nut, but still3.jpg shows it falling from the lowest point of the bend. That kind of mismatch makes the model redraw the scene. The light no longer tips down and up.
+- Showcase read 6:05 PM: In stock (1.8K), Live, $14.39. The listing showed a 2-Pack at $39.99 this morning: open it, see which pack the link sells, and re-voice part 3 if it isn't the 2-pack.
+
 # WARSUN T7 flashlight kit (made Dec 31, 9:24-10:20 AM run, free work, no credits)
 
 Ready for tonight's 50 credits (about 10:22 PM Dec 31) as the FIRST take, for the earliest empty slot (Fri Jan 1, 6 AM). The caulk gun is still sold out and the Mighty Bar failed twice on the use shot, so this goes first.

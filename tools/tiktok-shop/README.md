@@ -1,8 +1,19 @@
 ---
 name: tiktok-shop-autopilot
-description: Every evening, make 8-second AI product videos in Google Flow for Hard Hat Facts and schedule them in TikTok Studio for the next empty 6 AM and 6 PM slots with the product linked.
+description: Every evening, make 8-second AI product videos in Google Flow for Hard Hat Facts and schedule one a day in TikTok Studio for the next empty 6 PM slot with the product linked.
 ---
-# TikTok Shop autopilot: AI product videos at 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
+# TikTok Shop autopilot: one AI product video a day at 6 PM (Hard Hat Facts, TikTok hardhat258)
+
+## ONE SHOP VIDEO A DAY, 6 PM, AND IT POSTS (Kai, Dec 31, 2026, 6:04 PM: "Focus on one a day and actually post them stop letting them fail"). WINS over the task prompt and every line below that says two a day, a 6 AM shop video, or "make two videos"
+Why: Dec 29-31 no shop video posted. Credits were split across two slots and products, both use clips of the Mighty Bar had things change by magic, and the SILIGUN clip was made before its stock was read.
+- **One slot: 6:00 PM.** No shop video at 6 AM any more; the 6 AM stand-in (fallback.py) carries on as before.
+- **All 50 daily credits serve the EARLIEST EMPTY 6 PM.** Take 1 fails: take 2 goes to that same slot in the same run, same product if the cause is clear and fixable, else the next product with a passed picture. Take 1 passes: take 2 makes the NEXT day's video at once. Goal: always one finished, passed video in hand beyond today's.
+- **Stock and price first, always:** read the showcase row AND the listing right before the credits, and again right before scheduling. Not "In stock" and "Live" = no clip.
+- **Simple motion only:** the camera moves, the hand and product stay nearly still, and nothing in the scene changes shape, appears or disappears. The motion prompt must describe exactly what the start picture shows (same place, same parts). The use is shown by the picture itself (light on the leak, nozzle in the joint), not by a complicated action.
+- **SILIGUN has a finished cut** (redo/2026-12-31-caulkgun/final_take1.mp4, never reviewed). Every run: if the showcase shows it In stock, re-read the price, fix voice and caption 3 if it changed, run preflight, Audrey and both TikTok checks. It costs no credits.
+- **Two products deep:** each run ends with the next product's picture already passed at 7+ (free), so a failed clip never leaves the credits with nowhere to go.
+- **9:24 AM run = second chance for today 6 PM:** free fixes and re-score first. Only if nothing passes does the 3D stand-in take 6 PM.
+- **Not changed:** raw 7+, product accuracy, preflight, TikTok's checks, the product link, 72 hours between posts of one product, no bought credits, and Flow only on kaioesterle19@gmail.com (/u/1/).
 
 ## SHOW KAI EVERY SHOP VIDEO (Kai, Dec 31, 2026: "Stop sending me these samples. I only want to see the TikTok shop ones.")
 - Once a shop video shows as scheduled in TikTok Studio, send him the finished mp4 in the chat with SendUserFile (status proactive) and one line: product, price, slot. One file per video, final version only; no failed takes, no drafts. This wins over "end silently" for a run that scheduled a video.
