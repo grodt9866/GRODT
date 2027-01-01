@@ -456,13 +456,13 @@
    },
    "still_score": 7.3,
    "format": "one-clip",
-   "score": null,
+   "score": 5.65,
    "accuracy": "fail",
    "motion": 100.0,
    "fails": [
-    "sold-out-before-credits"
+    "magic-result"
    ],
-   "lesson": "NOT a prompt failure: the clip looked accurate (gun shape, colours, no lettering, steady bead in the joint, motion 100%) but the SILIGUN was SOLD OUT / Unavailable in the showcase, so it can't be linked; credits were spent before the stock was read. Keep this exact prompt and still3.jpg. Clip kept (not banned) on Kai's Mac: Downloads/Applying_caulk_along_baseboard_9c2c3920.mp4; cut ready in redo/2026-12-31-caulkgun/final_take1.mp4. prompts.py start now needs a fresh stock read",
+   "lesson": "Product accurate (PASS) but Omni painted caulk ahead of the nozzle and erased the crack ahead, because the prompt asked the bead to 'fill and cover the open crack'. Keep the still3 picture and the camera step; change the motion prompt: bead only behind the tip, the joint ahead stays open and unchanged, no 'fill'. Audrey also wants the trigger held in visibly and the back of the gun (no rod) shown.",
    "views": null,
    "avg_watch_s": null,
    "clicks": null,

@@ -41,6 +41,9 @@ def check(t):
         bad.append("motion prompt shows the product doing a job but doesn't lock its colour and finish ('the same colour in every frame, never darker')")
     if re.search(USE,m) and re.search(r"\b(peel(s|ing)?|tears?|rips?)\b|tape (lifts|lifting|rides up)",m):  # Mighty Bar, Dec 30: two takes, the tape popped up by magic, then the whole box and tape strip jumped mid-clip
         bad.append("motion prompt makes the thing the product works on peel, tear or lift (tape): Omni redrew the scene in both Mighty Bar takes (Dec 30). Pick a job where nothing the product touches changes shape, or another product")
+    if re.search(r"\b(bead|caulk|sealant|glue)\b",m) and not re.search(r"ahead of the (nozzle|tip)[^.]{0,120}(stays?|remains?) (open|bare|unchanged|the same)",m):  # SILIGUN, Dec 31: a caulk blob appeared ahead of the nozzle at 5.2-6.3 s and vanished, and the crack ahead vanished too
+        bad.append("motion prompt lays a bead but doesn't say the joint ahead of the tip stays open and unchanged in every frame ('the joint ahead of the tip stays open and unchanged, nothing appears ahead of the tip'); never ask the bead to 'fill the crack'")
+    if re.search(r"fills? (and covers )?the (open )?(crack|gap)",m): bad.append("motion prompt says the bead fills the crack: Omni then paints caulk ahead of the nozzle (SILIGUN, Dec 31). Say the bead lies only behind the tip")
     for r,ok,w in NEVER:
         for h in re.finditer(r,m):
             if not re.search(ok,m[:h.start()]): bad.append(f"motion prompt asks for {w}: '...{m[max(0,h.start()-30):h.end()+15]}...'")

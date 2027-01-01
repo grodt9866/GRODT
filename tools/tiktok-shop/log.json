@@ -775,6 +775,26 @@
    "inspiration": "TikTok search 'warsun t7 flashlight' (watch-only, Dec 31): top results are paid partnerships opening on size/thinness ('A flashlight as thin as...', 'This little light packs...'); counts not shown. Learned: lead with one clear job instead; nothing copied",
    "script_source": "written by Claude (Symphony script tool not signed in as of Dec 30; not retried this run)",
    "result": "NOT SCHEDULED. Dec 31 9:24 AM run: TikTok Studio Posts shows nothing scheduled (Dec 31 6 PM, Jan 1 6 AM and 6 PM all empty). Flow 4 credits (Omni needs 24; next 50 about 10:22 PM), so no clip; SILIGUN still Sold out in the showcase, so its ready cut can't be linked. Dec 31 6 PM shop slot EMPTY; Kai notified. Free work: WARSUN seller check PASS; 3 pictures (v1 6.3, still2 6.3, still3 7.3 accuracy PASS), preflight still GO; new.json passes prompts.py on a copy; Edward narration made. Stopped: credits under 24 and no free fix left. Next run (10:24 PM): WARSUN take 1 from redo/2027-01-01-flashlight/KIT.md for Fri Jan 1 6 AM; re-read the pack/price first."
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "6PM",
+   "product": "SILIGUN compact caulking gun",
+   "product_id": "1729669027988280020",
+   "price": "$45.89 listing, free shipping, no sale (showcase $35.30)",
+   "prompt_id": "siligun-baseboard-bead",
+   "first_try": false,
+   "scene": "baseboard joint, open crack ahead of the nozzle, bead behind (still3.jpg)",
+   "motion": "camera steps sideways with the gun, bead grows at the tip",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Open gap at the baseboard?",
+   "narration": "Open gap... at the baseboard? / Sili Gun... no rod out the back. / Under forty-six dollars, tap the link below. (Edward, inworld-tts-2, speed 0.9 with part 1 at 0.85, inner pauses tightened; voice_v10.wav, CUT1 2.33 CUT2 4.98; small.en transcript every word right, 2.49 words/s, largest gap 0.60 s)",
+   "inspiration": "Dec 30 run: Gus91's paid SILIGUN video opens on an old long gun with its rod beside the compact one, then the demo. Nothing copied",
+   "script_source": "script tool not reachable (Symphony not signed in, Dec 30; not retried)",
+   "music": null,
+   "audrey": "CUT: 5.65 raw (5.7), product accuracy PASS, one fresh reviewer (audrey data/reviews.json, fingerprint 096589d7). Critical: caulk blob appears ahead of the nozzle 5.2-6.3 s and vanishes; high: trigger frozen all clip; high: 'no rod out the back' not shown",
+   "check": null,
+   "result": "NOT SCHEDULED. Dec 31 9:00 PM run: Studio Posts shows nothing scheduled (Jan 1 6 PM empty). SILIGUN back In stock (331), so its no-credit cut was finished: my frame check found the open crack ahead of the nozzle vanishing at raw 3-5 s, so the last beat was reframed 1.3x (free) and the voice redone (was 2.68 words/s, then dead air); preflight cut GO; Audrey 5.65, fail. Clip banned, magic-result times 3, prompts.py now refuses a bead prompt that doesn't keep the joint ahead open or that says 'fill the crack'. Flow 4 credits (next 50 about 10:22 PM). Free prep done: WARSUN take 1 (new.json GO on a copy, stock refreshed 04:00Z, 2-pack $39.99 confirmed, 1-pack out of stock) and SILIGUN take 2 (redo/2026-12-31-caulkgun/new2.json, GO on a copy, same passed still3.jpg, voice_v10.wav). Stopped: credits under 24, no free fix left. Next run (10:24 PM): WARSUN take 1 for Fri Jan 1 6 PM; passes = SILIGUN take 2 for Sat Jan 2; fails = SILIGUN take 2 for Jan 1."
   }
  ],
  "sellers": {

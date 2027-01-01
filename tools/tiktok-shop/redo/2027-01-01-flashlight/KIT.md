@@ -1,3 +1,7 @@
+## UPDATE Dec 31, 9:20 PM
+- Listing re-read 9:15 PM: 2-Pack $39.99 free shipping is the pack on sale; 1-Pack Out of stock. Voice part 3 ('Two-pack, under forty bucks') stays. Showcase In stock (1.7K), Live; new.json "stock" set to 04:00Z (valid until 07:00Z) and passes prompts.py on a copy.
+- This is take 1 for Fri Jan 1, 6 PM. If it fails, take 2 goes to SILIGUN `redo/2026-12-31-caulkgun/new2.json` for the same slot.
+
 ## UPDATE Dec 31, 6:15 PM (read first)
 - Slot is now **Fri Jan 1, 6 PM** (one shop video a day, README top).
 - new.json's motion prompt was simplified: it told the drop to form at the slip nut, but still3.jpg shows it falling from the lowest point of the bend. That kind of mismatch makes the model redraw the scene. The light no longer tips down and up.

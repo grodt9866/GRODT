@@ -1,3 +1,10 @@
+## UPDATE Dec 31, 9:20 PM (read first)
+- Take 1 cut FAILED Audrey 5.65 (accuracy PASS): caulk painted ahead of the nozzle at 5.2-6.3 s, the crack ahead vanished, trigger frozen. Clip banned.
+- **Take 2 ready: `new2.json`** (id siligun-baseboard-bead-2, same passed still3.jpg 7.3): bead only behind the tip, joint ahead stays open and unchanged, no 'fill the crack'. Passes prompts.py on a copy; refresh "stock" (showcase read) before running it for real.
+- **Voice ready: `voice_v10.wav`** "Open gap... at the baseboard? / Sili Gun... no rod out the back. / Under forty-six dollars, tap the link below." voice.py CUTs 2.33 4.98 with --quiet-bed, then `-af volume=-1.5dB,alimiter=limit=0.8` to keep peaks under -1 dB. Checked: 2.49 words/s, largest word gap 0.60 s, every word heard right.
+- Captions unchanged (plan.json). Price $45.89 listing, free shipping (Dec 31 9 PM): 'Under $46' holds.
+- Watch the new clip at 8 fps: nothing ahead of the tip, crack ahead stays, bead never shrinks.
+
 ## UPDATE, Dec 30 9:24 AM run (read first)
 - **Use `still3.jpg` now** (not still.jpg). Two free Flow edits of the passed still (newest version of "Worker applying caulk to baseboard" in project "Dec 29 - 09:56"): straight 45-degree nozzle, black plunger disc inside the tube's back end, an open cracked grey joint AHEAD of the nozzle (the problem in second 1) with a short fresh bead behind it, fingers on the trigger. Fresh Audrey: **7.3 raw, accuracy PASS**, no lettering. preflight still GO (`a3.json`, `still3.jpg.still-ok.json`). `still2.jpg` (in between) scored 7.0 PASS: not used.
 - Audrey's notes on still3 to fix in the cut, free: the crack reads thin at phone size (caption carries it, "OPEN GAP AT THE / BASEBOARD?"); the bead is a bit too perfect; the front tube section is slightly short vs the seller photo (watch it in the clip, compare frames to seller_photo.jpg); faint unreadable smudge on the glove back.
