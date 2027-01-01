@@ -41,6 +41,20 @@ def offer(P,W,dur):  # Kai, Jan 1, 2027: percent off, never the price
     elif not (isinstance(d["percent"],(int,float)) and 0<d["percent"]<100): bad.append("discount percent must be the number TikTok shows")
     elif not (isinstance(d.get("at"),(int,float)) and 0<=d["at"]<=10): bad.append("offer-too-late: the percent-off tag must be on screen in the first 10 s")
     return bad
+def problem(P,W):  # Kai, Jan 1, 2027: a good hook and the problem explained BEFORE the product. W = [{"s":start}, ...]
+    p=P.get("problem"); bad=[]
+    if not isinstance(p,dict): return ['no-problem-first: plan.json needs "problem": {"hook", "hook_score", "why", "product_at"} (README, HOOK, THEN THE PROBLEM)']
+    if p.get("exempt")=="hammer": return []
+    if len(str(p.get("hook","")).split())<3: bad.append("no-hook: write the exact first line in problem.hook")
+    v=p.get("hook_score")
+    if not (isinstance(v,(int,float)) and 9<=v<=10): bad.append("weak-hook: the hook must score 9 or 10, write five and use the best")
+    if len(str(p.get("why","")).split())<6: bad.append("problem-not-explained: problem.why must say why it happens, as the voice says it")
+    t=p.get("product_at"); d=P.get("discount") or {}
+    if not (isinstance(t,(int,float)) and 5<=t<=9): return bad+["product-timing: the product comes in at 5 to 9 s, after the hook and the problem"]
+    n=sum(w["s"]<t for w in W)
+    if n<12: bad.append(f"problem-too-thin: only {n} words before the product, needs 12 or more")
+    if isinstance(d,dict) and isinstance(d.get("at"),(int,float)) and d["at"]<t: bad.append("tag-before-product: the percent-off tag comes after the product arrives")
+    return bad
 def caption(O):
     f=O+".caption.txt"; t=open(f).read() if os.path.exists(f) else ""; bad=[]
     if len(t.split())<8: return [f"no-post-caption: write the post's caption to {f}"]
@@ -83,7 +97,7 @@ def main(a):
         dur=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",O],capture_output=True,text=True).stdout); t=0; F=[]
         if one and not 7<=dur<=9.5: bad.append(f"one-clip format is 8 s, this is {dur:.1f} s")
         if d3 and not 25<=dur<=35.5: bad.append(f"3D explainer is 25 to 35 s (Kai, Jan 1, 2027), this is {dur:.1f} s")
-        if d3: bad+=offer(P,said,dur)+caption(O)
+        if d3: bad+=problem(P,W)+offer(P,said,dur)+caption(O)
         for s in ([] if one or d3 else P["shots"]):  # wide, close-up, wide of ONE moving clip is the format itself, not a repeat
             e=min(s["to"],dur); F.append((t,e,frame(O,(t+e)/2))); t=e
         for i in range(len(F)):
