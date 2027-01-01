@@ -152,10 +152,10 @@
   {
    "id": "unseen-side",
    "stage": "still",
-   "times": 1,
-   "last": "2026-12-26",
-   "what": "A top or back view the seller never photographed, so the AI invented parts",
-   "do": "Only angles the seller's photos show"
+   "times": 2,
+   "last": "2026-12-31",
+   "what": "A top or back view the seller never photographed, so the AI invented parts | WARSUN take 2 (Dec 31, 11:40 PM): the start picture hid the back end off the bottom of the frame, the camera pushed in much further than 'about two inches', the back end came into view from 1.5 s and Omni invented a second 3-screw plate and a red button there.",
+   "do": "Only angles the seller's photos show A part cropped out of the start picture must stay out: keep the camera still or moving sideways, never pushing in, when the picture hides part of the product; Omni ignores 'only about two inches' (both WARSUN takes pushed in 3-4x further)."
   },
   {
    "id": "never-used",
@@ -225,6 +225,15 @@
    "last": "2026-12-31",
    "what": "WARSUN T7 flashlight (Dec 31, 10:30 PM take, Audrey 6.7 twice after free fixes): the cabinet was already lit at frame one and the pool of light stayed centred in the frame like a camera light; it didn't come out of the product's end, which pointed up at the cabinet top because the clip side faced the camera. The light never did its job on screen.",
    "do": "For any light product the start picture must show the beam leaving the product's lit end and landing on the subject, and the rest of the scene in shadow. If the clip side faces the camera the end points up: hold the light angled into the scene so its end aims at the subject, or frame it so the subject is straight ahead of the end. Motion prompt names where the beam comes out (prompts.py checks)."
+  },
+  {
+   "id": "camera-overshoot",
+   "stage": "cut",
+   "auto": false,
+   "times": 2,
+   "last": "2026-12-31",
+   "what": "Omni pushed the camera in 3-4x further than the motion prompt asked ('a few inches', then 'only about two inches') on both WARSUN takes (Dec 31): the framing changed completely and, on take 2, showed a part the start picture hid.",
+   "do": "For a push-in, expect Omni to go far: frame the start picture wider than the target and keep everything that must not be seen well outside it, or ask for a sideways handheld drift instead of a step forward."
   }
  ],
  "banned_clips": [
@@ -332,6 +341,11 @@
    "sha256": "a1737b6d6c26b672be1b7b3938cbb4a4f474b5e08feb6d5299b81641ed4d0e7b",
    "clip": "raw2.mp4",
    "why": "WARSUN take 1 push-in copy, same fault"
+  },
+  {
+   "sha256": "2181ac872ac1ac1566348fbc3ab43fc5f9bbbf39bdc331e4b727b65d5c09bc6e",
+   "clip": "raw.mp4",
+   "why": "WARSUN take 2: invented back-end screws and red button after the camera pushed in"
   }
  ]
 }

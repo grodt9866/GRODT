@@ -814,6 +814,23 @@
    "audrey": "6.65 raw v1, 6.65 raw v2 (free fixes: hook line, one-phrase hook, last-beat push-in); accuracy PASS both",
    "first_try": false,
    "result": "NOT SCHEDULED. Dec 31 10:24 PM run, take 1 (24 credits, Omni 8 s 720p from still3.jpg). Product accurate, nothing by magic, preflight cut GO twice, but Audrey 6.7 twice: the light pool didn't come from the flashlight's end (which pointed up), scene already lit at frame 1, nothing new after 2.4 s. Clip banned; new mistake light-not-from-product + prompts.py check. Take 2 (28 credits left) goes to the same slot and product from a new start picture with the beam leaving the lit end onto the trap."
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "6PM",
+   "product": "WARSUN T7 EDC flashlight",
+   "product_id": "1729541227726476256",
+   "price": "2-Pack $39.99, free shipping (listing 11:29 PM Dec 31)",
+   "prompt_id": "warsun-t7-sink-leak-2",
+   "scene": "dark under-sink cabinet, real P-trap, drip into ripple centre, beam from the flashlight's end",
+   "motion": "camera steps forward (asked ~2 in; Omni pushed in ~3-4x further)",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "inspiration": "TikTok search 'warsun t7 flashlight' (Dec 31, watch only)",
+   "script_source": "script tool not reachable; written here",
+   "narration": "Can't find where that leak's coming from? / Six seventy-five lumens, right on it. / Two-pack, under forty dollars. Tap the link below.",
+   "audrey": "picture still11c.jpg 7.1 raw, accuracy PASS; clip not sent (accuracy fail on my frame check)",
+   "first_try": false,
+   "result": "NOT SCHEDULED. Take 2 (24 credits, Omni 8 s 720p from still11c.jpg, uploaded). From 1.5 s the camera pushed in far enough to show the flashlight's back end, where Omni invented a second 3-screw plate and a red button (product mismatch). A 1.22x reframe hides it but leaves the product tiny at the bottom and the leak cut at the edge, so no free fix. Clip banned. Flow 4 credits left; next 50 about 10:22 PM Jan 1, after the slot. Pictures this run: WARSUN 8 (still4-11, still11c passed 7.1), Mighty Bar screw 4 (best 6.3), SEESE pliers skipped (small print on head and handles, tester module). Fri Jan 1 6 PM shop slot EMPTY."
   }
  ],
  "sellers": {

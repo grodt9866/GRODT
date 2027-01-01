@@ -1,3 +1,7 @@
+## RESULT OF THE DEC 31 10:24 PM RUN
+- New job tried (listing: turning screws; nothing changes shape): Flow edits of still_box.jpg with a pine board and slotted screw. still_screw.jpg 6.3 (bar PASS at 1.30x a key; screw head impossible, raised with threads), still_screw2 (same), still_screw3 (flush but tip off the slot), still_screw4 5.3 (screw reads as a coin, tip on the ridge, bar at 35-40 degrees: nobody turns a screw like that). Bar accuracy held in every edit.
+- Next: a fresh picture with the bar held near vertical, tip down in a real countersunk slot, or a different no-change job.
+
 ## RESULT OF THE DEC 30 10:24 PM RUN (read first)
 - Take 2 (24 credits) from still_box.jpg with new_box2.json: the colour lock WORKED (bar stayed bright silver, 1.3x a key, motion 100%), 0-4.5 s is a clean slide of the tip under the tape. Then at 4.5-5.0 s Omni redrew the box edge and tape strip and a loose tape square appeared. Clip banned. Two takes failed on the tape peel: prompts.py now refuses a use shot where tape peels or lifts.
 - Next for the bar, if Kai's order keeps it first: a job where nothing the tip touches changes shape. No clip until a still for that job scores 7+.

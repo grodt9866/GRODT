@@ -46,6 +46,8 @@ def check(t):
     if re.search(r"fills? (and covers )?the (open )?(crack|gap)",m): bad.append("motion prompt says the bead fills the crack: Omni then paints caulk ahead of the nozzle (SILIGUN, Dec 31). Say the bead lies only behind the tip")
     if re.search(r"\b(flashlight|torch|work light|headlamp|lantern)\b",m) and not re.search(r"(beam|light)[^.]{0,120}(comes? (out )?(of|from)|starts? at)[^.]{0,60}(end|lens|head)",m):  # WARSUN, Dec 31: the pool of light sat centred like a camera light, not coming from the product's end, which pointed up (Audrey 6.7 twice)
         bad.append("motion prompt shows a light but doesn't say its beam visibly comes out of the product's lit end and lands on the subject ('the beam comes out of the flashlight's front end and lands on the trap')")
+    if re.search(r"steps? (slowly )?forward|push(es)?[- ]in|moves? (slowly )?forward",m) and re.search(r"out of the (bottom of the )?frame|off (the )?frame|cropped",m):  # WARSUN take 2, Dec 31: Omni pushed in 3-4x further than asked and invented the hidden back end
+        bad.append("motion prompt pushes the camera in while part of the product is kept out of frame: Omni pushes much further than asked and invents the hidden part (WARSUN, Dec 31). Frame the still wider with nothing of the product cut off, or make the camera drift sideways")
     for r,ok,w in NEVER:
         for h in re.finditer(r,m):
             if not re.search(ok,m[:h.start()]): bad.append(f"motion prompt asks for {w}: '...{m[max(0,h.start()-30):h.end()+15]}...'")
