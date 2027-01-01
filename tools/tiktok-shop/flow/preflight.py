@@ -47,19 +47,23 @@ def main(a):
         return end(bad,"still check for "+a[2])
     if a[0]=="cut":
         P,W,O=json.load(open(a[2])),json.load(open(a[3])),a[4]; bad=answers("cut",a[1]); ban={b["sha256"]:b["why"] for b in D["banned_clips"]}
-        one="shots" not in P  # finish.py's one-clip format (Dec 28, 2026: this check crashed on it, so the only format that ever passed was locked out)
+        d3=P.get("format")=="3d"  # 3D tool explainer (Kai, Jan 1, 2027): our own render, so no Flow clip or prompt; motion is measured on the finished file
+        one="shots" not in P and not d3  # finish.py's one-clip format (Dec 28, 2026: this check crashed on it, so the only format that ever passed was locked out)
         if one and not (P.get("beats") and P.get("clip")): sys.exit('STOP: plan.json needs "shots" (shots.py) or "clip" + "beats" (finish.py)')
         if one:  # the prompt book (Kai, Dec 28, 2026): no video without its prompt on record, or nothing can be learned from it
             if P.get("prompt_id") not in [t["id"] for t in json.load(open(os.path.join(R,"..","prompts.json")))["tries"]]: bad.append('no-prompt-on-record: plan.json needs "prompt_id", the id opened with prompts.py start')
-        for c in ([P["clip"]] if one else sorted({s["clip"] for s in P["shots"]})):
+        for c in ([O] if d3 else [P["clip"]] if one else sorted({s["clip"] for s in P["shots"]})):
             if sha(c) in ban: bad.append(f"reused-failed-clip: {c} already failed ({ban[sha(c)]})")
             r=subprocess.run([sys.executable,os.path.join(R,"motion_check.py"),c],capture_output=True,text=True)
             if r.returncode: bad.append(f"no-real-motion: {c}: {(r.stdout+r.stderr).strip().splitlines()[-1]}")
+        W=[w if isinstance(w,dict) else {"s":w[0],"e":w[1]} for w in W]  # shop-explainer's asr.py writes [start, end, word]
         wps=len(W)/(W[-1]["e"]-W[0]["s"])
-        if wps>2.6: bad.append(f"voice-too-fast: {wps:.2f} words a second, limit 2.6")
+        lim=3.5 if d3 else 2.6  # the 2.6 was set for 8 s clips; the explainer Kai approved and posted Jan 1 talks faster
+        if wps>lim: bad.append(f"voice-too-fast: {wps:.2f} words a second, limit {lim}")
         dur=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",O],capture_output=True,text=True).stdout); t=0; F=[]
         if one and not 7<=dur<=9.5: bad.append(f"one-clip format is 8 s, this is {dur:.1f} s")
-        for s in ([] if one else P["shots"]):  # wide, close-up, wide of ONE moving clip is the format itself, not a repeat
+        if d3 and not 25<=dur<=60: bad.append(f"3D explainer is 25 to 60 s, this is {dur:.1f} s")
+        for s in ([] if one or d3 else P["shots"]):  # wide, close-up, wide of ONE moving clip is the format itself, not a repeat
             e=min(s["to"],dur); F.append((t,e,frame(O,(t+e)/2))); t=e
         for i in range(len(F)):
             for j in range(i):
