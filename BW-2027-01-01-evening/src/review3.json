@@ -1,0 +1,88 @@
+{
+ "brand": "BENCHWARMER",
+ "type": "short",
+ "version": 3,
+ "frame0": "STAY, just. Frame 0.0 has one headline, '485 YARDS. FUMBLED SNAP.' (4 words), over the fan on his dark couch with wide eyes, open mouth and both hands up on his beanie. Edward speaks from 0.0 s, and the count starts at about 1.0 s (446 on the way to 485). A fan gets it at once. A stranger gets a big number and a shocked face. 'Fumbled snap' is still jargon, and the arms make a loop over his head, so the pose reads as hands-on-head rather than cheering, but only just.",
+ "places": "0.0 dark living room couch; 3.0 Cincinnati night stadium, orange crowd, FIELD 1 (STAT fumble, #14 drops the snap); 4.9 tunnel to an orange-lit field; 6.5 Baltimore street with houses, day; 13.0 halftime locker room; 16.4 Baltimore brick row houses, cloudy; 21.5 Baltimore night home stadium, FIELD 2 (STAT rush, Chargers #30); 25.4 Baltimore sports bar, STAT td on the bar TV about 26.5-30.0; 30.9 stormy city rooftop, no yard lines (fixed); 31.7 snowy Pittsburgh LOT C; 36.9 New Year's Eve living room, confetti, to 43.5 (6.6 s, fixed); 43.5 dusty trophy room with cobwebs, to 48.55; 48.55-51.1 end card. 12 places plus the end card, 2 fields, never two in a row, nothing held over 8 s.",
+ "stats_on_screen": "0.0 headline 485 YARDS. FUMBLED SNAP.; 1.0 count to 485 YARDS OF OFFENSE - WEEK 17; 3.0 tiles 30-30 TIED (fumble play); 4.9 score RAVENS 30 BENGALS 37, WEEK 17 OVERTIME, 'FUMBLED SNAP IN FG RANGE' (fixed); 6.5 tiles WK 7 BENGALS VISIT / AT HOME BALTIMORE; 9.0 gauge counting to 76 YEARS SINCE A TEAM DID THIS; 13.0 table HALFTIME 13-0, 1ST HALF YARDS 258-59, 2ND HALF 0-35, FINAL 13-35; 16.4 score RAVENS 20 CHARGERS 23, CHARGERS WERE 0-8; 21.5 count to 160 RUSH YARDS; 24.0 bars CHARGERS 160 / RAVENS 16 (final only about 24.8-25.4); 25.4 score 32-27 UP 5 - 2:00 LEFT; 26.5 STAT td on the bar TV (RAVENS 32 - BUCS 27, FINAL PLAY 0:00); 30.0 score 32-33 TD ON THE FINAL PLAY; 30.9 strip 8 STRAIGHT LOSSES, full 8 from about 30.9 to 31.7; 31.7 tiles 13 3RD DOWNS + 0 CONVERTED; 35.0 score 13-13 OVERTIME TIE; 36.9 table WEEK 17 SCORE 30-30, + TIME LEFT UNDER 1:00, + RAVENS IN FG RANGE; 41.8 tiles SNAP FUMBLED + 30-30 TO OVERTIME; 43.5 score 30-37 OT, BENGALS CLINCH THE AFC NORTH; 45.5 bars 2026 RECORD, finished at 5/10/1 from about 46.9 to 48.55 (1.6 s, fixed).",
+ "rule7": "PASS. 12 places (minimum 6), 2 fields, not in a row, 25+ real numbers, a stat graphic on screen with no gaps from 1.0 s to 48.55 s. Kinds in order: headline, count, tiles, score, tiles, gauge, table, score, count, bars, score, [td play], score, strip, tiles, score, table, tiles, score, bars. The same kind never comes twice in a row, and there are 8 kinds. Inside the rule, one small miss: the 160/16 bars finish only about 0.6 s before the cut.",
+ "shocking_facts": "1) 0 s: 485 yards, fumbled the snap in FG range, still lost (hook, the wildest). 2) 9 s: first team in 76 years to lead by 13+ at the half and lose by 20+. 3) 16 s: lost at home to the winless Chargers and was outrushed 160-16. 4) 25 s: up 5 with 2:00 left, TD on the final play, eighth straight loss. 5) 32 s: 0 for 13 on third down and a tie (still the one dip: no twist in the line). 6) 37 s: callback, tied with under a minute left, fumbled snap, lost in OT, and the Bengals clinch the division on it. 6 facts, rising except the tie. The worst detail comes last.",
+ "overall": "v3 fixes everything v2 asked, except the Pittsburgh twist, which was declined with a fair reason: it is 125 words against a 125 cap. The New Year's Eve fan now sits on the cushion in the beanie and #19 jersey, with the party hat on top. He is the same man in every scene. The NYE room holds 6.6 s, then the video cuts to the trophy room for the 30-37 OT / AFC North card. The 5-10-1 record is finished and readable for about 1.6 s. The 8-losses strip flips and holds on a storm rooftop with no yard lines, so the video has 2 fields. 'Week seven, the Bengals.' names the team before 'Bengals again'. Frame 0 reads as shock, not cheering. A Ravens poster covers the wall portrait. The score card subline now says 'FUMBLED SNAP IN FG RANGE'. Pace is in the band: 2.45 words/s over the file, gaps of 0.5-0.7 s, a new shot about every 2-2.5 s, 6 beats. It uses 'his Ravens' only, goes in week order through this season and has no ages. Fingers: all hands are round fists, and no arm reads as a raised finger. Faces: no graphic or caption crosses a face. What's left is polish: the 160-16 bars are final for only about 0.6 s, the tie beat is still the flat spot and the fan smiles at it, the cold 'Tampa Bay.' line opening is misheard by base.en ('Tap a bay'), and the frame-0 pose is only just clear to a stranger. Every category is 8 or higher: APPROVED.",
+ "scores": {
+  "hook": 8,
+  "entertainment": 8,
+  "accuracy": 9,
+  "script": 8,
+  "pacing": 8,
+  "structure": 8,
+  "captions": 8,
+  "visual_consistency": 8,
+  "brand_consistency": 8,
+  "engagement": 8,
+  "product": null,
+  "copyright": 9
+ },
+ "problems": [
+  {
+   "where": "24.0-25.4 s (Week 10 rush bars)",
+   "problem": "The bars count up from about 24.0 s. They reach CHARGERS 160 / RAVENS 16 only at about 24.8 s, and the video cuts to the bar at 25.4 s. So the final values are readable for about 0.6 s, against the PACE rule that a result stays up 1.2 s or more. The '160 TO 16' header holds it, which is why this is polish.",
+   "fix": "Start the bars at 23.4 s (right after the 127-to-160 count finishes), or let them open already filled. Done when 160 and 16 are both final and readable for 1.2 s or more before the cut.",
+   "priority": "polish"
+  },
+  {
+   "where": "31.7-36.9 s (Pittsburgh)",
+   "problem": "The tie is still the one dip in the build-up. Rev2 declined the twist line over the word cap, which is a fair reason. But at 35.0-36.5 s the fan smiles under 'IN A TIE', so the picture doesn't give the beat its joke either.",
+   "fix": "With no word change, give the fan a shrug with both palms up, a flat mouth and the pennant hanging limp under the 13-13 card. Next time, plan the twist into the word budget from the draft ('...and they can't even lose. A tie.'). Done when the body tells the joke with the sound off and nobody smiles during a loss or a tie.",
+   "priority": "polish"
+  },
+  {
+   "where": "25.4-26.4 s",
+   "problem": "'Tampa Bay.' now opens the line cold. base.en hears 'Tap a bay' (v2 heard 'Then type a bay'). I couldn't run small Whisper on this clip, so this may only be a base.en miss, like 'Ben goals'.",
+   "fix": "Run small Whisper on the 25.0-27.0 s clip. If it doesn't hear 'Tampa Bay', re-voice that line as 'Week fourteen, Tampa Bay.' and drop 'the' from 'the winless Chargers' to stay at 125 words. Done when small Whisper hears 'Tampa Bay'.",
+   "priority": "polish"
+  },
+  {
+   "where": "0.0-1.0 s",
+   "problem": "The hands-on-beanie pose is better, but the arms still form a tall loop above his head. To a stranger at thumb size it can still look like raised arms, and 'FUMBLED SNAP' is jargon to a non-fan.",
+   "fix": "Next Short: elbows out, hands clamped at the sides of the head at ear height, and the body leaning back. Done when five non-fans read the frame as horror in under a second.",
+   "priority": "polish"
+  }
+ ],
+ "improvements": [
+  "Plan the twist for every beat into the word budget at draft time, so a cap never forces a flat beat.",
+  "Every counting graphic finishes at least 1.2 s before the cut. On a shot under 2 s, open it filled.",
+  "Match the fan's face to the result every beat: never a smile on a loss or a tie.",
+  "Keep one week or opponent cue at the start of every line ('Week fourteen, Tampa Bay.'), so no line opens on a word Whisper or a viewer can mishear.",
+  "Keep v3's fan check: the same beanie, #19 jersey and body in front of furniture in every scene, with props on top of the beanie."
+ ],
+ "revised_hook": "How do you gain four hundred eighty-five yards, fumble the snap in field goal range, and still lose? (keep)",
+ "script_improvements": [
+  "Line 3: 'Week fourteen, Tampa Bay. Up five, two minutes left... Touchdown on the final play. Eighth straight loss.' (to stay at 125, line 2 becomes 'Week ten, winless Chargers, at home.')",
+  "Line 4, only if a word can be freed: 'Pittsburgh. Zero for thirteen on third down... they can't even lose. A tie.'"
+ ],
+ "panel": [
+  "Ravens fan: the New Year's Eve fumble still hurts, why",
+  "Bengals fan: clinched the division on a fumbled snap, sending this everywhere",
+  "Steelers fan: 0 for 13 and we still only tied them lmao",
+  "Casual: 485 yards and lost? how",
+  "Chargers fan: our first win of the year was THEM",
+  "Non-fan: the party hat guy going from happy to shocked is funny",
+  "Ravens fan: the 13-0 halftime collapse was the worst one",
+  "Bucs fan: the TD on the bar TV is a nice touch",
+  "Browns fan: finally someone in the North worse than us",
+  "Stranger: first team in 76 years? brutal",
+  "Ravens fan: 5-10-1 on the screen, thanks for the reminder",
+  "Bengals fan: 'how do you gain 485 yards and still lose' lol",
+  "Casual: why is he smiling at the tie",
+  "Casual: the 'who loses to a team with zero wins' line got me",
+  "Rival: never trust Baltimore in December",
+  "Ravens fan: not even mad, it's accurate",
+  "Non-fan: I don't know what a fumbled snap is but he looks shocked",
+  "Fantasy player: 485 yards and my guys still scored nothing",
+  "Ravens fan: the torn pennant is a mood",
+  "Casual: numbers everywhere, easy to follow"
+ ],
+ "lessons_check": "1 BUILD-UP: 6 facts, rising except the tie (partly met; twist declined with a reason). 2 13-15 s: the 76-year fact by 11 s and the up-13 line at 12.8 s (met). 3 Two disbelief lines: 'How do you...' as the hook and 'Who loses to...' at 19.6 s (met). 4 TOON, a new place every scene, stats acted out: 12 places, fumble, rush and TD acted out, nothing across a face, round fists only, the NYE fan now in beanie and jersey (met). 5 PACE: 6 beats, 125 words, 2.45 words/s, a shot about every 2-2.5 s, gaps of 0.5-0.7 s, 'his Ravens', this season in week order, no ages, share line (met, apart from the 0.6 s rush bars). 'He' only, no I/my/me anywhere. Sameness: the last 5 titles (Dolphins, Eagles, Name the Player #1, Steelers, Patriots) share the series look on purpose. The title, hook and jokes don't repeat them, and the 'Still Lost' echo is gone. I couldn't compare frames of earlier Shorts, and I couldn't open the sources myself: Atlas APPROVED them, and the Week 7 home site is checked (AP dateline, M&T). Whisper 'Ben goals' is base.en on the correct BEN-gulz pronunciation; small Whisper hears 'Bengals' on the clips (per the brief, not rerun by me).",
+ "decision": "APPROVED",
+ "confidence": "high"
+}

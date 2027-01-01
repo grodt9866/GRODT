@@ -1,0 +1,100 @@
+{
+ "brand": "BENCHWARMER",
+ "type": "short",
+ "version": 1,
+ "frame0": "STAY, just. Frame 0.0 itself is an empty shot (fan on a dark couch, arms up, no words); the one headline 485 YARDS. / STILL LOST. pops in at 0.1 s and is the only headline before 1.5 s. A stranger gets 'they lost' at once, but '485 yards' means nothing to a non-fan and 'STILL LOST.' is the same tag as the Dolphins Short two nights ago.",
+ "places": "0.0 dark living room couch; 3.0 Cincinnati night stadium, orange crowd, FIELD (STAT fumble, #14 drops snap, #97 Bengal); 4.9 tunnel to an orange-lit field (not a field scene); 6.6 Baltimore street with houses, day; 12.7 halftime locker room; 16.3 Baltimore sports bar; 19.7 Baltimore night home stadium, FIELD (STAT rush, Chargers #30); 24.1 Baltimore brick street, cloudy; 29.5 stormy city skyline at night; 31.2 snowy Pittsburgh parking lot, LOT C; 36.3 New Year's Eve living room, confetti, party hat; 43.9 dusty trophy room with cobwebs; 45.6-48.6 end card. 12 places, 2 fields, never two in a row, no place over 8 s (longest 7.6 s, NYE room).",
+ "stats_on_screen": "0.1 headline 485 YARDS / STILL LOST; 2.0 count 485 YARDS OF OFFENSE - WEEK 17; 3.5 tiles 30-30 TIED / FG RANGE; 4.9 score RAVENS 30 BENGALS 37, WEEK 17 OVERTIME; 6.8 tiles WK 7 BENGALS VISIT / AT HOME BALTIMORE; 8.8 gauge 0 to 76 YEARS SINCE A TEAM DID THIS; 12.7 table HALFTIME 13-0, 1ST HALF YARDS 258-59, 2ND HALF 0-35, FINAL 13-35; 16.3 score RAVENS 20 CHARGERS 23, CHARGERS WERE 0-8; 19.7 count 0 to 160 RUSH YARDS; 22.5 bars CHARGERS 160 / RAVENS 16; 24.1 score 32-27 UP 5, WEEK 14 2:00 LEFT, flips to 32-33 TD ON THE FINAL PLAY at 28.0; 29.5 strip 8 STRAIGHT LOSSES; 31.2-32.2 NO GRAPHIC (PITTSBURGH); 32.2 tiles 0 CONVERTED / 13 3RD DOWNS; 34.6 score 13-13 OVERTIME TIE; 36.3-38.3 NO GRAPHIC (NEW YEAR'S EVE / BENGALS AGAIN); 38.3 gauge 53 SEC, TIED 30-30 FG RANGE; 40.7 tiles SNAP FUMBLED, + 37-30 BENGALS IN OT at 42.6; 43.9 bars 2026 RECORD 5 / 10 / 1.",
+ "rule7": "PASS. 12 places (min 6), 2 fields not in a row, 20+ real numbers (min 10), every beat has a graphic, kinds in order count, tiles, score, tiles, gauge, table, score, count, bars, score, strip, tiles, score, gauge, tiles, bars: never the same kind twice in a row, 7 kinds. Misses inside the rule: two 1-2 s stretches with no graphic at the start of the Pittsburgh (31.2) and Week 17 (36.3) beats.",
+ "shocking_facts": "1) 0 s: 485 yards, fumbled the snap in FG range, still lost (hook, wildest). 2) 8.8 s: first team in 76 years to lead by 13+ at half and lose by 20+ (13-0 to 13-35). 3) 18 s: lost at home to the 0-8 Chargers, outrushed 160-16. 4) 26 s: up 5 with 2:00 left, TD on the final play, 8th straight loss. 5) 31 s: 0 for 13 on third down, a tie (a dip: a tie reads softer than the loss before it). 6) 36 s: callback to the hook, 30-30, under a minute, fumbled snap, lost in OT (nothing new; the 5-10-1 record and the Bengals clinching the division are on screen but never said). 5+ facts, one flat spot at 31-36 s.",
+ "overall": "A true, well-sourced roast with the new look working: 12 places, 7 graphic kinds, 20+ numbers, stats acted out for the fumble and the rush, 2.43 words a second, a cut every 1.9 s and real gaps after each punchline. The 76-year collapse lands by 12 s, which is what the 13-15 s drop-off needs. It is held under 8 by sameness and sound: 'STILL LOST.' and 'How do you lose to the 0-and-8 Chargers?' repeat the Dolphins Short from two nights ago (same tag, same shape, same opponent), both disbelief lines are the same 'How do you' shape back to back, the transcript lost 'Touchdown' at 28 s and stumbled on 'the quarterback fumbles' at 40.7 s, the Week 14 touchdown is not acted out, and the last beat only repeats the hook. All fixable in one revision.",
+ "scores": {
+  "hook": 7,
+  "entertainment": 7,
+  "accuracy": 8,
+  "script": 7,
+  "pacing": 8,
+  "structure": 7,
+  "captions": 8,
+  "visual_consistency": 7,
+  "brand_consistency": 8,
+  "engagement": 7,
+  "product": null,
+  "copyright": 9
+ },
+ "problems": [
+  {
+   "where": "16.3-19.7 s (Week 10) and 0.0-5.3 s (hook)",
+   "problem": "'How do you lose to the oh-and-eight Chargers?' is the Dolphins Short's hook again ('How do you lose to the two-and-twelve Chargers...'): same shape, same opponent, two nights apart. It is also the same 'How do you...' shape as this video's hook, the next disbelief line after it, which VOICE LINES forbids. The fan grins under 'HOW DO YOU LOSE' at 18.8 s, so the body says the opposite of the line.",
+   "fix": "Keep the hook. Rewrite line 2 as: 'Week ten, at home, against the winless Chargers. Who loses to a team with zero wins? Outrushed, a hundred sixty to sixteen.' On-screen caption 'WHO LOSES TO 0-8?'. Fan in the bar slumps or drops his pennant, no grin. Done when no disbelief line shares a shape or opponent with the previous one or with the last 5 Shorts, and Atlas re-confirms 0-8 going in.",
+   "priority": "high"
+  },
+  {
+   "where": "title, caption and 0.0-1.5 s headline",
+   "problem": "'Ravens: 485 Yards. Still Lost.' and the headline '485 YARDS. STILL LOST.' reuse the Dolphins title tag 'Still Lost.' from the last Short, so the series looks like one repeated joke. Frame 0.0 itself is blank (headline arrives at 0.1 s).",
+   "fix": "Title 'Ravens: 485 Yards, Then Fumbled the Snap'. Headline on screen from the very first frame (0.0 s): '485 YARDS. FUMBLED SNAP.' (4 words). Caption line 1: '485 yards. Fumbled the snap in field goal range. Lost in overtime.' Done when frame 0 shows the headline and no title word pair repeats the last 5 Shorts.",
+   "priority": "high"
+  },
+  {
+   "where": "26.2-29.6 s, 40.7-42.0 s, 7.6 s and 36.9 s",
+   "problem": "Transcript heard 'Outched out on the final play' for 'Touchdown on the final play' (timing puts 'left.' and 'Touchdown' both at 28.04 s, so the word start is swallowed), 'to quarterback F fumbles the snap' (a stutter or glitch on the key line of the video), and 'bangles' for 'Bengals' twice. These are the two punchline words of the two best beats.",
+   "fix": "Re-render line 3 with a 0.3 s gap after 'two minutes left.' and a fresh take of 'Touchdown on the final play.'; re-render 'the quarterback fumbles the snap.' as its own take; set a Speko pronunciation for Bengals ('BEN-gulz'). Done when the evidence transcript reads 'Touchdown', 'the quarterback fumbles the snap' and 'Bengals' word for word and sound check is still SOUND OK.",
+   "priority": "high"
+  },
+  {
+   "where": "24.1-29.5 s (Week 14)",
+   "problem": "The last-play touchdown, the most painful loss of the middle, is only a score card flipping 32-27 to 32-33 on a brick street while the fan stands smiling. STATS ARE ACTED OUT requires the TD play; a third stadium would break the 2-field cap.",
+   "fix": "Swap the two Baltimore places: Week 10 rush stays in the home stadium; Week 14 moves into the sports bar and the stats.js td play (Bucs red and pewter, pass to the end zone) runs on the bar's big TV at 28.0 s while the 32-33 score flips and the fan drops his pennant. If the kit can't show a play on a TV, have the '33' slam onto the fan. Done when the touchdown is seen, fields stay at 2 and no two scenes in a row share a place.",
+   "priority": "high"
+  },
+  {
+   "where": "31.2-32.2 s and 36.3-38.3 s",
+   "problem": "No stat graphic at the start of the Pittsburgh and Week 17 beats (only the word captions PITTSBURGH, NEW YEAR'S EVE, BENGALS AGAIN). Rule 1: from 2 s on there is always a stat graphic.",
+   "fix": "At 31.2 s add a Atlas-checked NUM.count of the Ravens' record going into Week 15 (e.g. 4-9 if confirmed) before the 0/13 tiles; at 36.3 s add a NUM.stack of both teams' records going into Week 17 with 'AFC NORTH ON THE LINE' before the 53 SEC gauge. Done when every second from 2.0 to 45.6 s has a graphic covering a quarter of the frame and no kind repeats back to back.",
+   "priority": "polish"
+  },
+  {
+   "where": "42.7-44.4 s (last beat)",
+   "problem": "The last beat only repeats the hook (the pay-off adds no new fact), and the 37-30 tile stays up about 0.4 s after 'Lost in overtime' ends (PACE: result up at least 1.2 s). The worst detail, the Bengals clinching the division on it, is on screen in the sources but never said.",
+   "fix": "Line 5 ends: 'Lost in overtime... and the Bengals clinch the division on it.' Hold the 37-30 tile to at least 44.7 s, then the trophy room with 5-10-1. To stay at 125 words or fewer, change 'Tampa Bay comes to Baltimore.' to 'Then Tampa Bay.' Done when the last beat has one fact not in the hook, the result holds 1.2 s+, and timing.json shows 125 words or fewer and 2.4-2.6 words/s.",
+   "priority": "polish"
+  }
+ ],
+ "improvements": [
+  "Before writing, grep the last 5 Shorts' titles, hooks and disbelief lines and never reuse a tag ('Still Lost.'), a shape twice in a row, or an opponent in the same joke.",
+  "A tie after a loss reads as a dip: order doesn't change (week order), but give the tie beat its twist in the line ('Zero for thirteen on third down. They couldn't even lose properly.' style, true only) so the build keeps rising.",
+  "The closing callback must add the one fact the hook didn't say (division clinched, final record).",
+  "Run the evidence transcript before review and re-take any line whose key word isn't heard."
+ ],
+ "revised_hook": "How do you gain four hundred eighty-five yards, fumble the snap in field goal range, and still lose? (keep; headline '485 YARDS. FUMBLED SNAP.' from frame 0)",
+ "script_improvements": [
+  "Line 2: 'Week ten, at home, against the winless Chargers. Who loses to a team with zero wins? Outrushed, a hundred sixty to sixteen.'",
+  "Line 3: 'Then Tampa Bay. Up five, two minutes left. [0.3 s] Touchdown on the final play. Eighth straight loss.'",
+  "Line 5: 'New Year's Eve, Bengals again. Tied, under a minute left... the quarterback fumbles the snap. Lost in overtime... and the Bengals clinch the division on it. Send this to a Ravens fan. Follow for more.'"
+ ],
+ "panel": [
+  "Ravens fan: I watched that fumble live, why would you do this to me",
+  "Bengals fan: sending this to every Ravens fan I know",
+  "Steelers fan: 0 for 13 and we still only tied them lol",
+  "Casual: 485 yards and lost? how",
+  "Chargers fan: our first win was against THEM",
+  "Ravens fan: the 13-0 halftime one hurt the most",
+  "Non-fan: I don't know what field goal range is but he looks sad",
+  "Bucs fan: Mayfield to Otton, final play, still the best",
+  "Browns fan: finally someone worse off in the North",
+  "Fantasy player: 485 yards and my guys still scored nothing",
+  "Ravens fan: 5-10-1 with this roster is criminal",
+  "Stranger: wait, first team in 76 years?",
+  "Dolphins fan: didn't you just do the Chargers line for us",
+  "Ravens fan: 'Outched out' what did he say at 28 s",
+  "Bengals fan: division clinched on a fumbled snap, beautiful",
+  "Casual: the confetti couch scene is funny",
+  "Ravens fan: at least we didn't lose to the Steelers",
+  "Rival: this is why you don't trust Baltimore in December",
+  "Non-fan: liked the number graphics, easy to follow",
+  "Ravens fan: not even mad, it's accurate"
+ ],
+ "lessons_check": "1 BUILD-UP: 5+ twisted beats, one dip at the tie (partly met). 2 13-15 s: 76-year fact and first disbelief line by 12 s (met). 3 two disbelief lines, different shapes: two lines, same shape back to back (missed). 4 TOON, new place every scene, stats acted out: places met, fumble and rush met, TD missed, nothing over faces, no finger-like arms (partly met). 5 PACE: 6 beats, 118 words, 2.43 w/s, cut every ~1.9 s, 0.5-0.7 s gaps, at most 2 score cards per beat, 'his Ravens', this season in week order, no ages, share line (met; one result hold short).",
+ "decision": "NEEDS REVISION",
+ "confidence": "high"
+}
