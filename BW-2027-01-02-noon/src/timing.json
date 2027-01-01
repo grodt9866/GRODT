@@ -1,0 +1,814 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "He was a college basketball player.",
+   "start": 0.0,
+   "end": 1.85
+  },
+  {
+   "i": 1,
+   "text": "All thirty-two NFL teams passed on him.",
+   "start": 2.4,
+   "end": 4.65
+  },
+  {
+   "i": 2,
+   "text": "Now he's in the Hall of Fame.",
+   "start": 5.2,
+   "end": 6.605
+  },
+  {
+   "i": 3,
+   "text": "How?",
+   "start": 7.155,
+   "end": 7.559
+  },
+  {
+   "i": 4,
+   "text": "In Detroit he plays both sports.",
+   "start": 8.119,
+   "end": 10.066
+  },
+  {
+   "i": 5,
+   "text": "At Michigan State, Nick Saban wants football only.",
+   "start": 10.617,
+   "end": 14.053
+  },
+  {
+   "i": 6,
+   "text": "He wants basketball, so he leaves.",
+   "start": 14.604,
+   "end": 16.908
+  },
+  {
+   "i": 7,
+   "text": "He ends up at Kent State, and never plays a down of college football.",
+   "start": 17.468,
+   "end": 21.376
+  },
+  {
+   "i": 8,
+   "text": "In March, he helps them reach the Elite Eight.",
+   "start": 21.926,
+   "end": 24.733
+  },
+  {
+   "i": 9,
+   "text": "But NBA scouts call him too small.",
+   "start": 25.293,
+   "end": 27.853
+  },
+  {
+   "i": 10,
+   "text": "In two thousand three, he tries the NFL.",
+   "start": 28.403,
+   "end": 31.057
+  },
+  {
+   "i": 11,
+   "text": "As a rookie, he catches just twenty-four passes.",
+   "start": 31.607,
+   "end": 34.542
+  },
+  {
+   "i": 12,
+   "text": "Near the goal line, he makes space like he's under the rim.",
+   "start": 35.102,
+   "end": 38.499
+  },
+  {
+   "i": 13,
+   "text": "By year two he's a Pro Bowler, the first of eight.",
+   "start": 39.049,
+   "end": 42.039
+  },
+  {
+   "i": 14,
+   "text": "That's how. Antonio Gates scores a hundred sixteen touchdowns, the most ever by a tight end.",
+   "start": 42.599,
+   "end": 48.482
+  },
+  {
+   "i": 15,
+   "text": "Hall of Fame, twenty twenty-five.",
+   "start": 49.032,
+   "end": 51.347
+  },
+  {
+   "i": 16,
+   "text": "Send this to a Chargers fan.",
+   "start": 51.897,
+   "end": 53.298
+  },
+  {
+   "i": 17,
+   "text": "Follow for more.",
+   "start": 53.848,
+   "end": 54.668
+  }
+ ],
+ "words": [
+  {
+   "w": "He",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "was",
+   "t": 0.06,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "t": 0.16,
+   "line": 0
+  },
+  {
+   "w": "college",
+   "t": 0.3,
+   "line": 0
+  },
+  {
+   "w": "basketball",
+   "t": 0.6,
+   "line": 0
+  },
+  {
+   "w": "player.",
+   "t": 0.9,
+   "line": 0
+  },
+  {
+   "w": "All",
+   "t": 2.42,
+   "line": 1
+  },
+  {
+   "w": "thirty-two",
+   "t": 2.54,
+   "line": 1
+  },
+  {
+   "w": "NFL",
+   "t": 2.82,
+   "line": 1
+  },
+  {
+   "w": "teams",
+   "t": 3.24,
+   "line": 1
+  },
+  {
+   "w": "passed",
+   "t": 3.84,
+   "line": 1
+  },
+  {
+   "w": "on",
+   "t": 4.06,
+   "line": 1
+  },
+  {
+   "w": "him.",
+   "t": 4.42,
+   "line": 1
+  },
+  {
+   "w": "Now",
+   "t": 5.2,
+   "line": 2
+  },
+  {
+   "w": "he's",
+   "t": 5.32,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 5.56,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 5.66,
+   "line": 2
+  },
+  {
+   "w": "Hall",
+   "t": 5.74,
+   "line": 2
+  },
+  {
+   "w": "of",
+   "t": 5.88,
+   "line": 2
+  },
+  {
+   "w": "Fame.",
+   "t": 6.04,
+   "line": 2
+  },
+  {
+   "w": "How?",
+   "t": 7.155,
+   "line": 3
+  },
+  {
+   "w": "In",
+   "t": 8.16,
+   "line": 4
+  },
+  {
+   "w": "Detroit",
+   "t": 8.18,
+   "line": 4
+  },
+  {
+   "w": "he",
+   "t": 8.7,
+   "line": 4
+  },
+  {
+   "w": "plays",
+   "t": 8.82,
+   "line": 4
+  },
+  {
+   "w": "both",
+   "t": 9.02,
+   "line": 4
+  },
+  {
+   "w": "sports.",
+   "t": 9.34,
+   "line": 4
+  },
+  {
+   "w": "At",
+   "t": 10.62,
+   "line": 5
+  },
+  {
+   "w": "Michigan",
+   "t": 10.7,
+   "line": 5
+  },
+  {
+   "w": "State,",
+   "t": 10.88,
+   "line": 5
+  },
+  {
+   "w": "Nick",
+   "t": 11.98,
+   "line": 5
+  },
+  {
+   "w": "Saban",
+   "t": 12.14,
+   "line": 5
+  },
+  {
+   "w": "wants",
+   "t": 12.4,
+   "line": 5
+  },
+  {
+   "w": "football",
+   "t": 12.78,
+   "line": 5
+  },
+  {
+   "w": "only.",
+   "t": 13.04,
+   "line": 5
+  },
+  {
+   "w": "He",
+   "t": 14.604,
+   "line": 6
+  },
+  {
+   "w": "wants",
+   "t": 14.64,
+   "line": 6
+  },
+  {
+   "w": "basketball,",
+   "t": 14.82,
+   "line": 6
+  },
+  {
+   "w": "so",
+   "t": 15.1,
+   "line": 6
+  },
+  {
+   "w": "he",
+   "t": 15.86,
+   "line": 6
+  },
+  {
+   "w": "leaves.",
+   "t": 16.02,
+   "line": 6
+  },
+  {
+   "w": "He",
+   "t": 17.5,
+   "line": 7
+  },
+  {
+   "w": "ends",
+   "t": 17.68,
+   "line": 7
+  },
+  {
+   "w": "up",
+   "t": 17.86,
+   "line": 7
+  },
+  {
+   "w": "at",
+   "t": 17.98,
+   "line": 7
+  },
+  {
+   "w": "Kent",
+   "t": 18.14,
+   "line": 7
+  },
+  {
+   "w": "State,",
+   "t": 18.58,
+   "line": 7
+  },
+  {
+   "w": "and",
+   "t": 19.3,
+   "line": 7
+  },
+  {
+   "w": "never",
+   "t": 19.3,
+   "line": 7
+  },
+  {
+   "w": "plays",
+   "t": 19.54,
+   "line": 7
+  },
+  {
+   "w": "a",
+   "t": 19.84,
+   "line": 7
+  },
+  {
+   "w": "down",
+   "t": 19.98,
+   "line": 7
+  },
+  {
+   "w": "of",
+   "t": 20.28,
+   "line": 7
+  },
+  {
+   "w": "college",
+   "t": 20.46,
+   "line": 7
+  },
+  {
+   "w": "football.",
+   "t": 20.74,
+   "line": 7
+  },
+  {
+   "w": "In",
+   "t": 21.926,
+   "line": 8
+  },
+  {
+   "w": "March,",
+   "t": 22.0,
+   "line": 8
+  },
+  {
+   "w": "he",
+   "t": 23.0,
+   "line": 8
+  },
+  {
+   "w": "helps",
+   "t": 23.1,
+   "line": 8
+  },
+  {
+   "w": "them",
+   "t": 23.26,
+   "line": 8
+  },
+  {
+   "w": "reach",
+   "t": 23.5,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "t": 23.66,
+   "line": 8
+  },
+  {
+   "w": "Elite",
+   "t": 23.94,
+   "line": 8
+  },
+  {
+   "w": "Eight.",
+   "t": 24.16,
+   "line": 8
+  },
+  {
+   "w": "But",
+   "t": 25.293,
+   "line": 9
+  },
+  {
+   "w": "NBA",
+   "t": 25.36,
+   "line": 9
+  },
+  {
+   "w": "scouts",
+   "t": 25.58,
+   "line": 9
+  },
+  {
+   "w": "call",
+   "t": 26.5,
+   "line": 9
+  },
+  {
+   "w": "him",
+   "t": 26.7,
+   "line": 9
+  },
+  {
+   "w": "too",
+   "t": 26.92,
+   "line": 9
+  },
+  {
+   "w": "small.",
+   "t": 27.54,
+   "line": 9
+  },
+  {
+   "w": "In",
+   "t": 29.92,
+   "line": 10
+  },
+  {
+   "w": "two",
+   "t": 29.92,
+   "line": 10
+  },
+  {
+   "w": "thousand",
+   "t": 29.96,
+   "line": 10
+  },
+  {
+   "w": "three,",
+   "t": 29.96,
+   "line": 10
+  },
+  {
+   "w": "he",
+   "t": 30.22,
+   "line": 10
+  },
+  {
+   "w": "tries",
+   "t": 30.22,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "t": 30.42,
+   "line": 10
+  },
+  {
+   "w": "NFL.",
+   "t": 30.42,
+   "line": 10
+  },
+  {
+   "w": "As",
+   "t": 31.607,
+   "line": 11
+  },
+  {
+   "w": "a",
+   "t": 31.72,
+   "line": 11
+  },
+  {
+   "w": "rookie,",
+   "t": 31.76,
+   "line": 11
+  },
+  {
+   "w": "he",
+   "t": 32.28,
+   "line": 11
+  },
+  {
+   "w": "catches",
+   "t": 32.36,
+   "line": 11
+  },
+  {
+   "w": "just",
+   "t": 32.66,
+   "line": 11
+  },
+  {
+   "w": "twenty-four",
+   "t": 32.96,
+   "line": 11
+  },
+  {
+   "w": "passes.",
+   "t": 33.54,
+   "line": 11
+  },
+  {
+   "w": "Near",
+   "t": 35.102,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "t": 35.2,
+   "line": 12
+  },
+  {
+   "w": "goal",
+   "t": 35.36,
+   "line": 12
+  },
+  {
+   "w": "line,",
+   "t": 35.52,
+   "line": 12
+  },
+  {
+   "w": "he",
+   "t": 36.36,
+   "line": 12
+  },
+  {
+   "w": "makes",
+   "t": 36.68,
+   "line": 12
+  },
+  {
+   "w": "space",
+   "t": 36.84,
+   "line": 12
+  },
+  {
+   "w": "like",
+   "t": 37.14,
+   "line": 12
+  },
+  {
+   "w": "he's",
+   "t": 37.46,
+   "line": 12
+  },
+  {
+   "w": "under",
+   "t": 37.68,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "t": 37.92,
+   "line": 12
+  },
+  {
+   "w": "rim.",
+   "t": 38.1,
+   "line": 12
+  },
+  {
+   "w": "By",
+   "t": 39.049,
+   "line": 13
+  },
+  {
+   "w": "year",
+   "t": 39.12,
+   "line": 13
+  },
+  {
+   "w": "two",
+   "t": 39.32,
+   "line": 13
+  },
+  {
+   "w": "he's",
+   "t": 39.6,
+   "line": 13
+  },
+  {
+   "w": "a",
+   "t": 39.86,
+   "line": 13
+  },
+  {
+   "w": "Pro",
+   "t": 39.92,
+   "line": 13
+  },
+  {
+   "w": "Bowler,",
+   "t": 40.12,
+   "line": 13
+  },
+  {
+   "w": "the",
+   "t": 41.04,
+   "line": 13
+  },
+  {
+   "w": "first",
+   "t": 41.22,
+   "line": 13
+  },
+  {
+   "w": "of",
+   "t": 41.46,
+   "line": 13
+  },
+  {
+   "w": "eight.",
+   "t": 41.68,
+   "line": 13
+  },
+  {
+   "w": "That's",
+   "t": 42.6,
+   "line": 14
+  },
+  {
+   "w": "how.",
+   "t": 42.84,
+   "line": 14
+  },
+  {
+   "w": "Antonio",
+   "t": 43.02,
+   "line": 14
+  },
+  {
+   "w": "Gates",
+   "t": 43.88,
+   "line": 14
+  },
+  {
+   "w": "scores",
+   "t": 43.88,
+   "line": 14
+  },
+  {
+   "w": "a",
+   "t": 44.28,
+   "line": 14
+  },
+  {
+   "w": "hundred",
+   "t": 44.66,
+   "line": 14
+  },
+  {
+   "w": "sixteen",
+   "t": 45.12,
+   "line": 14
+  },
+  {
+   "w": "touchdowns,",
+   "t": 46.78,
+   "line": 14
+  },
+  {
+   "w": "the",
+   "t": 46.9,
+   "line": 14
+  },
+  {
+   "w": "most",
+   "t": 47.12,
+   "line": 14
+  },
+  {
+   "w": "ever",
+   "t": 47.44,
+   "line": 14
+  },
+  {
+   "w": "by",
+   "t": 47.44,
+   "line": 14
+  },
+  {
+   "w": "a",
+   "t": 47.7,
+   "line": 14
+  },
+  {
+   "w": "tight",
+   "t": 47.84,
+   "line": 14
+  },
+  {
+   "w": "end.",
+   "t": 48.02,
+   "line": 14
+  },
+  {
+   "w": "Hall",
+   "t": 49.032,
+   "line": 15
+  },
+  {
+   "w": "of",
+   "t": 49.14,
+   "line": 15
+  },
+  {
+   "w": "Fame,",
+   "t": 49.28,
+   "line": 15
+  },
+  {
+   "w": "twenty",
+   "t": 49.28,
+   "line": 15
+  },
+  {
+   "w": "twenty-five.",
+   "t": 49.5,
+   "line": 15
+  },
+  {
+   "w": "Send",
+   "t": 51.897,
+   "line": 16
+  },
+  {
+   "w": "this",
+   "t": 52.06,
+   "line": 16
+  },
+  {
+   "w": "to",
+   "t": 52.28,
+   "line": 16
+  },
+  {
+   "w": "a",
+   "t": 52.42,
+   "line": 16
+  },
+  {
+   "w": "Chargers",
+   "t": 52.5,
+   "line": 16
+  },
+  {
+   "w": "fan.",
+   "t": 52.74,
+   "line": 16
+  },
+  {
+   "w": "Follow",
+   "t": 53.848,
+   "line": 17
+  },
+  {
+   "w": "for",
+   "t": 54.08,
+   "line": 17
+  },
+  {
+   "w": "more.",
+   "t": 54.26,
+   "line": 17
+  }
+ ]
+}

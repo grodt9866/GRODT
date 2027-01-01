@@ -1,0 +1,138 @@
+{
+ "brand": "BENCHWARMER",
+ "decisions": [
+  {
+   "problem": "1 '1 PRO BOWL' unspoken 9th number",
+   "decision": "accepted",
+   "reason": "first block reads PRO BOWLER (no numeral); blocks 2-8 fill as 8 PRO BOWLS from 'the first of eight' (41.2 s)"
+  },
+  {
+   "problem": "2 ELITE 8, 24 and 8 PRO BOWLS under 2 s after spoken",
+   "decision": "accepted",
+   "reason": "each card carries 1.2 s into the next shot, shrinking and sliding up (ELITE 8 to ~26.4 s, 24 to ~36.2 s, 8 PRO BOWLS to ~43.8 s; the 116 count now starts after it)"
+  },
+  {
+   "problem": "3 'How?' never tied back",
+   "decision": "accepted",
+   "reason": "payoff re-voiced 'That's how. Antonio Gates scores a hundred sixteen touchdowns, the most ever by a tight end.'; paid with 'and never plays a down' (no 'he') and 'In two thousand three' (no 'So'): 140 words. '?' returns on the beach at 42.0 s with the music out (42.06-42.58 s)"
+  },
+  {
+   "problem": "4 24 count lands late/early; captions repeat 2003/116/2025",
+   "decision": "accepted",
+   "reason": "count lands on 24 with 'twenty-four' (~33.0 s); captions now 'IN...', '*TOUCHDOWNS*', blank under 2025 and under 'twenty-four passes', so only the graphics show those numbers"
+  },
+  {
+   "problem": "5 beats can't be heard apart",
+   "decision": "accepted",
+   "reason": "music drops 0.45 s in every beat gap (7.6, 17.0, 24.8, 34.6 s) and 0.52 s before the payoff (42.06 s), with the whoosh on each new place; pauses stay inside the 0.8 s sound-check limit"
+  },
+  {
+   "problem": "entertainment: no laugh",
+   "decision": "accepted",
+   "reason": "added a sight gag at Michigan State (14.6-16.2 s): he tries to dribble a football, it squirts off sideways and he shrugs it off"
+  }
+ ],
+ "script": {
+  "brand": "BENCHWARMER",
+  "date": "2027-01-02",
+  "slot": "noon",
+  "series": "Player Story",
+  "pillar": "HISTORY",
+  "look": "TOON kit: Antonio Gates in Chargers powder blue and gold, a new place every beat (Detroit street, Michigan State-style campus, Kent State gym, empty draft room, practice field, Hall of Fame stage), numbers.js stat graphic every beat, stats.js td play for the touchdowns",
+  "name": "Antonio Gates",
+  "title": "Antonio Gates: No College Football. Hall of Fame Anyway.",
+  "hook": "He was a college basketball player. All thirty-two NFL teams passed on him. Now he's in the Hall of Fame. How?",
+  "lines": [
+   "He was a college basketball player. All thirty-two NFL teams passed on him. Now he's in the Hall of Fame. How?",
+   "In Detroit he plays both sports. At Michigan State, Nick Saban wants football only. He wants basketball, so he leaves.",
+   "He ends up at Kent State, and never plays a down of college football. In March, he helps them reach the Elite Eight.",
+   "But NBA scouts call him too small. In two thousand three, he tries the NFL. As a rookie, he catches just twenty-four passes.",
+   "Near the goal line, he makes space like he's under the rim. By year two he's a Pro Bowler, the first of eight.",
+   "That's how. Antonio Gates scores a hundred sixteen touchdowns, the most ever by a tight end. Hall of Fame, twenty twenty-five. Send this to a Chargers fan. Follow for more."
+  ],
+  "pauses": [
+   0.56,
+   0.56,
+   0.56,
+   0.56,
+   0.56
+  ],
+  "scenes": [
+   {
+    "t": "line 0",
+    "vo": "He was a college basketball player. All thirty-two NFL teams passed on him. Now he's in the Hall of Fame. How?",
+    "visual": "Frame 0: Gates (Kent State-style blue/gold basketball jersey) mid-dunk in a packed gym, already moving; headline HOOPER. HALL OF FAMER. Cut: an empty draft room, board NUM.count 32 TEAMS PASSED",
+    "on_screen": "NO COLLEGE FOOTBALL. NFL HALL OF FAMER?"
+   },
+   {
+    "t": "line 1",
+    "vo": "In Detroit he plays both sports. At Michigan State, Nick Saban wants football only. He wants basketball, so he leaves.",
+    "visual": "Detroit street by day, Gates in a Central-style high-school jersey, ball under each arm; tiles FOOTBALL / BASKETBALL. Cut: a college campus in green and white (no logo), he walks away from the football field toward the gym; sight gag: on campus he tries to dribble a football and it squirts away",
+    "on_screen": "DETROIT"
+   },
+   {
+    "t": "line 2",
+    "vo": "He ends up at Kent State, and never plays a down of college football. In March, he helps them reach the Elite Eight.",
+    "visual": "Kent State gym in March (lights down): he walks in with a basketball, tiles 0 COLLEGE FOOTBALL DOWNS from 'never plays a down'; close-up; rebound and confetti, tiles ELITE 8 IN MARCH",
+    "on_screen": "ELITE EIGHT"
+   },
+   {
+    "t": "line 3",
+    "vo": "But NBA scouts call him too small. In two thousand three, he tries the NFL. As a rookie, he catches just twenty-four passes.",
+    "visual": "locker room: scout's TOO SMALL stamp; tunnel in Chargers pads: 2003 / FIRST NFL SHOT; Chargers locker room: count 0->24 ROOKIE CATCHES",
+    "on_screen": "2003"
+   },
+   {
+    "t": "line 4",
+    "vo": "Near the goal line, he makes space like he's under the rim. By year two he's a Pro Bowler, the first of eight.",
+    "visual": "stadium goal line: STAT.td; Honolulu-style beach (Pro Bowl): strip 1 PRO BOWL at 'Pro Bowler', fills to 8 PRO BOWLS at 'first of eight'",
+    "on_screen": "PRO BOWL"
+   },
+   {
+    "t": "line 5",
+    "vo": "That's how. Antonio Gates scores a hundred sixteen touchdowns, the most ever by a tight end. Hall of Fame, twenty twenty-five. Send this to a Chargers fan. Follow for more.",
+    "visual": "night stadium in Chargers colors: 8 PRO BOWLS card carries out, count 0->116 'TDs: MOST EVER BY A TIGHT END' lands on 'sixteen'; Hall of Fame stage, confetti, tiles 2025 HALL OF FAME; Chargers fan on his couch for the share line; end card",
+    "on_screen": "116 TDs"
+   }
+  ],
+  "caption": "He never played a down of college football. All 32 NFL teams passed on him. 116 touchdowns later (the most ever by a tight end), he's in the Hall of Fame. \ud83c\udfc0\ud83c\udfc8\nSend this to a Chargers fan.\nA new record or football story every day.",
+  "hashtags": [
+   "#chargers",
+   "#antoniogates",
+   "#nfl",
+   "#football",
+   "#halloffame"
+  ],
+  "post_time": "TT 12:00",
+  "factual": true,
+  "sources": [
+   {
+    "claim": "did not play a down of college football; undrafted FA 2003; first of eight Pro Bowl nods (2004); 116 TDs most all time for the position",
+    "url": "https://www.profootballhof.com/players/antonio-gates/",
+    "checked": "2027-01-01"
+   },
+   {
+    "claim": "never played college football; MSU wanting basketball (Izzo) and football (Saban); Elite Eight run; NBA scouts: undersized, 'tweener'; undrafted; rookie 24 catches; Pro Bowl second year; Pro Bowl 2004-2011; basketball background = red-zone weapon; Hall of Fame",
+    "url": "https://www.cbssports.com/nfl/news/antonio-gates-inducted-into-pro-football-hall-of-fame-tight-end-never-even-played-college-football/",
+    "checked": "2027-01-01"
+   },
+   {
+    "claim": "Detroit Central High dual-sport; MSU, transferred after Saban balked at two sports; led Kent State to Elite Eight; undrafted; No. 1 all time among TEs with 116 TD receptions; 'creating space was a gift of mine' from basketball",
+    "url": "https://www.profootballhof.com/news/2025/08/countdown-to-2025-pro-football-hall-of-fame-enshrinement-antonio-gates/",
+    "checked": "2027-01-01"
+   },
+   {
+    "claim": "Born Detroit, Central High; Saban wanted him only football; transferred for basketball; 'tweener'; undrafted 2003 Chargers; 8x Pro Bowl 2004-2011; rookie 24 catches; Hall of Fame 2025",
+    "url": "https://en.wikipedia.org/wiki/Antonio_Gates",
+    "checked": "2027-01-01"
+   },
+   {
+    "claim": "32 NFL teams in the 2003 draft (Texans joined 2002); undrafted = no team drafted him",
+    "url": "https://en.wikipedia.org/wiki/2003_NFL_draft",
+    "checked": "2027-01-01"
+   }
+  ],
+  "narration": "He was a college basketball player. All thirty-two NFL teams passed on him. Now he's in the Hall of Fame. How? In Detroit he plays both sports. At Michigan State, Nick Saban wants football only. He wants basketball, so he leaves. He ends up at Kent State, and never plays a down of college football. In March, he helps them reach the Elite Eight. But NBA scouts call him too small. In two thousand three, he tries the NFL. As a rookie, he catches just twenty-four passes. Near the goal line, he makes space like he's under the rim. By year two he's a Pro Bowler, the first of eight. That's how. Antonio Gates scores a hundred sixteen touchdowns, the most ever by a tight end. Hall of Fame, twenty twenty-five. Send this to a Chargers fan. Follow for more.",
+  "voice_note": "Edward speed 1.0; 0.55 s between sentences, 0.56 s between beats, +0.3 s at most commas (check_audio.py fails any voice gap over 0.8 s measured; 0.56 s measures 0.75-0.80 s)"
+ }
+}
