@@ -4,6 +4,45 @@ Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exact
 Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).
 `AUD` = the private audrey clone; `E` = `python3 $AUD/brands/benchwarmer/engine/bw.py`. Agent rules: `$AUD/brands/benchwarmer/agents/*.md` (read claude.md first, in full). Knowledge: `$AUD/brands/benchwarmer/knowledge/`. Video toolkit: `brands/benchwarmer/video/README.md`.
 
+## ONE THING TEST, from Jan 2, 2027. WINS OVER EVERY SECTION BELOW (TELL IT, NUMBERS ON SCREEN, NEW LOOK, LOCKED, BUILD-UP included), over $AUD and over Audrey's notes, for the two daily videos and the 6 AM slideshow
+Kai, Jan 1, 2027 (4:55 PM), in chat: asked for "one video that is about slander a day", then "Yes let's try it" to this plan. His yes covers the new True Story format, so no sample is needed. Why: on 29 TikToks the typical video ran 42 s and people left at about 12 s; typical views fell from about 380 (to Dec 21) to about 240. The two best (1,194 and 1,141 views) were strange true stories.
+| Slot | Post | From |
+|---|---|---|
+| 12 AM (`short-evening`) | TRUE STORY | post dated Jan 2 (live 12 AM Jan 3) |
+| 6 AM (`carousel-am`) | SIMPLE TOP 5 STAT slideshow: rule 0 under carousel-am / carousel-pm, `carousel/simple.py`, a shocking number on slide 1, 4 slides | Jan 2 |
+| 12 PM (`short-noon`) | TEAM SLANDER, every day (no Stat Race, Name the Player or Player Story) | Jan 3 |
+| 6 PM (`carousel-pm`) | NAME THE NFL PLAYER, unchanged | now |
+Videos already made and scheduled (Ravens, 12 AM Jan 2; Antonio Gates, noon Jan 2) go out as they are. Long videos are unchanged.
+**NOTHING CHANGES UNTIL KAI SAYS SO.** First check Jan 15, 2027. Goal: typical (median) views over 400 and 40% or more of the video watched. Whichever video type does better gets both slots, but only after Kai says so in a chat; keep this schedule running until then. It replaces the Jan 12 verdict.
+
+**BOTH VIDEOS: ONE THING, 20-25 s.**
+1. One story or one embarrassing fact. Nothing else, not even in passing. About 45-55 words (60 is the limit), 2.1-2.4 words a second, Speko speed 1.0. Too long: cut words, never speed up. Kai's "a lot of information very fast" still rules: short means LESS, not faster.
+2. FIRST 2 SECONDS: the strangest or meanest part, said and shown. No date, score or setup first. This replaces "the reveal lands in the last 20%": here the hook gives the strange result and the rest shows how it happened.
+3. Then, in plain full sentences: what was going on, what he did, how it ended. Each line leads to the next. A casual fan follows it.
+4. 3-4 scenes, a new place each (toon kit, as always). 1-3 numbers on screen in all, each one only when Edward says it. This replaces "5 places", "5-8 numbers" and "a graphic in every beat". People and the action carry the picture.
+5. 0.4-0.6 s of room after the punchline. End: "Send this to a <TEAM> fan." and "Follow for more."
+6. Everything else holds: "he" only, jerseys, no logos, no fingers, two sources for every fact, Atlas, Audrey 8+, sound check, music, the YouTube cut (keep it 20-25 s as well).
+
+**NO TWO VIDEOS LOOK THE SAME (Kai, Jan 1, 2027, 4:57 PM: "Also, don't make every video look the exact same").** Wins over "SAME series look, opening shape" in LOCKED. What stays: the smooth cartoon people, jerseys, Edward, and the two closing lines. Everything else changes.
+- Before drawing, open frame 0 and a middle frame of the last 6 Benchwarmer videos. Then fill `look` in script.json; `E new` refuses it if missing or just used:
+  - `opening` (not one of the last 3): mid-action, a face reacting, an object close up, a scoreboard, a crowd, a wide shot of a strange place, the second before it goes wrong, two people arguing
+  - `setting` (not one of the last 6): the main place, named exactly ("snowed-in stadium", "team bus at night"). A stadium leads at most every other video
+  - `light` (not one of the last 2): snow, rain, fog, night lights, golden evening, bright noon, indoor lamp, storm
+  - `camera` (not one of the last 2): push in, follow beside him, low angle, overhead, one long take, quick cuts, over the shoulder, slow pull back
+  - `music` (not one of the last 3): the track, matched to the mood (tense, goofy, epic, sneaky)
+- Also change the main color, where the text sits and how it moves, the poses, and the shape of the hook sentence. True Story plays like a little movie that fits its year; Team Slander plays like a joke at his expense. Put on mute side by side, nobody should mix the two up.
+- AUDREY gets frame 0 and a middle frame of the last 6 videos next to the new one: "With the sound off, could you mistake it for one of these?" Yes = NEEDS REVISION, name the biggest thing they share.
+
+**TRUE STORY** (`"series": "True Story"`, name = the team, player or game; title starts with it). One wild, true football story: a play so good it got banned, a rule that exists because of one man, a bizarre ending, a game played somewhere ridiculous. Any season. Football events only, and the SLANDER LIMITS hold; someone's past may be named in a word only when it IS the famous story and well sourced (the 1982 tractor driver was on work release).
+- Ideas to fact-check first: Patriots 3, Dolphins 0 in the 1982 snow, won after a tractor cleared the kicking spot; the Raiders' 1978 forward fumble and the rule it changed; the 1932 playoff played indoors on dirt; Stickum, banned in 1981; the 1988 Fog Bowl. Use the tractor one first if Atlas confirms it.
+- Already told, never again: the leap that got banned, "don't punt it to Jackson", the Hail Mary, the Immaculate Reception, the forward pass, the Miracle at the Meadowlands. Check `E list` too. No story twice.
+- Model: "A prisoner won this NFL game with a tractor. It's nineteen eighty two, the Patriots and Dolphins are stuck in a blizzard, and nobody can score. Late in the fourth, he drives out and clears the exact spot for the kick. It's good, and the Patriots win three to nothing. Send this to a Dolphins fan. Follow for more."
+
+**TEAM SLANDER, SHORT.** This season only, no ages, no team twice in 14 days: pick the team that embarrassed itself most in its latest game. The one most humiliating true fact, the insult in the first sentence, then why it is that bad, then one disbelief line.
+- Model: "The Patriots got shut out by a five win team. And it wasn't close, they lost thirty four to nothing to the Jets. Imagine being so bad that the Jets get to make fun of you. Send this to a Patriots fan. Follow for more."
+
+AUDREY: judge both against this section. Never ask for more beats, facts, numbers, places or seconds. NEEDS REVISION if there is a second story, if the first 2 s is setup, or if it feels rushed. METRIC: every night log views, average seconds and % watched for True Story and Team Slander side by side, medians, only posts at least 48 h old.
+
 ## DIFFERENT EVERY VIDEO, WITH A REAL TAKE (Kai, Dec 30, 2026, for the YouTube videos, Shorts and long)
 YOUTUBE ONLY (Kai: "don't apply it to TikTok or Instagram"). Read `originality/README.md` in GRODT (shared by both brands, so it is allowed here) and use brand "benchwarmer". LONG videos follow it from the start. SHORTS: make and schedule the TikTok version by this playbook alone, unchanged, then make the separate YOUTUBE CUT in its section 0 and put that one in the YouTube Studio queue. Formats, days and look stay locked: the cut changes the opening, wording, order or number of facts and music, and adds one real argument a fan could disagree with.
 
@@ -197,11 +236,11 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 ## Schedule (America/Denver) — same as Hard Hat's YouTube + TikTok
 | Job | Starts | Hard Hat twin | Does |
 |---|---|---|---|
-| `short-noon` | 6:52 AM | noon Short | Make today's `noon` video (TEAM SLANDER; Tue STAT RACE, Thu NAME THE PLAYER, Sat PLAYER STORY) → schedule TikTok 12:00 PM + YouTube through the Studio queue |
-| `short-evening` | 12:47 PM | evening Short | Make today's `evening` TEAM SLANDER (a different team) → schedule TikTok 12:00 AM that night (back on: Kai, Dec 25, 2026) |
+| `short-noon` | 6:52 AM | noon Short | Make today's `noon` video (short TEAM SLANDER, see ONE THING TEST) → schedule TikTok 12:00 PM + YouTube through the Studio queue |
+| `short-evening` | 12:47 PM | evening Short | Make today's `evening` TRUE STORY (see ONE THING TEST) → schedule TikTok 12:00 AM that night (back on: Kai, Dec 25, 2026) |
 | `long` | 1:40 AM Sun/Tue/Thu | long YouTube explainer | 6-8 min 16:9 video → schedule YouTube 9:00 AM |
-| `carousel-am` | 2:32 AM | morning carousel | Make today's first NAME THE NFL PLAYER slideshow → schedule TikTok 6:00 AM |
-| `carousel-pm` | 11:07 AM | evening carousel | Make today's second NAME THE NFL PLAYER slideshow → schedule TikTok 6:00 PM |
+| `carousel-am` | 2:32 AM | morning carousel | Make today's SIMPLE TOP 5 STAT slideshow (see ONE THING TEST) → schedule TikTok 6:00 AM |
+| `carousel-pm` | 11:07 AM | evening carousel | Make today's NAME THE NFL PLAYER slideshow → schedule TikTok 6:00 PM |
 | `tiktok-retry` | 12:20 AM, 6:20 AM, 12:20 PM, 6:20 PM | TikTok retry | Re-post one FAILED TikTok video, within the rules |
 | `watchdog` | 9:52 AM, 12:52 PM, 6:52 PM | posting watchdog | Read-only: a slot 40+ min past with nothing live, 2+ failures, a broken connection → notify Kai |
 | `audrey` | 12:00 AM | Audrey midnight review | Review the day's newest posted Short and long video; write lessons for tomorrow |
@@ -210,7 +249,7 @@ Why: about 5 TikTok followers after 10 days. Recent Shorts got 100–200 TikTok 
 | `comments` | OFF (Kai, Dec 13, 2026: doesn't want comment replies) | comment replies | Manual run only |
 | `milestones` | 7:22 PM | milestone call | Followers 1K/2.5K/5K/10K…, a post passing 100K views → notify Kai (no phone call: Benchwarmer has no Speko key) |
 
-TikTok: one post every 6 hours, every day (Kai, Dec 25, 2026: "Put it back to normal", "I still want a video every 6 hours"): 12 AM Team Slander, 6 AM Name the NFL Player, 12 PM Team Slander (Tue Stat Race, Thu Name the Player, Sat Player Story), 6 PM Name the NFL Player (see LOCKED at the top). Never drop a slot to save usage without asking him. The evening Short follows the FOLLOWER TEST rules for every Short (length, frame 0, hook, a different look), but its topic is always a FAN LIFE (see TWO VIDEO FORMATS ONLY). Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
+TikTok: one post every 6 hours, every day (Kai, Dec 25, 2026: "Put it back to normal", "I still want a video every 6 hours"): 12 AM True Story, 6 AM simple top 5 stat, 12 PM Team Slander, 6 PM Name the NFL Player (see ONE THING TEST at the top). Never drop a slot to save usage without asking him. The evening Short follows the FOLLOWER TEST rules for every Short (length, frame 0, hook, a different look), but its topic is always a FAN LIFE (see TWO VIDEO FORMATS ONLY). Hard Hat's rules, enforced by `E schedule`: at most 2 TikTok videos a day, never two TikTok posts within 5 hours; carousels go on top of the video cap, and if a carousel would land within 5 h of a video, the video wins.
 
 ## YOUTUBE: SAME SETUP AS HARD HAT (Kai, Dec 30, 2026, 1:29 PM: "Apply everything to benchwarmers you tube too"). WINS over every other YouTube Short line here (the old one-a-day Buffer rules are gone)
 1. **STUDIO QUEUE, NOT BUFFER.** Buffer stopped automatic YouTube posts on the Free plan, with no end date. Never create, reschedule or retry a YouTube post in Buffer. Both daily Shorts (noon and midnight) go to YouTube too, not only the stronger one.
@@ -311,7 +350,7 @@ Still a new drawing every time (Kai, Dec 23: "custom make each thumbnail"). `vid
 Post `BW-<today>-long` (a brief). Research every chapter (scout.md), write the full 900-1,150-word script with sources (`E revise`), make it 1920x1080 with `video/kit/toon/long/` (chapters about 1-1.5 min each), Audrey loop (type long) under rule 9, aiming to finish renders by 8:15 AM so it can go out at 9:00 AM; if it isn't 8+ by then, keep fixing it and schedule it on YouTube as soon as it scores 8+ (a few minutes ahead, late is fine), never skip the slot (metadata `{"youtube":{"type":"regularVideo","title":…,"categoryId":"17","privacy":"public","madeForKids":false,"isAiGenerated":true}}`, chapters in the description). Thumbnail (Kai, Dec 23, 2026: must post every time): commit `thumbs/<date>.jpg` (1280x720, under 2 MB) and `thumbs/<date>.json` {"title": exact YouTube title, "video_id", "status": "pending"} to main; the "YouTube thumbnails" workflow (tools/yt-thumbs.py) sets it, checks it is live and retries. Don't set it yourself.
 
 ## carousel-am / carousel-pm
-**Since Dec 29, 2026 BOTH slots are NAME THE NFL PLAYER with slander, "he" only: see LOCKED at the top, which wins over rule 0, the ranking lines and "First person" below.**
+**From Jan 2, 2027 `carousel-am` is the SIMPLE TOP 5 of rule 0 (ONE THING TEST at the top). `carousel-pm` stays as follows.** **Since Dec 29, 2026 BOTH slots are NAME THE NFL PLAYER with slander, "he" only: see LOCKED at the top, which wins over rule 0, the ranking lines and "First person" below.**
 **GUESS THE PLAYER (`carousel-pm`, from Dec 27, 2026; wins over rule 0 and the "ONE stat" lines below for this slot only).** Made ONLY with `carousel/guess_player.py` (its header explains data.json; `example-guess-player.json` is #1): `python3 guess_player.py data.json slides.json`, then build_carousel.py and render.mjs (snap 0 1 2 3 4 5 6). 7 slides: a hook cover, 5 clues from hard to easy with every earlier clue kept small on the left, the answer.
    - **KAI, DEC 27, 2026, after #1 (Charles Tillman): "pick players that are more relevant for the guess the player and the slow reveal doesn't make sense if it's just an animation". Wins over any older line here, in $AUD and in Audrey's notes.** `example-guess-player.json` only shows the data format now: never copy its choice of player.
    - PLAYER: a CURRENT star on a roster this season, someone a casual fan has heard of, who did something or was in the news in the last 14 days (a big game this week, a record, a milestone, an award or playoff race). Best first: quarterbacks, top receivers and backs, star pass rushers, breakout rookies. No retired players, no names only one team's fans know. SCOUT TEST: would a fan of another team know him within 2 seconds of hearing the name? If not, pick again. data.json needs `active: true` and `relevant` (why + url); the tool refuses without them. Relevant means the PLAYER; the clues stay niche facts about his life. Not the same team twice in 14 days, not the subject of a video in the last 3 days.
