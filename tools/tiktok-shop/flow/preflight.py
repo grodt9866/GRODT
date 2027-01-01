@@ -71,11 +71,12 @@ def main(a):
                 if v>=REPEAT: bad.append(f"repeat-shot: shot {i+1} ({F[i][0]:.1f}-{F[i][1]:.1f}s) looks like shot {j+1} ({F[j][0]:.1f}-{F[j][1]:.1f}s), match {v:.2f}")
         if not bad: json.dump({"sha256":sha(O)},open(O+".preflight.json","w"))
         return end(bad,"cut check for "+O)
-    if a[0]=="schedule":
+    if a[0] in ("schedule","handoff"):  # handoff: same gate, for a video Kai posts himself
         O=a[1]; f=O+".preflight.json"; bad=[]
+        if a[0]=="schedule" and json.load(open(os.path.join(R,"..","kai_posts.json")))["left"]>0: bad.append("Kai posts this one himself: don't schedule it, hand it over (README, KAI POSTS THE NEXT TWO), check with: preflight.py handoff out.mp4 SCORE pass|fail")
         if not os.path.exists(f) or json.load(open(f))["sha256"]!=sha(O): bad.append("this exact file has no passed cut check")
         if float(a[2])<7: bad.append(f"raw score {a[2]} is under 7 (never round up)")
         if a[3]!="pass": bad.append("product accuracy did not pass")
-        return end(bad,"schedule check for "+O)
+        return end(bad,a[0]+" check for "+O)
     sys.exit(__doc__)
 if __name__=="__main__": main(sys.argv[1:] or ["help"])

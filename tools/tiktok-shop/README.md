@@ -4,6 +4,15 @@ description: Make 3D how-it-works product videos for Hard Hat Facts and schedule
 ---
 # TikTok Shop autopilot: two 3D product videos a day, 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## KAI POSTS THE NEXT TWO HIMSELF (Kai, Jan 1, 2027, 1:25 PM: "For the next two videos you will send them to me and call me when to post them and I will"). WINS over everything in this file and the task prompt about scheduling, and over ONLY CONTACT KAI WHEN FLAGGED for these two
+While `kai_posts.json` has "left" above 0, NO shop video is scheduled or uploaded in TikTok Studio, by any run or chat. Each finished one is handed over instead:
+1. Same gates as always (stock, price, accuracy, Audrey 7+, motion, flag check), then `preflight.py handoff out.mp4 SCORE pass|fail`. paused in flag.json = no hand-over.
+2. Put the mp4 on the `tiktok-reserve` branch as shop-<product>.mp4 (never in reserve.json); the raw.githubusercontent.com link must return 200.
+3. Send Kai the mp4 with SendUserFile (status proactive), and in text: slot, product name and ID to tag, the full caption to paste, "turn ON AI-generated content", and that it isn't posted.
+4. In kai_posts.json take 1 off "left" and add to "ready": {"slot": "2027-01-02 6AM" or "... 6PM", "product", "product_id", "url", "caption", "score"}. Mark slots.json for that slot as "shop" so no stand-in lands on top; if Buffer already holds a stand-in there, save it as a draft first (NO SHOP VIDEO section). Push.
+5. Don't call him from the shop run. The task "Shop video post call" phones him about 8 minutes before the slot.
+The day count, rotation and 72 hours work as if it was scheduled. At left 0, scheduling in TikTok Studio starts again by itself with the third video.
+
 ## TWO 3D EXPLAINER VIDEOS A DAY, 6 AM AND 6 PM (Kai, Jan 1, 2027, 12:48 PM: "The mighty bar video passed make the 6am and 6pm videos just like that"). WINS over the task prompt and every line below about one video a day, no 6 AM shop video, Google Flow clips, Flow credits, the 8-second format, moving photo footage (rule 13) and the "held in a hand" format
 - **Both slots, every day:** 6:00 AM and 6:00 PM America/Denver, each a 3D "how it works" shop video. Recipe, code and finished examples: `mech3d/shop-explainer/README.md`. No Flow, no credits.
 - **Fill the earliest empty slot first,** then keep going until the next 2 slots are full. Two different products a day, next in the rotation below; 72 hours between posts of one product. A shop run makes one video, more if time allows.
