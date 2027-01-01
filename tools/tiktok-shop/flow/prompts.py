@@ -5,7 +5,7 @@
   prompts.py best PRODUCT                the winning still and motion prompt to start from
   prompts.py start new.json              BEFORE spending credits: checks the wording, then opens the try. Exit 1 = fix the prompt
       {"id","product","model","based_on":"<id from best>","changed":"the ONE thing that is different","still_prompt","motion_prompt","still":"<path of the picture that passed preflight.py still>",
-       "fit":{"pieces":1,"rigid":true,"parts_move_in_clip":false,"small_print":"none|hidden|large|visible"[,"why_visible":"..."]},
+       "fit":{"pieces":1,"rigid":true|"wound" (retractable straps only),"parts_move_in_clip":false,"small_print":"none|hidden|large|visible"[,"why_visible":"..."]},
        "stock":{"read":"<UTC ISO, under 3 h old>","in_stock":true,"seen":"In stock (2.5K)"}}
   prompts.py close ID SCORE pass|fail MOTION "lesson" [mistake-id ...]     after the last review (SCORE none = never reviewed)
   prompts.py live ID YYYY-MM-DD          once it is scheduled
@@ -70,7 +70,10 @@ def fit_ok(t):
     if not isinstance(f,dict): return ["fit: say pieces, rigid, parts_move_in_clip and small_print (all 4 failed Omni takes came down to the product, the picture or the prompt)"]
     bad=[]
     if f.get("pieces")!=1: bad.append("fit: one product piece in the hand, not a set (three pencils 3.0, two rings 6.0)")
-    if f.get("rigid") is not True: bad.append("fit: rigid products only (soft tool belt 5.8)")
+    if f.get("rigid")=="wound":  # retractable straps, Kai, Jan 1, 2027: one closed housing, webbing wound in, held still
+        if "strap" not in t["product"].lower(): bad.append("fit: rigid 'wound' is only for retractable straps")
+        if not re.search(r"(webbing|strap)[^.]{0,60}stays? (fully )?wound",t["motion_prompt"].lower()): bad.append("fit: wound straps need 'the webbing stays wound inside the housing' in the motion prompt")
+    elif f.get("rigid") is not True: bad.append("fit: rigid products only (soft tool belt 5.8), or 'wound' for a retractable strap wound into its housing")
     if f.get("parts_move_in_clip") is not False: bad.append("fit: nothing on the product may move in the clip")
     p=f.get("small_print")
     if p not in ("none","hidden","large","visible"): bad.append("fit: small_print is none, hidden, large or visible")

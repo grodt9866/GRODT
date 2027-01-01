@@ -4,6 +4,28 @@ description: Every evening, make 8-second AI product videos in Google Flow for H
 ---
 # TikTok Shop autopilot: one AI product video a day at 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## ROTATE THROUGH THE SHOWCASE, BEST SELLERS FIRST (Kai, Jan 1, 2027: "Just always choose the best product", "Just rotate through them"). WINS over every product order below, "until each has had its turn", and "Never add a product from our own research" for the four new ones
+- **Never ask Kai which product to use.** Pick it by this section and go.
+- **A different product each day.** The next slot goes to the first product in the list that hasn't had a video go live in this round. After the last one, start again at the top. 72 hours between posts of one product still holds.
+- **Order (units sold in the last 30 days, RapidTok estimates read Jan 1; then units sold in total):**
+  1. SEESE 1 in x 11 ft retractable ratchet straps 1732440812258104026 (11.9-13.7K in 30 days)
+  2. SEESE nail puller hammer 1731235313442001226 (11.4-12.2K)
+  3. SEESE ratchet screwdriver set 1729776264015417674 (about 11.9K, late November count)
+  4. GOOLOO A3 jump starter 1729543086730285941 (1.6-1.7K)
+  5. SEESE 8-in-1 wire pliers 1730051895345451338 (149.6K in total)
+  6. WARSUN T7 flashlight 1729541227726476256 (64.5K)
+  7. The Mighty Bar 1729411562797633646 (44.2K)
+  8. GJANSH stair gauges 1732176936609026475 (34.0K)
+  9. Cordless hot glue gun 1733020621308268770 (sales and seller not checked yet: check both before its turn)
+- **Any other product Kai adds** joins by its 30-day sales. Re-read the 30-day sales at the start of each round and re-order.
+- **A product that can't pass doesn't hold up the day.** Same limits as KEEP TRYING UNTIL IT PASSES: then use the next one in the list in the same run. The one that failed keeps its turn and gets tried again the next day.
+- **Work already finished isn't thrown away:** a clip or picture that has already passed for the next slot goes first. The rotation starts with the slot after it.
+- **Straps (1):** `fit` allows them only as one unit wound up: `"rigid": "wound"`. Show ONE closed housing in a still gloved hand with the webbing wound in, and say in the motion prompt that the webbing stays wound. Nothing pulls out or retracts. Tag the 1-piece option, or say how many come in the pack. Never claim it holds a load; 1,550 lb is the BREAK strength in the listing, not a working load.
+- **Screwdriver set (3):** `fit` needs one piece, so show the handle with one bit in it, and say in the caption and voice that it is a set.
+- **Jump starter (4):** the tagged option must match what is shown (A3 Lite, A3 or A3 Pro). No clamps on a battery and no "starts any car" claim.
+- **Prices:** the showcase showed far less than the listing page on Jan 1 (hammer $18.91 against $49.90, jump starter $55.99 against $89.99). Read both before voicing a price.
+- **Not changed:** raw 7+, product accuracy, preflight, both TikTok checks, the product link, stock check, seller check, and never buying credits.
+
 ## ONE SHOP VIDEO A DAY, 6 PM, AND IT POSTS (Kai, Dec 31, 2026, 6:04 PM: "Focus on one a day and actually post them stop letting them fail"). WINS over the task prompt and every line below that says two a day, a 6 AM shop video, or "make two videos"
 Why: Dec 29-31 no shop video posted. Credits were split across two slots and products, both use clips of the Mighty Bar had things change by magic, and the SILIGUN clip was made before its stock was read.
 - **One slot: 6:00 PM.** No shop video at 6 AM any more; the 6 AM stand-in (fallback.py) carries on as before.
