@@ -831,6 +831,19 @@
    "audrey": "picture still11c.jpg 7.1 raw, accuracy PASS; clip not sent (accuracy fail on my frame check)",
    "first_try": false,
    "result": "NOT SCHEDULED. Take 2 (24 credits, Omni 8 s 720p from still11c.jpg, uploaded). From 1.5 s the camera pushed in far enough to show the flashlight's back end, where Omni invented a second 3-screw plate and a red button (product mismatch). A 1.22x reframe hides it but leaves the product tiny at the bottom and the leak cut at the edge, so no free fix. Clip banned. Flow 4 credits left; next 50 about 10:22 PM Jan 1, after the slot. Pictures this run: WARSUN 8 (still4-11, still11c passed 7.1), Mighty Bar screw 4 (best 6.3), SEESE pliers skipped (small print on head and handles, tester module). Fri Jan 1 6 PM shop slot EMPTY."
+  },
+  {
+   "date": "2027-01-02",
+   "slot": "6PM (prep, Jan 1 9:24 AM run)",
+   "product": "WARSUN T7 EDC flashlight",
+   "product_id": "1729541227726476256",
+   "price": "showcase $14.39; listing 2-Pack $39.99 (re-read before voicing/tagging)",
+   "prompt_id": "warsun-t7-sink-leak-3 (not opened; GO on a copy)",
+   "inspiration": "TikTok search 'warsun t7 flashlight' (Dec 31, watch only); nothing copied",
+   "script_source": "script tool not reachable (Symphony not signed in); written here",
+   "narration": "Can't find where that leak's coming from? / Six seventy-five lumens, right on it. / Two-pack, under forty dollars. Tap the link below. (voice3.wav, 7.71 s)",
+   "first_try": null,
+   "result": "NOT SCHEDULED. Jan 1 9:24 AM run: Studio Posts shows nothing scheduled; Fri Jan 1 6 PM shop slot EMPTY (3D stand-in via fallback.py). Flow 4 credits, no clip possible; no free fix left (WARSUN takes 1-2 and SILIGUN cut banned; SILIGUN sold out again). Free prep: WARSUN take 3 new3.json (sideways step, no push-in, still11c 7.1 passed) and voice3.wav. Stopped: credits under 24 and no free fix left. Next run (10:24 PM): WARSUN take 3 for Sat Jan 2 6 PM."
   }
  ],
  "sellers": {
