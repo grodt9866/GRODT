@@ -502,6 +502,39 @@
    "avg_watch_s": null,
    "clicks": null,
    "orders": null
+  },
+  {
+   "id": "warsun-t7-sink-leak-2",
+   "product": "WARSUN T7 EDC flashlight",
+   "model": "Omni 1.2 Flash",
+   "based_on": "tape-deck",
+   "changed": "take 2 after the light-not-from-product fail: new start picture still11c.jpg where the beam visibly leaves the flashlight's lit end onto the drip and puddle, the rest of the cabinet dark, a real P-trap with a level trap arm, and the back end cropped off the frame; the camera step-in is slowed to about two inches",
+   "still_prompt": "Casual vertical phone photo at night, a worker's point of view looking into a dark open cabinet under a kitchen sink. The cabinet is almost black: there is NO other light, no room light, no daylight. The only light is the beam from this exact flashlight in the worker's gloved right hand at the lower right of the picture: light lands on a white PVC drain trap in the middle of the cabinet and on a small damp stain on the cabinet floor right under the trap joint; everything outside falls off into deep shadow. The top 35 percent is plain dark back wall, nothing on it. The product, same as the reference photo: one flat rigid matte black aluminium bar, 4.4 inches long and 1 inch wide, about as long as the gloved palm plus one finger, not longer; the camera sees only its plain black back, clip and screws fully visible, not covered by fingers: a short steel pocket clip with a long slot cut in it and a small steel plate held by three small screws in a triangle at the FRONT end, the end that points away from the camera toward the trap; the light comes out of that front end. One small screw at the back end. No lettering, no logo, no print anywhere on it. No shut-off valve in view, no other text or logos anywhere, no face. Phone grain, realistic. [EDIT:] standard P-trap (tailpiece, J-bend, trap arm to a wall pipe with a cover plate, nothing into the floor); a clear water drop hangs from the bottom of the J-bend over a small fresh glossy puddle; no solid ray in the air, a wide soft oval flood fading to dark; thin glowing edge of the end light shows at the front end; product, clip, screws, glove and hand unchanged. [EDITS Dec 31-Jan 1:] flashlight held pointing away from the camera into the cabinet, clip side up toward the camera, black clip, three screws on the clip base by the glowing end strip, body deep matte black, 1 inch wide; only light from its front end; real P-trap with the trap arm running level into a wall flange; one drop lands in the ripple centre; then cropped so the back end runs off the bottom.",
+   "motion_prompt": "Handheld phone video, one continuous shot, 8 seconds, real speed, at night inside a dark cabinet under a sink, exactly the scene in the start picture. The camera steps slowly forward, only about two inches over the whole clip, with a small natural handheld bob, start to end. The gloved hand and the flashlight in the lower right travel with the camera and keep the same grip, angle and place in the frame; the flashlight keeps pointing up and to the left at the puddle. The beam comes out of the flashlight's glowing front end and lands on the puddle and the bottom of the J-bend; the pool of light moves only with the flashlight; the rest of the cabinet, the side walls and the dark top band stay dark the whole time, and there is no other light. Clear water drips slowly from the lowest point of the J-bend, the same spot as in the start picture, straight down into the centre of the same ripple rings, about one drop every second and a half, each making a small ripple; the puddle keeps its size and shape. The flashlight stays the same side to the camera the whole time: only its plain matte black back with the black steel pocket clip, the long slot in the clip and three small screws in a triangle on the clip base next to the glowing end strip; its back end stays out of the bottom of the frame; no turning, flipping or rotation, rigid and unchanged, the same size and the same deep black colour in every frame, with no lettering anywhere. The tailpiece, slip nuts, J-bend, level trap arm and round wall flange keep the same shape and place in every frame, with no marks or text on them. Nothing appears, disappears or changes suddenly. The scene never freezes. No added text, no people, no face, no speech, only quiet room sound and soft drip sounds.",
+   "still": "still11c.jpg",
+   "fit": {
+    "pieces": 1,
+    "rigid": true,
+    "parts_move_in_clip": false,
+    "small_print": "hidden"
+   },
+   "stock": {
+    "read": "2027-01-01T06:28:00Z",
+    "in_stock": true,
+    "seen": "In stock (1.7K), Live, showcase 11:28 PM MST Dec 31; listing 2-Pack $39.99 free shipping (11:29 PM)"
+   },
+   "still_score": 7.1,
+   "format": "one-clip",
+   "open": true,
+   "score": null,
+   "accuracy": null,
+   "motion": null,
+   "fails": [],
+   "lesson": "",
+   "views": null,
+   "avg_watch_s": null,
+   "clicks": null,
+   "orders": null
   }
  ]
 }
