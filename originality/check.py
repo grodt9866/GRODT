@@ -9,13 +9,18 @@ HERE = Path(__file__).resolve().parent
 LOG = HERE / "log.jsonl"
 NOTES = HERE / "kai-notes.md"
 OPENINGS = {"danger", "surprise", "how-does-it", "wrong-then-right", "freeze-before", "argument"}
+STYLES = {"night", "weather", "golden", "macro", "one-take", "first-person", "side-by-side", "time-lapse", "slow-motion"}
 NEED = ["brand", "kind", "date", "title", "format", "opening", "setting", "beats", "hook", "take", "music", "desc", "script"]
-KEEP = NEED[:-1] + ["story", "scene"]
+KEEP = NEED[:-1] + ["story", "scene", "style"]
 IMAGINED = re.compile(r"\b(picture|imagine|say you|say a|let's say|what if|suppose)\b", re.I)
 STORY = re.compile(r"\b(on my (last )?(job|crew|site)|my (crew|boss|foreman)|(guy|kid|man) on (my|our) crew|"
                    r"(i|we)('ve| have)? (once |just |actually )?(saw|seen|worked|had a (guy|client|customer|job))|"
                    r"(last|the other) (week|month|year|day) (on|at) (a|the|my|our) (job|site)|years in the trades?|"
                    r"when i (was|started|worked))\b", re.I)
+
+
+def style(row):
+    return (str(row.get("style") or "").strip().lower().split() or [""])[0].strip(":,.")
 
 
 def words(s):
@@ -45,6 +50,8 @@ def check(plan):
         return ["brand must be hardhat or benchwarmer, kind must be short or long"]
     if plan["opening"] not in OPENINGS:
         out.append("opening must be one of: " + ", ".join(sorted(OPENINGS)))
+    if style(plan) not in STYLES:
+        out.append("style must start with one of: " + ", ".join(sorted(STYLES)))
     if len(words(plan["take"])) < 5:
         out.append("take: too short to be an opinion")
     elif " ".join(words(plan["take"])) not in " ".join(words(plan["script"])):
@@ -72,6 +79,9 @@ def check(plan):
         for k in ("opening", "setting", "music"):
             if same(plan[k], last[k]):
                 out.append(f'{k}: same as the last one ("{last["title"]}")')
+    used = [r["title"] for r in past[-3:] if style(r) and style(r) == style(plan)]
+    if used:
+        out.append(f'style: {style(plan)} was just used ("{used[-1]}")')
     for r in past:
         for k, limit in (("hook", .7), ("take", .7), ("desc", .7), ("scene", .7)):
             if overlap(plan.get(k, ""), r.get(k, "")) >= limit:

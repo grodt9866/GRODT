@@ -21,6 +21,18 @@ Before writing, read the last 5 lines for this brand and kind in `originality/lo
 - BEATS: let the subject set how many steps or facts there are and how long each gets. Not three equal ones every time. Put the biggest turn in a different place from last time.
 - WORDS: no sentence, joke shape, transition or comment line from the last 5. Kai's required closing lines stay.
 - MUSIC: a different track from the last video.
+- STYLE (Kai, Dec 31, 2026: YouTube videos "can't be mass produced and need more style"): every YouTube video gets ONE clear visual style a viewer would notice with the sound off, and it may not be one of the last 3 for this brand and kind. Pick the one that suits the subject, carry it through the whole video, and write it in the plan's `style` with the word below first:
+  - `night`: dark scene, one work light or flashlight leading the eye
+  - `weather`: rain, snow, wind or storm light that is part of the story
+  - `golden`: low warm sun, long shadows
+  - `macro`: extreme close-ups, shallow focus, tiny parts filling the frame
+  - `one-take`: one flowing camera move, no cuts
+  - `first-person`: seen from the eyes of whoever is doing it
+  - `side-by-side`: wrong and right (or two players, two teams) running at the same time
+  - `time-lapse`: days, seasons or years racing by
+  - `slow-motion`: the key moment stretched and studied like lab footage
+  Match camera, light, on-screen text and sound to it. Labels must stay readable and facts visible. Still realistic 3D for Hard Hat and the toon look for Benchwarmer: these are ways to shoot it, not new formats, so no sample is needed. Another look (blueprint, paper, pixel...) is a new format and needs his yes.
+  SHORTS: the YOUTUBE CUT gets the style, never the TikTok or Instagram version. Plan it before rendering so the cut reuses the scenes: new light, weather, camera path or speed on the same build. Re-render the opening and the key moment at least. Short on time: section 0 item 6 still wins.
 - TITLE AND DESCRIPTION: a different title pattern from the last video where the title rules leave room. The first two description lines are written fresh for this video and include the take. Links, credits and safety lines can repeat.
 
 ## 2. ONE REAL TAKE IN EVERY VIDEO
@@ -37,7 +49,7 @@ At least one line only somebody with an opinion would say: which way is better a
 
 ## 3. CHECK, THEN LOG
 1. After the script, before voicing, save a plan as JSON with every field below and run `python3 -I originality/check.py check plan.json`:
-   {"brand": "hardhat"|"benchwarmer", "kind": "short"|"long", "date": "YYYY-MM-DD", "title", "format", "opening", "setting", "beats": <number>, "hook": <first spoken line>, "take": <the opinion line>, "music", "desc": <first two description lines>, "story": <kai-notes id or "">, "scene": <the imagined line or "">, "script": <full spoken text>}
+   {"brand": "hardhat"|"benchwarmer", "kind": "short"|"long", "date": "YYYY-MM-DD", "title", "format", "opening", "setting", "style", "beats": <number>, "hook": <first spoken line>, "take": <the opinion line>, "music", "desc": <first two description lines>, "story": <kai-notes id or "">, "scene": <the imagined line or "">, "script": <full spoken text>}
 2. Fix every FAIL and run it again. A FAIL about a made-up story must be fixed, always. For anything else, after two honest tries post on time anyway and say which FAIL is left in the summary: this check never empties a slot.
 3. Tell Audrey the last 5 titles and hooks, and ask: "Side by side, could you mistake this for one of those with the words swapped?" Yes = fix the biggest thing they share.
 4. Once it is uploaded or queued, run `python3 -I originality/check.py add plan.json` and commit `originality/log.jsonl` with the topics.md line (Benchwarmer: with the queue file).
