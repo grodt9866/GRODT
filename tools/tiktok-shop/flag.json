@@ -1,0 +1,12 @@
+{
+ "about": "Pause switch for TikTok Shop posts. See README, FLAGGED = NOTIFY KAI AND PAUSE. Only Kai's own words set paused back to false.",
+ "paused": false,
+ "baseline": {
+  "read": "2027-01-01 13:05 Denver",
+  "rating": 196,
+  "violations": [
+   "2026-12-15 Still Frame Content"
+  ]
+ },
+ "flags": []
+}

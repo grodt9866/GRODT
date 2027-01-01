@@ -1,0 +1,2 @@
+window.isBlur=t=>!!(Math.round(t*30)%2);window.OPENER={seek,setCaps:c=>CAP=c,jpg:()=>cvs.toDataURL('image/jpeg',.94),ready:false};
+const ff=new FontFace('Montserrat','url(mont.ttf)',{weight:'100 900'});ff.load().then(x=>{document.fonts.add(x);return Promise.all([700,800,900].map(w=>document.fonts.load(w+' 40px Montserrat')))}).then(()=>photo.decode()).then(()=>new Promise(k=>{const q=()=>NL?setTimeout(q,50):k();q()})).then(()=>{draw();OPENER.ready=true});

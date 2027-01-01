@@ -1,0 +1,1 @@
+export function seek(t){S.background=new THREE.Color('#dfe3e6');HM.userData.C.rotation.z=[0,57,115,-42,0][Math.floor(t)]*D;if(t>=4){CAMS[0][2]=CAMS[0][3]={p:[-9,5,13],l:[-.3,-1,0],f:34}}pose(t);r.toneMappingExposure=.92;S.environmentIntensity=.5;draw();g.clearRect(0,0,W,H);g.drawImage(r.domElement,0,0,W,H)}

@@ -1,8 +1,22 @@
 ---
 name: tiktok-shop-autopilot
-description: Every evening, make 8-second AI product videos in Google Flow for Hard Hat Facts and schedule one a day in TikTok Studio for the next empty 6 PM slot with the product linked.
+description: Make 3D how-it-works product videos for Hard Hat Facts and schedule them in TikTok Studio at 6 AM and 6 PM with the product linked; pause and tell Kai if TikTok flags one.
 ---
-# TikTok Shop autopilot: one AI product video a day at 6 PM (Hard Hat Facts, TikTok hardhat258)
+# TikTok Shop autopilot: two 3D product videos a day, 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
+
+## TWO 3D EXPLAINER VIDEOS A DAY, 6 AM AND 6 PM (Kai, Jan 1, 2027, 12:48 PM: "The mighty bar video passed make the 6am and 6pm videos just like that"). WINS over the task prompt and every line below about one video a day, no 6 AM shop video, Google Flow clips, Flow credits, the 8-second format, moving photo footage (rule 13) and the "held in a hand" format
+- **Both slots, every day:** 6:00 AM and 6:00 PM America/Denver, each a 3D "how it works" shop video. Recipe, code and finished examples: `mech3d/shop-explainer/README.md`. No Flow, no credits.
+- **Fill the earliest empty slot first,** then keep going until the next 2 slots are full. Two different products a day, next in the rotation below; 72 hours between posts of one product. A shop run makes one video, more if time allows.
+- **Mark the slot** in slots.json: "<date> 6AM" or "<date>" (6 PM) = "shop", only once TikTok Studio's badge shows the time. fallback.py still books a normal Short into a slot with no shop video.
+- **Still required:** stock and price read before making and before scheduling, product accuracy PASS, Audrey 7+ raw, motion_check PASS, product link tagged last, AI-generated setting ON, "#ad" and "AI-generated video" on screen, TikTok's content check and music check clean, final video sent to Kai.
+
+## FLAGGED = NOTIFY KAI AND PAUSE (Kai, Jan 1, 2027, 12:54 PM: "Notify and pause posting if we get flagged"). WINS over everything in this file, including "keep trying until it passes"
+Why it matters: TikTok's own pages disagree about animated shop videos. The quality rules (knowledge_id 4581457528243969, updated 11/06/2026) list "animated content" as still frame content; the AI rules (491489038501663, updated 09/02/2026) allow animations that show proper product use. Same violation 6 times in 90 days can cost the Shop.
+1. **Check at the START of every shop run and again right before pressing Schedule:** Kai's Chrome, https://shop.tiktok.com/streamer/account/violation?tab=policy (both the "TikTok Shop violation" and "General violation" tabs), and the newest shop posts in TikTok Studio for a removed, restricted or "can't be recommended" notice.
+2. **Baseline Jan 1, 2027, 1:05 PM:** rating 196, 1 violation (Still Frame Content, Dec 15, post already deleted). Saved in `flag.json`. Flagged = rating below the saved number, a violation or warning not in the baseline, or a notice on a shop post.
+3. **If flagged:** set `"paused": true` with date, post and TikTok's words in flag.json; cancel every SHOP post still waiting in TikTok Studio's schedule (never a live post, never the normal Shorts) and clear its slots.json mark so a normal Short takes the slot; add the violation to audrey `department/data/shop-violations.json`; push both repos; send Kai ONE message plus a push notification: what TikTok said, which post, points lost, how many posts were cancelled. Don't appeal, don't delete the live post, don't make a replacement.
+4. **While flag.json says paused:** make and schedule no shop video; end in one line. Only Kai's own words start it again ("resume"); then set paused to false and save the new baseline.
+5. If the page can't be read, schedule nothing that run and tell Kai why.
 
 ## ROTATE THROUGH THE SHOWCASE, BEST SELLERS FIRST (Kai, Jan 1, 2027: "Just always choose the best product", "Just rotate through them"). WINS over every product order below, "until each has had its turn", and "Never add a product from our own research" for the four new ones
 - **Never ask Kai which product to use.** Pick it by this section and go.
