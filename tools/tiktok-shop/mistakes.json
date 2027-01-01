@@ -131,7 +131,7 @@
    "times": 3,
    "last": "2026-12-26",
    "what": "Price said without 'dollars', or shipping left out",
-   "do": "Say 'dollars'; add 'plus shipping' when it isn't free; re-read the listing that day"
+   "do": "Kai, Jan 1, 2027: no price at all, on screen, spoken or in the caption. Only the percent off TikTok shows everyone, on a tag, or nothing"
   },
   {
    "id": "wrong-reference",
@@ -234,6 +234,33 @@
    "last": "2026-12-31",
    "what": "Omni pushed the camera in 3-4x further than the motion prompt asked ('a few inches', then 'only about two inches') on both WARSUN takes (Dec 31): the framing changed completely and, on take 2, showed a part the start picture hid.",
    "do": "For a push-in, expect Omni to go far: frame the start picture wider than the target and keep everything that must not be seen well outside it, or ask for a sideways handheld drift instead of a step forward."
+  },
+  {
+   "id": "still-first-frame",
+   "stage": "cut",
+   "auto": false,
+   "times": 1,
+   "last": "2027-01-01",
+   "what": "Mighty Bar post: the key lay still on the bench in frame 1 and most viewers were gone at 0:01",
+   "do": "Frame 1 already shows the problem happening (bending, slipping, jamming) and it visibly moves within the first 0.3 s"
+  },
+  {
+   "id": "offer-too-late",
+   "stage": "cut",
+   "auto": true,
+   "times": 1,
+   "last": "2027-01-01",
+   "what": "Mighty Bar post: the offer came in the last seconds of 55 s and only 3.6% finished",
+   "do": "Percent-off tag in the first 10 s, whole video 35 s or less"
+  },
+  {
+   "id": "no-post-caption",
+   "stage": "cut",
+   "auto": true,
+   "times": 1,
+   "last": "2027-01-01",
+   "what": "Mighty Bar post went live with no description or hashtags",
+   "do": "out.mp4.caption.txt with #ad and 3-5 hashtags, no price, read back on the post"
   }
  ],
  "banned_clips": [

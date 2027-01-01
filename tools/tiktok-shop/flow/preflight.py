@@ -8,7 +8,7 @@
   preflight.py ban clip.mp4 "why"                  a clip that failed review can't be used again
 Answers: {"id": {"ok": true, "saw": "what is in the frames, at which seconds"}}. An empty or one-word 'saw' fails. Never answer from the prompt or from memory: look at the frames.
 Exit 0 = go, 1 = stop. A stop is fixed in the picture, never by rewording an answer."""
-import sys,json,hashlib,os,subprocess
+import sys,json,hashlib,os,subprocess,re
 R=os.path.dirname(os.path.abspath(__file__)); DB=os.path.join(R,"..","mistakes.json"); D=json.load(open(DB)); M=D["mistakes"]
 sha=lambda p:hashlib.sha256(open(p,"rb").read()).hexdigest()
 need=lambda st:[m for m in M if m["stage"] in (st,"both") and not m.get("auto")]
@@ -30,6 +30,25 @@ def sim(a,b):
     A=g(a); h,w=b.shape[:2]; best=-1
     for z in (.8,.9,1,1.12,1.25): best=max(best,cv2.matchTemplate(A,g(cv2.warpAffine(b,cv2.getRotationMatrix2D((w/2,h/2),0,z),(w,h),borderMode=cv2.BORDER_REPLICATE))[12:-12,10:-10],cv2.TM_CCOEFF_NORMED).max())
     return float(best)
+PRICE=re.compile(r"\$\s*\d|\b(dollars?|bucks|cents)\b|\bunder\s+\d+\b(?!\s*(inch|in\b|second|minute|pound|ounce|feet|foot|lb))",re.I)
+def offer(P,W,dur):  # Kai, Jan 1, 2027: percent off, never the price
+    bad=[]; d=P.get("discount"); said=" ".join(w if isinstance(w,str) else w.get("w") or w.get("word") or w.get("text") or "" for w in W)
+    if PRICE.search(said): bad.append(f"price-spoken: '{PRICE.search(said).group(0)}' in the voice; never a price, only the percent-off tag")
+    if re.search(r"\d\s*(%|percent)",said,re.I): bad.append("percent-spoken: keep the number on the tag only, so it can be fixed if the sale changes")
+    if not isinstance(d,dict) or "percent" not in d or len(str(d.get("seen","")).split())<4: return bad+['no-discount-read: plan.json needs "discount": {"percent": N or null, "at": seconds, "seen": "where and when it was read"}']
+    if d["percent"] is None:
+        if re.search(r"\bon sale\b|\bdeal\b|\bdiscount",said,re.I): bad.append("fake-sale: TikTok shows no percent off, but the voice says there is a sale")
+    elif not (isinstance(d["percent"],(int,float)) and 0<d["percent"]<100): bad.append("discount percent must be the number TikTok shows")
+    elif not (isinstance(d.get("at"),(int,float)) and 0<=d["at"]<=10): bad.append("offer-too-late: the percent-off tag must be on screen in the first 10 s")
+    return bad
+def caption(O):
+    f=O+".caption.txt"; t=open(f).read() if os.path.exists(f) else ""; bad=[]
+    if len(t.split())<8: return [f"no-post-caption: write the post's caption to {f}"]
+    if "#ad" not in re.findall(r"#\w+",t.lower()): bad.append("caption has no #ad")
+    if len(re.findall(r"#\w+",t))<4: bad.append("caption needs #ad plus 3 to 5 hashtags")
+    if PRICE.search(t): bad.append(f"caption has a price ('{PRICE.search(t).group(0)}')")
+    if re.search("commission",t,re.I): bad.append("caption says commission (Kai: just don't)")
+    return bad
 def end(bad,what):
     if bad: print("STOP: "+what); [print(" -",b) for b in bad]; sys.exit(1)
     print("GO: "+what)
@@ -56,13 +75,15 @@ def main(a):
             if sha(c) in ban: bad.append(f"reused-failed-clip: {c} already failed ({ban[sha(c)]})")
             r=subprocess.run([sys.executable,os.path.join(R,"motion_check.py"),c],capture_output=True,text=True)
             if r.returncode: bad.append(f"no-real-motion: {c}: {(r.stdout+r.stderr).strip().splitlines()[-1]}")
+        said=[w if isinstance(w,dict) else w[2] for w in W]
         W=[w if isinstance(w,dict) else {"s":w[0],"e":w[1]} for w in W]  # shop-explainer's asr.py writes [start, end, word]
         wps=len(W)/(W[-1]["e"]-W[0]["s"])
         lim=3.5 if d3 else 2.6  # the 2.6 was set for 8 s clips; the explainer Kai approved and posted Jan 1 talks faster
         if wps>lim: bad.append(f"voice-too-fast: {wps:.2f} words a second, limit {lim}")
         dur=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",O],capture_output=True,text=True).stdout); t=0; F=[]
         if one and not 7<=dur<=9.5: bad.append(f"one-clip format is 8 s, this is {dur:.1f} s")
-        if d3 and not 25<=dur<=60: bad.append(f"3D explainer is 25 to 60 s, this is {dur:.1f} s")
+        if d3 and not 25<=dur<=35.5: bad.append(f"3D explainer is 25 to 35 s (Kai, Jan 1, 2027), this is {dur:.1f} s")
+        if d3: bad+=offer(P,said,dur)+caption(O)
         for s in ([] if one or d3 else P["shots"]):  # wide, close-up, wide of ONE moving clip is the format itself, not a repeat
             e=min(s["to"],dur); F.append((t,e,frame(O,(t+e)/2))); t=e
         for i in range(len(F)):
@@ -77,6 +98,7 @@ def main(a):
         if not os.path.exists(f) or json.load(open(f))["sha256"]!=sha(O): bad.append("this exact file has no passed cut check")
         if float(a[2])<7: bad.append(f"raw score {a[2]} is under 7 (never round up)")
         if a[3]!="pass": bad.append("product accuracy did not pass")
+        bad+=caption(O)
         return end(bad,a[0]+" check for "+O)
     sys.exit(__doc__)
 if __name__=="__main__": main(sys.argv[1:] or ["help"])
