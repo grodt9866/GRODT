@@ -1,0 +1,29 @@
+{
+ "lines": [
+  "Your thumb opens this adjustable wrench. A weight can't.",
+  "One wrench, lots of sizes. Set it loose, and it slips and rounds the nut.",
+  "So roll this wheel till the jaws sit snug on the flats. No gap.",
+  "Pull toward the fixed jaw. It takes the load. Slow, steady, knuckles clear.",
+  "So how does a little wheel hold that jaw?",
+  "Under the moving jaw is a rack of teeth. The wheel's a screw, a worm, sitting in them.",
+  "Turn it once, and the jaw moves one tooth.",
+  "But push on the jaw, and it just shoves the worm sideways, into its pin.",
+  "The thread's so flat, friction wins. So a good wrench holds its size.",
+  "Basically, a screw that only takes orders from your thumb.",
+  "Jaw slides open under load? Retire it. And no pipe over the handle. It can snap the jaw.",
+  "Only one thing should move that jaw..."
+ ],
+ "pauses": [
+  0.7,
+  0.45,
+  0.55,
+  0.75,
+  0.5,
+  0.45,
+  0.6,
+  0.4,
+  0.9,
+  0.8,
+  0.45
+ ]
+}
