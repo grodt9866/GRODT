@@ -3,72 +3,72 @@
   "i": 0,
   "text": "Your thumb opens this adjustable wrench. A weight can't.",
   "start": 0.0,
-  "end": 3.353
+  "end": 3.156
  },
  {
   "i": 1,
-  "text": "One wrench, lots of sizes. Set it loose, and it slips and rounds the nut.",
-  "start": 4.053,
-  "end": 8.537
+  "text": "One wrench, lots of sizes. Set it loose, and it rounds the nut.",
+  "start": 4.056,
+  "end": 7.841
  },
  {
   "i": 2,
-  "text": "So roll this wheel till the jaws sit snug on the flats. No gap.",
-  "start": 8.987,
-  "end": 13.001
+  "text": "Roll this wheel till the jaws sit snug on the flats. No gap.",
+  "start": 8.541,
+  "end": 12.329
  },
  {
   "i": 3,
   "text": "Pull toward the fixed jaw. It takes the load. Slow, steady, knuckles clear.",
-  "start": 13.551,
-  "end": 18.41
+  "start": 13.079,
+  "end": 17.968
  },
  {
   "i": 4,
-  "text": "So how does a little wheel hold that jaw?",
-  "start": 19.16,
-  "end": 21.824
+  "text": "So how does a wheel hold that jaw?",
+  "start": 18.918,
+  "end": 21.514
  },
  {
   "i": 5,
-  "text": "Under the moving jaw is a rack of teeth. The wheel's a screw, a worm, sitting in them.",
-  "start": 22.324,
-  "end": 27.201
+  "text": "Under the jaw's a rack of teeth. The wheel's a screw, a worm, sitting in them.",
+  "start": 22.214,
+  "end": 26.62
  },
  {
   "i": 6,
   "text": "Turn it once, and the jaw moves one tooth.",
-  "start": 27.651,
-  "end": 30.373
+  "start": 27.27,
+  "end": 29.835
  },
  {
   "i": 7,
-  "text": "But push on the jaw, and it just shoves the worm sideways, into its pin.",
-  "start": 30.973,
-  "end": 35.104
+  "text": "Push the jaw, it just shoves the worm sideways, into its pin.",
+  "start": 30.635,
+  "end": 34.628
  },
  {
   "i": 8,
-  "text": "The thread's so flat, friction wins. So a good wrench holds its size.",
-  "start": 35.504,
-  "end": 39.838
+  "text": "That thread's so flat, a push won't spin it. So it holds its size.",
+  "start": 35.228,
+  "end": 39.499
  },
  {
   "i": 9,
-  "text": "Basically, a screw that only takes orders from your thumb.",
-  "start": 40.738,
-  "end": 43.562
+  "text": "A screw that only takes orders from your thumb.",
+  "start": 40.599,
+  "end": 42.886
  },
  {
   "i": 10,
-  "text": "Jaw slides open under load? Retire it. And no pipe over the handle. It can snap the jaw.",
-  "start": 44.362,
-  "end": 50.204
+  "text": "Jaw slides open under load? Retire it. No pipe over the handle, it can snap the jaw.",
+  "start": 43.886,
+  "end": 49.538
  },
  {
   "i": 11,
   "text": "Only one thing should move that jaw...",
-  "start": 50.654,
-  "end": 52.582
+  "start": 50.188,
+  "end": 52.06
  }
 ]

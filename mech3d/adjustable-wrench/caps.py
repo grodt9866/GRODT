@@ -1,6 +1,6 @@
 import json
 W=json.load(open('../words.json'));out=[];cur=[]
-fix={'load,':'load?','it,':'it.','tooth.':'tooth.'}
+fix={'So,':'So','load,':'load?','it,':'it.','tooth.':'tooth.'}
 def flush():
     global cur
     if cur: out.append([cur[0][0],cur[-1][1],' '.join(w[2] for w in cur)]);cur=[]
@@ -18,5 +18,5 @@ while k<len(out):
 for i in range(1,len(out)):
     if out[i-1][2][-1] in '.?' and out[i][2][0].islower(): out[i][2]=out[i][2][0].upper()+out[i][2][1:]
 for i,c in enumerate(out): c[1]=round(min(out[i+1][0]-.02 if i+1<len(out) else 99,c[1]+.35),2)
-out[-1][2]=out[-1][2].replace('jaw.','jaw...')
+out[-1][2]=out[-1][2] if out[-1][2].endswith('...') else out[-1][2].replace('jaw.','jaw...')
 json.dump(out,open('caps.json','w'));print([c[2] for c in out])

@@ -1,25 +1,26 @@
-# REDO: adjustable wrench backup Short (run of Jan 1, 2027, https://github.com/grodt9866/GRODT/actions/runs/53064067334)
-Topic: how an adjustable wrench holds its size (worm screw in the moving jaw's rack; flat thread self-locks). Not listed yet: at 4:15 of the run two labels were still unreadable on the final render and Audrey's round-3 CONFUSING notes were partly open.
+# REDO: adjustable wrench backup Short (runs of Jan 1, 2027: https://github.com/grodt9866/GRODT/actions/runs/53064067334 and https://github.com/grodt9866/GRODT/actions/runs/53137698573)
+Topic: how an adjustable wrench holds its size (worm screw in the moving jaw's rack; a push on the jaw only shoves the worm sideways into its pin, the flat thread won't spin). NOT LISTED YET: at 4:15 of run 2, Audrey round 2 still had CONFUSING notes (hook, 44-47 s) and one WRONG note (thread looks like rings).
 
 ## Where it stands
-- Audrey, 3 rounds (raw, never rounded): v1 5/5/6/5, v2 7/6/6/5, v3 7/6/5/5 (niche/engagement/polish/human). v4 was rendered (clipping + slab fixes) but not reviewed.
-- Atlas: pre-check REVISION REQUIRED (all 6 fixes applied), FINAL CHECK on v3 APPROVED (0 material issues). Re-check only lines that change below.
-- Hunter #1 hook (11/15): "Your thumb opens this adjustable wrench. A weight can't."
-- Voice: Speko Edward, 12 clips, tag + speed 1.05 (EDWARD'S DELIVERY); raw clips are not committed, so re-voice (about $0.05). script.json has the clean lines and pauses (pauses[8]=.9, [9]=.8 give beats before the joke and the safety line). Pitch 128-156 Hz; line 4 needed "So..." to get under 160.
-- Music: "Groove Grove" (incompetech), mix.py (bed at -22 dB, synthetic clicks/clanks; knots KN map voice time to the animation time, keep them in step with main.js warp()). First 15 s quiet-10% = -19 dB (passes).
-- Build: copy this folder to /home/claude/saw/three (rend.mjs path), `npm i three esbuild puppeteer-core`; script.json, words.json, lines.json go one folder up in /home/claude/saw. `node rend.mjs fr range A B 1` with 4 workers ≈ 28 frames/min, 1608 frames ≈ 55 min. Output length 53.6 s (OPENER.DURATION).
+- Audrey (raw, never rounded; niche/engagement/polish/human): run 1: v1 5/5/6/5, v2 7/6/6/5, v3 7/6/5/5. Run 2: v5 (53.4 s) 7/5/6/5, v6 (54.0 s) 7/5/6/5.
+- Atlas FINAL CHECK on v6: APPROVED, 0 material issues. Its 3 minor notes: (a) "Set it loose, and it rounds the nut." -> "Set it loose, and it can round the nut."; (b) optional "So a good one holds its size."; (c) the 44-47 s GAP bracket must span only the slack (done in v6). Re-check only lines that change.
+- Voice: Speko Edward, 12 clips (EDWARD'S DELIVERY tag, speed 1.05), 140 words over 54.0 s = 2.59 words/s (Audrey's pace limit is 2.6: do not add words). Raw clips are not committed: re-voice all 12 (about $0.05). script.json has the clean lines and pauses; after voice.py, map the script words onto the Whisper timings (same count, 140) before caps.py so the punctuation matches.
+- Timing: KN knots (same list in main.js and mix.py) map each voice line start (lines.json) to the animation time of that line (L in main.js); the last knot is [video length, 53.0]. Rebuild them after any re-voice.
+- Music: "Groove Grove" (incompetech mp3 -> music.wav), mix.py, then loudnorm to -14 LUFS.
+- Build: copy this folder to /home/claude/saw/three, `npm i three esbuild puppeteer-core`; script.json, words.json, lines.json go in /home/claude/saw. pip: soundfile, praat-parselmouth, pillow. RENDER TIME: 1620 frames took 95-105 min with 4 workers (about 15-17 frames/min; the cutaway 27-40 s is slowest). Start the full render by hour 1:00, not 2:30, so there is time for a second render. Add helper workers on the slowest quarter's tail once another quarter finishes (more than 5 workers is slower). Kill workers by PID (`ps -eo pid,args | awk '$2=="node" && $3=="rend.mjs"'`), never pkill -f (it kills your own shell).
 
-## Already fixed (in this source)
-- Whole wrench (handle steep at BASE=10°) + nut on a bolt through a 4x4 post + kettlebell on an S-hook in frame 0; title ADJUSTABLE WRENCH from 0 s; "WEIGHT CAN'T OPEN IT", "JAW DOESN'T MOVE", "WEIGHT PULLS".
-- Chrome darkens with camera distance (seek) so wide and close shots match.
-- Handle root no longer pokes into the worm window (was clipping the worm's end coil in the cutaway, about 42 s).
-- Kettlebell base is round (was a square slab).
-- Cover lifts off slowly (19.6-21.6 s). WHEEL tag on the roll-the-wheel shot (9.1-11 s), with nut, jaws and wheel in one frame.
-- Last fixes, checked on stills only (NOT yet on a render): "MOTION EXAGGERATED" is a centred pill at y 176-244 (it was clipped at the right edge over the PUSH arrow); the "JAW SLIDES OPEN? RETIRE IT" pill moved to y 1180 so the red OPENING arrow no longer crosses it.
+## Already fixed (in this source, checked on the v6 render)
+- Lines 8/9 rewritten ("That thread's so flat, a push won't spin it. So it holds its size." / "A screw that only takes orders from your thumb."), Atlas approved; pill "PUSH WON'T SPIN IT".
+- Pace: cut to 140 words, 2.59 words/s.
+- 8.95-9.95 s push-in from the whole wrench to the wheel; WHEEL tag in the hook and on the roll shot.
+- Worn jaw: cut from the wide shot to a close shot of the head at 44.55 s, red GAP bracket on the slack only, red OPENING arrow, RETIRE IT pill clear of the arrow.
+- Pills now 62 px (min 44), MOTION EXAGGERATED 52 px centred at the top, "COVER OFF" pill as the cover lifts (19.6-21.6 s), the two red pills at 48 s no longer touch.
+- Crossed-out spin arrow at 36-38 s moved above the captions (camera looks at the worm centre).
 
-## Next fixes, in order
-1. Full render; check the two label fixes above at 33 s and 45.5 s on the render.
-2. Audrey r3 CONFUSING, 22-40 s (jargon run): rewrite line 8 "The thread's so flat, friction wins. So a good wrench holds its size." as "That thread's so flat, a push can't spin it. So a good wrench holds its size." and the joke as "It's a screw that only takes orders from your thumb." (drop "Basically"). Re-voice lines 8 and 9 only, rerun voice.py, words.py, caps.py; move the KN knots in main.js and mix.py if the line starts move. Send the new line 8 to Atlas (it said to avoid an absolute "can't"; "a push can't spin it" on a good wrench needs its OK, else use "a push won't spin it").
-3. Audrey r3 CONFUSING, 44-47 s: the worn jaw looks like the good one. Cut to a closer shot of the head (like the 8.95 s shot) with the jaw visibly sliding open and a red GAP bracket, instead of the wide shot.
-4. Audrey r3 CONFUSING, 8.9-13 s: if she still can't find the wheel, add a 1 s push-in from the whole wrench to the wheel before "So roll this wheel".
-5. Then Audrey round 4 (up to 4 rounds per video per run) and the Atlas final check on the changed lines, then host, list, log (playbooks/backup.md steps 4-7). TikTok caption is tiktok_caption.txt (Atlas approved it with v3).
+## Next fixes, in order (Audrey r2, most important first)
+1. CHANGE THE APPROACH for the hook (0-3 s). CONFUSING in both rounds of run 2: "A weight can't" with a kettlebell hanging from the handle tip doesn't read, and the jaw opens with no thumb. Don't reword it again. New opening: a good gloved hand (closed round fingertips, thumb, palm) rolls the wheel with the thumb and the jaw opens; then the same hand pulls hard on the handle toward the fixed jaw and the jaw stays put ("JAW DOESN'T MOVE"). Drop the kettlebell from the hook, or show it lifting off the floor with the wrench clearly holding it. Make the wrench fill at least a third of frame 0 (Audrey's checklist), with the title above the nut. Ask Hunter for a new hook if "A weight can't" no longer fits (1 agent run). Done when a muted viewer can say "thumb opens it, a pull/load can't" from the first 3 s.
+2. CHANGE THE APPROACH for the worn jaw (44-47 s). CONFUSING in run 1 r3 AND run 2 r2 (the jaw opens "by itself" after the cut to a close shot). Keep the cause and the effect in ONE shot: the hand pulls the handle (or the weight visibly drops) while the jaw creeps open, framed so the head, the gap and the cause are all visible (a medium shot, not the close-up), red GAP + OPENING arrow. Done when a still at 46 s shows what is pulling.
+3. WRONG, 33-40 s: the worm thread reads as round spring rings, and the rack teeth look like they hover. Model a trapezoid (flat-flank) thread: sweep a trapezoid cross-section along the helix (custom BufferGeometry: for each step along the helix put the 4 profile corners in the plane through the axis), pitch = P, and check the rack teeth sit in the thread groove at 36 s (flat flank against flat flank). Done when a full-size frame at 36 s shows teeth inside the thread.
+4. UNREADABLE (minor): the small chips (SLOW · STEADY · KNUCKLES CLEAR, MOTION EXAGGERATED) should be at least the height of the tag labels (62 px). Captions at 3 words or fewer where it's easy (caps.py joins up to 20 characters or 4 words: lower it to 3).
+5. POLISH: Atlas minor (a) above, when re-voicing. Audrey also wants the mechanism question earlier (about 12 s) and a shorter video (about 48 s). Only do this if it doesn't cost fixes 1-3.
+6. Then Audrey rounds (up to 4 per run), Atlas final check on the changed lines and caption, then host, list, log (playbooks/backup.md steps 4-7). TikTok caption is tiktok_caption.txt (Atlas approved it with v3 and v6).
