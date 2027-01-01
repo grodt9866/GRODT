@@ -1,18 +1,18 @@
 import json
 W=json.load(open('../words.json'));out=[];cur=[]
-fix={'break':'brake','anyway':'anyway.'}
+fix={'wins':'winds'}
 def flush():
     global cur
     if cur: out.append([cur[0][0],cur[-1][1],' '.join(w[2] for w in cur)]);cur=[]
 for i,w in enumerate(W):
     w=[w[0],w[1],fix.get(w[2],w[2])]
-    if cur and (len(' '.join(x[2] for x in cur)+' '+w[2])>20 or len(cur)>=4): flush()
+    if cur and (len(' '.join(x[2] for x in cur)+' '+w[2])>17 or len(cur)>=3): flush()
     cur.append(w)
     if w[2][-1] in '.,?': flush()
 flush()
 m=[]
 for c in out:
-    if m and len(c[2].split())==1 and len(m[-1][2])+len(c[2])<=26: m[-1]=[m[-1][0],c[1],m[-1][2]+' '+c[2]]
+    if m and len(c[2].split())==1 and len(m[-1][2].split())<3 and len(m[-1][2])+len(c[2])<=18: m[-1]=[m[-1][0],c[1],m[-1][2]+' '+c[2]]
     else: m.append(c)
 out=m
 for i,c in enumerate(out): c[1]=round(min(out[i+1][0]-.02 if i+1<len(out) else 99,c[1]+.35),2)

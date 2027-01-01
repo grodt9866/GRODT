@@ -1,9 +1,9 @@
 import json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly
-sr=48000;DUR=47.6;n=int(DUR*sr);rng=np.random.default_rng(7);t=np.arange(n)/sr
+sr=48000;DUR=41.1;n=int(DUR*sr);rng=np.random.default_rng(7);t=np.arange(n)/sr
 v,vs=sf.read('vot.wav');v=resample_poly(v,sr,vs);v=np.pad(v,(0,max(0,n-len(v))))[:n]
 mu,_=sf.read('music.wav');mu=mu[int(2*sr):int(2*sr)+n]
-WA=[[0,0],[1.725,1.8],[2.9,3.7],[7.05,7.35],[10.7,11.65],[15.9,16.55],[21.0,19.4],[24.6,24.2],[27.7,24.21],[32.2,29.4],[35.8,32.3],[37.0,33.55],[38.37,34.9],[39.0,35.35],[40.4,35.37],[46.5,42.45],[51.3,45.65],[53.5,47.6]]
+WA=[[0,0],[1.725,1.9],[2.9,3.4],[7.05,8.0],[10.7,11.9],[15.9,11.91],[21.0,15.1],[24.6,17.7],[27.7,17.71],[32.2,23.0],[35.8,26.1],[37.0,27.3],[38.37,28.46],[39.0,29.2],[40.4,30.0],[46.5,34.2],[51.3,38.6],[53.5,41.1]]
 RT=lambda x:float(np.interp(x,[a for a,b in WA],[b for a,b in WA]))
 TS=np.interp(np.arange(n)/sr,[b for a,b in WA],[a for a,b in WA]);mu=np.pad(mu,((0,max(0,n-len(mu))),(0,0)))
 bp=lambda x,a,b:sosfilt(butter(4,[a,b],'band',fs=sr,output='sos'),x)
@@ -52,7 +52,7 @@ cr=np.sqrt(np.mean(cont[cont!=0]**2))+1e-9
 under=np.where(t<15,10**(-28/20),10**(-24/20))
 cont=cont/cr*vr*under*(1-.6*talk)
 fade=np.clip(t/.3,0,1)*np.clip((DUR-t)/.8,0,1)
-m=mu.mean(1)*(1-.5*talk)*fade;mr=np.sqrt(np.mean(m**2))+1e-9;m*=vr/mr*10**(-18/20)
+m=mu.mean(1)*(1-.5*talk)*fade;mr=np.sqrt(np.mean(m**2))+1e-9;m*=vr/mr*10**(-15/20)
 out=v+m+cont+s*.55
 out/=max(1,np.max(np.abs(out))/.95)
 sf.write('mix.wav',np.stack([out,out],1),sr)
