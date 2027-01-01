@@ -5,8 +5,8 @@
    "id": "repeat-shot",
    "stage": "cut",
    "auto": true,
-   "times": 14,
-   "last": "2026-12-26",
+   "times": 15,
+   "last": "2026-12-31",
    "what": "Same framing shown twice (a re-crop or later piece of the same hold counts)",
    "do": "Every shot is a new angle, place or action. Plan three different actions before spending credits"
   },
@@ -185,8 +185,8 @@
    "id": "dead-air",
    "stage": "cut",
    "auto": false,
-   "times": 1,
-   "last": "2026-12-28",
+   "times": 2,
+   "last": "2026-12-31",
    "what": "A spoken line ends early and leaves over 1 s of silence under a caption, and the product's name is never said (blower R1, 6.80: 1.7 s gap at 3.3-5.0 s)",
    "do": "Each of the three spoken parts fills its caption beat: no gap between lines over 0.6 s on the finished mix's transcript, and the brand is spoken once. Tighten pauses inside a part rather than leaving a hole"
   },
@@ -216,6 +216,15 @@
    "last": "2026-12-30",
    "what": "24 Flow credits spent on the SILIGUN caulking gun, then the showcase showed it 'Sold out / Unavailable' and the listing 'Out of stock' (Dec 30, 10:24 PM run). The stock was last read 15 hours earlier",
    "do": "Read the Stock column on the showcase page within 3 hours before any credits; prompts.py start refuses without a fresh \"stock\" entry in new.json"
+  },
+  {
+   "id": "light-not-from-product",
+   "stage": "still",
+   "auto": true,
+   "times": 1,
+   "last": "2026-12-31",
+   "what": "WARSUN T7 flashlight (Dec 31, 10:30 PM take, Audrey 6.7 twice after free fixes): the cabinet was already lit at frame one and the pool of light stayed centred in the frame like a camera light; it didn't come out of the product's end, which pointed up at the cabinet top because the clip side faced the camera. The light never did its job on screen.",
+   "do": "For any light product the start picture must show the beam leaving the product's lit end and landing on the subject, and the rest of the scene in shadow. If the clip side faces the camera the end points up: hold the light angled into the scene so its end aims at the subject, or frame it so the subject is straight ahead of the end. Motion prompt names where the beam comes out (prompts.py checks)."
   }
  ],
  "banned_clips": [
@@ -313,6 +322,16 @@
    "sha256": "fd9d4fc572a73e20c0ca0337379f84942a94c12ec13683ff1c1b8bb093d34ff8",
    "clip": "raw.mp4",
    "why": "SILIGUN take 1: caulk blob appears ahead of the nozzle 5.2-6.3 s then vanishes; crack ahead vanishes raw 3-5 s; trigger frozen; Audrey 5.65 raw (Dec 31)"
+  },
+  {
+   "sha256": "acb5e9d8a6ce2b83267d843ade8c8573d14cadcd359cc564da96189ff7b6ee66",
+   "clip": "raw.mp4",
+   "why": "WARSUN take 1: light pool not from the product's end, scene lit at frame 1 (Audrey 6.7 x2)"
+  },
+  {
+   "sha256": "a1737b6d6c26b672be1b7b3938cbb4a4f474b5e08feb6d5299b81641ed4d0e7b",
+   "clip": "raw2.mp4",
+   "why": "WARSUN take 1 push-in copy, same fault"
   }
  ]
 }

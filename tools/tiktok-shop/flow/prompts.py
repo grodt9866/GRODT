@@ -44,6 +44,8 @@ def check(t):
     if re.search(r"\b(bead|caulk|sealant|glue)\b",m) and not re.search(r"ahead of the (nozzle|tip)[^.]{0,120}(stays?|remains?) (open|bare|unchanged|the same)",m):  # SILIGUN, Dec 31: a caulk blob appeared ahead of the nozzle at 5.2-6.3 s and vanished, and the crack ahead vanished too
         bad.append("motion prompt lays a bead but doesn't say the joint ahead of the tip stays open and unchanged in every frame ('the joint ahead of the tip stays open and unchanged, nothing appears ahead of the tip'); never ask the bead to 'fill the crack'")
     if re.search(r"fills? (and covers )?the (open )?(crack|gap)",m): bad.append("motion prompt says the bead fills the crack: Omni then paints caulk ahead of the nozzle (SILIGUN, Dec 31). Say the bead lies only behind the tip")
+    if re.search(r"\b(flashlight|torch|work light|headlamp|lantern)\b",m) and not re.search(r"(beam|light)[^.]{0,120}(comes? (out )?(of|from)|starts? at)[^.]{0,60}(end|lens|head)",m):  # WARSUN, Dec 31: the pool of light sat centred like a camera light, not coming from the product's end, which pointed up (Audrey 6.7 twice)
+        bad.append("motion prompt shows a light but doesn't say its beam visibly comes out of the product's lit end and lands on the subject ('the beam comes out of the flashlight's front end and lands on the trap')")
     for r,ok,w in NEVER:
         for h in re.finditer(r,m):
             if not re.search(ok,m[:h.start()]): bad.append(f"motion prompt asks for {w}: '...{m[max(0,h.start()-30):h.end()+15]}...'")

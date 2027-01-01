@@ -795,6 +795,25 @@
    "audrey": "CUT: 5.65 raw (5.7), product accuracy PASS, one fresh reviewer (audrey data/reviews.json, fingerprint 096589d7). Critical: caulk blob appears ahead of the nozzle 5.2-6.3 s and vanishes; high: trigger frozen all clip; high: 'no rod out the back' not shown",
    "check": null,
    "result": "NOT SCHEDULED. Dec 31 9:00 PM run: Studio Posts shows nothing scheduled (Jan 1 6 PM empty). SILIGUN back In stock (331), so its no-credit cut was finished: my frame check found the open crack ahead of the nozzle vanishing at raw 3-5 s, so the last beat was reframed 1.3x (free) and the voice redone (was 2.68 words/s, then dead air); preflight cut GO; Audrey 5.65, fail. Clip banned, magic-result times 3, prompts.py now refuses a bead prompt that doesn't keep the joint ahead open or that says 'fill the crack'. Flow 4 credits (next 50 about 10:22 PM). Free prep done: WARSUN take 1 (new.json GO on a copy, stock refreshed 04:00Z, 2-pack $39.99 confirmed, 1-pack out of stock) and SILIGUN take 2 (redo/2026-12-31-caulkgun/new2.json, GO on a copy, same passed still3.jpg, voice_v10.wav). Stopped: credits under 24, no free fix left. Next run (10:24 PM): WARSUN take 1 for Fri Jan 1 6 PM; passes = SILIGUN take 2 for Sat Jan 2; fails = SILIGUN take 2 for Jan 1."
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "6PM",
+   "product": "WARSUN T7 EDC flashlight",
+   "product_id": "1729541227726476256",
+   "price": "2-Pack $39.99, free shipping (listing 10:27 PM Dec 31)",
+   "prompt_id": "warsun-t7-sink-leak",
+   "scene": "dark under-sink cabinet, P-trap drip and puddle",
+   "motion": "camera steps in toward the trap, hand and light travel with it",
+   "motion_check": "PASS: real motion in 100% of the clip",
+   "hook": "Can't find the leak? (v1 'Dark cabinet... can't find the leak?', v2 'Can't find where that leak's coming from?')",
+   "narration": "v2: Can't find where that leak's coming from? / Six seventy-five lumens, right on it. / Two-pack, under forty dollars. Tap the link below. (Edward, inworld-tts-2, speed 1.0, synthesis e3baca90-02cb-4c3b-af72-1806b686c631)",
+   "inspiration": "TikTok search 'warsun t7 flashlight' (Dec 31, watch only): top results open on size; ours leads with the job",
+   "script_source": "script tool not reachable (Symphony not signed in); written here",
+   "music": "none (not uploaded)",
+   "audrey": "6.65 raw v1, 6.65 raw v2 (free fixes: hook line, one-phrase hook, last-beat push-in); accuracy PASS both",
+   "first_try": false,
+   "result": "NOT SCHEDULED. Dec 31 10:24 PM run, take 1 (24 credits, Omni 8 s 720p from still3.jpg). Product accurate, nothing by magic, preflight cut GO twice, but Audrey 6.7 twice: the light pool didn't come from the flashlight's end (which pointed up), scene already lit at frame 1, nothing new after 2.4 s. Clip banned; new mistake light-not-from-product + prompts.py check. Take 2 (28 credits left) goes to the same slot and product from a new start picture with the beam leaving the lit end onto the trap."
   }
  ],
  "sellers": {
