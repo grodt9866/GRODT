@@ -1,4 +1,6 @@
 # Hard Hat Facts LONG YouTube video playbook (Mon/Wed/Fri)
+
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here. Quality gates and posting rules don't change.
 Moved here from the claude.ai task "Hard Hat Facts long YouTube explainer (Mon/Wed/Fri)" on Dec 15, 2026 (Kai: "Optimise usage", then "Make all three"), so the GitHub Actions job "long" in .github/workflows/hardhat-agents.yml makes it on the Agent SDK credit and the claude.ai task is only the backup. The recipe is unchanged; only STEP 0 item 0 (one run per day) and the GITHUB CLOCK note are new. Where this file says "the session URL the task gives", the GitHub job uses `$RUN_URL` and the claude.ai backup uses the session URL in its own prompt.
 
 DIFFERENT EVERY VIDEO, WITH A REAL TAKE (Kai, Dec 30, 2026: "let's apply those to our YouTube videos"): read `originality/README.md` in the GRODT clone before choosing the angle, and follow it. Change the opening, setting, beats, wording and music from the last ones, put one real opinion in the script, never invent a job-site story, run `originality/check.py` before voicing, and log the video after upload.

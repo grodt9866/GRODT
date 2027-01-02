@@ -1,4 +1,6 @@
 # CHEF KNIFE playbook (GitHub Actions jobs)
+
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here. Quality gates and posting rules don't change.
 Kai, Jan 1, 2027, 6:53 PM: "Chef knife should follow all of the rules that the other two accounts follow and behave in the same way it should post four videos a day as well at the same time 12 AM 6 AM, 12 PM 6 PM", then "It should also post a long video every other day". This replaces the older plan of three a week (Tue/Thu/Sat).
 
 WHAT IT IS: "What's really happening inside your food 🔪". Cartoon 3D cutaways of food and kitchen gear with simple how-to steps. TikTok @chef.knife70, YouTube @chefknifefacts (UCweGWeN3yfr6Y6IQ-lb4P6A). Chef Knife only: never touch Hard Hat's or Benchwarmer's accounts, posts, topics.md, slots or queue files.

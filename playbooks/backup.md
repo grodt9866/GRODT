@@ -1,4 +1,6 @@
 # 3D BACKUP SHORTS FOR TIKTOK (Kai, Dec 29, 2026: "Make new ones then for back ups")
+
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here. Quality gates and posting rules don't change.
 > **No TikTok stand-ins since Jan 1, 2027** (Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos"). A video made by this job stays in the list unused until Kai says where it should go. It still never posts.
 
 Make ONE new 3D tool video and put it in the backup list. `tools/tiktok-shop/fallback.py` posts it later, only when a TikTok Shop video misses 6 AM or 6 PM. The topic is LOCKED: it is in the job prompt.

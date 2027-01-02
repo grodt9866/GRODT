@@ -10,6 +10,7 @@ Kai asked on Dec 10, 2026 to move his heavy daily jobs out of his Claude weekly 
 - MCP servers, authenticated by API key: **Buffer**, **Windsor_ai_for_Social_Media** and **Speko**. Their tools are named `mcp__Buffer__…`, `mcp__Windsor_ai_for_Social_Media__…` and `mcp__Speko__…`. If ToolSearch exists, load them with it. If it doesn't, they are already loaded. Speko's tool names may use dots or underscores (`audio.synthesize` or `audio_synthesize`): use whichever you see.
 - HEADLESS RULE (Dec 13, 2026; two dry runs stopped half-way): this job runs headless, so the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer in the same turn. Never end a turn with "waiting on …" or a background task still running; if something is running in the background, poll it (sleep, then check) until it is done. Only end the turn after the job is finished and the summary/notify files are written.
 - The Agent tool works, so the department agents (Scout, Hunter, Atlas, Audrey) run as the playbook says.
+- SWARM (Kai, Jan 2, 2027): jobs that make a video follow `$GRODT/playbooks/swarm.md`. Start the helpers of a wave together in ONE message, each with run_in_background: false. Its team sizes replace the playbook's agent-run limits; the round limits stay.
 
 ## What is NOT available, and what to do instead
 - **WINDSOR IS YOUTUBE ONLY (Kai, Dec 29, 2026: "Yes switch to free set up").** Its trial ended, and the free plan keeps one source. Hard Hat's Windsor has only YouTube (144256); Instagram, TikTok and Facebook are switched off there. This beats any playbook line that says otherwise. Never try them in Windsor, never reconnect or select them, never upgrade.
@@ -31,7 +32,7 @@ This is a test run. Do everything up to posting, with the real agents, render an
 - Copy the finished files to `$ARTIFACT_DIR`: the final mp4 or slide JPEGs, the captions for each platform, and the contact sheet. In `$SUMMARY_FILE`, write what *would* have been posted where and when, and the critique scores per round.
 
 ## Keep the credit low
-This runs on Kai's weekly Claude limit, or on pay-as-you-go API money once ANTHROPIC_API_KEY is set. Follow the playbook's WORK EFFICIENTLY rules strictly and keep its agent and round limits. Don't add rounds beyond them.
+This runs on Kai's weekly Claude limit, or on pay-as-you-go API money once ANTHROPIC_API_KEY is set. Follow the playbook's WORK EFFICIENTLY rules strictly and keep its round limits (agent limits: playbooks/swarm.md for videos, the playbook's own for everything else). Don't add rounds beyond them.
 
 ## Finish
 End with a 3–6 line summary in `$SUMMARY_FILE`: what was made, where it posted (or would have), the scores, and anything that went wrong.

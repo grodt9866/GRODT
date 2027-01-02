@@ -1,4 +1,6 @@
 # BENCHWARMER playbook (GitHub Actions jobs)
+
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here (this one file is for all brands, so Benchwarmer reads it too; videos only, not slideshows). Quality gates and posting rules don't change.
 Kai, Dec 13, 2026: Benchwarmer copies Hard Hat's YouTube + TikTok schedule exactly, runs every scheduled job in GitHub Actions (uses his weekly Claude limit unless ANTHROPIC_API_KEY is set; was thought to be separate Agent SDK credit, not his weekly Claude limit), FULLY AUTOMATIC (Audrey's APPROVED + the gate = publish; no waiting for Kai).
 
 Benchwarmer only. Never read Hard Hat's playbooks, Quality Standards, topics.md or brand notes for instructions; never touch Hard Hat's accounts, Buffer org 6b10adf8999eacb414486037, Windsor accounts or the `media` ref. Speko is shared ONLY for Edward's voice (see CREDIT below).

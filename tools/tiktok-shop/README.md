@@ -4,6 +4,8 @@ description: Make 3D how-it-works product videos for Hard Hat Facts and schedule
 ---
 # TikTok Shop autopilot: four 3D product videos a day, 12 AM, 6 AM, 12 PM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here or in the task prompt; still ONE fresh Audrey per round, and only the lead uses Kai's Chrome. Quality gates and posting rules don't change.
+
 ## FOUR SHOP VIDEOS A DAY: 12 AM, 6 AM, 12 PM, 6 PM (Kai, Jan 1, 2027, 11:48 PM: "Fill all those slots with shop videos. Remember, we're posting shop videos at 6 a.m., 6 p.m., 12 a.m., 12 p.m."). WINS over every line below, in the task prompt and in mech3d/shop-explainer/README.md that says two a day, "both slots", or only 6 AM and 6 PM
 - **RIGHT NOW (Jan 2, 2027):** 2027-01-02 6AM IS EMPTY AGAIN: FILL IT FIRST (Kai, Jan 2, 12:30 AM). The screwdriver video went live at 12:24 AM as the late 12 AM post and its 6 AM copy was deleted. The first video that passes every gate goes to 6 AM today (even one being made for 12 PM), must be scheduled before 5:40 AM, must not be the screwdriver set or the nail puller hammer. The next one goes to 12 PM. Same gates; nothing passes = 6 AM stays empty. Delete this note once 6 AM is scheduled or past.
 - **Slots, America/Denver, every day:** 12:00 AM, 6:00 AM, 12:00 PM, 6:00 PM. Nothing else posts on hardhat258. First new slot: Jan 2, 12 PM.

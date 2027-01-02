@@ -1,4 +1,6 @@
 # AHEAD RUN (both brands: Shorts and long videos)
+
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here. Quality gates and posting rules don't change.
 Kai, Dec 31, 2026: "after each video gets posted, we start making the next one immediately". The Next up workflow starts this when a slot's video goes live, so its next video is made about a day early. Same slots, same number of videos, same quality bar. The prompt names the video's date.
 
 1. THE DATE IN THE PROMPT IS "TODAY" everywhere the playbook says today: the claim, the topics.md line, the Benchwarmer post id, file names, weekday formats, "How to" groups and go-live times ("tomorrow" = the day after it). For ship.sh, set `SHIP_DATE=<YYYYMMDD of that date>`.

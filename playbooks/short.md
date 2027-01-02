@@ -1,4 +1,6 @@
 # Hard Hat Facts SHORT playbook (noon + evening)
+
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here. Quality gates and posting rules don't change.
 Moved here from the two scheduled tasks on Dec 10, 2026 (Kai: "I need improvements in my videos and they've been pretty much the same every video"), so the department can improve the format without rewriting the tasks. The task tells you which SLOT you are running. Everything below applies to both slots unless it says NOON or EVENING.
 
 ## TIKTOK IS SHOP VIDEOS ONLY (Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos"). WINS over every line in this file and in ahead.md about posting to TikTok

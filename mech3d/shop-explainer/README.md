@@ -1,4 +1,6 @@
 # shop-explainer: 3D "how it works" TikTok Shop videos (Kai, Jan 1, 2027: "The mighty bar video passed make the 6am and 6pm videos just like that")
+
+**SWARM (Kai, Jan 2, 2027: "From now on swarm when you're making videos and shop videos").** Read `playbooks/swarm.md` in the GRODT repo and build every video that way: a team of helpers at the same time, you as the lead. It wins over any "no subagents", "only content creator" or agent-count limit here. Quality gates and posting rules don't change.
 The format for BOTH shop slots, 6 AM and 6 PM. Model of the real product in Three.js, no Google Flow, no credits. Finished examples: `mighty-bar/` (55.9 s, Kai posted it himself Jan 1, 12:27 PM), `hammer/` (46 s), `siligun/` (31.9 s, product was sold out Jan 1).
 
 ## Make one (about 1.5-2 hours, most of it rendering)
