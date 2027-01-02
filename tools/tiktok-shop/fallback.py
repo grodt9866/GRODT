@@ -14,6 +14,9 @@ GAP = dt.timedelta(hours=5)
 # slot: (hour, opens, last). Before it opens the shop run may still pass; after 6:50 it is too close to the next Short
 SLOTS = {"6AM": (6, dt.time(3, 0), dt.time(6, 50)), "6PM": (18, dt.time(14, 0), dt.time(18, 50))}
 LOW = 2
+# Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos".
+# True: no stand-ins. Any normal video a job still books on TikTok in Buffer is saved as a draft (never deleted). Shop videos are in TikTok Studio, not Buffer.
+SHOP_ONLY = True
 
 
 def shop_set(day, slots, log, slot="6PM"):
@@ -39,6 +42,28 @@ def unused(videos, posts):
     return [v for v in videos if v.get("look") == "3D" and key(v) not in on]
 
 
+def to_hold(posts):
+    """Every post still waiting in Buffer for TikTok. Sent, sending, failed and draft posts are left alone."""
+    return [p for p in posts if p["status"] == "scheduled"]
+
+
+def hold_all(b, dry):
+    posts, cur = [], None
+    while True:
+        r = b.tool("list_posts", {"organizationId": ORG, "channelIds": [CHAN], "status": ["scheduled"], "first": 100, **({"after": cur} if cur else {})})
+        posts += [e["node"] for e in r["edges"]]
+        if not r["pageInfo"]["hasNextPage"]: break
+        cur = r["pageInfo"]["endCursor"]
+    bad = 0
+    for p in to_hold(posts):
+        print("TikTok is shop videos only, saving as draft:", p["id"], p.get("dueAt"), key(p))
+        if not dry:
+            got = b.tool("edit_post", {"postId": p["id"], "saveToDraft": True})
+            bad += got.get("status") != "draft"
+    print(f"{len(posts)} normal TikTok posts were waiting")
+    if bad: sys.exit(f"{bad} could not be saved as a draft")
+
+
 def decide(now, slots, log, videos, posts):
     """(video, time, why). video None = nothing to do."""
     now = now.astimezone(DEN); day = str(now.date())
@@ -57,6 +82,8 @@ def decide(now, slots, log, videos, posts):
 
 def main():
     dry = os.environ.get("DRY_RUN") == "true"
+    if SHOP_ONLY:
+        return hold_all(Buffer(os.environ["BUFFER_API_KEY"].strip()), dry)
     now = dt.datetime.fromisoformat(os.environ["NOW"]) if dry and os.environ.get("NOW") else dt.datetime.now(DEN)
     load = lambda f: json.load(open(os.path.join(HERE, f), encoding="utf-8"))
     slots, log, videos = load("slots.json")["slots"], load("log.json"), load("reserve.json")["videos"]

@@ -30,6 +30,8 @@ def decide(ready, runs, now, redos, topics, made):
 def main():
     sys.path.insert(0, os.path.join(ROOT, "tools", "tiktok-shop"))
     import fallback as f
+    if f.SHOP_ONLY:
+        return print("TikTok is shop videos only since Jan 1, 2027: no stand-ins needed, nothing to start")
     repo, now = os.environ["REPO"], dt.datetime.now(dt.timezone.utc)
     videos = json.load(open(f"{ROOT}/tools/tiktok-shop/reserve.json", encoding="utf-8"))["videos"]
     ready = 0

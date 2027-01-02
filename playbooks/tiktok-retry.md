@@ -1,5 +1,8 @@
 # Hard Hat Facts TikTok safety net (GitHub Actions job "tiktok-retry")
 Moved from the claude.ai scheduled task "Hard Hat Facts TikTok retry" on Dec 15, 2026 (Kai: "If we can run it on GitHub, we should, because I don't want to use usage").
+
+> **TIKTOK PART IS OFF (Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos").** Never re-post, retry, move or schedule anything on TikTok. Skip steps 2 to 5. Read only Instagram in step 1, do 5b and 6. The TikTok drafts in Buffer were pulled on purpose.
+
 Runs at about 12:20 AM and 12:20 PM Denver, right after the two Buffer TikTok Shorts.
 
 Kai's rules (Dec 8, 2026): make sure everything gets posted, but never crowd TikTok. Kai's TikTok day (Dec 20, 2026, TikTok only), America/Denver: 12:00 AM a Short, 12:00 PM a Short, 6:00 AM and 6:00 PM a TikTok Shop video (both again since Dec 28, 2026; from the Mac task, scheduled in TikTok Studio, NOT in Buffer). So the only Buffer TikTok posts are the two Shorts, plus a 6:00 AM or 6:00 PM stand-in Short when no shop video passed for that slot (tools/tiktok-shop/fallback.py; leave it alone). This job re-posts one of them if it FAILED in Buffer.

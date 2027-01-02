@@ -34,8 +34,9 @@ jobs:
         run: python3 tools/catch-up/catch_up.py
       # yt_guard.py (Buffer rebooking) is off since Dec 30, 2026: Buffer stopped automatic YouTube posts on Free, so it could only fail.
       # Both brands use the YouTube Studio queue now (tools/yt-studio/README.md).
-      # Books a normal Short at 6 AM or 6 PM on TikTok when no shop video passed (Kai, Dec 28, 2026)
-      - name: 6 AM and 6 PM TikTok stand-in
+      # TikTok is shop videos only (Kai, Jan 1, 2027): saves any normal video still queued for TikTok in Buffer as a draft.
+      # SHOP_ONLY = False in fallback.py brings the 6 AM / 6 PM stand-ins and the 3D backups below back.
+      - name: Keep TikTok to shop videos
         if: always()
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

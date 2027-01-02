@@ -1,6 +1,12 @@
 # Hard Hat Facts SHORT playbook (noon + evening)
 Moved here from the two scheduled tasks on Dec 10, 2026 (Kai: "I need improvements in my videos and they've been pretty much the same every video"), so the department can improve the format without rewriting the tasks. The task tells you which SLOT you are running. Everything below applies to both slots unless it says NOON or EVENING.
 
+## TIKTOK IS SHOP VIDEOS ONLY (Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos"). WINS over every line in this file and in ahead.md about posting to TikTok
+- **Never post, schedule or queue a Short on TikTok (hardhat258), by any route.** No TikTok caption, no TikTok limits check, no "pending" TikTok video to queue later. Skip STEP 8 item 6 completely.
+- Log "TT: off (shop only)" in topics.md. It is not a failure or a skip: never notify about it.
+- Instagram and YouTube stay exactly as they are: same number of Shorts, same times.
+- TikTok's own posts are the 6:00 AM and 6:00 PM shop videos (tools/tiktok-shop/README.md). Only Kai's words bring Shorts back.
+
 | | NOON | EVENING |
 |---|---|---|
 | Task starts | ~6:17 AM Denver | ~9:47 AM Denver |
@@ -8,11 +14,11 @@ Moved here from the two scheduled tasks on Dec 10, 2026 (Kai: "I need improvemen
 | Atlas final check starts by | 11:35 AM | 5:35 PM |
 | No new render after | 11:20 AM | 5:15 PM |
 | Goes live | 12:00 PM | 6:00 PM |
-| TikTok goes live (Kai, Dec 20 and 25, 2026; see STEP 8 item 6) | 12:00 AM tonight (the coming midnight) | 12:00 PM tomorrow |
+| TikTok | OFF: shop videos only (Jan 1, 2027) | OFF: shop videos only |
 | ship.sh slot word | noon | eve |
 | topics.md slot word | noon | evening |
 
-Make and publish today's Short for Kai's construction page "Hard Hat Facts", live at the slot's time on: an Instagram Reel (@hardhat9956), a Facebook Reel (Hard Hat Facts Page), a YouTube Short and a TikTok. FULLY AUTOMATIC: make and post it without waiting for approval, and never ask the user to do anything on their phone. Only post to the Hard Hat Facts accounts below; never touch any other account, including the user's Christmas lights business. Never pay for, top up or upgrade anything.
+Make and publish today's Short for Kai's construction page "Hard Hat Facts", live at the slot's time on: an Instagram Reel (@hardhat9956), a Facebook Reel (Hard Hat Facts Page), and a YouTube Short (not TikTok: shop videos only). FULLY AUTOMATIC: make and post it without waiting for approval, and never ask the user to do anything on their phone. Only post to the Hard Hat Facts accounts below; never touch any other account, including the user's Christmas lights business. Never pay for, top up or upgrade anything.
 
 ## START SOONER, AND NEVER LEAVE A SLOT EMPTY (Kai, Dec 27, 2026: "From now on start sooner so that we can make sure the videos don't get stopped by Audrey", "if they miss the time keep working on them till they post"). WINS OVER EVERY CLOCK LINE BELOW
 - SINCE DEC 31, 2026 each Short is started when the last one in its slot goes live, about a day early (playbooks/ahead.md). The times below are the backup starts.
@@ -21,7 +27,7 @@ Make and publish today's Short for Kai's construction page "Hard Hat Facts", liv
 - READY BEFORE THE SLOT'S TIME: don't sleep for hours. If the slot is more than 40 minutes away, schedule instead of waiting:
   - Instagram: Buffer mode "customScheduled", dueAt = the slot's time. Log "IG: buffer <id> scheduled <time>".
   - YouTube, Windsor route: `privacy_status` "private" with `publish_at` = the slot's time. Buffer route: as in STEP 8.
-  - TikTok: as in STEP 8 (always scheduled).
+  - TikTok: off (shop videos only).
   - Facebook Reels can't be scheduled. If the slot's time falls inside this run's first 5 h 40 min, finish everything else first, then wait and post it at the slot's time. Otherwise post it now; a few hours early is fine.
   - Then write the topics.md line and finish.
 - MISSED THE TIME: keep fixing and post as soon as it is ready. If this run dies, the Catch-up workflow starts it again (playbooks/catch-up.md).
@@ -258,7 +264,7 @@ It encodes under 20 MB, commits reel-YYYYMMDD-<slot>-<slug>.mp4 to the media bra
    Route 1 = Buffer: create_post ONCE: channelId <YouTube id>, schedulingType "automatic", mode "shareNow", text <description>, assets [{"video":{"url":<URL>}}], metadata {"youtube":{"type":"short","title":<title>,"categoryId":"26","privacy":"public","madeForKids":false,"isAiGenerated":true}}. Check as for Instagram; log "YT: buffer <post id>".
    - Route 2 = Windsor, same conditions as Instagram, or when the 24-hour check sends it here: execute_action, connector "youtube", account "144256", action "upload_video", ONCE, params {"video_url": <URL>, "title": <title>, "description": <desc>, "tags": [5–8 tags], "category_id": "26", "made_for_kids": false, "privacy_status": "public"}. Log "YT: windsor <url>".
    - Still pending after 10 minutes: no other route; log "YT: buffer pending".
-6. TIKTOK.
+6. TIKTOK: OFF, SKIP THIS WHOLE ITEM (Kai, Jan 1, 2027: TikTok only posts shop videos). Log "TT: off (shop only)". Old steps, kept only in case Kai switches it back on:
    TIKTOK TIME. The TikTok day (Kai, Dec 20, 2026: "Make the shop videos at 6 AM and 6 PM", TikTok only; Instagram, Facebook and YouTube keep their own times): 12:00 AM a Short, 6:00 AM a TikTok Shop video, 12:00 PM a Short, 6:00 PM a TikTok Shop video (both again since Kai, Dec 28, 2026), or a stand-in Short from tools/tiktok-shop/reserve.json when the shop video didn't pass (Dec 28, 2026; that stand-in does NOT count toward the 2-Shorts cap below) (from the Mac task, scheduled in TikTok Studio, NOT in Buffer; do not put anything else at 6:00 AM or 6:00 PM). NOON slot's Short goes to TikTok at the coming 12:00 AM (tonight's midnight); EVENING slot's Short goes to TikTok at 12:00 PM tomorrow (never 6:00 AM or 6:00 PM). EVERY Short goes to TikTok, the noon 3D tool videos included (Kai, Dec 25, 2026). Both through Buffer with mode "customScheduled" and dueAt that time with the Denver offset; keep the video on the media branch until it has posted. Every task treats 12:00 AM, 6:00 AM, 12:00 PM and 6:00 PM as the four TikTok slots, 6 hours apart.
    TIKTOK LIMITS FIRST (the user, Dec 5, 2026: "only two videos a day", never two TikTok posts within 5 hours), on every route. Count the Denver day the video will GO LIVE, not today: for the noon Short that is tomorrow, because midnight belongs to the new day. Buffer list_posts for the TikTok channel (sent, sending, scheduled), from 5 hours before the planned time to the end of that Denver day. Carousels don't count toward the cap. The planned slot is free if that day has fewer than 2 Shorts in Buffer and no TikTok post within 5 hours. If it isn't free, do NOT skip the video: use mode "customScheduled" on the next free 12:00 AM or 12:00 PM slot, up to 3 days ahead, and log "TT: buffer <id> scheduled <time> (moved, slot taken)". Only if none is free in 3 days, log "TT: pending" with the reason and say so in the final message; the next Short's run queues it first. Never delete or move other posts. Other platforms are unaffected.
    a. Buffer first: create_post ONCE: channelId <TikTok id>, schedulingType "automatic", mode "customScheduled" with the dueAt from TIKTOK TIME (both slots; never "shareNow"), text <TikTok text>, assets [{"video":{"url":<URL>}}], metadata {"tiktok":{"title":<short title>,"isAiGenerated":true}}. Never more than 10 queued there. Log "TT: buffer <link or id>".

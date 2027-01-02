@@ -4,6 +4,12 @@ description: Make 3D how-it-works product videos for Hard Hat Facts and schedule
 ---
 # TikTok Shop autopilot: two 3D product videos a day, 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
 
+## TIKTOK IS SHOP VIDEOS ONLY (Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos"). WINS over every line below about a stand-in, a normal Short or a backup on TikTok
+- The 6:00 AM and 6:00 PM shop videos are the only posts on hardhat258. The 12 AM and 12 PM Shorts are off TikTok (they still go to Instagram and YouTube).
+- **No shop video ready = that slot stays empty.** Never fill it with a normal video. So start early and keep the next 2 slots full.
+- Still true: 5 hours between posts, two different products a day, Audrey 7+, product link tagged, and FLAGGED = NOTIFY KAI AND PAUSE. Paused means nothing posts on TikTok at all.
+- fallback.py no longer books stand-ins: it saves any normal video queued for TikTok in Buffer as a draft.
+
 ## KAI POSTS THE NEXT TWO HIMSELF (Kai, Jan 1, 2027, 1:25 PM: "For the next two videos you will send them to me and call me when to post them and I will"). WINS over everything in this file and the task prompt about scheduling, and over ONLY CONTACT KAI WHEN FLAGGED for these two
 While `kai_posts.json` has "left" above 0, NO shop video is scheduled or uploaded in TikTok Studio, by any run or chat. Each finished one is handed over instead:
 1. Same gates as always (stock, price, accuracy, Audrey 7+, motion, flag check), then `preflight.py handoff out.mp4 SCORE pass|fail`. paused in flag.json = no hand-over.

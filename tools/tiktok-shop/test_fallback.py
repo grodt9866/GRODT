@@ -30,4 +30,5 @@ assert go(D + "T15:00", v=[{"title": "old", "text": "2D one"}])[2].startswith("E
 R = json.load(open(os.path.join(f.HERE, "reserve.json")))["videos"]
 assert len({f.key(v) for v in R}) == len(R) and all(len(v["text"]) < 2200 and "commission" not in v["text"] for v in R)
 f.shop_set(D, {}, json.load(open(os.path.join(f.HERE, "log.json"))))
+assert f.SHOP_ONLY and [p["status"] for p in f.to_hold(day + [post(D + "T12:00", st="draft"), post(D + "T12:00", st="error")])] == ["scheduled"]
 print("ok")

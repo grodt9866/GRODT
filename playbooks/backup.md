@@ -1,4 +1,6 @@
 # 3D BACKUP SHORTS FOR TIKTOK (Kai, Dec 29, 2026: "Make new ones then for back ups")
+> **No TikTok stand-ins since Jan 1, 2027** (Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos"). A video made by this job stays in the list unused until Kai says where it should go. It still never posts.
+
 Make ONE new 3D tool video and put it in the backup list. `tools/tiktok-shop/fallback.py` posts it later, only when a TikTok Shop video misses 6 AM or 6 PM. The topic is LOCKED: it is in the job prompt.
 
 **THIS JOB NEVER POSTS.** Never call a Buffer or Windsor tool that creates, edits, schedules or deletes anything, never upload to TikTok, YouTube, Instagram or Facebook. Reading is fine. It has no posting time and no slot, so never write a claim file and never write a `<date> | noon |` or `| evening |` line in topics.md (catch_up.py would think that slot is done).

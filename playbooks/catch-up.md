@@ -8,5 +8,5 @@ The prompt names the slot's date. Use that date everywhere the playbook says tod
    - You can't tell whether something posted: don't risk a second copy. Write what you found to `$NOTIFY_FILE` and stop.
 2. PICK UP THE SAVED WORK. `gh run list` and `gh run download` (artifact `<job>-<run id>`) for the last run of this job. If it has a finished mp4 with its script and captions, continue from it: fix what Audrey named last, score once more, post. Start a new video only if nothing usable was saved.
 3. Claim the slot as in STEP 0 (the dead run's claim is already removed), then follow the playbook from where the work stands.
-4. POST AS SOON AS IT IS READY; don't wait for tomorrow's slot. TikTok keeps its own rules: next free 12:00 AM or 12:00 PM slot, never two within 5 hours. A long video goes public as soon as it is uploaded and checked, until 9:00 PM Denver; later than that, at 9:00 AM the next day.
+4. POST AS SOON AS IT IS READY; don't wait for tomorrow's slot. Hard Hat Shorts never go to TikTok (Kai, Jan 1, 2027: shop videos only). Benchwarmer's TikTok keeps its own rules: next free 12:00 AM or 12:00 PM slot, never two within 5 hours. A long video goes public as soon as it is uploaded and checked, until 9:00 PM Denver; later than that, at 9:00 AM the next day.
 5. The quality rules don't change: a wrong fact or a broken render never posts, late or not.
