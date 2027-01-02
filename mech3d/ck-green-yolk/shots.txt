@@ -1,0 +1,9 @@
+1 0.0-2.2 (2.2) hook: green-ringed egg halves on board, slow push-in | title THIS EGG LOOKS SPOILED / IT ISN'T
+2 2.2-6.0 (3.8) cutaway pot boiling, the yolk rings turn gray-green | title COOKED TOO LONG, then tag HARMLESS
+3 6.0-7.0 (1.0) + 7.0-7.9 move + 7.9-11.4 (one continuous camera move, 5.4 s): bright finished halves (DO THIS) -> empty pot; FIRST: egg halves lower in, cold water pours to 1 inch over | pill EGGS IN A POT / COLD WATER / 1 INCH OVER + inch bracket
+4 11.4-15.5 (4.1) THEN: flame on, boil, flame off, lid comes down | BRING TO A BOIL / HEAT OFF / LID ON
+5 15.5-18.3 (2.8) NEXT: lid on, off heat, yolks go from orange to set yellow | timer 12 MINUTES / LARGE EGGS
+6 18.3-21.3 (3.0) AFTER THAT: eggs drop into an ice-water bowl | ICE WATER / TILL COLD
+7 21.3-25.1 (3.8) FINALLY: whole egg taps on the board, shell cracks, pieces wash off under a stream | TAP ALL OVER / PEEL UNDER WATER
+8 25.1-31.0 (5.9) bright yellow halves; green half slides in beside; X on green, check on yellow | BRIGHT YELLOW, LEAVE IT TOO LONG..., FOLLOW FOR MORE
+shots: 8, avg 3.9 s
