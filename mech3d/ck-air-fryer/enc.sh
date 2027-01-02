@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -i fr/f%05d.jpg -i af.wav -c:v libx264 -crf 19 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest air-fryer-mistakes-sample.mp4; ffprobe -v error -show_entries format=duration,size -of csv=p=0 air-fryer-mistakes-sample.mp4

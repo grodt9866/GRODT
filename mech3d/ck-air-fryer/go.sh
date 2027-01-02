@@ -1,0 +1,1 @@
+cd /home/claude/saw/three; cat af_head.js backdrop.txt af_body.js > af.js; npx esbuild af.js --bundle --format=iife --outfile=af.bundle.js --log-level=error || exit 1; rm -rf st; CAPS=caps.json PAGE=afp node rend.mjs st snap "$@" 2>&1 | grep -v -E 'GL Driver|PCFSoft'; cd st; ffmpeg -v error -y -pattern_type glob -i '*.jpg' -vf "scale=640:-1,tile=3x4" -frames:v 1 ../sheet.jpg
