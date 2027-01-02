@@ -1,8 +1,8 @@
 {
  "about": "TikTok shop slots, four a day (Kai, Jan 1, 2027, 11:48 PM). Keys: \"<date> 12AM\" (start of that date), \"<date> 6AM\", \"<date> 12PM\", plain \"<date>\" for 6 PM. The shop run writes \"shop\" once TikTok Studio's badge shows the time, and removes it if that post fails.",
+ "NOW": "2027-01-02 6AM IS EMPTY AGAIN: FILL IT FIRST (Kai, Jan 2, 12:30 AM). The screwdriver video went live at 12:24 AM as the late 12 AM post and its 6 AM copy was deleted. The first video that passes every gate goes to 6 AM today (even one being made for 12 PM), must be scheduled before 5:40 AM, must not be the screwdriver set or the nail puller hammer. The next one goes to 12 PM. Same gates; nothing passes = 6 AM stays empty. Delete this note once 6 AM is scheduled or past.",
  "slots": {
   "2027-01-01": "shop",
-  "2027-01-02 6AM": "shop",
   "2027-01-02 12AM": "shop"
  }
 }

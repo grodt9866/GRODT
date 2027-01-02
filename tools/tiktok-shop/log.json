@@ -862,7 +862,7 @@
    "motion": "3D explainer",
    "music": "Daily Beetle, Kevin MacLeod, CC BY 4.0",
    "date": "2027-01-02",
-   "slot": "6AM",
+   "slot": "6AM (cancelled)",
    "product": "SEESE Ratchet Magnetic Screwdriver Set (24 in 1)",
    "product_id": "1729776264015417674",
    "price": "no discount shown, no percent tag",
@@ -870,7 +870,7 @@
    "audrey": 7.3,
    "motion_check": "PASS 95%",
    "check": "TikTok content check and music check: no issues",
-   "result": "SCHEDULED, Studio badge reads Jan 2, 6:00 AM Denver, product link in preview, AI label on. Handle-piece clipping fixed after the 7.3 score"
+   "result": "SCHEDULED, Studio badge reads Jan 2, 6:00 AM Denver, product link in preview, AI label on. Handle-piece clipping fixed after the 7.3 score. SCHEDULED COPY DELETED 12:33 AM Jan 2 with Kai's yes: the same video was posted live at 12:24 AM instead"
   },
   {
    "date": "2027-01-02",
@@ -905,7 +905,7 @@
    "hook": "This little key is why furniture takes all day",
    "audrey": 7.3,
    "check": "TikTok content check and music check: no issues",
-   "result": "POSTED from chat about 12:25 AM (Kai: 'Post a 12 o'clock video, just post it late'), same video as the one scheduled for 6 AM, re-rendered from source; product link and AI label on. The 6 AM scheduled copy is a DUPLICATE: Kai is being asked whether to delete it. If it is gone from Studio, 6 AM needs a new video"
+   "result": "LIVE 12:24 AM, Everyone. Posted late from chat (Kai: \"Post a 12 o'clock video, just post it late\"). Re-rendered from source; product link and AI label on. The 6 AM copy was deleted"
   }
  ],
  "sellers": {
