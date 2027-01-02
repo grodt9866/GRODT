@@ -1,5 +1,5 @@
 // ---------- hammer
-const plT=tex('mb/plain.png',1);M.stl=std({color:'#dfe2e4',map:plT,metalness:.5,roughness:.36,envMapIntensity:1.5,side:THREE.DoubleSide});M.chr=std({color:'#e3e6e8',metalness:.85,roughness:.2,envMapIntensity:1.5});
+const plT=cv(1024,1024,(g,w,h)=>{g.fillStyle='#c9cdd0';g.fillRect(0,0,w,h);sd=31;for(let i=0;i<5200;i++){const v=rnd()>.5?255:120;g.strokeStyle=`rgba(${v},${v},${v},${.03+rnd()*.09})`;g.lineWidth=.6+rnd()*1.3;const y=rnd()*h,x=rnd()*w,l=120+rnd()*500;g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y+rnd()*8-4);g.stroke()}});plT.colorSpace=THREE.SRGBColorSpace;M.stl=std({color:'#dfe2e4',map:plT,metalness:.72,roughness:.34,envMapIntensity:1.5,side:THREE.DoubleSide});M.chr=std({color:'#e3e6e8',metalness:.85,roughness:.2,envMapIntensity:1.5});
 M.blk=std({color:'#1d1e20',metalness:.25,roughness:.55,bumpMap:wear,bumpScale:.35,side:THREE.DoubleSide,envMapIntensity:1.1});const phT=tex('ham/ham.png');M.ph=std({map:phT,metalness:.12,roughness:.5,envMapIntensity:.9,color:'#e6edf6'});
 const PPX=340,PPY=589,SC=53.3,uvOf=(x,y)=>[(x*SC+PPX)/1600,1-(PPY-y*SC)/900],B2=(a,b)=>[(a/2.143+60-PPX)/SC,(PPY-b/2.143)/SC];
 const shape=P=>{const s=new THREE.Shape();P.forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));s.closePath();return s};

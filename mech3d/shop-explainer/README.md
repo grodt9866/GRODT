@@ -15,3 +15,9 @@ Files expect /home/claude/saw/three with `npm i three esbuild puppeteer-core`; a
 
 ## Mistakes already made, don't repeat
 Guessed product details (fixed by tracing); metal that looked like concrete; parts passing through each other (solve the contact, don't eyeball it); a box that looked like a plank; the board or a label hiding the moving part; one-word captions.
+
+## Hammer v2 and the lever lesson (Jan 1, 2027)
+The hammer Kai posted at 5:51 PM pulls the nail the wrong way: the handle goes left, which on a real hammer drives the claw tip into the wood. `hammer/p3.js` (gapPose) is now correct, and `shop-hammer-v2.mp4` on tiktok-reserve (Audrey 7.6) is the corrected video: use it, never `shop-hammer.mp4`, if the hammer runs again after its 72 hours.
+- **Every pry or pull:** before rendering, write down which point touches the wood, which way the handle goes and which way the tip goes. Tip and handle move in OPPOSITE directions around the contact point, and the contact point must sit on wood, not in the air. Print the numbers, don't judge it by eye: three reviews were lost to this.
+- **Swinging handles:** compute the clearance to every board at full swing.
+- **motion_check counts labels as the scene** when a shot is plain: bring the tool into frame in the first half second of every shot.
