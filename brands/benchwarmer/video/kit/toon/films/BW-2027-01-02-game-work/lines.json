@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "text": "You're down four in the Super Bowl, one yard from scoring, twenty six seconds left.",
+  "start": 0.0,
+  "end": 4.73
+ },
+ {
+  "i": 1,
+  "text": "It's second down, with one timeout.",
+  "start": 5.25,
+  "end": 7.429
+ },
+ {
+  "i": 2,
+  "text": "Your choices: run Lynch, throw it, or spike it, to stop the clock.",
+  "start": 7.979,
+  "end": 13.962
+ },
+ {
+  "i": 3,
+  "text": "What's your call? Three, two, one.",
+  "start": 14.562,
+  "end": 18.607
+ },
+ {
+  "i": 4,
+  "text": "Spike it, and you waste a down. Just two tries left.",
+  "start": 19.207,
+  "end": 23.171
+ },
+ {
+  "i": 5,
+  "text": "Hand it to Lynch. Runs from the one work a little over half the time.",
+  "start": 23.671,
+  "end": 27.634
+ },
+ {
+  "i": 6,
+  "text": "Seattle threw. Malcolm Butler read the slant and picked it off, and the Patriots won.",
+  "start": 28.284,
+  "end": 34.026
+ },
+ {
+  "i": 7,
+  "text": "Why throw? Pete Carroll didn't like running into New England's goal line defense. So he planned to throw once, then run on third and fourth.",
+  "start": 34.626,
+  "end": 43.148
+ },
+ {
+  "i": 8,
+  "text": "What did you pick? Follow for more.",
+  "start": 43.748,
+  "end": 45.991
+ }
+]

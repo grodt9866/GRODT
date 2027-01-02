@@ -1,0 +1,164 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2027-01-02",
+ "slot": "game",
+ "series": "You Make the Call",
+ "pillar": "ENTERTAINMENT",
+ "name": "You Make the Call",
+ "title": "You Make the Call: Seattle at the 1",
+ "hook": "You're down four in the Super Bowl, one yard from scoring, twenty six seconds left.",
+ "narration": "You're down four in the Super Bowl, one yard from scoring, twenty six seconds left. It's second down, with one timeout. Your choices: run Lynch, throw it, or spike it, to stop the clock. What's your call? Three, two, one. Spike it, and you waste a down. Just two tries left. Hand it to Lynch. Runs from the one work a little over half the time. Seattle threw. Malcolm Butler read the slant and picked it off, and the Patriots won. Why throw? Pete Carroll didn't like running into New England's goal line defense. So he planned to throw once, then run on third and fourth. What did you pick? Follow for more.",
+ "lines": [
+  "You're down four in the Super Bowl, one yard from scoring, twenty six seconds left.",
+  "It's second down, with one timeout.",
+  "Your choices: run Lynch, throw it, or spike it, to stop the clock.",
+  "What's your call? Three, two, one.",
+  "Spike it, and you waste a down. Just two tries left.",
+  "Hand it to Lynch. Runs from the one work a little over half the time.",
+  "Seattle threw. Malcolm Butler read the slant and picked it off, and the Patriots won.",
+  "Why throw? Pete Carroll didn't like running into New England's goal line defense. So he planned to throw once, then run on third and fourth.",
+  "What did you pick? Follow for more."
+ ],
+ "call": {
+  "situation": "Super Bowl XLIX, Feb 1, 2015, Glendale AZ: Seattle trails New England 28-24, 2nd and goal at the NE 1, 26 seconds left, clock running, Seattle has one timeout.",
+  "options": [
+   {
+    "text": "SPIKE IT",
+    "result": "WHAT IF: stops the clock but uses 2nd down; two downs left.",
+    "basis": "Plain rule: a spike is an incomplete pass that stops the clock and uses a down (Wikipedia: Spike (gridiron football); Glossary of American football)."
+   },
+   {
+    "text": "RUN LYNCH",
+    "result": "WHAT IF: league-wide since 2000, runs from the 1 worked a little over half the time (53.9%).",
+    "basis": "SI, Feb 4 2015 statistical analysis: runs from the 1 successful 53.9% of the time since 2000 (all teams, not Lynch-specific)."
+   },
+   {
+    "text": "THROW IT",
+    "result": "REAL: Wilson's slant to Lockette, Malcolm Butler read it and intercepted at the 1; Patriots won 28-24.",
+    "basis": "What really happened (Wikipedia Super Bowl XLIX; CBS Sports; NFL.com)."
+   }
+  ],
+  "real": "Seattle threw on 2nd down. Butler intercepted the slant at the goal line, New England won 28-24. Carroll: NE went goal line, not the right matchup to run, so throw on 2nd down and run on 3rd and 4th."
+ },
+ "look": {
+  "opening": "scoreboard over a coach on a loud sideline",
+  "setting": "Super Bowl sideline under a dome",
+  "light": "night lights",
+  "camera": "push in on the coach, fast cuts in the what-ifs",
+  "music": "tense ticking build, 104 bpm E minor"
+ },
+ "scenes": [
+  {
+   "t": "0-5",
+   "vo": "hook",
+   "visual": "Loud dome sideline at night, the coach in navy and lime faces us with a headset; big scoreboard SEA 24 NE 28, 0:26, 2ND & GOAL, BALL ON 1, 1 TIMEOUT",
+   "on_screen": "scoreboard"
+  },
+  {
+   "t": "5-10",
+   "vo": "choices",
+   "visual": "Bench players hold up three big signs one at a time: RUN LYNCH, THROW IT, SPIKE IT; all stay up",
+   "on_screen": "signs"
+  },
+  {
+   "t": "10-14",
+   "vo": "countdown",
+   "visual": "3-2-1 countdown in the middle, all three signs on screen",
+   "on_screen": "3 2 1"
+  },
+  {
+   "t": "14-18",
+   "vo": "spike",
+   "visual": "WHAT IF tag; quarterback spikes the ball at the goal line; stamp 2 DOWNS LEFT",
+   "on_screen": "WHAT IF / 2 DOWNS LEFT"
+  },
+  {
+   "t": "18-24",
+   "vo": "run",
+   "visual": "WHAT IF tag; the back dives into a goal-line pile, freeze before the line; stamp 53.9% SINCE 2000",
+   "on_screen": "WHAT IF / 53.9%"
+  },
+  {
+   "t": "24-31",
+   "vo": "real",
+   "visual": "STAT.int in Seattle vs New England colors, stamp PICKED OFF, then final scoreboard NE 28 SEA 24",
+   "on_screen": "PICKED OFF / FINAL"
+  },
+  {
+   "t": "31-42",
+   "vo": "why",
+   "visual": "Press room after the game, the coach at a podium; a goal-line wall of defenders on a whiteboard-free card showing the plan: 2ND THROW, 3RD RUN, 4TH RUN",
+   "on_screen": "THE PLAN"
+  },
+  {
+   "t": "42-47",
+   "vo": "end",
+   "visual": "Fan on a couch holding phone, WHAT DID YOU PICK? then end card",
+   "on_screen": "WHAT DID YOU PICK?"
+  }
+ ],
+ "caption": "Down four in the Super Bowl. 26 seconds left, 2nd and goal at the 1, one timeout. Run Lynch, throw it, or spike it?\nComment your call 👇",
+ "hashtags": [
+  "#seahawks",
+  "#superbowl",
+  "#nfl",
+  "#football",
+  "#youmakethecall"
+ ],
+ "post_time": "TT 18:00",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "SEA trailed 28-24, 2nd and goal at NE 1, 26 s, one timeout, clock running",
+   "url": "https://en.wikipedia.org/wiki/Super_Bowl_XLIX",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "26 seconds, 28-24, one timeout, interception ended the game",
+   "url": "https://www.cbssports.com/nfl/news/super-bowl-49-pete-carrolls-decision-astonishing-explanation-perplexing/",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "pass called with 26 seconds to go; Carroll's rationale",
+   "url": "https://www.nfl.com/news/story/0ap3000000467707/article/seahawks-pete-carroll-explains-rationale-on-illfated-call",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "clock run from 1:06 to 0:26 before the snap",
+   "url": "https://www.nfl.com/news/why-did-seahawks-take-so-long-before-second-down-0ap3000000467976",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "runs from the 1 successful 53.9% since 2000; 2nd and goal from the 1, 26 s, one timeout",
+   "url": "https://www.si.com/2015/02/04/russell-wilson-super-bowl-49-interception-statistical-analysis",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "a spike is an incomplete pass that stops the clock and uses a down",
+   "url": "https://en.wikipedia.org/wiki/Spike_(gridiron_football)",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "spike presumes another play after it; not on fourth down",
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_American_football",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "jersey check: every jersey is 0 or 00. The NFL did not allow 0 or 00 in 2014 (0 allowed from 2023; 00 not issued since the 1970s), so no number matches a real 2014 Seahawks or Patriots player",
+   "url": "https://en.wikipedia.org/wiki/Uniform_number_(American_football)",
+   "checked": "2027-01-02"
+  }
+ ],
+ "product": null,
+ "pauses": [
+  0.42,
+  0.3,
+  0.6,
+  0.6,
+  0.5,
+  0.65,
+  0.6,
+  0.6
+ ],
+ "voice_note": "v3 voice: short gaps inside lines stretched to about 0.7 s in post (no re-voice): after choices:, Lynch, throw it, sentence breaks; longest gap 0.75 s"
+}
