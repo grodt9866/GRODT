@@ -1,0 +1,6 @@
+{
+ "approved": false,
+ "paused": false,
+ "long_anchor": null,
+ "note": "approved = Kai watched the first video in chat and said yes. Until then finished videos wait as 'ready' and nothing posts. long_anchor = date of the first long video; then every other day."
+}

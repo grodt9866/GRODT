@@ -46,8 +46,8 @@ def check(plan):
     out = [f"missing: {k}" for k in NEED if not str(plan.get(k, "")).strip()]
     if out:
         return out
-    if plan["brand"] not in ("hardhat", "benchwarmer") or plan["kind"] not in ("short", "long"):
-        return ["brand must be hardhat or benchwarmer, kind must be short or long"]
+    if plan["brand"] not in ("hardhat", "benchwarmer", "chef-knife") or plan["kind"] not in ("short", "long"):
+        return ["brand must be hardhat, benchwarmer or chef-knife, kind must be short or long"]
     if plan["opening"] not in OPENINGS:
         out.append("opening must be one of: " + ", ".join(sorted(OPENINGS)))
     if style(plan) not in STYLES:

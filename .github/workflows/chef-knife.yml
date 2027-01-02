@@ -1,0 +1,115 @@
+# CHEF KNIFE: makes ONE video per run with Claude Code (Kai, Jan 1, 2027). Uses Kai's Claude plan, like the other two brands.
+# It never posts and never sees the Buffer key: tools/chef-knife/ck.py next (chef-knife-next.yml) is the only publisher.
+# Started by chef-knife-next.yml about a day before each slot, or by hand. Stop everything: "paused": true in brands/chef-knife/control.json.
+name: Chef Knife agents
+run-name: "Chef Knife: ${{ inputs.id }}"
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "CK-YYYY-MM-DD-00|06|12|18|long, or CK-sample-<name>", required: true, type: string}
+      topic: {description: "Locked subject (normally blank)", type: string, default: ""}
+permissions:
+  contents: write
+  actions: write   # reads the last run's files, and wakes chef-knife-next.yml at the end
+  id-token: write
+concurrency: {group: "chef-knife-${{ inputs.id }}", cancel-in-progress: false}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - name: Read the job
+        id: pick
+        env: {VID: "${{ inputs.id }}", TOPIC: "${{ inputs.topic }}"}
+        run: |
+          set -eu
+          printf '%s' "$VID" | grep -Eqx 'CK-(20[0-9]{2}-[0-9]{2}-[0-9]{2}-(00|06|12|18|long)|sample-[a-z0-9-]{2,40})' || { echo "bad id"; exit 1; }
+          [ -z "$TOPIC" ] || printf '%s' "$TOPIC" | grep -Eqx "[A-Za-z0-9 ,'-]{5,120}" || { echo "plain words only in topic"; exit 1; }
+          {
+            echo "AUD=$GITHUB_WORKSPACE/.ck-audrey"; echo "ID=$VID"; echo "BRAND=CHEF KNIFE"
+            echo "NOTIFY_FILE=$RUNNER_TEMP/notify.md"; echo "SUMMARY_FILE=$RUNNER_TEMP/summary.md"; echo "ARTIFACT_DIR=$RUNNER_TEMP/out"
+            echo "RUN_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/out"; : > "$RUNNER_TEMP/notify.md"; : > "$RUNNER_TEMP/summary.md"
+          {
+            echo "prompt<<CK_EOF"
+            echo "You are making ONE video for Kai's brand CHEF KNIFE in GitHub Actions: $VID. Denver time now: $(TZ=America/Denver date '+%a %Y-%m-%d %H:%M')."
+            echo "HEADLESS RULE: the moment you end your turn the whole job ends, even if helpers are still working. Start EVERY Agent call with run_in_background: false and wait for its answer. Never end a turn with something still running: poll it until it is done. End only after the summary file is written."
+            echo "Read \$GITHUB_WORKSPACE/brands/chef-knife/playbook.md in full and follow it exactly. Tools, Chrome and Speko work as in \$GITHUB_WORKSPACE/.github/agents/actions-runner.md, except that there is no Buffer, Windsor or posting here."
+            if [ -n "$TOPIC" ]; then echo "LOCKED SUBJECT: $TOPIC. Skip Scout."; fi
+            case "$VID" in CK-sample-*) echo "This is the FIRST video of the brand, a full finished Short that Kai watches before anything posts. Skip the separate YouTube cut. Everything else as written, through FINISH." ;; *-long) echo "This is a LONG video." ;; *) echo "This is a SHORT." ;; esac
+            echo "CK_EOF"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: {repository: grodt9866/audrey, token: "${{ secrets.AUDREY_REPO_TOKEN }}", path: .ck-audrey, fetch-depth: 1}
+      - name: Set up tools
+        run: |
+          set -eu
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
+          pip install -q --break-system-packages faster-whisper num2words scipy soundfile praat-parselmouth opencv-python-headless pillow
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          echo ".ck-audrey/" >> .git/info/exclude
+          git config user.name "Chef Knife agents"; git config user.email "noreply@anthropic.com"
+          test -x /usr/bin/google-chrome
+      - name: Write MCP config (Speko only, for Edward's voice)
+        env: {SPEKO_API_KEY: "${{ secrets.SPEKO_API_KEY }}"}
+        run: |
+          umask 077
+          jq -n --arg s "$SPEKO_API_KEY" '{mcpServers: {Speko: {type: "http", url: "https://mcp.speko.ai/mcp", headers: {Authorization: ("Bearer " + $s)}}}}' > "$RUNNER_TEMP/mcp.json"
+      - name: Clean the Claude token
+        env: {RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
+        run: |
+          T=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$T"; echo "CK_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
+      - name: Check the API key
+        env: {RAWKEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+        run: |
+          # Dec 20, 2026: use the API key only if it is one clean key; otherwise fall back to Kai's plan so jobs never break.
+          # Kai, Dec 20, 2026: "use my 500 claude limit" -> run on his Claude plan, not the API key (console has no credit).
+          # To switch back to the API key later, set USE_API_KEY=yes here.
+          USE_API_KEY=no
+          [ "$USE_API_KEY" = yes ] || RAWKEY=""
+          K=$(printf '%s' "$RAWKEY" | tr -d '[:space:]')
+          if printf '%s' "$K" | grep -Eq '^sk-ant-[A-Za-z0-9_-]{60,200}$'; then
+            echo "::add-mask::$K"; echo "CLEAN_API_KEY=$K" >> "$GITHUB_ENV"; echo "Using the API key (off Kai's weekly limit)."
+          else
+            [ -n "$RAWKEY" ] && echo "::warning::ANTHROPIC_API_KEY is not a single valid key, so this run uses Kai's plan instead."
+            echo "CLEAN_API_KEY=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run Claude
+        env: {GH_TOKEN: "${{ github.token }}"}
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ env.CLEAN_API_KEY }}
+          claude_code_oauth_token: ${{ env.CLEAN_API_KEY == '' && env.CK_CLAUDE_TOKEN || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: "github-actions"   # only chef-knife-next.yml in this repo
+          prompt: ${{ steps.pick.outputs.prompt }}
+          claude_args: >-
+            --model claude-opus-5-5
+            --mcp-config ${{ runner.temp }}/mcp.json
+            --permission-mode bypassPermissions
+            --max-turns 600
+      - name: Report
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/claude-execution-output.json"
+          if [ -f "$OUT" ]; then
+            LIMIT=$(jq -r '[.[] | select(.type=="result")] | last | (.result // "")' "$OUT" 2>/dev/null | grep -iE "^You.ve hit your .*limit" | head -1 || true)
+            if [ -n "$LIMIT" ]; then echo "$ID was stopped by the Claude usage limit. $LIMIT" >> "$NOTIFY_FILE"; fi
+          fi
+          { echo "## $ID"; cat "$SUMMARY_FILE"; if [ -s "$NOTIFY_FILE" ]; then echo; echo "### For Kai"; cat "$NOTIFY_FILE"; fi; } | tee -a "$GITHUB_STEP_SUMMARY" || true
+          rm -f "$RUNNER_TEMP/mcp.json"
+      - name: Keep the files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "${{ inputs.id }}-${{ github.run_id }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 14}
+      - name: Wake the publisher
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run chef-knife-next.yml -R "$GITHUB_REPOSITORY" -f dry_run=false || true
+      - name: Email Kai if something needs him
+        if: always()
+        run: if [ -s "$NOTIFY_FILE" ]; then exit 1; fi

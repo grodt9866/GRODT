@@ -1,0 +1,29 @@
+# Chef Knife's schedule and only publisher (Kai, Jan 1, 2027: four Shorts a day at 12 AM, 6 AM, 12 PM, 6 PM and a long video every other day).
+# No Claude usage here. Posts what is ready, then starts the videos missing from the next day. Does nothing until control.json says approved.
+name: Chef Knife next
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "Check only", type: boolean, default: true}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: chef-knife-next, cancel-in-progress: false}
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - run: |
+          git config user.name "Chef Knife agents"; git config user.email "noreply@anthropic.com"
+          (cd tools/chef-knife && python3 -B -m unittest -q test_ck)
+          python3 -B tools/chef-knife/ck.py next
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CK_BUFFER_API_KEY: ${{ secrets.CK_BUFFER_API_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}

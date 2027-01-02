@@ -3,7 +3,7 @@
 name: Crash call
 on:
   workflow_run:
-    workflows: ["Hard Hat agents", "Benchwarmer agents"]
+    workflows: ["Hard Hat agents", "Benchwarmer agents", "Chef Knife agents"]
     types: [completed]
   schedule:
     - cron: "5 12 * * *"   # 5:05 AM MST
