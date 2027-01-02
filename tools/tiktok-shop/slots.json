@@ -2,6 +2,7 @@
  "about": "TikTok shop slots, four a day (Kai, Jan 1, 2027, 11:48 PM). Keys: \"<date> 12AM\" (start of that date), \"<date> 6AM\", \"<date> 12PM\", plain \"<date>\" for 6 PM. The shop run writes \"shop\" once TikTok Studio's badge shows the time, and removes it if that post fails.",
  "slots": {
   "2027-01-01": "shop",
-  "2027-01-02 6AM": "shop"
+  "2027-01-02 6AM": "shop",
+  "2027-01-02 12AM": "shop"
  }
 }
