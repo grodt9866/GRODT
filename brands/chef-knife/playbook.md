@@ -41,10 +41,10 @@ LOOK: start from `mech3d/chef-knife-samples/cartoon/` (ct.js, tbase.js, tover.js
 SHORT, 16-35 s, 45-95 words, 1080x1920, 30 fps:
 1. Hook, 0-3 s: what goes wrong in YOUR kitchen, seen and said ("Steak coming out gray?").
 2. Why, in one plain line, shown inside the food ("It's too wet.").
-3. "So do this": 3 or 4 short steps in the order you do them, one on screen at a time, each one shown.
+3. "So do this", with a half-second look at the finished food, then the steps in the order you do them, each one shown. STEP WORDS, said and on screen: "First", "Then", "Next", "After that", "Finally", never 1, 2, 3 or second, third, fourth (Kai, Jan 1, 2027). MORE DETAIL on how to cook it (Kai, same night): salt, oil, how hot, minutes a side, when it is done, resting. Model: `mech3d/ck-steak-gray/`.
 4. The good result next to the bad one. A last line that runs back into the first. "Follow for more." on screen.
 LONG, 6-8 min, 1920x1080, same cartoon look: a few everyday kitchen problems that share one cause, or one dish from raw to plate. Each part: what goes wrong, why in one line, the steps, the result. The opening says what the video covers. Never the same subject as a Short from the last 7 days.
-WORDS: how you'd tell a friend. No science words, no temperatures or numbers in the voice unless a step needs one. One idea at a time. If a 12-year-old couldn't do it after watching, simplify it.
+WORDS: how you'd tell a friend. No science words, no temperatures or numbers in the voice unless a step needs one (minutes, and the temperature that says it is done, are fine). One idea at a time. If a 12-year-old couldn't do it after watching, simplify it.
 Appetizing, never gross: no blood, slaughter, mold close-ups or live animals.
 
 ## FACTS AND SAFETY (Atlas)

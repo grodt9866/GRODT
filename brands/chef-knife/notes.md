@@ -1,2 +1,3 @@
 # Chef Knife: what we learned, newest first
 Read the top 15 lines before every video. One line each: date | id | Audrey's scores | what held it back | do this next time.
+2027-01-02 | CK-2027-01-02-00 steak, 29 s | niche 8, engagement 8, polish 7, human 8 (round 3, fixes after it not re-scored) | round 1: the flip swapped raw for cooked in one frame; round 2: thermometer went through the pan wall, food pre-sliced before the knife; round 3: fat strip looked like a bun | turn food about its own middle and lift it clear of the pan, keep salt/butter/oil the same across cuts, change a card on the cut, check every object against the pan wall

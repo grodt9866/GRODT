@@ -1,0 +1,31 @@
+{
+ "id": "CK-2027-01-02-00",
+ "state": "scheduled",
+ "topic": "Why steak comes out gray instead of browned, and how to cook it",
+ "title": "Steak coming out gray? Do this",
+ "caption": "Steak coming out gray? It's wet, so it steams. First, pat it dry and salt it. Then heat the pan, and let the test drops cook off before the oil goes in. Next, about 4 minutes a side for a 1-inch steak. USDA says 145°F in the middle, then rest it 3 minutes. Under 145? Keep cooking and check again. What steak are you cooking this week? 🔪\nMusic: \"Wallpaper\" by Kevin MacLeod (incompetech.com), CC BY 4.0\n#steak #cookingtips #howtocook #kitchentips #cooking",
+ "youtube_title": "Steak Coming Out Gray? Do This #Shorts",
+ "youtube_text": "Gray steak is usually wet steak. Water on the surface has to steam away before the meat can brown, so dry it first.\n\nFirst, pat it dry on both sides and salt it.\nThen get the pan hot. When a drop of water dances, let it cook off and add a spoon of oil.\nNext, lay it in and leave it alone, about 4 minutes for a 1-inch steak.\nAfter that, flip it once and give it about 4 more. Check the middle: 145°F. Under 145? Keep cooking and check again.\nFinally, rest it 3 minutes and slice it.\n\nSafety: USDA's safe minimum for whole beef steaks is 145°F plus a 3 minute rest. Use a food thermometer, because color can fool you. Use a clean plate for the cooked steak.\n\nSources:\nhttps://www.fsis.usda.gov/es/node/3293\nhttps://www.fifteenspatulas.com/how-to-properly-sear-a-steak/\nhttps://www.heritagesteel.us/blogs/handbook/water-droplet-test-when-to-use-it\nhttps://www.tramontina.com/blogs/all-blogs/how-to-cook-steak\n\nMusic: \"Wallpaper\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "seconds": 29.3,
+ "format": "cartoon how-to",
+ "family": "meat",
+ "sources": [
+  "https://www.fsis.usda.gov/es/node/3293",
+  "https://www.fifteenspatulas.com/how-to-properly-sear-a-steak/",
+  "https://www.tramontina.com/blogs/all-blogs/how-to-cook-steak",
+  "https://www.heritagesteel.us/blogs/handbook/water-droplet-test-when-to-use-it"
+ ],
+ "video": "https://raw.githubusercontent.com/grodt9866/GRODT/ck-media/ck-20270102-00-steak.mp4",
+ "slot": "2027-01-02T00:00:00-07:00",
+ "buffer": "6b38945a5491fab3508d644e",
+ "youtube": "https://youtube.com/shorts/cqGP0UKrZJc",
+ "audrey": {
+  "niche": 8,
+  "engagement": 8,
+  "polish": 7,
+  "human": 8
+ },
+ "atlas": "not run",
+ "ready": "2027-01-01T23:08:00-07:00",
+ "note": "Posted on Kai's own word in chat (Jan 1, 11:06 PM: 'post it', 'at the next schedualed time'), by hand, not by ck.py. Scores are Audrey's round 3; her four visual notes and two text notes were fixed after it and not re-scored. Facts checked by web search, no separate Atlas agent. The YouTube description lists its sources by name (new channel, links not allowed yet)."
+}
