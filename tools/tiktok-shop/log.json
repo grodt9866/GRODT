@@ -917,6 +917,17 @@
    "result": "NOT SCHEDULED. Flag check clean at 11:55 PM (rating 196, only the Dec 15 Still Frame violation, General tab empty, no notices on shop posts). Studio Posts: Jan 2 6 AM screwdriver scheduled; 12 PM and 6 PM empty. Strap reworked 7 rounds this run: new hook (no knot prop, tail whipping, 'That loose strap tail whips around the whole drive.'), close product reveal with the webbing visibly winding in, open S-hooks with keeper modelled from p3, lock shot showing the U-frame and tab, voiced 'Press the tab, lift the handle, and it's locked', end card smaller over the moving 3D scene, 'back inside' (heard as 'back and side') re-voiced as 'back in'. Plateau 6.0-6.5 (human_feel 5, hook stakes low). Files saved in mech3d/shop-explainer/straps/. Per ROTATE rule the strap keeps its turn for tomorrow; moving to the next product this run.",
    "motion_check": "PASS: real motion in 100% of the clip",
    "music": "Hep Cats, Kevin MacLeod, CC BY 4.0, 23 dB under voice"
+  },
+  {
+   "date": "2027-01-02",
+   "slot": "2027-01-02 12PM (same run, after the strap)",
+   "product": "WARSUN T7 EDC flashlight",
+   "product_id": "1729541227726476256",
+   "price": "NOT re-read: Kai's Chrome unreachable from 1:05 AM (extension disconnected mid-navigation, failed again after a retry). Last read Dec 31: 2-Pack $39.99, no percent shown; 1-Pack out of stock",
+   "audrey": "v1 5.9, product accuracy PASS",
+   "motion_check": "PASS: real motion in 84% of the clip",
+   "music": "Funkorama, Kevin MacLeod, CC BY 4.0, 23 dB under voice",
+   "result": "NOT SCHEDULED. Chrome/Mac unreachable after one retry, so stock, price and the showcase couldn't be read and nothing could be scheduled. The retry run (step 8) could NOT be created: create_trigger refused it in a scheduled run without Kai's approval in a live turn. Built a first 3D draft offline (jump starter skipped: its job can't be shown without clamps on a battery; pliers: no seller photos in the repo, and the Dec 31 note says tester module and small print). Scene files, voice, caps, mix, plan and Audrey's 6 fixes in mech3d/shop-explainer/flashlight/ (NEXT.md). Next run: re-read stock, price and pack for the WARSUN tagged option; either the strap (keeps its turn, best 6.5) or the T7 with NEXT.md fixes (hands on the wrench, hook pictured, magnet snap, side light shown lit, shorter end card, fewer words). Sat Jan 2 12 PM and 6 PM EMPTY; 6 AM screwdriver still scheduled (read 11:58 PM)."
   }
  ],
  "sellers": {

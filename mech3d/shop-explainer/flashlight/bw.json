@@ -1,0 +1,74 @@
+{
+ "product-mismatch": {
+  "ok": true,
+  "saw": "Frames 7.4-24 s: flat black bar 4.37 x 0.98 in, oval COB panel near the head on the front, lens across the head end, short slotted clip on a 3-screw silver plate at the head on the back (19.8 s), magnet in the tail end stuck under the flange; matches seller_photo, seller_back_clip, seller_magnet."
+ },
+ "garbled-lettering": {
+  "ok": true,
+  "saw": "No lettering drawn on the 3D model in any frame; only text is the seller's own photo on the end card 21-25.5 s, WARSUN logo reads correctly."
+ },
+ "caption-on-product": {
+  "ok": true,
+  "saw": "Tags at y 540, captions at y 1500; checked 0.6, 8.0, 9.3, 13.5, 15.2, 19.8 s: product and COB clear of text."
+ },
+ "hook-not-shown": {
+  "ok": true,
+  "saw": "0.0-2.9 s: a round flashlight tumbling down past the wrench on the bolt under the truck frame, tag FLASHLIGHT IN YOUR MOUTH?, matching the voice."
+ },
+ "fact-not-shown": {
+  "ok": true,
+  "saw": "Magnetic base 7.4-10.9 s tail stuck under the steel flange; end light 12.9-14.6 s beam down on the wrench; side light 14.6-18 s COB lit; pocket clip 18-21 s clip over a jeans pocket; USB-C only as a tag 19.3-21 s."
+ },
+ "looks-like-working": {
+  "ok": true,
+  "saw": "The T7 hangs from the frame rail lighting the bolt while the wrench turns 11.1-12.7 s."
+ },
+ "continuity": {
+  "ok": true,
+  "saw": "Same frame rail, bracket, bolt and wrench from 0 to 18 s; pocket shot 18-21 s is a separate scene; end card over the rail scene."
+ },
+ "smoke-or-haze": {
+  "ok": true,
+  "saw": "Only a faint additive beam cone from the lens, no haze over the product body."
+ },
+ "background-grows": {
+  "ok": true,
+  "saw": "Background is a static blurred shop backdrop and the rail; nothing grows."
+ },
+ "unclear-price": {
+  "ok": true,
+  "saw": "No price anywhere: voice and tags say no dollars, no sale claim, no percent tag (none shown by TikTok on the last read)."
+ },
+ "never-used": {
+  "ok": true,
+  "saw": "8.9-18 s the T7 is stuck to the rail by its magnet and lights the work while the wrench turns."
+ },
+ "patched-product": {
+  "ok": true,
+  "saw": "Model built once from the seller photos; no patches."
+ },
+ "mirrored-edge": {
+  "ok": true,
+  "saw": "Rendered 3D frames only, no moving stills; no mirrored edges on the first or last frames of shots."
+ },
+ "dead-air": {
+  "ok": true,
+  "saw": "Transcript of the final mix reads every word; longest gap between spoken lines about 0.7 s."
+ },
+ "finish-change": {
+  "ok": true,
+  "saw": "Black anodized body and lens colour stay the same in every frame."
+ },
+ "magic-result": {
+  "ok": true,
+  "saw": "Light turns on with a click at 8.9 s and the side light at 14.6 s; nothing appears or vanishes otherwise."
+ },
+ "camera-overshoot": {
+  "ok": true,
+  "saw": "Rendered cameras fitted to the product bounding box; no overshoot."
+ },
+ "still-first-frame": {
+  "ok": true,
+  "saw": "Frame 0 shows the flashlight already tumbling; motion_check PASS 84%."
+ }
+}
