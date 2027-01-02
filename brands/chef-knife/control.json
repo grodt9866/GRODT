@@ -2,5 +2,8 @@
  "approved": true,
  "paused": false,
  "long_anchor": "2027-01-03",
- "note": "STARTED: Kai said yes in chat on Jan 1, 2027, 11:14 PM. Four Shorts a day at 12 AM, 6 AM, 12 PM, 6 PM and a long video every other day at 9 AM (TikTok and YouTube). Build no other schedule. long_anchor = date of the first long video; then every other day. To stop everything set paused true."
+ "note": "STARTED: Kai said yes in chat on Jan 1, 2027, 11:14 PM. Four Shorts a day at 12 AM, 6 AM, 12 PM, 6 PM and a long video every other day at 9 AM (TikTok and YouTube). Build no other schedule. long_anchor = date of the first long video; then every other day. To stop everything set paused true.",
+ "hold": {
+  "CK-2027-01-03-long": "Air fryer mistakes. Kai, Jan 2, 2027, 12:08 AM: 'Make the airfryer first send a sample before post'. A chat makes it. Jobs: do not make, finish or post this ID. Remove only when Kai says yes to the sample in a chat."
+ }
 }

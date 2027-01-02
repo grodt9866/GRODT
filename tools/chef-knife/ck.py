@@ -313,6 +313,8 @@ def missing(posts, ctl, t, runs):
     room, go = MAX_RUNNING - len(active), []
     for _, pid in sorted(want):
         mine = [r for r in runs if r["display_title"] == f"Chef Knife: {pid}"]
+        if pid in ctl.get("hold", {}):
+            print("ON HOLD:", pid); continue
         if posts.get(pid, {}).get("state") in ("ready", "posting", "scheduled", "queued") or any(r["status"] != "completed" for r in mine):
             continue
         if len(mine) >= MAX_TRIES:
@@ -355,6 +357,8 @@ def publish(dry):
     order = sorted((p for p in posts.values() if p["state"] in ("ready", "posting")), key=lambda p: (live_time(p["id"]) or t, p["id"]))
     for p in order:
         pid = p["id"]
+        if pid in control().get("hold", {}):  # Kai wants to see it first
+            print("ON HOLD, not posted:", pid); continue
         try:
             if pid.endswith("-long"):
                 print("long video to the YouTube queue:", pid)
@@ -395,7 +399,7 @@ def check_slots(posts, ctl, live, t, waiting):
     if sum(x["status"] == "error" for x in live) >= 2:
         out.append("TikTok refused 2 or more videos in the last 3 days")
     for d in long_days(ctl["long_anchor"], t - dt.timedelta(hours=14), 14) if ctl.get("long_anchor") else []:
-        if posts.get(f"CK-{d}-long", {}).get("state") != "queued":
+        if f"CK-{d}-long" not in ctl.get("hold", {}) and posts.get(f"CK-{d}-long", {}).get("state") != "queued":
             out.append(f"{d:%a}: no long video was ready")
     late = [n for n, g in waiting if dt.datetime.fromisoformat(g) < t - dt.timedelta(hours=26)]
     if late:
