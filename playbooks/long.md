@@ -228,7 +228,8 @@ STEP 5 – HOST
 
 STEP 6 – UPLOAD AND SCHEDULE
 1. Load Windsor (ToolSearch "+Windsor") and Buffer (ToolSearch "+Buffer"), where ToolSearch exists.
-2. ROUTE 1 = Windsor: execute_action with connector "youtube", account "144256", action "upload_video", ONCE, with params:
+1b. YOUTUBE'S RULES: go through originality/README.md section 4 first. **WINDSOR IS OFF FOR UPLOADS (Kai, Jan 1, 2027; originality/README.md section 4: Windsor can't set YouTube's AI label). Use ROUTE 3, the YouTube Studio queue, for every long video;** it also sets the thumbnail. Skip ROUTES 1 and 2. A go-live a day late is fine, an unlabelled video is not.
+2. ROUTE 1 (OFF, kept for reference) = Windsor: execute_action with connector "youtube", account "144256", action "upload_video", ONCE, with params:
    - "video_url": <raw URL>
    - "title": the winning title
    - "description": a 2-sentence hook, then the LINK IN BIO lines, then chapter timestamps starting at 0:00 (from the timing file, rounded down), then the sources, the music credit lines, one line "For education only. Codes vary: check your local code and the manufacturer's instructions.", "Instagram: @hardhat9956", and 3–5 hashtags

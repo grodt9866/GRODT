@@ -53,3 +53,19 @@ At least one line only somebody with an opinion would say: which way is better a
 2. Fix every FAIL and run it again. A FAIL about a made-up story must be fixed, always. For anything else, after two honest tries post on time anyway and say which FAIL is left in the summary: this check never empties a slot.
 3. Tell Audrey the last 5 titles and hooks, and ask: "Side by side, could you mistake this for one of those with the words swapped?" Yes = fix the biggest thing they share.
 4. Once it is uploaded or queued, run `python3 -I originality/check.py add plan.json` and commit `originality/log.jsonl` with the topics.md line (Benchwarmer: with the queue file).
+
+## 4. YOUTUBE'S RULES: EVERY YOUTUBE VIDEO PASSES THIS BEFORE IT UPLOADS (both brands, Shorts and long)
+Kai, Jan 1, 2027, 6:16 PM: "You tube videos also follow the rules of content creation and monetization". Read Jan 1, 2027 from YouTube Help: channel monetization policies (answer/1311392), AI disclosure (14328491), Shorts monetization (12504220), paid promotion (154235). One NO = fix it, or don't upload it to YouTube; the queue waits. This list beats "never leave a slot empty" on YouTube only.
+1. **AI LABEL ON, ALWAYS.** Altered content / "AI use" = YES. YouTube only demands it for realistic scenes, but the voice is AI and the 3D looks real, so always say yes. YouTube says the label doesn't lower reach or earnings; hiding AI again and again can cost the videos or the Partner Program.
+2. **NO WINDSOR UPLOADS TO YOUTUBE.** Its upload_video has no AI setting, so 40 of 96 public videos went out with no label (found Jan 1, 2027). Use the YouTube Studio queue (`tools/yt-studio/README.md`), which sets it.
+3. **NOT TEMPLATED OR MASS-PRODUCED** (YouTube calls it inauthentic content): sections 1 and 2 above passed, check.py clean. A how-to that only repeats what every other how-to says also counts against us since July 2026: the video needs its own take, test or comparison.
+4. **OUR OWN WORK.** No clips, photos, scripts or voices from other people or channels, even with permission; no video that is mostly someone else's. Music only from our licensed tracks, credited. No Short over 60 s with music that could be claimed.
+5. **ONE COPY.** Never the same video twice on a channel, nor a second long video on the same player or job that isn't clearly different. Search the channel's own list first.
+6. **TITLE AND THUMBNAIL ARE TRUE.** The video shows what they promise. No fake quote, injury, death, arrest or trade.
+7. **NO UPSETTING BAIT.** No gore, suffering or fear just to hold people. Danger on a job site is fine when the point is how to avoid it.
+8. **REAL PEOPLE (Benchwarmer):** true football facts only, clearly cartoon, never words they didn't say. Roast the play, not the person.
+9. **THE NARRATOR IS NOT A HUMAN EXPERT.** Never "as a licensed electrician" or "I've been doing this 20 years". No medical, legal or money advice.
+10. **LINKS:** the Amazon Associates line is there whenever an affiliate link is. Tick YouTube's paid promotion box only when a company paid for or supplied something. No TikTok Shop wording.
+11. **ADVERTISER-SAFE:** no swearing, hate, sex, drugs or dangerous stunts to copy. Safety steps shown where the job needs them. Not made for kids.
+12. **HONEST NUMBERS:** never buy or trade views, subs or comments.
+Write "YT rules: 12/12" (or what failed) in the run summary. Recheck the four pages at the start of each quarter.
