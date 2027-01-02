@@ -1,0 +1,15 @@
+# Chef Knife (Kai's third brand, Jan 1, 2027): read-only check of its own Buffer key. Manual only, posts nothing.
+name: Chef Knife check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/chef-knife/check_buffer.py
+        env:
+          CK_BUFFER_API_KEY: ${{ secrets.CK_BUFFER_API_KEY }}
