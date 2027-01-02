@@ -1,0 +1,5 @@
+# WARSUN T7 flashlight, 3D shop explainer (started Jan 2, 2027, 1 AM run)
+Copy main.js, caps.json, mix_w.py to /home/claude/saw/three; assets: wt/ = ph/ here (seller photos), w1.wav/w2.wav from the flac files, funk.mp3 = Kevin MacLeod "Funkorama" (incompetech.com, CC BY 4.0).
+Voice: part 1 at 0 s "Working under your truck with a flashlight in your mouth, set it down and it rolls away, so you're wrenching blind with one hand."; part 2 at 7.2 s "This WARSUN T7 sticks to steel with its magnetic base, so both hands stay on the wrench. It's got a bright end light and a wide side light, six hundred seventy-five lumens. Clip it to your pocket, and it charges with USB-C. Tap the link below." (pronunciation WARSUN = "war sun", else TTS says "Wuben").
+Percent tag: PCT=null in main.js (no crossed-out price on Dec 31). Re-read the tagged option; set PCT only from TikTok's percent shown to everyone.
+Model: 4.37 x 0.98 x 0.31 in body, oval COB on front near head, lens across head end, short slotted clip on 3-screw silver plate at the head (back), magnet in the tail end (seller_magnet inset). No lettering.
