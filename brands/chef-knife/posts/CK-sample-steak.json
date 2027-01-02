@@ -1,0 +1,7 @@
+{
+ "id": "CK-sample-steak",
+ "state": "making",
+ "topic": "What really happens inside a steak when it hits the pan",
+ "claimed": "2027-01-01T19:05:43-07:00",
+ "run": "https://github.com/grodt9866/GRODT/actions/runs/53232869200"
+}
