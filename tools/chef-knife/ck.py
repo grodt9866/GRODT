@@ -259,7 +259,7 @@ class Buffer:
                 break
             if st and st[0]["status"] == "failed":
                 raise RuntimeError("Buffer could not take the file")
-            time.sleep(15)
+            time.sleep(30)
         else:
             raise RuntimeError("Buffer never finished reading the file")
         r = self.tool("create_post", {"channelId": TIKTOK, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": due.isoformat(), "text": p["caption"],
@@ -336,11 +336,17 @@ def youtube_file(p):
 
 def publish(dry):
     posts, t, bad = load(), now(), False
+    # Buffer's free plan allows about 2,000 requests a month: call it only to post, or once per video after its slot to see that it went out
+    due = [p for p in posts.values() if p["state"] == "scheduled" and not p.get("sent") and t - dt.timedelta(days=3) < dt.datetime.fromisoformat(p["slot"]) < t - dt.timedelta(minutes=10)]
+    if not due and not any(p["state"] in ("ready", "posting") for p in posts.values()):
+        return posts, bad
     buf = Buffer()
     live = buf.posts()
     print("Buffer holds", sum(x["status"] == "scheduled" for x in live), "scheduled TikToks")
     for pid, p in posts.items():  # a post Buffer could not deliver goes back in line, twice at most
         hit = next((x for x in live if x["id"] == p.get("buffer")), None)
+        if p["state"] == "scheduled" and not p.get("sent") and hit and hit["status"] == "sent" and not dry:
+            p.update(sent=hit.get("sentAt"), link=hit.get("externalLink")); write(pid, p); push([POSTS], f"Chef Knife: {pid} is live")
         if p["state"] == "scheduled" and hit and hit["status"] == "error":
             print("FAILED ON TIKTOK:", pid); bad = True
             if not dry and p.get("retries", 0) < 2:

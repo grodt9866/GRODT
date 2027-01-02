@@ -87,7 +87,6 @@ jobs:
           T=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$T"; echo "CK_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
       - name: Check the API key
         if: steps.pick.outputs.claude == 'true'
-        if: steps.pick.outputs.claude == 'true'
         env: {RAWKEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
         run: |
           # Dec 20, 2026: use the API key only if it is one clean key; otherwise fall back to Kai's plan so jobs never break.
