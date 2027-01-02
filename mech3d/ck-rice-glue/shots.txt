@@ -1,0 +1,10 @@
+1 0.0-2.0 (2.0) hook: blue bowl of gluey rice on a board, a fork drops in and stands upright in it, slow push-in | title RICE TURNING / TO GLUE?
+2 2.0-4.85 (2.85) macro: big rice grains in water, coated in white starch specks; the specks melt into paste that bridges the grains | pill LOOSE STARCH, then TURNS TO PASTE
+3 4.85-6.55 (1.7) the half-second look at the finished food: fluffy rice bowl with steam | DO THIS
+4 6.55-10.25 (3.7) FIRST: mesh sieve of rice under a faucet (from off screen) over a glass bowl; the water below goes from milky to nearly clear | RINSE IN COLD WATER, then TILL NEARLY CLEAR + small note BAG SAYS DON'T RINSE? SKIP IT
+5 10.25-16.5 (6.25) THEN: cut-open pot on a black glass cooktop; rice pours in from above, a pitcher (from off screen) pours water, a salt shaker shakes, the ring glows red, it boils | WATER THE BAG SAYS / A BIT LESS IF RINSED / PINCH OF SALT / BRING TO A BOIL
+6 16.5-22.6 (6.1) NEXT: lid drops on, ring dims to low, water sinks as the grains swell | LID ON, HEAT LOW; timer 15-20 MIN; NO STIRRING, NO PEEKING
+7 22.6-27.55 (4.95) AFTER THAT: ring goes dark, lid stays on, steam thins | HEAT OFF, LID ON; REST 10 MIN + timer
+8 27.55-30.2 (2.65) FINALLY: lid lifts off, a fork (from off screen) rakes across, the top grains lift loose | FLUFF WITH A FORK
+9 30.2-34.2 (4.0) both bowls side by side on the board: glue with the fork standing up vs fluffy; check on fluffy, X on glue | RICE, / NOT GLUE. ; FOLLOW FOR MORE
+shots: 9, avg 3.8 s
