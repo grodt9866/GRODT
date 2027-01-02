@@ -1,3 +1,7 @@
+
+- (bang) Jan 2 skylight 3D: R1 plain-English was 4 because the thing was never NAMED in the first 15 s ("a hole in your roof" without "skylight") and "flashing" was never defined. Say the object's name in the first line and put a one-line definition card up BEFORE the trade word is spoken. Also count words from the real transcript, not the script draft (my draft count was 10 short).
+- (bang) Jan 2 skylight 3D: water as round instanced drops reads as hail/confetti; stretch them 6x along the flow, opacity .5, depthWrite off, and show a pile as a translucent wobbling wedge. Caulk built from short segments reads as "pills": one continuous cylinder per side, cracks as thin partial dark rings.
+- (bang) Jan 2 skylight 3D: after a re-voice, don't re-time every shot by hand: a piecewise-linear warp (new word times -> old anchors) in main.js plus the inverse for SFX kept the whole timeline in sync in minutes. Edward: tag + 1.05 held 147 Hz median; no re-voice needed for pitch.
 # Lessons from past Shorts (newest first)
 
 One line per video: date | what held the score back | what to do instead.
