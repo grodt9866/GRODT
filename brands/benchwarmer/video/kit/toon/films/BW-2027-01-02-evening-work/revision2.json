@@ -1,0 +1,122 @@
+{
+ "brand": "BENCHWARMER",
+ "decisions": [
+  {
+   "problem": 1,
+   "decision": "accepted",
+   "reason": "Driver's hands removed: arms tucked behind his coat, a dark steering wheel in front; no skin ball or fist anywhere on him (checked 0.5, 3.6, 10.3 s)."
+  },
+  {
+   "problem": 2,
+   "decision": "accepted",
+   "reason": "Headline scaled: 'A PRISONER' 140 px yellow, 'DECIDED THIS GAME' 88 px, widest line inside 940 px."
+  },
+  {
+   "problem": 3,
+   "decision": "accepted",
+   "reason": "Sweep field now shows the bottom rows of the stands and a yellow goalpost faintly through the haze (~32-45% opacity) plus white yard-line stubs in the snow; no narration change."
+  },
+  {
+   "problem": 4,
+   "decision": "accepted",
+   "reason": "Warm 1982 tint and film grain added on the snowed-in scene (4.6-9.6 s) on top of the existing vignette."
+  }
+ ],
+ "script": {
+  "brand": "BENCHWARMER",
+  "date": "2027-01-02",
+  "slot": "evening",
+  "series": "True Story",
+  "pillar": "HISTORY",
+  "name": "The Snowplow Game",
+  "title": "The Snowplow Game: A Prisoner on a Tractor Decided It",
+  "hook": "A prisoner on work release decided this NFL game with a tractor.",
+  "narration": "A prisoner on work release decided this NFL game with a tractor. In nineteen eighty two, the Patriots and Dolphins can't score in a snowstorm. Late in the game, he drives out and sweeps a spot for the kicker. It's good, and the Patriots win three to nothing. Send this to a Dolphins fan. Follow for more.",
+  "lines": [
+   "A prisoner on work release decided this NFL game with a tractor.",
+   "In nineteen eighty two, the Patriots and Dolphins can't score in a snowstorm.",
+   "Late in the game, he drives out and sweeps a spot for the kicker.",
+   "It's good, and the Patriots win three to nothing.",
+   "Send this to a Dolphins fan. Follow for more."
+  ],
+  "pauses": [
+   0.75,
+   0.65,
+   0.65,
+   0.6
+  ],
+  "look": {
+   "opening": "object close up: the tractor's spinning sweeper brush throwing snow",
+   "setting": "grounds crew tractor shed in a snowstorm",
+   "light": "snow",
+   "camera": "follow beside him",
+   "music": "sneaky tiptoe bed, 84 bpm G minor"
+  },
+  "scenes": [
+   {
+    "t": "0-3",
+    "vo": "A prisoner on work release decided this NFL game with a tractor.",
+    "visual": "Close up: a spinning brush on a small orange-and-green tractor throws snow at the camera inside a grounds crew shed with the door open to a snowstorm; pull back to the driver in a work coat and cap (no prison garb, no likeness) starting it.",
+    "on_screen": "A TRACTOR DECIDED THIS GAME"
+   },
+   {
+    "t": "3-8",
+    "vo": "In nineteen eighty two, the Patriots and Dolphins can't score in a snowstorm.",
+    "visual": "Faded 1982 film look: a snow-buried field, a Patriots-colored player and a Dolphins-colored player slip and fall in the snow; a big 1982 graphic.",
+    "on_screen": "1982"
+   },
+   {
+    "t": "8-14",
+    "vo": "Late in the game, he drives out and sweeps a spot for the kicker.",
+    "visual": "Camera follows beside the tractor as it drives onto the field and brushes one clean green patch in the snow; the kicker watches.",
+    "on_screen": "SWEEPS A SPOT"
+   },
+   {
+    "t": "14-24",
+    "vo": "It's good, and the Patriots win three to nothing. Send this to a Dolphins fan. Follow for more.",
+    "visual": "Low angle behind the uprights: the kick sails through the snow; a snowy scoreboard flips to 3-0; a Dolphins player in aqua stands frozen and frowning in the snow; end card.",
+    "on_screen": "3-0"
+   }
+  ],
+  "caption": "A man on prison work release swept one spot in the snow, and it set up the only points of the game. Patriots 3, Dolphins 0, Dec. 12, 1982, Foxborough.\nSend this to a Dolphins fan.\nFair or cheating? 👇\nA new record or football story every day.",
+  "hashtags": [
+   "#nfl",
+   "#football",
+   "#patriots",
+   "#dolphins",
+   "#nflhistory",
+   "#truestory"
+  ],
+  "post_time": "TT 00:00",
+  "factual": true,
+  "product": null,
+  "sources": [
+   {
+    "claim": "Dec 12 1982, Schaefer Stadium, Patriots 3 Dolphins 0, John Smith 33-yard FG, only score; grounds crew man on work release cleared the spot",
+    "url": "https://www.patriots.com/news/top-10-most-memorable-games-in-foxboro-1-121176",
+    "checked": "2027-01-02"
+   },
+   {
+    "claim": "Mark Henderson on work release, John Deere 314 tractor with a brush, 4:45 left, tied 0-0, snowstorm",
+    "url": "https://fansided.com/2021/07/26/patriots-beat-dolphins-convict-1982-snowplow-game",
+    "checked": "2027-01-02"
+   },
+   {
+    "claim": "Tractor with a sweeper; scoreless until the fourth-quarter kick; lead only",
+    "url": "https://en.wikipedia.org/wiki/Snowplow_Game",
+    "checked": "2027-01-02"
+   },
+   {
+    "claim": "NFL 100 Greatest Games #94, the Snowplow Game",
+    "url": "https://www.nfl.com/100/originals/100-greatest/games-94",
+    "checked": "2027-01-02"
+   },
+   {
+    "claim": "Dolphins side of the game",
+    "url": "https://www.miamidolphins.com/news/bo-knows-the-snow-plow-game-19968143",
+    "checked": "2027-01-02"
+   }
+  ],
+  "voice_note": "; v3: driver arms tucked behind the coat + dark steering wheel (no hand shapes), headline max 940 px, faint stands/goalpost/yard stubs through the sweep haze, 1982 tint+grain on the snowed-in scene"
+ }
+}

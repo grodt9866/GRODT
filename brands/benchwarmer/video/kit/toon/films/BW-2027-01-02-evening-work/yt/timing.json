@@ -1,0 +1,337 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "A prisoner on work release swept this kick's spot.",
+   "start": 0.0,
+   "end": 2.76
+  },
+  {
+   "i": 1,
+   "text": "In nineteen eighty two, the Patriots and Dolphins can't score in a snowstorm.",
+   "start": 3.36,
+   "end": 7.777
+  },
+  {
+   "i": 2,
+   "text": "Late in the game, he drives out and sweeps a spot for the kicker.",
+   "start": 8.427,
+   "end": 12.087
+  },
+  {
+   "i": 3,
+   "text": "It's good, and the Patriots win three to nothing.",
+   "start": 12.737,
+   "end": 15.894
+  },
+  {
+   "i": 4,
+   "text": "That win should not count.",
+   "start": 16.344,
+   "end": 17.89
+  },
+  {
+   "i": 5,
+   "text": "Send this to a Dolphins fan. Follow for more.",
+   "start": 18.49,
+   "end": 21.205
+  }
+ ],
+ "words": [
+  {
+   "w": "A",
+   "t": 0.0,
+   "line": 0
+  },
+  {
+   "w": "prisoner",
+   "t": 0.04,
+   "line": 0
+  },
+  {
+   "w": "on",
+   "t": 0.36,
+   "line": 0
+  },
+  {
+   "w": "work",
+   "t": 0.66,
+   "line": 0
+  },
+  {
+   "w": "release",
+   "t": 0.88,
+   "line": 0
+  },
+  {
+   "w": "swept",
+   "t": 1.22,
+   "line": 0
+  },
+  {
+   "w": "this",
+   "t": 1.58,
+   "line": 0
+  },
+  {
+   "w": "kick's",
+   "t": 1.88,
+   "line": 0
+  },
+  {
+   "w": "spot.",
+   "t": 2.06,
+   "line": 0
+  },
+  {
+   "w": "In",
+   "t": 3.36,
+   "line": 1
+  },
+  {
+   "w": "nineteen",
+   "t": 3.42,
+   "line": 1
+  },
+  {
+   "w": "eighty",
+   "t": 4.7,
+   "line": 1
+  },
+  {
+   "w": "two,",
+   "t": 4.7,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 4.84,
+   "line": 1
+  },
+  {
+   "w": "Patriots",
+   "t": 5.18,
+   "line": 1
+  },
+  {
+   "w": "and",
+   "t": 5.5,
+   "line": 1
+  },
+  {
+   "w": "Dolphins",
+   "t": 5.72,
+   "line": 1
+  },
+  {
+   "w": "can't",
+   "t": 6.4,
+   "line": 1
+  },
+  {
+   "w": "score",
+   "t": 6.72,
+   "line": 1
+  },
+  {
+   "w": "in",
+   "t": 6.72,
+   "line": 1
+  },
+  {
+   "w": "a",
+   "t": 7.0,
+   "line": 1
+  },
+  {
+   "w": "snowstorm.",
+   "t": 7.06,
+   "line": 1
+  },
+  {
+   "w": "Late",
+   "t": 8.427,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 8.54,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 8.7,
+   "line": 2
+  },
+  {
+   "w": "game,",
+   "t": 8.8,
+   "line": 2
+  },
+  {
+   "w": "he",
+   "t": 9.54,
+   "line": 2
+  },
+  {
+   "w": "drives",
+   "t": 9.6,
+   "line": 2
+  },
+  {
+   "w": "out",
+   "t": 9.82,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "t": 10.24,
+   "line": 2
+  },
+  {
+   "w": "sweeps",
+   "t": 10.48,
+   "line": 2
+  },
+  {
+   "w": "a",
+   "t": 10.72,
+   "line": 2
+  },
+  {
+   "w": "spot",
+   "t": 11.04,
+   "line": 2
+  },
+  {
+   "w": "for",
+   "t": 11.28,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 11.54,
+   "line": 2
+  },
+  {
+   "w": "kicker.",
+   "t": 11.66,
+   "line": 2
+  },
+  {
+   "w": "It's",
+   "t": 12.74,
+   "line": 3
+  },
+  {
+   "w": "good,",
+   "t": 12.9,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "t": 13.48,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 13.66,
+   "line": 3
+  },
+  {
+   "w": "Patriots",
+   "t": 13.74,
+   "line": 3
+  },
+  {
+   "w": "win",
+   "t": 14.08,
+   "line": 3
+  },
+  {
+   "w": "three",
+   "t": 14.5,
+   "line": 3
+  },
+  {
+   "w": "to",
+   "t": 14.9,
+   "line": 3
+  },
+  {
+   "w": "nothing.",
+   "t": 15.16,
+   "line": 3
+  },
+  {
+   "w": "That",
+   "t": 16.344,
+   "line": 4
+  },
+  {
+   "w": "win",
+   "t": 16.46,
+   "line": 4
+  },
+  {
+   "w": "should",
+   "t": 16.68,
+   "line": 4
+  },
+  {
+   "w": "not",
+   "t": 16.94,
+   "line": 4
+  },
+  {
+   "w": "count.",
+   "t": 17.3,
+   "line": 4
+  },
+  {
+   "w": "Send",
+   "t": 18.6,
+   "line": 5
+  },
+  {
+   "w": "this",
+   "t": 18.64,
+   "line": 5
+  },
+  {
+   "w": "to",
+   "t": 18.84,
+   "line": 5
+  },
+  {
+   "w": "a",
+   "t": 18.96,
+   "line": 5
+  },
+  {
+   "w": "Dolphins",
+   "t": 19.06,
+   "line": 5
+  },
+  {
+   "w": "fan.",
+   "t": 19.28,
+   "line": 5
+  },
+  {
+   "w": "Follow",
+   "t": 20.58,
+   "line": 5
+  },
+  {
+   "w": "for",
+   "t": 20.58,
+   "line": 5
+  },
+  {
+   "w": "more.",
+   "t": 20.76,
+   "line": 5
+  }
+ ]
+}
