@@ -1,6 +1,6 @@
 import json
 fix={'nail\'s':"nail's",'mail':'nailed','-ounce':'ounce'}
-O={'a':0,'b':10.5,'c':22.5,'d':34.8};out=[]
+O={'a':0,'b':10.5,'d':34.8};out=[]
 for k,o in O.items():
     W=json.load(open(f'ham/{k}.wav.json'));cur=[]
     def fl():

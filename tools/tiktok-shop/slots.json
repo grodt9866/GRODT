@@ -1,4 +1,6 @@
 {
  "about": "TikTok shop slots. Key \"<date> 6AM\" for the 6 AM slot, plain \"<date>\" for the 6 PM slot. The shop run writes \"shop\" once TikTok Studio's badge shows the time, and removes it if that post fails. fallback.py reads it.",
- "slots": {}
+ "slots": {
+  "2027-01-01": "shop"
+ }
 }
