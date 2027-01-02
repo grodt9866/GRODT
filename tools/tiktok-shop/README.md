@@ -1,8 +1,15 @@
 ---
 name: tiktok-shop-autopilot
-description: Make 3D how-it-works product videos for Hard Hat Facts and schedule them in TikTok Studio at 6 AM and 6 PM with the product linked; pause and tell Kai if TikTok flags one.
+description: Make 3D how-it-works product videos for Hard Hat Facts and schedule them in TikTok Studio at 12 AM, 6 AM, 12 PM and 6 PM with the product linked; pause and tell Kai if TikTok flags one.
 ---
-# TikTok Shop autopilot: two 3D product videos a day, 6 AM and 6 PM (Hard Hat Facts, TikTok hardhat258)
+# TikTok Shop autopilot: four 3D product videos a day, 12 AM, 6 AM, 12 PM and 6 PM (Hard Hat Facts, TikTok hardhat258)
+
+## FOUR SHOP VIDEOS A DAY: 12 AM, 6 AM, 12 PM, 6 PM (Kai, Jan 1, 2027, 11:48 PM: "Fill all those slots with shop videos. Remember, we're posting shop videos at 6 a.m., 6 p.m., 12 a.m., 12 p.m."). WINS over every line below, in the task prompt and in mech3d/shop-explainer/README.md that says two a day, "both slots", or only 6 AM and 6 PM
+- **Slots, America/Denver, every day:** 12:00 AM, 6:00 AM, 12:00 PM, 6:00 PM. Nothing else posts on hardhat258. First new slot: Jan 2, 12 PM.
+- **Fill the earliest empty slot first, then keep the next 4 slots full.** Each run makes at least one video, and a second when time allows. Push after each one.
+- **Marks in slots.json:** "<date> 12AM", "<date> 6AM", "<date> 12PM", and "<date>" alone for 6 PM = "shop", only once TikTok Studio's badge shows the time. 12AM is the START of that date. Same words in log.json "slot".
+- **Products:** four different ones a day, next in the rotation. 48 hours between posts of one product instead of 72 (four a day needs it with 9 products); never the same video twice: a repeat product gets a new hook, a new problem and new shots.
+- **Nothing else moves:** Audrey 7+, product accuracy, hook then problem then product, percent not price, 5 hours between posts, product link tagged, AI setting ON, flag check first, flagged = pause. No video ready = that slot stays empty. Never lower a gate to fill a slot.
 
 ## TIKTOK IS SHOP VIDEOS ONLY (Kai, Jan 1, 2027, 6:10 PM: "the shop videos are passing now tik tok only posts shop videos"). WINS over every line below about a stand-in, a normal Short or a backup on TikTok
 - The 6:00 AM and 6:00 PM shop videos are the only posts on hardhat258. The 12 AM and 12 PM Shorts are off TikTok (they still go to Instagram and YouTube).
