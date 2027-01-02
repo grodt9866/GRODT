@@ -10,3 +10,4 @@ Date | sample | keep / change / drop | his words | what changed. Read the last 3
 2026-12-31 | nightly samples as a whole (Hard Hat and Benchwarmer) | STOPPED | "Stop sending me these samples. I only want to see the TikTok shop ones." | nightly task turned off; the four WAITING samples of Dec 30 and 31 are NOT approved: never post them, don't ask about them again
 2027-01-01 | Benchwarmer True Story (one wild true football story, 20-25 s, toon look) and short Team Slander, scripts shown in chat | approved, no video sample needed | "Yes let's try it" | ONE THING TEST in the Benchwarmer playbook
 2027-01-01 | Benchwarmer You Make the Call (viewer decides a real NFL moment, 6 PM video) | approved without a sample | "no just go ahead with it" | its own section in the Benchwarmer playbook
+2027-01-01 | Chef Knife: steak Short (11 s) and "What's really happening inside your food" long-video sample (40 s) | WAITING | sent in chat Jan 1 | source mech3d/chef-knife-samples
