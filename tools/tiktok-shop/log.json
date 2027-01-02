@@ -886,6 +886,13 @@
    "check": "preflight cut GO; TikTok checks not reached",
    "audrey": "raw 5.10 (broken_core, accuracy FAIL: no release tab, navy housing, lock folded down), 5.85 (FAIL: tab too big), 6.35 PASS, 6.10 PASS, 6.15 PASS, 6.05 PASS, 6.10 PASS, 6.10 PASS; one fresh reviewer per round, never rounded",
    "result": "NOT SCHEDULED. Jan 1 6:24 PM run: 8 Audrey rounds, accuracy passes from v3 but the score sits at 6.0-6.35 (human_feel 5, visuals 6; each reviewer names a different small fix). Scene files, voice and mix in mech3d/shop-explainer/straps/ (copy main.js + caps.json to /home/claude/saw/three, assets st/card.jpg = ph/p11.jpg, st/p3.jpg). Sat Jan 2 6 PM shop slot EMPTY; Sat 6 AM screwdriver still scheduled. Flag check clean (rating 196, 1 old violation). Next run: either a bigger upgrade of the strap video (gloved hand doing pull/press/lift, a real tie-down scene instead of one plain box, close product reveal at 7.4 s) or the next product in the rotation that passes the 72-hour rule: GOOLOO A3 jump starter (in stock 884, showcase $55.99), tag the option that matches what is shown, no clamps on a battery."
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "2027-01-02 6PM (10:24 PM run)",
+   "product": null,
+   "result": "NOTHING MADE OR SCHEDULED: flag page unreadable. Kai's Chrome is signed in to TikTok as @chef.knife70, so https://shop.tiktok.com/streamer/account/violation?tab=policy redirected to 'Sorry, you don't have permission to access this' (no TikTok Shop access on that account). Per FLAGGED rule 5 / task step 8 nothing is scheduled; stock and price can't be read on hardhat258's showcase either, so no video was built. Did not switch the signed-in account (Chef Knife tasks use it). Jan 2 6AM is marked shop in slots.json (screwdriver set, not re-verified this run). Jan 2 6PM still empty.",
+   "next": "Next run: check which TikTok account Chrome shows first; if it is hardhat258, do the flag check, then make Jan 2 6PM (next in rotation after the screwdriver set)."
   }
  ],
  "sellers": {
