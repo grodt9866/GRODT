@@ -17,21 +17,21 @@ const counter=box(S,std({color:'#6f8fa6'}),-12,12,-.6,0,-6,6);
 const CL=new THREE.Plane(new V3(0,0,-1),0);
 // ================= COOKIE =================
 const NP=34,NT=72;
-const DOUGH=new THREE.Color('#ecc88f'),GOLD=new THREE.Color('#d9973f'),BRN=new THREE.Color('#a9612a'),COLD=new THREE.Color('#d9d2c2');
-function prof(s){const R=lp(.4,.86,s),Hh=.15+.63*Math.pow(1-s,1.8),pb=lp(.5,.12,s),pe=lp(1,.55,s),P=[];
+const DOUGH=new THREE.Color('#e6b574'),GOLD=new THREE.Color('#d9973f'),BRN=new THREE.Color('#a9612a'),COLD=new THREE.Color('#e9cfa4');
+function prof(s){const R=lp(.34,.86,s),Hh=.15+.55*Math.pow(1-s,1.8),pb=lp(.5,.12,s),pe=lp(1,.55,s),P=[];
  for(let i=0;i<=NP;i++){const f=-Math.PI/2+Math.PI*i/NP,c=Math.cos(f),sn=Math.sin(f);let x=R*Math.pow(Math.abs(c),pe),y;if(sn<0)y=Hh*.5*(1-Math.pow(-sn,pb));else y=Hh*.5*(1+sn);if(i==0)x=0;if(i==NP)x=0;P.push([x,y])}
  const yMin=P[0][1];P.forEach(p=>p[1]-=yMin);return{P,R,Hh}}
-const bump=(th,i,s)=>1+Math.sin(Math.PI*i/NP)*(.045+.05*s)*Math.sin(5*th+i*.4)+.03*Math.sin(11*th+1.7)+.02*Math.sin(3*th+i*.9);
+const bump=(th,i,s)=>1+lp(1,.4,ss(s/.25))*(Math.sin(Math.PI*i/NP)*(.07+.02*s)*Math.sin(5*th+i*.4)+.04*Math.sin(11*th+1.7+i*.6)+.03*Math.sin(3*th+i*.9)+.025*(1-s)*Math.sin(17*th+i*1.3));
 function cookie(par,nc=16,seed=1){const G=new THREE.Group();par.add(G);const geo=new THREE.LatheGeometry(prof(0).P.map(p=>new THREE.Vector2(...p)),NT);geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count*3),3));
  const mat=vmat();const m=add(G,geo,mat);let sd=seed*977;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
- const chips=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),std({color:'#4a2a1a'}),nc);chips.castShadow=true;chips.frustumCulled=false;G.add(chips);chips.userData.perI=1;
- const cd=[...Array(nc)].map(()=>({th:rr()*6.283,f:.08+rr()*.8,sz:.6+rr()*.6}));
- const o={G,m,mat,chips,cd,s:0,bake:0,set(s,bake=0,cold=0){this.s=s;this.bake=bake;const{P,R,Hh}=prof(s),p=geo.attributes.position,c=geo.attributes.color,tmp=new THREE.Color();let k=0;
+ const chips=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),std({color:'#2e1a10'}),nc);chips.castShadow=true;chips.frustumCulled=false;G.add(chips);chips.userData.perI=1;
+ const cd=[...Array(nc)].map(()=>({th:rr()*6.283,f:.06+.8*(2/Math.PI)*Math.asin(rr()),sz:.6+rr()*.6}));
+ const o={G,m,mat,chips,cd,s:0,bake:0,set(s,bake=0,cold=0,tg=0){this.s=s;this.bake=bake;const{P,R,Hh}=prof(s),p=geo.attributes.position,c=geo.attributes.color,tmp=new THREE.Color();let k=0;
   for(let j=0;j<=NT;j++){const th=j/NT*6.2832;for(let i=0;i<=NP;i++,k++){const b=bump(th,i,s),x=P[i][0]*b,y=P[i][1]*(1+.03*Math.sin(7*th+i)*Math.pow(P[i][0]/R,2));p.setXYZ(k,x*Math.sin(th),y,x*Math.cos(th));
-   const e=Math.pow(P[i][0]/R,3),bt=Math.min(1,y/Math.max(.05,Hh*.35));tmp.copy(DOUGH).lerp(COLD,cold*.35).lerp(GOLD,bake*(.35+.65*e)).lerp(BRN,bake*bake*(.55*e*e+.35*(1-bt)));c.setXYZ(k,tmp.r,tmp.g,tmp.b)}}
+   const e=Math.pow(P[i][0]/R,3),bt=Math.min(1,y/Math.max(.05,Hh*.35));tmp.copy(DOUGH).lerp(COLD,cold*.35).lerp(GOLD,Math.min(1,bake*(.32+tg+.68*Math.pow(e,.7)))).lerp(BRN,bake*bake*((.75+tg)*e*e+.3*(1-bt)+.25*tg));c.setXYZ(k,tmp.r,tmp.g,tmp.b)}}
   p.needsUpdate=c.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();
   const Mx=new THREE.Matrix4(),Q=new THREE.Quaternion(),Pp=new V3(),Sc=new V3();
-  cd.forEach((d,n)=>{const f=d.f*Math.PI/2,i=Math.min(NP,Math.round((f+Math.PI/2)/Math.PI*NP)),b=bump(d.th,i,s),x=P[i][0]*b,y=P[i][1];Pp.set(x*Math.sin(d.th)*.985,y-.012,x*Math.cos(d.th)*.985);Q.setFromEuler(new THREE.Euler(0,d.th,0));const z=.045*d.sz*(1-.25*s);Sc.set(z,z*lp(.75,.45,s),z);chips.setMatrixAt(n,Mx.compose(Pp,Q,Sc))});chips.instanceMatrix.needsUpdate=true;return this}};
+  cd.forEach((d,n)=>{const f=d.f*Math.PI/2,i=Math.min(NP,Math.round((f+Math.PI/2)/Math.PI*NP)),b=bump(d.th,i,s),x=P[i][0]*b,y=P[i][1];Pp.set(x*Math.sin(d.th)*.965,y*.97-.01+.016*s,x*Math.cos(d.th)*.965);Q.setFromEuler(new THREE.Euler(0,d.th,0));const z=.055*d.sz*(1-.25*s);Sc.set(z,z*lp(.75,.45,s),z);chips.setMatrixAt(n,Mx.compose(Pp,Q,Sc))});chips.instanceMatrix.needsUpdate=true;return this}};
  return o.set(0)}
 // cut face of a cookie (cap at z=0 in the cookie's frame)
 const secC=document.createElement('canvas');secC.width=1024;secC.height=512;const sG=secC.getContext('2d'),secT=srgb(new THREE.CanvasTexture(secC));
@@ -42,12 +42,12 @@ const CHS=[...Array(8)].map(()=>({u:(pr()*2-1)*.7,v:.2+pr()*.6,r:.06+pr()*.03,a:
 const secM=new THREE.MeshBasicMaterial({map:secT,side:THREE.DoubleSide});
 function secGeo(s){const{P}=prof(s),sh=new THREE.Shape();const bR=i=>bump(Math.PI/2,i,s),bL=i=>bump(3*Math.PI/2,i,s);
  P.forEach((p,i)=>sh[i?'lineTo':'moveTo'](p[0]*bR(i),p[1]));for(let i=NP-1;i>0;i--)sh.lineTo(-P[i][0]*bL(i),P[i][1]);sh.closePath();const ge=new THREE.ShapeGeometry(sh,4),q=ge.attributes.position,u=ge.attributes.uv;for(let i=0;i<q.count;i++)u.setXY(i,(q.getX(i)+XM)/(2*XM),q.getY(i)/YM);return ge}
-function paintSec(s,melt,bake,soft){const q=sG,{P,R,Hh}=prof(s);q.fillStyle=bake>0?'#ecd09c':'#f2d7a4';q.fillRect(0,0,1024,512);
+function paintSec(s,melt,bake,soft){const q=sG,{P,R,Hh}=prof(s);q.fillStyle=bake>0?'#d8a466':'#f2d7a4';q.fillRect(0,0,1024,512);
  q.save();q.beginPath();P.forEach((p,i)=>q[i?'lineTo':'moveTo'](cx(p[0]),cy(p[1])));for(let i=NP;i>=0;i--)q.lineTo(cx(-P[i][0]),cy(P[i][1]));q.closePath();
  q.strokeStyle=`rgba(${lp(214,176,bake)|0},${lp(170,102,bake)|0},${lp(110,44,bake)|0},1)`;q.lineWidth=16+20*bake;q.stroke();q.clip();
  // little air holes in baked dough
  if(bake>0){for(let i=0;i<70;i++){const x=(pr()*2-1)*R,y=pr()*Hh;q.fillStyle=`rgba(190,140,80,${.35*bake})`;q.beginPath();q.ellipse(cx(x),cy(y),5+pr()*9,3+pr()*5,0,0,7);q.fill()}}
- if(soft>0){const gr=q.createRadialGradient(cx(0),cy(Hh*.5),10,cx(0),cy(Hh*.5),R*300);gr.addColorStop(0,`rgba(246,222,170,${soft})`);gr.addColorStop(.7,`rgba(246,222,170,${soft*.6})`);gr.addColorStop(1,'rgba(246,222,170,0)');q.fillStyle=gr;q.fillRect(0,0,1024,512)}
+ if(soft>0){const gr=q.createRadialGradient(cx(0),cy(Hh*.5),10,cx(0),cy(Hh*.5),R*300);gr.addColorStop(0,`rgba(206,146,78,${soft})`);gr.addColorStop(.7,`rgba(214,158,90,${soft*.6})`);gr.addColorStop(1,'rgba(214,158,90,0)');q.fillStyle=gr;q.fillRect(0,0,1024,512)}
  for(const p of POCK){const mm=Math.pow(melt,1.2),r=p.r*(1-.55*mm)*(1-bake);if(r<.004||mm>.97)continue;const x=p.u*R,y=lp(p.v*Hh,.05,mm*mm),rx=r*R/.4*300*.42*(1+1.6*mm),ry=r*300*.42*Math.max(.35,Hh/.78)*(1-.65*mm);q.save();q.translate(cx(x),cy(y));q.fillStyle='#ffd21f';q.beginPath();for(let k=0;k<=24;k++){const a=k/24*6.2832,w=1+.13*Math.sin(3*a+p.u*9)+.08*Math.sin(5*a+p.v*7);q[k?'lineTo':'moveTo'](Math.cos(a)*rx*w,Math.sin(a)*ry*w)}q.closePath();q.fill();q.strokeStyle='rgba(190,140,0,.7)';q.lineWidth=3;q.stroke();q.fillStyle='rgba(255,250,215,.85)';q.beginPath();q.ellipse(-rx*.3,-ry*.35,rx*.28,ry*.2,-.3,0,7);q.fill();q.restore()}
  if(melt>0&&bake<.5){q.fillStyle=`rgba(255,206,30,${.95*melt})`;q.fillRect(0,cy(.03+.07*melt),1024,120)}
  for(const c of CHS){const x=c.u*R,y=.03+c.v*(Hh-.06);q.fillStyle=soft>0?'#5a321c':'#4a2a1a';q.beginPath();q.ellipse(cx(x),cy(y),c.r*260*(1+s*.3),c.r*260*lp(.85,.55,s),c.a*.3,0,7);q.fill();if(soft>0){q.fillStyle='rgba(255,255,255,.35)';q.beginPath();q.ellipse(cx(x)-6,cy(y)-5,7,4,0,0,7);q.fill()}}
@@ -78,8 +78,8 @@ const ovL=new THREE.PointLight('#ff8a3a',0,8);ovL.position.set(0,2.6,.8);S.add(o
 const heat=puffs(60,'#ffb070');
 // ================= TRAY =================
 const TR=new THREE.Group();S.add(TR);const trM=std({color:'#c7cfd8'});box(TR,trM,-1.55,1.55,0,.06,-1.05,1.05);for(const s of[-1,1]){box(TR,trM,-1.6,1.6,0,.14,s*1.05-.05,s*1.05+.05);box(TR,trM,s*1.55-.05,s*1.55+.05,0,.14,-1.05,1.05)}
-const parch=add(TR,new THREE.PlaneGeometry(2.6,1.6),std({color:'#fffaf0'}),0,.065,0);parch.rotation.x=-Math.PI/2;
-const CK=[];const POS=[[-1.0,-.48],[0,-.48],[1.0,-.48],[-1.0,.5],[0,.5],[1.0,.5]];POS.forEach(([x,z],i)=>{const c=cookie(TR,24,i+2);c.G.position.set(x,.068,z);c.G.rotation.y=i*1.3;CK.push(c);
+const parch=add(TR,new THREE.PlaneGeometry(2.75,1.75),std({color:'#fdf9f0',side:THREE.DoubleSide}),0,.15,0);parch.rotation.x=-Math.PI/2;
+const CK=[];const POS=[[-1.0,-.48],[0,-.48],[1.0,-.48],[-1.0,.5],[0,.5],[1.0,.5]];POS.forEach(([x,z],i)=>{const c=cookie(TR,34,i+2);c.G.position.set(x,.152,z);c.G.rotation.y=i*1.3;CK.push(c);
  const pl=add(c.G,new THREE.CircleGeometry(1,40),poolM,0,.004,0);pl.rotation.x=-Math.PI/2;pl.castShadow=false;c.pool=pl});
 const HERO=CK[4];HERO.G.rotation.y=0;HERO.mat.clippingPlanes=[];const hSec=add(HERO.G,secGeo(0),secM,0,0,0);hSec.castShadow=false;
 const chipClip=HERO.chips.material;HERO.pool.material=poolM.clone();
@@ -97,7 +97,7 @@ const frL=new THREE.PointLight('#bfe4ff',0,7);frL.position.set(0,3.4,.6);S.add(f
 // ================= BUTTER =================
 const BU=new THREE.Group();S.add(BU);const plate=add(BU,new THREE.LatheGeometry([[0,0],[1.5,0],[2.3,.2],[2.35,.26],[2.25,.27],[1.5,.08],[0,.08]].map(p=>new THREE.Vector2(...p)),90),std({color:'#f4f1ea',side:THREE.DoubleSide}));
 const bGeo=new THREE.BoxGeometry(2.4,.82,.9,60,16,24);const bP0=bGeo.attributes.position.array.slice();{const p=bGeo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=.1;const cxp=Math.sign(x)*Math.max(0,Math.abs(x)-1.2+r),cyp=Math.sign(y)*Math.max(0,Math.abs(y)-.41+r),czp=Math.sign(z)*Math.max(0,Math.abs(z)-.45+r);const d=Math.hypot(cxp,cyp,czp);if(d>0){const k=r/d;p.setXYZ(i,x-cxp+cxp*k,y-cyp+cyp*k,z-czp+czp*k)}}bP0.set(p.array)}
-const butter=add(BU,bGeo,std({color:'#ffe27a'}),0,.49,0);butter.rotation.y=-.35;
+const butter=add(BU,bGeo,std({color:'#ffd457'}),0,.49,0);butter.rotation.y=-.35;
 function dent(k){const p=bGeo.attributes.position;for(let i=0;i<p.count;i++){const x=bP0[i*3],y=bP0[i*3+1],z=bP0[i*3+2];let dy=0;if(y>.3){const r=Math.hypot(x-.35,z);dy=-.3*k*Math.max(0,1-Math.pow(r/.36,2))}p.setXYZ(i,x,y+dy,z)}p.needsUpdate=true;bGeo.computeVertexNormals()}
 const spoon=new THREE.Group();S.add(spoon);{const b=add(spoon,new THREE.SphereGeometry(.36,28,16,0,6.2832,Math.PI/2,Math.PI/2),std({color:'#cfd8e0',side:THREE.DoubleSide}));b.scale.set(1.0,.55,.78);b.rotation.x=Math.PI;const h=add(spoon,new THREE.CylinderGeometry(.06,.08,3.2,14),std({color:'#cfd8e0'}),0,1.62,0)}
 // ================= BOWL + FLOUR =================
@@ -107,13 +107,13 @@ const dough=add(BW,dG2,std({color:'#ecc88f'}),0,.85,0);dough.scale.set(1.35,.55,
 const dChips=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),std({color:'#4a2a1a'}),22);BW.add(dChips);{const Mx=new THREE.Matrix4();for(let i=0;i<22;i++){const a=i*2.4,r=Math.sqrt((i+.5)/22)*1.1;const y=.85+.55*Math.sqrt(Math.max(0,1-(r/1.35)**2));Mx.compose(new V3(Math.cos(a)*r,y+.02,Math.sin(a)*r),new THREE.Quaternion(),new V3(.07,.05,.07));dChips.setMatrixAt(i,Mx)}}
 const bagT=srgb(cv(256,320,(q,w,h)=>{q.fillStyle='#f5efe2';q.fillRect(0,0,w,h);q.fillStyle='#d8c7a8';for(let i=0;i<6;i++)q.fillRect(0,40+i*50,w,4);q.fillStyle='#c0503f';q.fillRect(30,110,196,100);q.fillStyle='#fff';q.font='400 64px Anton,sans-serif';q.textAlign='center';q.fillText('FLOUR',128,185)}));
 const bag=add(BW,new THREE.BoxGeometry(1.4,2.2,.9,4,8,4),[std({color:'#efe6d4'}),std({color:'#efe6d4'}),std({color:'#e6dcc6'}),std({color:'#efe6d4'}),std({map:bagT}),std({color:'#efe6d4'})],-3.0,1.1,-.4);bag.rotation.y=.2;
-{const f=add(BW,new THREE.CircleGeometry(.9,32),std({color:'#fbf8f1'}),-1.5,.01,.6);f.rotation.x=-Math.PI/2;f.scale.set(1,.55,1);f.castShadow=false}
+
 // ================= END: two cookies on a board =================
 const EN=new THREE.Group();S.add(EN);const bd=add(EN,new THREE.BoxGeometry(5.6,.25,4.8),M.oak,0,.125,0);
 const good=cookie(EN,18,21),bad=cookie(EN,18,33);good.G.position.set(-.85,.25,0);bad.G.position.set(.62,.25,0);
 // ================= state =================
 const ALL=[OV,TR,FR,BU,spoon,BW,EN];
-function off(){trM.color.set('#c7cfd8');ALL.forEach(o=>o.visible=false);[heat,steam,frost].forEach(a=>a.forEach(s=>s.visible=false));ovL.intensity=0;frL.intensity=0;elM.emissiveIntensity=0;elM.color.set('#5a4b48');CK.forEach(c=>c.pool.visible=false);heroCut(false);lampM.color.set('#555');TR.position.set(0,RY+.03,0);TR.rotation.set(0,0,0);setDisp('OFF','#6b7687');dial.rotation.z=0}
+function off(){CK.forEach(c=>{c.G.visible=true;c.G.scale.set(1,1,1)});trM.color.set('#7b8694');TR.scale.setScalar(1);ALL.forEach(o=>o.visible=false);[heat,steam,frost].forEach(a=>a.forEach(s=>s.visible=false));ovL.intensity=0;frL.intensity=0;elM.emissiveIntensity=0;elM.color.set('#5a4b48');CK.forEach(c=>c.pool.visible=false);heroCut(false);lampM.color.set('#555');TR.position.set(0,RY+.03,0);TR.rotation.set(0,0,0);setDisp('OFF','#6b7687');dial.rotation.z=0}
 function oven(hot){OV.visible=true;elM.emissiveIntensity=1.6*hot;elM.color.set('#5a4b48').lerp(new THREE.Color('#ff7a3a'),hot);ovL.intensity=6*hot;
  heat.forEach((s,i)=>{const u=s.userData,k=F(performance.now?0:0)+F(TT*(.25+.2*u.w)+u.p);s.visible=false;s.position.set((u.w*2-1)*1.8,lp(.6,OH-.8,k),(u.q-.5)*2.4);s.scale.setScalar(.5+.6*u.sz);s.material.opacity=.13*hot*Math.sin(Math.PI*k)})}
 let TT=0;
@@ -124,26 +124,26 @@ const C2=(p,l)=>[p,l];const DUR=35.0;
 const melt=(t,a,b)=>ss((t-a)/(b-a));
 const SH=[
  // HOOK: warm dough slumping into puddles inside a hot oven
- [0,2.3,C2([2.9,5.8,9.0],[0,1.4,0]),C2([2.3,5.2,7.9],[0,1.45,.1]),'',t=>{oven(1);setDisp('350°F','#7dff9a');lampM.color.set('#5dff8a');TR.visible=true;const s=lp(.42,.98,ss(t/2.25));bakeAll(s,.12,1,s)}],
+ [0,2.3,C2([2.9,5.6,9.6],[0,1.55,0]),C2([2.3,5.1,8.5],[0,1.6,.1]),'',t=>{oven(1);setDisp('350°F','#7dff9a');lampM.color.set('#5dff8a');TR.visible=true;const s=lp(.62,.98,ss(t/2.25));bakeAll(s,.5,1,s)}],
  // WHY: hero cookie cut open, butter pockets melt, dough slumps
  [2.3,4.4,C2([.15,2.35,4.35],[0,1.72,.5]),C2([.1,2.2,3.9],[0,1.7,.5]),'',t=>{oven(1);TR.visible=true;const m=melt(t,2.5,4.1),s=lp(.05,.85,ss((t-2.7)/1.6));bakeAll(.05,0,0,0);CK.forEach(c=>c.set(lp(.05,.6,ss((t-2.7)/1.6)),0));HERO.set(s,0);HERO.pool.visible=m>.3;HERO.pool.scale.setScalar(prof(s).R*1.04);heroCut(true,s,m,0,0)}],
  // DO THIS: the finished thick cookie
- [4.4,5.95,C2([1.0,2.2,4.6],[0,.5,0]),C2([.7,2.0,4.1],[0,.5,0]),'',t=>{EN.visible=true;good.set(.42,1);bad.G.visible=false;good.G.position.set(0,.25,0);good.pool&&0;steamUp(t,0,.9,0,.8,20)}],
+ [4.4,5.95,C2([1.0,2.2,4.6],[0,.5,0]),C2([.7,2.0,4.1],[0,.5,0]),'',t=>{EN.visible=true;good.set(.3,.9,0,.12);bad.G.visible=false;good.G.position.set(0,.25,0);good.G.scale.setScalar(1.25);good.pool&&0;steamUp(t,0,.9,0,.8,20)}],
  // FIRST: butter soft but cool, dents, not smears
- [5.95,10.3,C2([2.2,3.6,5.6],[0,.6,0]),C2([1.0,2.9,3.6],[.3,.6,0]),'',t=>{BU.visible=true;spoon.visible=true;const k=ss((t-8.4)/.45),up=ss((t-9.0)/.5);dent(Math.min(k,1));const wx=.35*Math.cos(-.35),wz=-.35*Math.sin(-.35);spoon.position.set(wx+(1-k)*1.2+up*1.4,.98+(1-k)*1.6-.2*k*(1-up)+up*1.8,wz);spoon.rotation.set(0,0,-.75-.3*up)}],
+ [5.95,10.3,C2([2.5,4.0,6.4],[0,.6,0]),C2([1.2,3.3,4.2],[.3,.6,0]),'',t=>{BU.visible=true;spoon.visible=true;const k=ss((t-8.4)/.45),up=ss((t-9.0)/.5);dent(Math.min(k,1));const wx=.35*Math.cos(-.35),wz=-.35*Math.sin(-.35);spoon.position.set(wx+(1-k)*1.2+up*1.4,.98+(1-k)*1.6-.2*k*(1-up)+up*1.8,wz);spoon.rotation.set(0,0,-.75-.3*up)}],
  // THEN: chill the scooped balls
  [10.3,13.3,C2([3.6,3.9,10.4],[.4,2.0,0]),C2([3.2,3.6,9.4],[.4,1.95,0]),'',t=>{FR.visible=true;TR.visible=true;TR.position.set(0,1.37,lp(1.6,0,ss((t-10.35)/.8)));frL.intensity=3;CK.forEach(c=>{c.set(0,0,ss((t-11)/1.5));c.G.visible=true});frost.forEach((s,i)=>{const u=s.userData,k=F(t*(.2+.15*u.w)+u.p);s.visible=true;s.position.set((u.w*2-1)*2,lp(.4,3.8,k),(u.q-.5)*2.6);s.scale.setScalar(.4+.5*u.sz);s.material.opacity=.22*Math.sin(Math.PI*k)})}],
  // NEXT: oven to 350, a few extra minutes after the beep; cool tray with parchment slides in
- [13.3,19.7,C2([.0,3.4,12.6],[0,2.55,0]),C2([.0,3.2,11.4],[0,2.45,0]),'',t=>{const h=ss((t-13.6)/2.4);oven(h);const d=Math.round(lp(0,350,ss((t-14.0)/1.0)));dial.rotation.z=-2.2*ss((t-14.0)/1.0);setDisp(t<14.0?'OFF':'350°F',t>17.15?'#7dff9a':'#ffb05a');if(t>17.15)lampM.color.set('#5dff8a');
-  TR.visible=t>17.95;const k=cl((t-17.95)/1.0);TR.position.set(0,RY+.03,lp(6,0,ss(cl((t-17.95)/.7))));trM.color.set(t<18.9?'#a8d2ee':'#c7cfd8');CK.forEach(c=>c.set(0,0,.6))}],
+ [13.3,19.7,C2([.0,3.4,12.6],[0,2.55,0]),C2([.0,3.2,11.4],[0,2.45,0]),'',t=>{const h=ss((t-13.6)/2.4);oven(h);ovL.intensity=2.2*h;const d=Math.round(lp(0,350,ss((t-14.0)/1.0)));dial.rotation.z=-2.2*ss((t-14.0)/1.0);setDisp(t<14.0?'OFF':'350°F',t>17.15?'#7dff9a':'#ffb05a');if(t>17.15)lampM.color.set('#5dff8a');
+  TR.visible=true;const k=ss(cl((t-18.0)/1.1)),ar=Math.sin(Math.PI*k);TR.scale.setScalar(lp(.78,1,k));TR.position.set(0,lp(.02,RY+.03,k)+.5*ar,lp(3.4,0,k));CK.forEach(c=>c.set(0,0,.6))}],
  // AFTER THAT: bake, edges go golden
- [19.7,23.6,C2([.6,3.7,7.6],[0,1.5,0]),C2([.4,3.4,7.0],[0,1.5,0]),'',t=>{oven(1);TR.visible=true;const u=ss((t-19.8)/3.2);CK.forEach(c=>c.set(lp(0,.42,u),lp(0,1,u)))}],
+ [19.7,23.6,C2([2.9,3.5,7.0],[0,1.5,0]),C2([2.4,3.2,6.3],[0,1.5,0]),'',t=>{oven(1);ovL.intensity=2.5;TR.visible=true;const u=ss((t-19.8)/3.2);CK.forEach(c=>{c.set(lp(0,.42,u),lp(0,1,u));c.G.scale.set(1,lp(1,.85,u),1)})}],
  // FINALLY: out while the middle still looks soft (cut open)
- [23.6,26.85,C2([.1,1.15,3.9],[0,.35,.5]),C2([.05,1.05,3.55],[0,.33,.5]),'',t=>{TR.visible=true;TR.position.set(0,0,0);CK.forEach(c=>c.set(.42,1));heroCut(true,.42,0,1,ss((t-24.2)/.6));steamUp(t,0,.5,.5,.7,16)}],
+ [23.6,26.85,C2([.1,4.2,4.4],[0,.12,.15]),C2([.05,3.95,4.05],[0,.12,.15]),'',t=>{TR.visible=true;TR.position.set(0,0,0);CK.forEach((c,i)=>{c.set(.42,1);c.G.scale.set(1,.85,1);c.G.visible=c===HERO||i==0||i==2});HERO.set(.62,1);heroCut(true,.62,0,1,ss((t-24.2)/.6));steamUp(t,0,.5,.5,.7,16)}],
  // no raw dough
  [26.85,30.9,C2([-1.0,4.2,9.0],[-.95,.75,0]),C2([-.95,3.9,8.4],[-.95,.75,0]),'',t=>{BW.visible=true}],
  // END: chilled vs warm
- [30.9,DUR+.5,C2([.1,2.4,9.4],[0,.35,0]),C2([.05,2.2,8.8],[0,.35,0]),'',t=>{EN.visible=true;bad.G.visible=true;good.G.position.set(-.85,.25,0);good.set(.42,1);bad.set(1,1);0}]];
+ [30.9,DUR+.5,C2([.0,2.55,6.9],[.0,.4,.1]),C2([.0,2.4,6.45],[.0,.4,.1]),'',t=>{EN.visible=true;bad.G.visible=true;good.G.position.set(0,.25,-.6);good.G.scale.set(1.05,1.55,1.05);bad.G.scale.set(.88,.32,.88);bad.G.position.set(0,.25,.85);good.set(.27,.9,0,.12);bad.set(1,1,0,.55);0}]];
 function play(t){TT=t;const k=SH.find(s=>t>=s[0]&&t<s[1])||SH[SH.length-1];off();k[5](t);shoot([[k[0],k[1],k[2],k[3],k[4]]],t);
  [heat,steam,frost].forEach(a=>a.forEach(s=>{if(s.visible)s.material.color.set(a===heat?'#ffc090':'#ffffff')}))}
 // ---- overlays
@@ -154,24 +154,24 @@ function pill(t,a,b,s,x,y,z,bg,fg='#fff'){if(t<a||t>b)return;const k=fadeA(t,a,b
 const stp=(t,n,a,b,L,y=270)=>{if(t<a||t>b)return;pill(t,a,b,n,W/2,y,86,'#7a3e1d');L.forEach((l,i)=>{const e=L[i+1]?L[i+1][0]:0;if(t<l[0]||(e&&t>=e))return;const k=i?out((t-l[0])/.16):1;pill(t,i?l[0]-.3:l[0],e?e+.3:b,l[1],W/2,y+164,(l[2]||124)*(.9+.1*k),'#fff3dc','#1d2733')})};
 const clock=(t,a,b,m,n='',x=200,y=1390)=>{if(t<a||t>b)return;const k=fadeA(t,a,b),u=cl((t-a)/(b-a-.25));g.save();g.globalAlpha=k;g.fillStyle='#fff3dc';g.strokeStyle='#1d2733';g.lineWidth=10;g.beginPath();g.arc(x,y,118,0,7);g.fill();g.stroke();g.fillStyle='#e5382c';g.beginPath();g.moveTo(x,y);g.arc(x,y,96,-Math.PI/2,-Math.PI/2+u*6.2832);g.closePath();g.fill();g.restore();g.globalAlpha=k;tx(m,x+150,y+(n?12:30),100,'#fff');if(n)tx(n,x+152,y+112,84,'#ffc14d');g.globalAlpha=1};
 const mark=(t,a,x,y,ok)=>{const k=out((t-a)/.2);if(t<a)return;g.save();g.translate(x,y);g.scale(k,k);g.fillStyle=ok?'#2f9e5b':'#e5382c';g.strokeStyle='#1d2733';g.lineWidth=8;g.beginPath();g.arc(0,0,62,0,7);g.fill();g.stroke();g.strokeStyle='#fff';g.lineWidth=18;g.lineCap='round';g.lineJoin='round';g.beginPath();if(ok){g.moveTo(-28,2);g.lineTo(-8,24);g.lineTo(30,-22)}else{g.moveTo(-22,-22);g.lineTo(22,22);g.moveTo(22,-22);g.lineTo(-22,22)}g.stroke();g.restore()};
-window.CAPY=t=>1500;
-function endLab(t,a,p,s,col,ok){if(t<a)return;const v=new THREE.Vector3(...p).project(cam),x=(v.x+1)*W/2,y=(1-v.y)*H/2,k=out((t-a)/.2);g.globalAlpha=k;mark(t,a+.3,x,y-330,ok);tx(s,x,y-150,96,col,'center');g.globalAlpha=1}
+window.CAPY=t=>t>30.9?250:1500;
+function endLab(t,a,p,s,col,ok,dx=0){if(t<a)return;const v=new THREE.Vector3(...p).project(cam),x=(v.x+1)*W/2,y=(1-v.y)*H/2,k=out((t-a)/.2);g.globalAlpha=k;g.font='400 120px Anton,sans-serif';const w=g.measureText(s).width;mark(t,a+.3,x-w/2-10,y+dx-42,ok);tx(s,x+62,y+dx,120,col,'center');g.globalAlpha=1}
 const OVER=t=>{
- title(t,0,2.26,[['WHY DO COOKIES',W/2,270,118,'#fff'],['GO FLAT?',W/2,470,200,'#ffc14d']]);
+ title(t,0,2.26,[['WHY DO COOKIES',W/2,350,96,'#fff'],['GO FLAT?',W/2,515,160,'#ffc14d']]);
  title(t,2.35,4.36,[['THE BUTTER',W/2,270,118,'#fff'],['MELTS FIRST',W/2,440,150,'#ffd84a']]);tag(t,2.55,3.6,'BUTTER',[-.2,1.75,.5],-260,-160,'#ffd84a');
  title(t,4.45,5.9,[['DO THIS',W/2,390,180,'#ffc14d']]);
- stp(t,'FIRST',6.0,10.25,[[6.0,'SOFT BUT COOL'],[8.4,'DENTS, NOT SMEARS',110]]);
+ tag(t,6.3,8.3,'BUTTER',[-.6,.95,.2],-140,260,'#ffd84a');stp(t,'FIRST',6.0,10.25,[[6.0,'SOFT BUT COOL'],[8.4,'DENTS, NOT SMEARS',110]]);
  stp(t,'THEN',10.35,13.25,[[10.35,'CHILL THE DOUGH BALLS',104]]);clock(t,11.2,13.2,'30+ MIN','',200,1720);
- stp(t,'NEXT',13.35,19.65,[[13.35,'OVEN TO 350°F'],[15.85,'EXTRA MINUTES AFTER THE BEEP',84],[18.1,'COOL TRAY + PARCHMENT',100]]);
+ tag(t,14.3,17.9,'CHILLED DOUGH',[-.5,.35,3.4],-120,-260,'#7fd8ff');tag(t,18.5,19.6,'PARCHMENT',[1.25,RY+.1,.8],-160,-300,'#ffe6a8');stp(t,'NEXT',13.35,19.65,[[13.35,'OVEN TO 350°F'],[15.85,'EXTRA MINUTES AFTER THE BEEP',84],[18.1,'COOL TRAY + PARCHMENT',100]]);
  stp(t,'AFTER THAT',19.75,23.55,[[19.75,'BAKE 10-12 MIN'],[22.2,'EDGES GO GOLDEN',112]]);
  stp(t,'FINALLY',23.65,26.8,[[23.65,'PULL THEM OUT'],[24.9,'MIDDLE STILL SOFT',110]]);
  title(t,26.9,30.85,[["DON'T EAT",W/2,270,118,'#fff'],['RAW DOUGH',W/2,440,150,'#ff5a45'],['RAW FLOUR CAN CARRY GERMS',W/2,560,72,'#fff',28.75]]);
- if(t>=30.95){endLab(t,30.95,[-.85,.7,0],'CHILLED','#7fd8ff',true);endLab(t,32.65,[.62,.45,0],'WARM','#ffffff',false);if(t>33.9)pill(t,33.9,99,'FOLLOW FOR MORE',W/2,1700,84,'#e5382c')}};
+ if(t>=30.95){endLab(t,30.95,[0,1.15,-.6],'CHILLED','#7fd8ff',true,-50);endLab(t,31.0,[0,.2,1.7],'WARM','#ffffff',false,130);if(t>33.6)pill(t,33.6,99,'FOLLOW FOR MORE',W/2,1800,96,'#e5382c')}};
 // ---- YouTube cut: slow-motion opening, main from its DO THIS shot (shift 2.1 s)
-const YT=!!window.YT,SHIFT=2.1,YO=6.5;
-function ytOpen(t){TT=t;off();oven(1);setDisp('350°F','#7dff9a');lampM.color.set('#5dff8a');TR.visible=true;const m=ss((t-1.0)/4.4),sp=ss((t-1.5)/4.5),s=lp(.05,.85,sp);CK.forEach(c=>c.set(lp(.05,.6,sp),0));HERO.set(s,0);HERO.pool.visible=m>.3;HERO.pool.scale.setScalar(prof(s).R*1.15);heroCut(true,s,m,0,0);
+const YT=!!window.YT,YO=6.2,MT=t=>t<10.1?t-1.8:t+.14;
+function ytOpen(t){t=t*6.5/YO;TT=t;off();oven(1);setDisp('350°F','#7dff9a');lampM.color.set('#5dff8a');TR.visible=true;const m=ss((t-1.0)/4.4),sp=ss((t-1.5)/4.5),s=lp(.05,.85,sp);CK.forEach(c=>c.set(lp(.05,.6,sp),0));HERO.set(s,0);HERO.pool.visible=m>.3;HERO.pool.scale.setScalar(prof(s).R*1.15);heroCut(true,s,m,0,0);
  shoot([[0,YO,C2([.7,2.15,4.9],[0,1.66,.5]),C2([.12,2.2,3.95],[0,1.7,.5]),'s']],t)}
-function ytOver(t){pill(t,0,6.45,'SLOW-MO',230,1660,70,'#e5382c');title(t,0,2.1,[['SLOW IT',W/2,270,130,'#fff'],['WAY DOWN',W/2,450,170,'#ffc14d']]);
+function ytOver(t){t=t*6.5/YO;pill(t,0,6.45,'SLOW-MO',230,1660,70,'#e5382c');title(t,0,2.1,[['WHY SO',W/2,270,130,'#fff'],['FLAT?',W/2,450,170,'#ffc14d']]);
  title(t,2.2,3.4,[['WATCH THE',W/2,270,118,'#fff'],['BUTTER',W/2,450,170,'#ffd84a']]);tag(t,2.3,3.4,'BUTTER',[-.2,1.75,.5],-260,-160,'#ffd84a');
  title(t,3.45,4.5,[['IT MELTS',W/2,270,118,'#fff'],['FIRST',W/2,450,170,'#ffd84a']]);title(t,4.55,6.45,[['THE DOUGH',W/2,270,118,'#fff'],['SLIDES FLAT',W/2,450,160,'#ffc14d']])}
-run(YT?37.2:DUR,t=>{if(YT&&t<YO)ytOpen(t);else play(YT?t-SHIFT:t)},t=>{if(YT&&t<YO)ytOver(t);else OVER(YT?t-SHIFT:t)});
+run(YT?34.45:DUR,t=>{if(YT&&t<YO)ytOpen(t);else play(YT?MT(t):t)},t=>{if(YT&&t<YO)ytOver(t);else OVER(YT?MT(t):t)});

@@ -33,7 +33,7 @@ for x in np.linspace(14.0,15.0,10): click(x,.04)
 hum(14.2,19.7,.018);beep(17.15);pop(15.86,.04);thud(18.6,.12);noise(17.95,18.7,.01,600,3000,.1,.2);whoosh(19.6)
 hum(19.7,23.6,.018);noise(19.8,23.5,.003,2500,8000,.3,.3);pop(22.2,.04);whoosh(23.5);noise(23.65,24.3,.01,600,3000,.1,.2);thud(24.2,.12);pop(24.9,.04)
 whoosh(26.8);pop(26.95,.05);pop(28.8,.04);whoosh(30.85);pop(31.4,.07);pop(33.1,.07);pop(33.9,.06)
-m=load('el.mp3')[:n];m=np.pad(m,(0,max(0,n-len(m))));m*=.1/np.sqrt((m**2).mean())
+m=load('insp.mp3')[:n];m=np.pad(m,(0,max(0,n-len(m))));m*=.1/np.sqrt((m**2).mean())
 env=sosfilt(butter(1,5,fs=sr,output='sos'),np.abs(v));duck=1-.5*np.clip(env/.03,0,1)
 t=np.arange(n)/sr;fade=np.clip((DUR-t)/.8,0,1)
 MG=float(__import__('sys').argv[1]) if len(__import__('sys').argv)>1 else .06
