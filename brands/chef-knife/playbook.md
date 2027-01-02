@@ -37,7 +37,7 @@ Kai's rules that matter most, from both brands:
 - At most 8 agents a video (Scout 1, Hunter 1, Atlas 3, Audrey up to 4, minus what you don't need), all with run_in_background false.
 
 ## THE FORMAT: CARTOON, PRACTICAL, SIMPLE (Kai, Jan 1, 2027, on the first realistic samples: "make the animations more cartoon", "Also more practical explanations", "Not too much complicated"). WINS over every line about a realistic look, here and in the files above
-LOOK: start from `mech3d/chef-knife-samples/cartoon/` (ct.js, tbase.js, tover.js): toon shading, rounded shapes, bright colors, food with faces that react. The food is still cut open so you see inside. Never the realistic look of the first samples.
+LOOK: start from `mech3d/chef-knife-samples/cartoon/` (ct.js, tbase.js, tover.js): clean professional cartoon: toon shading, thin dark outlines, calm colors, soft steam. NO FACES on food or tools, no bouncing or squashing, no boing or slide-whistle sounds (Kai, Jan 1, 2027: "Take away the faces make it professional cartoon"). The food is still cut open so you see inside. Never the realistic look of the first samples.
 SHORT, 16-35 s, 45-95 words, 1080x1920, 30 fps:
 1. Hook, 0-3 s: what goes wrong in YOUR kitchen, seen and said ("Steak coming out gray?").
 2. Why, in one plain line, shown inside the food ("It's too wet.").

@@ -33,12 +33,12 @@ def boing(at,g,f=170):
 def slide(a,b,f0,f1,g):
     d=np.arange(int((b-a)*sr))/sr;f=np.linspace(f0,f1,len(d));put(np.sin(2*np.pi*np.cumsum(f)/sr)*np.sin(np.pi*d/(b-a))**.6,a,g)
 if name=='short':
-    sizzle(0,1.38,.009);whoosh(1.25);sizzle(1.38,6.08,.007);bubble(1.4,6.05,.02);whoosh(5.95);pop(7.08,.08);noise(7.35,8.4,.010,1500,6000,.2,.3);whoosh(8.65);pop(8.83,.08);noise(8.9,10.7,.008,300,1500,.6,.2);whoosh(10.6);pop(10.8,.08);thud(10.74,.2);sizzle(10.72,12.4,.014);slide(12.46,13.0,350,900,.035);boing(13.07,.16);thud(13.07,.3);sizzle(13.07,15.8,.014);boing(14.53,.1,260)
+    sizzle(0,1.38,.009);whoosh(1.25);sizzle(1.38,6.08,.007);bubble(1.4,6.05,.02);whoosh(5.95);pop(7.08,.08);noise(7.35,8.4,.010,1500,6000,.2,.3);whoosh(8.65);pop(8.83,.08);noise(8.9,10.7,.008,300,1500,.6,.2);whoosh(10.6);pop(10.8,.08);thud(10.74,.2);sizzle(10.72,12.4,.014);thud(13.07,.3);sizzle(13.07,15.8,.014);
 else:
-    sizzle(0,1.2,.009);whoosh(1.1);boing(1.3,.08,120);whoosh(2.68);bubble(2.8,4.1,.02);whoosh(4.02);sizzle(4.12,6.5,.008);whoosh(6.9,.35,.07);bubble(7,9.8,.016)
-    whoosh(P+.65);slide(P+3.3,P+4.75,300,1100,.03);pop(P+4.78,.6);thud(P+4.78,.4);boing(P+5.1,.12);boing(P+5.6,.08,120);whoosh(P+7.2);thud(P+8.55,.3);clank(P+8.55,.1);pop(P+7.9,.07);whoosh(P+9.4);clank(P+9.75,.12);noise(P+10,P+12.3,.007,900,5000,.3,.3)
+    sizzle(0,1.2,.009);whoosh(1.1);whoosh(2.68);bubble(2.8,4.1,.02);whoosh(4.02);sizzle(4.12,6.5,.008);whoosh(6.9,.35,.07);bubble(7,9.8,.016)
+    whoosh(P+.65);pop(P+4.78,.6);thud(P+4.78,.4);whoosh(P+7.2);thud(P+8.55,.3);clank(P+8.55,.1);pop(P+7.9,.07);whoosh(P+9.4);clank(P+9.75,.12);noise(P+10,P+12.3,.007,900,5000,.3,.3)
     for x in(.1,.35,.5,.9,1.1,1.5,1.7,2.2): pop(P+10+x,.10)
-    boing(P+12.5,.12);whoosh(K-.1);bubble(K,K+2.9,.02);whoosh(K+2.85);clank(K+3.45,.2);thud(K+3.45,.3);pop(K+3.1,.06);noise(K+4.1,K+9.6,.006,900,5000,.8,.3);bubble(K+4.1,K+9.6,.016);pop(K+8.45,.08);whoosh(K+9.55);bubble(K+10,K+11.2,.05,30);pop(K+9.95,.07);whoosh(K+11.5);pop(K+11.75,.07);noise(K+11.7,K+13.8,.012,2500,8000,.1,1.5);whoosh(K+14.2);boing(K+15.3,.13,140);thud(K+15.3,.2)
+    whoosh(K-.1);bubble(K,K+2.9,.02);whoosh(K+2.85);clank(K+3.45,.2);thud(K+3.45,.3);pop(K+3.1,.06);noise(K+4.1,K+9.6,.006,900,5000,.8,.3);bubble(K+4.1,K+9.6,.016);pop(K+8.45,.08);whoosh(K+9.55);bubble(K+10,K+11.2,.05,30);pop(K+9.95,.07);whoosh(K+11.5);pop(K+11.75,.07);noise(K+11.7,K+13.8,.012,2500,8000,.1,1.5);whoosh(K+14.2);thud(K+15.3,.2)
 m=load('wp.mp3','anull',0)[:n];m=np.pad(m,(0,n-len(m)));m*=.1/np.sqrt((m**2).mean())
 env=sosfilt(butter(1,5,fs=sr,output='sos'),np.abs(v));duck=1-.55*np.clip(env/.03,0,1)
 t=np.arange(n)/sr;fade=np.clip((DUR-t)/.7,0,1)
