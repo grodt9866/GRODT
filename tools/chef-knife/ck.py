@@ -177,7 +177,7 @@ def problems(pid, m):
     a = m["audrey"]
     if not isinstance(a, dict) or not a or min(float(v) for v in a.values()) < MIN_SCORE:
         bad.append(f"Audrey: every score must be {MIN_SCORE} or more")
-    lo, hi = (300, 780) if long else (20, 62)
+    lo, hi = (300, 780) if long else (14, 62)
     if not lo <= float(m["seconds"]) <= hi:
         bad.append(f"length must be {lo}-{hi} s")
     for k in ("video", "youtube_video", "thumbnail"):

@@ -1,7 +1,7 @@
 # CHEF KNIFE playbook (GitHub Actions jobs)
 Kai, Jan 1, 2027, 6:53 PM: "Chef knife should follow all of the rules that the other two accounts follow and behave in the same way it should post four videos a day as well at the same time 12 AM 6 AM, 12 PM 6 PM", then "It should also post a long video every other day". This replaces the older plan of three a week (Tue/Thu/Sat).
 
-WHAT IT IS: "What's really happening inside your food 🔪". Realistic 3D cutaways of food and kitchen gear, the same look as Hard Hat's tool videos. TikTok @chef.knife70, YouTube @chefknifefacts (UCweGWeN3yfr6Y6IQ-lb4P6A). Chef Knife only: never touch Hard Hat's or Benchwarmer's accounts, posts, topics.md, slots or queue files.
+WHAT IT IS: "What's really happening inside your food 🔪". Cartoon 3D cutaways of food and kitchen gear with simple how-to steps. TikTok @chef.knife70, YouTube @chefknifefacts (UCweGWeN3yfr6Y6IQ-lb4P6A). Chef Knife only: never touch Hard Hat's or Benchwarmer's accounts, posts, topics.md, slots or queue files.
 
 | | When (Denver) | Where |
 |---|---|---|
@@ -22,34 +22,34 @@ RUN CLOCK: GitHub kills the run at 5 h 50 min. No new render after 4 h 15 min, f
 Read these files for HOW we make videos. Take the craft and Kai's rules; skip what is about Hard Hat's topics, slots, accounts, captions, links, topics.md, claims/ and posting.
 - SHORTS: `playbooks/short.md` sections CLEAR, NOT CROWDED; STOP THE SWIPE; PLAIN ENGLISH FIRST; THE DEPARTMENT; VOICE ALWAYS WINS; SHOW THE KEY MOTION SLOWLY; QUALITY LOOP; VOICE QUALITY and EDWARD'S DELIVERY; STEP 4 and STEP 5's sound and check lines.
 - LONG: `playbooks/long.md` sections CLEAR, NOT CROWDED; HOLD PEOPLE FIRST; PEAK-FIRST OPENING; LONG-VIDEO HOOK; AUDREY; thumbnails in `tools/toon/README.md`.
-- BUILD: `mech3d/README.md`, starting from the nearest template folder.
+- BUILD: `mech3d/README.md` for the tools, starting from `mech3d/chef-knife-samples/cartoon/`.
 - YOUTUBE: `originality/README.md`, all of it (brand "chef-knife"). Shorts get their own YOUTUBE CUT when time allows; `youtube_video` is its link.
 Kai's rules that matter most, from both brands:
 - Start at an 8: avoid every known mistake in the first version; rounds only polish. Never make the same mistake twice: add it to notes.md.
-- Realistic 3D, never the old low-poly look. NO HANDS OR FINGERS: pans, tongs, knives and food move by themselves or from off screen.
+- Cartoon look, see THE FORMAT. NO HANDS OR FINGERS: pans, tongs, knives and food move by themselves or from off screen.
 - Engaging hook, spoken from 0.0 s, moving in frame 0. Danger, surprise or "how does that happen?". Never a chore or "did you know".
 - Clear, not crowded: 4-6 s a shot after the hook, one moving part and one label at a time, 0.5 s to land. Lively voice, 2.6-2.9 words a second, never rushed.
 - Edward only (Speko, inworld-tts-2), same tag and speed. Out of credit: make nothing, write it to `$NOTIFY_FILE`. Never another voice, never top up.
 - Music on every video, about 20-24 dB under the voice, never sad, a different track from the last one, credited in the text: Music: "<Track>" by Kevin MacLeod (incompetech.com), CC BY 4.0.
 - Don't make every video look the same: change food, kitchen, light, opening and camera. Same subject family never twice in a row.
 - No made-up stories, no "I", no "as a chef". No comment replies. No links, products or TikTok Shop here.
-- NEW FORMATS NEED KAI'S YES (playbooks/samples.md). The one format is below. `control.json` "approved" is his yes; only Kai's words in a chat change it.
+- NEW FORMATS NEED KAI'S YES (playbooks/samples.md). The one format is below. `control.json` "approved" is his yes to the cartoon samples; only Kai's words in a chat change it.
 - At most 8 agents a video (Scout 1, Hunter 1, Atlas 3, Audrey up to 4, minus what you don't need), all with run_in_background false.
 
-## THE FORMAT: INSIDE THE BITE
-SHORT, 35-45 s, 95-125 words, 1080x1920, 30 fps:
-1. 0-3 s: the whole, uncut food doing its most surprising thing in a normal kitchen, its name said and shown. Hook of 4-9 words.
-2. What people think is going on, in one line.
-3. Cut it open in the same shot (cut edge clean and bright) and go in: cause, then effect, one thing at a time, three ideas at most. Steam, juice, fat and bubbles really move.
-4. The key moment in slow motion, where you SEE why it happens.
-5. What to do differently tonight, one line, shown working side by side if it fits.
-6. A last line that runs back into the first. "Follow for more." on screen.
-LONG, 6-8 min, 1920x1080: one question about one food or dish, from raw to plate. Peak-first opening, then each step answers part of it and raises the next; wrong and right side by side; the answer at the end. Goes deeper than the Short; never the same subject as a Short from the last 7 days.
-FOOD MUST LOOK GOOD AND REAL: right color at each temperature, browning in patches, wet highlights, soft edges, crumb and grain from real photos. If it looks like plastic, it fails. Appetizing, never gross: no blood, slaughter, mold close-ups or live animals.
+## THE FORMAT: CARTOON, PRACTICAL, SIMPLE (Kai, Jan 1, 2027, on the first realistic samples: "make the animations more cartoon", "Also more practical explanations", "Not too much complicated"). WINS over every line about a realistic look, here and in the files above
+LOOK: start from `mech3d/chef-knife-samples/cartoon/` (ct.js, tbase.js, tover.js): toon shading, rounded shapes, bright colors, food with faces that react. The food is still cut open so you see inside. Never the realistic look of the first samples.
+SHORT, 16-35 s, 45-95 words, 1080x1920, 30 fps:
+1. Hook, 0-3 s: what goes wrong in YOUR kitchen, seen and said ("Steak coming out gray?").
+2. Why, in one plain line, shown inside the food ("It's too wet.").
+3. "So do this": 3 or 4 short steps in the order you do them, one on screen at a time, each one shown.
+4. The good result next to the bad one. A last line that runs back into the first. "Follow for more." on screen.
+LONG, 6-8 min, 1920x1080, same cartoon look: a few everyday kitchen problems that share one cause, or one dish from raw to plate. Each part: what goes wrong, why in one line, the steps, the result. The opening says what the video covers. Never the same subject as a Short from the last 7 days.
+WORDS: how you'd tell a friend. No science words, no temperatures or numbers in the voice unless a step needs one. One idea at a time. If a 12-year-old couldn't do it after watching, simplify it.
+Appetizing, never gross: no blood, slaughter, mold close-ups or live animals.
 
 ## FACTS AND SAFETY (Atlas)
 - Two sources for every claim: USDA/FSIS, FDA, university food science or extension, peer-reviewed papers, Serious Eats, Cook's Illustrated, maker manuals.
-- A video that cooks meat, poultry, fish, eggs or leftovers shows the USDA safe temperature on screen and in the caption (whole beef, pork, veal and lamb 145°F with a 3 minute rest; ground meat 160°F; poultry 165°F; fish 145°F; check each time). If a pan shot shows steak below 145°F, say so honestly; never call it USDA-safe.
+- A video that cooks meat, poultry, fish, eggs or leftovers gives the USDA safe temperature in the caption and YouTube text, not in the voice (Kai: no temperatures, keep it simple) (whole beef, pork, veal and lamb 145°F with a 3 minute rest; ground meat 160°F; poultry 165°F; fish 145°F; check each time). If a pan shot shows steak below 145°F, say so honestly; never call it USDA-safe.
 - Hot oil, grease fires, pressure cookers, canning, raw flour and garlic in oil: give the safety rule out loud, or pick another subject. Never a stunt to copy.
 - No health, diet, weight, calorie or "toxic" claims. No brand names or logos.
 
@@ -59,7 +59,7 @@ STRANGER TEST: would someone who never cooks still want the answer?
 
 ## THE GATE
 - SCOUT, HUNTER, ATLAS and AUDREY work as in playbooks/short.md, THE DEPARTMENT. Tell each this is Chef Knife and give them this file.
-- AUDREY, every round: a fresh agent with the contact sheet (16-24 frames), transcript with timings, loudness and shot list. Scores 1-10: niche, engagement, polish, human. All 8 or more (Kai). She also answers: does the food look real and good? Can a first-time viewer name every shot? With the sound off, could you mistake it for our last three?
+- AUDREY, every round: a fresh agent with the contact sheet (16-24 frames), transcript with timings, loudness and shot list. Scores 1-10: niche, engagement, polish, human. All 8 or more (Kai). She also answers: does the food look good, in our cartoon style? Can a first-time viewer name every shot? With the sound off, could you mistake it for our last three?
 - ATLAS last: script, every label, captions, title, sources. Only the word APPROVED passes.
 
 ## FINISH

@@ -2,5 +2,5 @@
  "approved": false,
  "paused": false,
  "long_anchor": null,
- "note": "approved = Kai watched the first video in chat and said yes. Until then finished videos wait as 'ready' and nothing posts. long_anchor = date of the first long video; then every other day."
+ "note": "ANY CHAT: when Kai says yes to the cartoon samples, set approved true and long_anchor to the date two days later, push, run chef-knife-next.yml with dry_run=false. That starts everything; build no other schedule (Kai, Jan 1, 2027, 6:53 PM: four Shorts a day at 12 AM, 6 AM, 12 PM, 6 PM and a long video every other day; it replaced Tue/Thu/Sat). approved = his yes. Until then finished videos wait as 'ready' and nothing posts. long_anchor = date of the first long video; then every other day."
 }

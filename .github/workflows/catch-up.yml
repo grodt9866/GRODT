@@ -32,6 +32,11 @@ jobs:
           BW_OFF: ${{ vars.BW_ACTIONS_OFF }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: python3 tools/catch-up/catch_up.py
+      # Chef Knife has its own schedule; GitHub often skips its timer, so this wakes it (no Claude usage, does nothing until approved)
+      - name: Wake Chef Knife
+        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run chef-knife-next.yml -R "$GITHUB_REPOSITORY" --ref main -f dry_run=false || true
       # yt_guard.py (Buffer rebooking) is off since Dec 30, 2026: Buffer stopped automatic YouTube posts on Free, so it could only fail.
       # Both brands use the YouTube Studio queue now (tools/yt-studio/README.md).
       # TikTok is shop videos only (Kai, Jan 1, 2027): saves any normal video still queued for TikTok in Buffer as a draft.

@@ -3,7 +3,7 @@
 name: Chef Knife next
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "11,41 * * * *"   # GitHub skips many of these; catch-up.yml and every finished video wake it too
   workflow_dispatch:
     inputs:
       dry_run: {description: "Check only", type: boolean, default: true}
