@@ -1,16 +1,17 @@
 {
  "about": "Kai posts these shop videos by hand (Jan 1, 2027: 'For the next two videos you will send them to me and call me when to post them and I will'). left = how many are still to be handed over. ready = handed over, waiting for the call. called = call placed. See README, KAI POSTS THE NEXT TWO.",
  "left": 1,
- "ready": [
+ "ready": [],
+ "called": [
   {
    "slot": "2027-01-01 6PM",
    "product": "SEESE Adjustable Nail Puller Hammer",
    "product_id": "1731235313442001226",
    "url": "https://raw.githubusercontent.com/grodt9866/grodt/tiktok-reserve/shop-hammer.mp4",
    "caption": "Nail stuck in a gap your hammer can't reach? 🔨 The claw on this one turns to 4 positions, so it drops in, hooks the nail and rocks it out. 16 oz forged steel nail puller hammer, 17% off right now. Wear safety glasses when you pull nails. Sale can change.\n#ad #hammer #tools #carpentry #diy\nMusic: \"Groove Grove\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
-   "score": 7.1
+   "score": 7.1,
+   "called": "not called: Kai said at 5:51 PM it is already posted"
   }
  ],
- "called": [],
  "precheck": []
 }
