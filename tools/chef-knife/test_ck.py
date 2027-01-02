@@ -48,6 +48,18 @@ class Schedule(unittest.TestCase):
         self.assertIn("Audrey: every score must be 8 or more", ck.problems("CK-2027-01-04-00", m))
         self.assertIn("missing thumbnail", ck.problems("CK-2027-01-04-long", m))
 
+    def test_watchdog(self):
+        s = lambda h: ck.at(dt.date(2027, 1, 3), h).isoformat()
+        posts = {"a": {"state": "scheduled", "slot": s(6)}}
+        live = [{"status": "sent", "dueAt": "2027-01-03T13:00:00Z"}, {"status": "sent", "dueAt": "2027-01-04T01:00:00Z"}]
+        self.assertEqual(ck.check_slots(posts, {"long_anchor": None}, live, T, []), ["Sun 12 PM: nothing went live on TikTok"])
+        self.assertEqual(ck.check_slots({}, {"long_anchor": None}, [], T, []), [])
+        self.assertIn("Sun: no long video was ready", ck.check_slots(posts, {"long_anchor": "2027-01-03"}, live, T, []))
+
+    def test_views(self):
+        self.assertEqual(ck.views({"metrics": [{"type": "views", "value": 1200}]}), 1200)
+        self.assertIsNone(ck.views({"metrics": None}))
+
 
 if __name__ == "__main__":
     unittest.main()

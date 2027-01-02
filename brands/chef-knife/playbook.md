@@ -12,7 +12,7 @@ WHAT IT IS: "What's really happening inside your food 🔪". Realistic 3D cutawa
 
 ## ORDER OF WORK
 `CK` = `python3 $GITHUB_WORKSPACE/tools/chef-knife/ck.py`, `AUD` = the private audrey clone, `$ID` = this video's id (`CK-<date>-<00|06|12|18|long>`; its date and hour are when it goes live).
-1. Look at `$CK status` (subjects already done) and the newest `brands/chef-knife/notes.md` lines. Look at the last run of this same id or a dead "making" one whose time has passed: `gh run list --workflow chef-knife.yml`, `gh run download` its files. A finished mp4 there is continued, never started over.
+1. Look at `$CK status` (subjects already done), the newest `brands/chef-knife/notes.md` lines, and from our helper jobs, if they exist: `$AUD/brands/chef-knife/feedback/latest.md` (Audrey: apply every item), the newest `reports/metric/*.md` ("Tomorrow") and `knowledge/hook-patterns.md` (give it to Hunter). Look at the last run of this same id or a dead "making" one whose time has passed: `gh run list --workflow chef-knife.yml`, `gh run download` its files. A finished mp4 there is continued, never started over.
 2. SCOUT picks the subject, then `$CK claim $ID "<subject>"`. TAKEN = next subject. STOP = make nothing and end.
 3. Facts, Atlas pre-check and Hunter. 4. Script, originality check, voice. 5. Build, stills, render. 6. Audrey rounds. 7. Atlas final. 8. FINISH.
 Save after EVERY finished render: mp4, script, scene source, captions and Audrey's notes to `$ARTIFACT_DIR`.

@@ -1,0 +1,127 @@
+# Chef Knife's helper jobs, the same ones Benchwarmer has (Kai, Jan 1, 2027: "make all the schedualed tasks to match the other accounts", "make sure they all run the same but different content").
+# watchdog and milestones are plain code (no Claude usage). audrey, metric and hunter use Claude. None of them can post: only ck.py's read-only commands see the Buffer key.
+# TikTok retry and catch-up are built into chef-knife-next.yml. Everything here sleeps until Kai approves the first video and it is live.
+name: Chef Knife team
+run-name: "Chef Knife team: ${{ inputs.job || github.event.schedule }}"
+on:
+  schedule:   # Denver winter (MST) / summer (MDT) pairs, as in benchwarmer.yml
+    - cron: "54 16,19 * * *"   # watchdog (MST)
+    - cron: "54 1 * * *"       # watchdog (MST)
+    - cron: "54 15,18 * * *"   # watchdog (MDT)
+    - cron: "54 0 * * *"       # watchdog (MDT)
+    - cron: "24 2 * * *"       # milestones (MST)
+    - cron: "24 1 * * *"       # milestones (MDT)
+    - cron: "10 7 * * *"       # audrey, midnight (MST)
+    - cron: "10 6 * * *"       # audrey (MDT)
+    - cron: "15 6 * * *"       # metric, 11:15 PM (MST)
+    - cron: "15 5 * * *"       # metric (MDT)
+    - cron: "27 2 * * 3,6"     # hunter, Tue + Fri evening (MST)
+    - cron: "27 1 * * 3,6"     # hunter (MDT)
+  workflow_dispatch:
+    inputs:
+      job: {type: choice, options: [watchdog, milestones, audrey, metric, hunter], default: watchdog}
+permissions:
+  contents: read
+  id-token: write
+concurrency: {group: "chef-knife-team-${{ inputs.job || github.event.schedule }}", cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - name: Pick the job
+        id: pick
+        env: {SCHED: "${{ github.event.schedule }}", IN: "${{ inputs.job }}"}
+        run: |
+          set -eu
+          JOB="$IN"; OFF=""
+          case "$SCHED" in
+            "54 16,19 * * *"|"54 1 * * *") JOB=watchdog; OFF=-0700 ;;
+            "54 15,18 * * *"|"54 0 * * *") JOB=watchdog; OFF=-0600 ;;
+            "24 2 * * *") JOB=milestones; OFF=-0700 ;;
+            "24 1 * * *") JOB=milestones; OFF=-0600 ;;
+            "10 7 * * *") JOB=audrey; OFF=-0700 ;;
+            "10 6 * * *") JOB=audrey; OFF=-0600 ;;
+            "15 6 * * *") JOB=metric; OFF=-0700 ;;
+            "15 5 * * *") JOB=metric; OFF=-0600 ;;
+            "27 2 * * 3,6") JOB=hunter; OFF=-0700 ;;
+            "27 1 * * 3,6") JOB=hunter; OFF=-0600 ;;
+          esac
+          GO=true
+          if [ -n "$OFF" ] && [ "$(TZ=America/Denver date +%z)" != "$OFF" ]; then echo "Other season's start."; GO=false
+          elif ! python3 -B tools/chef-knife/ck.py ready-for-team; then echo "Nothing is live yet; sleeping."; GO=false; fi
+          CL=false; case "$JOB" in audrey|metric|hunter) CL=$GO ;; esac
+          { echo "go=$GO"; echo "claude=$CL"; echo "job=$JOB"; if [ "$JOB" = audrey ]; then echo "model=claude-opus-5-5"; else echo "model=claude-sonnet-5-5"; fi
+            echo "prompt<<CK_EOF"
+            echo "You are running Chef Knife's helper job \"$JOB\" in GitHub Actions. Denver time now: $(TZ=America/Denver date '+%a %Y-%m-%d %H:%M')."
+            echo "HEADLESS RULE: the job ends the moment you end your turn. Start every Agent call with run_in_background: false and never end with something still running."
+            echo "Read \$GITHUB_WORKSPACE/brands/chef-knife/team.md in full and do the \"$JOB\" section. Our numbers are in \$NUMBERS. Write only under \$AUD/brands/chef-knife/. Never post, schedule, edit or delete anything on any platform."
+            echo "CK_EOF"; } >> "$GITHUB_OUTPUT"
+          { echo "AUD=$GITHUB_WORKSPACE/.ck-audrey"; echo "NUMBERS=$RUNNER_TEMP/numbers.json"; echo "SUMMARY_FILE=$RUNNER_TEMP/summary.md"; echo "NOTIFY_FILE=$RUNNER_TEMP/notify.md"; echo "JOB=$JOB"; } >> "$GITHUB_ENV"
+          : > "$RUNNER_TEMP/summary.md"; : > "$RUNNER_TEMP/notify.md"
+      - uses: actions/checkout@v4
+        if: steps.pick.outputs.go == 'true'
+        with: {repository: grodt9866/audrey, token: "${{ secrets.AUDREY_REPO_TOKEN }}", path: .ck-audrey, fetch-depth: 1}
+      - name: Read our posts (read only)
+        if: steps.pick.outputs.go == 'true'
+        env: {CK_BUFFER_API_KEY: "${{ secrets.CK_BUFFER_API_KEY }}"}
+        run: |
+          set -eu
+          CK="python3 -B tools/chef-knife/ck.py"
+          case "$JOB" in
+            watchdog) $CK watchdog > out.txt || cp out.txt "$NOTIFY_FILE"; cat out.txt ;;
+            milestones) $CK milestones "$AUD/brands/chef-knife/data/milestones.json" > out.txt || cp out.txt "$NOTIFY_FILE"; cat out.txt ;;
+            *) $CK numbers "$NUMBERS" ;;
+          esac
+      - name: Set up tools
+        if: steps.pick.outputs.claude == 'true'
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq >/dev/null
+          pip install -q --break-system-packages faster-whisper
+      - name: Clean the Claude token
+        if: steps.pick.outputs.claude == 'true'
+        env: {RAW: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
+        run: |
+          T=$(printf '%s' "$RAW" | tr -d '[:space:]'); echo "::add-mask::$T"; echo "CK_CLAUDE_TOKEN=$T" >> "$GITHUB_ENV"
+      - name: Check the API key
+        if: steps.pick.outputs.claude == 'true'
+        if: steps.pick.outputs.claude == 'true'
+        env: {RAWKEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+        run: |
+          # Dec 20, 2026: use the API key only if it is one clean key; otherwise fall back to Kai's plan so jobs never break.
+          # Kai, Dec 20, 2026: "use my 500 claude limit" -> run on his Claude plan, not the API key (console has no credit).
+          # To switch back to the API key later, set USE_API_KEY=yes here.
+          USE_API_KEY=no
+          [ "$USE_API_KEY" = yes ] || RAWKEY=""
+          K=$(printf '%s' "$RAWKEY" | tr -d '[:space:]')
+          if printf '%s' "$K" | grep -Eq '^sk-ant-[A-Za-z0-9_-]{60,200}$'; then
+            echo "::add-mask::$K"; echo "CLEAN_API_KEY=$K" >> "$GITHUB_ENV"; echo "Using the API key (off Kai's weekly limit)."
+          else
+            [ -n "$RAWKEY" ] && echo "::warning::ANTHROPIC_API_KEY is not a single valid key, so this run uses Kai's plan instead."
+            echo "CLEAN_API_KEY=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run Claude
+        if: steps.pick.outputs.claude == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ env.CLEAN_API_KEY }}
+          claude_code_oauth_token: ${{ env.CLEAN_API_KEY == '' && env.CK_CLAUDE_TOKEN || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: ${{ steps.pick.outputs.prompt }}
+          claude_args: >-
+            --model ${{ steps.pick.outputs.model }}
+            --permission-mode bypassPermissions
+            --max-turns 200
+      - name: Save the notes
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          cd "$AUD"; git config user.name "Chef Knife agents"; git config user.email "noreply@anthropic.com"
+          git add brands/chef-knife; git diff --cached --quiet || { git commit -qm "Chef Knife: $JOB"; for i in 1 2 3 4; do git push -q && break; sleep 5; git pull -q --rebase --autostash; done; }
+      - name: Report (GitHub emails Kai when something needs him)
+        if: always() && steps.pick.outputs.go == 'true'
+        run: |
+          { echo "## Chef Knife $JOB"; cat "$SUMMARY_FILE" "$NOTIFY_FILE"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -s "$NOTIFY_FILE" ]; then exit 1; fi

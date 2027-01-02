@@ -6,6 +6,10 @@ Kai: "post four videos a day ... 12 AM 6 AM, 12 PM 6 PM" and "a long video every
   ck.py finish <ID> <meta.json>  a finished, approved-by-Audrey video becomes "ready" (see playbook, FINISH)
   ck.py next                     the only publisher: posts what is ready, then starts the videos that are missing
   ck.py status                   prints the log
+  ck.py ready-for-team           exit 0 once Kai approved and something is live (the helper jobs sleep until then)
+  ck.py watchdog                 problems with slots that should be live (exit 1 if any)
+  ck.py numbers <out.json>       read only: our videos of the last 8 days with Buffer's numbers
+  ck.py milestones <state.json>  view milestones, each told once (exit 1 when there is a new one)
 One file per video in brands/chef-knife/posts/. States: making -> ready -> posting -> scheduled (Shorts) or queued (long).
 Env for next: GH_TOKEN, REPO, CK_BUFFER_API_KEY, DRY_RUN=true to only print."""
 import datetime as dt, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
@@ -238,9 +242,9 @@ class Buffer:
             raise RuntimeError(f"{name}: {txt[:400]}")
         return json.JSONDecoder().raw_decode(txt.strip())[0]
 
-    def posts(self):
-        d = self.tool("list_posts", {"organizationId": ORG, "channelIds": [TIKTOK], "first": 100,
-                                     "dueAt": {"start": (now() - dt.timedelta(days=3)).isoformat(), "end": (now() + dt.timedelta(days=20)).isoformat()}})
+    def posts(self, back=3, metrics=False):
+        d = self.tool("list_posts", {"organizationId": ORG, "channelIds": [TIKTOK], "first": 100, **({"includeMetrics": True} if metrics else {}),
+                                     "dueAt": {"start": (now() - dt.timedelta(days=back)).isoformat(), "end": (now() + dt.timedelta(days=20)).isoformat()}})
         edges = d.get("edges") if "edges" in d else (d.get("posts") or {}).get("edges")
         if edges is None:
             raise RuntimeError("could not read Buffer's list; posting nothing")
@@ -369,6 +373,70 @@ def publish(dry):
     return posts, bad
 
 
+def live_slots(posts, t):
+    """Slots already past, from the first video we ever posted."""
+    return sorted(p["slot"] for p in posts.values() if p.get("slot") and p["state"] == "scheduled" and dt.datetime.fromisoformat(p["slot"]) <= t)
+
+
+def check_slots(posts, ctl, live, t, waiting):
+    """What a viewer would notice: an empty slot, a failed post, a YouTube video still waiting on the Mac."""
+    old, out = live_slots(posts, t), []
+    first = dt.datetime.fromisoformat(old[0]) if old else None
+    sent = [dt.datetime.fromisoformat((x.get("dueAt") or x.get("sentAt")).replace("Z", "+00:00")) for x in live if x["status"] == "sent"]
+    for s in slots(t - dt.timedelta(hours=14), 14):
+        if first and first <= s <= t - dt.timedelta(minutes=40) and not any(abs(x - s) < dt.timedelta(minutes=30) for x in sent):
+            out.append(f"{s:%a %I %p}: nothing went live on TikTok")
+    if sum(x["status"] == "error" for x in live) >= 2:
+        out.append("TikTok refused 2 or more videos in the last 3 days")
+    for d in long_days(ctl["long_anchor"], t - dt.timedelta(hours=14), 14) if ctl.get("long_anchor") else []:
+        if posts.get(f"CK-{d}-long", {}).get("state") != "queued":
+            out.append(f"{d:%a}: no long video was ready")
+    late = [n for n, g in waiting if dt.datetime.fromisoformat(g) < t - dt.timedelta(hours=26)]
+    if late:
+        out.append(f"{len(late)} YouTube video(s) still waiting for the Mac. Keep Chrome open on the Mac at 7:09 PM")
+    return out
+
+
+def watchdog():
+    q = [(f.name, json.loads(f.read_text()).get("go_live")) for f in QUEUE.glob("ck-*.json")]
+    bad = check_slots(load(), control(), Buffer().posts(), now(), [x for x in q if x[1]])
+    print("\n".join("Chef Knife: " + b for b in bad) or "Chef Knife: every slot is live.")
+    if bad:
+        sys.exit(1)
+
+
+def metric_rows():
+    by = {p.get("buffer"): p for p in load().values()}
+    return [{**{k: by.get(x["id"], {}).get(k) for k in ("id", "topic", "format", "family", "seconds", "audrey", "slot")}, "buffer": x["id"], "status": x["status"], "sent": x.get("sentAt"),
+             "link": x.get("externalLink"), "metrics": x.get("metrics"), "metrics_at": x.get("metricsUpdatedAt")} for x in Buffer().posts(8, True)]
+
+
+def views(row):
+    """Buffer gives metrics as a list of {type or name, value}, or as a plain object. None = not available, never a guess."""
+    m = row.get("metrics")
+    for x in m if isinstance(m, list) else [{"type": k, "value": v} for k, v in (m or {}).items()]:
+        if str(x.get("type") or x.get("name") or "").lower() in ("views", "view", "plays", "video_views", "videoviews") and isinstance(x.get("value"), (int, float)):
+            return int(x["value"])
+    return None
+
+
+def milestones(path):
+    f = Path(path)
+    told = json.loads(f.read_text()) if f.exists() else {}
+    new = []
+    for r in metric_rows():
+        v, had = views(r), told.get(r["buffer"], 0)
+        top = max([m for m in (1000, 10000, 50000, 100000, 500000, 1000000) if v and v >= m], default=0)
+        if top > had:
+            told[r["buffer"]] = top
+            new.append(f"\U0001F389 Chef Knife: \"{r['topic']}\" passed {top:,} views on TikTok {r['link'] or ''}")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(told, indent=1) + "\n")
+    print("\n".join(new) or "No new milestone.")
+    if new:
+        sys.exit(1)
+
+
 def next_up():
     dry, repo = os.environ.get("DRY_RUN") == "true", os.environ["REPO"]
     if not dry:
@@ -404,4 +472,8 @@ if __name__ == "__main__":
     elif a == ["status"]:
         for k, p in load().items():
             print(k, p["state"], p.get("slot", ""), "|", p.get("topic", ""))
+    elif a == ["ready-for-team"]: sys.exit(0 if control()["approved"] and not control()["paused"] and live_slots(load(), now()) else 1)
+    elif a == ["watchdog"]: watchdog()
+    elif a[:1] == ["numbers"] and len(a) == 2: Path(a[1]).write_text(json.dumps(metric_rows(), indent=1, ensure_ascii=False))
+    elif a[:1] == ["milestones"] and len(a) == 2: milestones(a[1])
     else: sys.exit(__doc__)
