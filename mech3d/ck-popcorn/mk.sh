@@ -1,0 +1,1 @@
+cd /home/claude/saw/three; { cat part1.js; cat part2.js; } > pc.js; sed -i "0,/^const PC=/s//const Mx=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new V3(),Sc=new V3();\nconst PC=/" pc.js; npx esbuild pc.js --bundle --format=iife --outfile=pc.bundle.js --log-level=error
