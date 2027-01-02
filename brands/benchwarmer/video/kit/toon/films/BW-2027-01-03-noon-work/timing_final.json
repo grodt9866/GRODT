@@ -1,0 +1,500 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "text": "Can you believe the Packers are the only undefeated team about to miss the playoffs? He swears it's never their fault. It's the coach, the O line, or the refs.",
+   "start": 0.3,
+   "end": 11.196
+  },
+  {
+   "i": 1,
+   "text": "Last month they were up thirty to thirteen on the Bills, and they still choked. Then they lost to the Bears on Christmas.",
+   "start": 11.928,
+   "end": 19.013
+  },
+  {
+   "i": 2,
+   "text": "And this is pretty common. Up ten on the Bears, and lost. Up fifteen on the Bears in the playoffs, and lost again.",
+   "start": 19.739,
+   "end": 28.228
+  },
+  {
+   "i": 3,
+   "text": "Eight and seven, and it's still the refs' fault. Send this to a Packers fan. Follow for more.",
+   "start": 28.893,
+   "end": 35.3
+  }
+ ],
+ "words": [
+  {
+   "w": "Can",
+   "t": 0.3,
+   "line": 0
+  },
+  {
+   "w": "you",
+   "t": 0.38,
+   "line": 0
+  },
+  {
+   "w": "believe",
+   "t": 0.5,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 0.76,
+   "line": 0
+  },
+  {
+   "w": "Packers",
+   "t": 1.0,
+   "line": 0
+  },
+  {
+   "w": "are",
+   "t": 1.22,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 1.56,
+   "line": 0
+  },
+  {
+   "w": "only",
+   "t": 1.66,
+   "line": 0
+  },
+  {
+   "w": "undefeated",
+   "t": 2.0,
+   "line": 0
+  },
+  {
+   "w": "team",
+   "t": 2.54,
+   "line": 0
+  },
+  {
+   "w": "about",
+   "t": 2.96,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "t": 3.22,
+   "line": 0
+  },
+  {
+   "w": "miss",
+   "t": 3.4,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 3.6,
+   "line": 0
+  },
+  {
+   "w": "playoffs?",
+   "t": 3.76,
+   "line": 0
+  },
+  {
+   "w": "He",
+   "t": 5.169,
+   "line": 0
+  },
+  {
+   "w": "swears",
+   "t": 5.249,
+   "line": 0
+  },
+  {
+   "w": "it's",
+   "t": 5.709,
+   "line": 0
+  },
+  {
+   "w": "never",
+   "t": 5.909,
+   "line": 0
+  },
+  {
+   "w": "their",
+   "t": 6.149,
+   "line": 0
+  },
+  {
+   "w": "fault.",
+   "t": 6.349,
+   "line": 0
+  },
+  {
+   "w": "It's",
+   "t": 7.554,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 7.694,
+   "line": 0
+  },
+  {
+   "w": "coach,",
+   "t": 7.794,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 8.454,
+   "line": 0
+  },
+  {
+   "w": "O",
+   "t": 9.08,
+   "line": 0
+  },
+  {
+   "w": "line,",
+   "t": 9.24,
+   "line": 0
+  },
+  {
+   "w": "or",
+   "t": 10.4,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "t": 10.5,
+   "line": 0
+  },
+  {
+   "w": "refs.",
+   "t": 10.64,
+   "line": 0
+  },
+  {
+   "w": "Last",
+   "t": 11.928,
+   "line": 1
+  },
+  {
+   "w": "month",
+   "t": 12.032,
+   "line": 1
+  },
+  {
+   "w": "they",
+   "t": 12.452,
+   "line": 1
+  },
+  {
+   "w": "were",
+   "t": 12.612,
+   "line": 1
+  },
+  {
+   "w": "up",
+   "t": 12.732,
+   "line": 1
+  },
+  {
+   "w": "thirty",
+   "t": 12.852,
+   "line": 1
+  },
+  {
+   "w": "to",
+   "t": 13.132,
+   "line": 1
+  },
+  {
+   "w": "thirteen",
+   "t": 13.332,
+   "line": 1
+  },
+  {
+   "w": "on",
+   "t": 13.852,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 14.052,
+   "line": 1
+  },
+  {
+   "w": "Bills,",
+   "t": 14.172,
+   "line": 1
+  },
+  {
+   "w": "and",
+   "t": 14.752,
+   "line": 1
+  },
+  {
+   "w": "they",
+   "t": 15.403,
+   "line": 1
+  },
+  {
+   "w": "still",
+   "t": 15.503,
+   "line": 1
+  },
+  {
+   "w": "choked.",
+   "t": 15.783,
+   "line": 1
+  },
+  {
+   "w": "Then",
+   "t": 17.072,
+   "line": 1
+  },
+  {
+   "w": "they",
+   "t": 17.112,
+   "line": 1
+  },
+  {
+   "w": "lost",
+   "t": 17.252,
+   "line": 1
+  },
+  {
+   "w": "to",
+   "t": 17.492,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "t": 17.712,
+   "line": 1
+  },
+  {
+   "w": "Bears",
+   "t": 17.792,
+   "line": 1
+  },
+  {
+   "w": "on",
+   "t": 18.012,
+   "line": 1
+  },
+  {
+   "w": "Christmas.",
+   "t": 18.292,
+   "line": 1
+  },
+  {
+   "w": "And",
+   "t": 19.739,
+   "line": 2
+  },
+  {
+   "w": "this",
+   "t": 19.818,
+   "line": 2
+  },
+  {
+   "w": "is",
+   "t": 19.918,
+   "line": 2
+  },
+  {
+   "w": "pretty",
+   "t": 20.058,
+   "line": 2
+  },
+  {
+   "w": "common.",
+   "t": 20.238,
+   "line": 2
+  },
+  {
+   "w": "Up",
+   "t": 21.569,
+   "line": 2
+  },
+  {
+   "w": "ten",
+   "t": 21.589,
+   "line": 2
+  },
+  {
+   "w": "on",
+   "t": 21.829,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 21.969,
+   "line": 2
+  },
+  {
+   "w": "Bears,",
+   "t": 22.089,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "t": 22.309,
+   "line": 2
+  },
+  {
+   "w": "lost.",
+   "t": 23.394,
+   "line": 2
+  },
+  {
+   "w": "Up",
+   "t": 24.673,
+   "line": 2
+  },
+  {
+   "w": "fifteen",
+   "t": 24.753,
+   "line": 2
+  },
+  {
+   "w": "on",
+   "t": 25.193,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 25.413,
+   "line": 2
+  },
+  {
+   "w": "Bears",
+   "t": 25.513,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "t": 25.713,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t": 25.913,
+   "line": 2
+  },
+  {
+   "w": "playoffs,",
+   "t": 25.993,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "t": 26.353,
+   "line": 2
+  },
+  {
+   "w": "lost",
+   "t": 27.446,
+   "line": 2
+  },
+  {
+   "w": "again.",
+   "t": 27.646,
+   "line": 2
+  },
+  {
+   "w": "Eight",
+   "t": 28.893,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "t": 28.991,
+   "line": 3
+  },
+  {
+   "w": "seven,",
+   "t": 29.151,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "t": 30.155,
+   "line": 3
+  },
+  {
+   "w": "it's",
+   "t": 30.395,
+   "line": 3
+  },
+  {
+   "w": "still",
+   "t": 30.555,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t": 30.795,
+   "line": 3
+  },
+  {
+   "w": "refs'",
+   "t": 30.955,
+   "line": 3
+  },
+  {
+   "w": "fault.",
+   "t": 31.455,
+   "line": 3
+  },
+  {
+   "w": "Send",
+   "t": 31.675,
+   "line": 3
+  },
+  {
+   "w": "this",
+   "t": 32.697,
+   "line": 3
+  },
+  {
+   "w": "to",
+   "t": 32.917,
+   "line": 3
+  },
+  {
+   "w": "a",
+   "t": 33.037,
+   "line": 3
+  },
+  {
+   "w": "Packers",
+   "t": 33.137,
+   "line": 3
+  },
+  {
+   "w": "fan.",
+   "t": 33.297,
+   "line": 3
+  },
+  {
+   "w": "Follow",
+   "t": 34.7,
+   "line": 3
+  },
+  {
+   "w": "for",
+   "t": 34.7,
+   "line": 3
+  },
+  {
+   "w": "more.",
+   "t": 34.9,
+   "line": 3
+  }
+ ]
+}

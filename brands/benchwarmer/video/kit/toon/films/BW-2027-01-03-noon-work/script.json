@@ -1,0 +1,108 @@
+{
+ "brand": "BENCHWARMER",
+ "date": "2027-01-03",
+ "slot": "noon",
+ "series": "Team Slander",
+ "pillar": "ENTERTAINMENT",
+ "look": {
+  "opening": "a proud fan holding a homemade banner, mid-brag",
+  "setting": "a cluttered Green Bay garage workshop in winter",
+  "light": "indoor lamp",
+  "camera": "quick cuts",
+  "music": "goofy sneaky pizzicato"
+ },
+ "name": "Packers",
+ "title": "Packers: The Only Undefeated Team About to Miss the Playoffs",
+ "hook": "Can you believe the Packers are the only undefeated team about to miss the playoffs?",
+ "lines": [
+  "Can you believe the Packers are the only undefeated team about to miss the playoffs? He swears it's never their fault. It's the coach, the O line, or the refs.",
+  "Last month they were up thirty to thirteen on the Bills, and they still choked. Then they lost to the Bears on Christmas.",
+  "And this is pretty common. Up ten on the Bears, and lost. Up fifteen on the Bears in the playoffs, and lost again.",
+  "Eight and seven, and it's still the refs' fault. Send this to a Packers fan. Follow for more."
+ ],
+ "pauses": [
+  0.7,
+  0.7,
+  0.8
+ ],
+ "narration": "Can you believe the Packers are the only undefeated team about to miss the playoffs? He swears it's never their fault. It's the coach, the O line, or the refs. Last month they were up thirty to thirteen on the Bills, and they still choked. Then they lost to the Bears on Christmas. And this is pretty common. Up ten on the Bears, and lost. Up fifteen on the Bears in the playoffs, and lost again. Eight and seven, and it's still the refs' fault. Send this to a Packers fan. Follow for more.",
+ "scenes": [
+  {
+   "t": "line 0",
+   "vo": "Can you believe the Packers are the only undefeated team about to miss the playoffs? He swears it's never their fault. It's the coach, the O line, or the refs.",
+   "visual": "Frame 0: garage workshop, warm lamp. He proudly holds a homemade UNDEFEATED banner; behind him a garage scoreboard reads 8-7. Cut: he writes COACH, O LINE, REFS on a whiteboard, one per word",
+   "on_screen": "UNDEFEATED? 8-7"
+  },
+  {
+   "t": "line 1",
+   "vo": "Last month they were up thirty to thirteen on the Bills, and they still choked. Then they lost to the Bears on Christmas.",
+   "visual": "Kitchen TV 30-13 then LOST stamp. Cut: Christmas living room repainted warm (wallpaper, fireplace, stockings, tree), Packers jersey, head in hands, BEARS WIN card",
+   "on_screen": "UP 30-13 / LOST"
+  },
+  {
+   "t": "line 2",
+   "vo": "And this is pretty common. Up ten on the Bears, and lost. Up fifteen on the Bears in the playoffs, and lost again.",
+   "visual": "Snowy backyard: scoreboard shows CHOKED with a tally mark on 'pretty common', then UP 10 -> LOST, UP 15 (PLAYOFFS) -> LOST AGAIN; excuse signs pile up",
+   "on_screen": "UP 10 / UP 15"
+  },
+  {
+   "t": "line 3",
+   "vo": "Eight and seven, and it's still the refs' fault. Send this to a Packers fan. Follow for more.",
+   "visual": "Back in the garage, the UNDEFEATED banner droops to reveal 8-7; he points at a referee who shrugs. Share line, end card FOLLOW FOR MORE",
+   "on_screen": "8-7"
+  }
+ ],
+ "caption": "Undefeated... at 8-7. Up 30-13 on the Bills, and they still choked. Lost to the Bears on Christmas. But sure, it's the refs. 🧀\nCoach, O line or refs: who's really to blame? 👇\nSend this to a Packers fan.\nA new record or football story every day.",
+ "hashtags": [
+  "#packers",
+  "#gopackgo",
+  "#nfl",
+  "#football",
+  "#nflmemes"
+ ],
+ "post_time": "TT 12:00",
+ "factual": true,
+ "sources": [
+  {
+   "claim": "Dec 13, 2026: Packers led Bills 30-13 (third quarter), lost 40-37",
+   "url": "https://buffalobills.com/news/bills-40-packers-37-final-score-recap-highlights",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "Packers led 30-13 in the third quarter, Bills won 40-37",
+   "url": "https://www.adn.com/sports/national-sports/2026/12/13/josh-allen-rallies-bills-from-17-point-deficit-for-40-37-win-over-packers/",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "Dec 25, 2026: Bears 21, Packers 19; Packers 8-7",
+   "url": "https://www.chicagobears.com/news/game-recap-bears-take-down-packers-in-christmas-day-showdown",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "lost 21-19 to the Bears on Christmas; slim playoff path",
+   "url": "https://www.si.com/nfl/packers/onsi/packers-have-exactly-one-impossible-path-to-playoffs-after-christmas-disasters",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "Dec 20, 2025: led Bears 16-6 late, lost 22-16 in OT",
+   "url": "https://www.fox6now.com/sports/green-bay-packers-score-bears-122025.amp",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "Jan 10, 2026 Wild Card: led Bears 21-6 entering the fourth, lost 31-27",
+   "url": "https://www.cbsnews.com/chicago/news/bears-win-wild-card-playoff-game-27-31-against-packers",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "Wild Card: Bears rally in fourth quarter to beat Packers 31-27",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bears-rally-again-in-fourth-quarter-to-beat-packers-31-27",
+   "checked": "2027-01-02"
+  },
+  {
+   "claim": "Packers 8-7, not eliminated; next game Mon Jan 4 vs Houston",
+   "url": "https://fox6now.com/sports/can-packers-make-playoffs-2026",
+   "checked": "2027-01-02"
+  }
+ ],
+ "product": null
+}
