@@ -1,0 +1,1 @@
+cd /home/claude/saw/three; npx esbuild ct.js --bundle --format=iife --outfile=ct.bundle.js --log-level=error; rm -rf $2; PAGE=$1 node rend.mjs "$2" snap "${@:5}" 2>&1 | grep -v -E 'GL Driver|PCFSoft'; cd $2; ffmpeg -v error -y -pattern_type glob -i '*.jpg' -vf "scale=$3:-1,tile=$4" -frames:v 1 ../sheet.jpg
