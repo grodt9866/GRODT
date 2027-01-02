@@ -844,6 +844,33 @@
    "narration": "Can't find where that leak's coming from? / Six seventy-five lumens, right on it. / Two-pack, under forty dollars. Tap the link below. (voice3.wav, 7.71 s)",
    "first_try": null,
    "result": "NOT SCHEDULED. Jan 1 9:24 AM run: Studio Posts shows nothing scheduled; Fri Jan 1 6 PM shop slot EMPTY (3D stand-in via fallback.py). Flow 4 credits, no clip possible; no free fix left (WARSUN takes 1-2 and SILIGUN cut banned; SILIGUN sold out again). Free prep: WARSUN take 3 new3.json (sideways step, no push-in, still11c 7.1 passed) and voice3.wav. Stopped: credits under 24 and no free fix left. Next run (10:24 PM): WARSUN take 3 for Sat Jan 2 6 PM."
+  },
+  {
+   "motion": "3D explainer",
+   "music": "Groove Grove, Kevin MacLeod, CC BY 4.0",
+   "date": "2027-01-01",
+   "slot": "6PM",
+   "product": "SEESE Adjustable Nail Puller Hammer",
+   "product_id": "1731235313442001226",
+   "price": "17% off shown to everyone",
+   "hook": "Your hammer can't reach this nail",
+   "audrey": 7.1,
+   "motion_check": "PASS 96%",
+   "result": "POSTED by Kai 5:47 PM with NO description; caption edit suggested. Lesson: hide the handle from passing through boards, slide nails out before they drop"
+  },
+  {
+   "motion": "3D explainer",
+   "music": "Daily Beetle, Kevin MacLeod, CC BY 4.0",
+   "date": "2027-01-02",
+   "slot": "6AM",
+   "product": "SEESE Ratchet Magnetic Screwdriver Set (24 in 1)",
+   "product_id": "1729776264015417674",
+   "price": "no discount shown, no percent tag",
+   "hook": "This little key is why furniture takes all day",
+   "audrey": 7.3,
+   "motion_check": "PASS 95%",
+   "check": "TikTok content check and music check: no issues",
+   "result": "SCHEDULED, Studio badge reads Jan 2, 6:00 AM Denver, product link in preview, AI label on. Handle-piece clipping fixed after the 7.3 score"
   }
  ],
  "sellers": {
