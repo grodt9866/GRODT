@@ -16,8 +16,8 @@ FROM = "2026-12-27" # slots before this day are history
 # job: (start hour, minute, weekdays Mon=0 or None, slot word)
 HH = {"long": (0, 40, (0, 2, 4), "long"), "short-noon": (6, 17, None, "noon"), "short-evening": (9, 47, None, "evening")}
 BW = {"long": (1, 40, (6, 1, 3), "long"), "carousel-am": (2, 32, None, "carousel-am"), "short-noon": (6, 52, None, "noon"),
-      "short-evening": (12, 47, None, "evening"), "carousel-pm": (11, 7, None, "carousel-pm")}
-SKIP = {("bw", "2026-12-27", "noon")}  # filled by hand, not in posts.json
+      "short-evening": (12, 47, None, "evening"), "short-game": (8, 7, None, "game")}
+SKIP = {("bw", "2026-12-27", "noon"), ("bw", "2027-01-01", "game")}  # filled by hand, not in posts.json; the 6 PM game video starts Jan 2
 WF = {"hh": "hardhat-agents.yml", "bw": "benchwarmer.yml"}
 
 

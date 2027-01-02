@@ -11,9 +11,9 @@ import catch_up as c
 DAY = dt.timedelta(days=1)
 # (brand, job): (go-live hour, weekdays it posts or None, slot word)
 LIVE = {("hh", "short-noon"): (12, None, "noon"), ("hh", "short-evening"): (18, None, "evening"), ("hh", "long"): (9, (0, 2, 4), "long"),
-        ("bw", "short-noon"): (12, None, "noon"), ("bw", "short-evening"): (0, None, "evening"), ("bw", "long"): (9, (6, 1, 3), "long")}
+        ("bw", "short-noon"): (12, None, "noon"), ("bw", "short-evening"): (0, None, "evening"), ("bw", "short-game"): (18, None, "game"), ("bw", "long"): (9, (6, 1, 3), "long")}
 BACK, AHEAD = dt.timedelta(hours=3), dt.timedelta(hours=4)
-SLOT = {"short-noon": "noon", "short-evening": "evening", "long": "long"}
+SLOT = {"short-noon": "noon", "short-evening": "evening", "short-game": "game", "long": "long"}
 BRAND = {"hh": "Hard Hat", "bw": "Benchwarmer"}
 POSTS = "brands/benchwarmer/data/posts.json"
 

@@ -13,7 +13,7 @@ REPO, PRIVATE = os.environ["REPO"], os.environ["PRIVATE"]
 DRY = os.environ.get("DRY_RUN", "false") == "true"
 WORKFLOWS = {"hardhat-agents.yml": "Hard Hat", "benchwarmer.yml": "Benchwarmer"}
 JOBS = {"long": "long YouTube video", "short-noon": "noon Short", "short-evening": "evening Short",
-        "carousel-am": "morning carousel", "carousel-pm": "evening carousel"}
+        "carousel-am": "morning carousel", "carousel-pm": "evening carousel", "short-game": "6 PM You Make the Call video"}
 STATE = f"{PRIVATE}/department/data/crash-calls.json"
 MAX_CALLS_A_DAY = 3
 

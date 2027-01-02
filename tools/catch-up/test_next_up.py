@@ -5,7 +5,7 @@ import catch_up as c, next_up as n
 T = lambda s: dt.datetime.fromisoformat(s).replace(tzinfo=c.DEN)
 at = lambda s: [(f"{t:%d %H}", b, j, d) for t, b, j, d in n.due(T(s))]
 assert at("2026-12-31T11:00") == [("31 09", "bw", "long", "2027-01-03"), ("31 12", "bw", "short-noon", "2027-01-01"), ("31 12", "hh", "short-noon", "2027-01-01")]
-assert at("2026-12-31T16:30") == [("31 18", "hh", "short-evening", "2027-01-01")]
+assert at("2026-12-31T16:30") == [("31 18", "bw", "short-game", "2027-01-01"), ("31 18", "hh", "short-evening", "2027-01-01")]
 assert at("2026-12-31T22:30") == [("01 00", "bw", "short-evening", "2027-01-01")]
 assert at("2027-01-01T00:40") == [("01 00", "bw", "short-evening", "2027-01-01")]      # GitHub late: same video, not a second one
 assert ("01 09", "hh", "long", "2027-01-04") in at("2027-01-01T07:30")                  # Friday -> Monday
