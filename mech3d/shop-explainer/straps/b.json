@@ -1,0 +1,74 @@
+{
+ "product-mismatch": {
+  "ok": true,
+  "saw": "Compared frames at 7.5-10.8s and 13-18s with seller photo p3: two black drum caps, green roll between silver toothed gears, black base with screw, lever with window and green tab; S-hooks black with keeper. Same part count."
+ },
+ "garbled-lettering": {
+  "ok": true,
+  "saw": "No lettering on the 3D model in any frame; only lettering is the seller's own photo on the end card 23.45-27s, which reads SEESE correctly."
+ },
+ "caption-on-product": {
+  "ok": true,
+  "saw": "Tags sit at y 540 and captions at y 1500; checked 0.5, 3.2, 8.0, 14.8, 17.5, 22 s: product clear of text, hero arrow overlaps the tag edge only."
+ },
+ "hook-not-shown": {
+  "ok": true,
+  "saw": "0-2.4s shows the orange strap's loose tail with a knot flapping beside the load, matching 'tying knots in your strap tails'."
+ },
+ "fact-not-shown": {
+  "ok": true,
+  "saw": "Pull it out 10.9s webbing pays out over box; press the handle 13.1s lever pumps; slack rolls up 14.3s spool turns; lift to lock 16.3s lever rises; uses shown only as tags over the strapped load."
+ },
+ "looks-like-working": {
+  "ok": true,
+  "saw": "Product does its real job: strapped over a box in a truck bed from 10.8 to 23.4s, webbing winds in and lever locks."
+ },
+ "continuity": {
+  "ok": true,
+  "saw": "Same truck bed, box, anchors and strap in every shot from 0 to 23.4s; hero close-up 7.4-10.8 on a dark bench."
+ },
+ "smoke-or-haze": {
+  "ok": true,
+  "saw": "Clear air, no haze or blur around the product in any shot checked."
+ },
+ "background-grows": {
+  "ok": true,
+  "saw": "Background is the same static truck bed and blurred workshop backdrop throughout, nothing grows."
+ },
+ "unclear-price": {
+  "ok": true,
+  "saw": "No price anywhere: voice says only 'on sale right now', tags say 46% OFF, caption has no dollar figure."
+ },
+ "never-used": {
+  "ok": true,
+  "saw": "10.8-23.4s the strap is hooked to the bed anchors over a box, tightened with the handle, locked."
+ },
+ "patched-product": {
+  "ok": true,
+  "saw": "Model built once from the seller photos; no patches; outline compared to p3 at full size."
+ },
+ "mirrored-edge": {
+  "ok": true,
+  "saw": "Rendered 3D frames, no moving-still shots; edges checked on first and last frames of shots, no mirroring."
+ },
+ "dead-air": {
+  "ok": true,
+  "saw": "Gaps between spoken parts 0.4s and 0.55s; transcript of final mix reads every word. Brand not voiced (TTS said 'seat'); brand is in the caption and on the end card photo."
+ },
+ "finish-change": {
+  "ok": true,
+  "saw": "3D model keeps the same black housing and green webbing colours in every frame; no Flow prompt used."
+ },
+ "magic-result": {
+  "ok": true,
+  "saw": "Webbing only moves where the spool pulls it; slack shrinks while the spool turns 13.2-16s; nothing appears or vanishes."
+ },
+ "camera-overshoot": {
+  "ok": true,
+  "saw": "Rendered cameras, no overshoot; each shot framed and checked in stills."
+ },
+ "still-first-frame": {
+  "ok": true,
+  "saw": "Frame 1 shows the tail already whipping in the wind and the knot moving within 0.3s (motion_check 0.0s real 0.84)."
+ }
+}
